@@ -139,6 +139,10 @@ La contre-vérification se fait hors de la file : le mainteneur lance codex sur 
 
 **Coût.** 0 $. Les captures font grossir le dépôt d'environ 100 à 300 Ko chacune.
 
+**Complément du 24 novembre 2026 : PDF téléchargé à la main.** Revenu Québec répond HTTP 403 à l'outil (Chromium sans interface), depuis le VPS comme depuis le Mac du mainteneur, alors que ses PDF s'ouvrent dans un navigateur ordinaire. Décision du mainteneur pendant la tâche 1.10 : pour une source qui refuse l'outil, le mainteneur télécharge le PDF dans son navigateur, et `tools/capture` l'enregistre avec `--file`, sous son URL officielle. `meta.json` le dit (`acquisition` à `manual-download`, nom et date du fichier) et garde l'empreinte du PDF, que quiconque peut comparer en retéléchargeant le document. L'outil ne contourne jamais le blocage d'un site.
+
+*Options écartées.* Les copies de web.archive.org : elles contournent le blocage, et n'ont pas les formulaires 2025 de Revenu Québec, seulement ceux de 2024. Modifier l'outil pour se faire passer pour un navigateur ordinaire : c'est contourner le blocage. Un PDF enregistré à la main sans l'outil : pas de `meta.json`, donc ni empreinte ni URL officielle.
+
 ## D5. Exactitude : cas de référence, oracles officiels, tests avant le code
 
 **Décision.**

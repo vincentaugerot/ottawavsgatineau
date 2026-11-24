@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import type { Server } from 'node:http';
 import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
@@ -62,7 +62,9 @@ describe('an HTML page', { concurrency: 3 }, () => {
     assert.ok(Math.abs(Date.parse(meta.capturedAt) - Date.now()) < 60_000);
     assert.equal(meta.tool.name, '@ottawavsgatineau/capture');
     assert.match(meta.tool.version, /^\d+\.\d+\.\d+$/);
-    assert.match(meta.tool.browser, /^chromium \d+\./);
+    assert.match(meta.tool.browser ?? '', /^chromium \d+\./);
+    assert.equal(meta.acquisition, 'headless-chromium');
+    assert.equal(meta.downloadedFile, null);
   });
 
   test('with a selector, screenshots that zone only and keeps the text of the whole page', async () => {
@@ -138,6 +140,82 @@ describe('a PDF', { concurrency: 3 }, () => {
     assert.match(run.stderr, /--pdf-page 3 is out of range: the document has 2 pages/);
     assert.deepEqual(await entries(capturesDir), []);
   });
+});
+
+describe('a PDF downloaded by hand (--file)', { concurrency: 3 }, () => {
+  const OFFICIAL_URL = 'https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D%282025-12%29.pdf';
+  const writeDownload = async (bytes: Uint8Array, name = 'TP-1.D(2025-12).pdf') => {
+    const folder = await newCapturesDir();
+    const file = join(folder, name);
+    await writeFile(file, bytes);
+    return file;
+  };
+
+  test('records the file under its official URL without fetching anything', async () => {
+    const capturesDir = await newCapturesDir();
+    const file = await writeDownload(PDF);
+    const run = await runCapture(['--url', OFFICIAL_URL, '--file', file, '--id', '2026-11-24-test-manuel', '--captures-dir', capturesDir]);
+
+    assert.equal(run.code, 0, run.stderr);
+    assert.match(run.stdout, /manual download  TP-1\.D\(2025-12\)\.pdf/);
+    const dir = join(capturesDir, '2026-11-24-test-manuel');
+    assert.deepEqual(await entries(dir), ['meta.json', 'text.txt']);
+    const text = await readFile(join(dir, 'text.txt'));
+    assert.match(text.toString('utf8'), /Premiere page du guide/);
+    assert.match(text.toString('utf8'), /Taux de 14 % en 2026/);
+
+    const meta = await readMeta(dir);
+    assert.equal(meta.acquisition, 'manual-download');
+    assert.equal(meta.requestedUrl, OFFICIAL_URL);
+    assert.equal(meta.finalUrl, null);
+    assert.equal(meta.httpStatus, null);
+    assert.equal(meta.contentType, null);
+    assert.equal(meta.locale, null);
+    assert.equal(meta.kind, 'pdf');
+    assert.equal(meta.title, 'Guide de test');
+    assert.equal(meta.fileSha256, sha256(PDF));
+    assert.equal(meta.textSha256, sha256(text));
+    assert.equal(meta.pdfPageCount, 2);
+    assert.equal(meta.pdfPage, null);
+    assert.deepEqual(meta.files, { screenshot: null, text: 'text.txt' });
+    assert.equal(meta.downloadedFile?.name, 'TP-1.D(2025-12).pdf');
+    assert.equal(meta.downloadedFile?.modifiedAt, (await stat(file)).mtime.toISOString());
+    assert.equal(meta.tool.browser, null);
+    assert.ok(Math.abs(Date.parse(meta.capturedAt) - Date.now()) < 60_000);
+  });
+
+  test('with --pdf-page, keeps the text of that page only', async () => {
+    const capturesDir = await newCapturesDir();
+    const file = await writeDownload(PDF);
+    const run = await runCapture(['--url', OFFICIAL_URL, '--file', file, '--pdf-page', '2', '--id', '2026-11-24-test-manuel', '--captures-dir', capturesDir]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const dir = join(capturesDir, '2026-11-24-test-manuel');
+    const text = await readFile(join(dir, 'text.txt'), 'utf8');
+    assert.match(text, /Taux de 14 % en 2026/);
+    assert.doesNotMatch(text, /Premiere page/);
+    assert.equal((await readMeta(dir)).pdfPage, 2);
+  });
+
+  const refused: { name: string; args: (file: string) => string[]; bytes?: Uint8Array; code: number; message: RegExp }[] = [
+    { name: 'a file that is not a PDF', args: (file) => ['--url', OFFICIAL_URL, '--file', file], bytes: Buffer.from('<!doctype html><title>Formulaire</title>'), code: 2, message: /is not a PDF/ },
+    { name: 'a missing file', args: (file) => ['--url', OFFICIAL_URL, '--file', `${file}.absent`], code: 2, message: /Cannot read --file/ },
+    { name: 'a selector', args: (file) => ['--url', OFFICIAL_URL, '--file', file, '--selector', 'body'], code: 2, message: /--selector applies to a page only/ },
+    { name: 'a timeout', args: (file) => ['--url', OFFICIAL_URL, '--file', file, '--timeout', '5'], code: 2, message: /--timeout and --locale apply to a fetch only/ },
+    { name: 'a relative URL', args: (file) => ['--url', 'TP-1.D.pdf', '--file', file], code: 2, message: /Invalid URL/ },
+    { name: 'a page beyond the document', args: (file) => ['--url', OFFICIAL_URL, '--file', file, '--pdf-page', '3'], code: 1, message: /--pdf-page 3 is out of range/ },
+  ];
+  for (const { name, args, bytes, code, message } of refused) {
+    test(`refuses ${name}, and writes nothing`, async () => {
+      const capturesDir = await newCapturesDir();
+      const file = await writeDownload(bytes ?? PDF);
+      const run = await runCapture([...args(file), '--id', '2026-11-24-test-echec', '--captures-dir', capturesDir]);
+
+      assert.equal(run.code, code, run.stderr);
+      assert.match(run.stderr, message);
+      assert.deepEqual(await entries(capturesDir), []);
+    });
+  }
 });
 
 describe('a capture is immutable', { concurrency: 3 }, () => {

@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { basename, join } from 'node:path';
 import { chromium, errors, type Browser, type BrowserContext, type Page, type Response } from 'playwright';
 import { assertCaptureId } from './capture-id.ts';
 import { CaptureError } from './errors.ts';
@@ -15,6 +15,7 @@ const NETWORK_IDLE_MS = 5_000;
 const SELECTOR_WAIT_MS = 5_000;
 
 export interface CaptureOptions {
+  /** The URL to open, or, with `file`, the official URL the file was downloaded from. */
   readonly url: string;
   readonly id: string;
   /** The folder that holds one folder per capture, `data/captures` of the repository by default. */
@@ -27,16 +28,28 @@ export interface CaptureOptions {
   readonly timeoutMs?: number | undefined;
   /** Locale of the browser, which also sets its Accept-Language header. */
   readonly locale?: string | undefined;
+  /**
+   * A PDF that a person downloaded from `url` in their own browser, for a source that refuses headless Chromium.
+   * Nothing is fetched: the capture records the file, its hash and its text.
+   */
+  readonly file?: string | undefined;
 }
 
 /** The content of `meta.json`. */
 export interface CaptureMeta {
   readonly id: string;
+  /**
+   * `headless-chromium`: the tool fetched the source itself. `manual-download`: a person downloaded the PDF in their
+   * browser and the tool recorded the file (`--file`). Absent from the captures of version 0.1.0, all fetched.
+   */
+  readonly acquisition: 'headless-chromium' | 'manual-download';
   readonly requestedUrl: string;
-  readonly finalUrl: string;
-  /** Instant of the response, in UTC (ISO 8601). */
+  /** The URL after the redirects, null for a manual download. */
+  readonly finalUrl: string | null;
+  /** Instant of the response, or of the recording of a manual download, in UTC (ISO 8601). */
   readonly capturedAt: string;
-  readonly httpStatus: number;
+  /** Null for a manual download. */
+  readonly httpStatus: number | null;
   readonly title: string | null;
   readonly contentType: string | null;
   readonly kind: 'html' | 'pdf';
@@ -48,8 +61,11 @@ export interface CaptureMeta {
   /** SHA-256 of the bytes of `text.txt`. */
   readonly textSha256: string;
   readonly files: { readonly screenshot: string | null; readonly text: string };
-  readonly locale: string;
-  readonly tool: { readonly name: string; readonly version: string; readonly browser: string };
+  /** The file of a manual download: its name and its last modification, in UTC, usually the instant of the download. */
+  readonly downloadedFile: { readonly name: string; readonly modifiedAt: string } | null;
+  /** Null for a manual download. */
+  readonly locale: string | null;
+  readonly tool: { readonly name: string; readonly version: string; readonly browser: string | null };
 }
 
 export interface CaptureResult {
@@ -69,7 +85,7 @@ interface Snapshot {
 }
 
 /**
- * Opens `url` in headless Chromium and writes `screenshot.png` (none for a PDF), `text.txt` and `meta.json`
+ * Opens `url` in headless Chromium, or reads the PDF `file` downloaded from it by hand, and writes `screenshot.png` (none for a PDF), `text.txt` and `meta.json`
  * into `<capturesDir>/<id>/`. A capture is immutable: an id that exists is refused, and a failed capture
  * writes nothing.
  */
@@ -84,6 +100,9 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
   }
   const directory = join(options.capturesDir, options.id);
   assertFree(directory, options.id);
+  if (options.file !== undefined) {
+    return captureFile(options, options.file, url, directory);
+  }
 
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const locale = options.locale ?? 'fr-CA';
@@ -106,6 +125,7 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
   const textBytes = Buffer.from(snapshot.text, 'utf8');
   const meta: CaptureMeta = {
     id: options.id,
+    acquisition: 'headless-chromium',
     requestedUrl: url,
     finalUrl: snapshot.finalUrl,
     capturedAt: snapshot.capturedAt,
@@ -119,10 +139,56 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
     fileSha256: snapshot.pdf?.sha256 ?? null,
     textSha256: sha256(textBytes),
     files: { screenshot: snapshot.screenshot === null ? null : 'screenshot.png', text: 'text.txt' },
+    downloadedFile: null,
     locale,
     tool: { name: TOOL.name, version: TOOL.version, browser: `chromium ${browser.version()}` },
   };
   await write(directory, options, meta, textBytes, snapshot.screenshot);
+  return { directory, meta };
+}
+
+async function captureFile(options: CaptureOptions, file: string, url: string, directory: string): Promise<CaptureResult> {
+  if (options.selector !== undefined) {
+    throw new CaptureError('invalid-argument', '--selector applies to a page only, and --file is a PDF: use --pdf-page.');
+  }
+  if (options.timeoutMs !== undefined || options.locale !== undefined) {
+    throw new CaptureError('invalid-argument', '--timeout and --locale apply to a fetch only, and --file fetches nothing.');
+  }
+  let body: Buffer;
+  let modifiedAt: string;
+  try {
+    body = await readFile(file);
+    modifiedAt = (await stat(file)).mtime.toISOString();
+  } catch (error) {
+    throw new CaptureError('invalid-argument', `Cannot read --file ${file}: ${firstLine(error)}`, { cause: error });
+  }
+  if (body.subarray(0, 5).toString('latin1') !== '%PDF-') {
+    throw new CaptureError('invalid-argument', `--file ${file} is not a PDF: download the PDF itself, not the page that links to it.`);
+  }
+  const capturedAt = new Date().toISOString();
+  const pdf = await extractPdfText(body, options.pdfPage);
+  const textBytes = Buffer.from(normalize(pdf.text), 'utf8');
+  const meta: CaptureMeta = {
+    id: options.id,
+    acquisition: 'manual-download',
+    requestedUrl: url,
+    finalUrl: null,
+    capturedAt,
+    httpStatus: null,
+    title: pdf.title,
+    contentType: null,
+    kind: 'pdf',
+    selector: null,
+    pdfPage: options.pdfPage ?? null,
+    pdfPageCount: pdf.pageCount,
+    fileSha256: sha256(body),
+    textSha256: sha256(textBytes),
+    files: { screenshot: null, text: 'text.txt' },
+    downloadedFile: { name: basename(file), modifiedAt },
+    locale: null,
+    tool: { name: TOOL.name, version: TOOL.version, browser: null },
+  };
+  await write(directory, options, meta, textBytes, null);
   return { directory, meta };
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "@ottawavsgatineau/capture",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Captures a source page or PDF into data/captures/<captureId>/ as the proof of a cited value.",
   "private": true,
   "type": "module",

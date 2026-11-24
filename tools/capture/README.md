@@ -27,7 +27,8 @@ pnpm --dir tools/capture capture --url <URL> --id <captureId> [--selector <css>]
 
 | Option | Rôle |
 |---|---|
-| `--url <URL>` | URL absolue, `http` ou `https`, de la page ou du PDF. |
+| `--url <URL>` | URL absolue, `http` ou `https`, de la page ou du PDF. Avec `--file`, l'URL officielle d'où le PDF a été téléchargé. |
+| `--file <chemin>` | Un PDF téléchargé à la main depuis `--url`, pour une source qui refuse Chromium sans interface : rien n'est téléchargé (voir plus bas). |
 | `--id <captureId>` | `<aaaa-mm-jj>-<éditeur>-<sujet>`, en minuscules, chiffres et tirets, daté du jour du relevé : `2026-11-25-cra-taux-federaux`. |
 | `--selector <css>` | Capture d'écran de cette zone seulement, au lieu de la page entière (page HTML seulement). Le texte reste celui de toute la page. |
 | `--pdf-page <n>` | Texte de la page `n` du PDF (à partir de 1), au lieu du document entier (PDF seulement). |
@@ -49,6 +50,7 @@ Pour un PDF (type de contenu `application/pdf`, ou téléchargement déclenché 
 ```json
 {
   "id": "2026-11-24-cra-taux-federaux",
+  "acquisition": "headless-chromium",
   "requestedUrl": "https://www.canada.ca/fr/...",
   "finalUrl": "https://www.canada.ca/fr/...",
   "capturedAt": "2026-11-24T10:40:23.719Z",
@@ -62,15 +64,28 @@ Pour un PDF (type de contenu `application/pdf`, ou téléchargement déclenché 
   "fileSha256": null,
   "textSha256": "e8e62d76...",
   "files": { "screenshot": "screenshot.png", "text": "text.txt" },
+  "downloadedFile": null,
   "locale": "fr-CA",
-  "tool": { "name": "@ottawavsgatineau/capture", "version": "0.1.0", "browser": "chromium 145.0.7632.6" }
+  "tool": { "name": "@ottawavsgatineau/capture", "version": "0.2.0", "browser": "chromium 145.0.7632.6" }
 }
 ```
+
+- `acquisition` : `headless-chromium` quand l'outil a lui-même téléchargé la source, `manual-download` pour un PDF téléchargé à la main (`--file`). Les captures de la version 0.1.0 n'ont pas ce champ : toutes ont été téléchargées par l'outil.
 
 - `capturedAt` : instant de la réponse, en UTC (ISO 8601).
 - `finalUrl` : l'URL après les redirections.
 - `kind` : `html` ou `pdf`. Pour un PDF, `pdfPage` (`null` pour tout le document), `pdfPageCount` et `fileSha256` sont remplis, et `files.screenshot` vaut `null`.
 - `textSha256` : empreinte des octets exacts de `text.txt`.
+
+### Un PDF téléchargé à la main
+
+Certains sites refusent Chromium sans interface : Revenu Québec répond HTTP 403 à l'outil, depuis le VPS comme depuis le Mac du mainteneur, alors que le même PDF s'ouvre dans un navigateur ordinaire. L'outil ne cherche pas à passer ce blocage. Le mainteneur télécharge le PDF dans son navigateur, puis l'outil l'enregistre :
+
+```text
+pnpm --dir tools/capture capture --url <URL officielle du PDF> --file <PDF téléchargé> --id <captureId> [--pdf-page <n>]
+```
+
+L'outil vérifie que le fichier est un PDF, n'ouvre aucune URL et écrit `text.txt` et `meta.json` comme pour un PDF téléchargé par lui, avec `acquisition` à `manual-download`. `finalUrl`, `httpStatus`, `contentType`, `locale` et `tool.browser` valent `null`, puisque rien n'a été téléchargé, et `downloadedFile` donne le nom du fichier et sa dernière modification en UTC, en général l'instant du téléchargement. `fileSha256` permet à quiconque retélécharge le PDF depuis `requestedUrl` de vérifier que c'est le même fichier. `--selector`, `--timeout` et `--locale` sont refusés avec `--file`.
 
 ## Une capture est immuable
 
@@ -84,7 +99,7 @@ Le message dit ce qui a échoué, précédé de sa nature entre parenthèses, et
 |---|---|
 | 0 | Capture écrite. |
 | 1 | `already-exists` (identifiant pris), `unreachable` (URL injoignable : nom inconnu, connexion refusée), `http-error` (statut 4xx ou 5xx), `timeout` (chargement trop long), `selector-not-found` (aucun élément visible ne correspond au sélecteur, après 5 secondes d'attente), `pdf-page-out-of-range`, `navigation-failed`, `browser-failed` (Chromium ne démarre pas). |
-| 2 | Argument invalide : option inconnue ou manquante, identifiant mal formé ou date impossible, URL relative, sélecteur invalide, `--selector` sur un PDF, `--pdf-page` sur une page HTML. |
+| 2 | Argument invalide : option inconnue ou manquante, identifiant mal formé ou date impossible, URL relative, sélecteur invalide, `--selector` sur un PDF, `--pdf-page` sur une page HTML, `--file` illisible ou qui n'est pas un PDF, `--selector`, `--timeout` ou `--locale` avec `--file`. |
 
 ## Limites
 
@@ -97,4 +112,4 @@ Le message dit ce qui a échoué, précédé de sa nature entre parenthèses, et
 pnpm --dir tools/capture test
 ```
 
-Vérifie les types (`tsc --noEmit`), puis lance `node --test` sans Internet : un serveur local sert une page HTML, un PDF de deux pages généré par les tests, une redirection, un 404, un 500 et une URL qui ne répond jamais. Les tests passent par la ligne de commande, comme un agent : page entière, zone d'un sélecteur, redirection, PDF entier et une de ses pages, identifiant déjà pris, et chaque erreur, qui ne doit rien écrire. `bash scripts/check.sh` ne lance pas ces tests : les lancer après toute modification de l'outil.
+Vérifie les types (`tsc --noEmit`), puis lance `node --test` sans Internet : un serveur local sert une page HTML, un PDF de deux pages généré par les tests, une redirection, un 404, un 500 et une URL qui ne répond jamais. Les tests passent par la ligne de commande, comme un agent : page entière, zone d'un sélecteur, redirection, PDF entier et une de ses pages, PDF téléchargé à la main (`--file`), identifiant déjà pris, et chaque erreur, qui ne doit rien écrire. `bash scripts/check.sh` ne lance pas ces tests : les lancer après toute modification de l'outil.

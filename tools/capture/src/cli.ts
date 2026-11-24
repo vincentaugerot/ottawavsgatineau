@@ -10,6 +10,8 @@ Captures a source into data/captures/<captureId>/: screenshot.png (none for a PD
 
 Options:
   --url <url>             Absolute http or https URL of the page or PDF.
+  --file <path>           A PDF downloaded by hand from --url, for a source that refuses headless Chromium:
+                          nothing is fetched, the file is recorded as a manual download.
   --id <captureId>        <yyyy-mm-dd>-<publisher>-<subject>, such as 2026-11-25-cra-taux-federaux.
   --selector <css>        Screenshot this zone of the page instead of the whole page.
   --pdf-page <n>          Keep the text of page n of a PDF (from 1) instead of the whole document.
@@ -36,6 +38,7 @@ async function main(argv: readonly string[]): Promise<number> {
         'pdf-page': { type: 'string' },
         timeout: { type: 'string' },
         locale: { type: 'string' },
+        file: { type: 'string' },
         'captures-dir': { type: 'string' },
         help: { type: 'boolean' },
       },
@@ -68,10 +71,15 @@ async function main(argv: readonly string[]): Promise<number> {
       pdfPage,
       timeoutMs: timeout === undefined ? undefined : timeout * 1000,
       locale: values.locale,
+      file: values.file === undefined ? undefined : resolve(base, values.file),
     });
     console.log(`Captured ${meta.requestedUrl} into ${directory}`);
-    console.log(`  final URL     ${meta.finalUrl}`);
-    console.log(`  HTTP status   ${meta.httpStatus}`);
+    if (meta.downloadedFile !== null) {
+      console.log(`  manual download  ${meta.downloadedFile.name}, modified at ${meta.downloadedFile.modifiedAt}`);
+    } else {
+      console.log(`  final URL     ${meta.finalUrl}`);
+      console.log(`  HTTP status   ${meta.httpStatus}`);
+    }
     console.log(`  title         ${meta.title ?? '(none)'}`);
     console.log(`  content type  ${meta.contentType ?? '(none)'}`);
     console.log(`  captured at   ${meta.capturedAt}`);
