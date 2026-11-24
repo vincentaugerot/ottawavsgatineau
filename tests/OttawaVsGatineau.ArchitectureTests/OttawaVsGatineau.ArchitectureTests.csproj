@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="TngTech.ArchUnitNET" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/OttawaVsGatineau.Domain/OttawaVsGatineau.Domain.csproj" />
+    <ProjectReference Include="../../src/OttawaVsGatineau/OttawaVsGatineau.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- hardslice.json, the domain project, the Shared folders and the test sources are read from the solution under test. -->
+    <AssemblyMetadata Include="SolutionRoot" Value="$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../..'))" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Shouldly" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <Target Name="HardSliceCollectTestInputs" BeforeTargets="GetAssemblyAttributes">
+    <MSBuild Projects="../OttawaVsGatineau.Tests/OttawaVsGatineau.Tests.csproj;../OttawaVsGatineau.IntegrationTests/OttawaVsGatineau.IntegrationTests.csproj"
+             Targets="HardSliceGetTestInputs" Properties="Configuration=$(Configuration)">
+      <Output TaskParameter="TargetOutputs" ItemName="_HardSliceTestInputs" />
+    </MSBuild>
+    <ItemGroup>
+      <AssemblyMetadata Include="TestSymbols:%(_HardSliceTestInputs.Identity)" Value="%(_HardSliceTestInputs.Symbols)" />
+      <AssemblyMetadata Include="TestSources:%(_HardSliceTestInputs.Identity)" Value="%(_HardSliceTestInputs.Sources)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

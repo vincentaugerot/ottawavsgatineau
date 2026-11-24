@@ -37,7 +37,7 @@ But : prouver toute la chaîne sur le poste qui compte le plus, l'impôt et les 
 
 ### 1.1 Générer la solution avec le template HardSlice
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : le dépôt ne contient que `docs/` (architecture, spec, feuille de route, journal des frictions) et des fichiers que SideHub génère pour ses agents : `AGENTS.md` et `GEMINI.md` à la racine (ignorés par git via `.git/info/exclude`), `.claude/commands/sidehub.md` et `.sidehub/`. Les templates HardSlice `0.3.0-preview.1` sont installés (`dotnet new list hardslice`), le SDK .NET 10 et Docker aussi.
 
@@ -56,6 +56,23 @@ Critères d'acceptation :
 - Ni `.sidehub/`, ni `AGENTS.override.md`, ni `.claude/commands/sidehub.md`, ni `.claude/settings.local.json` ne sont suivis par git ; `docs/` est inchangé, sauf ce fichier et le journal des frictions.
 
 HardSlice à l'épreuve : la génération dans un dossier qui n'est pas vide (`--output .`, avec `docs/` et `.claude/` déjà là) et sa cohabitation avec les fichiers d'instructions d'un autre outil ; un premier check sur une solution sans le module d'exemple.
+
+#### Résultat
+
+- `AGENTS.md` et `GEMINI.md` de SideHub supprimés ; dans `.git/info/exclude`, les lignes `/AGENTS.md` et `/GEMINI.md` retirées et `/AGENTS.override.md` ajoutée, les autres lignes inchangées (`/.sidehub`, `/.claude/commands/sidehub.md`).
+- `dotnet new hardslice-api --name OttawaVsGatineau --no-sample --output .` a réussi du premier coup, sans `--force` : aucun fichier de `docs/` ni de `.claude/commands/` touché. Essayé à part dans un dossier temporaire : avec un `AGENTS.md` déjà là, le template refuse (code 73) et n'écrit rien.
+- Le template génère aussi `.agents/`, `.codex/`, `.config/`, `.github/hooks/`, `.github/copilot-instructions.md`, `.hardslice/generation/` (base des futures montées de version), `GEMINI.md` (celui de HardSlice, qui importe `AGENTS.md`), `global.json` et les `Directory.*.props/targets` : tous commités avec la solution.
+- Premier `bash scripts/check.sh` sur la solution telle que générée : code 0 en 44 secondes, 61 tests unitaires, 91 tests d'architecture et 13 tests d'intégration (PostgreSQL par Testcontainers), aucun avertissement.
+- `AGENTS.md` : section « Ottawa vs Gatineau » (le projet, les documents à lire, les règles des données D1 à D5, les deux exceptions de D6, l'écriture, les secrets) et « HardSlice preview » sur le modèle de Ghostline. Écrites en anglais comme le reste du fichier, qui est le kit des agents et non une documentation produit.
+- `.gitignore` : `.claude/settings.local.json` ajouté. Il n'était ignoré que par le fichier d'exclusion global de git de cette machine.
+- `git status --ignored` : seuls `.claude/commands/` (SideHub) et `.claude/settings.local.json` sont ignorés, aucun secret dans le commit.
+- Deux entrées ajoutées au journal des frictions : le `.gitignore` généré qui laisse `.claude/settings.local.json`, et la génération dans un dépôt existant, non documentée, avec `.claude/` protégé en entier.
+
+#### Ce qui change les tâches suivantes
+
+- `AGENTS.md` existe : à lire en premier à partir de la tâche 1.2, comme le dit la règle 1. Les consignes de SideHub iront dans `AGENTS.override.md`, jamais dans `AGENTS.md`.
+- Tout `.claude/` est protégé (section « Forbidden ») : une tâche ne crée ni ne modifie rien dedans.
+- Les hooks de Claude Code (`.claude/settings.json`) sont actifs pour les sessions suivantes : ils lancent le check avant de rendre la main.
 
 ### 1.2 Outil de capture des sources
 

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "style": "slices",
+  "contracts": {
+    "entity": "OttawaVsGatineau.Domain.IEntity, OttawaVsGatineau.Domain",
+    "aggregateRoot": "OttawaVsGatineau.Domain.IAggregateRoot, OttawaVsGatineau.Domain",
+    "domainEvent": "OttawaVsGatineau.Domain.IDomainEvent, OttawaVsGatineau.Domain",
+    "command": "OttawaVsGatineau.Shared.Messaging.ICommand`1, OttawaVsGatineau",
+    "systemCommand": "OttawaVsGatineau.Shared.Messaging.ISystemCommand`1, OttawaVsGatineau",
+    "query": "OttawaVsGatineau.Shared.Messaging.IQuery`1, OttawaVsGatineau",
+    "requestHandler": "OttawaVsGatineau.Shared.Messaging.IRequestHandler`2, OttawaVsGatineau",
+    "domainEventHandler": "OttawaVsGatineau.Shared.Messaging.IDomainEventHandler`1, OttawaVsGatineau"
+  },
+  "shared": {
+    "allowedFolders": ["Messaging", "Persistence", "Behaviors", "Http"]
+  }
+}

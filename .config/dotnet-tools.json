@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "dotnet-ef": {
+      "version": "10.0.14",
+      "commands": [
+        "dotnet-ef"
+      ],
+      "rollForward": false
+    },
+    "hardslice.tool": {
+      "version": "0.3.0-preview.1",
+      "commands": [
+        "dotnet-hardslice"
+      ],
+      "rollForward": false
+    }
+  }
+}

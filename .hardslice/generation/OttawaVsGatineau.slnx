@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OttawaVsGatineau.Domain/OttawaVsGatineau.Domain.csproj" />
+    <Project Path="src/OttawaVsGatineau/OttawaVsGatineau.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OttawaVsGatineau.Tests/OttawaVsGatineau.Tests.csproj" />
+    <Project Path="tests/OttawaVsGatineau.IntegrationTests/OttawaVsGatineau.IntegrationTests.csproj" />
+    <Project Path="tests/OttawaVsGatineau.ArchitectureTests/OttawaVsGatineau.ArchitectureTests.csproj" />
+  </Folder>
+</Solution>

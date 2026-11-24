@@ -55,3 +55,19 @@ Template for an entry:
 - Workaround tried: none. The v1 records the sign-up and its consent and sends no e-mail.
 - Verdict: known limitation, confirmed by a second project.
 - Status: open.
+
+## 2026-11-24: hardslice-api, the generated `.gitignore` leaves `.claude/settings.local.json` to be committed
+
+- Task: roadmap 1.1, generating the solution at the root of the repository.
+- What happened: the generated `.gitignore` ignores the build output and the IDE files, not `.claude/settings.local.json`, the personal settings that Claude Code writes in each clone (its allowed commands, here a symlink to a file outside the repository). Git ignored it only through the global ignore file of this machine (`~/.config/git/ignore`): on another clone it shows as untracked, in `.claude/`, a folder that HardSlice protects, so committing it by mistake would also fail the generated CI without the label `hardslice-approved`.
+- Workaround tried: `.claude/settings.local.json` added to `.gitignore`, which the application owns.
+- Verdict: improvement suggestion. `hardslice-api` could generate `.gitignore` with `.claude/settings.local.json`, the local file of the one agent whose kit it writes in `.claude/`.
+- Status: open. Remove the line of `.gitignore` once the template writes it.
+
+## 2026-11-24: hardslice-api, generating into an existing repository is not documented, and `.claude/` is protected as a whole
+
+- Task: roadmap 1.1, `dotnet new hardslice-api --name OttawaVsGatineau --no-sample --output .` in a repository that already held `docs/` and, from SideHub (the tool that runs the agents of this repository), `AGENTS.md`, `GEMINI.md`, `.claude/commands/sidehub.md` and `.sidehub/`.
+- What happened: once SideHub's `AGENTS.md` and `GEMINI.md` were deleted, the generation succeeded next to `docs/` and `.claude/commands/`, changed none of their files, and the first check passed (61 unit, 91 architecture and 13 integration tests). Tried separately in a temporary folder: with an `AGENTS.md` already there, `dotnet new` refuses (`Overwrite AGENTS.md`, exit code 73) and writes nothing, as it should. Two gaps remain. `docs/getting-started.md` only describes a new folder, and says nothing of `--output .`, of the files that collide (`AGENTS.md`, `GEMINI.md`, `.gitignore` and the others) nor of what to do with instructions another tool generated. And `AGENTS.md` protects "everything in `.claude/`", while other tools put their own files there (SideHub its command `.claude/commands/sidehub.md`, Claude Code its `settings.local.json`): the hooks would refuse an agent's edit of a project command in `.claude/commands/`, and `dotnet hardslice upgrade`, by its documentation, lists the files of `.claude/` that the new generation does not have, these ones included.
+- Workaround tried: SideHub's instructions now go to `AGENTS.override.md`, ignored by git through `.git/info/exclude`, as in Ghostline; `.claude/commands/sidehub.md` stays ignored there too.
+- Verdict: documentation gap, and improvement suggestion: a section "Generate into an existing repository" in `docs/getting-started.md`, and protecting the files HardSlice writes in `.claude/` (`CLAUDE.md`, `settings.json`, `skills/`) rather than the whole folder.
+- Status: open.
