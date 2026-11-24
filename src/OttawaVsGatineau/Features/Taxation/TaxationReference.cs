@@ -4,8 +4,8 @@ using OttawaVsGatineau.Features.Sources;
 
 namespace OttawaVsGatineau.Features.Taxation;
 
-// The parameters of the domain of Taxation for every year of the reference catalog, translated once, while the application registers
-// its services (AddTaxationModule): data that the domain refuses, such as a rate outside [0, 1] or a missing value, throw a
+// The parameters of the domain of Taxation for every year of the reference catalog, translated once, when the application starts
+// (AddTaxationModule, AddSingletonBuiltAtStart): data that the domain refuses, such as a rate outside [0, 1] or a missing value, throw a
 // ReferenceDataException that lists every error of every file, and the application never starts on them. A year without one of the
 // files of Taxation has no parameters of that file: asking for them throws a KeyNotFoundException that names the file. It keeps the
 // cited values each file was translated from, which give the confidence of the lines that the parameters compute.

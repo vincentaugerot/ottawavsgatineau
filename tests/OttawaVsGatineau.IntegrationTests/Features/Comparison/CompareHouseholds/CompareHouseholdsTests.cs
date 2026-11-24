@@ -12,6 +12,8 @@ using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
+using OttawaVsGatineau.IntegrationTests.Features.Sources;
+using OttawaVsGatineau.Shared.Persistence;
 
 namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.CompareHouseholds;
 
@@ -90,6 +92,22 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         line.Confidence.OldestRecordedOn.ShouldBe(values.Min(value => value.Citation.RecordedOn));
     }
 
+    // The calculation never reads the database (D2): an instance whose connection string points to no server starts and computes.
+    [Fact]
+    public async Task Starts_and_computes_without_a_reachable_database()
+    {
+        await using var app = new AppFactory(database);
+        var unreachable = app.WithWebHostBuilder(builder => builder.UseSetting(
+            $"ConnectionStrings:{PersistenceServiceCollectionExtensions.ConnectionStringName}",
+            "Host=127.0.0.1;Port=1;Database=none;Username=none;Password=none;Timeout=1"));
+
+        var response = await unreachable.CreateClient().GetAsync(Route + "?year=2026&income=85000", TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var comparison = await response.Content.ReadFromJsonAsync<ComparisonDto>(TestContext.Current.CancellationToken);
+        comparison.ShouldNotBeNull().Lines.ShouldHaveSingleItem().Id.ShouldBe("taxes-and-contributions");
+    }
+
     [Fact]
     public async Task A_line_whose_values_are_all_cross_checked_is_official_and_one_value_that_is_not_makes_it_to_confirm()
     {
@@ -104,7 +122,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     }
 
     [Fact]
-    public async Task Rejects_a_request_without_its_filters_with_a_validation_problem_naming_each()
+    public async Task Rejects_a_request_without_its_filters_with_a_validation_problem_before_its_handler()
     {
         await using var app = new AppFactory(database);
 
@@ -151,11 +169,9 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
             if (catalog is null)
                 return;
 
-            // The catalog of the test, and the parameters of Taxation and the household budgets built on it, as Program.cs builds them.
-            var taxation = TaxationReference.From(catalog);
+            // The catalog of the test: the parameters of Taxation and the household budgets are built on it when the instance starts,
+            // as AddTaxationModule and AddComparisonModule build them from the provider.
             services.AddSingleton(catalog);
-            services.AddSingleton(taxation);
-            services.AddSingleton(ComparisonReference.From(taxation, catalog.Edition));
         }));
         var response = await instance.CreateClient().GetAsync(Route + queryString, TestContext.Current.CancellationToken);
 
@@ -178,7 +194,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     // The real reference data of the clone, each citation counter-checked by the maintainer, or reviewed for an interpretation 3, but
     // the value at except, left as the file writes it (captured).
     private static ReferenceCatalog Confirmed((string File, string Path)? except = null) =>
-        ReferenceCatalog.Load(DataFiles().ToDictionary(
+        ReferenceCatalog.Load(RepositoryData.Files().ToDictionary(
             file => file.Key,
             file => file.Key == ReferenceCatalog.SourcesFile ? file.Value : Confirm(file.Key, file.Value, except),
             StringComparer.Ordinal));
@@ -218,13 +234,6 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
             }
         }
     }
-
-    // data/**/*.json of the clone, the captures and the reference cases left out, by their path in the repository.
-    private static Dictionary<string, byte[]> DataFiles() =>
-        Directory.EnumerateFiles(Path.Combine(Root, "data"), "*.json", SearchOption.AllDirectories)
-            .Select(file => Path.GetRelativePath(Root, file).Replace('\\', '/'))
-            .Where(path => !path.StartsWith("data/captures/", StringComparison.Ordinal) && !path.StartsWith("data/reference-cases/", StringComparison.Ordinal))
-            .ToDictionary(path => path, path => File.ReadAllBytes(Path.Combine(Root, path)), StringComparer.Ordinal);
 
     // The employment income of the single adult of a reference case, and the amount of each of its lines, in the order of the file.
     private static (decimal EmploymentIncome, IReadOnlyDictionary<string, decimal> Amounts) Case(string id)

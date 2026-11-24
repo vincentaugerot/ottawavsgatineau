@@ -4,9 +4,9 @@ using OttawaVsGatineau.Features.Taxation;
 
 namespace OttawaVsGatineau.Features.Comparison;
 
-// The household budget of every year that a comparison covers, built once, while the application registers its services
-// (AddComparisonModule), from the parameters of Taxation and the edition of the reference catalog. A year is covered when every file
-// the lines need exists: today, the five files of the taxes and contributions (TaxationReference.TaxesAndContributionsYears).
+// The household budget of every year that a comparison covers, built once, when the application starts (AddComparisonModule,
+// AddSingletonBuiltAtStart), from the parameters of Taxation and the edition of the reference catalog. A year is covered when every
+// file the lines need exists: today, the five files of the taxes and contributions (TaxationReference.TaxesAndContributionsYears).
 public sealed class ComparisonReference
 {
     private readonly IReadOnlyDictionary<int, HouseholdBudget> _budgets;

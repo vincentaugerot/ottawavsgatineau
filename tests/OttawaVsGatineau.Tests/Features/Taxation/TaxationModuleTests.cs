@@ -1,25 +1,33 @@
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
 
 namespace OttawaVsGatineau.Tests.Features.Taxation;
 
-// The registration of the module: its parameters translated from the catalog of AddSourcesModule while the services are registered.
+// The registration of the module: its parameters translated from the catalog of Sources when the server starts (it resolves its
+// startup filters), whatever the order of the modules, and a value that the domain refuses stops the start.
 public sealed class TaxationModuleTests
 {
     [Fact]
-    public void Registers_the_parameters_translated_from_the_catalog_of_the_sources()
+    public void Builds_the_parameters_at_start_from_the_catalog_of_the_sources_registered_after_it()
     {
-        var services = new ServiceCollection().AddSourcesModule().AddTaxationModule();
+        var services = new ServiceCollection().AddTaxationModule().AddSourcesModule().AddSingleton(TimeProvider.System);
+        using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
-        using var provider = services.BuildServiceProvider();
+        provider.GetServices<IStartupFilter>().Count().ShouldBe(2);
+
         provider.GetRequiredService<TaxationReference>().FederalPayrollYears.ShouldBe([2026]);
     }
 
     [Fact]
-    public void Refuses_to_register_without_the_catalog_of_the_sources()
+    public void Stops_the_start_on_a_value_that_the_domain_refuses_naming_its_file_and_JSON_path()
     {
-        Should.Throw<InvalidOperationException>(() => new ServiceCollection().AddTaxationModule())
-            .Message.ShouldContain("call AddSourcesModule first");
+        var services = new ServiceCollection().AddTaxationModule();
+        services.AddSingleton(_ => TaxationFiles.Catalog((TaxationFiles.PayrollFile, TaxationFiles.Payroll(changed: ("ei.employeeRate", 1.63m)))));
+        using var provider = services.BuildServiceProvider();
+
+        Should.Throw<ReferenceDataException>(() => provider.GetServices<IStartupFilter>().ToList()).Errors
+            .ShouldContain(error => error.StartsWith($"{TaxationFiles.PayrollFile}: $.ei.employeeRate: The rate 1.63 is not a fraction between 0 and 1.", StringComparison.Ordinal));
     }
 }

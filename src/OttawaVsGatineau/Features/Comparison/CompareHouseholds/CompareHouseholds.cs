@@ -1,5 +1,4 @@
 using FluentValidation;
-using Microsoft.AspNetCore.Http.HttpResults;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
@@ -8,10 +7,10 @@ using OttawaVsGatineau.Shared.Messaging;
 
 namespace OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 
-// Compares a household on both sides of the river (docs/product/spec.md, section 3; docs/architecture.md, D7). Written by hand on
-// the form of hardslice-query --result summary, which requires a stored aggregate: this query computes from the domain and the
-// reference data loaded at startup, never from the database (D6). The validator knows every year a comparison covers, so the handler
-// always computes one: no null response, no 404.
+// Compares a household on both sides of the river (docs/product/spec.md, section 3; docs/architecture.md, D7): computes one
+// ComparisonDto from its filters, without stored aggregate (hardslice-query --result computed), from the household budgets that the
+// module builds when the application starts, never from the database (D6). The validator knows every year a comparison covers, so
+// the handler always computes one.
 // Year, from the query string: nullable, so that the validator answers 400 to a request without it. A year the reference data cover.
 // Income, from the query string: nullable, so that the validator answers 400 to a request without it. The gross annual employment
 // income of the single adult, in dollars and cents.
@@ -119,6 +118,6 @@ internal static class CompareHouseholdsEndpoint
 {
     // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026&income=85000.
     public static void Map(RouteGroupBuilder group) =>
-        group.MapGet("/", async Task<Ok<ComparisonDto>> ([AsParameters] CompareHouseholdsQuery query, IMediator mediator, CancellationToken cancellationToken) =>
+        group.MapGet("/", async ([AsParameters] CompareHouseholdsQuery query, IMediator mediator, CancellationToken cancellationToken) =>
             TypedResults.Ok(await mediator.Send(query, cancellationToken)));
 }
