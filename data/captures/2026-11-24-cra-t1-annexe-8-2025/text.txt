@@ -1,0 +1,562 @@
+T1-2025 Annexe 8
+Protégé B
+une fois rempli
+Cotisations et paiement en trop
+au Régime de pensions du Canada
+Le Régime de pensions du Canada (RPC) a été modifié pour permettre la bonification des pensions. Les bonifications sont
+financées par des cotisations supplémentaires qui ont commencé à être versées en janvier 2019.
+Depuis janvier 2024, une deuxième cotisation supplémentaire au RPC est requise sur les gains ouvrant droit à pension qui sont
+plus élevés que le maximum des gains annuels ouvrant droit à pension, mais pas plus élevés que le maximum
+supplémentaire des gains annuels ouvrant droit à pension.
+Les cotisations au RPC se composent d'un montant de base, d'un premier montant supplémentaire et d'un deuxième montant
+supplémentaire. Les cotisations que vous êtes tenu de verser sont déterminées par le montant total de vos gains ouvrant droit
+à pension pour l'année.
+Votre employeur aura déjà déduit les cotisations de votre salaire ou de vos traitements. En tant que travailleur indépendant,
+vous calculerez vos cotisations requises (s'il y en a), y compris le montant de base ainsi que les premier et deuxième montants
+supplémentaires, dans cette annexe.
+Pour en savoir plus sur la bonification, allez à canada.ca/bonification-rpc.
+Pour en savoir plus sur les lignes 22200, 22215, 30800 et 31000, allez à canada.ca/renseignements-impot-fed.
+Déterminez si cette annexe s'applique à vous
+Remplissez cette annexe pour calculer vos cotisations requises au RPC et votre paiement en trop au RPC pour 2025 si les
+deux conditions suivantes s'appliquent :
+• Vous étiez résident d'une province ou d'un territoire autre que le Québec le 31 décembre 2025.
+• Vous n'avez pas gagné de revenus dans la province de Québec.
+Joignez une copie de cette annexe à votre déclaration papier.
+Ne remplissez pas cette annexe si l'un de vos feuillets T4 indique des cotisations au Régime des rentes du Québec (RRQ).
+Remplissez plutôt le formulaire RC381, Calcul interprovincial pour les cotisations et les paiements en trop au RPC et au RRQ.
+Parties que vous devez remplir
+Partie 1 – Remplissez cette partie si vous voulez :
+• faire le choix de cesser de verser des cotisations au RPC;
+• révoquer un choix antérieur.
+Sinon, ne remplissez pas cette partie.
+Partie 2 – Remplissez cette partie pour déterminer le nombre de mois à utiliser pour vos calculs dans les parties 3 à 5
+(selon le cas).
+Partie 3 – Remplissez cette partie si vous déclarez un revenu d'emploi. Sinon, ne remplissez pas cette partie.
+Partie 4 – Remplissez cette partie si vous déclarez seulement un revenu d'un travail indépendant ou d'autres gains pour
+lesquels vous choisissez de verser des cotisations au RPC. Sinon, ne remplissez pas cette partie.
+Partie 5 – Remplissez cette partie si vous déclarez à la fois :
+• un revenu d'emploi (remplir d'abord la partie 3);
+• un revenu d'un travail indépendant ou d'autres gains pour lesquels vous choisissez de verser des cotisations au RPC.
+Sinon, ne remplissez pas cette partie.
+5000-S8 F (25) (This form is available in English.) Page 1 de 11
+
+Protégé B une fois rempli
+Partie 1 – Choix de cesser de verser des cotisations au RPC ou révocation d'un choix antérieur
+Vous étiez considéré comme un bénéficiaire du RPC qui travaille et vous deviez verser des cotisations au RPC en 2025
+si vous remplissiez toutes les conditions suivantes :
+• Vous étiez âgé de 60 à 70 ans.
+• Vous receviez une pension de retraite du RPC ou du RRQ.
+• Vous avez gagné un revenu d'emploi ou un revenu d'un travail indépendant, ou les deux.
+Toutefois, si vous étiez âgé d'au moins 65 ans, mais de moins de 70 ans, vous pouvez choisir de cesser de verser des
+cotisations au RPC.
+Revenu d'emploi
+Si vous aviez un revenu d'emploi pour 2025 et que vous avez choisi en 2025 de cesser de verser des cotisations au RPC ou
+que vous avez révoqué, en 2025, un choix fait au cours d'une année précédente, vous devriez déjà avoir rempli et envoyé le
+formulaire CPT30, Choix de cesser de verser des cotisations au Régime de pensions du Canada ou révocation d'un choix
+antérieur, à l'Agence du revenu du Canada (ARC) et à votre ou vos employeurs.
+Revenu d'un travail indépendant seulement
+Si vous aviez seulement un revenu d'un travail indépendant pour 2025 et que vous choisissez en 2025 de cesser de verser
+des cotisations au RPC sur vos gains d'un travail indépendant, inscrivez le mois de 2025 où vous décidez de débuter ce
+choix à la ligne 50372 ci-dessous. La date ne peut pas être plus tôt que le mois où vous atteignez l'âge de 65 ans et
+recevez une pension de retraite du RPC ou du RRQ. Par exemple, si vous atteignez l'âge de 65 ans en juin, vous pouvez
+choisir n'importe quel mois entre juin et décembre. Si vous choisissez le mois de juin, inscrivez « 06 » à la ligne 50372.
+Si, en 2025, vous révoquez un choix fait au cours d'une année précédente pour les cotisations sur les gains d'un travail
+indépendant, inscrivez le mois de 2025 où vous décidez de révoquer ce choix à la ligne 50374 ci-dessous. Votre choix
+demeure valide jusqu'à ce que vous le révoquiez ou que vous atteigniez l'âge de 70 ans. Si vous commencez à recevoir un
+revenu d'emploi (autre qu'un revenu d'emploi gagné au Québec) au cours d'une année future, vous devrez remplir le
+formulaire CPT30 cette année-là pour que votre choix demeure valide.
+Revenu d'emploi et d'un travail indépendant
+Si vous aviez à la fois un revenu d'emploi et un revenu d'un travail indépendant en 2025 et que vous vouliez choisir de
+cesser de cotiser au RPC en 2025 ou de révoquer, en 2025, un choix fait au cours d'une année précédente, vous devriez
+avoir rempli le formulaire CPT30 en 2025. Un choix fait en utilisant le formulaire CPT30 s'applique à tous les gains ouvrant
+droit à pension, y compris les gains d'un travail indépendant, à partir du premier jour du mois suivant la date où vous avez
+remis ce formulaire à votre employeur.
+Si vous avez rempli et envoyé le formulaire CPT30 lorsque vous êtes devenu employé en 2025, mais que votre intention
+était de choisir en 2025 de cesser de cotiser au RPC ou de révoquer un choix fait au cours d'une année précédente sur
+votre revenu d'un travail indépendant avant que vous ne deveniez employé, inscrivez à la ligne 50372 le mois où vous
+voulez cesser de verser des cotisations au RPC.
+Si vous voulez révoquer en 2025 un choix fait au cours d'une année précédente, inscrivez à la ligne 50374 le mois où vous
+voulez recommencer à cotiser au RPC.
+Si vous n'avez pas rempli ni envoyé le formulaire CPT30 pour 2025 lorsque vous êtes devenu employé, vous ne pouvez
+pas choisir de cesser de cotiser au RPC ni de révoquer un choix fait au cours d'une année précédente sur vos gains d'un
+travail indépendant pour 2025 dans cette annexe.
+Choix ou révocation
+Si vous avez gagné des revenus d'un travail indépendant en 2025, un choix ou une révocation d'un choix qui débute
+en 2025 doit être fait au plus tard le 15 juin 2027 pour être valide.
+50372
+Je fais le choix de cesser de verser des cotisations au RPC sur mes gains d'un travail
+indépendant dès le premier jour du mois inscrit à la ligne 50372. Mois
+50374
+Je veux révoquer un choix fait au cours d'une année précédente pour cesser de cotiser au RPC
+sur mes gains d'un travail indépendant et recommencer à cotiser au RPC le premier jour du mois
+inscrit à la ligne 50374. Mois
+5000-S8 F (25) Page 2 de 11
+
+Protégé B une fois rempli
+Partie 2 – Nombre de mois à utiliser pour votre calcul des cotisations au RPC
+Inscrivez « 12 » à la ligne A ci-dessous sauf si l'une des conditions suivantes s'applique :
+a) Vous avez atteint l'âge de 18 ans en 2025. Inscrivez à la ligne A le nombre de mois dans l'année qui suit le mois où vous
+avez eu 18 ans.
+b) Vous receviez une prestation d'invalidité du RPC ou du RRQ pendant toute l'année 2025. Inscrivez « 0 » à la ligne A.
+Si vous avez commencé à recevoir ou cessé de recevoir une prestation d'invalidité du RPC ou du RRQ en 2025, inscrivez
+à la ligne A le nombre de mois pendant lesquels vous ne l'avez pas reçue.
+c) Vous étiez âgé de 65 à 70 ans en 2025 et receviez une pension de retraite du RPC ou du RRQ, et vous avez choisi de
+cesser de verser des cotisations au RPC en 2025. Inscrivez à la ligne A le nombre de mois dans l'année jusqu'au mois et
+incluant le mois où vous avez fait ce choix. Si vous avez gagné un revenu d'un travail indépendant en 2025 et que vous
+avez inscrit un mois à la ligne 50372 de la partie 1, inscrivez à la ligne A le nombre de mois dans l'année avant le mois
+que vous avez inscrit à la ligne 50372.
+d) Vous étiez âgé de 65 à 70 ans en 2025 et receviez une pension de retraite du RPC ou du RRQ, et vous avez choisi de cesser
+de verser des cotisations au RPC dans une année précédente sans avoir révoqué ce choix. Inscrivez « 0 » à la ligne A.
+e) Vous étiez âgé de 65 à 70 ans en 2025 et receviez une pension de retraite du RPC ou du RRQ, vous avez choisi de
+cesser de verser des cotisations au RPC au cours d'une année précédente et vous avez révoqué ce choix en 2025.
+Inscrivez à la ligne A le nombre de mois dans l'année suivant le mois où vous avez révoqué ce choix. Si vous avez gagné
+un revenu d'un travail indépendant en 2025 et que vous avez inscrit un mois à la ligne 50374 de la partie 1, inscrivez à
+la ligne A le nombre de mois dans l'année suivant le mois et incluant le mois que vous avez inscrit à la ligne 50374.
+f) Vous avez atteint l'âge de 70 ans en 2025 et vous n'avez pas choisi de cesser de verser des cotisations au RPC.
+Inscrivez à la ligne A le nombre de mois dans l'année jusqu'au mois et incluant le mois où vous avez eu 70 ans.
+g) Vous étiez âgé de 70 ans ou plus pendant toute l'année 2025. Inscrivez « 0 » à la ligne A.
+h) Le particulier est décédé en 2025. Inscrivez à la ligne A le nombre de mois dans l'année jusqu'au mois et incluant le mois
+du décès du particulier.
+Si plus d'une condition ci-dessus s'applique à vous, calculez le nombre de mois en fonction des conditions combinées et
+inscrivez le résultat à la ligne A.
+AInscrivez le nombre de mois pendant lesquels le RPC s'est appliqué en 2025.
+Nombre
+de mois
+Maximum des gains
+ouvrant droit à pension
+Montant maximal soumis
+aux deuxièmes cotisations
+supplémentaires
+Maximum
+supplémentaire des gains
+ouvrant droit à pension
+Exemption de base
+maximale
+1 5 941,67 $ 825,00 $ 6 766,67 $ 291,67 $
+2 11 883,33 $ 1 650,00 $ 13 533,33 $ 583,33 $
+3 17 825,00 $ 2 475,00 $ 20 300,00 $ 875,00 $
+4 23 766,67 $ 3 300,00 $ 27 066,67 $ 1 166,67 $
+5 29 708,33 $ 4 125,00 $ 33 833,33 $ 1 458,33 $
+6 35 650,00 $ 4 950,00 $ 40 600,00 $ 1 750,00 $
+7 41 591,67 $ 5 775,00 $ 47 366,67 $ 2 041,67 $
+8 47 533,33 $ 6 600,00 $ 54 133,33 $ 2 333,33 $
+9 53 475,00 $ 7 425,00 $ 60 900,00 $ 2 625,00 $
+10 59 416,67 $ 8 250,00 $ 67 666,67 $ 2 916,67 $
+11 65 358,33 $ 9 075,00 $ 74 433,33 $ 3 208,33 $
+12 71 300,00 $ 9 900,00 $ 81 200,00 $ 3 500,00 $
+Calcul au prorata mensuel pour 2025
+Remarque : Si vous avez commencé à recevoir des prestations de retraite du RPC en 2025, votre montant de l'exemption
+de base pourrait être calculé au prorata par l'ARC.
+Inscrivez les montants correspondants du tableau de calcul au prorata mensuel ci-dessus en utilisant le nombre de mois
+de la ligne A.
+BVotre maximum des gains ouvrant droit à pension pour 2025 (maximum 71 300 $)
+C
+Votre montant maximal soumis aux deuxièmes cotisations supplémentaires
+pour 2025 (maximum 9 900 $)
+DVotre maximum supplémentaire des gains ouvrant droit à pension pour 2025 (maximum 81 200 $)
+EVotre exemption de base maximale pour 2025 (maximum 3 500 $)
+5000-S8 F (25) Page 3 de 11
+
+Protégé B une fois rempli
+Partie 3 – Cotisations et paiement en trop pour le revenu d'emploi
+50339 1
+Total des gains ouvrant droit à pension du RPC de la case 26 de tous vos feuillets T4
+(si la case 26 est vide, inscrivez le montant de la case 14) (maximum 81 200 $ par feuillet)
+2Inscrivez le montant le moins élevé : ligne D de la partie 2 ou ligne 1.Ż
+3Montant de la ligne B de la partie 2 –
+4
+Gains soumis aux deuxièmes cotisations supplémentaires :
+Ligne 2 moins ligne 3 (si négatif, inscrivez « 0 ») =Ż –
+5Ligne 2 moins ligne 4 (si négatif, inscrivez « 0 ») =
+6Montant de la ligne E de la partie 2 –
+7
+Gains soumis aux cotisations de base et aux premières cotisations supplémentaires :
+Ligne 5 moins ligne 6 (si négatif, inscrivez « 0 ») (maximum 67 800 $) =
+50340 8
+Total des cotisations de base et des premières cotisations supplémentaires réelles sur les gains
+ouvrant droit à pension du RPC de la case 16 de tous vos feuillets T4 •
+9
+Cotisations de base réelles sur les gains ouvrant droit à pension du RPC :
+montant de la ligne 8 × 83,1933 % = –
+10
+Premières cotisations supplémentaires réelles sur les gains ouvrant droit à pension du RPC :
+Ligne 8 moins ligne 9 =
+11
+Cotisations de base requises sur les gains ouvrant droit à pension du RPC :
+montant de la ligne 7 × 4,95 % = (maximum 3 356,10 $)
+12
+Premières cotisations supplémentaires requises sur les gains ouvrant droit à pension du RPC :
+montant de la ligne 7 × 1 % = (maximum 678,00 $) +
+13
+Cotisations de base et premières cotisations supplémentaires requises sur les gains ouvrant droit
+à pension : ligne 11 plus ligne 12 =
+14Montant de la ligne 9
+15Montant de la ligne 11 –
+16Ligne 14 moins ligne 15 (si négatif, indiquez entre parenthèses) =
+17Montant de la ligne 10
+18Montant de la ligne 12 –
+19Ligne 17 moins ligne 18 (si négatif, indiquez entre parenthèses) =
+Ż +
+20Ligne 16 plus ligne 19 (si négatif, indiquez entre parenthèses) =
+50341 21
+Total des deuxièmes cotisations supplémentaires réelles sur les gains
+ouvrant droit à pension du RPC de la case 16A de tous vos feuillets T4 •
+22
+Deuxièmes cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RPC :
+montant de la ligne 4 × 4 % = (maximum 396,00 $) –
+23Ligne 21 moins ligne 22 (si négatif, indiquez entre parenthèses) =
+Ż +
+24Ligne 20 plus ligne 23 (si négatif, indiquez entre parenthèses) =
+5000-S8 F (25) Page 4 de 11
+
+Protégé B une fois rempli
+Partie 3 – Cotisations et paiement en trop pour le revenu d'emploi (suite)
+Si vous êtes un travailleur indépendant ou si vous choisissez de verser des cotisations supplémentaires au RPC sur d'autres
+gains, continuez à la partie 5. Si, après avoir rempli la partie 5, vous obtenez un résultat de « 0 » en calculant les montants
+des lignes 30 et 42 de la partie 5, suivez les instructions ci-dessous.
+Crédit d'impôt, déduction et paiement en trop pour les cotisations au RPC pour les revenus d'emploi
+Si vos gains soumis aux cotisations proviennent seulement de revenu d'emploi et que le montant de la ligne 24 est :
+• positif, remplissez la partie 3a ci-dessous;
+• « 0 », remplissez la partie 3b ci-dessous;
+• négatif, vous pourriez être en mesure de verser des cotisations supplémentaires au RPC (consultez le formulaire CPT20,
+Choix de verser des cotisations au Régime de pensions du Canada). Si vous choisissez de verser des cotisations
+supplémentaires, continuez à la partie 5. Sinon, remplissez la partie 3b ci-dessous.
+Partie 3a – Montant de la ligne 24 est positif
+25
+Cotisations de base au RPC pour les revenus d'emploi :
+Inscrivez le montant de la ligne 15. Inscrivez ce montant (en dollars et en cents) à la ligne 30800
+de votre déclaration et à la ligne 58240 de votre formulaire 428.
+26Montant de la ligne 18
+27Montant de la ligne 22 (s'il y en a) +
+28
+Déduction pour les cotisations bonifiées au RPC sur un revenu d'emploi :
+Ligne 26 plus ligne 27
+Inscrivez ce montant (en dollars et en cents) à la ligne 22215 de votre déclaration. =
+29
+Paiement en trop au RPC :
+Inscrivez le montant de la ligne 24.
+Inscrivez ce montant (en dollars et en cents) à la ligne 44800 de votre déclaration.
+Partie 3b – Montant de la ligne 24 est « 0 » ou négatif
+30
+Si le montant de la ligne 16 est positif ou « 0 », inscrivez le montant de la ligne 15 à la ligne 30
+et à la ligne 36, et continuez à la ligne 37. Sinon, inscrivez le montant de la ligne 14 et continuez
+à la ligne 31.
+Si le montant de la ligne 16 est négatif :
+31Inscrivez le montant de la ligne 16 comme montant positif.
+32
+Si le montant de la ligne 16 est négatif et celui de la ligne 19 est
+positif, inscrivez le montant le moins élevé : ligne 19 ou ligne 31.
+Sinon, inscrivez « 0 ». –Ż +
+33Ligne 31 moins ligne 32 =
+34Ligne 30 plus ligne 32 =
+35
+Si le montant de la ligne 23 et celui de la ligne 33 sont tous deux positifs, inscrivez le montant
+le moins élevé. Sinon, inscrivez « 0 ». +
+36
+Cotisations de base au RPC pour les revenus d'emploi :
+Ligne 34 plus ligne 35. Inscrivez ce montant (en dollars et en cents) à la ligne 30800 de votre
+déclaration et à la ligne 58240 de votre formulaire 428. =
+5000-S8 F (25) Page 5 de 11
+
+Protégé B une fois rempli
+Partie 3 – Cotisations et paiement en trop pour le revenu d'emploi (suite)
+37
+Si le montant de la ligne 19 est positif ou « 0 », inscrivez le montant de la ligne 18 à la ligne 37
+et à la ligne 43, et continuez à la ligne 44. Sinon, inscrivez le montant de la ligne 17 et continuez
+à la ligne 38.
+Si le montant de la ligne 19 est négatif :
+38Inscrivez le montant de la ligne 19 comme montant positif.
+39
+Si le montant de la ligne 16 est positif, inscrivez le montant le moins
+élevé : ligne 16 ou ligne 38. Sinon, inscrivez « 0 ». –Ż +
+40Ligne 38 moins ligne 39 =
+41Ligne 37 plus ligne 39 =
+42
+Si le montant de la ligne 23 et celui de la ligne 40 sont tous deux positifs, inscrivez le montant
+le moins élevé : ligne 40 ou le résultat de la ligne 23 moins ligne 35. Sinon, inscrivez « 0 ». +
+43Ligne 41 plus ligne 42 =
+44
+Si le montant de la ligne 23 est positif ou « 0 », inscrivez le montant de
+la ligne 22 à la ligne 44 et à la ligne 47, et continuez à la ligne 48.
+Sinon, inscrivez le montant de la ligne 21 et continuez à la ligne 45.
+Si le montant de la ligne 23 est négatif :
+45
+Inscrivez le montant de la ligne 23 comme
+montant positif.
+46
+Si le montant de la ligne 20 est positif, inscrivez le montant le
+moins élevé : ligne 20 ou ligne 45. Sinon, inscrivez « 0 ». +
+47Ligne 44 plus ligne 46 =
+Ż +
+48
+Déduction pour les cotisations bonifiées au RPC sur un revenu d'emploi :
+Ligne 43 plus ligne 47
+Inscrivez ce montant (en dollars et en cents) à la ligne 22215 de votre déclaration. =
+Partie 4 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains seulement
+(aucun revenu d'emploi)
+1
+Gains nets d'un travail indépendant ouvrant droit à pension : (1)
+montant de la ligne 12200 de votre déclaration plus ligne 27 de votre déclaration
+50373 2
+Gains d'emploi ne figurant pas dans un feuillet T4 et pour lesquels vous choisissez de faire
+des cotisations supplémentaires au RPC (remplissez le formulaire CPT20) +
+3
+Gains ouvrant droit à pension du RPC :
+Ligne 1 plus ligne 2 (si négatif, inscrivez « 0 ») =
+4Inscrivez le montant le moins élevé : ligne D de la partie 2 ou ligne 3.Ż
+5Montant de la ligne B de la partie 2 –
+6
+Gains soumis aux deuxièmes cotisations supplémentaires :
+Ligne 4 moins ligne 5 (si négatif, inscrivez « 0 ») =Ż –
+7Ligne 4 moins ligne 6 (si négatif, inscrivez « 0 ») =
+8Montant de la ligne E de la partie 2 –
+9
+Gains soumis aux cotisations de base et aux premières cotisations supplémentaires :
+Ligne 7 moins ligne 8 (si négatif, inscrivez « 0 ») (maximum 67 800 $) =
+(1) Selon le cas, les gains d'un travail indépendant devraient être calculés au prorata selon le nombre de mois (de la ligne A
+de la partie 2) pendant lesquels les conditions a) à g) se sont appliquées. Les gains d'un travail indépendant ne sont pas
+calculés au prorata pour la condition h).
+5000-S8 F (25) Page 6 de 11
+
+Protégé B une fois rempli
+Partie 4 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains seulement
+(aucun revenu d'emploi) (suite)
+Crédit d'impôt, cotisations à payer et déduction pour les cotisations au RPC pour le revenu d'un travail
+indépendant et pour d'autres gains
+10
+Cotisations de base requises sur les gains ouvrant droit à pension du RPC :
+montant de la ligne 9 × 9,9 % = (maximum 6 712,20 $)
+11
+Premières cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RPC :
+montant de la ligne 9 × 2 % = (maximum 1 356,00 $)
+12
+Deuxièmes cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RPC :
+montant de la ligne 6 × 8 % = (maximum 792,00 $) +
+13Ligne 11 plus ligne 12 =
+Ż +
+14
+Cotisations au RPC à payer pour le revenu d'un travail indépendant et pour d'autres gains :
+Ligne 10 plus ligne 13
+Inscrivez ce montant (en dollars et en cents) à la ligne 42100 de votre déclaration. =
+15
+Cotisations de base au RPC pour le revenu d'un travail indépendant et pour d'autres gains :
+Inscrivez le résultat du calcul suivant (en dollars et en cents) à la ligne 31000 de votre déclaration :
+montant de la ligne 10 × 50 % =
+16Montant de la ligne 13 +
+17
+Déduction pour cotisations au RPC pour le revenu d'un travail indépendant et pour
+d'autres gains : ligne 15 plus ligne 16
+Inscrivez ce montant (en dollars et en cents) à la ligne 22200 de votre déclaration. =
+Partie 5 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi
+1
+Gains nets d'un travail indépendant ouvrant droit à pension : (2)
+montant de la ligne 12200 de votre déclaration plus ligne 27 de votre déclaration
+50373 2
+Gains d'emploi ne figurant pas dans un feuillet T4 pour lesquels vous choisissez de faire
+des cotisations supplémentaires au RPC (remplissez le formulaire CPT20) +
+50399 3
+Gains d'emploi figurant dans un feuillet T4 pour lesquels vous choisissez de faire des cotisations
+supplémentaires au RPC (remplissez le formulaire CPT20) +
+4Additionnez les lignes 1 à 3. =
+5
+Total des cotisations de base et des premières cotisations supplémentaires réelles de la ligne 8
+de la partie 3
+6Inscrivez le montant de la ligne 20 de la partie 3 si positif. Sinon, inscrivez « 0 ». –
+7Ligne 5 moins ligne 6 =
+Si le montant de la ligne 20 de la partie 3 est négatif et celui de la ligne 23 de la partie 3 est positif,
+remplissez les lignes 8 et 9. Sinon, inscrivez « 0 » à la ligne 9 et continuez à la ligne 10.
+8Inscrivez le montant de la ligne 20 de la partie 3 comme montant positif.
+9Inscrivez le montant le moins élevé : ligne 23 de la partie 3 ou ligne 8. +
+10Ligne 7 plus ligne 9 =
+(2) Selon le cas, les gains d'un travail indépendant devraient être calculés au prorata selon le nombre de mois (de la ligne A
+de la partie 2) pendant lesquels les conditions a) à g) se sont appliquées. Les gains d'un travail indépendant ne sont pas
+calculés au prorata pour la condition h).
+5000-S8 F (24) Page 7 de 11
+
+Protégé B une fois rempli
+Partie 5 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi (suite)
+11Total des deuxièmes cotisations supplémentaires réelles de la ligne 21 de la partie 3
+12Inscrivez le montant de la ligne 23 de la partie 3 si positif. Sinon, inscrivez « 0 ». –
+13Ligne 11 moins ligne 12 =
+Si le montant de la ligne 20 de la partie 3 est positif et celui de la ligne 23 de la partie 3 est négatif,
+remplissez les lignes 14 et 15. Sinon, inscrivez « 0 » à la ligne 15 et continuez à la ligne 16.
+14Inscrivez le montant de la ligne 23 de la partie 3 comme montant positif.
+15Inscrivez le montant le moins élevé : ligne 20 de la partie 3 ou ligne 14. +
+16Ligne 13 plus ligne 15 =
+17Montant de la ligne B de la partie 2
+18Montant de la ligne E de la partie 2 –
+19Ligne 17 moins ligne 18 (si négatif, inscrivez « 0 ») (maximum 67 800 $) =
+20Montant de la ligne 10 × 16,80672 = –
+21Ligne 19 moins ligne 20 (si négatif, inscrivez « 0 ») =
+22Inscrivez le montant le moins élevé : ligne 4 ou ligne 21.
+Si le montant de la ligne 1 de la partie 3 est moins élevé que celui de la ligne 18,
+remplissez les lignes 23 à 29. Sinon, inscrivez « 0 » à la ligne 29 et continuez à la ligne 30.
+23Montant de la ligne 18
+24Montant de la ligne 1 de la partie 3 –
+25
+Ligne 23 moins ligne 24
+(si négatif, inscrivez « 0 » aux lignes 25 et 29, et continuez à la ligne 30) =
+26Montant de la ligne 4
+27Montant de la ligne 19 –
+28Ligne 26 moins ligne 27 (si négatif, inscrivez « 0 ») =
+Ż –
+29Ligne 25 moins ligne 28 (si négatif, inscrivez « 0 ») =
+Ż –
+30
+Revenu d'un travail indépendant et autres gains soumis aux cotisations de base et aux premières
+cotisations supplémentaires : ligne 22 moins ligne 29 (si négatif, inscrivez « 0 ») =
+31Montant de la ligne 4
+32Montant de la ligne 2 de la partie 3 +
+33Ligne 31 plus ligne 32 =
+Si le montant de la ligne 33 est plus élevé que celui de la ligne 17, remplissez les lignes 34 à 42.
+Sinon, inscrivez « 0 » à la ligne 42 et continuez à la ligne 43.
+34Montant de la ligne C de la partie 2
+35Montant de la ligne 16 ÷ 4 % = –
+36Ligne 34 moins ligne 35 =
+37Montant de la ligne 4
+38Montant de la ligne 25 (s'il y en a) –
+39Ligne 37 moins ligne 38 =
+40Montant de la ligne 30 –
+41Ligne 39 moins ligne 40 =
+5000-S8 F (25) Page 8 de 11
+
+Protégé B une fois rempli
+Partie 5 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi (suite)
+42
+Revenu d'un travail indépendant et autres gains soumis aux deuxièmes cotisations supplémentaires :
+Inscrivez le montant le moins élevé : ligne 36 ou ligne 41.
+Remarque : Si les montants des lignes 30 et 42 ci-dessus sont tous deux « 0 », retournez à la partie 3 (page 5) et suivez
+les instructions pour calculer votre demande de crédit d'impôt, de déduction et de paiement en trop pour les
+cotisations sur votre revenu d'emploi.
+Crédit d'impôt, déduction et paiement en trop pour les cotisations au RPC pour les revenus d'emploi,
+le revenu d'un travail indépendant et d'autres gains
+43
+Cotisations de base requises sur les gains ouvrant droit à pension du RPC :
+montant de la ligne 30 × 9,9 % = (maximum 6 712,20 $)
+44
+Premières cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RPC :
+montant de la ligne 30 × 2 % = (maximum 1 356,00 $)
+45
+Deuxièmes cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RPC :
+montant de la ligne 42 × 8 % = (maximum 792,00 $) +
+46Ligne 44 plus ligne 45 =
+Ż +
+47Ligne 43 plus ligne 46 =
+48Montant de la ligne 24 de la partie 3 (si positif) × 2 = –
+49
+Cotisations au RPC à payer pour le revenu d'un travail indépendant et pour d'autres gains :
+Ligne 47 moins ligne 48. Si positif, inscrivez le montant (en dollars et en cents) à la ligne 42100
+de votre déclaration et continuez à la ligne 51. Si négatif, indiquez-le entre parenthèses et
+continuez à la ligne 50. =
+50
+Paiement en trop au RPC :
+Inscrivez le résultat du calcul suivant (en dollars et en cents) à la ligne 44800 de votre déclaration :
+montant de la ligne 49 inscrit comme montant positif × 50 % =
+51
+Si le montant de la ligne 16 de la partie 3 est positif ou « 0 », inscrivez le montant de la ligne 11
+de la partie 3 à la ligne 51 et à la ligne 57, et continuez à la ligne 58. Sinon, inscrivez le montant
+de la ligne 9 de la partie 3 et continuez à la ligne 52.
+Si le montant de la ligne 16 de la partie 3 est négatif :
+52Inscrivez le montant de la ligne 16 de la partie 3 comme montant positif.
+53
+Si le montant de la ligne 16 de la partie 3 est négatif et celui de la
+ligne 19 de la partie 3 est positif, inscrivez le montant le moins élevé :
+ligne 19 de la partie 3 ou ligne 52. Sinon, inscrivez « 0 ». –Ż +
+54Ligne 52 moins ligne 53 =
+55Ligne 51 plus ligne 53 =
+56
+Si le montant de la ligne 23 de la partie 3 et celui de la ligne 54 sont tous deux positifs,
+inscrivez le montant le moins élevé. Sinon, inscrivez « 0 ». +
+57
+Cotisations de base au RPC pour les revenus d'emploi :
+Ligne 55 plus ligne 56
+Inscrivez ce montant (en dollars et en cents) à la ligne 30800 de votre déclaration. =
+5000-S8 F (25) Page 9 de 11
+
+Protégé B une fois rempli
+Partie 5 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi (suite)
+58
+Si le montant de la ligne 19 de la partie 3 est positif ou « 0 », inscrivez le montant de la ligne 12
+de la partie 3 à la ligne 58 et à la ligne 64, et continuez à la ligne 65. Sinon, inscrivez le montant
+de la ligne 10 de la partie 3 et continuez à la ligne 59.
+Si le montant de la ligne 19 de la partie 3 est négatif :
+59Inscrivez le montant de la ligne 19 de la partie 3 comme montant positif.
+60
+Si le montant de la ligne 16 de la partie 3 est positif, inscrivez le
+montant le moins élevé : ligne 16 de la partie 3 ou ligne 59.
+Sinon, inscrivez « 0 ». –Ż +
+61Ligne 59 moins ligne 60 =
+62Ligne 58 plus ligne 60 =
+63
+Si le montant de la ligne 23 de la partie 3 et celui de la ligne 61 sont tous deux positifs,
+inscrivez le montant le moins élevé : ligne 61 ou le résultat de la ligne 23 de la partie 3 moins
+ligne 56. Sinon, inscrivez « 0 ». +
+64Ligne 62 plus ligne 63 =
+65
+Si le montant de la ligne 23 de la partie 3 est positif ou « 0 », inscrivez
+le montant de la ligne 22 de la partie 3 à la ligne 65 et à la ligne 68,
+et continuez à la ligne 69. Sinon, inscrivez le montant de la ligne 21 de
+la partie 3 et continuez à la ligne 66.
+Si le montant de la ligne 23 de la partie 3 est négatif :
+66
+Inscrivez le montant de la ligne 23 de la partie 3
+comme montant positif.
+67
+Si le montant de la ligne 20 de la partie 3 est positif, inscrivez le
+montant le moins élevé : ligne 20 de la partie 3 ou ligne 66.
+Sinon, inscrivez « 0 ». +
+68Ligne 65 plus ligne 67 =
+Ż +
+69
+Déduction pour cotisations bonifiées au RPC sur le revenu d'emploi :
+Ligne 64 plus ligne 68
+Inscrivez ce montant (en dollars et en cents) à la ligne 22215 de votre déclaration. =
+70
+Cotisations de base au RPC pour le revenu d'un travail indépendant et pour d'autres gains :
+Inscrivez le résultat du calcul suivant (en dollars et en cents) à la ligne 31000 de votre déclaration :
+montant de la ligne 43 × 50 % =
+71Montant de la ligne 44 × 50 % = +
+72Ligne 70 plus ligne 71 =
+73Inscrivez le montant de la ligne 24 de la partie 3 si positif. Sinon, inscrivez « 0 ». –
+74Ligne 72 moins ligne 73 (si négatif, indiquez entre parenthèses) =
+75A
+Inscrivez le montant le moins élevé :
+ligne 72 ou ligne 73. × 83,1933 % =
+76Montant de la ligne 75 –
+77Montant A moins ligne 76 =
+5000-S8 F (25) Page 10 de 11
+
+Protégé B une fois rempli
+Partie 5 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi (suite)
+78Montant de la ligne 70
+79Montant de la ligne 75 –
+80Ligne 78 moins ligne 79 =
+Ż
+81Montant de la ligne 71Ż +
+82Montant de la ligne 77 –
+83Ligne 81 moins ligne 82 =
+Ż +
+84Montant de la ligne 45 × 50 % = +
+85Montant de la ligne 84
+86
+Si le montant de la ligne 74 est négatif, inscrivez-le comme un montant positif.
+Si le montant de la ligne 74 est positif ou « 0 », inscrivez le montant de la
+ligne 85 à la ligne 87 et continuez à la ligne 88. –
+87Ligne 85 moins ligne 86 (si négatif, inscrivez « 0 ») =
+Ż +
+88
+Déduction pour cotisations bonifiées au RPC pour le revenu d'un travail indépendant
+et pour d'autres gains : Additionnez les lignes 80, 81, 83, 84 et 87.
+Inscrivez ce montant (en dollars et en cents) à la ligne 22200 de votre déclaration. =
+Consultez l'avis de confidentialité dans votre déclaration.
+5000-S8 F (25) Page 11 de 11

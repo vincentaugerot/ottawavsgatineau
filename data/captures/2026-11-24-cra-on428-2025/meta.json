@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-on428-2025",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25f.pdf",
+  "capturedAt": "2026-11-24T12:00:16.473Z",
+  "httpStatus": 200,
+  "title": "Impôt de l'Ontario",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 4,
+  "fileSha256": "197572ae8eb7488392d1ba7b72c0d5051e66ba298e3b8e6c54dcad4c15e22047",
+  "textSha256": "8d578931c24bc48f79aa74e56d3c510c1b91eb525fdeaaed664259dd4d5f7d8f",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

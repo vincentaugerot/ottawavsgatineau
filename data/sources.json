@@ -116,6 +116,51 @@
       "authority": "A",
       "authorityJustification": "Page Québec.ca du gouvernement du Québec, section « Assurance parentale » destinée aux employeurs, qui publie le revenu maximal assurable du régime pour chaque année, ajusté selon le taux fixé par la CNESST ; elle remplace le site du RQAP, auquel renvoie le communiqué du Conseil de gestion de l’assurance parentale.",
       "language": "fr"
+    },
+    {
+      "id": "cra-t1-ontario-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Déclaration de revenus et de prestations T1 2025 (5006-R), pour les résidents de l’Ontario",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu des particuliers ; la version de 2025, la plus récente publiée, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-8-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe 8, Cotisations et paiement en trop au Régime de pensions du Canada, T1-2025 (5000-S8)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu des particuliers et les cotisations au Régime de pensions du Canada ; la version de 2025, la plus récente publiée, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-feuille-travail-federale-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Feuille de travail fédérale 2025 (5000-D1)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu des particuliers ; la version de 2025, la plus récente publiée, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-on428-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Formulaire ON428, Impôt de l’Ontario, 2025 (5006-C)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario sur le revenu des particuliers pour le compte de la province ; la version de 2025, la plus récente publiée, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-on428-a-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe ON428-A, Crédit d’impôt pour les personnes et les familles à faible revenu (CIPFR), 2025 (5006-A)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-a/5006-a-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario sur le revenu des particuliers pour le compte de la province ; la version de 2025, la plus récente publiée, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
     }
   ]
 }

@@ -1,0 +1,511 @@
+{
+  "id": "ottawa-single-30000",
+  "year": 2026,
+  "side": "ottawa",
+  "household": {
+    "description": "Résident d'Ottawa, moins de 65 ans, seul (célibataire au 31 décembre, vit seul), sans enfant, locataire, un seul revenu d'emploi de 30 000,00 $ d'un employeur de l'Ontario pour toute l'année, aucune autre déduction ni aucun autre crédit.",
+    "adults": [
+      {
+        "age": "under-65",
+        "employmentIncome": 30000.00,
+        "workplace": "ottawa"
+      }
+    ],
+    "children": [],
+    "livesAlone": true,
+    "housing": "tenant"
+  },
+  "worksheet": "docs/reference-cases/2026/ottawa-single-30000.md",
+  "forms": [
+    {
+      "id": "t1",
+      "source": "cra-t1-ontario-2025",
+      "capture": "2026-11-24-cra-t1-ontario-2025"
+    },
+    {
+      "id": "t1-schedule-8",
+      "source": "cra-t1-annexe-8-2025",
+      "capture": "2026-11-24-cra-t1-annexe-8-2025"
+    },
+    {
+      "id": "t1-federal-worksheet",
+      "source": "cra-t1-feuille-travail-federale-2025",
+      "capture": "2026-11-24-cra-t1-feuille-travail-federale-2025"
+    },
+    {
+      "id": "on428",
+      "source": "cra-on428-2025",
+      "capture": "2026-11-24-cra-on428-2025"
+    },
+    {
+      "id": "on428-a",
+      "source": "cra-on428-a-2025",
+      "capture": "2026-11-24-cra-on428-a-2025"
+    }
+  ],
+  "lines": [
+    {
+      "id": "cpp.contributory-earnings",
+      "amount": 26500.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 7",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.maximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.basicExemption"
+        }
+      ]
+    },
+    {
+      "id": "cpp.second-contributory-earnings",
+      "amount": 0.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 4",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.additionalMaximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.maximumPensionableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "cpp.base",
+      "amount": 1311.75,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 11",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.baseRate"
+        }
+      ]
+    },
+    {
+      "id": "cpp.first-enhancement",
+      "amount": 265.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 12",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.firstEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "cpp.second-enhancement",
+      "amount": 0.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 22",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.secondEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "ei.insurable-earnings",
+      "amount": 30000.00,
+      "form": "t1",
+      "formLine": "31200 (case 24 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "ei.premium",
+      "amount": 489.00,
+      "form": "t1",
+      "formLine": "31200 (case 18 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.employeeRate"
+        }
+      ]
+    },
+    {
+      "id": "federal.employment-income",
+      "amount": 30000.00,
+      "form": "t1",
+      "formLine": "10100",
+      "data": []
+    },
+    {
+      "id": "federal.cpp-enhanced-deduction",
+      "amount": 265.00,
+      "form": "t1",
+      "formLine": "22215",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.deductionRate"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.secondEnhancementDeductedShare"
+        }
+      ]
+    },
+    {
+      "id": "federal.net-income",
+      "amount": 29735.00,
+      "form": "t1",
+      "formLine": "23600",
+      "data": []
+    },
+    {
+      "id": "federal.taxable-income",
+      "amount": 29735.00,
+      "form": "t1",
+      "formLine": "26000",
+      "data": []
+    },
+    {
+      "id": "federal.tax-on-taxable-income",
+      "amount": 4162.90,
+      "form": "t1",
+      "formLine": "étape 5, partie A, ligne 76 (puis 40400)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "federal.basic-personal-amount",
+      "amount": 16452.00,
+      "form": "t1",
+      "formLine": "30000",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "federal.cpp-base-amount",
+      "amount": 1311.75,
+      "form": "t1",
+      "formLine": "30800",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "federal.ei-premium-amount",
+      "amount": 489.00,
+      "form": "t1",
+      "formLine": "31200",
+      "data": []
+    },
+    {
+      "id": "federal.canada-employment-amount",
+      "amount": 1501.00,
+      "form": "t1",
+      "formLine": "31260",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.canadaEmploymentAmount"
+        }
+      ]
+    },
+    {
+      "id": "federal.credit-amounts",
+      "amount": 19753.75,
+      "form": "t1",
+      "formLine": "33500",
+      "data": []
+    },
+    {
+      "id": "federal.non-refundable-credits",
+      "amount": 2765.53,
+      "form": "t1",
+      "formLine": "33800 (puis 35000)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "federal.basic-tax",
+      "amount": 1397.37,
+      "form": "t1",
+      "formLine": "42900",
+      "data": []
+    },
+    {
+      "id": "federal.net-tax",
+      "amount": 1397.37,
+      "form": "t1",
+      "formLine": "42000",
+      "data": []
+    },
+    {
+      "id": "ontario.tax-on-taxable-income",
+      "amount": 1501.62,
+      "form": "on428",
+      "formLine": "partie A, ligne 8 (puis 51)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "ontario.basic-personal-amount",
+      "amount": 12989.00,
+      "form": "on428",
+      "formLine": "58040 (ligne 9)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.basicPersonalAmount"
+        }
+      ]
+    },
+    {
+      "id": "ontario.cpp-base-amount",
+      "amount": 1311.75,
+      "form": "on428",
+      "formLine": "58240 (ligne 19)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.ei-premium-amount",
+      "amount": 489.00,
+      "form": "on428",
+      "formLine": "58300 (ligne 21)",
+      "data": []
+    },
+    {
+      "id": "ontario.credit-amounts",
+      "amount": 14789.75,
+      "form": "on428",
+      "formLine": "58800 (ligne 44)",
+      "data": []
+    },
+    {
+      "id": "ontario.non-refundable-credits",
+      "amount": 746.88,
+      "form": "on428",
+      "formLine": "58840 (ligne 46), puis 61500 (ligne 50)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.basic-tax",
+      "amount": 754.74,
+      "form": "on428",
+      "formLine": "partie C, ligne 53 (puis 61, 62 et 65)",
+      "data": []
+    },
+    {
+      "id": "ontario.surtax",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, lignes 66 à 68",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].rate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.tax-before-reduction",
+      "amount": 754.74,
+      "form": "on428",
+      "formLine": "partie C, ligne 69 (puis 71 et 73)",
+      "data": []
+    },
+    {
+      "id": "ontario.tax-reduction",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, lignes 74 à 80",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.taxReduction.basicAmount"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.taxReduction.multiplier"
+        }
+      ]
+    },
+    {
+      "id": "ontario.tax-after-reduction",
+      "amount": 754.74,
+      "form": "on428",
+      "formLine": "partie C, ligne 81 (puis 83 et 84)",
+      "data": []
+    },
+    {
+      "id": "ontario.lift.maximum",
+      "amount": 875.00,
+      "form": "on428-a",
+      "formLine": "ligne 5 (puis 14)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.maximum"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.employmentIncomeRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.lift.adjusted-net-income",
+      "amount": 29735.00,
+      "form": "on428-a",
+      "formLine": "ligne 13 (puis 15)",
+      "data": []
+    },
+    {
+      "id": "ontario.lift.reduction",
+      "amount": 0.00,
+      "form": "on428-a",
+      "formLine": "partie A, ligne 19",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.individualThreshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.lift.credit",
+      "amount": 875.00,
+      "form": "on428-a",
+      "formLine": "partie A, ligne 20 (puis ON428, 62140, ligne 85)",
+      "data": []
+    },
+    {
+      "id": "ontario.tax-after-lift",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 86 (puis 88)",
+      "data": []
+    },
+    {
+      "id": "ontario.health-premium",
+      "amount": 300.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 89 et sa grille",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[0].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[0].maximum"
+        }
+      ]
+    },
+    {
+      "id": "ontario.tax",
+      "amount": 300.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 90 (puis T1, 42800)",
+      "data": []
+    },
+    {
+      "id": "total.contributions",
+      "amount": 2065.75,
+      "data": []
+    },
+    {
+      "id": "total.income-tax",
+      "amount": 1697.37,
+      "form": "t1",
+      "formLine": "43500",
+      "data": []
+    },
+    {
+      "id": "total.taxes-and-contributions",
+      "amount": 3763.12,
+      "data": []
+    }
+  ],
+  "oracles": [],
+  "verification": {
+    "status": "captured",
+    "by": "agent",
+    "on": "2026-11-24"
+  }
+}

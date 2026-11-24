@@ -1,0 +1,501 @@
+T1-2025
+Feuille de travail fédérale
+Utilisez cette feuille de travail pour calculer les montants que vous devez inscrire dans votre déclaration.
+Conservez ce document dans vos dossiers. Ne le joignez pas à votre déclaration.
+Lignes 12000 et 12010 – Montant imposable des dividendes de sociétés canadiennes imposables
+Des règles spéciales s'appliquent aux revenus qui se rapportent à des biens (y compris des actions) prêtés ou transférés entre
+certains membres d'une famille. Pour en savoir plus sur les prêts et transferts de biens, allez à canada.ca/ligne-12000.
+Vous pourriez demander un crédit d'impôt pour dividendes pour les dividendes de sociétés canadiennes imposables que vous
+avez reçus. Lisez la ligne 40425 de cette feuille de travail.
+Montant imposable des dividendes (autres que déterminés)
+1Case 32 de tous les feuillets T3
+2Case 25 de tous les feuillets T4PS +
+3Case 11 de tous les feuillets T5 +
+4Case 130 de tous les feuillets T5013 +
+5Additionnez les lignes 1 à 4. Inscrivez ce montant à la ligne 12010 de votre déclaration. =
+Montant imposable des dividendes (déterminés et autres que déterminés)
+6Cases 32 et 50 de tous les feuillets T3
+7Cases 25 et 31 de tous les feuillets T4PS +
+8Cases 11 et 25 de tous les feuillets T5 +
+9Cases 130 et 133 de tous les feuillets T5013 +
+10Additionnez les lignes 6 à 9. Inscrivez ce montant à la ligne 12000 de votre déclaration. =
+Montant imposable des dividendes si vous n'avez pas reçu de feuillet de renseignements
+11Montant réel reçu de dividendes déterminés
+12Taux applicable ×
+13Ligne 11 multipliée par le pourcentage de la ligne 12 =
+Ż
+14Montant réel reçu de dividendes autres que des dividendes déterminés
+15Taux applicable ×
+16
+Ligne 14 multipliée par le pourcentage de la ligne 15
+Incluez ce montant à la ligne 12010 de votre déclaration. =Ż +
+17Ligne 13 plus ligne 16. Incluez ce montant à la ligne 12000 de votre déclaration. =
+Ligne 12100 – Intérêts et autres revenus de placements
+Pour en savoir plus, allez à canada.ca/ligne-12100.
+1Case 25 de tous les feuillets T3
+2Cases 13, 14, 15 et 30 de tous les feuillets T5 +
+3Cases 128, 135 et 146 de tous les feuillets T5013 +
+4Montants qui vous ont été crédités et que vous n'avez pas reçus (comme des intérêts réinvestis) +
+5
+Intérêts reçus en 2025 sur tout remboursement d'impôt, comme indiqué sur votre avis de cotisation
+ou de nouvelle cotisation +
+6Revenus de sources étrangères, incluant les dividendes de sources étrangères, en dollars canadiens +
+7
+Intérêts ou revenus gagnés, ne figurant dans aucun feuillet de renseignements, qui proviennent de
+comptes bancaires, dépôts à terme, certificats de placement garanti (CPG) et autres placements
+semblables ainsi que de bons du Trésor ou de polices d'assurance-vie +
+8Redevances non incluses à la ligne 10400 ou à la ligne 13500 de votre déclaration +
+9Additionnez les lignes 1 à 8. =
+10
+Intérêts et autres revenus de placement, inclus à la ligne 9, que vous avez reçus et déclarés dans
+les années précédentes –
+11Ligne 9 moins ligne 10. Inscrivez ce montant à la ligne 12100 de votre déclaration. =
+5000-D1 F (25) (This form is available in English.) Page 1 de 9
+138 %
+115 %
+
+Ligne 22100 – Frais financiers, frais d'intérêt et autres frais
+Pour en savoir plus, allez à canada.ca/ligne-22100.
+1Total des frais financiers
+2Total des frais d'intérêt +
+3Total des autres frais +
+4Additionnez les lignes 1 à 3. Inscrivez ce montant à la ligne 22100 de votre déclaration. =
+Ligne 23500 – Remboursement des prestations de programmes sociaux
+Remplissez la grille de calcul ci-dessous si une ou les deux conditions suivantes s'appliquent :
+• Vous avez inscrit un montant à la ligne 11900 de votre déclaration et le montant de la ligne 23400 est plus élevé que 82 125 $.
+• Vous avez inscrit un montant à la ligne 11300 ou à la ligne 14600 de votre déclaration et le montant de la ligne 23400 est
+plus élevé que 93 454 $.
+1Pension de la sécurité de la vieillesse (PSV) de la ligne 11300 de votre déclaration
+2Versement net des suppléments fédéraux de la ligne 14600 de votre déclaration +
+3Ligne 1 plus ligne 2 =
+4Paiement en trop de la PSV recouvré (case 20 de votre feuillet T4A(OAS)) –
+5Ligne 3 moins ligne 4 (si négatif, inscrivez « 0 ») =
+6Revenu net avant rajustements de la ligne 23400 de votre déclaration
+7
+Remboursement de prestations d'AE de la ligne 4 du tableau de remboursement
+de votre feuillet T4E, s'il y en a
+8
+Prestation universelle pour la garde d'enfants (PUGE) de la ligne 11700
+de votre déclaration +
+9
+Revenus d'un régime enregistré d'épargne-invalidité (REEI) de la ligne 12500
+de votre déclaration +
+10Additionnez les lignes 7 à 9. =
+Ż –
+11Ligne 6 moins ligne 10 =
+12Remboursement de la PUGE de la ligne 21300 de votre déclaration
+13
+Remboursement des revenus d'un REEI
+(inclus dans le montant de la ligne 23200 de votre déclaration) +
+14Ligne 12 plus ligne 13 =
+Ż +
+15Revenu net rajustéLigne 11 plus ligne 14 =
+16Montant de base de PSV –
+17Ligne 15 moins ligne 16 (si négatif, inscrivez « 0 ») =
+18Montant de la ligne 17 × 15 % =
+19Inscrivez le montant le moins élevé : ligne 5 ou ligne 18.
+20Montant de la ligne 7, s'il y en a +
+21
+Ligne 19 plus ligne 20
+Inscrivez ce montant à la ligne 23500 et à la ligne 42200 de votre déclaration. =
+5000-D1 F (25) Page 2 de 9
+93 454,00
+
+Ligne 25000 – Déductions pour autres paiements
+Faites le calcul suivant si vous avez déclaré un versement net des suppléments fédéraux à la ligne 14600 de votre déclaration.
+1Montant de la ligne 23400 de votre déclaration (si négatif, inscrivez « 0 »)
+2Montant de la ligne 11700 de votre déclaration
+3Montant de la ligne 12500 de votre déclaration +
+4Ligne 2 plus ligne 3 =
+Ż –
+5Ligne 1 moins ligne 4 =
+6Montant de la ligne 21300 de votre déclaration
+7
+Remboursement des revenus d'un REEI
+(inclus dans le montant de la ligne 23200 de votre déclaration) +
+8Ligne 6 plus ligne 7 =
+Ż +
+9Ligne 5 plus ligne 8 =
+Si le montant de la ligne 9 est plus élevé que 93 454 $, allez à canada.ca/ligne-25000 pour connaître le montant que vous
+pouvez déduire. Autrement, inscrivez le montant de la ligne 14700 de votre déclaration à la ligne 25000 de votre déclaration.
+Ligne 30000 – Montant personnel de base
+Si le montant de la ligne 23600 de votre déclaration est de :
+• 177 882 $ ou moins, inscrivez 16 129 $ à la ligne 30000 de votre déclaration;
+• 253 414 $ ou plus, inscrivez 14 538 $ à la ligne 30000 de votre déclaration.
+Sinon, faites le calcul ci-dessous.
+1Montant de base
+2Montant du supplément
+3Montant de la ligne 23600 de votre déclaration
+4Seuil de revenu –
+5Ligne 3 moins ligne 4 =
+6÷
+7Ligne 5 divisée par ligne 6 =
+8×
+9Ligne 7 multipliée par ligne 8 =
+Ż –
+10Ligne 2 moins ligne 9 (si négatif, inscrivez « 0 ») =
+Ż +
+11
+Ligne 1 plus ligne 10
+Inscrivez ce montant à la ligne 30000 de votre déclaration. (maximum 16 129 $) =
+5000-D1 F (25) Page 3 de 9
+14 538,00
+1 591,00
+177 882,00
+75 532,00
+1 591,00
+
+Ligne 30100 – Montant en raison de l'âge
+Si le montant de la ligne 23600 de votre déclaration est de :
+• 45 522 $ ou moins, inscrivez 9 028 $ à la ligne 30100 de votre déclaration;
+• 105 709 $ ou plus, inscrivez « 0 » à la ligne 30100 de votre déclaration.
+Sinon, faites le calcul ci-dessous.
+1Montant maximal
+2Montant de la ligne 23600 de votre déclaration
+3Seuil de revenu –
+4Ligne 2 moins ligne 3 (si négatif, inscrivez « 0 ») =
+5Taux applicable ×
+6Ligne 4 multipliée par le pourcentage de la ligne 5 =
+Ż –
+7
+Ligne 1 moins ligne 6 (si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 30100 de votre déclaration. =
+Ligne 31285 – Dépenses pour l'accessibilité domiciliaire
+Remplissez ce tableau pour calculer vos dépenses admissibles pour l'accessibilité domiciliaire. Pour en savoir plus, allez
+à canada.ca/ligne-31285.
+Date de
+la facture ou
+du contrat
+Fournisseur ou entrepreneur
+Nom
+Numéro de
+la TPS/TVH
+(s'il y en a)
+Description
+Montant payé
+(toutes taxes
+comprises)
++
++
++
++
+1Total des dépenses admissibles =
+2Inscrivez le montant le moins élevé : ligne 1 ou 20 000 $.
+3
+Inscrivez le montant demandé à la ligne 31285 de la déclaration des autres particuliers déterminés
+et particuliers admissibles qui habitent dans le même logement admissible. –
+4
+Dépenses pour
+l'accessibilité domiciliaire
+Ligne 2 moins ligne 3
+Inscrivez ce montant à la ligne 31285 de votre déclaration. =
+5000-D1 F (25) Page 4 de 9
+9 028,00
+45 522,00
+15 %
+
+Ligne 31400 – Montant pour revenu de pension
+Faites le calcul ci-dessous si vous avez déclaré des revenus de pension, des revenus de pension de retraite ou des revenus
+de rente admissibles à la ligne 11500, à la ligne 11600 ou à la ligne 12900 de votre déclaration.
+1Montant de la ligne 11500 de votre déclaration
+2
+Revenus de pensions étrangères inclus dans le montant de la ligne 11500 de
+votre déclaration et déduits à la ligne 25600 de votre déclaration
+3
+Revenus d'un compte de retraite individuel (IRA) des États-Unis inclus dans
+le montant de la ligne 11500 de votre déclaration +
+4
+Montants d'un FERR ou d'un RPAC inclus dans le montant de la ligne 11500
+de votre déclaration et transférés dans un REER, un FERR, un RPAC ou une rente +
+5Additionnez les lignes 2 à 4. =
+Ż –
+6Ligne 1 moins ligne 5 =
+7
+Paiements de rente de la ligne 12900 de votre déclaration (case 16 de tous vos feuillets T4RSP)
+seulement si vous aviez 65 ans ou plus le 31 décembre 2025 ou si vous avez reçu les paiements
+en raison du décès de votre époux ou conjoint de fait +
+8Ligne 6 plus ligne 7 =
+Inscrivez à la ligne 31400 de votre déclaration le montant le moins élevé : ligne 8 ou 2 000 $. Toutefois, si vous choisissez
+de fractionner votre revenu de pension admissible avec votre époux ou conjoint de fait, remplissez plutôt le
+formulaire T1032, Choix conjoint visant le fractionnement du revenu de pension, pour calculer le montant à inscrire à la
+ligne 31400 de votre déclaration.
+Ligne 31600 – Montant pour personnes handicapées pour soi-même
+Vous pourriez avoir le droit de demander le montant pour personnes handicapées si l'ARC a approuvé votre
+formulaire T2201, Certificat pour le crédit d'impôt pour personnes handicapées, qui a été attesté par un professionnel de la santé.
+Pour être admissible, vous deviez avoir une déficience grave et prolongée des fonctions physiques ou mentales en 2025.
+Si vous étiez admissible au crédit d'impôt pour personnes handicapées en 2024 et que vous répondez toujours aux exigences
+d'admissibilité en 2025, vous pouvez demander ce montant sans envoyer un nouveau formulaire T2201 à l'ARC. Toutefois, vous
+devez en envoyer un nouveau à l'ARC si la période d'approbation précédente s'est terminée avant 2025 ou si l'ARC vous le demande.
+Pour en savoir plus, consultez le guide RC4064, Renseignements relatifs aux personnes handicapées, ou allez
+à canada.ca/deductions-credits-personnes-handicapees.
+Si vous êtes admissible au montant pour personnes handicapées et que, au 31 décembre 2025, vous aviez :
+• 18 ans ou plus, inscrivez 10 138 $ à la ligne 31600 de votre déclaration;
+• moins de 18 ans, faites le calcul ci-dessous.
+1Montant de base
+2Supplément maximal
+3
+Total des frais de garde d'enfants et de préposé aux soins
+pour vous que vous ou une autre personne avez demandé
+4Seuil pour frais de garde d'enfants et de préposé aux soins –
+5Ligne 3 moins ligne 4 (si négatif, inscrivez « 0 ») =
+Ż –
+6Ligne 2 moins ligne 5 (si négatif, inscrivez « 0 ») =
+Ż +
+7
+Ligne 1 plus ligne 6
+Inscrivez ce montant à la ligne 31600 de votre déclaration. (maximum 16 052 $) =
+5000-D1 F (25) Page 5 de 9
+10 138,00
+5 914,00
+3 464,00
+
+Ligne 31800 – Montant pour personnes handicapées transféré d'une personne à charge
+Vous pourriez avoir le droit de demander la totalité ou une partie du montant pour personnes handicapées (autre que votre époux ou
+conjoint de fait) de la ligne 31600 de la déclaration d'une personne à votre charge si toutes les conditions suivantes sont remplies :
+• Un professionnel de la santé a attesté que la personne à votre charge avait une déficience grave et prolongée des fonctions
+physiques ou mentales en 2025 au moyen du formulaire T2201, Certificat pour le crédit d'impôt pour personnes handicapées.
+• L'ARC a approuvé le formulaire T2201 pour votre personne à charge.
+• La personne à votre charge a résidé au Canada à un moment donné en 2025.
+• Vous deviez subvenir, de façon régulière et constante, à tous les besoins fondamentaux de la personne à votre charge ou à
+certains de ceux-ci comme l'alimentation, le logement et l'habillement.
+• L'une des conditions suivantes doit être remplie :
+– Vous avez demandé un montant à la ligne 30400 de votre déclaration pour cette personne à charge ou vous auriez pu le
+demander si vous n'aviez pas d'époux ou conjoint de fait et que la personne à charge n'avait pas de revenu (lisez les
+conditions à la ligne 30400 de l'annexe 5).
+– La personne à charge était l'un de vos parents, grand-parents, enfants, petit-enfants, frères, sœurs, tantes, oncles, nièces ou
+neveux (ou ceux de votre époux ou conjoint de fait) et vous avez demandé un montant à la ligne 30450 de votre déclaration pour
+cette personne à charge ou vous auriez pu le demander si elle n'avait aucun revenu et qu'elle avait eu 18 ans ou plus en 2025.
+Si la personne à votre charge était admissible au crédit d'impôt pour personnes handicapées en 2024 et qu'elle remplissait
+toujours les conditions exigées en 2025, vous n'avez pas besoin d'envoyer à l'ARC un nouveau formulaire T2201 pour
+demander ce montant. Toutefois, vous devez envoyer un nouveau formulaire T2201 à l'ARC si la période d'approbation
+précédente s'est terminée avant 2025 ou si l'ARC vous le demande.
+Remarques : Vous ne pouvez pas demander la partie inutilisée du montant pour personnes handicapées si l'époux ou conjoint
+de fait de la personne handicapée demande déjà le montant pour personnes handicapées ou tout autre crédit
+d'impôt non remboursable (autre que les frais médicaux) pour la personne handicapée.
+Si vous partagez la partie inutilisée de ce montant avec une autre personne, le montant total demandé pour cette
+personne à charge ne peut pas être plus élevé que le maximum admissible pour cette personne à charge.
+Si vous ou quelqu'un d'autre avez payé pour un préposé ou pour des soins dans un établissement pour cette personne
+à charge, des règles spéciales peuvent s'appliquer. Pour en savoir plus, consultez le guide RC4065, Frais médicaux.
+Pour en savoir plus sur les montants que vous pouvez demander, consultez le guide RC4064, Renseignements relatifs aux
+personnes handicapées, ou allez à canada.ca/deductions-credits-personnes-handicapees.
+Inscrivez le total des montants admissibles demandés pour toutes les personnes à charge qui ont droit au crédit d'impôt
+pour personnes handicapées à la ligne 31800 de votre déclaration.
+Faites le calcul suivant pour chaque personne à charge qui est admissible au crédit d'impôt pour personnes handicapées en 2025.
+Si vous avez plus d'une personne à charge, utilisez une feuille séparée.
+1Montant de base
+Si la personne à charge avait moins de 18 ans au 31 décembre 2025, remplissez les lignes 2 à 13.
+Si la personne à charge avait 18 ans ou plus, remplissez les lignes 7 à 13.
+2Supplément maximal
+3
+Total des frais de garde d'enfants et de préposé aux
+soins pour votre personne à charge que vous ou une
+autre personne avez demandé
+4Seuil pour frais de garde d'enfants et de préposé aux soins –
+5Ligne 3 moins ligne 4 (si négatif, inscrivez « 0 ») =
+Ż –
+6Ligne 2 moins ligne 5 (si négatif, inscrivez « 0 ») =
+7
+Si la personne à charge avait moins de 18 ans au 31 décembre 2025, inscrivez le montant de la
+ligne 6. Si la personne à charge avait 18 ans ou plus, inscrivez « 0 ». +
+8Ligne 1 plus ligne 7 (maximum 16 052 $) =
+9
+Pour les provinces et territoires autres que le Québec : montant de la ligne 98 de la déclaration
+de votre personne à charge
+Pour le Québec : montant de la ligne 102 de la déclaration de votre personne à charge +
+10Ligne 8 plus ligne 9 =
+11Revenu imposable de la personne à charge de la ligne 26000 de sa déclaration –
+12Ligne 10 moins ligne 11 (si négatif, inscrivez « 0 ») =
+13
+Montant admissible pour
+cette personne à charge
+Inscrivez le montant le moins élevé :
+ligne 8 ou ligne 12.
+5000-D1 F (25) Page 6 de 9
+10 138,00
+5 914,00
+3 464,00
+
+Ligne 33199 – Montant admissible des frais médicaux pour d'autres personnes à charge
+Vous pouvez demander la partie des frais médicaux admissibles que vous ou votre époux ou conjoint de fait avez payés pour
+chacune des personnes à votre charge suivantes :
+• vos enfants âgés de 18 ans ou plus en 2025 ou vos petits-enfants (ou ceux de votre époux ou conjoint de fait);
+• vos parents, grands-parents, frères, sœurs, oncles, tantes, neveux ou nièces (ou ceux de votre époux ou conjoint de fait)
+qui résidaient au Canada à un moment de l'année.
+Pour obtenir des exemples de frais que vous pouvez demander, allez à canada.ca/ligne-33199. Les frais que vous demandez à
+la ligne 33199 de votre déclaration doivent être payés dans la même période de 12 mois utilisée pour calculer les frais
+médicaux admissibles que vous avez demandés à la ligne 33099 de votre déclaration.
+Pour en savoir plus, consultez le guide RC4065, Frais médicaux.
+Remplissez une colonne pour chaque personne à charge. Si vous avez plus de trois personnes à charge, utilisez une feuille séparée.
+Personne à charge 1
+Frais médicaux pour une autre personne à charge
+Pour les provinces et territoires autres que
+le Québec : montant de la ligne 109 de la déclaration
+de la personne à charge
+Pour le Québec : montant de la ligne 113 de
+la déclaration de la personne à charge –
+Ligne 1 moins ligne 2 (si négatif, inscrivez « 0 ») =
+Personne à charge 2
+–
+=
+Personne à charge 3
+–
+=
+1
+2
+3
+4
+Additionnez les montants de la ligne 3 des colonnes 1, 2 et 3 (et des autres, s'il y en a).
+Inscrivez ce montant à la ligne 33199 de votre déclaration.
+Ligne 34990 – Crédit d'impôt compensatoire
+Faites le calcul suivant pour établir votre crédit d'impôt compensatoire.
+1Montant de la ligne 33800 de votre déclaration
+2Montant de la ligne 22 de votre annexe 9 +
+3Ligne 1 plus ligne 2 =
+4–
+5Ligne 3 moins ligne 4 (si négatif, inscrivez « 0 ») =
+6Taux applicable ×
+7
+Ligne 5 multipliée par le pourcentage de la ligne 6
+Inscrivez ce montant à la ligne 34990 de votre déclaration. =
+5000-D1 F (25) Page 7 de 9
+8 319,38
+3,45%
+
+Ligne 40425 – Crédit d'impôt fédéral pour dividendes
+Faites le calcul suivant si vous avez déclaré des dividendes de sociétés canadiennes imposables à la ligne 12000 de
+votre déclaration.
+Remarque : Les dividendes de sociétés étrangères ne donnent pas droit à ce crédit.
+Calcul du crédit d'impôt fédéral pour dividendes figurant dans vos feuillets de renseignements
+1Cases 39 et 51 de tous les feuillets T3
+2Cases 26 et 32 de tous les feuillets T4PS +
+3Cases 12 et 26 de tous les feuillets T5 +
+4Cases 131 et 134 de tous les feuillets T5013 +
+5Additionnez les lignes 1 à 4. = Ź
+Si vous n'avez pas reçu de feuillet de renseignements pour certains des dividendes reçus,
+continuez à la ligne A. Sinon, inscrivez le montant de la ligne 5 à la ligne 40425 de votre déclaration.
+Calcul du crédit d'impôt fédéral pour dividendes si vous n'avez pas reçu de feuillet
+de renseignements
+A
+Montant de la ligne 12000
+de votre déclaration (1)
+6B
+Montant de la ligne 12010
+de votre déclaration (1) – × 9,0301 % =
+7CMontant A moins montant B = × 15,0198 % = +
+8Ligne 6 plus ligne 7 = Ź +
+9
+Ligne 5 plus ligne 8
+Inscrivez ce montant à la ligne 40425 de votre déclaration. =
+(1) Inscrivez seulement le montant des dividendes qui ne figurait pas dans un feuillet de renseignements.
+Ligne 41000 – Crédit d'impôt pour contributions politiques fédérales
+Vous pouvez demander un crédit pour le montant des contributions que vous ou votre époux ou conjoint de fait avez versées
+durant l'année à un parti fédéral enregistré, une association enregistrée ou un candidat à une élection fédérale.
+Si vous avez reçu un avantage pour avoir fait une contribution ou que vous vous attendez à recevoir un tel avantage, le
+montant admissible que vous pouvez demander correspond à la juste valeur marchande de votre contribution qui est plus
+élevée que tout avantage. Un avantage est généralement la valeur d'un bien, d'un service, d'une compensation, d'un usage ou
+de tout autre bénéfice.
+Si le total de vos contributions politiques fédérales de la ligne 40900 de votre déclaration est de 1 275 $ ou plus, inscrivez 650 $
+à la ligne 41000 de votre déclaration. Sinon, utilisez le montant de la ligne 40900 de votre déclaration pour déterminer
+la colonne à remplir.
+La ligne 40900 est
+de moins de 400 $
+Total de vos contributions politiques fédérales de
+la ligne 40900 de votre déclaration
+–
+Ligne 1 moins ligne 2 (si négatif, inscrivez « 0 ») =
+×
+Ligne 3 multipliée par le pourcentage de la ligne 4 =
++
+Ligne 5 plus ligne 6
+Inscrivez ce montant à la ligne 41000 de votre déclaration. =
+La ligne 40900 est
+plus de 400 $ mais
+pas plus que 750 $
+–
+=
+×
+=
++
+=
+La ligne 40900 est
+plus que 750 $
+–
+=
+×
+=
++
+=
+1
+2
+3
+4
+5
+6
+7
+5000-D1 F (25) Page 8 de 9
+0,00
+75 %
+0,00
+400,00
+50 %
+300,00
+750,00
+33,33 %
+475,00
+
+Ligne 45200 – Supplément remboursable pour frais médicaux
+Vous pourriez avoir droit à ce supplément si vous remplissez toutes les conditions suivantes :
+• Vous avez inscrit un montant à la ligne 21500 ou à la ligne 33200 de votre déclaration.
+• Vous étiez résident du Canada tout au long de 2025.
+• Vous aviez 18 ans ou plus à la fin de 2025.
+• Votre revenu familial net rajusté est de moins de 63 374 $.
+De plus, le total des deux montants suivants doit être de 4 390 $ ou plus :
+• votre revenu d'emploi des lignes 10100 et 10400 de votre déclaration (sauf les montants reçus d'un régime d'assurance salaire) moins les
+montants des lignes 20700, 21200, 22900 et 23100 de votre déclaration (si le résultat est négatif, considérez-le comme étant égal à « 0 »);
+• votre revenu net d'un travail indépendant (sans les pertes) des lignes 13500, 13700, 13900, 14100 et 14300 de votre déclaration.
+Remarque : Si vous avez déclaré des revenus provenant de plus d'une entreprise à une ligne particulière liée aux revenus
+d'un travail indépendant (13500, 13700, 13900, 14100 et 14300) et que vous déclarez un gain pour une entreprise
+et une perte pour une autre, n'utilisez que les montants des gains pour déterminer si vous remplissez l'exigence
+de revenu (indiquée ci-dessus) pour avoir droit à ce crédit. Si vous déclarez une perte provenant d'une seule
+entreprise à l'une de ces lignes, n'incluez pas cette perte.
+Vous pouvez demander ce supplément pour les mêmes frais médicaux que ceux que vous avez demandés aux lignes 21500
+et 33200 de votre déclaration.
+Si vous étiez séparé en raison de la rupture de votre union pendant une période de 90 jours ou plus, qui comprend
+le 31 décembre 2025, n'incluez pas le revenu de votre époux ou conjoint de fait dans le calcul de ce supplément.
+Si votre époux ou conjoint de fait est décédé le 31 décembre 2025 ou avant, n'incluez pas son revenu lorsque vous calculez
+ce supplément.
+Colonne 1
+Vous Colonne 2
+Votre époux ou
+conjoint de fait
+1
+Revenu net selon la ligne 23600 de la déclaration (ou le montant que vous
+auriez inscrit si les instructions à la ligne 23600 avaient été « si négatif,
+indiquez le montant entre parenthèses »)
+2
+Total du remboursement de la prestation universelle pour la garde d'enfants
+(PUGE) (ligne 21300 de la déclaration) et du remboursement d'un régime
+enregistré d'épargne-invalidité (REEI) (inclus dans le montant de la ligne 23200
+de la déclaration) + +
+3Ligne 1 plus ligne 2 = =
+4
+Total du revenu de la PUGE (ligne 11700 de la déclaration) et du REEI
+(ligne 12500 de la déclaration) – –
+5Ligne 3 moins ligne 4 (si négatif, inscrivez « 0 ») = =
+6Revenu familial net rajustéAdditionnez les montants de la ligne 5 des colonnes 1 et 2.
+7Seuil de revenu –
+8Ligne 6 moins ligne 7 (si négatif, inscrivez « 0 ») =
+9Montant de la ligne 21500 de votre déclaration
+10Montant de la ligne 33200 de votre déclaration +
+11Ligne 9 plus ligne 10 =
+12Taux applicable ×
+13Ligne 11 multipliée par le pourcentage de la ligne 12 =
+14Inscrivez le montant le moins élevé : ligne 13 ou 1 504 $.
+15Montant de la ligne 8 × = –
+16
+Ligne 14 moins ligne 15 (si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 45200 de votre déclaration. =
+5000-D1 F (25) Page 9 de 9
+33 294,00
+25 %
+5 %

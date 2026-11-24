@@ -143,3 +143,11 @@ Template for an entry:
 - Workaround tried: `SourceDto`, one source with its `CitationDto` list, `InterpretationDto` and `VerificationDto`, all in `GetSources.cs`. No rule checks the name.
 - Verdict: improvement suggestion: name the element of a list in the singular (`GetSources` returns `IReadOnlyList<SourceDto>`), and say in the skill where nested DTOs go and how they are named.
 - Status: open.
+
+## 2026-11-24: HS018, a test of data that follows no slice placed in the module folder that reads the data
+
+- Task: roadmap 1.9, the reference cases of 2026 for a single person in Ottawa (`data/reference-cases/`, `docs/reference-cases/`) and `ReferenceCasesTests`, which checks their shape without any calculation.
+- What happened: nothing blocked. The test belongs to no slice and to no code of `src/` yet: the cases are the expected values of the future module `Taxation` and of the slice `Comparison/CompareHouseholds`, which do not exist. HS018 accepts a test folder only for a module or a slice that exists (`Features/<Module>/` or `Features/<Module>/<Slice>/`), so the test went to `tests/OttawaVsGatineau.Tests/Features/Sources/`, next to `ReferenceDataTests`, because it resolves the data paths and the sources of each case through `ReferenceCatalog`, the public contract of `Sources`. A folder `tests/OttawaVsGatineau.Tests/Features/Taxation/` created before its module would fail HS018 ("test folder ... has no slice"), and a folder at the root of the test project (`ReferenceCases/`) is outside what HS018 and `AGENTS.md` describe ("at the same path as the code they test"), without a rule that says whether it is allowed.
+- Workaround tried: none needed; the place is recorded in the result of roadmap 1.9. When `Taxation` exists, its tests read the cases themselves; the shape check can stay in `Sources`.
+- Verdict: documentation gap. The sheet of HS018 and `AGENTS.md` could say where a test of repository data or documents goes (fixtures, reference files, a check of the documentation) when it mirrors no code, for example a `tests/<Project>.Tests/Data/` folder that HS018 ignores on purpose.
+- Status: open.

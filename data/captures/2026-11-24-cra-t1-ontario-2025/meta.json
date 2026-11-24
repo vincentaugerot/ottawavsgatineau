@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-t1-ontario-2025",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25f.pdf",
+  "capturedAt": "2026-11-24T12:00:30.603Z",
+  "httpStatus": 200,
+  "title": "Déclaration de revenus et de prestations",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 8,
+  "fileSha256": "aa86921b752f912f061a4a4b4992ebc193281f478f9717fab3a14fa8a0a68a8a",
+  "textSha256": "27eccfc76721971b5a1eaaf0112fd3ca8e08fdf10ffd8bfa33d2f86efc9eef9b",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

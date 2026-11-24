@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-t1-feuille-travail-federale-2025",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25f.pdf",
+  "capturedAt": "2026-11-24T12:00:36.758Z",
+  "httpStatus": 200,
+  "title": "Feuille de travail fédérale",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 9,
+  "fileSha256": "4496e602db0b0aa3989eaa846ccb1a65ad4eea2d8aea09ab3d7ac75e95d884a4",
+  "textSha256": "86bdec0af86d09aeed658dcbac5b6626099c0e9ef659efde748eb2864fddadc4",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

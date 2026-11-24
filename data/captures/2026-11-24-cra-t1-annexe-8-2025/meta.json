@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-t1-annexe-8-2025",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-25f.pdf",
+  "capturedAt": "2026-11-24T12:02:10.173Z",
+  "httpStatus": 200,
+  "title": "Cotisations et paiement en trop au Régime de pensions du Canada",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 11,
+  "fileSha256": "2b6df836dd4f4886d3e703db345978f897de699e65154e1936924039ed4bfb4f",
+  "textSha256": "01d6dfb289320e68f322e118f2ee3b5a584a9c3ff1a9283dc9376320ce98cc21",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

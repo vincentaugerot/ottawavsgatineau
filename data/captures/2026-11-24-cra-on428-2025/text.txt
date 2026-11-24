@@ -1,0 +1,284 @@
+Formulaire ON428
+2025
+Protégé B une fois rempli
+Impôt de l'Ontario
+Pour en savoir plus sur ce formulaire, allez à canada.ca/info-impot-on.
+Partie A – Impôt de l'Ontario sur le revenu imposable
+1Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.
+Utilisez le montant de la ligne 1 pour remplir la colonne appropriée ci-dessous.
+La ligne 1 est de
+52 886 $ ou moins
+Montant de la ligne 1
+–Ligne 2 moins ligne 3
+(ne peut pas être négatif) =
+×Ligne 4 multipliée par le
+pourcentage de la ligne 5 =
++
+Impôt de l'Ontario sur
+le revenu imposable
+Ligne 6 plus ligne 7
+=
+La ligne 1 est plus de
+52 886 $ mais pas
+plus que 105 775 $
+–
+=
+×
+=
++
+=
+La ligne 1 est plus de
+105 775 $ mais pas
+plus que 150 000 $
+–
+=
+×
+=
++
+=
+La ligne 1 est plus de
+150 000 $ mais pas
+plus que 220 000 $
+–
+=
+×
+=
++
+=
+La ligne 1 est
+plus de 220 000 $
+–
+=
+×
+=
++
+=
+2
+3
+4
+5
+6
+7
+8
+Inscrivez le montant de la ligne 8 à la ligne 51 et continuez à la ligne 9.
+Partie B – Crédits d'impôt non remboursables de l'Ontario 56050Usage interne
+58040 9Montant personnel de base Inscrivez 12 747 $
+58080 10
+Montant en raison de l'âge (si vous êtes né en 1960 ou avant)
+(utilisez la feuille de travail ON428) (maximum 6 223 $) +
+Montant pour époux ou conjoint de fait :
+11Montant de base
+12
+Revenu net de votre époux ou conjoint de fait
+selon la ligne 23600 de sa déclaration –
+58120 13Ligne 11 moins ligne 12 (si négatif, inscrivez « 0 ») (maximum 10 823 $) =
+Ż +
+Montant pour une personne à charge admissible :
+14Montant de base
+15
+Revenu net de votre personne à charge admissible
+selon la ligne 23600 de sa déclaration –
+58160 16Ligne 14 moins ligne 15 (si négatif, inscrivez « 0 ») (maximum 10 823 $) =
+Ż +
+58185 17Montant pour aidants naturels de l'Ontario (utilisez la feuille de travail ON428) +
+18Additionnez les lignes 9, 10, 13, 16 et 17. =
+Cotisations au RPC ou au RRQ :
+58240 19Montant de la ligne 30800 de votre déclaration •
+58280 20Montant de la ligne 31000 de votre déclaration + •
+Cotisations à l'assurance-emploi :
+58300 21Montant de la ligne 31200 de votre déclaration + •
+58305 22Montant de la ligne 31217 de votre déclaration + •
+58330 23Frais d'adoption +
+24Additionnez les lignes 19 à 23. =
+Ż +
+25Ligne 18 plus ligne 24 =
+5006-C F (25) (This form is available in English.) Page 1 de 4
+0,00
+5,05 %
+0,00
+52 886,00
+9,15 %
+2 670,74
+105 775,00
+11,16 %
+7 510,09
+150 000,00
+12,16 %
+12 445,60
+220 000,00
+13,16 %
+20 957,60
+11 905,00
+11 905,00
+
+Protégé B une fois rempli
+Partie B – Crédits d'impôt non remboursables de l'Ontario (suite)
+26Montant de la ligne 25 de la page précédente
+58360 27Montant pour revenu de pension (maximum 1 762 $) +
+28Ligne 26 plus ligne 27 =
+58440 29
+Montant pour personnes handicapées pour soi-même
+(inscrivez 10 298 $ ou, si vous aviez moins de 18 ans, utilisez la feuille de travail ON428) +
+58480 30
+Montant pour personnes handicapées transféré d'une personne à charge
+(utilisez la feuille de travail ON428) +
+31Additionnez les lignes 28 à 30. =
+58520 32Intérêts payés sur vos prêts étudiants (montant de la ligne 31900 de votre déclaration) +
+58560 33Vos frais de scolarité et montant relatif aux études inutilisés (joignez l'annexe ON(S11)) +
+58640 34Montants transférés de votre époux ou conjoint de fait (joignez l'annexe ON(S2)) +
+35Additionnez les lignes 31 à 34. =
+Frais médicaux :
+58689 36
+Lisez la ligne 58689 à canada.ca/info-impot-on pour les montants
+maximaux admissibles pour les frais de préposé aux soins, l'adaptation
+d'une fourgonnette et les frais de déménagement.
+37Montant de la ligne 23600 de votre déclaration
+38Taux applicable ×
+39Ligne 37 multipliée par le pourcentage de la ligne 38 =
+40Inscrivez le montant le moins élevé : 2 885 $ ou le montant de la ligne 39. –
+41Ligne 36 moins ligne 40 (si négatif, inscrivez « 0 ») =
+58729 42
+Montant admissible des frais médicaux pour d'autres personnes à charge
+(utilisez la feuille de travail ON428) +
+58769 43Ligne 41 plus ligne 42 =
+Ż +
+58800 44Ligne 35 plus ligne 43 =
+45Taux des crédits d'impôt non remboursables de l'Ontario ×
+58840 46Ligne 44 multipliée par le pourcentage de la ligne 45 =
+Dons :
+47
+Montant de la ligne 13
+de votre annexe 9 fédérale × 5,05 % =
+48
+Montant de la ligne 14
+de votre annexe 9 fédérale × 11,16 % = +
+58969 49Ligne 47 plus ligne 48 =
+Ż +
+61500 50Crédits d'impôt non remboursables de l'Ontario
+Ligne 46 plus ligne 49
+Inscrivez ce montant à la ligne 52. =
+Partie C – Impôt de l'Ontario
+51Impôt de l'Ontario sur le revenu imposable selon la ligne 8
+52Crédits d'impôt non remboursables de l'Ontario selon la ligne 50 –
+53Ligne 51 moins ligne 52 (si négatif, inscrivez « 0 ») =
+61510 54Impôt de l'Ontario sur le revenu fractionné (remplissez le formulaire T1206) + •
+55Ligne 53 plus ligne 54 =
+Report d'impôt minimum de l'Ontario :
+56Inscrivez le montant de la ligne 53 ci-dessus.
+61520 57Crédit d'impôt de l'Ontario pour dividendes (utilisez la feuille de travail ON428) – •
+58Ligne 56 moins ligne 57 (si négatif, inscrivez « 0 ») =
+59
+Montant de la ligne 40427
+de votre déclaration × 24,63 % =
+61540 60Inscrivez le montant le moins élevé : ligne 58 ou la ligne 59. – •
+61Ligne 55 moins ligne 60 (si négatif, inscrivez « 0 ») =
+5006-C F (25) Page 2 de 4
+3 %
+5,05 %
+
+Protégé B une fois rempli
+Partie C – Impôt de l'Ontario (suite)
+62Montant de la ligne 61 de la page précédente
+Surtaxe de l'Ontario :
+63Montant de la ligne 62
+64Impôt de l'Ontario sur le revenu fractionné selon la ligne 54 –
+65Ligne 63 moins ligne 64 (si négatif, inscrivez « 0 ») =
+Remplissez les lignes 66 à 68 si le montant de la ligne 65 est plus de 5 710 $.
+Si le montant est de 5 710 $ ou moins, inscrivez « 0 » à la ligne 68 et
+continuez à la ligne 69.
+66(Ligne 65 – 5 710 $) × 20 % (si négatif, inscrivez « 0 ») =
+67(Ligne 65 – 7 307 $) × 36 % (si négatif, inscrivez « 0 ») = +
+68Ligne 66 plus ligne 67 =
+Ż +
+69Ligne 62 plus ligne 68 =
+70Crédit d'impôt de l'Ontario pour dividendes selon la ligne 57 –
+71Ligne 69 moins ligne 70 (si négatif, inscrivez « 0 ») =
+72
+Impôt supplémentaire de l'Ontario relatif à l'impôt minimum :
+Si vous avez inscrit un montant à la ligne 11 de la partie 5 du formulaire T691, utilisez la feuille
+de travail ON428 pour calculer votre impôt supplémentaire relatif à l'impôt minimum. +
+73Ligne 71 plus ligne 72 =
+Réduction de l'impôt de l'Ontario
+Inscrivez « 0 » à la ligne 80 si l'une des conditions suivantes s'applique à vous :
+• Vous n'étiez pas un résident du Canada au début de l'année.
+• Vous n'étiez pas un résident de l'Ontario le 31 décembre 2025.
+• Il y a un montant à la ligne 72.
+• Le montant à la ligne 73 est « 0 ».
+• Vous étiez en faillite à un moment de l'année en 2025.
+• Votre déclaration est produite pour vous par un syndic de faillite.
+• Vous avez choisi de ne pas demander une réduction de l'impôt de l'Ontario.
+Si aucune des conditions ci-dessus ne s'applique à vous, remplissez les lignes 74 à 80
+pour calculer votre réduction de l'impôt de l'Ontario.
+74Réduction de base
+Si vous aviez un époux ou conjoint de fait le 31 décembre 2025,
+seule la personne ayant le revenu net le plus élevé peut demander
+les montants aux lignes 75 et 76.
+75
+Réduction pour enfants à charge nés en 2007 ou après :
+60969Nombre d'enfants à charge × 544 $ = +
+76
+Réduction pour personnes à charge ayant une déficience physique ou mentale :
+60970Nombre de personnes à charge × 544 $ = +
+77Additionnez les lignes 74 à 76. =
+78Montant de la ligne 77 ci-dessus × 2 =
+79Montant de la ligne 73 ci-dessus –
+80Réduction de l'impôt de l'Ontario
+Ligne 78 moins ligne 79
+(si négatif, inscrivez « 0 ») =Ż –
+81Ligne 73 moins ligne 80 (si négatif, inscrivez « 0 ») =
+82Crédit provincial pour impôt étranger (remplissez le formulaire T2036) –
+83Ligne 81 moins ligne 82 (si négatif, inscrivez « 0 ») =
+5006-C F (25) Page 3 de 4
+294,00
+
+Protégé B une fois rempli
+Partie C – Impôt de l'Ontario (suite)
+84Montant de la ligne 83 de la page précédente
+62140 85
+Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR)
+(remplissez l'annexe ON428–A) – •
+86Ligne 84 moins ligne 85 (si négatif, inscrivez « 0 ») =
+87
+Crédit d'impôt aux agriculteurs pour dons à un programme alimentaire communautaire :
+62150
+Inscrivez le montant des dons admissibles qui ont
+aussi été demandés comme dons de bienfaisance. × 25 % = –
+88Ligne 86 moins ligne 87 (si négatif, inscrivez « 0 ») =
+89Contribution-santé de l'Ontario (remplissez la grille de calcul ci-dessous) +
+90Impôt de l'Ontario
+Ligne 88 plus ligne 89
+Inscrivez ce montant à la ligne 42800 de votre déclaration. =
+Ligne 89 – Contribution-santé de l'Ontario
+1Inscrivez votre revenu imposable selon la ligne 26000 de votre déclaration.
+Allez à la ligne de la grille de calcul ci-dessous qui correspond à votre revenu imposable selon la ligne 1 pour déterminer
+votre contribution-santé de l'Ontario.
+Revenu imposable Contribution-santé de l'Ontario
+de 20 000 $ ou moins
+ŻŻŻ 0 $
+plus de 20 000 $ mais
+pas plus que 25 000 $ – 20 000 $ = × 6 % =
+plus de 25 000 $ mais
+pas plus que 36 000 $
+ŻŻŻ 300 $
+plus de 36 000 $ mais
+pas plus que 38 500 $ – 36 000 $ = × 6 % = + 300 $ =
+plus de 38 500 $ mais
+pas plus que 48 000 $
+ŻŻŻ 450 $
+plus de 48 000 $ mais
+pas plus que 48 600 $ – 48 000 $ = × 25 % = + 450 $ =
+plus de 48 600 $ mais
+pas plus que 72 000 $
+ŻŻŻ 600 $
+plus de 72 000 $ mais
+pas plus que 72 600 $ – 72 000 $ = × 25 % = + 600 $ =
+plus de 72 600 $ mais
+pas plus que 200 000 $
+ŻŻŻ 750 $
+plus de 200 000 $ mais
+pas plus que 200 600 $ – 200 000 $ = × 25 % = + 750 $ =
+plus de 200 600 $
+ŻŻŻ 900 $
+Inscrivez le résultat à la ligne 89 ci-dessus.
+Consultez l'avis de confidentialité dans votre déclaration.
+5006-C F (25) Page 4 de 4

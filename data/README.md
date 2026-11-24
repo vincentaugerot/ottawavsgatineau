@@ -10,7 +10,7 @@ data/
   sources.json                       registre des sources, embarqué
   <année>/<juridiction>/<sujet>.json  valeurs citées, embarquées (data/2026/federal/income-tax.json)
   captures/<captureId>/              preuve de chaque citation (tools/capture), jamais embarquée
-  reference-cases/<année>/           cas de référence (D5), jamais embarqués
+  reference-cases/<année>/           cas de référence (D5), jamais embarqués ; format dans reference-cases/README.md
 ```
 
 Le projet web embarque `data/**/*.json` sauf `data/captures/` et `data/reference-cases/`, chacun sous son chemin dans le dépôt (`data/sources.json`). Tout autre fichier JSON de `data/` doit suivre le chemin `data/<année>/<juridiction>/<sujet>.json` :

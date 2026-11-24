@@ -1,0 +1,107 @@
+Annexe ON428–A
+2025
+Protégé B une fois rempli
+Crédit d'impôt pour les personnes et
+les familles à faible revenu (CIPFR)
+Pour savoir si vous êtes admissible au crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR),
+allez à canada.ca/info-impot-on.
+Remplissez cette annexe et joignez-en une copie à votre déclaration papier.
+Calcul de votre crédit maximal admissible
+1Montant de la ligne 10100 de votre déclaration
+2Montant de la ligne 10400 de votre déclaration +
+3Ligne 1 plus ligne 2 =
+4Taux applicable ×
+5Ligne 3 multipliée par le pourcentage de la ligne 4 (maximum 875 $) =
+Calcul de votre revenu net rajusté
+6
+Revenu net de la ligne 23600 de votre déclaration
+(ou le montant que vous auriez inscrit si les
+instructions à la ligne 23600 avaient été « si négatif,
+indiquez le montant entre parenthèses »)
+7Montant de la ligne 21300 de votre déclaration +
+8
+Montant du remboursement d'un régime enregistré
+d'épargne-invalidité (REEI) inclus à la ligne 23200
+de votre déclaration +
+9Additionnez les lignes 6 à 8. =
+Ż
+10Montant de la ligne 11700 de votre déclaration
+11
+Montant du revenu d'un REEI inclus
+à la ligne 12500 de votre déclaration +
+12Ligne 10 plus ligne 11 =
+Ż –
+13Votre revenu net rajusté
+Ligne 9 moins ligne 12
+(si négatif, inscrivez « 0 ») =
+Si vous étiez célibataire à la fin de l'année, remplissez la partie A pour calculer votre crédit.
+Si vous aviez un époux ou conjoint de fait à la fin de l'année, remplissez la partie B à la page suivante.
+Remarque : Si votre époux ou conjoint de fait est décédé au cours de l'année, remplissez la partie A
+comme si vous étiez célibataire.
+Partie A – Calcul du crédit pour les personnes célibataires
+14Montant de la ligne 5 ci-dessus (maximum 875 $)
+15Montant de la ligne 13 ci-dessus
+16Seuil de revenu individuel –
+17Ligne 15 moins ligne 16 (si négatif, inscrivez « 0 ») =
+18Taux applicable ×
+19Ligne 17 multipliée par le pourcentage de la ligne 18 =
+Ż –
+20
+Ligne 14 moins ligne 19 (si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 62140 de votre formulaire ON428. =
+5006-A F (25) (This form is available in English.) Page 1 de 2
+5,05 %
+32 500,00
+5 %
+
+Protégé B une fois rempli
+Partie B – Calcul du crédit pour les personnes avec un époux ou conjoint de fait
+21
+Revenu net de la ligne 23600 de la déclaration de
+votre époux ou conjoint de fait (ou le montant qu'il
+aurait inscrit si les instructions à la ligne 23600
+avaient été « si négatif, indiquez le montant entre
+parenthèses »)
+22
+Montant de la ligne 21300 de la déclaration de votre
+époux ou conjoint de fait +
+23
+Montant du remboursement d'un REEI inclus à la
+ligne 23200 de la déclaration de votre époux ou
+conjoint de fait +
+24Additionnez les lignes 21 à 23. =
+Ż
+25
+Montant de la ligne 11700 de la déclaration de votre
+époux ou conjoint de fait
+26
+Montant du revenu d'un REEI inclus à la ligne 12500
+de la déclaration de votre époux ou conjoint de fait +
+27Ligne 25 plus ligne 26 =
+Ż –
+28
+Revenu net rajusté de votre
+époux ou conjoint de fait
+Ligne 24 moins ligne 27
+(si négatif, inscrivez « 0 ») =
+29Montant de la ligne 5 de la page précédente (maximum 875 $)
+30Montant de la ligne 13 de la page précédente
+31Seuil de revenu individuel –
+32Ligne 30 moins ligne 31 (si négatif, inscrivez « 0 ») =
+33Montant de la ligne 30 ci-dessus
+34Montant de la ligne 28 ci-dessus +
+35Revenu net familial rajustéLigne 33 plus ligne 34 =
+36Seuil de revenu familial –
+37Ligne 35 moins ligne 36 (si négatif, inscrivez « 0 ») =
+38Inscrivez le montant le plus élevé : ligne 32 ou ligne 37.
+39Taux applicable ×
+40Ligne 38 multipliée par le pourcentage de la ligne 39 =
+Ż –
+41
+Ligne 29 moins ligne 40 (si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 62140 de votre formulaire ON428. =
+Consultez l'avis de confidentialité dans votre déclaration.
+5006-A F (25) Page 2 de 2
+32 500,00
+65 000,00
+5 %

@@ -471,7 +471,7 @@ Valeurs relevées :
 
 ### 1.9 Cas de référence 2026 : personne seule côté Ottawa
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : les cas de référence sont la vérité contre laquelle le code sera testé (architecture, D5). Ils s'écrivent avant le code, à la main, depuis les formulaires officiels et les données des tâches 1.6 et 1.7. Profil : résident d'Ottawa, moins de 65 ans, seul, sans enfant, locataire, un seul revenu d'emploi d'un employeur de l'Ontario, aucune autre déduction ni aucun autre crédit. Cinq revenus annuels bruts : 30 000 $, 55 000 $, 85 000 $, 125 000 $ et 250 000 $.
 
@@ -489,6 +489,34 @@ Critères d'acceptation :
 - Le check réussit.
 
 HardSlice à l'épreuve : rien de nouveau (documents et un test). Noter si les conventions de tests (HS018, chemins des tests) gênent un test de données qui ne suit aucune slice.
+
+#### Résultat
+
+- **Format**, documenté dans `data/reference-cases/README.md` (en français) : un fichier `data/reference-cases/<année>/<cas>.json` par cas, identifiant `<côté>-<foyer>-<revenu>` (`ottawa-single-30000`), avec `id`, `year`, `side` (`ottawa`, `gatineau`), `household` (`description`, `adults` avec `age`, `employmentIncome` et `workplace`, `children`, `livesAlone`, `housing`), `worksheet` (le chemin de la feuille), `forms` (chaque formulaire suivi : `id`, `source` du registre, `capture`), `lines` (chaque ligne : `id`, `amount` au cent, `form` et `formLine` facultatifs, `data`, la liste des `{ file, path }` des valeurs citées qu'elle utilise), `oracles` (vide jusqu'à 1.11 : `source`, `capture`, `lines` avec `id`, `amount` et `gap` facultatif, `explanation` facultative) et `verification` (la grille des citations). Le README tient aussi la table des **41 identifiants de ligne** stables (`cpp.*`, `ei.*`, `federal.*`, `ontario.*` dont `ontario.lift.*`, `total.*`), la forme des feuilles et la règle d'arrondi de l'ARC.
+- **Cinq cas** (`data/reference-cases/2026/ottawa-single-<revenu>.json`, statut `captured`, 41 lignes chacun) et **cinq feuilles** (`docs/reference-cases/2026/ottawa-single-<revenu>.md`) : le foyer, les formulaires et leurs captures, la règle d'arrondi, les hypothèses, puis un tableau par partie (cotisations, impôt fédéral, impôt de l'Ontario, total), une rangée par ligne avec son libellé, la ligne du formulaire, le calcul en chiffres, les chemins de `data/` et le montant.
+
+| Revenu brut | Impôt fédéral net (42000) | Impôt de l'Ontario (42800) | RPC et AE | Impôts et cotisations |
+|---|---|---|---|---|
+| 30 000 $ | 1 397,37 $ | 300,00 $ | 2 065,75 $ | 3 763,12 $ |
+| 55 000 $ | 4 632,07 $ | 2 545,90 $ | 3 960,75 $ | 11 138,72 $ |
+| 85 000 $ | 10 226,60 $ | 5 324,46 $ | 5 769,52 $ | 21 320,58 $ |
+| 125 000 $ | 18 802,14 $ | 10 256,06 $ | 5 769,52 $ | 34 827,72 $ |
+| 250 000 $ | 53 524,01 $ | 34 160,89 $ | 5 769,52 $ | 93 454,42 $ |
+
+- Ce que les cas exercent : le CIPFR à 30 000 $ (875 $, qui annule l'impôt de l'Ontario avant la contribution-santé, 300 $) ; la surtaxe à 125 000 $ (948,23 $) et 250 000 $ (9 475,60 $) ; la contribution-santé à chacun de ses paliers plafonnés (300, 600, 750 et 900 $) ; le second supplément du RPC dès 85 000 $ ; la réduction du montant personnel de base fédéral à 250 000 $ (15 031,43 $, revenu net de 248 873 $) ; l'arrondi de la moitié vers le haut (crédits fédéraux de 2 765,525 $ à 30 000 $, arrondis à 2 765,53 $). La réduction de l'impôt de l'Ontario est nulle dans les cinq cas (l'impôt de base dépasse 600 $ dès 30 000 $) : aucun cas ne la rend positive.
+- **Formulaires** : ceux de 2026 ne sont pas publiés. Les feuilles suivent ceux de 2025, capturés le 2026-11-24 en PDF entier et ajoutés au registre (autorité A, aucune valeur citée) : `cra-t1-ontario-2025` (T1 5006-R), `cra-t1-annexe-8-2025` (5000-S8), `cra-t1-feuille-travail-federale-2025` (5000-D1), `cra-on428-2025` (5006-C) et `cra-on428-a-2025` (5006-A), captures `2026-11-24-cra-<même nom>`. L'annexe 1 fédérale n'existe plus comme formulaire à part : les parties A à C de l'impôt fédéral sont dans l'étape 5 de la T1. L'ordre de la réduction d'impôt, du CIPFR et de la contribution-santé est celui de l'ON428 de 2025 (lignes 80, 85, 89), comme le demandait la tâche 1.7.
+- **Règle d'arrondi** (ARC, la seule autorité de ces cas) : des montants en dollars et en cents ; un produit de plus de deux décimales arrondi au cent, la moitié vers le haut, sans arrondir une division intermédiaire (T4127, page 9 ; les constantes des colonnes des formulaires de 2025 la suivent toutes) ; l'impôt sur le revenu imposable par colonne, comme la partie A de la T1 et de l'ON428 (constante des tranches inférieures au cent, plus l'excédent au cent). C'est une lecture : aucun formulaire ne l'écrit pour toutes les lignes.
+- **Points d'interprétation notés dans les feuilles**, aucun n'empêche le calcul : les numéros de ligne de 2025 supposés inchangés ; les retenues de l'employeur exactes (annexe 8, partie 3b, ligne 16 nulle, vérifié pour chaque cas) ; le traitement fiscal du RPC (interprétation 3 de `data/`) ; le crédit d'impôt compensatoire (ligne 34990) sans paramètre de 2026, pris nul parce que la ligne 33800 reste sous l'impôt de la première tranche dans les cinq cas ; la grille de la contribution-santé de l'ON428 et la formule V2 du T4127, équivalentes. Aucune valeur de donnée ne manquait.
+- **Test** : `ReferenceCasesTests` et son contrôle `ReferenceCases` (`tests/OttawaVsGatineau.Tests/Features/Sources/`), 21 tests unitaires de plus (322 en tout). Sans aucun calcul, il vérifie pour chaque fichier de `data/reference-cases/` : le chemin, l'identifiant et l'année, les champs (un champ inconnu ou absent est refusé) et leurs valeurs permises, les identifiants de ligne de la table du README (lue dans le README), une ligne `total.taxes-and-contributions`, des montants au cent, les formulaires (source au registre, capture présente), chaque `{ file, path }` qui existe dans le catalogue pour l'année du cas, la vérification sur la grille des citations (règles de `Verification`), et la feuille : présente, une rangée par ligne qui finit par son montant au format canadien, aucune rangée sans ligne. Les refus sont prouvés sur des copies modifiées d'un vrai cas.
+- `bash scripts/check.sh` : code 0 (322 unitaires, 91 d'architecture, 24 d'intégration).
+- HardSlice : une entrée ajoutée au journal des frictions. HS018 n'accepte un dossier de tests que pour un module ou une slice qui existent : le test des cas, qui ne suit aucune slice et dont les modules (`Taxation`, `Comparison`) n'existent pas encore, va dans `Features/Sources/`, à côté de `ReferenceDataTests`, parce qu'il résout les chemins de `data/` par `ReferenceCatalog`. Rien n'a bloqué.
+
+#### Ce qui change les tâches suivantes
+
+- Tâche 1.10 : les cas de Gatineau suivent le même format, `gatineau-single-<revenu>`, avec leurs identifiants de ligne ajoutés d'abord à la table du README (`qpp.*`, `qpip.*`, `quebec.*`, `federal.quebec-abatement`, et des lignes fédérales propres au Québec si leur calcul diffère). Les identifiants `federal.*` et `ei.*` d'Ottawa se reprennent quand la ligne est la même (`ei.premium` au taux du Québec, `federal.basic-tax`). La règle d'arrondi de Revenu Québec est à écrire dans le README et les feuilles. Le test refuse un identifiant absent de la table et toute rangée de feuille sans sa ligne : l'écrire en même temps. Le générateur des feuilles n'est pas dans le dépôt : chaque feuille se relit comme un document.
+- Tâche 1.11 : les relevés vont dans `oracles` de chaque cas (forme du README, à compléter si besoin, avec le test) et dans la section « Relevés d'oracle » de chaque feuille.
+- Tâches 1.12 à 1.14 : la trace du calcul reprend les identifiants de `lines`, et les tests lisent les montants des fichiers de cas, au cent. L'impôt sur le revenu imposable se calcule par colonne comme les formulaires (le résultat est le même que l'impôt exact arrondi une fois dans les cinq cas, mais pas toujours). Les lignes qui ne font que reprendre une autre (`federal.cpp-base-amount`, `ontario.ei-premium-amount`) sont des étapes de la trace à part entière.
+- Quand l'ARC publiera les formulaires de 2026, les recapturer, ajouter leurs sources, pointer `forms` des cas vers eux et relire les numéros de ligne et la ligne 34990.
 
 ### 1.10 Cas de référence 2026 : personne seule côté Gatineau
 

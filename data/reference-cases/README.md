@@ -1,0 +1,141 @@
+# Cas de référence
+
+Les foyers types dont les valeurs attendues sont écrites à la main, ligne à ligne, avant tout code de calcul (`docs/architecture.md`, D5). Ce sont eux qui disent ce que le code doit trouver : la tâche qui écrit un calcul traduit ses cas en tests d'abord, et ne change jamais une valeur attendue. Un cas qui semble faux arrête la tâche (`sidehub-cli task blocker`).
+
+## Arborescence
+
+```text
+data/reference-cases/
+  README.md                       ce fichier
+  <année>/<cas>.json              valeurs attendues d'un cas (data/reference-cases/2026/ottawa-single-30000.json)
+docs/reference-cases/
+  <année>/<cas>.md                sa feuille de calcul (docs/reference-cases/2026/ottawa-single-30000.md)
+```
+
+Les cas ne sont pas embarqués dans l'API (`data/README.md`) : ils servent aux tests. `<cas>` est l'identifiant du cas, `<côté>-<foyer>-<revenu>` en minuscules, chiffres et tirets : `ottawa-single-30000` pour une personne seule à Ottawa dont le revenu d'emploi brut est de 30 000 $. Il est unique dans son année.
+
+## Fichier de cas : `data/reference-cases/<année>/<cas>.json`
+
+Un objet qui a exactement ces champs. Un champ inconnu ou absent est refusé, sauf ceux que le tableau dit facultatifs.
+
+| Champ | Contenu |
+|---|---|
+| `id` | l'identifiant du cas, celui du nom du fichier |
+| `year` | l'année d'imposition, celle du dossier |
+| `side` | le côté calculé : `ottawa` ou `gatineau` |
+| `household` | le foyer (ci-dessous) |
+| `worksheet` | le chemin de la feuille de calcul dans le dépôt, `docs/reference-cases/<année>/<cas>.md` |
+| `forms` | les formulaires officiels que les lignes suivent (ci-dessous) |
+| `lines` | les valeurs attendues, une par ligne (ci-dessous) |
+| `oracles` | les relevés des oracles officiels (ci-dessous), une liste vide tant que la tâche 1.11 ne les a pas faits |
+| `verification` | la vérification du cas, sur la grille des citations (ci-dessous) |
+
+### Foyer : `household`
+
+| Champ | Contenu |
+|---|---|
+| `description` | le foyer en une phrase, celle de la feuille de calcul |
+| `adults` | la liste des adultes, un ou deux : `age` (`under-65` pour moins de 65 ans), `employmentIncome` (revenu d'emploi annuel brut, en dollars) et `workplace` (`ottawa`, `gatineau` ou `remote`) |
+| `children` | la liste des enfants, chacun avec son `age` (0 à 17) ; vide pour un foyer sans enfant |
+| `livesAlone` | `true` si l'adulte vit seul (le montant pour personne vivant seule du Québec en dépend) |
+| `housing` | `tenant` (locataire) |
+
+Les champs du foyer s'ajoutent avec les postes qui en ont besoin (garde, logement, autos), dans ce fichier d'abord.
+
+### Formulaires : `forms`
+
+Chaque formulaire : `id` (un nom court que les lignes reprennent, comme `t1` ou `on428`), `source` (son identifiant dans `data/sources.json`) et `capture` (son identifiant dans `data/captures/`). Tant que le formulaire de l'année n'est pas publié, le cas suit celui de l'année précédente, capturé, et sa feuille le dit.
+
+### Lignes : `lines`
+
+Chaque ligne :
+
+| Champ | Contenu |
+|---|---|
+| `id` | son identifiant, un de ceux du tableau ci-dessous, une seule fois par cas |
+| `amount` | le montant attendu, en dollars, au cent près (deux décimales au plus) |
+| `form` | facultatif : l'`id` du formulaire qu'elle suit ; absent pour une somme propre au simulateur (`total.contributions`) |
+| `formLine` | la ligne de ce formulaire, en texte (`30800`, `partie 3, ligne 11`) ; présent si et seulement si `form` l'est |
+| `data` | les valeurs de `data/` que la ligne utilise, chacune `{ "file": "data/2026/federal/payroll.json", "path": "$.cpp.baseRate" }` (le fichier et le chemin JSON de la valeur citée, comme les écrit `GET /sources`) ; une liste vide pour une ligne qui ne fait que reprendre ou additionner des lignes précédentes |
+
+Chaque cas a la ligne `total.taxes-and-contributions`.
+
+### Relevés d'oracle : `oracles`
+
+Vides jusqu'à la tâche 1.11, qui peut compléter cette forme. Chaque relevé : `source` (le calculateur dans `data/sources.json`), `capture` (la capture de sa page de résultat), `lines` (les montants relevés, chacun `{ "id", "amount" }` avec un identifiant de ligne du tableau ci-dessous et, facultatif, `gap`, l'écart avec la feuille) et, facultatif, `explanation` (l'explication de tout écart de plus d'un dollar).
+
+### Vérification : `verification`
+
+La même grille que les citations (`data/README.md`, `docs/architecture.md`, D3) : `status` (`captured`, `counter-checked`, `reviewed`, `disputed`), `by` (`agent` ou `maintainer`), `on` (la date, `aaaa-mm-jj`) et `note` (facultative, obligatoire pour `disputed`). Un agent n'écrit jamais que `captured` par `agent` ; le mainteneur contre-vérifie les cas avec leurs relevés d'oracle avant le lancement.
+
+## Feuille de calcul : `docs/reference-cases/<année>/<cas>.md`
+
+En français. Elle donne le foyer, les formulaires et leurs captures, la règle d'arrondi de chaque autorité, les hypothèses et les points d'interprétation (une donnée qui manque, une règle d'un formulaire qui ne se lit pas sans interprétation), puis un tableau par partie du calcul, une rangée par ligne du cas :
+
+```text
+| Ligne | Libellé | Formulaire | Calcul | Données | Montant |
+| `cpp.base` | Cotisation de base au RPC | Annexe 8, partie 3, ligne 11 | 26 500,00 $ × 0,0495 = 1 311,75 $ | `payroll $.cpp.baseRate` | 1 311,75 $ |
+```
+
+La rangée commence par l'identifiant de la ligne entre accents graves et finit par son montant au format canadien (`1 311,75 $`), le même que dans le fichier de cas. Chaque ligne du fichier a sa rangée, et chaque rangée sa ligne dans le fichier. La feuille finit par le total « impôts et cotisations » et les relevés d'oracle.
+
+## Règles d'arrondi
+
+Chaque feuille écrit la règle de chaque autorité qu'elle suit. Pour les cas de 2026 :
+
+- **Agence du revenu du Canada** (impôt fédéral, impôt de l'Ontario de l'ON428, RPC, AE) : des montants en dollars et en cents, jamais arrondis au dollar ; un produit ou un quotient de plus de deux décimales s'arrondit au cent, la moitié vers le haut (règle du T4127, page 9, et constantes des formulaires de 2025), sans arrondir la division qui précède ; l'impôt sur le revenu imposable se calcule par colonne, comme la partie A de la T1 et de l'ON428.
+- **Revenu Québec** : à écrire par la tâche 1.10.
+
+D5 demande la précision au cent sur les feuilles, au dollar face à un oracle qui arrondit.
+
+## Identifiants de ligne
+
+Les identifiants sont stables : le code les reprend dans sa trace (`docs/architecture.md`, D5), les tests comparent ligne par ligne. Un identifiant nouveau s'ajoute à ce tableau avant d'entrer dans un cas ; on ne renomme jamais un identifiant qu'un cas utilise. La colonne « Formulaire » donne la ligne suivie par les cas d'Ottawa de 2026 ; les cas de Gatineau (tâche 1.10) ajoutent les leurs.
+
+| Identifiant | Libellé | Formulaire |
+|---|---|---|
+| `cpp.contributory-earnings` | Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 7 |
+| `cpp.second-contributory-earnings` | Gains soumis aux deuxièmes cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 4 |
+| `cpp.base` | Cotisation de base au RPC | annexe 8, partie 3, ligne 11 |
+| `cpp.first-enhancement` | Première cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 12 |
+| `cpp.second-enhancement` | Deuxième cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 22 |
+| `ei.insurable-earnings` | Rémunération assurable | T1, ligne 31200 (case 24 du T4) |
+| `ei.premium` | Cotisation de l'employé à l'assurance-emploi | T1, ligne 31200 (case 18 du T4) |
+| `federal.employment-income` | Revenus d'emploi | T1, ligne 10100 |
+| `federal.cpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RPC | T1, ligne 22215 |
+| `federal.net-income` | Revenu net | T1, ligne 23600 |
+| `federal.taxable-income` | Revenu imposable | T1, ligne 26000 |
+| `federal.tax-on-taxable-income` | Impôt fédéral sur le revenu imposable | T1, étape 5, partie A, ligne 76 (puis 40400) |
+| `federal.basic-personal-amount` | Montant personnel de base | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) |
+| `federal.cpp-base-amount` | Cotisations de base au RPC pour les revenus d'emploi | T1, ligne 30800 |
+| `federal.ei-premium-amount` | Cotisations à l'assurance-emploi | T1, ligne 31200 |
+| `federal.canada-employment-amount` | Montant canadien pour emploi | T1, ligne 31260 |
+| `federal.credit-amounts` | Total des montants des crédits non remboursables | T1, ligne 33500 |
+| `federal.non-refundable-credits` | Crédits d'impôt non remboursables fédéraux | T1, ligne 33800 (puis 35000) |
+| `federal.basic-tax` | Impôt fédéral de base | T1, ligne 42900 |
+| `federal.net-tax` | Impôt fédéral net | T1, ligne 42000 |
+| `ontario.tax-on-taxable-income` | Impôt de l'Ontario sur le revenu imposable | ON428, partie A, ligne 8 |
+| `ontario.basic-personal-amount` | Montant personnel de base de l'Ontario | ON428, ligne 58040 |
+| `ontario.cpp-base-amount` | Cotisations de base au RPC | ON428, ligne 58240 |
+| `ontario.ei-premium-amount` | Cotisations à l'assurance-emploi | ON428, ligne 58300 |
+| `ontario.credit-amounts` | Total des montants des crédits non remboursables de l'Ontario | ON428, ligne 58800 |
+| `ontario.non-refundable-credits` | Crédits d'impôt non remboursables de l'Ontario | ON428, ligne 58840 (puis 61500) |
+| `ontario.basic-tax` | Impôt de l'Ontario après les crédits non remboursables | ON428, partie C, ligne 53 |
+| `ontario.surtax` | Surtaxe de l'Ontario | ON428, partie C, lignes 66 à 68 |
+| `ontario.tax-before-reduction` | Impôt de l'Ontario avant la réduction | ON428, partie C, ligne 73 |
+| `ontario.tax-reduction` | Réduction de l'impôt de l'Ontario | ON428, partie C, ligne 80 |
+| `ontario.tax-after-reduction` | Impôt de l'Ontario après la réduction | ON428, partie C, ligne 84 |
+| `ontario.lift.maximum` | Crédit maximal admissible du CIPFR | ON428-A, ligne 5 |
+| `ontario.lift.adjusted-net-income` | Revenu net rajusté du CIPFR | ON428-A, ligne 13 |
+| `ontario.lift.reduction` | Réduction du CIPFR selon le revenu | ON428-A, partie A, ligne 19 |
+| `ontario.lift.credit` | Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR) | ON428-A, partie A, ligne 20 (puis ON428, ligne 62140) |
+| `ontario.tax-after-lift` | Impôt de l'Ontario après le CIPFR | ON428, partie C, ligne 88 |
+| `ontario.health-premium` | Contribution-santé de l'Ontario | ON428, partie C, ligne 89 |
+| `ontario.tax` | Impôt de l'Ontario | ON428, partie C, ligne 90 (puis T1, ligne 42800) |
+| `total.contributions` | Cotisations retenues sur le salaire | aucun : somme propre au simulateur |
+| `total.income-tax` | Impôts sur le revenu | T1, ligne 43500 |
+| `total.taxes-and-contributions` | Impôts et cotisations | aucun : somme propre au simulateur |
+
+## Vérification par les tests
+
+`ReferenceCasesTests` (`tests/OttawaVsGatineau.Tests/Features/Sources/`) vérifie la forme de chaque cas, sans aucun calcul : le chemin du fichier, l'identifiant et l'année, les champs et leurs valeurs permises, les identifiants de ligne de ce tableau, des montants au cent, la feuille de calcul présente et ses rangées qui reprennent chaque ligne et son montant, chaque formulaire dont la source est au registre et la capture dans `data/captures/`, chaque valeur de `data/` qui existe, et la vérification sur la grille des citations. Il rassemble tous les écarts, chacun avec son fichier et son champ, et le check échoue tant qu'il en reste un.

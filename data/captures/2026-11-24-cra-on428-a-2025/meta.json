@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-on428-a-2025",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-a/5006-a-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-a/5006-a-25f.pdf",
+  "capturedAt": "2026-11-24T12:00:24.328Z",
+  "httpStatus": 200,
+  "title": "Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR)",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "57eb7e6100301f035b666e0fe622bf30e64670f10ec9d3551b3e0f73cadd5668",
+  "textSha256": "6dfc265cab05e1fefb205e226cf3d0577930de2a1696077f761d5dc43f106563",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
