@@ -215,3 +215,11 @@ Template for an entry:
 - Workaround tried: none needed. A unit test proves the registration of the module and its refusal without `AddTaxationModule`; another proves which cited values each side reads, file by file.
 - Verdict: rule working as intended for HS012 and HS016; improvement suggestions, extending the entries of 1.12 and 1.13: a `hardslice-domain-service` template, and a documented way for a module to depend on the values another module builds at startup.
 - Status: open.
+
+## 2026-11-24: dotnet hardslice upgrade, reserved to a maintainer, while the work after it is an agent's
+
+- Task: preparing phase 2, the upgrade to `0.3.0-preview.2` and the removal of the workarounds it makes useless (roadmap 2.H).
+- What happened: `AGENTS.md` (Forbidden) and the help of `dotnet hardslice upgrade` say that a maintainer runs it, never an agent, because it rewrites protected files. In a project whose tasks run one after another in the queue of an agent, with nobody at the keyboard, this makes every upgrade a manual step of the maintainer before the agent can go on, although what it writes is decided by the template, not by the one who runs it, and the maintainer reviews the commit anyway.
+- Workaround tried: the maintainer decided to let a task of the roadmap run it (`AGENTS.md`, Forbidden, changed on 2026-11-24): from a git tree without changes, conflicts resolved in the files of the application only, never a protected file edited by hand, the result in a commit of its own that lists the protected files it changed, for the maintainer to review.
+- Verdict: improvement suggestion. An upgrade that an agent may run under these conditions, written in the generated `AGENTS.md` (or a `--agent` mode that refuses to resolve a conflict in a protected file and prints the list for the commit), would keep the guard without a manual step.
+- Status: open.

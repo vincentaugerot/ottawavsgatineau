@@ -26,10 +26,10 @@ Requêtes visées : « Ottawa vs Gatineau », « vivre à Gatineau ou Ottawa »,
 
 ### Le foyer
 
-- Un ou deux adultes, chacun avec son revenu d'emploi annuel brut et son lieu de travail (Ottawa, Gatineau, télétravail).
+- Un ou deux adultes, chacun avec son revenu d'emploi annuel brut et son lieu de travail : la ville de l'établissement de son employeur, Ottawa ou Gatineau, qui décide des retenues et des cotisations. Sans réponse, chaque côté suppose un employeur du côté où le foyer vit (le nouvel arrivant qui n'a pas encore d'emploi), et le résultat le dit. Le télétravail ne change ni l'impôt ni les cotisations : il compte pour les trajets et arrive avec l'auto et le transport en commun.
 - Les enfants, par âge (0 à 17 ans), et pour les 0 à 5 ans le besoin de garde (jours par semaine, place subventionnée ou non).
 - Le logement : nombre de chambres, quartier choisi de chaque côté (ou la moyenne de la ville), chauffage compris dans le loyer ou non.
-- Les autos (0, 1 ou 2, kilométrage annuel) et les laissez-passer de transport en commun.
+- Les autos (0, 1 ou 2, kilométrage annuel), les laissez-passer de transport en commun et les jours de télétravail de chaque adulte.
 
 ### L'année
 
@@ -41,7 +41,7 @@ Une année d'imposition complète de résidence : 2026 d'abord, 2027 avant le la
 |---|---|---|
 | Impôts et cotisations | Impôt fédéral, impôt de l'Ontario (surtaxe, contribution santé, réduction d'impôt), RPC, AE | Impôt fédéral avec l'abattement du Québec, impôt du Québec, RRQ, AE au taux du Québec, RQAP |
 | Allocations et crédits remboursables | Allocation canadienne pour enfants, Prestation ontarienne pour enfants, crédit pour la TPS/TVH, Prestation Trillium, Allocation canadienne pour les travailleurs | Allocation canadienne pour enfants, Allocation famille, crédit pour la TPS/TVH, crédit d'impôt pour solidarité, prime au travail, Allocation canadienne pour les travailleurs |
-| Garde des enfants | Tarif plafonné des services de garde de l'Ontario, déduction pour frais de garde | Contribution réduite d'un service subventionné, ou garde non subventionnée et son crédit d'impôt |
+| Garde des enfants | Tarif plafonné des services de garde de l'Ontario, déduction pour frais de garde, crédit de l'Ontario pour frais de garde s'il s'applique | Contribution réduite d'un service subventionné, ou garde non subventionnée et son crédit d'impôt, déduction pour frais de garde |
 | Loyer par quartier | Loyer moyen par quartier et nombre de chambres | Idem |
 | Électricité et chauffage | Hydro Ottawa (tarifs de la Commission de l'énergie de l'Ontario), chauffage | Hydro-Québec (tarif D), chauffage |
 | Taxes de vente | TVH sur un panier de consommation estimé | TPS et TVQ sur le même panier |
@@ -52,7 +52,7 @@ Le résultat donne, de chaque côté : le revenu brut, chaque poste, et **ce qu'
 
 ### Le cas du navetteur
 
-Un résident de Gatineau qui travaille à Ottawa paie l'impôt du Québec (province de résidence au 31 décembre), mais son employeur retient selon les règles de l'Ontario. Le simulateur montre l'écart annuel et, à part, l'effet sur la trésorerie : retenues à la source, impôt dû au Québec, acomptes, transfert d'une partie de l'impôt retenu. Chaque mécanisme est établi par une recherche sourcée avant le code ([architecture, D5](../architecture.md)). Le cas inverse (Ottawa, emploi à Gatineau) entre en v1 seulement si la même recherche le couvre.
+Un résident de Gatineau qui travaille à Ottawa paie l'impôt du Québec (province de résidence au 31 décembre), mais son employeur retient selon les règles de l'Ontario. Le simulateur montre l'écart annuel et, à part, l'effet sur la trésorerie : retenues à la source, impôt dû au Québec, acomptes, transfert d'une partie de l'impôt retenu. Chaque mécanisme est établi par une recherche sourcée avant le code ([architecture, D5](../architecture.md)). Le cas inverse (résident d'Ottawa, employeur à Gatineau) est aussi dans la v1 : sans lui, une personne qui travaille à Gatineau, dont les fonctionnaires fédéraux de Portage et des Terrasses de la Chaudière, ne pourrait pas comparer. Si la recherche ne le source pas, elle s'arrête et le dit, plutôt que de le sortir de la v1.
 
 ## 4. Confiance et sources
 

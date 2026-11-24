@@ -161,6 +161,12 @@ La contre-vérification se fait hors de la file : le mainteneur lance codex sur 
 - *Des tests écrits par la tâche qui écrit le code*, sans cas préalables : le code et ses attentes viendraient de la même lecture.
 - *Un contrôle par un calculateur commercial seul* : utile en second, jamais comme référence.
 
+**Complément du 24 novembre 2026 : le cas inverse et le lieu de travail.** Décision du mainteneur en validant la phase 2 de la feuille de route.
+- Le cas inverse (résident d'Ottawa, employeur à Gatineau) est dans la v1 : sans lui, `GET /comparisons` refuserait tout foyer dont un adulte travaille à Gatineau, dont les fonctionnaires fédéraux de Portage et des Terrasses de la Chaudière, et le couple dont les deux adultes travaillent chacun d'un côté. La recherche du navetteur le couvre de la même façon ; si elle ne le source pas, la tâche s'arrête (`sidehub-cli task blocker`) au lieu de le sortir de la v1.
+- Le lieu de travail d'un adulte est la ville de l'établissement de son employeur, `ottawa` ou `gatineau`, qui décide des retenues et des cotisations. Le télétravail ne change ni l'impôt ni les cotisations : il devient un champ à part (jours de télétravail) avec l'auto et le transport en commun (phase 3). Sans lieu de travail, chaque côté suppose un employeur de sa province, comme en phase 1, et la réponse le dit.
+
+**Option écartée.** *Le cas inverse conditionnel, refusé par un 400 s'il sort de la v1* : il fermait le simulateur à une grande part de son public (spec, section 2).
+
 ## D6. Le modèle du domaine
 
 **Principe.** Un barème publié par l'ARC est une valeur, pas un agrégat : il n'a ni identité ni cycle de vie dans l'application. Le domaine riche est fait de value objects et de services de domaine purs ; les agrégats sont réservés à ce que l'application modifie. Ghostline a éprouvé le chemin « données lourdes » de HardSlice ; ce projet éprouve le chemin « calcul ».
