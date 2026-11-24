@@ -16,8 +16,9 @@ public sealed class FederalIncomeTaxParametersTests
         parameters.NonRefundableCreditRate.ShouldBe(new Rate(0.10m));
         parameters.BasicPersonalAmount.ShouldBe(BasicPersonalAmount());
         parameters.CanadaEmploymentAmount.ShouldBe(Dollars(1500m));
+        parameters.QuebecAbatementRate.ShouldBe(new Rate(0.15m));
         parameters.ShouldBe(FederalIncomeTax());
-        parameters.ShouldNotBe(new FederalIncomeTaxParameters(2027, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m)));
+        parameters.ShouldNotBe(new FederalIncomeTaxParameters(2027, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m), new Rate(0.15m)));
     }
 
     [Theory]
@@ -25,27 +26,29 @@ public sealed class FederalIncomeTaxParametersTests
     [InlineData(2100)]
     public void Refuses_a_year_outside_the_years_of_the_data(int year)
     {
-        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(year, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m)))
+        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(year, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m), new Rate(0.15m)))
             .Message.ShouldContain("between 2000 and 2099");
     }
 
     [Fact]
     public void Refuses_a_missing_value()
     {
-        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, null!, new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m)))
+        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, null!, new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m), new Rate(0.15m)))
             .Message.ShouldContain("brackets");
-        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, Brackets(), null!, BasicPersonalAmount(), Dollars(1500m)))
+        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, Brackets(), null!, BasicPersonalAmount(), Dollars(1500m), new Rate(0.15m)))
             .Message.ShouldContain("non-refundable credits");
-        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, Brackets(), new Rate(0.10m), null!, Dollars(1500m)))
+        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, Brackets(), new Rate(0.10m), null!, Dollars(1500m), new Rate(0.15m)))
             .Message.ShouldContain("basic personal amount");
-        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), null!))
+        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), null!, new Rate(0.15m)))
             .Message.ShouldContain("Canada employment amount");
+        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m), null!))
+            .Message.ShouldContain("Quebec abatement");
     }
 
     [Fact]
     public void Refuses_a_negative_canada_employment_amount()
     {
-        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(-1m)))
+        Should.Throw<DomainException>(() => new FederalIncomeTaxParameters(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(-1m), new Rate(0.15m)))
             .Message.ShouldContain("negative");
     }
 
@@ -102,6 +105,63 @@ public sealed class FederalIncomeTaxParametersTests
         Should.Throw<DomainException>(() => FederalIncomeTax().TaxOn(Dollars(100m), Contributions(75000m)))
             .Message.ShouldContain("above the employment income");
     }
+
+    [Fact]
+    public void Computes_the_federal_income_tax_of_a_resident_of_quebec_with_the_qpp_the_qpip_and_the_abatement()
+    {
+        // Contributions in Quebec on 75 000 $: QPP base 3 524,50 $, deduction 665 $ + 200 $ = 865 $, EI 845 $, QPIP 375 $. Net income
+        // 74 135 $; tax 9 827 $; credit amounts 15 000 $ + 3 524,50 $ + 845 $ + 375 $ + 1 500 $ = 21 244,50 $, credits 2 124,45 $;
+        // basic tax 7 702,55 $, abatement 7 702,55 $ × 0,15 = 1 155,3825 $, rounded to 1 155,38 $.
+        var tax = TaxOnQuebecResident(75000m);
+
+        tax.ShouldBe(new QuebecResidentFederalIncomeTax(
+            Dollars(75000m), Dollars(865m), Dollars(9827m), Dollars(15000m), false, Dollars(3524.50m), Dollars(845m), Dollars(375m),
+            Dollars(1500m), Dollars(2124.45m), Dollars(1155.38m)));
+        tax.BasicTax.ShouldBe(Dollars(7702.55m));
+        tax.TaxAfterAbatement.ShouldBe(Dollars(6547.17m));
+    }
+
+    [Fact]
+    public void Gives_a_resident_of_quebec_no_abatement_without_basic_tax()
+    {
+        // 1 000 $: no QPP, EI 13 $, QPIP 5 $; tax 100 $, credits (15 000 $ + 13 $ + 5 $ + 1 000 $) × 0,10 = 1 601,80 $.
+        var tax = TaxOnQuebecResident(1000m);
+
+        tax.QppEnhancedDeduction.ShouldBe(Money.Zero);
+        tax.CanadaEmploymentAmount.ShouldBe(Dollars(1000m));
+        tax.NonRefundableCredits.ShouldBe(Dollars(1601.80m));
+        tax.BasicTax.ShouldBe(Money.Zero);
+        tax.QuebecAbatement.ShouldBe(Money.Zero);
+    }
+
+    [Fact]
+    public void Reduces_the_basic_personal_amount_of_a_resident_of_quebec_on_the_net_income()
+    {
+        // Net income of 300 000 $ − 1 065 $ = 298 935 $: the minimum, 13 000 $; credit amounts 13 000 $ + 3 524,50 $ + 845 $ + 500 $ +
+        // 1 500 $ = 19 369,50 $, credits 1 936,95 $; basic tax 72 743,55 $, abatement 10 911,5325 $, rounded to 10 911,53 $.
+        var tax = TaxOnQuebecResident(300000m);
+
+        tax.BasicPersonalAmount.ShouldBe(Dollars(13000m));
+        tax.BasicPersonalAmountReduced.ShouldBeTrue();
+        tax.TaxOnTaxableIncome.ShouldBe(Dollars(74680.50m));
+        tax.BasicTax.ShouldBe(Dollars(72743.55m));
+        tax.QuebecAbatement.ShouldBe(Dollars(10911.53m));
+    }
+
+    [Fact]
+    public void Refuses_for_a_resident_of_quebec_a_missing_or_negative_income_missing_contributions_and_a_deduction_above_the_income()
+    {
+        Should.Throw<DomainException>(() => FederalIncomeTax().TaxOnQuebecResident(null!, QuebecContributions(1000m)));
+        Should.Throw<DomainException>(() => FederalIncomeTax().TaxOnQuebecResident(Dollars(-1m), QuebecContributions(1000m))).Message.ShouldContain("negative");
+        Should.Throw<DomainException>(() => FederalIncomeTax().TaxOnQuebecResident(Dollars(1000m), null!)).Message.ShouldContain("payroll contributions");
+        Should.Throw<DomainException>(() => FederalIncomeTax().TaxOnQuebecResident(Dollars(100m), QuebecContributions(75000m)))
+            .Message.ShouldContain("above the employment income");
+    }
+
+    private static QuebecPayrollContributions QuebecContributions(decimal income) => QuebecPayroll().ContributionsOn(Dollars(income));
+
+    private static QuebecResidentFederalIncomeTax TaxOnQuebecResident(decimal income) =>
+        FederalIncomeTax().TaxOnQuebecResident(Dollars(income), QuebecContributions(income));
 
     private static PayrollContributions Contributions(decimal income) =>
         new FederalPayrollParameters(2026, Cpp(), Ei()).ContributionsOn(Dollars(income));

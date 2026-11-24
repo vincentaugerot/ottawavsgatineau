@@ -2,7 +2,8 @@ namespace OttawaVsGatineau.Domain.Taxation;
 
 // The contributions of an employee to the Quebec Pension Plan for one year, from QppParameters.ContributionsOn: the earnings each part
 // applies to, the base contribution, the first and the second enhancements, and their trace under the line identifiers of the
-// reference cases (data/reference-cases/README.md), on the lines of part 2 of schedule 8 of the T1 of a resident of Quebec (5005-S8).
+// reference cases (data/reference-cases/README.md), on the lines of part 2 of schedule 8 of the T1 of a resident of Quebec (5005-S8),
+// then what the federal and the Quebec income taxes make of them with their tax treatments.
 public sealed record QppContributions
 {
     public const string ContributoryEarningsLine = "qpp.contributory-earnings";
@@ -22,7 +23,9 @@ public sealed record QppContributions
         Money secondContributoryEarnings,
         Money @base,
         Money firstEnhancement,
-        Money secondEnhancement)
+        Money secondEnhancement,
+        CppTaxTreatment federalTaxTreatment,
+        QppQuebecTaxTreatment quebecTaxTreatment)
     {
         foreach (var (name, amount) in new[]
         {
@@ -42,6 +45,8 @@ public sealed record QppContributions
         Base = @base;
         FirstEnhancement = firstEnhancement;
         SecondEnhancement = secondEnhancement;
+        FederalTaxTreatment = federalTaxTreatment ?? throw new DomainException("The contributions of the QPP need their federal tax treatment.");
+        QuebecTaxTreatment = quebecTaxTreatment ?? throw new DomainException("The contributions of the QPP need their Quebec tax treatment.");
     }
 
     // The earnings of the base contribution and of the first enhancement (schedule 8 of Quebec, part 2, line 7).
@@ -55,6 +60,19 @@ public sealed record QppContributions
     public Money FirstEnhancement { get; }
 
     public Money SecondEnhancement { get; }
+
+    public CppTaxTreatment FederalTaxTreatment { get; }
+
+    public QppQuebecTaxTreatment QuebecTaxTreatment { get; }
+
+    // The base contributions for employment income that give the federal non-refundable credit (T1, line 30800).
+    public Money FederalBaseAmount => FederalTaxTreatment.BaseAmountOf(this);
+
+    // The federal deduction for the enhanced contributions (T1, line 22215).
+    public Money FederalEnhancedDeduction => FederalTaxTreatment.EnhancedDeductionOf(this);
+
+    // The Quebec deduction for the contributions (TP-1, line 248).
+    public Money QuebecDeduction => QuebecTaxTreatment.DeductionOf(this);
 
     // The base contribution and both enhancements: what the employer withholds, boxes B.A and B.B of the relevé 1.
     public Money Total => Base + FirstEnhancement + SecondEnhancement;

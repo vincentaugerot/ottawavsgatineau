@@ -7,7 +7,7 @@ namespace OttawaVsGatineau.Tests.Domain.Taxation;
 public sealed class QppContributionsTests
 {
     private static QppContributions Sample() =>
-        new(Dollars(71100m), Dollars(10400m), Dollars(3768.30m), Dollars(711m), Dollars(416m));
+        new(Dollars(71100m), Dollars(10400m), Dollars(3768.30m), Dollars(711m), Dollars(416m), QppFederalTaxTreatment(), QppQuebecTaxTreatment());
 
     [Fact]
     public void Holds_its_earnings_and_its_contributions_and_equals_another_with_the_same()
@@ -20,7 +20,29 @@ public sealed class QppContributionsTests
         contributions.FirstEnhancement.ShouldBe(Dollars(711m));
         contributions.SecondEnhancement.ShouldBe(Dollars(416m));
         contributions.ShouldBe(Sample());
-        contributions.ShouldNotBe(new QppContributions(Dollars(71100m), Dollars(10400m), Dollars(3768.30m), Dollars(711m), Dollars(415m)));
+        contributions.ShouldNotBe(new QppContributions(Dollars(71100m), Dollars(10400m), Dollars(3768.30m), Dollars(711m), Dollars(415m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()));
+    }
+
+    [Fact]
+    public void Gives_the_federal_credit_and_the_federal_and_quebec_deductions_of_its_tax_treatments()
+    {
+        // Credit 71 100 $ × 0,053 = 3 768,30 $; deductions 71 100 $ × 0,01 + 416 $ = 1 127 $.
+        var contributions = Sample();
+
+        contributions.FederalTaxTreatment.ShouldBe(QppFederalTaxTreatment());
+        contributions.QuebecTaxTreatment.ShouldBe(QppQuebecTaxTreatment());
+        contributions.FederalBaseAmount.ShouldBe(Dollars(3768.30m));
+        contributions.FederalEnhancedDeduction.ShouldBe(Dollars(1127m));
+        contributions.QuebecDeduction.ShouldBe(Dollars(1127m));
+    }
+
+    [Fact]
+    public void Refuses_a_missing_tax_treatment()
+    {
+        Should.Throw<DomainException>(() => new QppContributions(Dollars(71100m), Dollars(10400m), Dollars(3768.30m), Dollars(711m), Dollars(416m), null!, QppQuebecTaxTreatment()))
+            .Message.ShouldContain("federal tax treatment");
+        Should.Throw<DomainException>(() => new QppContributions(Dollars(71100m), Dollars(10400m), Dollars(3768.30m), Dollars(711m), Dollars(416m), QppFederalTaxTreatment(), null!))
+            .Message.ShouldContain("Quebec tax treatment");
     }
 
     [Fact]
@@ -55,9 +77,9 @@ public sealed class QppContributionsTests
         Money?[] amounts = [Dollars(71100m), Dollars(10400m), Dollars(3768.30m), Dollars(711m), Dollars(416m)];
 
         amounts[index] = null;
-        Should.Throw<DomainException>(() => new QppContributions(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, amounts[4]!));
+        Should.Throw<DomainException>(() => new QppContributions(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, amounts[4]!, QppFederalTaxTreatment(), QppQuebecTaxTreatment()));
         amounts[index] = Dollars(-0.01m);
-        Should.Throw<DomainException>(() => new QppContributions(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, amounts[4]!))
+        Should.Throw<DomainException>(() => new QppContributions(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, amounts[4]!, QppFederalTaxTreatment(), QppQuebecTaxTreatment()))
             .Message.ShouldContain("negative");
     }
 }

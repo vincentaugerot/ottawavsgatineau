@@ -17,26 +17,70 @@ public sealed class QppParametersTests
         qpp.FirstEnhancementRate.ShouldBe(new Rate(0.01m));
         qpp.AdditionalMaximumPensionableEarnings.ShouldBe(Dollars(80000m));
         qpp.SecondEnhancementRate.ShouldBe(new Rate(0.04m));
+        qpp.FederalTaxTreatment.ShouldBe(QppFederalTaxTreatment());
+        qpp.QuebecTaxTreatment.ShouldBe(QppQuebecTaxTreatment());
         qpp.ShouldBe(Qpp());
-        qpp.ShouldNotBe(new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.0495m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m)));
+        qpp.ShouldNotBe(new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(85000m), new Rate(0.04m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()));
     }
 
     [Fact]
     public void Refuses_a_missing_value()
     {
-        Should.Throw<DomainException>(() => new QppParameters(null!, Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m)));
-        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), null!, new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m)));
-        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), null!, new Rate(0.01m), Dollars(80000m), new Rate(0.04m)));
-        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), null!, Dollars(80000m), new Rate(0.04m)));
-        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), null!, new Rate(0.04m)));
-        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), null!))
+        Should.Throw<DomainException>(() => new QppParameters(null!, Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()));
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), null!, new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()));
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), null!, new Rate(0.01m), Dollars(80000m), new Rate(0.04m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()));
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), null!, Dollars(80000m), new Rate(0.04m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()));
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), null!, new Rate(0.04m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()));
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), null!, QppFederalTaxTreatment(), QppQuebecTaxTreatment()))
             .Message.ShouldContain("QPP");
+    }
+
+    [Fact]
+    public void Refuses_a_missing_tax_treatment()
+    {
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), null!, QppQuebecTaxTreatment()))
+            .Message.ShouldContain("tax treatments");
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), QppFederalTaxTreatment(), null!))
+            .Message.ShouldContain("tax treatments");
+    }
+
+    [Theory]
+    [InlineData(0.0495, 0.01)]
+    [InlineData(0.053, 0.0099)]
+    public void Refuses_a_federal_tax_treatment_whose_credit_and_deduction_rates_do_not_share_the_base_and_first_enhancement_rates(
+        decimal creditRate, decimal deductionRate)
+    {
+        var treatment = new CppTaxTreatment(new Rate(creditRate), new Rate(deductionRate), new Rate(1m));
+
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), treatment, QppQuebecTaxTreatment()))
+            .Message.ShouldContain("do not add up");
+    }
+
+    [Fact]
+    public void Refuses_a_quebec_deduction_rate_above_the_base_and_first_enhancement_rates()
+    {
+        var treatment = new QppQuebecTaxTreatment(new Rate(0.0631m), new Rate(1m));
+
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), QppFederalTaxTreatment(), treatment))
+            .Message.ShouldContain("would deduct more");
+    }
+
+    [Fact]
+    public void Gives_its_contributions_their_federal_and_quebec_tax_treatments()
+    {
+        // 75 000 $: contributory 66 500 $, second enhancement 200 $. Federal credit 66 500 $ × 0,053 = 3 524,50 $; deductions
+        // 665 $ + 200 $ = 865 $, federal and Quebec.
+        var contributions = Qpp().ContributionsOn(Dollars(75000m));
+
+        contributions.FederalBaseAmount.ShouldBe(Dollars(3524.50m));
+        contributions.FederalEnhancedDeduction.ShouldBe(Dollars(865m));
+        contributions.QuebecDeduction.ShouldBe(Dollars(865m));
     }
 
     [Fact]
     public void Refuses_a_negative_basic_exemption()
     {
-        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(-1m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m)))
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(-1m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()))
             .Message.ShouldContain("negative");
     }
 
@@ -45,14 +89,14 @@ public sealed class QppParametersTests
     [InlineData(2000)]
     public void Refuses_a_maximum_that_is_not_above_the_basic_exemption(decimal maximum)
     {
-        Should.Throw<DomainException>(() => new QppParameters(Dollars(maximum), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m)))
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(maximum), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()))
             .Message.ShouldContain("not above its basic exemption");
     }
 
     [Fact]
     public void Refuses_an_additional_maximum_below_the_maximum()
     {
-        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(69999.99m), new Rate(0.04m)))
+        Should.Throw<DomainException>(() => new QppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.053m), new Rate(0.01m), Dollars(69999.99m), new Rate(0.04m), QppFederalTaxTreatment(), QppQuebecTaxTreatment()))
             .Message.ShouldContain("below its maximum");
     }
 
@@ -71,7 +115,8 @@ public sealed class QppParametersTests
         var contributions = Qpp().ContributionsOn(Dollars(earnings));
 
         contributions.ShouldBe(new QppContributions(
-            Dollars(contributory), Dollars(secondContributory), Dollars(@base), Dollars(first), Dollars(second)));
+            Dollars(contributory), Dollars(secondContributory), Dollars(@base), Dollars(first), Dollars(second),
+            QppFederalTaxTreatment(), QppQuebecTaxTreatment()));
     }
 
     [Fact]

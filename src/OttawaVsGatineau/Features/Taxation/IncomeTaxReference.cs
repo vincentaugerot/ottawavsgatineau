@@ -4,16 +4,16 @@ using OttawaVsGatineau.Features.Sources;
 
 namespace OttawaVsGatineau.Features.Taxation;
 
-// The translation of data/<year>/federal/income-tax.json and data/<year>/ontario/income-tax.json (format in data/README.md) into the
-// income tax parameters of the domain, in the same form as PayrollReference: every error at once in a ReferenceDataException, each
-// naming the file and the path at fault, a rule between values at the path of their group ($.brackets, $.basicPersonalAmount,
-// $.surtax, $.healthPremium, $.taxReduction, $.lowIncomeTaxCredit).
+// The translation of data/<year>/federal/income-tax.json, data/<year>/ontario/income-tax.json and data/<year>/quebec/income-tax.json
+// (format in data/README.md) into the income tax parameters of the domain, in the same form as PayrollReference: every error at once
+// in a ReferenceDataException, each naming the file and the path at fault, a rule between values at the path of their group
+// ($.brackets, $.basicPersonalAmount, $.surtax, $.healthPremium, $.taxReduction, $.lowIncomeTaxCredit, $.workerDeduction,
+// $.livingAloneAmount).
 public static class IncomeTaxReference
 {
     public const string Subject = "income-tax";
 
-    // The paths that the federal income tax of a resident outside Quebec reads. $.quebecAbatementRate (a resident of Quebec) is read
-    // by the calculation that uses it.
+    // The paths that the federal income tax reads, $.quebecAbatementRate for a resident of Quebec.
     public const string Brackets = "$.brackets";
     public const string NonRefundableCreditRate = "$.nonRefundableCreditRate";
     public const string BasicPersonalAmount = "$.basicPersonalAmount";
@@ -22,6 +22,7 @@ public static class IncomeTaxReference
     public const string BasicPersonalAmountReductionStartsAbove = "$.basicPersonalAmount.reductionStartsAbove";
     public const string BasicPersonalAmountReductionEndsAt = "$.basicPersonalAmount.reductionEndsAt";
     public const string CanadaEmploymentAmount = "$.canadaEmploymentAmount";
+    public const string QuebecAbatementRate = "$.quebecAbatementRate";
 
     // The paths that the Ontario income tax of a person without spouse nor dependant reads, besides $.brackets,
     // $.nonRefundableCreditRate and $.basicPersonalAmount, a single amount in the Ontario file.
@@ -36,6 +37,16 @@ public static class IncomeTaxReference
     public const string LowIncomeTaxCreditReductionRate = "$.lowIncomeTaxCredit.reductionRate";
     public const string LowIncomeTaxCreditIndividualThreshold = "$.lowIncomeTaxCredit.individualThreshold";
     public const string LowIncomeTaxCreditFamilyThreshold = "$.lowIncomeTaxCredit.familyThreshold";
+
+    // The paths that the Quebec income tax of a person under 65, without spouse, who lives alone reads, besides $.brackets,
+    // $.nonRefundableCreditRate and $.basicPersonalAmount, a single amount in the Quebec file.
+    public const string WorkerDeduction = "$.workerDeduction";
+    public const string WorkerDeductionRate = "$.workerDeduction.rate";
+    public const string WorkerDeductionMaximum = "$.workerDeduction.maximum";
+    public const string LivingAloneAmount = "$.livingAloneAmount";
+    public const string LivingAloneAmountAmount = "$.livingAloneAmount.amount";
+    public const string LivingAloneAmountReductionThreshold = "$.livingAloneAmount.reductionThreshold";
+    public const string LivingAloneAmountReductionRate = "$.livingAloneAmount.reductionRate";
 
     // The ceiling and the rate of the bracket at that index, such as $.brackets[0].upTo; the last bracket has no ceiling.
     public static string BracketUpTo(int index) => $"{Brackets}[{index}].upTo";
@@ -68,12 +79,13 @@ public static class IncomeTaxReference
         var reductionStartsAbove = reader.Money(BasicPersonalAmountReductionStartsAbove);
         var reductionEndsAt = reader.Money(BasicPersonalAmountReductionEndsAt);
         var canadaEmploymentAmount = reader.Money(CanadaEmploymentAmount);
+        var quebecAbatementRate = reader.Rate(QuebecAbatementRate);
 
         var schedule = BuildBrackets(reader, brackets);
         var basicPersonalAmount = reader.Build(BasicPersonalAmount, () =>
             new Domain.Taxation.BasicPersonalAmount(maximum!, minimum!, reductionStartsAbove!, reductionEndsAt!));
         var parameters = reader.Build("$", () => new FederalIncomeTaxParameters(
-            document.Year, schedule!, nonRefundableCreditRate!, basicPersonalAmount!, canadaEmploymentAmount!));
+            document.Year, schedule!, nonRefundableCreditRate!, basicPersonalAmount!, canadaEmploymentAmount!, quebecAbatementRate!));
 
         return reader.Result(parameters);
     }
@@ -113,6 +125,30 @@ public static class IncomeTaxReference
             liftMaximum!, liftEmploymentIncomeRate!, liftReductionRate!, liftIndividualThreshold!, liftFamilyThreshold!));
         var parameters = reader.Build("$", () => new OntarioIncomeTaxParameters(
             document.Year, schedule!, nonRefundableCreditRate!, basicPersonalAmount!, surtax!, healthPremium!, taxReduction!, lowIncomeTaxCredit!));
+
+        return reader.Result(parameters);
+    }
+
+    public static QuebecIncomeTaxParameters Quebec(ReferenceDocument document)
+    {
+        Check(document, Jurisdiction.Quebec, "quebec");
+
+        var reader = new ReferenceReader(document);
+        var brackets = ReadBrackets(reader);
+        var nonRefundableCreditRate = reader.Rate(NonRefundableCreditRate);
+        var basicPersonalAmount = reader.Money(BasicPersonalAmount);
+        var workerDeductionRate = reader.Rate(WorkerDeductionRate);
+        var workerDeductionMaximum = reader.Money(WorkerDeductionMaximum);
+        var livingAloneAmount = reader.Money(LivingAloneAmountAmount);
+        var livingAloneReductionThreshold = reader.Money(LivingAloneAmountReductionThreshold);
+        var livingAloneReductionRate = reader.Rate(LivingAloneAmountReductionRate);
+
+        var schedule = BuildBrackets(reader, brackets);
+        var workerDeduction = reader.Build(WorkerDeduction, () => new Domain.Taxation.WorkerDeduction(workerDeductionRate!, workerDeductionMaximum!));
+        var livingAlone = reader.Build(LivingAloneAmount, () =>
+            new Domain.Taxation.LivingAloneAmount(livingAloneAmount!, livingAloneReductionThreshold!, livingAloneReductionRate!));
+        var parameters = reader.Build("$", () => new QuebecIncomeTaxParameters(
+            document.Year, schedule!, nonRefundableCreditRate!, basicPersonalAmount!, workerDeduction!, livingAlone!));
 
         return reader.Result(parameters);
     }

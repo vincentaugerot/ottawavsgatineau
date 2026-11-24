@@ -29,16 +29,22 @@ public static class PayrollReference
     // The path of data/<year>/federal/payroll.json that the parameters of an employee in Quebec read, with $.ei.maximumInsurableEarnings.
     public const string QuebecEmployeeRate = "$.ei.quebecEmployeeRate";
 
-    // The paths of data/<year>/quebec/payroll.json that the parameters of an employee in Quebec read. The tax treatments of the QPP and
-    // of the QPIP ($.qpp.federalTaxTreatment, $.qpp.quebecTaxTreatment, $.qpip.federalTaxTreatment) are read by the income tax.
+    // The paths of data/<year>/quebec/payroll.json that the parameters of an employee in Quebec read, the tax treatments of the QPP
+    // and of the QPIP included.
     public const string QppMaximumPensionableEarnings = "$.qpp.maximumPensionableEarnings";
     public const string QppBasicExemption = "$.qpp.basicExemption";
     public const string QppBaseRate = "$.qpp.baseRate";
     public const string QppFirstEnhancementRate = "$.qpp.firstEnhancementRate";
     public const string QppAdditionalMaximumPensionableEarnings = "$.qpp.additionalMaximumPensionableEarnings";
     public const string QppSecondEnhancementRate = "$.qpp.secondEnhancementRate";
+    public const string QppFederalCreditRate = "$.qpp.federalTaxTreatment.creditRate";
+    public const string QppFederalDeductionRate = "$.qpp.federalTaxTreatment.deductionRate";
+    public const string QppFederalSecondEnhancementDeductedShare = "$.qpp.federalTaxTreatment.secondEnhancementDeductedShare";
+    public const string QppQuebecDeductionRate = "$.qpp.quebecTaxTreatment.deductionRate";
+    public const string QppQuebecSecondEnhancementDeductedShare = "$.qpp.quebecTaxTreatment.secondEnhancementDeductedShare";
     public const string QpipMaximumInsurableEarnings = "$.qpip.maximumInsurableEarnings";
     public const string QpipEmployeeRate = "$.qpip.employeeRate";
+    public const string QpipFederalCreditShare = "$.qpip.federalTaxTreatment.creditShare";
 
     public static FederalPayrollParameters Federal(ReferenceDocument document)
     {
@@ -94,17 +100,29 @@ public static class PayrollReference
         var firstEnhancementRate = reader.Rate(QppFirstEnhancementRate);
         var additionalMaximumPensionableEarnings = reader.Money(QppAdditionalMaximumPensionableEarnings);
         var secondEnhancementRate = reader.Rate(QppSecondEnhancementRate);
+        var qppFederalCreditRate = reader.Rate(QppFederalCreditRate);
+        var qppFederalDeductionRate = reader.Rate(QppFederalDeductionRate);
+        var qppFederalSecondEnhancementDeductedShare = reader.Rate(QppFederalSecondEnhancementDeductedShare);
+        var qppQuebecDeductionRate = reader.Rate(QppQuebecDeductionRate);
+        var qppQuebecSecondEnhancementDeductedShare = reader.Rate(QppQuebecSecondEnhancementDeductedShare);
         var qpipMaximumInsurableEarnings = reader.Money(QpipMaximumInsurableEarnings);
         var qpipEmployeeRate = reader.Rate(QpipEmployeeRate);
+        var qpipFederalCreditShare = reader.Rate(QpipFederalCreditShare);
 
+        var qppFederalTaxTreatment = reader.Build("$.qpp.federalTaxTreatment", () =>
+            new CppTaxTreatment(qppFederalCreditRate!, qppFederalDeductionRate!, qppFederalSecondEnhancementDeductedShare!));
+        var qppQuebecTaxTreatment = reader.Build("$.qpp.quebecTaxTreatment", () =>
+            new QppQuebecTaxTreatment(qppQuebecDeductionRate!, qppQuebecSecondEnhancementDeductedShare!));
         var qpp = reader.Build("$.qpp", () => new QppParameters(
             maximumPensionableEarnings!,
             basicExemption!,
             baseRate!,
             firstEnhancementRate!,
             additionalMaximumPensionableEarnings!,
-            secondEnhancementRate!));
-        var qpip = reader.Build("$.qpip", () => new QpipParameters(qpipMaximumInsurableEarnings!, qpipEmployeeRate!));
+            secondEnhancementRate!,
+            qppFederalTaxTreatment!,
+            qppQuebecTaxTreatment!));
+        var qpip = reader.Build("$.qpip", () => new QpipParameters(qpipMaximumInsurableEarnings!, qpipEmployeeRate!, qpipFederalCreditShare!));
 
         var federalReader = new ReferenceReader(federal);
         var eiMaximumInsurableEarnings = federalReader.Money(MaximumInsurableEarnings);

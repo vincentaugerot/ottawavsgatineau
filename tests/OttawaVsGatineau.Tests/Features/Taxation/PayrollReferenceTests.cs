@@ -142,8 +142,11 @@ public sealed class PayrollReferenceTests
 
         parameters.ShouldBe(new QuebecPayrollParameters(
             2026,
-            new QppParameters(new Money(74600m), new Money(3500m), new Rate(0.053m), new Rate(0.01m), new Money(85000m), new Rate(0.04m)),
-            new QpipParameters(new Money(103000m), new Rate(0.0043m)),
+            new QppParameters(
+                new Money(74600m), new Money(3500m), new Rate(0.053m), new Rate(0.01m), new Money(85000m), new Rate(0.04m),
+                new CppTaxTreatment(new Rate(0.053m), new Rate(0.01m), new Rate(1m)),
+                new QppQuebecTaxTreatment(new Rate(0.01m), new Rate(1m))),
+            new QpipParameters(new Money(103000m), new Rate(0.0043m), new Rate(1m)),
             new EiParameters(new Money(68900m), new Rate(0.013m))));
     }
 
@@ -184,6 +187,9 @@ public sealed class PayrollReferenceTests
     [InlineData("qpp.basicExemption", 80000, "$.qpp", "The maximum pensionable earnings of the QPP")]
     [InlineData("qpp.additionalMaximumPensionableEarnings", 70000, "$.qpp", "The additional maximum pensionable earnings of the QPP")]
     [InlineData("qpip.maximumInsurableEarnings", 0, "$.qpip", "The maximum insurable earnings of the QPIP")]
+    [InlineData("qpp.federalTaxTreatment.creditRate", 0.0495, "$.qpp", "The credit rate and the deduction rate of the federal tax treatment of the QPP")]
+    [InlineData("qpp.quebecTaxTreatment.deductionRate", 0.07, "$.qpp", "The deduction rate of the Quebec tax treatment of the QPP")]
+    [InlineData("qpip.federalTaxTreatment.creditShare", 1.5, "$.qpip.federalTaxTreatment.creditShare", "The rate 1.5 is not a fraction between 0 and 1.")]
     public void Fails_on_a_value_or_a_rule_that_the_domain_refuses_naming_its_path_or_its_group(string name, double value, string path, string message)
     {
         var exception = Should.Throw<ReferenceDataException>(() =>
@@ -228,7 +234,10 @@ public sealed class PayrollReferenceTests
 
         parameters.Year.ShouldBe(2026);
         parameters.Qpp.BaseRate.ShouldBe(new Rate(0.053m));
+        parameters.Qpp.FederalTaxTreatment.ShouldBe(new CppTaxTreatment(new Rate(0.053m), new Rate(0.01m), new Rate(1m)));
+        parameters.Qpp.QuebecTaxTreatment.ShouldBe(new QppQuebecTaxTreatment(new Rate(0.01m), new Rate(1m)));
         parameters.Qpip.MaximumInsurableEarnings.ShouldBe(new Money(103000m));
+        parameters.Qpip.FederalCreditShare.ShouldBe(new Rate(1m));
         parameters.Ei.ShouldBe(new EiParameters(new Money(68900m), new Rate(0.013m)));
     }
 

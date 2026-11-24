@@ -13,8 +13,9 @@ public sealed class QpipParametersTests
 
         qpip.MaximumInsurableEarnings.ShouldBe(Dollars(100000m));
         qpip.EmployeeRate.ShouldBe(new Rate(0.005m));
+        qpip.FederalCreditShare.ShouldBe(new Rate(1m));
         qpip.ShouldBe(Qpip());
-        qpip.ShouldNotBe(new QpipParameters(Dollars(100000m), new Rate(0.0043m)));
+        qpip.ShouldNotBe(new QpipParameters(Dollars(100000m), new Rate(0.0043m), new Rate(1m)));
     }
 
     [Theory]
@@ -22,14 +23,15 @@ public sealed class QpipParametersTests
     [InlineData(-1)]
     public void Refuses_a_maximum_that_is_not_positive(decimal maximum)
     {
-        Should.Throw<DomainException>(() => new QpipParameters(Dollars(maximum), new Rate(0.005m))).Message.ShouldContain("not positive");
+        Should.Throw<DomainException>(() => new QpipParameters(Dollars(maximum), new Rate(0.005m), new Rate(1m))).Message.ShouldContain("not positive");
     }
 
     [Fact]
     public void Refuses_a_missing_value()
     {
-        Should.Throw<DomainException>(() => new QpipParameters(null!, new Rate(0.005m))).Message.ShouldContain("QPIP");
-        Should.Throw<DomainException>(() => new QpipParameters(Dollars(100000m), null!)).Message.ShouldContain("rate");
+        Should.Throw<DomainException>(() => new QpipParameters(null!, new Rate(0.005m), new Rate(1m))).Message.ShouldContain("QPIP");
+        Should.Throw<DomainException>(() => new QpipParameters(Dollars(100000m), null!, new Rate(1m))).Message.ShouldContain("rate");
+        Should.Throw<DomainException>(() => new QpipParameters(Dollars(100000m), new Rate(0.005m), null!)).Message.ShouldContain("credits");
     }
 
     [Theory]
@@ -42,7 +44,7 @@ public sealed class QpipParametersTests
     public void Computes_the_premium_of_a_whole_year_on_the_earnings_up_to_the_maximum_its_cent_half_up(
         decimal earnings, decimal insurable, decimal premium)
     {
-        Qpip().PremiumOn(Dollars(earnings)).ShouldBe(new QpipPremium(Dollars(insurable), Dollars(premium)));
+        Qpip().PremiumOn(Dollars(earnings)).ShouldBe(new QpipPremium(Dollars(insurable), Dollars(premium), new Rate(1m)));
     }
 
     [Fact]

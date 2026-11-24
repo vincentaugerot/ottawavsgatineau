@@ -6,14 +6,14 @@ using static OttawaVsGatineau.Tests.Features.Taxation.TaxationFiles;
 
 namespace OttawaVsGatineau.Tests.Features.Taxation;
 
-// The translation of data/<year>/federal/income-tax.json and data/<year>/ontario/income-tax.json into the income tax parameters of the
-// domain, on files written by the tests in the format of data/README.md, then on the real files.
+// The translation of data/<year>/federal/income-tax.json, data/<year>/ontario/income-tax.json and data/<year>/quebec/income-tax.json
+// into the income tax parameters of the domain, on files written by the tests in the format of data/README.md, then on the real files.
 public sealed class IncomeTaxReferenceTests
 {
     private const string File = IncomeTaxFile;
 
     [Fact]
-    public void Translates_the_brackets_the_credit_rate_the_basic_personal_amount_and_the_canada_employment_amount()
+    public void Translates_the_brackets_the_credit_rate_the_basic_personal_amount_the_canada_employment_amount_and_the_quebec_abatement()
     {
         var parameters = IncomeTaxReference.Federal(Document(IncomeTax()));
 
@@ -27,7 +27,8 @@ public sealed class IncomeTaxReferenceTests
             ]),
             new Rate(0.14m),
             new BasicPersonalAmount(new Money(16452m), new Money(14829m), new Money(181440m), new Money(258482m)),
-            new Money(1501m)));
+            new Money(1501m),
+            new Rate(0.165m)));
     }
 
     public static TheoryData<string> RequiredPaths() => [.. IncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal))];
@@ -129,6 +130,7 @@ public sealed class IncomeTaxReferenceTests
         parameters.NonRefundableCreditRate.ShouldBe(new Rate(0.14m));
         parameters.BasicPersonalAmount.ShouldBe(new BasicPersonalAmount(new Money(16452m), new Money(14829m), new Money(181440m), new Money(258482m)));
         parameters.CanadaEmploymentAmount.ShouldBe(new Money(1501m));
+        parameters.QuebecAbatementRate.ShouldBe(new Rate(0.165m));
     }
 
     [Fact]
@@ -301,6 +303,125 @@ public sealed class IncomeTaxReferenceTests
             $"{OntarioIncomeTaxFile}: $.basicPersonalAmount: value missing.",
         ]);
     }
+
+    [Fact]
+    public void Translates_the_quebec_brackets_credit_rate_basic_personal_amount_worker_deduction_and_living_alone_amount()
+    {
+        var parameters = IncomeTaxReference.Quebec(QuebecDocument(QuebecIncomeTax()));
+
+        parameters.ShouldBe(new QuebecIncomeTaxParameters(
+            2026,
+            new BracketSchedule(
+            [
+                new TaxBracket(new Money(54345m), new Rate(0.14m)),
+                new TaxBracket(new Money(108680m), new Rate(0.19m)),
+                new TaxBracket(new Money(132245m), new Rate(0.24m)),
+                new TaxBracket(null, new Rate(0.2575m)),
+            ]),
+            new Rate(0.14m),
+            new Money(18952m),
+            new WorkerDeduction(new Rate(0.06m), new Money(1450m)),
+            new LivingAloneAmount(new Money(2172m), new Money(42955m), new Rate(0.1875m))));
+    }
+
+    public static TheoryData<string> QuebecRequiredPaths() =>
+        [.. QuebecIncomeTaxValues.Keys.Where(path => path != "brackets[3].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal))];
+
+    [Theory]
+    [MemberData(nameof(QuebecRequiredPaths))]
+    public void Fails_on_a_missing_quebec_value_naming_its_file_and_its_path(string name)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Quebec(QuebecDocument(QuebecIncomeTax(without: name))));
+
+        exception.Errors.ShouldBe([$"{QuebecIncomeTaxFile}: $.{name}: value missing."]);
+    }
+
+    [Fact]
+    public void Fails_on_a_quebec_file_without_brackets_naming_them()
+    {
+        var without = QuebecIncomeTaxWithout(name => name.StartsWith("brackets[", StringComparison.Ordinal));
+
+        Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Quebec(QuebecDocument(without)))
+            .Errors.ShouldBe([$"{QuebecIncomeTaxFile}: $.brackets: list missing."]);
+    }
+
+    [Theory]
+    [InlineData("workerDeduction.maximum", -1, "$.workerDeduction", "The maximum of the deduction for workers")]
+    [InlineData("livingAloneAmount.reductionThreshold", -1, "$.livingAloneAmount", "The reduction threshold of the amount for a person living alone")]
+    [InlineData("basicPersonalAmount", -1, "$", "The Quebec basic personal amount of 2026")]
+    [InlineData("brackets[1].upTo", 50000, "$.brackets", "The ceiling")]
+    public void Fails_on_a_rule_of_a_quebec_group_naming_the_group(string name, double value, string group, string message)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() =>
+            IncomeTaxReference.Quebec(QuebecDocument(QuebecIncomeTax(changed: (name, (decimal)value)))));
+
+        exception.Errors.Single().ShouldStartWith($"{QuebecIncomeTaxFile}: {group}: {message}");
+    }
+
+    [Fact]
+    public void Gathers_every_error_of_the_quebec_file_at_once()
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Quebec(
+            QuebecDocument(QuebecIncomeTax(without: "workerDeduction.rate", changed: ("livingAloneAmount.reductionRate", 18.75m)))));
+
+        exception.Errors.Count.ShouldBe(2);
+        exception.Errors[0].ShouldBe($"{QuebecIncomeTaxFile}: $.workerDeduction.rate: value missing.");
+        exception.Errors[1].ShouldStartWith($"{QuebecIncomeTaxFile}: $.livingAloneAmount.reductionRate: The rate 18.75");
+    }
+
+    [Fact]
+    public void Refuses_a_document_that_is_not_the_quebec_income_tax_file()
+    {
+        Should.Throw<ArgumentException>(() => IncomeTaxReference.Quebec(Document(IncomeTax())))
+            .Message.ShouldContain("not the quebec income tax file");
+        Should.Throw<ArgumentException>(() => IncomeTaxReference.Federal(QuebecDocument(QuebecIncomeTax())))
+            .Message.ShouldContain("not the federal income tax file");
+    }
+
+    [Fact]
+    public void Translates_the_real_quebec_income_tax_file_of_2026()
+    {
+        var parameters = IncomeTaxReference.Quebec(ReferenceCatalog.LoadEmbedded().Document(2026, Jurisdiction.Quebec, IncomeTaxReference.Subject));
+
+        parameters.Year.ShouldBe(2026);
+        parameters.Brackets.Brackets.Select(bracket => (bracket.UpTo?.Amount, bracket.Rate.Fraction)).ShouldBe(
+        [
+            (54345m, 0.14m),
+            (108680m, 0.19m),
+            (132245m, 0.24m),
+            ((decimal?)null, 0.2575m),
+        ]);
+        parameters.NonRefundableCreditRate.ShouldBe(new Rate(0.14m));
+        parameters.BasicPersonalAmount.ShouldBe(new Money(18952m));
+        parameters.WorkerDeduction.ShouldBe(new WorkerDeduction(new Rate(0.06m), new Money(1450m)));
+        parameters.LivingAloneAmount.ShouldBe(new LivingAloneAmount(new Money(2172m), new Money(42955m), new Rate(0.1875m)));
+    }
+
+    [Fact]
+    public void Gives_the_quebec_parameters_of_each_year_that_has_the_file_and_names_the_file_of_a_year_without_it()
+    {
+        var reference = TaxationReference.From(Catalog((QuebecIncomeTaxFile, QuebecIncomeTax())));
+
+        reference.QuebecIncomeTaxYears.ShouldBe([2026]);
+        reference.FederalIncomeTaxYears.ShouldBeEmpty();
+        reference.QuebecIncomeTax(2026).ShouldBe(IncomeTaxReference.Quebec(QuebecDocument(QuebecIncomeTax())));
+        Should.Throw<KeyNotFoundException>(() => reference.QuebecIncomeTax(2027)).Message.ShouldContain("data/2027/quebec/income-tax.json");
+    }
+
+    [Fact]
+    public void Fails_on_the_errors_of_the_federal_and_the_quebec_files_at_once()
+    {
+        var catalog = Catalog((File, IncomeTax(without: "quebecAbatementRate")), (QuebecIncomeTaxFile, QuebecIncomeTax(without: "basicPersonalAmount")));
+
+        Should.Throw<ReferenceDataException>(() => TaxationReference.From(catalog)).Errors.ShouldBe(
+        [
+            $"{File}: $.quebecAbatementRate: value missing.",
+            $"{QuebecIncomeTaxFile}: $.basicPersonalAmount: value missing.",
+        ]);
+    }
+
+    private static ReferenceDocument QuebecDocument(string incomeTax) =>
+        TaxationFiles.Document(QuebecIncomeTaxFile, incomeTax, IncomeTaxReference.Subject, Jurisdiction.Quebec);
 
     private static ReferenceDocument OntarioDocument(string incomeTax) =>
         TaxationFiles.Document(OntarioIncomeTaxFile, incomeTax, IncomeTaxReference.Subject, Jurisdiction.Ontario);

@@ -28,9 +28,18 @@ internal static class TaxationSamples
         baseRate: new Rate(0.053m),
         firstEnhancementRate: new Rate(0.01m),
         additionalMaximumPensionableEarnings: Dollars(80000m),
-        secondEnhancementRate: new Rate(0.04m));
+        secondEnhancementRate: new Rate(0.04m),
+        federalTaxTreatment: QppFederalTaxTreatment(),
+        quebecTaxTreatment: QppQuebecTaxTreatment());
 
-    public static QpipParameters Qpip() => new(Dollars(100000m), new Rate(0.005m));
+    // The base rate gives the federal credit, the first enhancement and the whole second enhancement are deducted.
+    public static CppTaxTreatment QppFederalTaxTreatment() => new(new Rate(0.053m), new Rate(0.01m), new Rate(1m));
+
+    // The first enhancement and the whole second enhancement are deducted from the Quebec income.
+    public static QppQuebecTaxTreatment QppQuebecTaxTreatment() => new(new Rate(0.01m), new Rate(1m));
+
+    // The whole premium gives the federal credit.
+    public static QpipParameters Qpip() => new(Dollars(100000m), new Rate(0.005m), new Rate(1m));
 
     // Employment insurance at the rate of an employee in Quebec, with the same maximum as outside Quebec.
     public static EiParameters QuebecEi() => new(Dollars(65000m), new Rate(0.013m));
@@ -48,7 +57,9 @@ internal static class TaxationSamples
     // 15 000 $ up to 150 000 $ of net income, 13 000 $ from 250 000 $, in a straight line between both.
     public static BasicPersonalAmount BasicPersonalAmount() => new(Dollars(15000m), Dollars(13000m), Dollars(150000m), Dollars(250000m));
 
-    public static FederalIncomeTaxParameters FederalIncomeTax() => new(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m));
+    // An abatement of 15 % for a resident of Quebec.
+    public static FederalIncomeTaxParameters FederalIncomeTax() =>
+        new(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m), new Rate(0.15m));
 
     // Ontario brackets of 5 % up to 50 000 $, then 10 %.
     public static BracketSchedule OntarioBrackets() => new(
@@ -76,6 +87,22 @@ internal static class TaxationSamples
 
     public static OntarioIncomeTaxParameters OntarioIncomeTax() =>
         new(2026, OntarioBrackets(), new Rate(0.05m), Dollars(12000m), Surtax(), HealthPremium(), TaxReduction(), LowIncomeTaxCredit());
+
+    // Quebec brackets of 15 % up to 50 000 $, then 20 %.
+    public static BracketSchedule QuebecBrackets() => new(
+    [
+        new TaxBracket(Dollars(50000m), new Rate(0.15m)),
+        new TaxBracket(null, new Rate(0.20m)),
+    ]);
+
+    // 5 % of the work income, 1 000 $ at most.
+    public static WorkerDeduction WorkerDeduction() => new(new Rate(0.05m), Dollars(1000m));
+
+    // 2 000 $, reduced by 20 % of the family income above 40 000 $.
+    public static LivingAloneAmount LivingAloneAmount() => new(Dollars(2000m), Dollars(40000m), new Rate(0.20m));
+
+    public static QuebecIncomeTaxParameters QuebecIncomeTax() =>
+        new(2026, QuebecBrackets(), new Rate(0.15m), Dollars(18000m), WorkerDeduction(), LivingAloneAmount());
 
     public static ComputationStep Step(string lineId, decimal amount) =>
         new(lineId, $"Libellé de {lineId}", "t1", "ligne 1", Dollars(amount));

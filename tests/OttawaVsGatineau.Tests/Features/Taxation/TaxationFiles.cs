@@ -16,6 +16,8 @@ internal static class TaxationFiles
 
     public const string OntarioIncomeTaxFile = "data/2026/ontario/income-tax.json";
 
+    public const string QuebecIncomeTaxFile = "data/2026/quebec/income-tax.json";
+
     public static readonly IReadOnlyDictionary<string, decimal> PayrollValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
     {
         ["cpp.maximumPensionableEarnings"] = 74600m,
@@ -40,8 +42,14 @@ internal static class TaxationFiles
         ["qpp.firstEnhancementRate"] = 0.01m,
         ["qpp.additionalMaximumPensionableEarnings"] = 85000m,
         ["qpp.secondEnhancementRate"] = 0.04m,
+        ["qpp.federalTaxTreatment.creditRate"] = 0.053m,
+        ["qpp.federalTaxTreatment.deductionRate"] = 0.01m,
+        ["qpp.federalTaxTreatment.secondEnhancementDeductedShare"] = 1m,
+        ["qpp.quebecTaxTreatment.deductionRate"] = 0.01m,
+        ["qpp.quebecTaxTreatment.secondEnhancementDeductedShare"] = 1m,
         ["qpip.maximumInsurableEarnings"] = 103000m,
         ["qpip.employeeRate"] = 0.0043m,
+        ["qpip.federalTaxTreatment.creditShare"] = 1m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> IncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -57,6 +65,7 @@ internal static class TaxationFiles
         ["basicPersonalAmount.reductionStartsAbove"] = 181440m,
         ["basicPersonalAmount.reductionEndsAt"] = 258482m,
         ["canadaEmploymentAmount"] = 1501m,
+        ["quebecAbatementRate"] = 0.165m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> OntarioIncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -88,6 +97,24 @@ internal static class TaxationFiles
         ["lowIncomeTaxCredit.familyThreshold"] = 65000m,
     };
 
+    public static readonly IReadOnlyDictionary<string, decimal> QuebecIncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["brackets[0].upTo"] = 54345m,
+        ["brackets[0].rate"] = 0.14m,
+        ["brackets[1].upTo"] = 108680m,
+        ["brackets[1].rate"] = 0.19m,
+        ["brackets[2].upTo"] = 132245m,
+        ["brackets[2].rate"] = 0.24m,
+        ["brackets[3].rate"] = 0.2575m,
+        ["nonRefundableCreditRate"] = 0.14m,
+        ["basicPersonalAmount"] = 18952m,
+        ["workerDeduction.rate"] = 0.06m,
+        ["workerDeduction.maximum"] = 1450m,
+        ["livingAloneAmount.amount"] = 2172m,
+        ["livingAloneAmount.reductionThreshold"] = 42955m,
+        ["livingAloneAmount.reductionRate"] = 0.1875m,
+    };
+
     public static string Payroll(string? without = null, (string Path, decimal Value)? changed = null) =>
         File("payroll", Values(PayrollValues, without, changed));
 
@@ -100,12 +127,18 @@ internal static class TaxationFiles
     public static string OntarioIncomeTax(string? without = null, (string Path, decimal Value)? changed = null) =>
         File("income-tax", Values(OntarioIncomeTaxValues, without, changed), "ontario");
 
+    public static string QuebecIncomeTax(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("income-tax", Values(QuebecIncomeTaxValues, without, changed), "quebec");
+
     // The income tax file without every value whose path the predicate selects, such as every bracket.
     public static string IncomeTaxWithout(Func<string, bool> removed) =>
         File("income-tax", IncomeTaxValues.Where(value => !removed(value.Key)).ToDictionary(StringComparer.Ordinal));
 
     public static string OntarioIncomeTaxWithout(Func<string, bool> removed) =>
         File("income-tax", OntarioIncomeTaxValues.Where(value => !removed(value.Key)).ToDictionary(StringComparer.Ordinal), "ontario");
+
+    public static string QuebecIncomeTaxWithout(Func<string, bool> removed) =>
+        File("income-tax", QuebecIncomeTaxValues.Where(value => !removed(value.Key)).ToDictionary(StringComparer.Ordinal), "quebec");
 
     // A catalog of the given files, each at its path.
     public static ReferenceCatalog Catalog(params (string Path, string Content)[] files)

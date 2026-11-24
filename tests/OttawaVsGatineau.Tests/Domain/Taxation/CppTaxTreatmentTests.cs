@@ -40,6 +40,19 @@ public sealed class CppTaxTreatmentTests
         CppTaxTreatment().EnhancedDeductionOf(contributions).ShouldBe(Dollars(deduction));
     }
 
+    [Theory]
+    [InlineData(30000, 1404.50, 265)]
+    [InlineData(75000, 3524.50, 865)]
+    [InlineData(250000, 3524.50, 1065)]
+    public void Treats_the_contributions_to_the_qpp_the_same_way_for_the_federal_income_tax(decimal earnings, decimal baseAmount, decimal deduction)
+    {
+        // Contributory earnings of 26 500 $, 66 500 $ and 66 500 $ at 0.053; second enhancements of 0 $, 200 $ and 400 $.
+        var contributions = Qpp().ContributionsOn(Dollars(earnings));
+
+        QppFederalTaxTreatment().BaseAmountOf(contributions).ShouldBe(Dollars(baseAmount));
+        QppFederalTaxTreatment().EnhancedDeductionOf(contributions).ShouldBe(Dollars(deduction));
+    }
+
     [Fact]
     public void Deducts_only_its_share_of_the_second_enhancement_rounded_to_the_cent()
     {

@@ -18,16 +18,20 @@ public sealed class TaxationReference
 
     private readonly IReadOnlyDictionary<int, OntarioIncomeTaxParameters> _ontarioIncomeTax;
 
+    private readonly IReadOnlyDictionary<int, QuebecIncomeTaxParameters> _quebecIncomeTax;
+
     private TaxationReference(
         IReadOnlyDictionary<int, FederalPayrollParameters> federalPayroll,
         IReadOnlyDictionary<int, QuebecPayrollParameters> quebecPayroll,
         IReadOnlyDictionary<int, FederalIncomeTaxParameters> federalIncomeTax,
-        IReadOnlyDictionary<int, OntarioIncomeTaxParameters> ontarioIncomeTax)
+        IReadOnlyDictionary<int, OntarioIncomeTaxParameters> ontarioIncomeTax,
+        IReadOnlyDictionary<int, QuebecIncomeTaxParameters> quebecIncomeTax)
     {
         _federalPayroll = federalPayroll;
         _quebecPayroll = quebecPayroll;
         _federalIncomeTax = federalIncomeTax;
         _ontarioIncomeTax = ontarioIncomeTax;
+        _quebecIncomeTax = quebecIncomeTax;
     }
 
     // The years whose federal payroll file exists, ascending.
@@ -41,6 +45,9 @@ public sealed class TaxationReference
 
     // The years whose Ontario income tax file exists, ascending.
     public IReadOnlyList<int> OntarioIncomeTaxYears => [.. _ontarioIncomeTax.Keys.Order()];
+
+    // The years whose Quebec income tax file exists, ascending.
+    public IReadOnlyList<int> QuebecIncomeTaxYears => [.. _quebecIncomeTax.Keys.Order()];
 
     // The payroll parameters of an employee outside Quebec, from data/<year>/federal/payroll.json.
     public FederalPayrollParameters FederalPayroll(int year) =>
@@ -63,6 +70,11 @@ public sealed class TaxationReference
         _ontarioIncomeTax.GetValueOrDefault(year)
         ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Ontario, IncomeTaxReference.Subject)}: no such reference file.");
 
+    // The Quebec income tax parameters, from data/<year>/quebec/income-tax.json.
+    public QuebecIncomeTaxParameters QuebecIncomeTax(int year) =>
+        _quebecIncomeTax.GetValueOrDefault(year)
+        ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Quebec, IncomeTaxReference.Subject)}: no such reference file.");
+
     public static TaxationReference From(ReferenceCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
@@ -72,10 +84,11 @@ public sealed class TaxationReference
         var quebecPayroll = Translate(catalog, Jurisdiction.Quebec, PayrollReference.Subject, quebec => QuebecPayroll(catalog, quebec), errors);
         var federalIncomeTax = Translate(catalog, Jurisdiction.Federal, IncomeTaxReference.Subject, IncomeTaxReference.Federal, errors);
         var ontarioIncomeTax = Translate(catalog, Jurisdiction.Ontario, IncomeTaxReference.Subject, IncomeTaxReference.Ontario, errors);
+        var quebecIncomeTax = Translate(catalog, Jurisdiction.Quebec, IncomeTaxReference.Subject, IncomeTaxReference.Quebec, errors);
 
         // The Quebec payroll reads $.ei of the federal file too: an error there is reported once.
         return errors.Count == 0
-            ? new TaxationReference(federalPayroll, quebecPayroll, federalIncomeTax, ontarioIncomeTax)
+            ? new TaxationReference(federalPayroll, quebecPayroll, federalIncomeTax, ontarioIncomeTax, quebecIncomeTax)
             : throw new ReferenceDataException([.. errors.Distinct(StringComparer.Ordinal)]);
     }
 
