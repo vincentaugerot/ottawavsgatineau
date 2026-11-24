@@ -1,0 +1,100 @@
+# Outil de capture des sources
+
+Chaque valeur citée par Ottawa vs Gatineau renvoie à une preuve reproductible de sa source (`docs/architecture.md`, D4) : une capture de la page ou du PDF qui la donne, prise par cet outil et gardée dans `data/captures/<captureId>/`. Les relevés des oracles officiels des cas de référence (D5) passent aussi par lui.
+
+C'est un petit paquet Node : TypeScript exécuté directement par Node 24 (sans étape de build), Playwright pour piloter Chromium sans interface, pdf.js pour lire le texte des PDF.
+
+## Installation
+
+```text
+corepack enable
+pnpm --dir tools/capture install --frozen-lockfile
+```
+
+Playwright est figé à la version `1.58.1`, dont Chromium (révision 1208) est déjà installé sur le VPS des agents dans `~/.cache/ms-playwright`. Sur une autre machine :
+
+```text
+pnpm --dir tools/capture exec playwright install chromium
+```
+
+## Capturer une source
+
+Depuis la racine du dépôt :
+
+```text
+pnpm --dir tools/capture capture --url <URL> --id <captureId> [--selector <css>] [--pdf-page <n>]
+```
+
+| Option | Rôle |
+|---|---|
+| `--url <URL>` | URL absolue, `http` ou `https`, de la page ou du PDF. |
+| `--id <captureId>` | `<aaaa-mm-jj>-<éditeur>-<sujet>`, en minuscules, chiffres et tirets, daté du jour du relevé : `2026-11-25-cra-taux-federaux`. |
+| `--selector <css>` | Capture d'écran de cette zone seulement, au lieu de la page entière (page HTML seulement). Le texte reste celui de toute la page. |
+| `--pdf-page <n>` | Texte de la page `n` du PDF (à partir de 1), au lieu du document entier (PDF seulement). |
+| `--timeout <secondes>` | Délai du chargement de la source, 60 par défaut. |
+| `--locale <locale>` | Langue du navigateur et de son en-tête `Accept-Language`, `fr-CA` par défaut. |
+| `--captures-dir <chemin>` | Dossier des captures, `data/captures` du dépôt par défaut. Un chemin relatif part du dossier où la commande est tapée. |
+| `--help` | Affiche l'aide. |
+
+L'outil ouvre l'URL dans Chromium sans interface (`--no-sandbox` en root, comme les agents sur le VPS), attend l'événement `load` puis, au plus 5 secondes, que le réseau se calme, et écrit dans `data/captures/<captureId>/` :
+
+- `screenshot.png` : la page entière (fenêtre de 1280 pixels de large), ou la zone du sélecteur ;
+- `text.txt` : le texte visible de la page (`innerText`), en UTF-8, fins de ligne Unix. Les espaces insécables (U+00A0, U+202F) de la typographie française sont gardés tels que la page les sert : une citation doit les reprendre, ou les comparer après normalisation ;
+- `meta.json` : la description du relevé.
+
+Pour un PDF (type de contenu `application/pdf`, ou téléchargement déclenché par la navigation), aucune capture d'écran : `meta.json` garde l'empreinte SHA-256 du fichier tel que téléchargé, et `text.txt` le texte de la page `--pdf-page`, ou de toutes les pages séparées par un saut de page (`\f`). Le PDF lui-même n'est pas gardé.
+
+### `meta.json`
+
+```json
+{
+  "id": "2026-11-24-cra-taux-federaux",
+  "requestedUrl": "https://www.canada.ca/fr/...",
+  "finalUrl": "https://www.canada.ca/fr/...",
+  "capturedAt": "2026-11-24T10:40:23.719Z",
+  "httpStatus": 200,
+  "title": "Taux d’imposition et tranches de revenu pour l’année en cours (2026) - ...",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "e8e62d76...",
+  "files": { "screenshot": "screenshot.png", "text": "text.txt" },
+  "locale": "fr-CA",
+  "tool": { "name": "@ottawavsgatineau/capture", "version": "0.1.0", "browser": "chromium 145.0.7632.6" }
+}
+```
+
+- `capturedAt` : instant de la réponse, en UTC (ISO 8601).
+- `finalUrl` : l'URL après les redirections.
+- `kind` : `html` ou `pdf`. Pour un PDF, `pdfPage` (`null` pour tout le document), `pdfPageCount` et `fileSha256` sont remplis, et `files.screenshot` vaut `null`.
+- `textSha256` : empreinte des octets exacts de `text.txt`.
+
+## Une capture est immuable
+
+Un identifiant qui existe déjà dans `data/captures/` est refusé, sans rien écrire. Une capture se prépare dans un dossier temporaire caché du dossier des captures, puis prend sa place d'un coup : un relevé qui échoue n'écrit rien. Une capture commitée ne se modifie, ne se remplace ni ne se supprime jamais : une page qui change se capture de nouveau sous un nouvel identifiant, et la citation pointe vers lui.
+
+## Erreurs
+
+Le message dit ce qui a échoué, précédé de sa nature entre parenthèses, et rien n'est écrit.
+
+| Code | Cas |
+|---|---|
+| 0 | Capture écrite. |
+| 1 | `already-exists` (identifiant pris), `unreachable` (URL injoignable : nom inconnu, connexion refusée), `http-error` (statut 4xx ou 5xx), `timeout` (chargement trop long), `selector-not-found` (aucun élément visible ne correspond au sélecteur, après 5 secondes d'attente), `pdf-page-out-of-range`, `navigation-failed`, `browser-failed` (Chromium ne démarre pas). |
+| 2 | Argument invalide : option inconnue ou manquante, identifiant mal formé ou date impossible, URL relative, sélecteur invalide, `--selector` sur un PDF, `--pdf-page` sur une page HTML. |
+
+## Limites
+
+- Le texte caché de la page n'est pas dans `text.txt`, par exemple le contenu d'un `<details>` fermé (les taux provinciaux de la page des taux de l'ARC). Capturer la page où la valeur s'affiche, ou le PDF du même document.
+- Une page qui exige une action (cookie, formulaire, calculateur) n'est pas couverte : l'outil ne fait que charger l'URL. Les oracles qui demandent de remplir un formulaire auront besoin d'une option de plus.
+
+## Tests
+
+```text
+pnpm --dir tools/capture test
+```
+
+Vérifie les types (`tsc --noEmit`), puis lance `node --test` sans Internet : un serveur local sert une page HTML, un PDF de deux pages généré par les tests, une redirection, un 404, un 500 et une URL qui ne répond jamais. Les tests passent par la ligne de commande, comme un agent : page entière, zone d'un sélecteur, redirection, PDF entier et une de ses pages, identifiant déjà pris, et chaque erreur, qui ne doit rien écrire. `bash scripts/check.sh` ne lance pas ces tests : les lancer après toute modification de l'outil.

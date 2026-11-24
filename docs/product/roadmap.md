@@ -76,7 +76,7 @@ HardSlice à l'épreuve : la génération dans un dossier qui n'est pas vide (`-
 
 ### 1.2 Outil de capture des sources
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : chaque valeur de référence doit renvoyer à une preuve reproductible de sa source (architecture, D4). Les agents tournent en root sur le VPS, sans interface graphique ; Chromium de Playwright est déjà installé (`~/.cache/ms-playwright`). `scripts/` est un dossier protégé par HardSlice : l'outil va dans `tools/capture/`.
 
@@ -98,6 +98,26 @@ Critères d'acceptation :
 - Une seconde capture avec le même identifiant est refusée sans rien écrire.
 
 HardSlice à l'épreuve : un outil hors .NET dans une solution HardSlice. Noter si le check, les hooks (le check complet en fin de tour même quand seul du TypeScript a changé) ou les dossiers protégés gênent, et ce qu'il aurait fallu prévoir.
+
+#### Résultat
+
+- `tools/capture/` : paquet pnpm (`pnpm@12.23.0` par corepack), TypeScript exécuté directement par Node 24, sans build. Dépendances figées : `playwright` 1.58.1, dont Chromium (révision 1208, Chromium 145) était déjà dans `~/.cache/ms-playwright`, rien à télécharger ; `pdfjs-dist` 6.5.438 pour le texte des PDF ; `typescript` 7.0.2 et `@types/node` pour la vérification des types. `node_modules/` ignoré, `pnpm-lock.yaml` commité.
+- `pnpm --dir tools/capture capture --url <URL> --id <captureId> [--selector <css>] [--pdf-page <n>]`, plus `--timeout <secondes>` (60 par défaut), `--locale` (`fr-CA` par défaut) et `--captures-dir` (pour les tests). Écrit `screenshot.png`, `text.txt` et `meta.json` comme demandé ; `meta.json` ajoute `kind`, `selector`, `pdfPage`, `pdfPageCount`, `fileSha256`, `locale` et la version de Chromium. Le délai de 60 s porte sur le chargement de la source, pas sur le démarrage du navigateur (qui a son propre délai et son erreur `browser-failed`).
+- Une capture se prépare dans un dossier caché puis est renommée d'un coup : un identifiant pris est refusé avant d'ouvrir le navigateur, et une capture qui échoue n'écrit rien. Codes de sortie : 0, 1 (échec de capture, avec sa nature : `already-exists`, `unreachable`, `http-error`, `timeout`, `selector-not-found`, `pdf-page-out-of-range`), 2 (argument invalide, y compris un identifiant mal formé ou une date impossible).
+- Un PDF : headless Chromium le télécharge au lieu de l'afficher ; l'outil le relit alors par l'API de requêtes du même contexte, garde son empreinte et le texte de la page demandée (ou de toutes, séparées par `\f`).
+- `pnpm --dir tools/capture test` : `tsc --noEmit` puis 26 tests `node --test`, sans Internet, en 34 secondes (serveur local, PDF de deux pages généré par les tests) : page entière, zone d'un sélecteur, redirection, PDF entier et une page, identifiant déjà pris (deux cas), sélecteur introuvable ou caché ou invalide, 404, 500, délai dépassé, URL injoignable, `--selector` sur un PDF, `--pdf-page` sur une page, page hors du PDF, et sept arguments refusés. Chaque échec vérifie que rien n'est écrit.
+- Essai réel gardé : `data/captures/2026-11-24-cra-taux-federaux/`, page de l'ARC « Taux d'imposition et tranches de revenu pour l'année en cours (2026) », `https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/taux-imposition-tranches-revenu/annee-en-cours.html` (HTTP 200, page modifiée le 2026-06-25). Son `text.txt` contient le tableau des taux fédéraux de 2026 (14 %, 20,5 %, 26 %, 29 %, 33 %, avec leurs tranches). L'URL de l'ancienne page « taux d'impôt canadiens des particuliers » répond 404 en français : la page à jour est celle-ci. Une première capture de la page d'accueil de la section (sans les taux) a été supprimée avant tout commit. Une seconde capture avec le même identifiant est refusée (code 1) et laisse les trois fichiers identiques octet pour octet.
+- `AGENTS.md` : section « Capturing a source ». `tools/capture/README.md` en français.
+- `bash scripts/check.sh` : code 0 en 43 secondes, inchangé (aucun code .NET touché).
+- Une entrée ajoutée au journal des frictions : le check et les hooks ne connaissent que la solution .NET (les tests de l'outil ne tournent ni dans le check ni dans la CI protégée, et le hook de fin de tour lance tout le check même quand seul du TypeScript a changé). Les dossiers protégés n'ont rien gêné.
+
+#### Ce qui change les tâches suivantes
+
+- Toute capture passe par `pnpm --dir tools/capture capture` (installer d'abord avec `pnpm --dir tools/capture install --frozen-lockfile`). Identifiant daté du jour du relevé. Une capture commitée ne se modifie jamais : recapturer sous un nouvel identifiant.
+- `text.txt` garde les espaces insécables de la page (U+00A0 entre les chiffres et devant « $ » et « % » sur canada.ca) et les tabulations entre les cellules d'un tableau : le test des citations de la tâche 1.4 doit soit exiger le texte exact, soit comparer après une normalisation des espaces écrite et testée. À décider en 1.4.
+- Le texte caché n'est pas capturé : sur la page de l'ARC, les taux provinciaux sont dans des `<details>` fermés et n'apparaissent pas dans `text.txt`. Les tâches 1.7 et 1.8 capturent donc l'Ontario et le Québec sur d'autres pages ou PDF (T4127, ministères des Finances).
+- La tâche 1.6 peut citer `2026-11-24-cra-taux-federaux` pour les tranches et les taux fédéraux, ou recapturer sous un identifiant de son jour.
+- La tâche 1.11 (parcours scriptés des oracles) part de `capture()` de `tools/capture/src/capture.ts` : il lui faudra une option pour agir sur la page (remplir le formulaire) entre le chargement et la capture, aujourd'hui absente. Les tests de l'outil ne tournent dans aucune CI : `web.yml` (phase 5) ou un workflow à part devra les lancer.
 
 ### 1.3 Module Sources : la grille de confiance
 

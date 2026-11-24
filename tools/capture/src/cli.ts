@@ -1,0 +1,110 @@
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { capture, DEFAULT_TIMEOUT_MS } from './capture.ts';
+import { CaptureError, exitCodeOf } from './errors.ts';
+
+const USAGE = `Usage: pnpm --dir tools/capture capture --url <url> --id <captureId> [options]
+
+Captures a source into data/captures/<captureId>/: screenshot.png (none for a PDF), text.txt and meta.json.
+
+Options:
+  --url <url>             Absolute http or https URL of the page or PDF.
+  --id <captureId>        <yyyy-mm-dd>-<publisher>-<subject>, such as 2026-11-25-cra-taux-federaux.
+  --selector <css>        Screenshot this zone of the page instead of the whole page.
+  --pdf-page <n>          Keep the text of page n of a PDF (from 1) instead of the whole document.
+  --timeout <seconds>     Budget of the loading of the source (default ${DEFAULT_TIMEOUT_MS / 1000}).
+  --locale <locale>       Locale of the browser and its Accept-Language (default fr-CA).
+  --captures-dir <path>   Folder of the captures (default data/captures of the repository).
+  --help                  Print this help.
+
+Exit codes: 0 captured, 1 capture failed, 2 wrong argument.`;
+
+const DEFAULT_CAPTURES_DIR = fileURLToPath(new URL('../../../data/captures', import.meta.url));
+
+async function main(argv: readonly string[]): Promise<number> {
+  let values;
+  try {
+    ({ values } = parseArgs({
+      args: [...argv],
+      strict: true,
+      allowPositionals: false,
+      options: {
+        url: { type: 'string' },
+        id: { type: 'string' },
+        selector: { type: 'string' },
+        'pdf-page': { type: 'string' },
+        timeout: { type: 'string' },
+        locale: { type: 'string' },
+        'captures-dir': { type: 'string' },
+        help: { type: 'boolean' },
+      },
+    }));
+  } catch (error) {
+    return usageError(error instanceof Error ? error.message : String(error));
+  }
+  if (values.help === true) {
+    console.log(USAGE);
+    return 0;
+  }
+  if (values.url === undefined || values.id === undefined) {
+    return usageError('--url and --id are required.');
+  }
+  const pdfPage = values['pdf-page'] === undefined ? undefined : parsePositiveInteger('--pdf-page', values['pdf-page']);
+  const timeout = values.timeout === undefined ? undefined : parsePositiveInteger('--timeout', values.timeout);
+  if (pdfPage === null || timeout === null) {
+    return 2;
+  }
+  // pnpm runs the script from tools/capture: a relative path is read from the folder the command was typed in.
+  const base = process.env.INIT_CWD ?? process.cwd();
+  const capturesDir = values['captures-dir'] === undefined ? DEFAULT_CAPTURES_DIR : resolve(base, values['captures-dir']);
+
+  try {
+    const { directory, meta } = await capture({
+      url: values.url,
+      id: values.id,
+      capturesDir,
+      selector: values.selector,
+      pdfPage,
+      timeoutMs: timeout === undefined ? undefined : timeout * 1000,
+      locale: values.locale,
+    });
+    console.log(`Captured ${meta.requestedUrl} into ${directory}`);
+    console.log(`  final URL     ${meta.finalUrl}`);
+    console.log(`  HTTP status   ${meta.httpStatus}`);
+    console.log(`  title         ${meta.title ?? '(none)'}`);
+    console.log(`  content type  ${meta.contentType ?? '(none)'}`);
+    console.log(`  captured at   ${meta.capturedAt}`);
+    console.log(`  text SHA-256  ${meta.textSha256}`);
+    if (meta.fileSha256 !== null) {
+      console.log(`  file SHA-256  ${meta.fileSha256} (${meta.pdfPageCount} pages, text of ${meta.pdfPage === null ? 'every page' : `page ${meta.pdfPage}`})`);
+    }
+    return 0;
+  } catch (error) {
+    if (error instanceof CaptureError) {
+      console.error(`capture failed (${error.kind}): ${error.message}`);
+      if (error.kind === 'invalid-argument') {
+        console.error('Run with --help for the usage.');
+      }
+    } else {
+      console.error('capture failed:', error);
+    }
+    return exitCodeOf(error);
+  }
+}
+
+function parsePositiveInteger(name: string, value: string): number | null {
+  if (!/^[1-9]\d*$/.test(value)) {
+    usageError(`${name} must be a positive integer, got "${value}".`);
+    return null;
+  }
+  return Number(value);
+}
+
+function usageError(message: string): number {
+  console.error(`capture failed (invalid-argument): ${message}`);
+  console.error('Run with --help for the usage.');
+  return 2;
+}
+
+process.exitCode = await main(process.argv.slice(2));

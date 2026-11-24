@@ -71,3 +71,11 @@ Template for an entry:
 - Workaround tried: SideHub's instructions now go to `AGENTS.override.md`, ignored by git through `.git/info/exclude`, as in Ghostline; `.claude/commands/sidehub.md` stays ignored there too.
 - Verdict: documentation gap, and improvement suggestion: a section "Generate into an existing repository" in `docs/getting-started.md`, and protecting the files HardSlice writes in `.claude/` (`CLAUDE.md`, `settings.json`, `skills/`) rather than the whole folder.
 - Status: open.
+
+## 2026-11-24: check and hooks, a tool outside .NET is neither verified nor spared
+
+- Task: roadmap 1.2, the capture tool of the sources, a pnpm package in TypeScript in `tools/capture/` (Node 24, Playwright, `node --test`).
+- What happened: nothing in HardSlice got in the way of the tool itself. `tools/` and `data/` are not protected, the hooks refused nothing, and the edit hook stays silent after the edit of a `.ts` file, as it should. Two gaps remain. First, `dotnet hardslice check` knows only the .NET solution: the tests of the tool (`pnpm --dir tools/capture test`) run only if the agent remembers to, and the only CI, `.github/workflows/hardslice.yml`, is protected, so the tool needs a workflow of its own to be verified on a pull request. `AGENTS.md` now says to run them, but nothing enforces it. Second, the reverse: the hook at the end of a turn runs the full check (43 seconds here, Docker and the integration tests included) even when the turn changed only TypeScript, JSON data or a capture, which the check does not read.
+- Workaround tried: none needed. The tool has its own command, written in `AGENTS.md` (section "Capturing a source") and in `tools/capture/README.md`; `bash scripts/check.sh` and `pnpm --dir tools/capture test` both run before the commit.
+- Verdict: improvement suggestion. A setting of `hardslice.json` listing extra verification commands (`"extraChecks": [{ "name": "capture", "run": "pnpm --dir tools/capture test", "paths": ["tools/capture/"] }]`), which `dotnet hardslice check` runs and the generated CI inherits, would put a tool outside .NET under the same rule "you are not done until the check passes". The hook at the end of a turn could also skip the .NET part when no file it builds or tests changed since the last check that passed.
+- Status: open.

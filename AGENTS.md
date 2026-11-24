@@ -164,6 +164,23 @@ Ottawa vs Gatineau tells a household moving to the Ottawa and Gatineau region wh
 - Writing: no em dash anywhere (docs, code, comments, commit messages): use a comma, a colon, parentheses or a full stop. Product documentation and tasks in French; code, type names and commit messages in English (conventional commits, such as `feat(taxation): ...`). Canadian formats on the site: "1 234 $", "18 h 42".
 - Never commit a key or a secret: read it from user secrets in development and from an environment variable in production.
 
+### Capturing a source
+
+Every cited value, and every oracle result of a reference case, points to a capture of `data/captures/<captureId>/`, taken with the Node tool of `tools/capture/` (D4). Its full documentation, in French, is `tools/capture/README.md`.
+
+```text
+corepack enable
+pnpm --dir tools/capture install --frozen-lockfile
+pnpm --dir tools/capture capture --url <url> --id <captureId> [--selector <css>] [--pdf-page <n>]
+```
+
+- `<captureId>` is `<yyyy-mm-dd>-<publisher>-<subject>` in lowercase letters, digits and hyphens, dated the day of the capture, such as `2026-11-25-cra-taux-federaux`. A citation names it in its `capture` field.
+- It opens the URL in headless Chromium of Playwright (`--no-sandbox` as root), waits for the page to load (60 s at most, `--timeout <seconds>` otherwise) and writes `screenshot.png` (the whole page, or the zone of `--selector`), `text.txt` (the visible text, non-breaking spaces kept as served) and `meta.json` (requested and final URL, UTC instant, HTTP status, title, content type, SHA-256 of `text.txt`, version of the tool and of Chromium). A PDF has no screenshot: `meta.json` holds the SHA-256 of the file, and `text.txt` the text of page `--pdf-page`, or of the whole document.
+- A capture is immutable: an id that exists is refused and nothing is written. Never edit, replace or delete a committed capture: capture again under a new id, then point the citation to it.
+- It fails with exit code 1 on an unreachable URL, an HTTP status of 4xx or 5xx, a timeout or a selector that matches no visible element, and 2 on a wrong argument, writing nothing.
+- Capture the page that shows the value, French first (`/fr/` on canada.ca), and check that `text.txt` holds the quote before citing it. Text hidden on the page, such as a closed `<details>`, is not in `text.txt`: capture the page where it shows, or the PDF of the same document.
+- After a change of the tool, run `pnpm --dir tools/capture test` (offline, a local server and a generated PDF): `scripts/check.sh` does not run it.
+
 ### HardSlice preview
 
 This repository is built on the HardSlice preview `0.3.0-preview.1`, restored from NuGet.org. Its purpose is also to validate HardSlice for its next versions, so every task is also a test of HardSlice:

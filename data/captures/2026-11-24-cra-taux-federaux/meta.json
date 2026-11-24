@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-taux-federaux",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/taux-imposition-tranches-revenu/annee-en-cours.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/taux-imposition-tranches-revenu/annee-en-cours.html",
+  "capturedAt": "2026-11-24T10:40:23.719Z",
+  "httpStatus": 200,
+  "title": "Taux d’imposition et tranches de revenu pour l’année en cours (2026) - Impôt sur le revenu des particuliers - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "e8e62d76a44b314afd11e60b6d61a4341fa45d2d61340ed03b1ec4cc69c4c7b6",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
