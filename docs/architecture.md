@@ -1,0 +1,247 @@
+# Ottawa vs Gatineau : architecture
+
+Décisions prises avec le mainteneur le 24 novembre 2026, avant la première ligne de code. Chaque décision donne son pourquoi et les options écartées. Une décision ne change que par une nouvelle entrée datée dans ce fichier.
+
+La spec produit est dans [`product/spec.md`](product/spec.md), la feuille de route dans [`product/roadmap.md`](product/roadmap.md), les frictions avec HardSlice dans [`hardslice-friction.md`](hardslice-friction.md).
+
+## En bref
+
+| Sujet | Décision |
+|---|---|
+| Données de référence (barèmes, tarifs, loyers) | Fichiers JSON versionnés dans le dépôt (`data/`), embarqués dans l'API et lus au démarrage. Aucune copie en base. |
+| Base de données | PostgreSQL pour les écritures seulement (liste d'attente). Base `ottawavsgatineau` dans le PostgreSQL du projet Railway `side-hub`, créée par le mainteneur. |
+| Confiance | Chaque valeur cite sa source et porte trois mesures fixées par nous : autorité de la source, interprétation, vérification. Le niveau affiché en découle. |
+| Capture des sources | Script Playwright du dépôt, lancé par les agents. Contre-vérification par le mainteneur avec codex, hors de la file. |
+| Exactitude | Cas de référence écrits et relevés sur les oracles officiels avant le code, tests qui ne changent jamais leurs valeurs attendues. |
+| Calcul | Dans l'API .NET (HardSlice), seule implémentation. `GET /comparisons`, l'état du foyer dans l'URL. |
+| Front | Astro, prérendu statique, `/fr/` d'abord, `/en/` prévu dès la structure. |
+| Hébergement | Projet Railway `ottawavsgatineau` : un service API, un service front. Cloudflare comme registraire et DNS. |
+| Année | 2026 d'abord, puis 2027 ajoutée avant le lancement comme première mise à jour annuelle. |
+| Coût | Environ 3 à 5 $ US par mois, domaines compris. |
+
+## D1. Les données de référence sont des fichiers JSON du dépôt, lus par l'API
+
+**Décision.** Les barèmes fiscaux, les taux de cotisation, les tarifs (garde, électricité, transport, immatriculation) et les loyers par quartier sont des fichiers JSON dans `data/`, un fichier par année, juridiction et sujet :
+
+```text
+data/
+  sources.json                    registre des sources (une entrée par document cité)
+  2026/federal/income-tax.json    barème fédéral 2026
+  2026/federal/payroll.json       RPC, AE
+  2026/ontario/income-tax.json
+  2026/quebec/income-tax.json
+  2026/quebec/payroll.json        RRQ, RQAP
+  2026/gatineau/transit.json
+  ...
+  captures/<captureId>/           preuve de chaque relevé (voir D4)
+  reference-cases/2026/           cas de référence (voir D5)
+```
+
+Le projet web les embarque comme ressources (`EmbeddedResource`) : le binaire déployé contient exactement les fichiers que les tests ont lus. Au démarrage, l'API les lit, vérifie chaque règle (une valeur sans citation, une tranche qui ne monte pas, un taux hors de [0, 1] arrêtent le démarrage avec le fichier et le chemin fautifs) et les garde en mémoire sous forme de value objects du domaine. Le calcul ne lit jamais la base.
+
+Chaque nombre est une valeur citée, jamais un nombre nu :
+
+```json
+{
+  "basicPersonalAmount": {
+    "value": 12345,
+    "citation": {
+      "source": "cra-indexation-2026",
+      "quote": "texte exact copié de la source",
+      "location": "tableau 1, ligne « Montant personnel de base »",
+      "capture": "2026-11-25-cra-indexation-2026",
+      "interpretation": { "level": 1, "justification": "montant lu tel quel dans le tableau" },
+      "verification": { "status": "captured", "by": "agent", "on": "2026-11-25" }
+    }
+  }
+}
+```
+
+(Valeurs et identifiants d'illustration : la forme exacte est fixée par la tâche qui écrit le schéma.)
+
+**Pourquoi.**
+- Le chiffre testé est le chiffre servi : aucune étape entre les fichiers vérifiés et le calcul en production.
+- La mise à jour annuelle est une modification de fichiers, relue dans un diff git qui sert de trace : copier `data/2026` vers `data/2027`, changer les valeurs avec leurs citations, ajouter les cas de référence 2027, faire passer le check.
+- Les agents de la file travaillent dans le dépôt : ils écrivent les données là où l'API les lit, sans accès à une base de production.
+- Le simulateur ne dépend pas d'une base : pas de démarrage à froid, pas de panne de base qui casse le site.
+
+**Options écartées.**
+- *Tout dans un PostgreSQL serverless qui s'éteint au repos (Neon).* Gratuit, mais le premier visiteur après 5 minutes sans trafic attend le réveil de la base (mauvais pour le mobile et le référencement), un trafic continu dépasse les 100 CU-heures gratuites par mois, et la base servirait des données copiées que les tests n'ont pas lues.
+- *Tout dans un PostgreSQL managé classique (Railway), avec une copie des fichiers en base.* Choisie un temps, puis écartée le 24 novembre 2026 : une commande d'import, des tables et une migration à chaque changement de forme d'un barème, pour servir les mêmes valeurs que les fichiers, avec un risque d'écart entre ce qui est testé et ce qui est servi. Rien ne s'écrit dans ces données entre deux versions : la base n'apporte rien.
+- *Les valeurs en code C#.* Vérifiées par le compilateur, mais la citation de chaque valeur y devient du bruit, les fichiers ne se publient pas tels quels comme données ouvertes, et la mise à jour mélange données et code.
+
+**Coût.** 0 $.
+
+## D2. PostgreSQL ne sert qu'aux écritures
+
+**Décision.** HardSlice impose PostgreSQL et EF Core : on les garde, pour ce qui s'écrit vraiment. En v1, la liste d'attente du rapport détaillé (agrégat `WaitlistSignup`) ; plus tard, les scénarios enregistrés. La base `ottawavsgatineau`, avec un rôle à elle, vit dans le PostgreSQL (`pgvector`) du projet Railway `side-hub`. Le mainteneur la crée. Les services du projet `ottawavsgatineau` la joignent par son adresse publique (le réseau privé de Railway ne traverse pas les projets) : seules les inscriptions passent par là. L'API démarre et calcule sans base joignable. Les tests d'intégration gardent leur PostgreSQL de Testcontainers, comme tout projet HardSlice.
+
+**Pourquoi.** Une instance existe déjà : ajouter une base ne coûte rien. Les services du site restent dans leur propre projet, séparés de SideHub.
+
+**Options écartées.**
+- *Neon Free.* Gratuit aussi, mais un compte et une plateforme de plus pour une table.
+- *Un nouveau PostgreSQL dans le projet `ottawavsgatineau`.* Réseau privé, mais environ 1 $ par mois pour une seule table.
+- *Les services du site dans le projet `side-hub`.* Réseau privé, mais le site et SideHub partageraient leurs déploiements et leurs incidents.
+
+**Coût.** 0 $, plus quelques centimes de trafic sortant pour les inscriptions.
+
+## D3. La confiance : une grille fixée par nous, sur chaque valeur
+
+**Décision.** Chaque valeur qui sert au calcul cite sa source, et sa confiance se décompose en trois mesures que l'agent qui la relève doit justifier en une phrase chacune.
+
+1. **Autorité de la source**, fixée une fois par source dans `data/sources.json` :
+   - **A** : l'organisme qui fixe la valeur (loi, règlement, barème ou formulaire de l'ARC ou de Revenu Québec, ministère des Finances, grille d'Hydro-Québec, décision de la Commission de l'énergie de l'Ontario, tarifs d'OC Transpo, de la STO, de la SAAQ, d'un service de garde subventionné) ;
+   - **B** : un organisme public qui mesure sans fixer (SCHL, Statistique Canada, Institut de la statistique du Québec) ;
+   - **C** : une source privée reconnue (rapport de loyers affichés, Bureau d'assurance du Canada, CAA) ;
+   - **D** : notre propre estimation, avec sa méthode écrite dans `docs/methods/`.
+2. **Interprétation**, sur chaque citation :
+   - **1** : la valeur est lue telle quelle (un taux, un seuil, un tarif) ;
+   - **2** : elle est dérivée par un calcul simple et écrit (proratisation, mensuel vers annuel, indexation publiée) ;
+   - **3** : c'est une règle interprétée d'un texte (par exemple le traitement d'un résident de Gatineau qui travaille à Ottawa).
+3. **Vérification**, sur chaque citation :
+   - **capturée** : relevée par un agent avec le script de capture (D4) ;
+   - **contre-vérifiée** : retrouvée par le mainteneur, avec codex, depuis la source et sans partir de la première capture ;
+   - **revue** : une interprétation 3 lue et acceptée par le mainteneur.
+   - **contestée** : le mainteneur n'a pas retrouvé la valeur en contre-vérifiant ; elle reste « À confirmer » jusqu'à une nouvelle capture.
+
+**Niveau affiché**, calculé par le domaine (jamais écrit à la main) :
+- **À confirmer** : la citation n'est pas contre-vérifiée, ou elle est contestée, ou son interprétation est 3 sans revue, ou c'est un prix courant dont la durée de validité est passée ;
+- sinon **Officiel** pour une autorité A ou B, **Estimation** pour C ou D.
+
+Un poste du résultat prend le niveau le plus faible de ses valeurs (Officiel, puis Estimation, puis À confirmer) et la date de relevé la plus ancienne, et liste toutes ses sources. Les valeurs d'une année d'imposition ne vieillissent pas ; un prix courant (loyer affiché, essence, assurance) porte une durée de validité.
+
+Le niveau de chaque valeur et la liste des citations à contre-vérifier (les interprétations 3 d'abord) se lisent dans l'API : le mainteneur sait toujours ce qui attend son œil.
+
+**Pourquoi.** Le mainteneur veut la confiance la plus grande possible et la décider lui-même. Une étiquette seule (« officiel ») ne dit pas pourquoi ; la grille le dit, se vérifie par des tests et ne laisse aucune place au jugement non écrit d'un agent.
+
+**Options écartées.**
+- *Une étiquette unique par valeur* (officiel, à confirmer, estimation) écrite par l'agent : invérifiable, et rien ne distingue une source douteuse d'une lecture douteuse.
+- *La contre-vérification par un second agent de la file.* Le mainteneur préfère la faire lui-même avec codex, qui part d'un autre modèle.
+
+**Coût.** 0 $.
+
+## D4. Capture des sources : un script Playwright du dépôt
+
+**Décision.** Un script Node de `tools/capture/` (Playwright, Chromium sans interface, `--no-sandbox` car les agents tournent en root sur le VPS) ouvre une URL et écrit dans `data/captures/<captureId>/` :
+- la capture d'écran de la page (ou de la zone citée) ;
+- le texte de la page ;
+- `meta.json` : URL, instant du relevé, statut HTTP, titre, empreinte SHA-256 du texte.
+
+Pour un PDF, il garde l'empreinte du fichier et le texte de la page citée. Les agents l'utilisent pour chaque relevé, y compris les résultats des calculateurs officiels qui servent d'oracles (D5). Une citation renvoie à sa capture ; un test vérifie que chaque capture citée existe et que sa citation se trouve dans son texte.
+
+La contre-vérification se fait hors de la file : le mainteneur lance codex sur la procédure de `docs/sources/contre-verification.md`, et codex passe le statut à « contre-vérifiée » dans le fichier de données.
+
+**Pourquoi.** Une preuve reproductible pour chaque valeur, sans serveur MCP à approuver dans une session sans surveillance. Chromium de Playwright est déjà installé sur le VPS.
+
+**Options écartées.**
+- *Le serveur MCP Playwright pour les agents de la file* : demande une approbation interactive, et ne laisse pas de preuve normalisée.
+- *Des citations sans capture* : invérifiables une fois la page changée.
+
+**Coût.** 0 $. Les captures font grossir le dépôt d'environ 100 à 300 Ko chacune.
+
+## D5. Exactitude : cas de référence, oracles officiels, tests avant le code
+
+**Décision.**
+1. Pour chaque poste et chaque année, une tâche de recherche écrit les **cas de référence** avant le code : des foyers types, chacun avec une feuille de calcul ligne à ligne dans `docs/reference-cases/<année>/` qui cite la ligne du formulaire officiel (T1, ON428, TP-1) et la valeur des données utilisée, et ses valeurs attendues dans `data/reference-cases/<année>/<cas>.json`.
+2. Les cas sont **relevés sur les oracles officiels** quand il en existe, avec le script de capture : le calculateur du revenu disponible de Finances Québec pour un foyer de Gatineau, le calculateur en ligne des retenues sur la paie de l'ARC (PDOC) pour les cotisations, les calculateurs de prestations de l'ARC. Il n'existe pas d'oracle officiel complet de l'impôt de l'Ontario : son calcul se fait à la main sur le formulaire ON428, contrôlé par un second calculateur réputé, cité comme autorité C.
+3. La tâche d'implémentation **traduit les cas en tests d'abord**, puis écrit le code. Elle ne change jamais une valeur attendue : si un cas lui semble faux, elle s'arrête avec `sidehub-cli task blocker`.
+4. **Précision** : au cent près sur les feuilles de calcul, au dollar près face à un oracle qui arrondit. La règle d'arrondi de chaque autorité est écrite dans la feuille.
+5. Chaque calcul rend aussi sa **trace** : la liste des étapes (libellé, ligne du formulaire, montant). Les tests comparent les lignes intermédiaires, pas seulement le total ; le site affiche la trace dans « Détail du calcul ».
+6. Un cas porte le même statut de vérification qu'une valeur (D3) : le mainteneur contre-vérifie les relevés d'oracle avec codex avant le lancement.
+
+**Le résident de Gatineau qui travaille à Ottawa.** C'est le cas type de la région. L'impôt dépend de la province de résidence au 31 décembre (le Québec), mais l'employeur ontarien retient selon les règles de l'Ontario. Ce que nous croyons savoir et qu'une tâche de recherche dédiée doit établir, source par source, avant tout code : RPC au lieu du RRQ, assurance-emploi au taux hors Québec, aucune cotisation au RQAP retenue (à payer dans la déclaration du Québec), aucun impôt du Québec retenu (solde à payer, acomptes provisionnels, transfert d'une partie de l'impôt retenu vers le Québec à la ligne 43800 de la T1). Le simulateur donne l'écart annuel et, à part, l'effet sur la trésorerie (retenues contre impôt dû). Tant qu'un mécanisme n'a pas sa citation, il reste « À confirmer » (interprétation 3). Le cas inverse (Ottawa, emploi à Gatineau) n'entre en v1 que si la même recherche le couvre.
+
+**Pourquoi.** Un chiffre d'impôt faux tue la crédibilité du site. Des oracles officiels et des valeurs attendues écrites avant le code empêchent un agent de tester son code contre lui-même.
+
+**Options écartées.**
+- *Des tests écrits par la tâche qui écrit le code*, sans cas préalables : le code et ses attentes viendraient de la même lecture.
+- *Un contrôle par un calculateur commercial seul* : utile en second, jamais comme référence.
+
+## D6. Le modèle du domaine
+
+**Principe.** Un barème publié par l'ARC est une valeur, pas un agrégat : il n'a ni identité ni cycle de vie dans l'application. Le domaine riche est fait de value objects et de services de domaine purs ; les agrégats sont réservés à ce que l'application modifie. Ghostline a éprouvé le chemin « données lourdes » de HardSlice ; ce projet éprouve le chemin « calcul ».
+
+| Module | Domaine | Slices prévues |
+|---|---|---|
+| `Sources` | `SourceAuthority`, `InterpretationLevel`, `VerificationStatus`, `Citation`, `Source`, `Cited<T>` (une valeur et sa citation), `ConfidenceLevel` et sa règle de dérivation, `ReferenceEdition` (année, empreinte des fichiers) | `GetSources` (`GET /sources`, avec un filtre des citations à contre-vérifier) |
+| `Taxation` | `Money`, `Rate`, `TaxYear`, `TaxBracket`, `BracketSchedule`, crédits non remboursables, calcul fédéral (abattement du Québec compris), de l'Ontario (surtaxe, contribution santé, réduction d'impôt), du Québec ; cotisations RPC, RRQ, AE (taux du Québec ou non), RQAP ; taxes de vente (TVH, ou TPS et TVQ, sur un panier estimé) | aucune en v1 : la comparaison les appelle par le domaine |
+| `Benefits` | Allocation canadienne pour enfants, Allocation famille, Prestation ontarienne pour enfants, crédit pour la TPS/TVH, crédit d'impôt pour solidarité, Prestation Trillium, Allocation canadienne pour les travailleurs, prime au travail | aucune en v1 |
+| `Childcare` | contribution réduite d'un service subventionné du Québec, ou garde non subventionnée et son crédit d'impôt ; tarif plafonné de l'Ontario, déduction pour frais de garde | aucune en v1 |
+| `Housing` | `Neighbourhood` (côté, zone de la SCHL), loyer par nombre de chambres, électricité (Hydro Ottawa et ses périodes de tarifs, Hydro-Québec tarif D), chauffage | aucune en v1 |
+| `Transportation` | auto (immatriculation, permis, assurance estimée, carburant), laissez-passer OC Transpo et STO, interprovincial | aucune en v1 |
+| `Comparison` | `Household` (adultes, revenus d'emploi, lieu de travail, âges des enfants, besoins de garde, logement, autos, transport en commun), service `HouseholdBudget` qui enchaîne brut, cotisations, frais de garde, revenu net, impôts, prestations, puis coûts, et rend des `LineItem` (poste, montant de chaque côté, écart, niveau de confiance, sources, hypothèses, trace) | `CompareHouseholds` (`GET /comparisons?...`), `GetHouseholdArchetypes` |
+| `Waitlist` | agrégat `WaitlistSignup` : courriel, langue, version du texte de consentement, instant | `JoinWaitlist` (`POST /waitlist`) |
+
+- Le domaine n'appartient à aucun module (HS012) : `HouseholdBudget` compose les calculs de tous les modules, et la slice `CompareHouseholds` n'utilise que des contrats publics.
+- Le catalogue des données (lecture des fichiers embarqués, validation, accès typé par année, juridiction et sujet) est le contrat public du module `Sources` (`Features/Sources/ReferenceCatalog`). Chaque module traduit ses fichiers en value objects dans son contrat public.
+- **Les années.** L'année de comparaison est une année d'imposition N. Les prestations versées de juillet N à juin N+1 se calculent sur le revenu de N, en supposant un revenu stable (hypothèse affichée). Un tarif qui change en cours d'année porte sa période d'effet et se proratise au mois.
+- **La v1 calcule une année complète de résidence**, pas l'année d'arrivée.
+- Domain events : aucun en v1. Le premier viendra avec le courriel de confirmation de la liste d'attente, qui attend une solution d'outbox (limite connue de HardSlice).
+
+**Exceptions à HardSlice, écrites ici et notées dans `hardslice-friction.md`.**
+- `hardslice-query` exige un agrégat stocké (`--aggregate`) et génère une lecture EF Core. Les queries qui calculent à partir du domaine et du catalogue (`GetSources`, `CompareHouseholds`, `GetHouseholdArchetypes`) sont écrites à la main sur la forme exacte que génère `hardslice-query` (un fichier `<Slice>.cs` avec la query, son DTO, son handler `internal`, son validateur et son endpoint `TypedResults`, des tests au même chemin), et les règles HS004, HS006, HS015, HS016 et HS018 s'y appliquent comme ailleurs. Si HardSlice ajoute un template pour ce cas, les tâches suivantes l'utilisent.
+- `hardslice-value-object` exige un module : les value objects communs (`Money`, `Rate`) naissent dans le module qui les utilise le premier (`Taxation`), et les autres modules les utilisent depuis le domaine.
+
+**Options écartées.**
+- *Les barèmes comme agrégats* : ils n'ont pas de cycle de vie chez nous, et il faudrait les stocker (voir D1).
+- *Un module par juridiction* (`Federal`, `Ontario`, `Quebec`) : chaque poste traverserait trois modules ; le découpage par poste suit ce que l'utilisateur compare.
+
+## D7. Le calcul tourne dans l'API .NET
+
+**Décision.** L'API HardSlice est la seule implémentation du calcul, et le cœur de la vitrine. `GET /comparisons` prend le foyer dans la chaîne de requête et rend les postes des deux côtés, avec leur confiance, leurs sources et leur trace, et l'édition des données (année et empreinte). Une requête `GET` se met en cache et l'URL du simulateur suffit à partager un scénario, sans compte ni base. L'OpenAPI de .NET 10 décrit l'API ; le front en génère ses types TypeScript.
+
+**Options écartées.**
+- *Le calcul dans le navigateur* (portage TypeScript ou WebAssembly) : deux moteurs à tenir justes, ou plusieurs mégaoctets sur mobile, et l'API ne serait plus le cœur.
+- *Une requête `POST`* : ni cache ni URL partageable.
+
+## D8. Le front : Astro prérendu
+
+**Décision.** Un site Astro statique dans `web/`, en français d'abord sous `/fr/`, avec la structure de `/en/` (routes, fichiers de traduction, `hreflang`) prévue dès le départ et remplie après le lancement. Le simulateur est un îlot léger qui appelle l'API. Les pages de référencement (foyers types, quartiers, « vivre à Gatineau ou à Ottawa ») sont prérendues au build en appelant l'API du même commit : leurs chiffres sortent du même moteur que le simulateur. La page Méthode se génère depuis `GET /sources`. pnpm (par corepack), Node 24.
+
+**Options écartées.**
+- *Angular SSR* : un serveur Node à faire tourner, plus de JavaScript à hydrater, moins adapté à un site de contenu.
+- *Blazor* : WebAssembly trop lourd sur mobile ; en rendu serveur, de l'interface dans le projet HardSlice, hors des slices.
+- *Next.js* : un runtime Node et React sans avantage ici.
+
+## D9. Hébergement, CI et déploiement
+
+**Décision.**
+- Un seul dépôt `vincentaugerot/ottawavsgatineau` : la solution HardSlice à la racine, le front dans `web/`, l'outil de capture dans `tools/capture/`. Privé jusqu'au lancement, public ensuite (vitrine de HardSlice).
+- **Railway, projet `ottawavsgatineau`** : un service API (image .NET de la solution, une instance toujours allumée, sans mise en veille, car un démarrage à froid de .NET coûte une à deux secondes) et un service front (Caddy qui sert les fichiers construits et redirige). Pas de région au Canada chez Railway : la plus proche est l'est des États-Unis, environ 25 ms d'Ottawa.
+- **CI GitHub Actions** : `hardslice.yml` (généré, protégé) lance le check à chaque push et pull request ; un workflow `web.yml` à nous démarre PostgreSQL et l'API du commit, construit le front et ses pages prérendues, puis, sur `main`, le pousse sur le service front avec `railway up`. L'API se déploie par l'intégration GitHub de Railway après la CI. Les migrations (liste d'attente seulement) s'appliquent à la main, jamais au démarrage, comme le veut HardSlice.
+- **Domaines** : `ottawavsgatineau.com` et `gatineauvsottawa.com` chez Cloudflare (registraire à prix coûtant). DNS chez Cloudflare (le domaine racine vers Railway demande un CNAME aplati, que Cloudflare fait), `api.ottawavsgatineau.com` vers le service API, `gatineauvsottawa.com` redirigé en 301 en gardant le chemin. Le `.ca` plus tard : l'ACEI exige une présence au Canada (citoyen, résident permanent, société canadienne), à vérifier pour le mainteneur en 2027.
+- **Mesure d'audience** : Cloudflare Web Analytics, sans témoins, donc sans bandeau de consentement. La liste d'attente demande une politique de confidentialité et un consentement explicite (LPRPDE, Loi 25 du Québec).
+
+**Options écartées.**
+- *Le front sur Cloudflare Workers* : gratuit et plus proche des visiteurs, mais un déploiement et une plateforme de plus pour gagner moins d'un dollar par mois. Le cache de Cloudflare pourra se mettre devant Railway si le trafic grossit.
+- *Le VPS des agents* : gratuit, mais la production sur la machine où tournent les agents.
+- *Azure Container Apps, Cloud Run* : démarrages à froid, un compte de plus.
+
+**Coût mensuel estimé** (dollars américains, tarifs relevés le 24 novembre 2026) :
+
+| Poste | Coût |
+|---|---|
+| Service API (environ 150 Mo de mémoire, CPU au repos : 10 $ par Go-mois, 20 $ par vCPU-mois) | environ 2 $ |
+| Service front (Caddy, environ 20 Mo) | 0,30 à 0,50 $ |
+| Trafic sortant (0,05 $ par Go) | quelques centimes au départ |
+| PostgreSQL (base dans l'instance de `side-hub`) | 0 $ |
+| Deux domaines `.com` (environ 10,50 $ par an chacun) | environ 1,75 $ |
+| Cloudflare DNS, redirection, Web Analytics | 0 $ |
+| **Total** | **environ 3 à 5 $**, en partie couvert par l'usage inclus du forfait Railway |
+
+GitHub Actions est gratuit dans la limite des minutes du forfait tant que le dépôt est privé, et sans limite une fois public.
+
+## D10. L'année et les langues
+
+- **2026 d'abord** : toutes ses sources sont publiées et les oracles officiels la couvrent. **2027**, l'année d'arrivée du mainteneur, s'ajoute avant le lancement comme première mise à jour annuelle : elle prouve le processus avant que le site soit public. Le modèle accepte plusieurs années dès le départ.
+- **Français d'abord.** Le site public de la v1 est en français ; l'anglais vient après le lancement, dans la structure prévue. Formats canadiens : « 1 234 $ », « 18 h 42 ». Code, noms de types et messages de commit en anglais ; documentation produit et tâches en français.
+
+## D11. Hors de la v1
+
+- Le rapport détaillé payant et le paiement (la v1 n'a que la liste d'attente), les partenaires.
+- Les comptes et les scénarios enregistrés en base (la v1 partage par URL).
+- Les propriétaires : achat, taxe de bienvenue et droits de cession immobilière, impôt foncier.
+- Les travailleurs autonomes, les revenus de placement, les retraités, les étudiants.
+- L'année d'arrivée : résidence partielle, délai de carence de la RAMQ chiffré.
+- Les courriels sortants (confirmation de la liste d'attente) : pas d'outbox dans HardSlice.
+- L'anglais (après le lancement) et le `.ca`.

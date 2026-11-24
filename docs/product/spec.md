@@ -1,0 +1,126 @@
+# Ottawa vs Gatineau : spécifications produit
+
+Statut : spec de départ, écrite le 24 novembre 2026 avec les décisions d'architecture du même jour ([`../architecture.md`](../architecture.md)). C'est la source de vérité produit pour les agents : une tâche qui la contredit s'arrête et le signale. Domaines visés : `ottawavsgatineau.com`, puis `.ca` ; `gatineauvsottawa.com` en redirection. Nom de domaine non encore acheté (voir les prérequis de la [feuille de route](roadmap.md)).
+
+## 1. Pourquoi ce projet
+
+- Un foyer qui arrive dans la région d'Ottawa et de Gatineau choisit d'abord une province : l'Ontario d'un côté de la rivière, le Québec de l'autre. Impôts, cotisations, allocations, garde des enfants, loyers, électricité, taxes, auto : presque tout change d'un pont à l'autre.
+- Les comparaisons qui circulent sont partielles (l'impôt seul, ou un loyer moyen), rarement sourcées, souvent périmées.
+- Ottawa vs Gatineau dit à un foyer ce qu'il lui reste chaque année de chaque côté, poste par poste, avec la source et le niveau de confiance de chaque chiffre, et ce qui change au-delà de l'argent.
+- Deux buts :
+  1. un produit public utile et crédible pour les nouveaux arrivants francophones, qui pourra se monétiser plus tard (rapport détaillé, partenaires) ;
+  2. la vitrine publique de HardSlice, le framework open source du mainteneur qui oblige les agents IA à respecter une architecture en vertical slices avec un domaine riche. C'est le deuxième projet construit dessus, après Ghostline.
+
+## 2. Publics
+
+| Public | Ce qu'il cherche | Ce qu'on lui donne |
+|---|---|---|
+| Nouveaux arrivants francophones (immigrants, mutations, fonctionnaires fédéraux) | Où vivre pour garder le plus d'argent, sans mauvaise surprise | Le simulateur, le détail de chaque poste, « au-delà de l'argent » |
+| Résidents qui envisagent de traverser la rivière | L'effet d'un déménagement sur leur budget | Le même simulateur, par quartier |
+| Personnes qui travaillent de l'autre côté | Ce que change l'emploi à Ottawa pour un résident de Gatineau | Le cas du navetteur, avec l'effet sur la trésorerie |
+| Curieux, journalistes | Des chiffres vérifiables | La page Méthode, les sources, les données ouvertes |
+
+Requêtes visées : « Ottawa vs Gatineau », « vivre à Gatineau ou Ottawa », « impôt Gatineau Ottawa », « garderie Gatineau Ottawa », « loyer Gatineau Ottawa ».
+
+## 3. Ce que le simulateur calcule
+
+### Le foyer
+
+- Un ou deux adultes, chacun avec son revenu d'emploi annuel brut et son lieu de travail (Ottawa, Gatineau, télétravail).
+- Les enfants, par âge (0 à 17 ans), et pour les 0 à 5 ans le besoin de garde (jours par semaine, place subventionnée ou non).
+- Le logement : nombre de chambres, quartier choisi de chaque côté (ou la moyenne de la ville), chauffage compris dans le loyer ou non.
+- Les autos (0, 1 ou 2, kilométrage annuel) et les laissez-passer de transport en commun.
+
+### L'année
+
+Une année d'imposition complète de résidence : 2026 d'abord, 2027 avant le lancement. Les prestations versées de juillet à juin se calculent sur le revenu de l'année, en supposant un revenu stable (hypothèse affichée). L'année d'arrivée (résidence partielle) est hors de la v1.
+
+### Les postes
+
+| Poste | Côté Ottawa | Côté Gatineau |
+|---|---|---|
+| Impôts et cotisations | Impôt fédéral, impôt de l'Ontario (surtaxe, contribution santé, réduction d'impôt), RPC, AE | Impôt fédéral avec l'abattement du Québec, impôt du Québec, RRQ, AE au taux du Québec, RQAP |
+| Allocations et crédits remboursables | Allocation canadienne pour enfants, Prestation ontarienne pour enfants, crédit pour la TPS/TVH, Prestation Trillium, Allocation canadienne pour les travailleurs | Allocation canadienne pour enfants, Allocation famille, crédit pour la TPS/TVH, crédit d'impôt pour solidarité, prime au travail, Allocation canadienne pour les travailleurs |
+| Garde des enfants | Tarif plafonné des services de garde de l'Ontario, déduction pour frais de garde | Contribution réduite d'un service subventionné, ou garde non subventionnée et son crédit d'impôt |
+| Loyer par quartier | Loyer moyen par quartier et nombre de chambres | Idem |
+| Électricité et chauffage | Hydro Ottawa (tarifs de la Commission de l'énergie de l'Ontario), chauffage | Hydro-Québec (tarif D), chauffage |
+| Taxes de vente | TVH sur un panier de consommation estimé | TPS et TVQ sur le même panier |
+| Auto | Immatriculation, permis, assurance estimée, carburant | Immatriculation avec la contribution d'assurance de la SAAQ, permis, assurance estimée, carburant |
+| Transport en commun | OC Transpo, et le passage vers Gatineau | STO, et le passage vers Ottawa |
+
+Le résultat donne, de chaque côté : le revenu brut, chaque poste, et **ce qu'il reste par an et par mois**, puis l'écart poste par poste. Chaque poste a son niveau de confiance, ses sources et sa trace de calcul.
+
+### Le cas du navetteur
+
+Un résident de Gatineau qui travaille à Ottawa paie l'impôt du Québec (province de résidence au 31 décembre), mais son employeur retient selon les règles de l'Ontario. Le simulateur montre l'écart annuel et, à part, l'effet sur la trésorerie : retenues à la source, impôt dû au Québec, acomptes, transfert d'une partie de l'impôt retenu. Chaque mécanisme est établi par une recherche sourcée avant le code ([architecture, D5](../architecture.md)). Le cas inverse (Ottawa, emploi à Gatineau) entre en v1 seulement si la même recherche le couvre.
+
+## 4. Confiance et sources
+
+C'est la promesse du site : **chaque chiffre renvoie à sa source**, et dit pourquoi on peut s'y fier.
+
+- Chaque valeur qui sert au calcul cite sa source : texte exact, emplacement (URL, section, tableau, page ou ligne), date du relevé, capture d'écran gardée dans le dépôt.
+- Sa confiance se décompose en trois mesures fixées par nous ([architecture, D3](../architecture.md)) : **autorité de la source** (A : l'organisme qui fixe la valeur, B : un organisme public qui la mesure, C : une source privée reconnue, D : notre estimation), **interprétation** (1 : lue telle quelle, 2 : dérivée par un calcul simple et écrit, 3 : règle interprétée d'un texte), **vérification** (capturée par un agent, contre-vérifiée par le mainteneur, revue par le mainteneur pour une interprétation 3).
+- Le site affiche un niveau qui en découle : **Officiel**, **Estimation** ou **À confirmer**. Un poste prend le niveau le plus faible de ses valeurs.
+- Les calculs sont vérifiés sur des cas de référence relevés sur les oracles officiels (calculateur du revenu disponible de Finances Québec, calculateurs de l'ARC).
+- Un poste ne paraît sur le site public que si ses cas de référence ont été contre-vérifiés par le mainteneur.
+- « Estimation, pas un avis fiscal » : le site le dit, et dit quelles situations il ne couvre pas.
+
+## 5. Fonctionnalités de la v1
+
+### Simulateur (page d'accueil)
+
+- Un formulaire court, sur mobile d'abord : le foyer en quelques questions, des valeurs par défaut pour le reste.
+- Le résultat sur la même page : ce qu'il reste de chaque côté, l'écart, puis les postes, du plus gros écart au plus petit, chacun avec son niveau de confiance.
+- Chaque poste s'ouvre sur son détail : la trace du calcul, les hypothèses, les sources avec leur date.
+- L'URL contient le foyer : elle se partage telle quelle.
+
+### Pages prérendues
+
+- **Foyers types** (personne seule, couple sans enfant, famille avec deux enfants en garderie, navetteur...) : une page chacun, avec ses chiffres calculés par l'API au build.
+- **Quartiers** : une page par quartier des deux villes (loyer, électricité, transport), et des comparaisons de quartiers voisins.
+- **Au-delà de l'argent** : ce qui change sans être un montant, chaque point sourcé. Par exemple : la langue de l'école (au Québec, l'école publique en français pour la plupart des enfants d'immigrants), le délai de carence de l'assurance maladie du Québec pour un nouvel arrivant, l'encadrement des loyers, le régime d'assurance auto, la rareté des places en garderie subventionnée, les ponts et le trajet.
+- **Méthode et sources** : la grille de confiance, chaque source avec son autorité, chaque poste avec ses cas de référence, l'édition des données (année et empreinte).
+
+### Liste d'attente du rapport détaillé
+
+- Un courriel, la langue, un consentement explicite (case non cochée, texte versionné). Aucun courriel n'est envoyé en v1.
+- Une politique de confidentialité (LPRPDE, Loi 25 du Québec) et la personne responsable.
+
+## 6. Ce qu'on ne fait pas
+
+- Pas de logo, de charte graphique ni de nom d'un organisme public. Mention sur chaque page : « Site indépendant, sans lien avec les gouvernements du Canada, de l'Ontario ou du Québec, ni les villes d'Ottawa et de Gatineau. »
+- Pas de chiffre sans source, pas de chiffre inventé : une valeur sans source officielle est marquée et le dit.
+- Pas de conseil fiscal ni financier personnalisé.
+- Pas de témoins de suivi ni de publicité.
+- Pas de commentaires ni de forum.
+
+## 7. Exigences transverses
+
+- **Français d'abord**, français canadien (courriel, fin de semaine, « 1 234 $ », « 18 h 42 »). La structure de l'anglais (`/en/`, fichiers de traduction, `hreflang`) est prévue dès le départ et remplie après le lancement.
+- **Mobile d'abord, rapide** : pages statiques, très peu de JavaScript hors du simulateur.
+- **Référencement** : une URL propre par page, titres et descriptions par page, plan du site, données structurées.
+- **Accessibilité WCAG 2.1 AA.**
+- **Méthode publique** : à son lancement, le dépôt devient public, données et captures comprises.
+- Aucun tiret cadratin, nulle part.
+
+## 8. Hors de la v1
+
+- Le rapport détaillé payant, le paiement, les partenaires.
+- Les comptes et les scénarios enregistrés.
+- Les propriétaires (achat, taxe de bienvenue, droits de cession immobilière, impôt foncier).
+- Les travailleurs autonomes, les revenus de placement, les retraités, les étudiants.
+- L'année d'arrivée et le délai de carence chiffré.
+- Les courriels sortants.
+- L'anglais (juste après le lancement) et le `.ca`.
+- Les autres municipalités de la région (Chelsea, Cantley, Rockland...).
+
+## 9. Questions ouvertes
+
+1. Quelles sources pour les loyers par quartier ? La SCHL publie des moyennes par zone (autorité B), sur tous les logements loués, en dessous des loyers affichés que paie un nouvel arrivant ; les rapports de loyers affichés sont privés (autorité C). À trancher par la recherche de la phase 3.
+2. Comment estimer l'assurance auto, faute de tarif public des assureurs privés ? À trancher par la recherche de la phase 3.
+3. Le traitement exact du navetteur (section 3) : à établir par la recherche de la phase 2.
+4. Les conditions de reproduction des captures de pages officielles dans un dépôt public : à vérifier avant le lancement.
+
+## 10. Pistes techniques
+
+L'architecture est dans [`../architecture.md`](../architecture.md), celle qu'impose HardSlice dans `AGENTS.md`, la feuille de route dans [`roadmap.md`](roadmap.md).

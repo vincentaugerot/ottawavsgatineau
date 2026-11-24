@@ -1,0 +1,398 @@
+# Ottawa vs Gatineau : feuille de route
+
+Ce fichier découpe [`spec.md`](spec.md) en phases jusqu'au site public de la v1, puis la phase en cours en tâches. Chaque tâche de la phase en cours est assez détaillée pour devenir une tâche SideHub telle quelle : son titre, puis sa description. Les phases suivantes seront détaillées quand la précédente aura donné ses résultats. Les décisions d'architecture sont dans [`../architecture.md`](../architecture.md).
+
+Les tâches passent une par une, dans l'ordre, dans la file de l'agent de ce dépôt. Chacune est exécutée par un agent neuf, qui n'a ni la conversation qui l'a préparée ni le contexte des tâches précédentes, et personne ne relit entre deux tâches. Chaque tâche ne s'appuie donc que sur ce que les précédentes ont livré dans le dépôt.
+
+## Règles communes à toutes les tâches
+
+1. **Lire avant d'agir** : `AGENTS.md` (à partir de la tâche 1.2), [`../architecture.md`](../architecture.md), [`spec.md`](spec.md), la tâche elle-même, puis les sections « Résultat » des tâches déjà faites dans ce fichier. Un « Résultat » qui corrige la description d'une tâche suivante prime sur elle : suis-le et dis-le dans ton résumé.
+2. **HardSlice** : chaque élément se construit avec son skill et son template (`add-module`, `add-aggregate`, `add-slice`, `add-domain-event`), jamais à la main. Seule exception : celles que [`../architecture.md`](../architecture.md) (D6) écrit, et que la tâche rappelle. Ne jamais modifier un fichier protégé (liste dans `AGENTS.md`, section « Forbidden »), ne jamais affaiblir une règle.
+3. **Une tâche n'est finie que quand `bash scripts/check.sh` réussit** (code de sortie 0), et pour une tâche qui touche `web/` ou `tools/`, leurs commandes de vérification aussi. Puis un commit, sans pousser, message en anglais au format conventionnel (`feat(taxation): ...`). Puis `sidehub-cli task done --summary "..."`.
+4. **Données de référence** : chaque nombre qui sert au calcul cite sa source selon la grille de confiance (architecture, D3) et renvoie à une capture faite avec `tools/capture` (D4). Jamais une valeur de mémoire, jamais une valeur inventée. Une valeur sans source officielle trouvée porte l'autorité et l'interprétation qu'elle mérite, avec sa justification, et le niveau « À confirmer » qui en découle. L'agent ne marque jamais une citation « contre-vérifiée » ni « revue » : c'est le mainteneur.
+5. **Règle de calcul** : on part des cas de référence (`data/reference-cases/`, `docs/reference-cases/`), traduits en tests avant le code. On ne change jamais une valeur attendue pour faire passer un test. Si un cas semble faux, on s'arrête.
+6. **S'arrêter plutôt qu'inventer** : `sidehub-cli task blocker --reason "..."`, avec une raison claire (ce qui manque, ce qui a été essayé, ce qu'il faut décider), plutôt que d'inventer une donnée, de contourner une règle ou de rendre une tâche à moitié faite.
+7. **Frictions HardSlice** : toute friction (règle qui bloque un besoin légitime, diagnostic flou ou trompeur, template ou skill qui ne couvre pas le besoin, documentation qui manque) et toute suggestion, même petite, va dans [`../hardslice-friction.md`](../hardslice-friction.md) au moment où elle arrive, au format de son modèle. Le résumé de fin de tâche cite les entrées ajoutées, ou dit qu'il n'y en a aucune. Ne jamais corriger HardSlice depuis ce dépôt.
+8. **Fin de tâche** : cocher la tâche ici (`- [x] Fait le <date>`), puis écrire sous elle « Résultat » (ce qui a été livré, chiffres compris) et « Ce qui change les tâches suivantes ».
+9. **Écriture** : aucun tiret cadratin, nulle part (docs, code, commentaires, commits) : une virgule, deux-points, des parenthèses ou un point à la place. Documentation produit en français ; code, noms de types et messages de commit en anglais.
+10. **Outils** : .NET 10 (`export PATH="$HOME/.dotnet:$PATH"`), Docker pour les tests d'intégration, Node 24 et pnpm par corepack (`corepack enable`). Jamais de clé ni de secret dans le dépôt.
+
+## Prérequis humains
+
+Ce que seul le mainteneur peut faire. Aucune tâche de la phase 1 n'en dépend ; chaque tâche qui en dépendra le dira.
+
+- [ ] **P1. Hook pre-commit** (après la tâche 1.1) : `git config core.hooksPath .githooks`. Facultatif : le check tourne de toute façon dans chaque tâche et en CI.
+- [ ] **P2. Pousser `main`** quand les tâches sont commitées (bouton « À pousser » de SideHub ou `git push`). La CI HardSlice (`.github/workflows/hardslice.yml`) tourne alors sur GitHub, dans la limite des minutes gratuites tant que le dépôt est privé.
+- [ ] **P3. Contre-vérifier les citations avec codex**, au fil des tâches 1.6 à 1.11, selon la procédure que la tâche 1.5 écrit (`docs/sources/contre-verification.md`), et revoir les interprétations 3. Ne bloque pas la file : bloque la publication d'un poste (spec, section 4).
+- [ ] **P4. Base de données** (avant la phase 4) : créer la base `ottawavsgatineau` et un rôle à elle dans le PostgreSQL `pgvector` du projet Railway `side-hub`, activer son proxy TCP public, garder la chaîne de connexion pour le service API.
+- [ ] **P5. Projet Railway `ottawavsgatineau`** (avant la phase 5) : le créer, le relier au dépôt GitHub, créer un jeton de projet et le mettre dans les secrets GitHub Actions (`RAILWAY_TOKEN`).
+- [ ] **P6. Domaines** (avant la phase 5) : vérifier la disponibilité puis acheter `ottawavsgatineau.com` et `gatineauvsottawa.com` chez Cloudflare ; activer Cloudflare Web Analytics.
+- [ ] **P7. Avant le lancement** : vérifier les conditions de reproduction des captures de pages officielles dans un dépôt public (spec, question 4), rendre le dépôt public, protéger la branche `main` (checks requis).
+- [ ] **P8. Plus tard** : vérifier l'éligibilité au `.ca` (présence au Canada exigée par l'ACEI).
+- [ ] **P9. Facultatif, côté HardSlice** : un template de query qui calcule sans agrégat stocké (voir `../hardslice-friction.md`). Les tâches s'en passent, et l'utiliseront s'il existe.
+
+## Phase 1 : fondations et premier poste vérifié
+
+But : prouver toute la chaîne sur le poste qui compte le plus, l'impôt et les cotisations d'une personne seule salariée en 2026, des deux côtés. Données citées et capturées, cas de référence relevés sur les oracles officiels, calcul testé ligne à ligne, servi par `GET /comparisons`.
+
+### 1.1 Générer la solution avec le template HardSlice
+
+- [ ] À faire.
+
+Contexte : le dépôt ne contient que `docs/` (architecture, spec, feuille de route, journal des frictions) et des fichiers que SideHub génère pour ses agents : `AGENTS.md` et `GEMINI.md` à la racine (ignorés par git via `.git/info/exclude`), `.claude/commands/sidehub.md` et `.sidehub/`. Les templates HardSlice `0.3.0-preview.1` sont installés (`dotnet new list hardslice`), le SDK .NET 10 et Docker aussi.
+
+À lire : `/root/Github/hardslice/docs/getting-started.md`, la section « Known limitations » de `/root/Github/hardslice/README.md`, `docs/architecture.md`, et `/root/Github/ghostline/AGENTS.md` (sa section « Ghostline » et « HardSlice preview » sont le modèle de la section à écrire).
+
+Travail :
+- Supprimer `AGENTS.md` et `GEMINI.md` générés par SideHub (ce ne sont pas des fichiers du projet), retirer leurs lignes `/AGENTS.md` et `/GEMINI.md` de `.git/info/exclude` (fichier local, jamais commité) et y ajouter `/AGENTS.override.md`, où SideHub écrira ses consignes une fois que `AGENTS.md` sera celui de HardSlice, comme dans Ghostline. Ne toucher à aucune autre ligne.
+- Générer la solution à la racine : `dotnet new hardslice-api --name OttawaVsGatineau --no-sample --output .`. Si le template refuse un fichier existant, ne jamais forcer sur `docs/` : s'arrêter et le dire.
+- Lancer `bash scripts/check.sh` sur la solution telle que générée.
+- Compléter la partie de l'application d'`AGENTS.md` (le template la laisse à l'application) : une section « Ottawa vs Gatineau » qui dit ce qu'est le projet, renvoie à `docs/product/spec.md`, `docs/architecture.md` et `docs/product/roadmap.md` (à lire avant toute fonctionnalité), résume les règles des données (architecture D1, D3, D4 : chaque nombre cité et capturé, jamais de mémoire, jamais « contre-vérifiée » par un agent), les exceptions HardSlice de D6, les règles d'écriture (aucun tiret cadratin, docs en français, code en anglais), et une section « HardSlice preview » sur le modèle de Ghostline (template toujours, journal des frictions, résumé qui cite les entrées, ne jamais corriger HardSlice d'ici).
+- Vérifier avec `git status --ignored` qu'aucun fichier de SideHub ni secret n'entre dans le commit.
+
+Critères d'acceptation :
+- `bash scripts/check.sh` sort avec 0.
+- Le commit contient la solution générée (`OttawaVsGatineau.slnx`, `src/OttawaVsGatineau/`, `src/OttawaVsGatineau.Domain/`, `tests/`, `hardslice.json`, `scripts/`, `docs/rules/`, `.claude/CLAUDE.md`, `.claude/settings.json`, `.claude/skills/`, `.github/workflows/hardslice.yml`, `.githooks/`), et l'`AGENTS.md` de HardSlice avec la section « Ottawa vs Gatineau ».
+- Ni `.sidehub/`, ni `AGENTS.override.md`, ni `.claude/commands/sidehub.md`, ni `.claude/settings.local.json` ne sont suivis par git ; `docs/` est inchangé, sauf ce fichier et le journal des frictions.
+
+HardSlice à l'épreuve : la génération dans un dossier qui n'est pas vide (`--output .`, avec `docs/` et `.claude/` déjà là) et sa cohabitation avec les fichiers d'instructions d'un autre outil ; un premier check sur une solution sans le module d'exemple.
+
+### 1.2 Outil de capture des sources
+
+- [ ] À faire.
+
+Contexte : chaque valeur de référence doit renvoyer à une preuve reproductible de sa source (architecture, D4). Les agents tournent en root sur le VPS, sans interface graphique ; Chromium de Playwright est déjà installé (`~/.cache/ms-playwright`). `scripts/` est un dossier protégé par HardSlice : l'outil va dans `tools/capture/`.
+
+À lire : `docs/architecture.md` (D3, D4), `AGENTS.md`.
+
+Travail :
+- Un petit paquet Node dans `tools/capture/` (pnpm, TypeScript exécuté directement par Node 24, sans étape de build), qui dépend de `playwright` à une version dont Chromium est déjà installé si possible.
+- `pnpm --dir tools/capture capture --url <URL> --id <captureId> [--selector <css>] [--pdf-page <n>]` : ouvre l'URL dans Chromium sans interface (`--no-sandbox` en root), attend la fin du chargement (60 s au plus), et écrit dans `data/captures/<captureId>/` : `screenshot.png` (la page entière, ou la zone du sélecteur), `text.txt` (le texte visible), `meta.json` (URL demandée, URL finale, instant du relevé en UTC, statut HTTP, titre, type de contenu, empreinte SHA-256 de `text.txt`, version de l'outil).
+- Un PDF : pas de capture d'écran, mais l'empreinte SHA-256 du fichier dans `meta.json` et le texte de la page `--pdf-page` (ou de tout le document) dans `text.txt`.
+- Une capture est immuable : un identifiant qui existe déjà est refusé. Format de l'identifiant : `<aaaa-mm-jj>-<éditeur>-<sujet>` en minuscules et tirets (par exemple `2026-11-25-cra-taux-federaux`).
+- Erreurs claires et code de sortie non nul : URL injoignable, statut 4xx ou 5xx, délai dépassé, sélecteur introuvable.
+- Tests avec `node --test`, sans Internet : une page HTML et un PDF de test servis par un serveur local, l'identifiant déjà pris, le sélecteur introuvable.
+- `tools/capture/README.md` en français, et une section « Capturing a source » dans `AGENTS.md`.
+- Un essai réel, gardé et commité : la page des taux d'impôt fédéraux des particuliers sur canada.ca, en français.
+
+Critères d'acceptation :
+- `pnpm --dir tools/capture test` réussit, et `bash scripts/check.sh` aussi.
+- L'essai réel a sa capture complète dans `data/captures/`, dont le texte contient les taux de la page.
+- Une seconde capture avec le même identifiant est refusée sans rien écrire.
+
+HardSlice à l'épreuve : un outil hors .NET dans une solution HardSlice. Noter si le check, les hooks (le check complet en fin de tour même quand seul du TypeScript a changé) ou les dossiers protégés gênent, et ce qu'il aurait fallu prévoir.
+
+### 1.3 Module Sources : la grille de confiance
+
+- [ ] À faire.
+
+Contexte : la grille de confiance (architecture, D3) est le cœur de la crédibilité du site. Elle se code une fois, dans le domaine, et tout le reste en dépend. Aucun agrégat ici : ce sont des value objects, sans base ni slice.
+
+À lire : `docs/architecture.md` (D3, D6), `docs/product/spec.md` (section 4), les skills `add-module` et `add-aggregate` (section des value objects).
+
+Travail :
+- `add-module` : module `Sources` (route `/sources`), enregistré dans `Program.cs`.
+- Avec `hardslice-value-object` (module `Sources`), un par un :
+  - `Source` : identifiant (minuscules et tirets), éditeur, titre, URL absolue en `https`, autorité, justification de l'autorité (non vide), langue ;
+  - `Interpretation` : niveau (1, 2 ou 3) et justification non vide ;
+  - `Verification` : statut (`Captured`, `CounterChecked`, `Reviewed`, `Disputed`), qui (`agent` ou `maintainer`), date ; `CounterChecked`, `Reviewed` et `Disputed` exigent `maintainer` ;
+  - `Citation` : source, texte exact (non vide), emplacement (non vide), capture, date du relevé, interprétation, vérification, date de fin de validité facultative (prix courants) ;
+  - `CitedValue` : une valeur décimale et sa citation ;
+  - `LineConfidence` : le niveau d'un poste, sa date de relevé la plus ancienne et ses sources, qui se construit à partir de plusieurs valeurs citées et prend la plus faible.
+- Les énumérations (`SourceAuthority` A à D, `ConfidenceLevel` `Official`, `Estimate`, `ToConfirm`, les statuts) n'ont pas de template : les écrire à la main, chacune dans son fichier, et le noter dans le journal des frictions.
+- La règle du niveau affiché, dans le domaine, qui reçoit la date du jour en paramètre (HS010) : `ToConfirm` si la citation n'est pas contre-vérifiée ni revue, si elle est contestée, si son interprétation est 3 sans revue, ou si sa validité est passée ; sinon `Official` pour une autorité A ou B, `Estimate` pour C ou D. Ordre du plus fort au plus faible : `Official`, `Estimate`, `ToConfirm`.
+
+Critères d'acceptation :
+- Les tests unitaires couvrent chaque ligne de la règle (chaque autorité, chaque niveau d'interprétation, chaque statut, une validité passée et une validité à venir) et chaque refus des constructeurs (`DomainException`).
+- `LineConfidence` d'un poste qui mêle `Official` et `ToConfirm` donne `ToConfirm` et la date la plus ancienne.
+- Le module est dans la carte d'`AGENTS.md`. Le check réussit, sans marqueur `TODO(hardslice):`.
+
+HardSlice à l'épreuve : un premier module fait seulement de value objects, sans agrégat ni slice ; `hardslice-value-object` pour des valeurs à plusieurs champs (il génère un seul `decimal`) et des énumérations sans template.
+
+### 1.4 Fichiers de données : format, registre des sources et catalogue
+
+- [ ] À faire.
+
+Contexte : les données de référence sont des fichiers JSON du dépôt, embarqués dans l'API et lus au démarrage (architecture, D1). Cette tâche fixe leur format, écrit le registre des sources et le catalogue qui les charge. Elle n'ajoute aucune donnée fiscale.
+
+À lire : `docs/architecture.md` (D1, D3, D4, D6), les value objects du module `Sources` (tâche 1.3), `tools/capture/README.md`.
+
+Travail :
+- Format, documenté dans `data/README.md` (en français) avec un exemple complet :
+  - `data/sources.json` : la liste des sources (les champs de `Source`) ;
+  - `data/<année>/<juridiction>/<sujet>.json` : l'année, la juridiction (`federal`, `ontario`, `quebec`, `ottawa`, `gatineau`), le sujet, puis des valeurs nommées dont chaque feuille numérique est une valeur citée (`value` et `citation`), y compris dans les listes (une tranche d'imposition est un objet de valeurs citées). Une tranche sans plafond s'écrit sans plafond, jamais avec un nombre arbitraire.
+- `data/sources.json` avec la source de l'essai réel de la tâche 1.2.
+- Le projet web embarque `data/**/*.json` sauf `data/captures/` et `data/reference-cases/`, sous leur chemin relatif.
+- `ReferenceCatalog`, contrat public du module `Sources` (architecture, D6) : lit les ressources au démarrage, refuse les champs inconnus, construit les value objects, vérifie que chaque citation nomme une source du registre, et rassemble toutes les erreurs avec leur fichier et leur chemin JSON (`data/2026/federal/income-tax.json: $.brackets[2].rate: citation missing`). L'application ne démarre pas avec des données invalides. Accès : la liste des années, un document par année, juridiction et sujet, une valeur citée par son chemin (erreur claire si elle manque).
+- `ReferenceEdition` (`hardslice-value-object`) : les années présentes et l'empreinte SHA-256 de l'ensemble des fichiers embarqués, dans un ordre stable.
+- Tests unitaires du catalogue sur des fichiers de test (valide, citation manquante, source inconnue, champ inconnu, tranche sans plafond, plusieurs erreurs rassemblées).
+- Un test qui parcourt les vrais fichiers de `data/` : chaque citation renvoie à une capture qui existe dans `data/captures/`, et son texte exact se trouve dans le `text.txt` de la capture (espaces normalisés). Ce test protégera toutes les tâches de données suivantes.
+- Un test d'intégration : l'API démarre avec les vraies données.
+
+Critères d'acceptation :
+- Chaque fichier invalide de test est refusé avec un message qui nomme le fichier et le chemin ; toutes les erreurs d'un fichier sont données en une fois.
+- Une citation dont le texte n'est pas dans sa capture fait échouer le check.
+- Le check réussit.
+
+HardSlice à l'épreuve : où vit un store chargé au démarrage que plusieurs modules lisent (contrat public d'un module, ou `Shared/Persistence` qui accueille « les stores hors base que plusieurs modules utilisent ») ; des ressources embarquées depuis un dossier hors du projet. Noter la place choisie et pourquoi.
+
+### 1.5 Sources : lister les sources et les citations à contre-vérifier
+
+- [ ] À faire.
+
+Contexte : le mainteneur contre-vérifie lui-même chaque citation avec codex, hors de la file (architecture, D3 et D4). Il lui faut la liste de ce qui l'attend, et une procédure que codex peut suivre seul. C'est aussi la première slice de l'API.
+
+À lire : `docs/architecture.md` (D3, D4, D6, et l'exception sur les queries sans agrégat), `data/README.md`, le skill `add-slice`, la fiche `docs/rules/HS006.md`.
+
+Travail :
+- Slice `GetSources`, `GET /sources` avec deux filtres facultatifs, `year` et `status` (statut de vérification) : chaque source (identifiant, éditeur, titre, URL, autorité, justification) avec ses citations (fichier et chemin de la valeur, valeur, texte exact, emplacement, capture, date du relevé, interprétation et justification, vérification, niveau affiché du jour), les interprétations 3 d'abord. La date du jour vient de `TimeProvider`. Un filtre invalide répond 400 par son validateur.
+- Pas de template pour une query sans agrégat stocké : écrire la slice à la main sur la forme exacte que génère `hardslice-query --result filtered` (un fichier `GetSources.cs` avec la query, son DTO, son validateur, son handler `internal` et son endpoint `TypedResults`, tests unitaires du validateur et tests d'intégration au même chemin), comme le prévoit D6. Noter la friction.
+- `docs/sources/contre-verification.md` (en français), pour le mainteneur et codex : lancer l'API en local (`dotnet run`, sans base), lister ce qui attend (`curl "http://localhost:5080/sources?status=captured"`), puis pour chaque citation : ouvrir l'URL de la source sans regarder la capture, retrouver la valeur et son emplacement, comparer, puis poser dans le fichier de données `counter-checked` (ou `reviewed` pour une interprétation 3 acceptée, `disputed` si la valeur n'est pas retrouvée, avec une note), `maintainer` et la date ; lancer le check ; commiter. Avec un texte prêt à donner à codex.
+
+Critères d'acceptation :
+- Tests d'intégration : la liste complète, le filtre par statut, le filtre par année, le 400 d'un statut inconnu, et le niveau affiché qui suit la règle du domaine.
+- La procédure se suit telle quelle, depuis un clone du dépôt.
+- Le check réussit.
+
+HardSlice à l'épreuve : une première query sans agrégat ni base, écrite à la main sur la forme du template ; HS004, HS006, HS015, HS016 et HS018 sur un handler qui ne lit pas EF Core.
+
+### 1.6 Données 2026 : impôt fédéral et cotisations hors Québec
+
+- [ ] À faire.
+
+Contexte : premières données fiscales. Elles servent au calcul de l'impôt fédéral d'un salarié de moins de 65 ans dont le seul revenu est un revenu d'emploi, résident de l'Ontario ou du Québec, et à ses cotisations RPC et AE quand il ne réside pas au Québec. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `data/README.md`, `tools/capture/README.md`, `docs/architecture.md` (D1, D3, D4, D5).
+
+Travail :
+- Relever pour 2026, avec `tools/capture`, chaque valeur sur la source officielle qui la fixe (autorité A), en français de préférence : les tranches et les taux fédéraux ; le montant personnel de base et sa réduction pour les revenus élevés (montants et seuils) ; le montant canadien pour emploi ; le taux qui sert aux crédits non remboursables ; le taux de l'abattement du Québec ; pour le RPC, le maximum des gains ouvrant droit à pension, l'exemption de base, le taux de base et la part du premier supplément, le second plafond et le taux du second supplément, et ce qui se déduit ou donne un crédit ; pour l'AE, le maximum de la rémunération assurable et les taux de l'employé, hors Québec et au Québec.
+- Sources à chercher en premier : les pages de l'ARC sur les taux d'impôt des particuliers et l'indexation 2026, le guide T4127 (formules pour le calcul des retenues sur la paie) en vigueur le 1er janvier 2026, les pages de l'ARC et d'Emploi et Développement social Canada sur les taux du RPC et de l'AE pour 2026.
+- Écrire `data/2026/federal/income-tax.json` et `data/2026/federal/payroll.json`, et ajouter chaque source au registre avec son autorité et sa justification. Chaque citation : texte exact copié de la capture, emplacement précis, niveau d'interprétation justifié, statut `captured`.
+- Un formulaire de l'année pas encore publié n'est pas une raison d'inventer : prendre la source officielle qui fixe déjà la valeur (le T4127, une page d'indexation) et le dire dans la justification. Une valeur qu'aucune source officielle ne donne reste « À confirmer », avec ce qui a été trouvé.
+
+Critères d'acceptation :
+- Chaque valeur listée ci-dessus est dans un des deux fichiers, citée et capturée ; le test des citations de la tâche 1.4 réussit (chaque texte exact est dans sa capture).
+- Le « Résultat » de la tâche donne la table des valeurs relevées (valeur, source, interprétation) et la liste de celles qui restent « À confirmer » avec pourquoi.
+- Le check réussit.
+
+HardSlice à l'épreuve : peu de chose (des données). Noter si le format ou le catalogue empêchent d'écrire une donnée légitime (un seuil, une réduction progressive).
+
+### 1.7 Données 2026 : impôt de l'Ontario
+
+- [ ] À faire.
+
+Contexte : l'impôt de l'Ontario d'un salarié de moins de 65 ans, seul, dont le seul revenu est un revenu d'emploi. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `data/README.md`, `tools/capture/README.md`, `data/2026/federal/` (tâche 1.6, pour la forme), `docs/architecture.md` (D3, D4).
+
+Travail :
+- Relever pour 2026, avec `tools/capture` : les tranches et les taux de l'Ontario ; le montant personnel de base de l'Ontario ; le taux des crédits non remboursables de l'Ontario ; les seuils et les taux de la surtaxe ; le barème de la contribution-santé de l'Ontario ; le montant de base de la réduction d'impôt de l'Ontario ; les paramètres du crédit d'impôt pour les personnes et les familles à faible revenu (LIFT).
+- Sources à chercher en premier : la partie Ontario du T4127 en vigueur le 1er janvier 2026, le formulaire ON428 et ses annexes pour 2026 s'ils sont publiés, les pages du ministère des Finances de l'Ontario.
+- Écrire `data/2026/ontario/income-tax.json` et compléter le registre, comme en 1.6.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs.
+
+HardSlice à l'épreuve : comme 1.6.
+
+### 1.8 Données 2026 : impôt du Québec, RRQ et RQAP
+
+- [ ] À faire.
+
+Contexte : l'impôt du Québec d'un salarié de moins de 65 ans, seul, qui vit seul, dont le seul revenu est un revenu d'emploi d'un employeur du Québec, et ses cotisations au RRQ et au RQAP. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `data/README.md`, `tools/capture/README.md`, `data/2026/federal/` (tâche 1.6), `docs/architecture.md` (D3, D4).
+
+Travail :
+- Relever pour 2026, avec `tools/capture` : les tranches et les taux du Québec ; le montant personnel de base ; le taux des crédits non remboursables ; la déduction pour travailleur ; le montant pour personne vivant seule et sa réduction selon le revenu ; pour le RRQ, le maximum des gains admissibles, l'exemption, les taux de base et du premier supplément, le second plafond et le taux du second supplément, et ce qui se déduit ou donne un crédit ; pour le RQAP, le maximum du revenu assurable et le taux de l'employé ; toute autre cotisation qu'un salarié de ce profil paie au Québec en 2026, ou la preuve qu'il n'y en a pas.
+- Sources à chercher en premier : Revenu Québec (principaux changements 2026, guide TP-1015.F des formules de retenues en vigueur le 1er janvier 2026), Retraite Québec pour le RRQ, le Conseil de gestion de l'assurance parentale pour le RQAP, le ministère des Finances du Québec.
+- Écrire `data/2026/quebec/income-tax.json` et `data/2026/quebec/payroll.json`, et compléter le registre, comme en 1.6.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs.
+
+HardSlice à l'épreuve : comme 1.6.
+
+### 1.9 Cas de référence 2026 : personne seule côté Ottawa
+
+- [ ] À faire.
+
+Contexte : les cas de référence sont la vérité contre laquelle le code sera testé (architecture, D5). Ils s'écrivent avant le code, à la main, depuis les formulaires officiels et les données des tâches 1.6 et 1.7. Profil : résident d'Ottawa, moins de 65 ans, seul, sans enfant, locataire, un seul revenu d'emploi d'un employeur de l'Ontario, aucune autre déduction ni aucun autre crédit. Cinq revenus annuels bruts : 30 000 $, 55 000 $, 85 000 $, 125 000 $ et 250 000 $.
+
+À lire : `docs/architecture.md` (D5), `data/README.md`, `data/2026/federal/`, `data/2026/ontario/`.
+
+Travail :
+- Fixer le format des cas, documenté dans `data/reference-cases/README.md` (en français) : identifiant, année, foyer, côté, valeurs attendues par ligne sous des identifiants de ligne stables (par exemple `cpp.base`, `cpp.first-enhancement`, `ei.premium`, `federal.taxable-income`, `federal.basic-tax`, `ontario.surtax`, `ontario.health-premium`, `total.taxes-and-contributions`), chemin de la feuille de calcul, relevés d'oracle (vides jusqu'à la tâche 1.11), vérification (même grille que les citations). Le code reprendra ces identifiants dans sa trace.
+- Pour chaque revenu, une feuille de calcul `docs/reference-cases/2026/<cas>.md` : chaque ligne avec son calcul, la ligne du formulaire officiel qu'elle suit (T1 et son annexe 1, ON428 et ses annexes) et le chemin de la valeur de `data/` qu'elle utilise ; la règle d'arrondi de chaque autorité ; le total « impôts et cotisations ».
+- Les valeurs attendues dans `data/reference-cases/2026/<cas>.json`, statut `captured`.
+- Un test qui vérifie la forme de chaque cas (identifiants de ligne connus, feuille de calcul présente, chemins de `data/` qui existent), sans aucun calcul.
+- Une valeur de donnée qui manque, ou une règle d'un formulaire qui ne se lit pas sans interprétation : la noter dans la feuille ; si elle empêche le calcul, s'arrêter.
+
+Critères d'acceptation :
+- Cinq feuilles et cinq fichiers de cas ; chaque ligne d'une feuille cite son formulaire et ses données.
+- Le check réussit.
+
+HardSlice à l'épreuve : rien de nouveau (documents et un test). Noter si les conventions de tests (HS018, chemins des tests) gênent un test de données qui ne suit aucune slice.
+
+### 1.10 Cas de référence 2026 : personne seule côté Gatineau
+
+- [ ] À faire.
+
+Contexte : la même chose que 1.9, pour un résident de Gatineau qui travaille à Gatineau pour un employeur du Québec et vit seul. Mêmes cinq revenus. Le côté fédéral suit les règles d'un résident du Québec (abattement, AE au taux du Québec, crédits liés au RRQ et au RQAP).
+
+À lire : `data/reference-cases/README.md` (tâche 1.9), une feuille de 1.9 pour la forme, `data/2026/federal/`, `data/2026/quebec/`, `docs/architecture.md` (D5).
+
+Travail :
+- Cinq feuilles de calcul (T1 et son annexe 1 pour un résident du Québec, TP-1 et ses annexes) et cinq fichiers de cas, au format de 1.9, avec les identifiants de ligne du Québec à ajouter au README (par exemple `qpp.base`, `qpip.premium`, `quebec.worker-deduction`, `federal.quebec-abatement`).
+- Les mêmes règles qu'en 1.9 pour une donnée qui manque ou une règle qui demande une interprétation.
+
+Critères d'acceptation : ceux de 1.9, pour ces cinq cas.
+
+HardSlice à l'épreuve : comme 1.9.
+
+### 1.11 Relever les oracles officiels des dix cas
+
+- [ ] À faire.
+
+Contexte : les feuilles de 1.9 et 1.10 sont calculées à la main. Les oracles officiels les confrontent avant qu'aucun code n'existe (architecture, D5) : le calculateur du revenu disponible du ministère des Finances du Québec pour les cas de Gatineau, et le calculateur en ligne des retenues sur la paie de l'ARC (PDOC) pour les cotisations des dix cas et pour les retenues d'impôt sur une paie annuelle, qui approchent l'impôt annuel d'un salarié sans autre revenu. Il n'existe pas d'oracle officiel complet de l'impôt de l'Ontario : pour les cas d'Ottawa, ajouter un second calculateur réputé, cité comme autorité C.
+
+À lire : `data/reference-cases/README.md`, les dix feuilles, `tools/capture/README.md`, `docs/architecture.md` (D3, D4, D5).
+
+Travail :
+- Ces calculateurs demandent de remplir un formulaire : ajouter à `tools/capture` des parcours scriptés (`tools/capture/flows/<oracle>.ts`) qui remplissent le formulaire avec les données d'un cas, capturent la page de résultat comme une capture ordinaire (`data/captures/<id>/`) et en extraient les montants. Tests du parcours sans Internet quand c'est possible, sinon un essai réel documenté.
+- Relever chaque oracle pour chaque cas qu'il couvre, et ajouter les relevés aux fichiers de cas (capture, montants, écart avec la feuille).
+- Chaque écart de plus d'un dollar s'explique : arrondi de l'oracle, hypothèse différente (un crédit que l'oracle applique), ou erreur de la feuille. Une erreur de la feuille se corrige avant tout code, en disant pourquoi dans la feuille. Un écart inexpliqué : s'arrêter avec `sidehub-cli task blocker` et la table des écarts.
+- Si un oracle n'existe pas pour 2026 ou n'est plus en ligne, le dire, relever ce qui existe, et ne rien inventer.
+
+Critères d'acceptation :
+- Chaque cas a au moins un relevé d'oracle, capturé, et sa table d'écarts ; aucun écart de plus d'un dollar n'est sans explication.
+- `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (outillage et documents). Le dire dans le résumé.
+
+### 1.12 Taxation : cotisations RPC et AE d'un salarié de l'Ontario
+
+- [ ] À faire.
+
+Contexte : premier calcul. Il suit les cas de référence d'Ottawa (1.9 et 1.11) pour les lignes des cotisations. Le calcul est pur, dans le domaine ; les paramètres viennent du catalogue (tâche 1.4).
+
+À lire : `docs/architecture.md` (D5, D6), `data/reference-cases/README.md`, les feuilles `docs/reference-cases/2026/` d'Ottawa, `data/2026/federal/payroll.json`, le skill `add-aggregate` (section des value objects).
+
+Travail :
+- `add-module` : module `Taxation` (route `/taxation`).
+- Les tests d'abord : pour les cinq cas d'Ottawa, les lignes `cpp.*` et `ei.*` attendues, lues dans les fichiers de cas, au cent près.
+- Avec `hardslice-value-object` (module `Taxation`) : `Money` (dollars canadiens, au cent, règles d'arrondi nommées), `Rate`, `ComputationStep` (identifiant de ligne, libellé, ligne du formulaire, montant) et `ComputationTrace`, puis les paramètres et le calcul des cotisations RPC (base, premier et second suppléments) et AE.
+- Dans le contrat public du module, la traduction de `data/2026/federal/payroll.json` en paramètres du domaine, qui échoue clairement si une valeur manque.
+- La trace reprend les identifiants de ligne des cas.
+
+Critères d'acceptation :
+- Les lignes de cotisations des cinq cas d'Ottawa sont exactes au cent.
+- Aucune valeur attendue n'a changé (`git diff` sur `data/reference-cases/` vide).
+- Le check réussit.
+
+HardSlice à l'épreuve : des value objects de calcul, communs aux modules suivants (`Money`, `Rate`, la trace), qui naissent dans un module faute de noyau partagé (D6) ; un contrat public de module qui traduit des données de référence.
+
+### 1.13 Taxation : impôt fédéral d'un résident de l'Ontario
+
+- [ ] À faire.
+
+Contexte : l'impôt fédéral des cinq cas d'Ottawa, sur les cotisations de 1.12.
+
+À lire : comme 1.12, plus `data/2026/federal/income-tax.json` et le code de 1.12.
+
+Travail :
+- Les tests d'abord : les lignes `federal.*` des cinq cas d'Ottawa.
+- `TaxBracket` et `BracketSchedule` (impôt progressif, tranche sans plafond), les crédits non remboursables (montant personnel de base et sa réduction, montant canadien pour emploi, crédits liés aux cotisations), les déductions des suppléments du RPC, le revenu imposable, l'impôt fédéral de base, avec leur trace.
+- La traduction de `income-tax.json` dans le contrat public.
+
+Critères d'acceptation : les lignes fédérales des cinq cas exactes au cent ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : un service de domaine qui compose plusieurs value objects ; noter si les règles ou les skills poussent vers une autre forme.
+
+### 1.14 Taxation : impôt de l'Ontario
+
+- [ ] À faire.
+
+Contexte : l'impôt de l'Ontario des cinq cas d'Ottawa, qui complète leur total « impôts et cotisations ».
+
+À lire : comme 1.13, plus `data/2026/ontario/income-tax.json`.
+
+Travail :
+- Les tests d'abord : les lignes `ontario.*` et `total.taxes-and-contributions` des cinq cas d'Ottawa.
+- L'impôt de l'Ontario : barème, crédits non remboursables, surtaxe, réduction d'impôt, crédit LIFT, contribution-santé, avec leur trace ; la traduction des données dans le contrat public.
+
+Critères d'acceptation : toutes les lignes et le total des cinq cas d'Ottawa exacts au cent, et à un dollar près de leurs relevés d'oracle selon les explications de 1.11 ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : comme 1.13.
+
+### 1.15 Taxation : cotisations RRQ, RQAP et AE d'un salarié du Québec
+
+- [ ] À faire.
+
+Contexte : les cotisations des cinq cas de Gatineau (1.10 et 1.11).
+
+À lire : comme 1.12, plus les feuilles de Gatineau et `data/2026/quebec/payroll.json`.
+
+Travail :
+- Les tests d'abord : les lignes `qpp.*`, `qpip.*` et `ei.*` des cinq cas de Gatineau.
+- Le calcul du RRQ (base, premier et second suppléments), du RQAP et de l'AE au taux du Québec, sur les value objects de 1.12, avec leur trace ; la traduction des données dans le contrat public.
+
+Critères d'acceptation : les lignes de cotisations des cinq cas de Gatineau exactes au cent ; les cas d'Ottawa toujours verts ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : comme 1.12.
+
+### 1.16 Taxation : impôt du Québec et impôt fédéral d'un résident du Québec
+
+- [ ] À faire.
+
+Contexte : l'impôt des cinq cas de Gatineau, qui complète leur total « impôts et cotisations ».
+
+À lire : comme 1.15, plus `data/2026/quebec/income-tax.json` et le code de 1.13.
+
+Travail :
+- Les tests d'abord : les lignes `quebec.*`, les lignes `federal.*` de Gatineau et `total.taxes-and-contributions` des cinq cas.
+- L'impôt du Québec (barème, déduction pour travailleur, crédits non remboursables, montant pour personne vivant seule) et l'impôt fédéral d'un résident du Québec (crédits liés au RRQ et au RQAP, abattement), avec leur trace ; la traduction des données dans le contrat public.
+
+Critères d'acceptation : toutes les lignes et le total des cinq cas de Gatineau exacts au cent, et à un dollar près de leurs relevés d'oracle ; les cas d'Ottawa toujours verts ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : comme 1.13.
+
+### 1.17 Comparison : comparer une personne seule des deux côtés
+
+- [ ] À faire.
+
+Contexte : la première réponse de l'API au cœur du produit : pour une personne seule salariée, l'impôt et les cotisations de chaque côté, ce qu'il reste, l'écart, le niveau de confiance, les sources et la trace. Les autres postes viendront dans les phases suivantes.
+
+À lire : `docs/architecture.md` (D3, D6, D7, et l'exception sur les queries sans agrégat), `docs/product/spec.md` (section 3), le code des modules `Sources` et `Taxation`, la slice `GetSources` (tâche 1.5) pour la forme.
+
+Travail :
+- `add-module` : module `Comparison` (route `/comparisons`).
+- Avec `hardslice-value-object` (module `Comparison`) : `Household` (pour cette phase, un adulte, son revenu d'emploi annuel brut, l'année ; les autres champs de la spec viendront avec leurs postes), `LineItem` (poste, montant de chaque côté, écart, `LineConfidence`, sources, trace de chaque côté), `ComparisonResult` (revenu brut, postes, ce qu'il reste par an et par mois de chaque côté, édition des données). `HouseholdBudget`, service du domaine, enchaîne les calculs de `Taxation`.
+- Slice `CompareHouseholds`, `GET /comparisons?year=2026&income=85000`, écrite à la main sur la forme de `hardslice-query --result summary` (exception D6) : validateur (année présente dans les données, revenu entre 0 et 1 000 000 $), 400 nommant le champ, réponse avec l'édition des données. Le niveau de confiance se calcule à la date du jour (`TimeProvider`).
+- Les tests d'abord : un test d'intégration par cas de référence (cinq revenus), qui retrouve par HTTP le total de chaque côté et l'écart ; le 400 de chaque filtre invalide ; un poste dont une valeur n'est pas contre-vérifiée est « À confirmer ».
+
+Critères d'acceptation : les cinq cas de chaque côté exacts au cent par HTTP ; la réponse contient la trace, les sources et l'édition ; le check réussit.
+
+HardSlice à l'épreuve : la query centrale du produit, sans agrégat, qui compose plusieurs modules par le domaine et leurs contrats publics (HS012) ; noter si HS012 ou HS016 gênent cette composition.
+
+### 1.18 Bilan de la phase 1 et détail de la phase 2
+
+- [ ] À faire.
+
+Contexte : la phase 1 a éprouvé toute la chaîne sur un poste. Ce bilan sert au mainteneur et prépare la phase suivante.
+
+À lire : ce fichier en entier (les « Résultat »), `docs/hardslice-friction.md`, `docs/architecture.md`, `docs/product/spec.md`.
+
+Travail :
+- `docs/research/phase-1.md` (en français) : ce que la chaîne a donné (valeurs relevées, cas, écarts avec les oracles et leurs explications, ce qui reste « À confirmer » et pourquoi), ce qui attend la contre-vérification du mainteneur, et un bilan HardSlice qui reprend chaque entrée du journal des frictions de la phase et la classe (bloquante, à corriger avant la prochaine version de HardSlice, à mettre dans ses issues).
+- Détailler la phase 2 dans ce fichier, au même niveau que la phase 1 (titre, contexte, à lire, travail, critères d'acceptation, HardSlice à l'épreuve), dans l'ordre des dépendances, en commençant par la recherche du cas du navetteur. Ne créer aucune tâche SideHub : le mainteneur les valide d'abord.
+
+Critères d'acceptation : le bilan cite chaque entrée du journal des frictions de la phase 1 ; la phase 2 est détaillée ; le check réussit.
+
+HardSlice à l'épreuve : le bilan lui-même.
+
+## Phases suivantes
+
+2. **Couples, familles et navetteur.** La recherche sourcée du cas du navetteur (résident de Gatineau, emploi à Ottawa), puis son calcul et l'effet sur la trésorerie ; les couples (transferts de crédits entre conjoints) ; les allocations et crédits remboursables des deux côtés ; la garde des enfants. Chaque poste suit le même chemin que la phase 1 : données, cas de référence, oracles, calcul, comparaison.
+3. **Coût de la vie.** Les quartiers des deux villes et leurs loyers par nombre de chambres (spec, question 1), l'électricité et le chauffage, les taxes de vente sur un panier estimé (avec sa méthode), l'auto (spec, question 2), le transport en commun ; « au-delà de l'argent » sourcé.
+4. **Site en français.** Le front Astro dans `web/` (simulateur, résultat, détail de chaque poste, pages des foyers types et des quartiers, « au-delà de l'argent », Méthode et sources), avec la structure de l'anglais ; la liste d'attente (module `Waitlist`, premier agrégat et première migration, prérequis P4) et la politique de confidentialité ; accessibilité et performance sur mobile.
+5. **Mise à jour 2027 et lancement.** Les données et les cas de référence 2027, première mise à jour annuelle, en suivant une procédure écrite pour les suivantes ; la contre-vérification complète par le mainteneur ; le déploiement sur Railway et les domaines (prérequis P5 et P6), d'abord sans indexation ; puis le lancement public (prérequis P7).
+6. **Après la v1.** L'anglais, puis, selon les retours : le rapport détaillé, les scénarios enregistrés, les propriétaires.
