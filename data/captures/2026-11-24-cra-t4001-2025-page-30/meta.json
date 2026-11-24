@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-24-cra-t4001-2025-page-30",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4001/t4001-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4001/t4001-25f.pdf",
+  "capturedAt": "2026-11-24T22:48:11.358Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 30,
+  "pdfPageCount": 70,
+  "fileSha256": "331066aa6d19356ee629e36fe17bd74810dc91eed20c2cd744daace9a43b43f4",
+  "textSha256": "e334fee8e159e4e722a72bf0d8909636aad2a70ec37155b89489fb1f839bdc6b",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

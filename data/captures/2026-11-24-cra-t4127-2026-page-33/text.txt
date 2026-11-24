@@ -1,0 +1,25 @@
+canada.ca/impots 33
+Chapitre 7 – Assurance-emploi
+Formule pour calculer les cotisations à l’AE
+En tant qu’employeur, vous devez verser les montants qui ont été retenus ainsi que la part des cotisations à l’AE que vous devez
+verser. Pour en savoir plus, consultez canada.ca/retenues-paie
+La formule ci-dessous vous permet de calculer les cotisations payables par une personne assurée en vertu de
+la Loi sur l’assurance-emploi. La formule est la suivante :
+AE = Le moins élevé des montants suivants :
+i) 1 123,07 $ – D1;
+ii) 0,0163 × IE
+Pour les employés du Québec seulement :
+AE = Le moins élevé des montants suivants :
+i) 895,70 $ – D1;
+ii) 0,0130 × IE*
+* Arrondissez le résultat obtenu au point ii) au centième près 0,01 $.
+Remarque :
+Lorsqu’un employé change de province ou de territoire d’emploi pour le même employeur au cours de l’année, le montant
+maximal de cotisations pour l’année varie selon les provinces ou les territoires dans laquelle les premiers 68 900 $ des gains
+assurables sont payés.
+Exemple :
+Un employé gagne 30 000 $ de gains assurables en Ontario. Il change de province d’emploi à celle du Québec et gagne 40 000 $
+de plus avec le même employeur. Le montant maximal de cotisations de l’employé est calculé comme suit :
+En Ontario : 30 000 $ × 1,63 % = 489,00 $
+Au Québec : 38 900 $ × 1,30 % = 505,70 $
+Totaux : 68 900 $ = 994,70 $

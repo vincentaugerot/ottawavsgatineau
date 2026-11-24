@@ -1,0 +1,47 @@
+Protégé B une fois rempli
+Partie 3 – Cotisations au RPC/RRQ pour le revenu d'emploi (suite)
+27Montant de la ligne I de la partie 2 moins le montant de la ligne 7
+28Montant de la ligne G de la partie 2 moins le montant de la ligne 8
+29Montant de la ligne J de la partie 2 moins le montant de la ligne 9
+30Montant de la ligne H de la partie 2 moins le montant de la ligne 10
+31
+Gains soumis aux cotisations au RRQ :
+Inscrivez le montant le moins élevé : ligne 2 ou ligne 27.
+Si le montant de la ligne 3 est plus élevé que celui de la ligne G de la partie 2, remplissez les
+lignes 32 à 35. Sinon, inscrivez le montant de la ligne 31 à la ligne 36 et continuez à la ligne 37.
+32Montant de la ligne 31
+33Montant de la ligne 28 –
+34Ligne 32 moins ligne 33 (si négatif, inscrivez « 0 ») =
+35
+Gains soumis aux deuxièmes cotisations supplémentaires au RRQ :
+Inscrivez le montant le moins élevé : ligne 30 ou ligne 34. –
+36Ligne 31 moins ligne 35 =
+37Montant de la ligne 29 –
+38
+Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RRQ :
+Ligne 36 moins ligne 37 (si négatif, inscrivez « 0 ») =
+50330 39
+Total des cotisations de base et des premières cotisations supplémentaires réelles sur les gains
+ouvrant droit à pension du RRQ de la case 17 de tous vos feuillets T4 •
+40
+Cotisations de base réelles sur les gains ouvrant droit à pension du RRQ :
+montant de la ligne 39 × 84,375 % = –
+41
+Premières cotisations supplémentaires réelles sur les gains ouvrant droit à pension du RRQ :
+Ligne 39 moins ligne 40 =
+42
+Cotisations de base requises sur les gains ouvrant droit à pension du RRQ :
+montant de la ligne 38 × 5,4 % = (maximum 3 661,20 $)
+43
+Premières cotisations supplémentaires requises sur les gains ouvrant droit à pension du RRQ :
+montant de la ligne 38 × 1 % = (maximum 678,00 $) +
+44
+Cotisations de base et premières cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RRQ : ligne 42 plus ligne 43 =
+50331 45
+Total des deuxièmes cotisations supplémentaires réelles sur les gains ouvrant droit à pension
+du RRQ de la case 17A de tous vos feuillets T4 •
+46
+Deuxièmes cotisations supplémentaires requises sur les gains ouvrant droit à pension du RRQ :
+montant de la ligne 35 × 4 % = (maximum 396,00 $)
+RC381 F (25) Page 6 de 21

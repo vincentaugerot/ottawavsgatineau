@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-24-cra-ligne-43800",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-43800-transfert-impot-residents-quebec.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-43800-transfert-impot-residents-quebec.html",
+  "capturedAt": "2026-11-24T22:48:45.667Z",
+  "httpStatus": 200,
+  "title": "Ligne 43800 – Transfert d'impôt pour les résidents du Québec - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "987fe41c7b786f4278d83f591783ba85ea9e1c88bb9b3116f80a2328fade8f93",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

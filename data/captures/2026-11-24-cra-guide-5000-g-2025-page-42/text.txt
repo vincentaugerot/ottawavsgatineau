@@ -1,0 +1,103 @@
+42 canada.ca/renseignements-impot-fed
+au cours de laquelle le paiement en trop a été effectué.
+Pour en savoir plus, lisez la ligne 44800 à la page 58.
+Ligne 31000 – Cotisations de base au RPC
+ou au RRQ pour le revenu d’un travail
+indépendant et pour d’autres gains
+Inscrivez, en dollars et en cents, le total de vos cotisations
+au Régime de pensions du Canada (RPC) et au Régime de
+rentes du Québec (RRQ) calculées sur vos revenus d’un
+travail indépendant et d’autres gains en utilisant l’annexe 8
+ou le formulaire RC381, selon le cas. Pour en savoir plus,
+lisez la ligne 22200 à la page 26.
+Ligne 31200 – Cotisations de l’employé
+à l’assurance-emploi
+Résidents d’une province ou d’un territoire autre
+que le Québec le 31 décembre 2025
+Demandez le total des montants que vous avez cotisés à
+l’assurance-emploi (AE) selon la case 18 et à un régime
+provincial d’assurance parentale (RPAP) selon la case 55,
+s’il y a lieu, de tous vos feuillets T4.
+Résidents du Québec le 31 décembre 2025
+Si vous avez travaillé seulement au Québec au cours de
+l’année, demandez le total des montants de la case 18 de
+tous vos feuillets T4.
+Si vous avez travaillé à l’extérieur du Québec et que votre
+revenu d’emploi était de 2 000 $ ou plus, remplissez
+l’annexe 10, Cotisations à l’assurance-emploi (AE) et au
+Régime provincial d’assurance parentale (RPAP).
+Gains assurables
+Il s’agit du total de tous les gains sur lesquels vous avez
+versé des cotisations à l’AE. Ces montants figurent à la
+case 24 de vos feuillets T4 (ou à la case 14 si la case 24
+est vide).
+Si le total de vos gains assurables est de 2 000 $ ou
+moins, n’inscrivez aucune cotisation à la ligne 31200 de
+votre déclaration. Inscrivez plutôt le total à la ligne 45000
+de votre déclaration.
+Paiement en trop
+Vous avez peut-être versé des cotisations en trop même si
+vous avez versé le montant maximal ou un montant
+moindre que celui requis pour l’année.
+L’ARC calculera le paiement en trop pour vous. Toutefois,
+si vous voulez calculer vous-même le paiement en trop,
+remplissez le formulaire T2204, Paiement en trop de
+cotisations d’employé à l’assurance-emploi, ou l’annexe 10
+si vous étiez un résident du Québec et que vous avez
+travaillé à l’extérieur du Québec.
+Si vous avez remboursé des prestations d’AE que vous
+avez reçues, ne demandez pas le remboursement à la
+ligne 31200. Vous pourriez avoir le droit de demander
+une déduction pour ce montant à la ligne 23200 de
+votre déclaration pour les prestations que vous avez
+remboursées.
+Résidents d’une province ou d’un territoire autre que
+le Québec le 31 décembre 2025
+Si vous avez cotisé plus de 1 077,48 $, demandez le
+paiement en trop à la ligne 45000 de votre déclaration.
+Résidents du Québec le 31 décembre 2025
+Si vous avez cotisé plus de 860,67 $, demandez le
+paiement en trop à la ligne 45000 de votre déclaration.
+Cependant, si vous avez rempli l’annexe 10, inscrivez le
+montant de la ligne 23 de l’annexe 10 à la ligne 45000 de
+votre déclaration. Le paiement en trop à la ligne 45000 est
+réduit des primes du RPAP que vous devez payer
+(ligne 31210 de votre déclaration). La partie du paiement en
+trop utilisée sera transférée directement à Revenu Québec.
+L’ARC vous remboursera le paiement en trop inutilisé ou
+l’utilisera pour réduire le montant que vous devez payer.
+Si la différence est de 1 $ ou moins, vous pourriez ne pas
+recevoir de remboursement.
+Demande de remboursement de cotisations d’AE
+Selon la Loi sur l’assurance-emploi, vous devez faire une
+demande de remboursement de vos cotisations versées en
+trop à l’AE au plus tard trois ans après la fin de l’année au
+cours de laquelle le paiement en trop a été fait.
+Ligne 31205 – Cotisations au régime provincial
+d’assurance parentale (RPAP)
+Si vous étiez un résident du Québec le 31 décembre 2025
+et que vous avez travaillé au Québec durant l’année,
+inscrivez, en dollars et en cents, le total des montants
+figurant à la case 55 de vos feuillets T4.
+Demandez dans votre Déclaration de revenus de
+Revenu Québec toute somme versée en trop.
+Si le total de vos gains assurables du RPAP est de moins
+de 2 000 $, n’inscrivez pas le montant de vos cotisations
+au RPAP à la ligne 31205. Inscrivez plutôt ce montant
+dans votre Déclaration de revenus de Revenu Québec
+comme somme versée en trop.
+Le montant maximal que vous pouvez demander est
+de 484,12 $.
+Ligne 31210 – Cotisations au RPAP à payer
+sur le revenu d’emploi
+Si vous étiez résident du Québec le 31 décembre 2025,
+inscrivez, en dollars et en cents, le montant de la ligne 17
+de l’annexe 10, Cotisations à l’assurance-emploi (AE) et au
+Régime provincial d’assurance parentale (RPAP), si les
+deux situations suivantes s’appliquent :
+● Votre revenu d’emploi (y compris celui gagné à l’extérieur
+du Canada) est de 2 000 $ ou plus.
+● L’un de vos feuillets T4 comporte une province d’emploi
+autre que le Québec à la case 10.
+Le montant maximal que vous pouvez demander est
+de 484,12 $.

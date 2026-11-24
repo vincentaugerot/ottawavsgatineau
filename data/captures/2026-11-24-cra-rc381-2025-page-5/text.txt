@@ -1,0 +1,61 @@
+Protégé B une fois rempli
+Partie 3 – Cotisations au RPC/RRQ pour le revenu d'emploi
+50339 1
+Total des gains ouvrant droit à pension du RPC de la case 26 de
+tous vos feuillets T4 dont la province d'emploi n'est pas le Québec
+(si la case 26 est vide, inscrivez le montant dans la case 14) (maximum 81 200 $ par feuillet)
+50329 2
+Total des gains ouvrant droit à pension du RRQ de la case 26 de
+tous vos feuillets T4 dont la province d'emploi est le Québec
+(si la case 26 est vide, inscrivez le montant dans la case 14) (maximum 81 200 $ par feuillet) +
+3Total des gains ouvrant droit à pensionLigne 1 plus ligne 2 =
+4Montant de la ligne 1
+5Montant de la ligne 3 ÷
+6
+Ligne 4 divisée par ligne 5
+(doit comporter cinq chiffres après la virgule sans arrondir) =
+7Montant de la ligne E de la partie 2 multiplié par le taux de la ligne 6
+8Montant de la ligne C de la partie 2 multiplié par le taux de la ligne 6
+9Montant de la ligne F de la partie 2 multiplié par le taux de la ligne 6
+10Montant de la ligne D de la partie 2 multiplié par le taux de la ligne 6
+11
+Gains soumis aux cotisations au RPC :
+Inscrivez le montant le moins élevé : ligne 1 ou ligne 7.
+Si le montant de la ligne 3 est plus élevé que celui de la ligne C de la partie 2, remplissez les
+lignes 12 à 15. Sinon, inscrivez le montant de la ligne 11 à la ligne 16 et continuez à la ligne 17.
+12Montant de la ligne 11
+13Montant de la ligne 8 –
+14Ligne 12 moins ligne 13 (si négatif, inscrivez « 0 ») =
+15
+Gains soumis aux deuxièmes cotisations supplémentaires au RPC :
+Inscrivez le montant le moins élevé : ligne 10 ou ligne 14. –
+16Ligne 11 moins ligne 15 =
+17Montant de la ligne 9 –
+18
+Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC :
+Ligne 16 moins ligne 17 (si négatif, inscrivez « 0 ») =
+50340 19
+Total des cotisations de base et des premières cotisations supplémentaires réelles sur les gains
+ouvrant droit à pension du RPC de la case 16 de tous vos feuillets T4 •
+20
+Cotisations de base réelles sur les gains ouvrant droit à pension du RPC :
+montant de la ligne 19 × 83,1933 % = –
+21
+Premières cotisations supplémentaires réelles sur les gains ouvrant droit à pension du RPC :
+Ligne 19 moins ligne 20 =
+22
+Cotisations de base requises sur les gains ouvrant droit à pension du RPC :
+montant de la ligne 18 × 4,95 % = (maximum 3 356,10 $)
+23
+Premières cotisations supplémentaires requises sur les gains ouvrant droit à pension du RPC :
+montant de la ligne 18 × 1 % = (maximum 678,00 $) +
+24
+Cotisations de base et premières cotisations supplémentaires requises sur les gains ouvrant droit
+à pension : ligne 22 plus ligne 23 =
+50341 25
+Total des deuxièmes cotisations supplémentaires réelles sur les gains ouvrant droit à pension
+du RPC : total de la case 16A de tous vos feuillets T4 •
+26
+Deuxièmes cotisations supplémentaires requises sur les gains ouvrant droit à pension du RPC :
+montant de la ligne 15 × 4 % = (maximum 396,00 $)
+RC381 F (25) Page 5 de 21

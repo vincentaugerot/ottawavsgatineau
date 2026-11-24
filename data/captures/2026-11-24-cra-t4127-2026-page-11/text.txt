@@ -1,0 +1,57 @@
+canada.ca/impots 11
+Facteur Signification (consultez les formules pour obtenir plus de détails)
+I1 Rémunération totale pour l’année déclarée sur le formulaire TD1X,y compris les commissions, les salaires (le cas
+échéant), les paiements non périodiques et les avantages imposables
+IE Gains assurables pour la période de paie, y compris les avantages imposables, les primes et les augmentations
+salariales rétroactives
+K Constante fédérale. La constante correspond à l’impôt retenu en trop lorsqu’on applique le taux de 20,5 %, de 26 %,
+de 29 %, et de 33 % au revenu imposable annuel total A
+KP Constante provinciale ou territoriale
+K1 Crédit d’impôt personnel fédéral non remboursable (le taux d’impôt fédéral le moins élevé est utilisé pour calculer ce
+crédit)
+K1P Crédit d’impôt personnel provincial ou territorial non remboursable (le taux d’impôt le moins élevé de la province ou
+du territoire est utilisé pour calculer ce crédit)
+K2 Crédits d’impôt pour les cotisations de base au Régime de pensions du Canada et les cotisations d’assurance-
+emploi pour l’année (le taux d’imposition fédéral le moins élevé est utilisé pour calculer ce crédit). Remarque : Si un
+employé a déjà versé à l’employeur la cotisation maximale au RPC et à l’AE pour l’année, utilisez la cotisation de
+base maximale au RPC et à l’AE pour calculer le crédit pour le reste de l’année. Si, pendant la période de paie au
+cours de laquelle l’employé atteint le maximum, le RPC et l’AE, lorsqu’ils sont annualisés, sont inférieurs au
+maximum annuel, utilisez la cotisation de base maximale au RPC et à l’AE pour cette période de paie
+K2P Crédits d’impôt provinciaux ou territoriaux annuels pour les cotisations de base au Régime de pensions du Canada
+et à l’assurance-emploi pour l’année (le taux d’impôt provincial ou territorial le moins élevé est utilisé pour calculer ce
+crédit). Si un employé atteint le montant maximal des cotisations au RPC et à l’AE pour l’année avec un employeur,
+la remarque concernant le facteur K2 s’applique aussi au facteur K2P. Dans le cas des employés payés à
+commission, utilisez la formule K2 pour les commissions et remplacez le taux fédéral le moins élevé de la formule K2
+par le taux d’impôt le moins élevé de la province ou du territoire
+K2Q Crédits d’impôt fédéraux annuels pour les cotisations de base au Régime de rentes du Québec, à
+l’assurance-emploi et au Régime québécois d’assurance parentale pour l’année (le taux d’impôt fédéral le moins
+élevé est utilisé pour calculer ce crédit)
+K2R Crédits d’impôt annuels pour les cotisations de base au Régime de pensions du Canada et à l’assurance-emploi
+pour l’année (le taux d’impôt fédéral le moins élevé est utilisé pour calculer ce crédit), pour les employés qui sont
+transférés du Québec vers un emplacement hors Québec. L'expression « emplacement hors Québec » fait référence
+à une province ou un territoire hors du Québec
+K2RP Crédits d’impôt pour les cotisations de base au Régime de pensions du Canada et les cotisations d’assurance-
+emploi pour l’année (le taux d’imposition provincial ou territorial le moins élevé est utilisé pour calculer ce crédit),
+pour les employés qui sont transférés du Québec vers un emplacement hors Québec. Le terme « emplacement hors
+Québec » fait référence à une province ou un territoire hors du Québec
+K2RQ Crédits d’impôt fédéraux annuels pour les cotisations de base au Régime de rentes du Québec, à l’assurance-
+emploi et au Régime québécois d’assurance parentale pour l’année (le taux d’impôt fédéral le moins élevé est utilisé
+pour calculer ce crédit), pour les employés qui sont transférés au Québec d’un emplacement hors Québec.
+L'expression « emplacement hors Québec » fait référence à une province ou un territoire hors du Québec
+K3 Autres crédits d’impôt fédéraux non remboursables (par exemple les frais médicaux et les dons de bienfaisance)
+autorisés par un bureau des services fiscaux ou un centre fiscal
+K3P Autres crédits d’impôt provinciaux ou territoriaux non remboursables (par exemple les frais médicaux et les dons de
+bienfaisance) autorisés par un bureau des services fiscaux ou un centre fiscal
+K4 Crédit d’impôt fédéral non remboursable à l’aide du montant canadien pour emploi (le taux d’impôt fédéral le moins
+élevé est utilisé pour calculer ce crédit)
+K4P Crédit d’impôt territorial non remboursable calculé à l’aide du montant provincial ou territorial canadien pour emploi
+(le taux d’imposition territorial le plus bas est utilisé pour calculer ce crédit)
+K5P Crédit d’impôt provincial supplémentaire non remboursable (le taux d’impôt provincial le plus bas est utilisé pour
+calculer ce crédit)
+L Retenues d’impôt additionnelles pour la période de paie, demandées par l’employé ou le pensionné, comme indiqué
+sur le formulaire TD1
+LCF Crédit d’impôt fédéral relatif à un fonds de travailleurs
+LCP Crédit d’impôt provincial ou territorial relatif à un fonds de travailleurs
+M Retenues d’impôt fédéral et provincial ou territorial accumulé, le cas échéant, jusqu’à la dernière période de paie
+M1 Cumul annuel des retenues d’impôt sur tous les paiements inclus dans le montant B1
+MGAP Maximum des gains annuels ouvrant droit à pension

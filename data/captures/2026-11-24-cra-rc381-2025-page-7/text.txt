@@ -1,0 +1,53 @@
+Protégé B une fois rempli
+Partie 3 – Cotisations au RPC/RRQ pour le revenu d'emploi (suite)
+47Montant de la ligne 20
+48Montant de la ligne 40 +
+49Total des cotisations de base réelles : ligne 47 plus ligne 48 =
+50Montant de la ligne 22
+51Montant de la ligne 42 +
+52Total des cotisations de base requises : ligne 50 plus ligne 51 =
+Ż –
+53Ligne 49 moins ligne 52 (si négatif, indiquez entre parenthèses) =
+54Montant de la ligne 21
+55Montant de la ligne 41 +
+56
+Total des premières cotisations supplémentaires
+réelles : ligne 54 plus ligne 55 =Ż
+57Montant de la ligne 23
+58Montant de la ligne 43 +
+59
+Total des premières cotisations supplémentaires
+requises : ligne 57 plus ligne 58 =Ż –
+60Ligne 56 moins ligne 59 (si négatif, indiquez entre parenthèses) =
+Ż +
+61Ligne 53 plus ligne 60 (si négatif, indiquez entre parenthèses) =
+62Montant de la ligne 25
+63Montant de la ligne 45 +
+64
+Total des deuxièmes cotisations supplémentaires
+réelles : ligne 62 plus ligne 63 =Ż
+65Montant de la ligne 26
+66Montant de la ligne 46 +
+67
+Total des deuxièmes cotisations supplémentaires
+requises : ligne 65 plus ligne 66 =Ż –
+68Ligne 64 moins ligne 67 (si négatif, indiquez entre parenthèses) =
+Ż +
+69Ligne 61 plus ligne 68 (si négatif, indiquez entre parenthèses) =
+Si vous résidez dans une province ou un territoire autre que le Québec et que vous êtes travailleur indépendant ou si
+vous choisissez de verser des cotisations supplémentaires au RPC sur d'autres gains, continuez à la partie 4.
+Si vous êtes un résident de la province du Québec et que vous êtes un travailleur indépendant ou si vous voulez verser
+des cotisations facultatives au RRQ, continuez à la partie 5.
+Si vous remplissez la partie 4 ou la partie 5 et que vous calculez que vos gains d'un travail indépendant ainsi que vos autres
+gains soumis aux cotisations (lignes 70 et 83 de la partie 4 ou lignes 68 ou 81 de la partie 5) sont « 0 », suivez les
+instructions ci-dessous.
+Crédit d'impôt, déduction et paiement en trop pour les cotisations au RPC/RRQ pour les revenus d'emploi
+Si vos gains soumis aux cotisations proviennent seulement de revenu d'emploi et le montant de la ligne 69 est :
+• positif, remplissez la partie 3a à la page suivante;
+• « 0 », remplissez la partie 3b à la page suivante;
+• négatif, vous pourriez être en mesure de verser des cotisations supplémentaires au RPC ou au RRQ. Pour les résidents
+d'une province ou d'un territoire autre que le Québec, consultez le formulaire CPT20, Choix de verser des cotisations au
+Régime de pensions du Canada. Pour les résidents du Québec, consultez la ligne 445 du Guide de la déclaration de revenus
+de Revenu Québec. Si vous choisissez de verser des cotisations supplémentaires, continuez à la partie 4 ou 5, selon la cas.
+Sinon, remplissez la partie 3b à la page suivante.
+RC381 F (25) Page 7 de 21

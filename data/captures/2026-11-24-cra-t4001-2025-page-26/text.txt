@@ -1,0 +1,111 @@
+26 canada.ca/impots
+(sans égard à leur province ou territoire de résidence)
+doivent retenir des cotisations à l’AE à un taux réduit
+(1,31 % pour 2025) pour ceux-ci, ainsi que les cotisations au
+RQAP.
+La cotisation annuelle maximale à l’AE pour un employé
+qui travaille au Québec sur sa rémunération assurable en
+2025 est de 860,67 $.
+Pour en savoir plus sur le RQAP, consultez le
+guide TP-1015.G, Guide de l’employeur – Retenues à la source
+et cotisations, que vous pouvez obtenir de Revenu Québec
+à revenuquebec.ca.
+Il se peut que vous ayez des établissements au Québec et
+dans une autre province ou territoire. Si vous mutez un
+employé du Québec à une autre province ou à un autre
+territoire, en plus de retenir des cotisations au RPC, au
+RRQ, à l’AE et au RQAP, vous devrez produire
+deux feuillets T4. Il est important que vous calculiez et
+déclariez les retenues appropriées et les gains assurables et
+ouvrant droit à pension sur les deux feuillets T4. Pour en
+savoir plus, allez à canada.ca/t4-information-employeurs.
+Réduction du taux de cotisation de
+l’employeur si vous avez un régime
+d’invalidité de courte durée
+Certains employeurs fournissent à leurs employés un
+régime d’assurance-salaire en cas d’invalidité de
+courte durée. Si ce régime répond aux normes établies par
+le Règlement sur l’assurance-emploi, les cotisations à l’AE de
+l’employeur peuvent être versées à un taux réduit (inférieur
+à 1,4 fois la cotisation de l’employé).
+Pour profiter de la réduction du taux de cotisation de
+l’employeur, vous devez vous inscrire au Programme de
+réduction du taux de cotisation d’assurance-emploi en
+soumettant :
+■ une demande que vous pouvez trouver sur le site Web
+Canada.ca à canada.ca/reduction-taux-cotisation
+-assurance-emploi;
+■ une copie du régime d’invalidité de courte durée qui est
+offert aux employés.
+Vous pouvez aussi obtenir une demande au Centre Service
+Canada de votre région ou communiquer avec :
+Service Canada
+Programme de réduction du taux de cotisation
+d’assurance-emploi
+Case Postale 11000
+Bathurst NB E2A 4T5
+Téléphone : 1-800-367-5693
+ATS : 1-855-881-9874
+Télécopieur : 506-548-7473
+Internet : canada.ca/reduction-taux-cotisation-assurance
+-emploi
+Les cotisations de l’employeur ne sont réduites que pour les
+employés qui sont couverts par un régime autorisé (cela
+inclut tout employé visé par une période d’admissibilité au
+régime de trois mois ou moins). Ces employés continueront
+d’être inscrits au compte courant de retenues sur la paie
+auquel s’appliquera un taux réduit. Un agent du
+Programme de réduction du taux de cotisation de
+l’assurance-emploi vous demandera d’ouvrir un autre
+compte de programme de retenues sur la paie avec le
+même numéro d’entreprise (NE) où vous pourrez faire un
+versement distinct pour les employés qui ne sont pas
+couverts par le régime.
+Vous devez produire une déclaration de renseignements T4
+distincte pour chaque compte de programme de retenues
+sur la paie selon votre NE :
+■ Déclarez le revenu et les retenues de tous les employés
+couverts par le régime dans votre compte de programme
+de retenues sur la paie à taux réduit (exemple : RP0001).
+■ Déclarez le revenu et les retenues de tous vos employés
+qui n’ont pas droit au régime dans votre compte de
+programme de retenues sur la paie auquel s’applique le
+taux régulier de 1,4 fois les cotisations des employés
+(exemple : RP0002).
+Lorsqu’un employé est transféré d’un compte à l’autre au
+cours d’une année civile, vous devez produire un
+feuillet T4 pour chaque compte.
+Calculer les cotisations à l’AE
+Pour déterminer le montant des cotisations d’AE que vous
+devez retenir, utilisez l’un des outils suivants :
+■ le Calculateur en direct des retenues sur la paie (CDRP);
+■ les Tables de retenues sur la paie (T4032);
+■ les Tables supplémentaires de retenues sur la paie (T4008);
+■ les Formules pour le calcul des retenues sur la paie (T4127).
+Pour savoir quelle est la méthode qui vous convient le
+mieux, lisez « Tables de retenues sur la paie » à la page 9.
+Vous pouvez aussi utiliser la méthode du calcul manuel
+pour calculer les cotisations à l’AE de vos employés dont la
+rémunération dépasse le montant maximum indiqué dans
+la section C du guide T4032, Tables de retenues sur la paie.
+Pour plus d’informations, allez à canada.ca/fr/agence
+-revenu/services/impot/entreprises/sujets/retenues
+-paie/retenues-paie-cotisations/assurance-emploi-ae/taux
+-cotisation-maximale-a-ae.html.
+Paiement en trop à l’AE
+Si, au cours d’une année, vous avez retenu trop de
+cotisations à l’AE pour un employé (par exemple, le
+montant maximum de la rémunération assurable a été
+atteint ou l’employé n’occupait pas un emploi assurable),
+vous devez rembourser à l’employé le montant retenu en
+trop et modifier votre registre de paie dans la même année
+où le paiement en trop a été fait pour refléter cette retenue.
+Un crédit figurera alors dans votre compte de programme
+de retenues sur la paie qui sera égal au montant en
+question. Vous pouvez réduire un versement futur dans la
+même année civile par ce montant.
+N’incluez pas ce remboursement sur le feuillet T4. Si vous
+ne pouvez pas rembourser à un employé les cotisations à
+l’AE retenues en trop, indiquez sur son feuillet T4 le total
+de ses cotisations et le montant exact de la rémunération
+assurable.

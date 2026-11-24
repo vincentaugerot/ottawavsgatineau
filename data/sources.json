@@ -251,6 +251,150 @@
       "authority": "C",
       "authorityJustification": "Calculateur privé et reconnu de l’impôt des particuliers, qui calcule ligne à ligne l’impôt fédéral, l’impôt de l’Ontario, le RPC et l’AE de 2026 d’un revenu d’emploi ; il n’existe pas d’oracle officiel complet de l’impôt de l’Ontario, et ce calculateur en est le second contrôle pour les cas d’Ottawa (D5), sans qu’aucune valeur n’en soit citée.",
       "language": "en"
+    },
+    {
+      "id": "cra-guide-5000-g-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Renseignements sur l’impôt fédéral et les prestations 2025 (5000-G)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "L’Agence du revenu du Canada administre l’impôt fédéral, le RPC et l’AE dans la déclaration, et ce guide officiel de 2025 dit ligne par ligne comment les remplir, selon la province de résidence au 31 décembre.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-10-quebec-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe 10 (5005-S10), Cotisations à l'assurance-emploi (AE) et au Régime provincial d'assurance parentale (RPAP), 2025",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire officiel de l’Agence du revenu du Canada qui calcule, pour un résident du Québec, le RQAP à payer sur un revenu d’emploi hors du Québec et le paiement en trop d’AE ; il fixe ce calcul.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-rc381-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "RC381, Calcul interprovincial pour les cotisations et les paiements en trop au RPC et au RRQ, 2025",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc381/rc381-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire officiel de l’Agence du revenu du Canada pour une personne qui a cotisé au RPC et au RRQ ou qui a travaillé hors de sa province de résidence ; il fixe le calcul des crédits, de la déduction et du paiement en trop.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t2204-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "T2204, Paiement en trop de cotisations d'employé à l'assurance-emploi, 2025",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2204/t2204-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire officiel de l’Agence du revenu du Canada qui calcule le paiement en trop d’AE d’un résident hors du Québec, cotisations au RPAP comprises ; il fixe ce calcul.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t4001-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Guide de l’employeur, Les retenues sur la paie et les versements, T4001(F) Rév. 25",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4001/t4001-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "L’Agence du revenu du Canada administre les retenues sur la paie fédérales et fixe dans ce guide officiel les règles que l’employeur applique, dont la province d’emploi, le RPC ou le RRQ, l’AE et le RQAP.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-province-emploi",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Déterminer la province d'emploi",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/obtenir-renseignements-nouvel-employe/determiner-province-emploi.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe, pour l’employeur, la province d’emploi selon l’établissement où l’employé se présente, télétravail compris.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-retenue-rpc",
+      "publisher": "Agence du revenu du Canada",
+      "title": "À propos des cotisations et des retenues au Régime de pensions du Canada (RPC)",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/regime-pensions-canada-rpc.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada, qui administre les retenues au RPC, sur le choix entre le RPC et le RRQ selon la province d’emploi.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-ligne-43800",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Ligne 43800 – Transfert d'impôt pour les résidents du Québec",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-43800-transfert-impot-residents-quebec.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe la limite du transfert à Revenu Québec de l’impôt retenu hors du Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-acomptes-qui-paie",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Qui doit en payer, Devoir payer ses impôts par acomptes provisionnels",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/qui-paie-acomptes-provisionnels.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe les seuils des acomptes provisionnels fédéraux, dont celui des résidents du Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-acomptes-dates-limites",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Dates limites de paiement, Devoir payer ses impôts par acomptes provisionnels",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/dates-limites.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe les dates des acomptes provisionnels fédéraux.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-acomptes-interets-penalites",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Frais d'intérêts et pénalités, Devoir payer ses impôts par acomptes provisionnels",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/frais-interets-penalites.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe les intérêts et pénalités des acomptes provisionnels fédéraux insuffisants ou en retard.",
+      "language": "fr"
+    },
+    {
+      "id": "finances-canada-budget-2026-mesures-fiscales",
+      "publisher": "Ministère des Finances Canada",
+      "title": "Budget 2026, Mesures fiscales : Renseignements supplémentaires",
+      "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-fr.html",
+      "authority": "A",
+      "authorityJustification": "Le ministère des Finances du Canada propose les mesures fiscales fédérales ; ce document officiel du budget 2026 en donne les seuils et les dates d’entrée en vigueur proposés.",
+      "language": "fr"
+    },
+    {
+      "id": "spac-paye-fonction-publique",
+      "publisher": "Services publics et Approvisionnement Canada",
+      "title": "Comment fonctionne la paye de la fonction publique",
+      "url": "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/administration-paye/acces-mise-a-jour-renseignements-paye/comment-fonctionne-paye-fonction-publique.html",
+      "authority": "A",
+      "authorityJustification": "Services publics et Approvisionnement Canada administre la paye de la fonction publique fédérale, le plus grand employeur de la région, et fixe dans cette page officielle ce que sa paye retient et ce qu’un employé peut y demander.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-interpretation-16-033642-001",
+      "publisher": "Revenu Québec",
+      "title": "Lettre d’interprétation 16-033642-001, Retenues à la source d’impôt, 8 juin 2016",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/16_033642_001.pdf",
+      "authority": "A",
+      "authorityJustification": "Revenu Québec administre l’impôt du Québec et publie, par les Publications du Québec, cette interprétation officielle de la retenue d’impôt du Québec d’un résident du Québec payé d’un établissement en Ontario ; elle ne lie pas comme la loi, ce que dit son niveau d’interprétation.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-interpretation-07-010276-001",
+      "publisher": "Revenu Québec",
+      "title": "Lettre d’interprétation 07-010276-001, Régime québécois d’assurance parentale, 12 juillet 2010",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/07_010276_001.pdf",
+      "authority": "A",
+      "authorityJustification": "Revenu Québec administre le RQAP et publie, par les Publications du Québec, cette interprétation officielle de la Loi sur l’assurance parentale selon la résidence au 31 décembre ; elle ne lie pas comme la loi, ce que dit son niveau d’interprétation.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-interpretation-22-061558-001",
+      "publisher": "Revenu Québec",
+      "title": "Lettre d’interprétation 22-061558-001, Télétravail, Province d’emploi, Retenues, 1er novembre 2022",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/22_061558_001.pdf",
+      "authority": "A",
+      "authorityJustification": "Revenu Québec administre les retenues à la source du Québec et publie, par les Publications du Québec, cette interprétation officielle de la province d’emploi d’un employé en télétravail ; elle ne lie pas comme la loi, ce que dit son niveau d’interprétation.",
+      "language": "fr"
     }
   ]
 }

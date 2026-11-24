@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-24-revenu-quebec-interpretation-07-010276-001",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/07_010276_001.pdf",
+  "finalUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/07_010276_001.pdf",
+  "capturedAt": "2026-11-24T22:48:55.298Z",
+  "httpStatus": 200,
+  "title": "©Gouvernement du Québec",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 11,
+  "fileSha256": "f4081e9d30b8abc978d489b2b883647fe8f11469d801ee4c8f54a8cb34d15c0a",
+  "textSha256": "fcd7a109757950bf0a95d2726aa60588e5fa159685e709ad0adc91537e2fd483",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
