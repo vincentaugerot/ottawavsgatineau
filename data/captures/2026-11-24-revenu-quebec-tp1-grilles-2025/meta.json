@@ -1,0 +1,30 @@
+{
+  "id": "2026-11-24-revenu-quebec-tp1-grilles-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.GR%282025-12%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-24T13:56:31.949Z",
+  "httpStatus": null,
+  "title": "Grilles de calcul",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 4,
+  "fileSha256": "bcda6011251296976bbfbe2e6df2774cc3575c23f266385c5a817eddd8249785",
+  "textSha256": "3ee66ce08564aa80f04e9b86c6ec042a7751c8797df71bd74d2cf8e0441702d2",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1.D.GR(2025-12).pdf",
+    "modifiedAt": "2026-11-24T13:47:42.975Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.2.0",
+    "browser": null
+  }
+}

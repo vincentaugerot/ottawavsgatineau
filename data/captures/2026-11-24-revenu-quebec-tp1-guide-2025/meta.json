@@ -1,0 +1,30 @@
+{
+  "id": "2026-11-24-revenu-quebec-tp1-guide-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.G%282025-12%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-24T13:56:36.626Z",
+  "httpStatus": null,
+  "title": "Guide de la déclaration de revenus – 2025",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 90,
+  "fileSha256": "ec14f8cbc3f0e664ad1806dca5194ced55b824ddab2cbaa2d795e5e95af1e40c",
+  "textSha256": "e74559d32fb228582e372ac32416cdbec3570b2a81144ca232f61cf81f8450aa",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1.G(2025-12).pdf",
+    "modifiedAt": "2026-11-24T13:47:48.921Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.2.0",
+    "browser": null
+  }
+}

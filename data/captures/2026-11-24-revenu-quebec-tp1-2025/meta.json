@@ -1,0 +1,30 @@
+{
+  "id": "2026-11-24-revenu-quebec-tp1-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D%282025-12%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-24T13:56:16.048Z",
+  "httpStatus": null,
+  "title": "Déclaration de revenus",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 6,
+  "fileSha256": "0998414faaf955ed34decc6faca7b9c48d8c76438673f792cf3041d08372e38f",
+  "textSha256": "88a03042a30f7ba4a3e7b3c3c9b0e2a88d05290966855264818b99f1cfc06c26",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1.D(2025-12).pdf",
+    "modifiedAt": "2026-11-24T13:47:22.426Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.2.0",
+    "browser": null
+  }
+}

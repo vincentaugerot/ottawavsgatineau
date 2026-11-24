@@ -1,0 +1,30 @@
+{
+  "id": "2026-11-24-revenu-quebec-tp1-annexe-b-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.B%282025-12%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-24T13:56:22.733Z",
+  "httpStatus": null,
+  "title": "Annexe B - Allègement fiscaux",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "0bb95bdeb7465f213d28d264bc4295f8cbde6fed6a65a306bd44f950c7b10910",
+  "textSha256": "60ada4538c08cd908081ae0d00bc76250b1f0dac72ee1095f4b11e267487420f",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1.D.B(2025-12).pdf",
+    "modifiedAt": "2026-11-24T13:47:33.045Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.2.0",
+    "browser": null
+  }
+}

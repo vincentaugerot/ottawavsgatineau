@@ -1,0 +1,30 @@
+{
+  "id": "2026-11-24-revenu-quebec-tp1-annexe-u-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.U%282025-12%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-24T13:56:27.682Z",
+  "httpStatus": null,
+  "title": "Annexe U – Cotisation et déduction relatives au Régime de rentes du Québec (RRQ)",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 10,
+  "fileSha256": "470772a2c23e629f1110d9424dc6a16c160eaf416f3e8ce8f92c3a6d1a7a83fd",
+  "textSha256": "31e909f711f7f954259629bfeeafa5cf07638a1faba36fa359c6e72a10439e1e",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1.D.U(2025-12).pdf",
+    "modifiedAt": "2026-11-24T13:47:38.259Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.2.0",
+    "browser": null
+  }
+}

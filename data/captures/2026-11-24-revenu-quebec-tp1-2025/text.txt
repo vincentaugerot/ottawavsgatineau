@@ -1,0 +1,358 @@
+Renseignements sur vous
+Nom de famille Prénom
+1 2
+Numéro d’assurance sociale (NAS) Date de naissance
+11 6 4 Sexe : 1 masculin 2 féminin
+A A A A M M J J
+S’il s’agit de votre première déclaration de revenus du Québec, cochez la case ci-après.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 3
+Langue de correspondance
+Si vous avez coché la case 3 et que vous souhaitez demander de recevoir nos services en anglais, remplissez le formulaire
+Autodéclaration relative à l’application
+de la Charte de la langue française (LM-91) et joignez-le à votre déclaration .
+Adresse
+Appartement Numéro Rue, case postale
+7
+Ville, village ou municipalité Province Code postal
+8 9
+Situation
+Votre situation le 31 décembre 2025 (voyez la définition du terme
+conjoint[e] au 31 décembre 2025) : 12 1 sans conjoint(e) 2 avec conjoint(e)
+Si votre situation (ligne 12) est différente de celle inscrite en 2024, inscrivez la date du changement.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 13
+A A M M J J
+2 0
+Statut de résidence fiscale
+Si, le 31 décembre 2025, vous ne résidiez pas au Québec, inscrivez la province, le territoire ou le pays où vous résidiez. 17
+Si vous n’avez pas résidé au Canada
+toute l’année, inscrivez 18
+la date de votre arrivée
+M M J J
+2 0 2 5
+la date de votre départ
+M M J J
+2 0 2 5 Raison de votre arrivée ou de votre départ : 0
+Si vous avez indiqué une date à la ligne 18, inscrivez le montant des revenus que vous avez gagnés pendant
+que vous ne résidiez pas au Canada. Si vous n’avez eu aucun revenu, inscrivez 0.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 19
+Personne décédée
+Si cette déclaration concerne une personne décédée, inscrivez la date de son décès.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 20
+A A M M J J
+2 0
+Si vous produisez une ou des déclarations distinctes pour l’année du décès, cochez la case ci-après.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23
+Faillite
+Date de la faillite
+(s’il y a lieu) : 21
+M M J J
+2 0 2 5 Période couverte par la déclaration : 21 .1 avant la faillite 21 .2 après la faillite
+Si vous avez coché la case 21.1, vous pouvez faire un choix relatif au calcul de la cotisation au RRQ pour un travail autonome en cochant la case ci-après. 21 .3
+Fiducie
+Si vous êtes bénéficiaire d’une fiducie désignée, cochez la case ci-après.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22
+Cryptoactifs
+En 2025, avez-vous possédé, reçu ou aliéné (vendu, cédé, échangé, donné, etc .) des cryptoactifs
+ou en avez-vous utilisé dans le cadre d’une transaction ?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24 1 Oui 2 Non
+Si vous avez répondu OUI, remplissez le formulaire
+Déclaration relative aux cryptoactifs (TP-21.4.39).
+Biens étrangers
+En 2025, déteniez-vous des biens étrangers désignés dont le coût total était supérieur à 100 000 $ CA
+à un moment quelconque de l’année ?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 25 1 Oui 2 Non
+Si vous avez répondu OUI, remplissez le formulaire
+Déclaration relative à la détention de biens étrangers (TP-1079 .8 .BE) .
+Si vous avez reçu une étiquette personnalisée,
+apposez-la ici.
+Si vous prévoyez déménager, voyez les instructions
+concernant les lignes 1 à 9 dans le guide.
+IMPORTANT
+•• Pour bien remplir cette déclaration, consultez le guide .
+•• Écrivez à l’encre bleue ou noire .
+•• Si vous voyez le symbole , il s’agit d’une nouveauté de 2025 .
+•• Si vous avez un solde à payer et que vous le payez par chèque
+ou mandat, joignez votre paiement et le bordereau de paiement ici .
+Y 5 0 1 Z Z 8 9 5 3 4 8 4 9
+TP-1.D (2025-12) 1 de 6TFormulaire prescrit
+DÉCLARATION DE REVENUS 2025
+
+Renseignements sur votre conjoint(e) au 31 décembre 2025
+Nom de famille Prénom
+31 32
+Numéro d’assurance sociale (NAS) Date de naissance Si votre conjoint(e) est décédé(e) en 2025, inscrivez la date de son décès .
+41 36 37 2 0 2 5
+A A A A M M J J M M J J
+Si votre conjoint(e) a gagné des revenus comme travailleur(-euse) autonome ou s’il ou elle a reçu un relevé 29, cochez la case ci-après.  .  .  .  .  .  .  .  .  . 50
+Revenu net de votre conjoint(e). S’il ou elle n’a eu aucun revenu, inscrivez 0.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 51
+Statut de résidence fiscale de votre conjoint(e)
+Si, le 31 décembre 2025, votre conjoint(e) ne résidait pas au Québec, inscrivez la province,
+le territoire ou le pays où il ou elle résidait.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 52
+Revenu total
+Si vous avez occupé un emploi hors du Canada, cochez la case ci-après.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 94
+Si vous avez occupé un emploi au Canada mais hors du Québec, cochez la case ci-après.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 95
+Cotisation au RPCRelevé 1, case B-1 Salaire admissible au RPC
+Cotisation supplémentaire au RPC
+Relevé 1, case B-2
+Cotisation au RQAP
+Relevé 1, case H
+Cotisation au RRQ
+Relevé 1, case B.A
+96 96 .1 96 .2 97 98
+Salaire admissible au RRQRelevé 1, case G
+Cotisation supplémentaire au RRQ
+Relevé 1, case B.B
+Commissions
+Relevé 1, case M
+Avantage imposable
+Relevé 1, cases G-1 et
+L-2
+98 .1 98 .2 100 102
+Revenus d’emploi,
+relevé 1, case A 101
+Correction des revenus d’emploi, si vous avez reçu un relevé 22 . Remplissez la grille de calcul 105. + 105
+Autres revenus d’emploi
+165
+Cotisations à un régime d’assurance salaire
+Précisez : 106 0 + 107
+Prestations d’assurance parentale,
+relevé 6, case A + 110
+Prestations d’assurance emploi,
+feuillet T4E + 111
+Pension de sécurité de la vieillesse,
+feuillet T4A(OAS) + 114
+Prestations du RRQ ou du RPC,
+relevé 2, case C + 119
+Prestations d’un régime de retraite, d’un REER, d’un FERR, d’un RPDB ou d’un RPAC/RVER, ou rentes + 122
+Revenus de retraite transférés par votre conjoint + 123
+Dividendes de sociétés canadiennes imposables
+166
+Montant réel des dividendes déterminés
+167
+Montant réel des dividendes ordinaires
+Montant imposable des dividendes + 128
+Intérêts et autres revenus de placement + 130
+Revenus de location . Joignez le formulaire TP-128 ou les états financiers.
+168
+Revenus bruts de location
+Revenus nets de location 136+
+Gains en capital imposables + 139
+Pension alimentaire reçue (montant imposable) + 142
+Prestations d’assistance sociale,
+relevé 5, case A, et aide financière semblable,
+relevé 5, case B + 147
+Indemnités de remplacement du revenu et versement net des suppléments fédéraux Précisez : 149 + 148
+Autres revenus
+169
+PCMRE, PCREPA ou PCTCC
+Précisez : 153 + 154
+Revenus nets d’entreprise . Remplissez l’annexe L. + 164
+Additionnez les montants des lignes 101 et 105 à 164 . Revenu total = 199
+Y 5 0 2 Z Z 8 9 5 3 4 8 5 0T
+TP-1.D (2025-12) 2 de 6
+
+Revenu net
+Montant de la ligne 199 199
+Déduction pour travailleur 201
+Déduction pour régime de pension agréé (RPA),
+relevé 1, case D + 205
+Dépenses d’emploi et déductions liées à l’emploi Précisez : 206 + 207
+Déduction pour REER ou RPAC/RVER
+212
+RAP ou REEP
++ 214
+Déduction pour CELIAPP + 215
+Pension alimentaire payée (montant déductible)
+224
+Numéro d’assurance sociale (NAS) du ou de la bénéficiaire
++ 225
+Frais de déménagement . Remplissez le formulaire TP-348. + 228
+Frais financiers et frais d’intérêts + 231
+Perte à l’égard d’un placement dans une entreprise . Remplissez le formulaire TP-232.1.
+233
+Total des pertes
+Perte admissible + 234
+Déduction pour particulier habitant une région éloignée reconnue .
+Remplissez le formulaire TP-350.1. + 236
+Déduction pour frais d’exploration et de mise en valeur + 241
+Déduction pour revenus de retraite transférés à votre conjoint au 31 décembre .
+Remplissez l’annexe Q . + 245
+Déduction pour remboursement de sommes reçues en trop + 246
+Déduction pour cotisation au RRQ, au RPC ou au RQAP Précisez : 248 .1 + 248
+Autres déductions Précisez : 249 + 250
+Report du rajustement des frais de placement + 252
+Additionnez les montants des lignes 201 à 207, 214 à 231 et 234 à 252 . Total des déductions = 254
+Montant de la ligne 199 moins celui de la ligne 254 = 256
+Rajustement des frais de placement . Remplissez l’annexe N. + 260
+Additionnez les montants des lignes 256 et 260 .
+Si le résultat est négatif, inscrivez 0 . Revenu net = 275
+Revenu imposable
+Rajustement de déductions Précisez : 277 + 276
+Prestation universelle pour garde d’enfants et revenus d’un régime enregistré d’épargne-invalidité + 278
+Additionnez les montants des lignes 275 à 278 . = 279
+Déductions pour investissements stratégiques Précisez : 286 287
+Pertes d’autres années, autres que des pertes nettes en capital Précisez : 289 .1 + 289
+Pertes nettes en capital d’autres années + 290
+Déduction pour gains en capital relatifs à un transfert admissible d’entreprise + 291
+Déduction pour gains en capital + 292
+Déduction pour revenus « situés » dans une réserve + 293
+Déductions pour certains revenus + 295
+Déductions diverses Précisez : 296 + 297
+Additionnez les montants des lignes 287 à 297 . Total des déductions = 298
+Montant de la ligne 279 moins celui de la ligne 298 .
+Si le résultat est négatif, inscrivez 0 . Revenu imposable = 299
+© Revenu Québec
+Y 5 0 3 Z Z 8 9 5 3 4 8 5 1T
+TP-1.D (2025-12) 3 de 6
+
+Crédits d’impôt non remboursables
+Montant personnel de base 350 18 571 00
+Redressement pour indemnités de remplacement du revenu – 358
+Montant de la ligne 350 moins celui de la ligne 358 = 359
+Montant accordé en raison de l’âge ou pour personne vivant seule ou pour revenus de retraite . Remplissez l’annexe B. + 361
+Montant pour personnes à charge et montant transféré par un enfant majeur aux études postsecondaires .
+Remplissez l’annexe A. + 367
+Montant pour déficience grave et prolongée des fonctions mentales ou physiques + 376
+Additionnez les montants des lignes 359 à 376 . = 377
+× 14 %
+Montant de la ligne 377 multiplié par 14 % = 377 .1
+Frais pour soins médicaux non dispensés dans votre région .
+Remplissez le formulaire TP-752.0.13.1. 378
+Frais médicaux . Remplissez l’annexe B. + 381
+Intérêts payés sur un prêt étudiant . Remplissez l’annexe M. Montant demandé + 385
+Additionnez les montants des lignes 378 à 385 . = 388
+× 20 %
+Montant de la ligne 388 multiplié par 20 % = 389
+Crédit d’impôt pour pompier volontaire et pour volontaire participant à des opérations de recherche
+et de sauvetage Précisez : 390 .1 + 390
+Crédit d’impôt pour prolongation de carrière . Remplissez le formulaire TP-752.PC. + 391
+Crédit d’impôt pour nouveau diplômé travaillant dans une région ressource éloignée . Remplissez le formulaire TP-776.1.ND. + 392
+Crédits d’impôt pour dons
+393
+Montant de la ligne 1 de la grille de calcul 395
++ 395
+Crédit d’impôt pour achat d’une habitation . Remplissez le formulaire TP-752.HA. + 396
+Cotisations syndicales, professionnelles ou autres 397 .1
+× 10 %
+Montant de la ligne 397.1 multiplié par 10 %
+Crédit d’impôt pour cotisations syndicales, professionnelles ou autres = 397
+Crédit d’impôt pour frais de scolarité ou d’examen . Remplissez l’annexe T. + 398
+Crédit d’impôt pour frais de scolarité ou d’examen transféré par un enfant + 398 .1
+Additionnez les montants des lignes 377 .1, 389 à 392, 395 à 397, 398 et 398 .1 .
+Crédits d’impôt non remboursables = 399
+Impôt et cotisations
+Impôt sur le revenu imposable . Remplissez la grille de calcul 401.
+Si vous devez remplir le formulaire TP-22 ou TP-25, cochez la case 403 . 403 401
+Crédits d’impôt non remboursables (ligne 399) – 406
+Montant de la ligne 401 moins celui de la ligne 406 . Si vous devez remplir la partie A de l’annexe E,
+inscrivez plutôt le montant de la ligne 413 de cette annexe .
+Si vous remplissez le formulaire TP-766.2, cochez la case 404.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 404
+Si vous avez rempli la partie 4 du formulaire TP-766.2, cochez la case 405 . 405 413=
+Crédit d’impôt pour contribution à des partis politiques autorisés du Québec .
+Remplissez la grille de calcul 414. 414
+Crédit d’impôt pour dividendes + 415
+Crédit d’impôt pour acquisition d’actions de Capital régional et coopératif Desjardins,relevé 26, case B + 422
+Crédit d’impôt relatif à un fonds de travailleurs + 424
+Additionnez les montants des lignes 414 à 424 . = 425
+Montant de la ligne 413 moins celui de la ligne 425 . Si le résultat est négatif, consultez le guide à la ligne 431 . = 430
+Crédits transférés d’un conjoint à l’autre – 431
+Montant de la ligne 430 moins celui de la ligne 431, ou montant de la ligne 18 de la partie B de l’annexe E .
+Si le résultat est négatif, inscrivez 0 . Reportez le résultat à la page 5. = 432
+Y 5 0 4 Z Z 8 9 5 3 4 8 5 2T
+TP-1.D (2025-12) 4 de 6
+
+Montant de la ligne 432 432
+Droits d’immatriculation au registre des entreprises
+Numéro d’entreprise du Québec (NEQ)
+437 2 2
+Les renseignements contenus dans le registre des entreprises sont-ils exacts ? 436 Oui Non + 438
+Cotisation au Régime québécois d’assurance parentale (RQAP) pour un travail autonome ou hors du Québec .
+Remplissez l’annexe R. + 439
+Versements anticipés de crédits d’impôt,
+relevé 19, case A, B, C, D, G ou
+H + 441
+Impôts spéciaux et redressement d’impôt Précisez : 442 + 443
+Cotisation au RRQ pour un travail autonome . Remplissez l’annexe U. 444 + 445
+Cotisation au Fonds des services de santé (FSS) . Remplissez l’annexe F. + 446
+Cotisation au régime d’assurance médicaments du Québec .
+Remplissez l’annexe K ou inscrivez le numéro correspondant à votre situation à la case 449 . 449 + 447
+Additionnez les montants des lignes 432 à 447 . Impôt et cotisations = 450
+Remboursement ou solde à payer
+Impôt du Québec retenu à la source, selon vos relevés ou vos feuillets 451
+Montant de la ligne 58 de votre annexe Q – 451 .1
+Montant de la ligne 451 moins celui de la ligne 451 .1 = 451 .2
+Impôt du Québec retenu à la source transféré par votre conjoint + 451 .3
+Cotisation payée en trop au RRQ ou au RPC + 452
+Impôt payé par acomptes provisionnels + 453
+Partie transférable de l’impôt retenu pour une autre province + 454
+Crédit d’impôt pour frais de garde d’enfants . Remplissez l’annexe C. + 455
+Crédits d’impôt relatifs à la prime au travail . Remplissez l’annexe P. + 456
+Cotisation payée en trop au Régime québécois d’assurance parentale (RQAP) + 457
+Crédit d’impôt pour maintien à domicile des aînés . Remplissez l’annexe J. + 458
+Remboursement de TVQ à un salarié ou à un membre d’une société de personnes + 459
+Crédit d’impôt Bouclier fiscal + 460
+Autres crédits Précisez : 461 + 462
+Crédit d’impôt pour soutien aux aînés + 463
+Additionnez les montants des lignes 451 .2 à 463 . Impôt payé et autres crédits = 465
+Compensation financière pour maintien à domicile + 466
+Additionnez les montants des lignes 465 et 466 . = 468
+Montant de la ligne 450 moins celui de la ligne 468 .
+Si le résultat est négatif, reportez-le à la ligne 474 . Si le résultat est positif, reportez-le à la ligne 475 . = 470
+Remboursement
+Montant de la ligne 470, s’il est négatif 474
+Remboursement transféré au conjoint – 476
+Montant de la ligne 474 moins celui
+de la ligne 476
+Remboursement = 478
+Remboursement anticipé 480
+Pour savoir comment vous inscrire au dépôt direct ou modifier
+des renseignements déjà fournis, consultez la page 9 du guide .
+Joignez vos documents après la déclaration et les annexes
+(ne joignez pas les documents non requis).
+Solde à payer
+Montant de la ligne 470, s’il est positif 475
+Montant transféré par votre conjoint – 477
+Montant de la ligne 475 moins celui
+de la ligne 477. Nous n’exigeons pas le solde
+s’il s’élève à moins de 2 $. Solde à payer = 479
+Pour savoir comment effectuer votre
+paiement, consultez le guide à la ligne 479 .
+Somme jointe 481
+Joignez, s’il y a lieu, votre paiement et le bordereau de paiement
+à la page 1 .
+© Revenu Québec
+Y 5 0 5 Z Z 8 9 5 3 4 8 5 3T
+TP-1.D (2025-12) 5 de 6
+
+Signature
+•• Je déclare que tous les renseignements me concernant dans ce formulaire et dans les documents joints sont exacts et complets
+et qu’ils font état de tous mes revenus.
+•• Si j’ai droit à un remboursement et que j’ai inscrit un montant à la ligne 476, j’accepte qu’il serve au paiement du solde à payer
+de mon conjoint ou ma conjointe (ligne 475 de sa déclaration).
+•• Si j’ai inscrit un montant à la ligne 123, c’est parce que j’ai choisi d’ajouter à mon revenu une partie des revenus de retraite de
+mon conjoint ou ma conjointe.
+•• Si j’ai fait le choix ou la révocation du choix de cesser de verser des cotisations au Régime de rentes du Québec sur mes revenus
+provenant d’un travail autonome ou d’activités réalisées comme responsable d’une ressource de type familial ou d’une ressource
+intermédiaire dans l’annexe U, j’accepte que ce choix soit applicable à partir du premier jour du mois au cours duquel j’ai fait ce choix .
+Signature A A M M J J
+2 0
+Date
+Ind . rég . Téléphone (domicile) Ind . rég . Téléphone (travail) Poste
+498 499
+Nous pourrons comparer les renseignements fournis avec ceux obtenus d’autres sources et les transmettre à des ministères ou organismes gouvernementaux .
+Préférences de communication (page 14 du guide)
+Documents
+Vous pouvez recevoir vos documents de deux façons : en ligne
+ou par la poste.
+Si vous consentez à recevoir vos documents en ligne
+uniquement, cochez la case ci-après.  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10 .2
+Inscrivez votre adresse courriel à la ligne 10 .1 .
+NOTE
+Si vous avez déjà donné votre consentement précédemment et que vous
+ne l’avez pas révoqué, vous continuerez de recevoir vos documents en ligne
+uniquement, même si vous ne cochez pas la case 10 .2 .
+Alertes
+Afin de vous protéger et d’éviter les fraudes, vous pouvez recevoir
+des alertes par courriel ou par texto lorsque certains évènements
+se produisent dans votre dossier.
+Si vous souhaitez recevoir des alertes, cochez l’une des cases
+ci-dessous .
+10 .3 Courriel 10 .4 Texto 10 .5 Courriel et texto
+Inscrivez votre numéro de cellulaire à la ligne 10 ou votre adresse
+courriel à la ligne 10.1, ou les deux.
+Ind . rég . Cellulaire (numéro du Canada uniquement) Courriel
+10 10 .1
+Y 5 0 6 Z Z 8 9 5 3 4 8 5 4T
+TP-1.D (2025-12) 6 de 6

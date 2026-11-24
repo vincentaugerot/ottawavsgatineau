@@ -1,0 +1,180 @@
+IMPORTANT
+Ne joignez pas ce formulaire à votre déclaration, mais conservez-le dans vos dossiers.
+105 GRILLE DE CALCUL – Correction des revenus d’emploi
+Montant de la
+case A du relevé 22 1
+Total des montants de la
+case P de vos relevés 1 – 2
+Montant de la ligne 1 moins celui de la ligne 2. Reportez le résultat à la ligne 105 de votre déclaration.
+S’il est négatif, inscrivez le signe moins (–) devant le montant et soustrayez-le au lieu de l’additionner.
+Correction des revenus d’emploi = 3
+142 GRILLE DE CALCUL – Pension alimentaire reçue (montant imposable)
+Montant total de la pension alimentaire reçue en 2025 1
+Montant de la pension alimentaire défiscalisée
+•• que vous deviez recevoir pour les années 1997 à 2024, mais que vous n’aviez pas reçue
+au 31 décembre 2024 2
+•• que vous deviez recevoir pour l’année 2025 + 3
+Additionnez les montants des lignes 2 et 3. = 4
+Montant de la ligne 1 moins celui de la ligne 4. Si le résultat est négatif, consultez la partie
+« Report d’un montant de pension alimentaire défiscalisée » à la ligne 142 du guide.
+S’il est positif, reportez-le à la ligne 142 de votre déclaration. Pension alimentaire reçue (montant imposable) = 5
+201 GRILLE DE CALCUL – Déduction pour travailleur
+Revenus d’emploi admissibles (montants des lignes 101, 107 et 105, si ce montant est positif,
+moins le montant de la
+case 211 du relevé 1). Consultez le guide à la ligne 201. 1
+Sommes reçues dans le cadre d’un programme d’incitation au travail (ligne 154 du guide, point 2) + 2
+Montant net des subventions de recherche (ligne 154 du guide, paragraphe
+j du point 3) + 3
+Prestations du Programme de protection des salariés (ligne 154 du guide, point 12) + 4
+Revenus nets d’entreprise (ligne 27 de l’annexe L). Si le résultat est négatif, inscrivez 0. + 5
+Additionnez les montants des lignes 1 à 5. = 6
+Montant inclus dans un des revenus ci-dessus et donnant droit à une déduction à la ligne 293 – 7
+Montant de la ligne 6 moins celui de la ligne 7 = 8
+× 6 %
+Montant de la ligne 8 multiplié par 6 %.
+Reportez le résultat à la ligne 201 de votre déclaration (maximum : 1 420 $). Déduction pour travailleur = 9
+225 GRILLE DE CALCUL – Pension alimentaire payée (montant déductible)
+Montant total de la pension alimentaire payée en 2025 1
+Montant de la pension alimentaire défiscalisée
+•• que vous deviez payer pour les années 1997 à 2024, mais que vous n’aviez pas payée
+au 31 décembre 2024 2
+•• que vous deviez payer pour l’année 2025 + 3
+Additionnez les montants des lignes 2 et 3. = 4
+Montant de la ligne 1 moins celui de la ligne 4. Si le résultat est négatif, consultez la partie
+« Report d’un montant de pension alimentaire défiscalisée » à la ligne 225 du guide.
+S’il est positif, reportez-le à la ligne 225 de votre déclaration. Pension alimentaire payée (montant déductible) = 5
+T P -1. D.G R (2025-12) 1 de 4T
+À conserver dans vos dossiers.
+Grilles de calcul 2025
+
+297 GRILLE DE CALCUL – Déduction pour droits d’auteur
+1 15 000 00
+Revenus provenant de droits d’auteur. Consultez le guide à la ligne 297. 2
+– 3 30 000 00
+Montant de la ligne 2 moins celui de la ligne 3. Si le résultat est négatif, inscrivez 0. = 4
+× 0,5
+Montant de la ligne 4 multiplié par 0,5 = 5
+Montant de la ligne 1 moins celui de la ligne 5 = 6
+Inscrivez le moins élevé des montants des lignes 2 et 6.
+Reportez le montant à la ligne 297 de votre déclaration. Déduction pour droits d’auteur 7
+395 GRILLE DE CALCUL – Crédits d’impôt pour dons
+Vous devez remplir l’annexe V si vous êtes dans l’une des situations suivantes :
+•• vous demandez un crédit d’impôt pour des dons faits au cours des années passées, que vous pouviez reporter à l’année 2025 ;
+•• vous avez fait des dons autres que ceux mentionnés à la ligne 1 ;
+•• vous désirez demander le crédit d’impôt additionnel pour don important en culture ou le crédit d’impôt pour dons de mécénat culturel.
+Vous pouvez vous procurer l’annexe V dans notre site Internet, à revenuquebec.ca.
+Dons en argent faits en 2025 à un organisme de bienfaisance enregistré, à une association
+de sport amateur enregistrée, à un organisme d’éducation politique reconnu
+ou à une organisation journalistique enregistrée.
+Reportez ce montant à la ligne 393 de votre déclaration.
+Si le montant de la ligne 1 ne dépasse pas 200 $, passez à la ligne 6. 1
+– 200 00
+Montant de la ligne 1 moins 200 $ = 2
+Montant de la ligne 299 de votre déclaration 3
+– 129 590 00
+Montant de la ligne 3 moins 129 590 $. Si le résultat est négatif, inscrivez 0. = 4
+Montant de la ligne 2 moins celui de la ligne 4. Si le résultat est négatif, inscrivez 0. = 5
+Inscrivez le moins élevé des montants suivants : celui de la ligne 1 ou 200 $. 6 × 20 % 7
+Inscrivez le moins élevé des montants des lignes 2 et 4. 8 × 25,75 % 9
+Montant de la ligne 5 10 × 24 % 11
+Additionnez les montants des lignes 7, 9 et 11.
+Reportez le résultat à la ligne 395 de votre déclaration. Crédits d’impôt pour dons = 12
+401 GRILLE DE CALCUL – Impôt sur le revenu imposable
+Revenu imposable (ligne 299 de votre déclaration) 1
+Si votre revenu imposable inscrit à la ligne 1 ci-dessus
+•• ne dépasse pas 53 255 $, reportez-le à la ligne 2 de la colonne A ;
+•• dépasse 53 255 $, mais ne dépasse pas 106 495 $, reportez-le à la ligne 2 de la colonne B ;
+•• dépasse 106 495 $, mais ne dépasse pas 129 590 $, reportez-le à la ligne 2 de la colonne C ;
+•• dépasse 129 590 $, reportez-le à la ligne 2 de la colonne D.
+A B C D
+Revenu imposable.
+Voyez les instructions ci-dessus. 2
+– 3 0 00 53 255 00 106 495 00 129 590 00
+Montant de la ligne 2 moins celui de la ligne 3 = 4
+× 5 14 % 19 % 24 % 25,75 %
+Montant de la ligne 4 multiplié par le pourcentage
+de la ligne 5 = 6
++ 7 0 00 7 455 70 17 571 30 23 114 10
+Additionnez les montants des lignes 6 et 7.
+Reportez le résultat à la ligne 401
+de votre déclaration.
+Impôt sur le revenu imposable = 8T
+T P -1. D.G R (2025-12) 2 de 4À conserver dans vos dossiers.
+
+414 GRILLE DE CALCUL – Crédit d’impôt pour contribution à des partis politiques autorisés
+du Québec
+Contribution à des partis politiques municipaux autorisés du Québec
+(maximum : 200 $) 1
+Inscrivez le moins élevé des montants suivants : le montant de la ligne 1 ou 50 $. – 2 × 85 % 10
+Montant de la ligne 1 moins celui de la ligne 2 = 3 × 75 % 11
+Additionnez les montants des lignes 10 et 11.
+Reportez le résultat à la ligne 414 de votre déclaration (maximum : 155 $).
+Crédit d’impôt pour contribution à des partis politiques autorisés du Québec = 14
+458 GRILLE DE CALCUL – Réduction du crédit d’impôt pour maintien à domicile des aînés
+en fonction du revenu familial
+Remplissez cette grille de calcul si le montant que vous avez inscrit à la ligne 82 (revenu familial) de l’annexe J dépasse 71 010 $.
+Si vous avez coché la case « non autonome » à la ligne 4 ou 5 de l’annexe J, remplissez les lignes 1 à 6 de la grille. Sinon, remplissez les lignes 10 à 16.
+Réduction pour personne non autonome
+Montant de la ligne 75 de l’annexe J 1
+× 4 %
+Montant de la ligne 1 multiplié par 4 % = 2
+Montant de la ligne 82 de l’annexe J 3
+– 71 010 00
+Montant de la ligne 3 moins 71 010 $. Si le résultat est négatif, inscrivez 0. = 4
+× 3 %
+Montant de la ligne 4 multiplié par 3 % = 5
+Inscrivez le moins élevé des montants des lignes 2 et 5.
+Reportez le montant à la ligne 89 de l’annexe J. Réduction pour personne non autonome 6
+Réduction pour personne autonome
+Montant de la ligne 82 de l’annexe J (maximum : 115 035 $) 10
+– 71 010 00
+Montant de la ligne 10 moins 71 010 $ = 11
+× 3 %
+Montant de la ligne 11 multiplié par 3 % = 12
+Montant de la ligne 82 de l’annexe J 13
+– 115 035 00
+Montant de la ligne 13 moins 115 035 $. Si le résultat est négatif, inscrivez 0. = 14
+× 7 %
+Montant de la ligne 14 multiplié par 7 % 15
+Additionnez les montants des lignes 12 et 15.
+Reportez le résultat à la ligne 89 de l’annexe J. Réduction pour personne autonome = 16T
+T P -1. D.G R (2025-12) 3 de 4À conserver dans vos dossiers.
+
+466 GRILLE DE CALCUL – Compensation financière pour maintien à domicile
+Consultez le guide à la ligne 466 avant de remplir cette grille si vous êtes dans l’une des situations suivantes :
+•• vous avez déménagé au cours de l’année 2025 ;
+•• le nombre des services inclus dans votre loyer a diminué ;
+•• une date est inscrite à la case F de votre relevé 19.
+Montant mensuel du crédit protégé,
+relevé 19, case E 1
+Montant de la ligne 89 de l’annexe J ÷ 12 2
+Montant de la ligne 1 moins celui de la ligne 2.
+Si le résultat est négatif, inscrivez 0. Montant protégé rajusté pour 2025 = 3
+Coût des services admissibles inclus dans votre loyer de janvier
+(ligne 10 du formulaire
+Dépenses incluses dans le loyer d’un logement situé dans une résidence
+privée pour aînés – Crédit d’impôt pour maintien à domicile des aînés [TP-1029.61.MD]
+ou ligne 31 de l’annexe J, selon le cas) 5
+× 39 %
+Montant de la ligne 5 multiplié par 39 % = 6
+Montant de la ligne 2 – 7
+Montant de la ligne 6 moins celui de la ligne 7. Si le résultat est négatif, inscrivez 0. = 8
+Montant de la ligne 3 moins celui de la ligne 8. Si le résultat est négatif, inscrivez 0. = 9
+Nombre de mois où le coût des services admissibles inclus dans votre loyer est égal au montant de la ligne 5 × 10
+Montant de la ligne 9 multiplié par le nombre de la ligne 10 = 15
+Montant de la ligne 3 20
+Coût des services admissibles inclus dans votre loyer pour le premier mois
+où il diffère du montant de la ligne 5 21
+× 39 %
+Montant de la ligne 21 multiplié par 39 % = 22
+Montant de la ligne 2 – 23
+Montant de la ligne 22 moins celui de la ligne 23. Si le résultat est négatif, inscrivez 0. = 24
+Montant de la ligne 20 moins celui de la ligne 24. Si le résultat est négatif, inscrivez 0. = 25
+Nombre de mois où le coût des services admissibles inclus dans votre loyer est égal au montant de la ligne 21 × 26
+Montant de la ligne 25 multiplié par le nombre de la ligne 26 = 27
+Montant de la ligne 15 28
+Montant de la ligne 27 + 29
+Additionnez les montants des lignes 28 et 29.
+Reportez le résultat à la ligne 466 de votre déclaration. Compensation financière pour maintien à domicile = 30T
+T P -1. D.G R (2025-12) 4 de 4
+À conserver dans vos dossiers.
