@@ -888,7 +888,7 @@ HardSlice à l'épreuve : la query centrale du produit, sans agrégat, qui compo
 
 ### 1.18 Bilan de la phase 1 et détail de la phase 2
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : la phase 1 a éprouvé toute la chaîne sur un poste. Ce bilan sert au mainteneur et prépare la phase suivante.
 
@@ -902,9 +902,358 @@ Critères d'acceptation : le bilan cite chaque entrée du journal des frictions 
 
 HardSlice à l'épreuve : le bilan lui-même.
 
+#### Résultat
+
+- **Bilan** : [`../research/phase-1.md`](../research/phase-1.md), en français. Ce que la chaîne a donné : 97 valeurs citées dans cinq fichiers (82 d'interprétation 1, 1 d'interprétation 2, 14 d'interprétation 3), 13 sources citées sur 28 au registre, 63 captures (43 de sources, 20 relevés d'oracle) ; dix cas de référence exacts au cent par `GET /comparisons`, 255 comparaisons d'oracle dont trois écarts de plus d'un dollar, tous expliqués (le CIPFR à Ottawa 30 000 $ pour le CDRP et TaxTips.ca, la prime d'assurance médicaments pour Finances Québec). Tout reste « À confirmer » : les 97 citations et les dix cas sont `captured`, quatorze interprétations 3 attendent une revue, les formulaires de 2026 ne sont pas publiés, les règles d'arrondi sont des lectures, Revenu Québec refuse l'outil.
+- **Ce qui attend le mainteneur** : la contre-vérification des 97 citations (les quatorze interprétations 3 en trois groupes, le T4127 qui porte 49 valeurs), celle des dix cas et de leurs relevés (dont la procédure reste à écrire), les recaptures quand les formulaires de 2026 paraîtront, et quatre décisions avant la phase 2 (les éléments écrits à la main faute de template, les prestations qui dépendent du loyer, la procédure de contre-vérification d'un cas, le lieu de travail par défaut de la comparaison).
+- **Bilan HardSlice** : les 25 entrées du journal des frictions de la phase, chacune citée et classée : 5 bloquantes (la query qui calcule sans agrégat, entrées 2, 15 et 24 ; le service du domaine, 20 ; le service d'un contrat public, 14), 8 à corriger avant la prochaine version (`hardslice-value-object` et ses tests générés, 9, 18 et 21 ; le partage d'un calcul, 22 et 23 ; l'ordre des modules au démarrage, 19 ; le nom des DTO d'une liste, 16 ; les énumérations, 10), 12 à mettre dans ses issues. Elles se ramènent à huit demandes, dans l'ordre où elles soulageraient la phase 2. Aucune tâche arrêtée, aucune règle affaiblie, aucun faux positif d'un analyseur.
+- **Phase 2 détaillée** ci-dessous, dix-sept tâches dans l'ordre des dépendances : le navetteur (recherche, données, cas et oracles, impôt annuel, trésorerie : 2.1 à 2.5), les couples (données, cas et oracles, calcul : 2.6 à 2.8), les familles (données de la garde, des prestations fédérales et de l'Ontario, des prestations du Québec, cas des foyers sans enfant puis des familles, modules `Childcare` et `Benefits` : 2.9 à 2.15), les foyers types (2.16) et le bilan de la phase (2.17). Aucune tâche SideHub créée.
+- `bash scripts/check.sh` : code 0 (993 unitaires, 91 d'architecture, 41 d'intégration), aucun code touché.
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des documents.
+
+#### Ce qui change les tâches suivantes
+
+- Avant de créer les tâches de la phase 2, le mainteneur les valide et prend les décisions de la section « Avant de créer les tâches » de la phase 2 ; les profils des cas des couples (2.7) et des familles (2.13) sont des propositions à confirmer.
+- La phase 2 rassemble au début ce que la phase 1 apprend à toutes ses tâches (Revenu Québec, la liste des valeurs pas encore lues de `TaxationReferenceTests`, un relevé d'oracle par cas, les cas existants qui ne changent jamais) : chaque tâche s'y appuie.
+
+## Phase 2 : couples, familles et navetteur
+
+But : étendre le foyer de la phase 1 aux trois situations qui font la région. Le navetteur (résident de Gatineau, emploi à Ottawa), son impôt annuel et l'effet sur sa trésorerie ; les couples et leurs transferts entre conjoints ; les familles, leurs frais de garde et les allocations et crédits remboursables des deux côtés. Chaque poste suit le chemin de la phase 1 : recherche ou données citées et capturées, cas de référence relevés sur les oracles, calcul testé ligne à ligne, servi par `GET /comparisons`.
+
+Bilan de la phase 1 : [`../research/phase-1.md`](../research/phase-1.md).
+
+### Avant de créer les tâches
+
+Le mainteneur valide ces tâches, puis décide :
+
+- **Les éléments écrits à la main** (bilan de la phase 1, décision 1). La phase 1 a écrit à la main, parce que la tâche le demandait, un service du domaine (`HouseholdBudget`), les services des contrats publics (traductions des données) et les énumérations du domaine, faute de template. Les tâches 2.4, 2.8, 2.14 et 2.15 en écrivent d'autres. Elles supposent un complément daté de D6 qui les ajoute aux exceptions, sur la forme de la phase 1 ; sans lui, chacune doit le rappeler elle-même.
+- **Les prestations qui dépendent du loyer** (tâche 2.10).
+- **Le lieu de travail par défaut de `GET /comparisons`** (tâche 2.4).
+
+### Ce que la phase 1 apprend à toutes les tâches de la phase 2
+
+- **Revenu Québec refuse l'outil de capture** (HTTP 403). Toute source de Revenu Québec passe par un téléchargement du mainteneur et `tools/capture --file` (complément de D4) : la tâche écrit la liste des PDF (URL officielle, identifiant de capture, commande), puis s'arrête une seule fois avec `sidehub-cli task blocker`.
+- **Une valeur ajoutée à un fichier existant de `data/2026/`** fait échouer `TaxationReferenceTests`, qui exige que chaque valeur des cinq fichiers de l'impôt et des cotisations soit lue par un côté. Une tâche de données qui en ajoute une y liste son chemin parmi les valeurs pas encore lues, avec la tâche qui la lira ; cette tâche-là l'en retire. Une valeur d'un nouveau sujet (`data/2026/<juridiction>/<sujet>.json`) ne touche pas ce test.
+- **Un cas de référence exige un relevé d'oracle** (`ReferenceCases`) : les cas et leurs oracles s'écrivent dans la même tâche. Les parcours de `tools/capture/flows/` refusent tout foyer autre qu'une personne seule qui travaille de son côté (`singleAdult` de `tools/capture/src/flow.ts`) : chaque tâche de cas les étend, avec leurs pages de test.
+- **Les cas existants ne changent jamais.** Une tâche qui ajoute un poste à un cas ajoute des lignes et des relevés, et `git diff` sur ce cas ne montre que des ajouts. Chaque nouvel identifiant de ligne entre d'abord dans la table de `data/reference-cases/README.md`.
+- **Les value objects générés** par `hardslice-value-object` sont réécrits en entier, et leurs tests générés cessent de compiler dès qu'ils prennent leur forme (journal des frictions, entrées de 1.3 à 1.16) : générer les value objects d'une tâche d'abord, puis écrire leur forme et leurs tests avant de lancer le build, sans jamais retarder les tests des cas.
+- **L'ordre des modules dans `Program.cs`** est une règle : chaque `Add<Module>Module` qui lit l'instance d'un autre module vient après lui, et lève une `InvalidOperationException` sinon (`Sources`, `Taxation`, `Comparison` aujourd'hui).
+- Le check de fin de phase 1 : 993 tests unitaires, 91 d'architecture, 41 d'intégration ; `pnpm --dir tools/capture test` : 55 tests.
+
+### 2.1 Recherche : le navetteur, résident de Gatineau qui travaille à Ottawa
+
+- [ ] À faire.
+
+Contexte : un résident de Gatineau qui travaille à Ottawa paie l'impôt du Québec, mais son employeur retient selon les règles de l'Ontario (spec, section 3, et question ouverte 3). D5 liste ce que nous croyons savoir et exige une recherche sourcée, mécanisme par mécanisme, avant tout code. Profil : résident du Québec toute l'année (donc au 31 décembre), moins de 65 ans, seul, un seul revenu d'emploi, d'un employeur dont l'établissement est à Ottawa. La tâche établit les règles et capture leurs sources ; elle n'écrit ni donnée de calcul ni code.
+
+À lire : `docs/product/spec.md` (sections 3, 4 et 9), `docs/architecture.md` (D3, D4 et son complément, D5), `docs/research/phase-1.md`, les feuilles `docs/reference-cases/2026/ottawa-single-85000.md` et `gatineau-single-85000.md`, `data/README.md`, `tools/capture/README.md`.
+
+Travail :
+- `docs/research/navetteur.md` (en français) : pour chaque mécanisme, la règle, la source (au registre), le texte exact et sa capture, le niveau d'interprétation justifié, et ce qui reste à confirmer. Au moins ces questions :
+  1. L'impôt : la résidence au 31 décembre fixe la province (T1 d'un résident du Québec, abattement, TP-1), et aucun impôt de l'Ontario ne reste dû.
+  2. Les cotisations que retient l'employeur : RPC ou RRQ (et ce qui en décide : la province de l'établissement de l'employeur, la résidence), AE au taux hors Québec ou à celui du Québec, RQAP retenu ou non.
+  3. Ce que les déclarations rattrapent : le RQAP dû sur la TP-1 pour un revenu d'emploi hors Québec (formulaire, ligne, taux, plafond) ; le traitement des cotisations au RPC dans la TP-1 et dans la T1 d'un résident du Québec (crédits, déduction des suppléments) ; tout trop-payé d'AE, de RPC ou de RQAP que rend une déclaration.
+  4. Les retenues d'impôt : ce que retient un employeur de l'Ontario pour un résident du Québec (l'impôt fédéral, avec ou sans l'abattement, et l'impôt de l'Ontario) ; le transfert d'une partie de l'impôt retenu vers le Québec (ligne 43800 de la T1 et sa contrepartie de la TP-1 : taux, plafond, conditions) ; les retenues supplémentaires qu'un salarié peut demander (TD1, ou tout formulaire du Québec).
+  5. Le solde et les acomptes : le solde dû à chaque autorité, et les acomptes provisionnels (seuils, échéances, intérêts) au Québec et au fédéral.
+  6. Le lieu de travail du foyer (`ottawa`, `gatineau`, `remote` des cas) : ce qui compte pour la paie, et donc ce que veut dire le télétravail (`remote`) pour le calcul.
+  7. Le cas inverse, résident d'Ottawa qui travaille pour un employeur de Gatineau : la même recherche, et le verdict (dans la v1 ou non, spec, section 3).
+- Sources à chercher en premier : le T4127 (122e édition, déjà au registre) et les pages de l'ARC sur l'employé qui réside dans une autre province que celle de son emploi, le guide 5000-G et la T1 5005-R de 2025 (ligne 43800), le guide de la TP-1 de 2025 et ses annexes (RQAP, cotisations au RPC), les pages de Revenu Québec sur les acomptes provisionnels, Retraite Québec, Emploi et Développement social Canada.
+- Capturer chaque source avec `tools/capture`, en français d'abord, et l'ajouter au registre. Pour Revenu Québec, la liste des PDF et une seule demande au mainteneur (voir plus haut).
+- La fin du document, pour les tâches suivantes : les valeurs nouvelles à écrire dans `data/2026/` (chemin proposé, valeur, source, capture, interprétation) ; les oracles qui couvrent le navetteur et ce qu'ils couvrent (le CDRP avec une province d'emploi de l'Ontario pour les retenues et les cotisations, le calculateur de Finances Québec s'il prend un emploi hors Québec, d'autres) ; les cas de référence proposés (revenus, lignes nouvelles, fréquence de paie des retenues) ; le périmètre de la trésorerie dans la v1 ; la réponse proposée à la question ouverte 3 de la spec, sans modifier la spec.
+- Une règle qu'aucune source ne donne sans lecture reste une interprétation 3, « À confirmer », avec ce qui a été trouvé. Rien de mémoire.
+
+Critères d'acceptation :
+- Chaque mécanisme a sa citation capturée, ou dit pourquoi il n'en a pas et reste « À confirmer ».
+- Le cas inverse a son verdict ; les valeurs, les oracles et les cas proposés sont prêts pour 2.2 et 2.3.
+- Le check réussit (le registre est valide).
+
+HardSlice à l'épreuve : rien (recherche et documents). Le dire dans le résumé.
+
+### 2.2 Données 2026 : le navetteur
+
+- [ ] À faire.
+
+Contexte : les valeurs que la recherche de 2.1 a listées. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `docs/research/navetteur.md`, `data/README.md`, `tools/capture/README.md`, `data/2026/`, `docs/architecture.md` (D3, D4).
+
+Travail :
+- Écrire chaque valeur de la liste de 2.1, au format de `data/README.md`, dans le fichier de son sujet : un fichier existant (avec la liste des valeurs pas encore lues de `TaxationReferenceTests`, voir plus haut) ou un nouveau sujet. Les retenues d'un employeur de l'Ontario suivent les formules du T4127, dont `data/2026/` a déjà les tranches, les taux et la plupart des montants : n'écrire que ce qui manque, chaque valeur citée.
+- Compléter le registre, comme en 1.6. Recapturer sous un nouvel identifiant toute page de 2.1 dont la citation demande une autre zone.
+- Une valeur qu'aucune source officielle ne donne reste « À confirmer », avec sa justification.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; le « Résultat » donne leur table (chemin, valeur, source, interprétation).
+
+HardSlice à l'épreuve : comme 1.6. Noter si le format manque d'une forme (un plafond de transfert, un seuil d'acomptes sur deux années).
+
+### 2.3 Cas de référence et oracles 2026 : le navetteur
+
+- [ ] À faire.
+
+Contexte : la vérité contre laquelle le calcul du navetteur sera testé (D5), écrite à la main depuis les formulaires et les données de 2.2, puis confrontée aux oracles. Mêmes cinq revenus qu'en phase 1 (30 000 $, 55 000 $, 85 000 $, 125 000 $ et 250 000 $), pour lire l'écart avec les cas `gatineau-single-*` directement.
+
+À lire : `docs/research/navetteur.md`, `data/reference-cases/README.md`, les feuilles de Gatineau, `tools/capture/README.md` et `tools/capture/flows/`, `docs/architecture.md` (D5).
+
+Travail :
+- Les nouveaux identifiants de ligne dans la table du README d'abord : les lignes annuelles propres au navetteur (le RPC et l'AE d'un résident du Québec, le RQAP dû sur la TP-1, le transfert de la ligne 43800 et sa contrepartie), et les lignes de trésorerie (par exemple `withholding.*` pour les retenues de l'employeur, `settlement.*` pour le solde de chaque déclaration et les acomptes), avec la forme de leurs formulaires.
+- Cinq cas `gatineau-commuter-<revenu>` (ou l'identifiant que le README permet, `workplace` à `ottawa`) et leurs feuilles, au format de 1.10 : chaque ligne avec son calcul, sa ligne de formulaire et ses chemins de `data/`. Les retenues suivent la fréquence de paie que 2.1 a fixée, écrite dans le foyer et la feuille.
+- Les oracles : étendre les parcours de `tools/capture/flows/` au navetteur (le CDRP avec une province d'emploi de l'Ontario, et ce que 2.1 a retenu), avec leurs pages de test, puis relever chaque cas. Chaque écart de plus d'un dollar s'explique ; une erreur de feuille se corrige avant tout code, en le disant ; un écart inexpliqué arrête la tâche avec la table des écarts.
+- Le cas inverse, si 2.1 l'a fait entrer dans la v1 : ses cinq cas `ottawa-commuter-<revenu>`, de la même façon.
+
+Critères d'acceptation :
+- Cinq cas (dix avec le cas inverse) et leurs feuilles, chaque ligne avec son formulaire et ses données ; chaque cas a au moins un relevé d'oracle capturé, et aucun écart de plus d'un dollar n'est sans explication.
+- `git diff` sur les dix cas de la phase 1 vide.
+- `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (outillage et documents). Le dire dans le résumé.
+
+### 2.4 Taxation et Comparison : l'impôt et les cotisations du navetteur
+
+- [ ] À faire.
+
+Contexte : l'impôt annuel et les cotisations des cas de 2.3 (sans la trésorerie, qui est 2.5), et le lieu de travail dans le foyer et la comparaison.
+
+À lire : comme 1.16, plus `docs/research/navetteur.md`, les cas et feuilles de 2.3, le code des modules `Taxation` et `Comparison`, et les entrées du journal des frictions sur le partage d'un calcul (1.15, 1.16) et le service du domaine (1.13).
+
+Travail :
+- Les tests d'abord : les lignes annuelles des cinq cas du navetteur, au cent, et leurs comparaisons d'oracle à un dollar, sur le modèle de `GatineauIncomeTaxCasesTests`.
+- Le calcul d'un résident du Québec qui cotise au RPC et à l'AE hors Québec : les cotisations de `FederalPayrollParameters` (réutilisées), le RQAP dû, le traitement des cotisations au RPC dans les deux impôts, et le reste que 2.1 a établi. Ne pas copier une troisième fois l'impôt fédéral (`TaxOn`, `TaxOnQuebecResident`) : lui faire lire une forme commune des montants qu'il reprend des cotisations (la base, la déduction des suppléments, l'AE, le RQAP), et noter la forme choisie au journal des frictions.
+- `Household` gagne le lieu de travail de son adulte (une énumération `Workplace`, au sens que 2.1 a donné à `remote`). `HouseholdBudget` choisit le calcul de chaque côté selon le lieu de travail. Le cas inverse suit le verdict de 2.1 : calculé s'il est dans la v1, sinon refusé par le validateur (400 qui le dit).
+- `GET /comparisons?year=2026&income=85000&workplace=ottawa` : `workplace` facultatif, validé (400 qui nomme le champ). Décision du mainteneur, proposée par défaut : absent, chaque côté garde un employeur de sa province, comme en phase 1, et la réponse le dit ; le site (phase 4) enverra toujours le lieu de travail, que la spec demande pour chaque adulte.
+- Les traductions des nouvelles valeurs dans le contrat de `Taxation`, et leur retrait de la liste des valeurs pas encore lues ; les valeurs citées du navetteur dans la confiance de son poste.
+
+Critères d'acceptation : les lignes annuelles des cinq cas du navetteur exactes au cent et à un dollar de leurs oracles ; les cinq cas par HTTP ; les dix cas de la phase 1 toujours verts, par les tests et par HTTP ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : un filtre d'énumération dans une query écrite à la main (entrée de 1.5) ; un value object qui gagne un champ (`Household`) ; une troisième variante d'un calcul et la forme qui la partage (entrées de 1.13 à 1.16).
+
+### 2.5 Taxation et Comparison : la trésorerie du navetteur
+
+- [ ] À faire.
+
+Contexte : la spec montre, à part de l'écart annuel, l'effet sur la trésorerie : retenues à la source, impôt dû au Québec, acomptes, transfert d'une partie de l'impôt retenu. Ce sont les lignes de trésorerie des cas de 2.3.
+
+À lire : comme 2.4, plus le code de 2.4 et le T4127 (formules des retenues, captures de `data/captures/`).
+
+Travail :
+- Les tests d'abord : les lignes `withholding.*` et `settlement.*` (ou celles que 2.3 a fixées) des cinq cas, au cent, et leurs comparaisons au CDRP à un dollar, selon les explications de 2.3.
+- Le calcul des retenues d'un employeur de l'Ontario (formules du T4127, à la fréquence de paie des cas) et du solde (chaque déclaration, le transfert, les acomptes), avec leur trace, dans le domaine de `Taxation`.
+- La réponse de `GET /comparisons` gagne une section de trésorerie à part des postes (elle ne change pas ce qu'il reste par an), présente seulement quand un adulte travaille de l'autre côté de sa résidence, avec sa trace, ses sources et sa confiance (les mécanismes interprétés de 2.1 restent « À confirmer »). Une autre forme (une slice à part) se justifie dans le « Résultat » ; deux slices qui partagent le calcul passent par le contrat de `Comparison` (skill `add-slice`).
+
+Critères d'acceptation : les lignes de trésorerie des cinq cas exactes au cent ; la section servie par HTTP pour le navetteur, absente pour les cas de la phase 1 ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : une partie de réponse qui n'est pas un poste ; un calcul de plus qui reprend les paramètres de l'impôt (les formules de paie) sans les copier.
+
+### 2.6 Données 2026 : les couples
+
+- [ ] À faire.
+
+Contexte : deux adultes mariés ou conjoints de fait, sans enfant, qui vivent ensemble toute l'année, chacun salarié de moins de 65 ans. Ce qui change pour eux par rapport à deux personnes seules : les montants pour conjoint, les transferts de crédits entre conjoints, les seuils familiaux, et la fin du montant pour personne vivant seule. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `data/README.md`, `tools/capture/README.md`, `data/2026/`, les feuilles de la phase 1, `docs/architecture.md` (D3, D4).
+
+Travail :
+- Relever pour 2026, avec `tools/capture` : au fédéral, le montant pour époux ou conjoint de fait et sa réduction selon le revenu net du conjoint, et ce qu'un salarié de ce profil peut transférer à son conjoint (annexe 2), ou la preuve qu'il n'a rien à transférer ; pour l'Ontario, le montant pour conjoint, le seuil familial du CIPFR (déjà dans `data/`), et tout ce que l'ON428 calcule sur le couple (réduction d'impôt, contribution-santé) ; pour le Québec, le transfert de la partie inutilisée des crédits non remboursables entre conjoints et tout ce que la TP-1 calcule sur le revenu familial.
+- Sources à chercher en premier : le T4127 et la page d'indexation de 2026 de l'ARC, les formulaires de 2025 (T1, ON428, TP-1 et leurs guides) pour les règles, les paramètres de 2026 du ministère des Finances du Québec. Revenu Québec : voir plus haut.
+- Écrire les valeurs et compléter le registre, comme en 1.6 ; la liste des valeurs pas encore lues de `TaxationReferenceTests` si l'une va dans un fichier existant.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs.
+
+HardSlice à l'épreuve : comme 1.6.
+
+### 2.7 Cas de référence et oracles 2026 : les couples sans enfant
+
+- [ ] À faire.
+
+Contexte : les cas des couples, des deux côtés, sur le modèle de 1.9 à 1.11 et de 2.3.
+
+À lire : `data/reference-cases/README.md`, les feuilles de la phase 1 et de 2.3, `data/2026/`, `tools/capture/flows/`, `docs/architecture.md` (D5).
+
+Travail :
+- Le format d'abord : un identifiant de cas pour deux revenus (par exemple `<côté>-couple-<revenu1>-<revenu2>`), des lignes par adulte (un préfixe par adulte devant les identifiants existants, ou la forme que le README choisit) et des lignes du couple, dans le README et dans `ReferenceCases` avec ses tests.
+- Quatre couples, chacun des deux côtés (huit cas), à confirmer par le mainteneur en validant la tâche : deux revenus égaux (55 000 $ et 55 000 $), un seul revenu (85 000 $ et 0 $), deux revenus inégaux (125 000 $ et 30 000 $), et un couple dont un adulte travaille à Ottawa et l'autre à Gatineau (85 000 $ et 55 000 $), qui reprend le navetteur côté Gatineau et le cas inverse côté Ottawa s'il est dans la v1.
+- Les feuilles et les fichiers de cas, puis les oracles : étendre les parcours aux couples (un relevé par adulte pour le CDRP, le couple entier pour Finances Québec, ce que permet TaxTips.ca), chaque écart de plus d'un dollar expliqué.
+
+Critères d'acceptation : huit cas et leurs feuilles, chacun avec au moins un relevé d'oracle et aucun écart inexpliqué ; `git diff` sur les cas existants vide ; `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (outillage et documents).
+
+### 2.8 Taxation et Comparison : les couples
+
+- [ ] À faire.
+
+Contexte : l'impôt et les cotisations des couples de 2.7, et un foyer de deux adultes dans la comparaison.
+
+À lire : comme 2.4, plus les cas et feuilles de 2.7 et le code de 2.4.
+
+Travail :
+- Les tests d'abord : toutes les lignes des huit cas, au cent, et leurs oracles à un dollar.
+- Le calcul : chaque adulte comme en phase 1 et en 2.4, puis les montants pour conjoint et les transferts, le CIPFR familial, le transfert du Québec, sur le revenu de chacun et le revenu familial, avec leur trace par adulte et pour le couple.
+- `Household` : un ou deux adultes, chacun avec son revenu et son lieu de travail. `HouseholdBudget` compose chaque adulte puis le couple.
+- `GET /comparisons` : le second adulte dans la chaîne de requête, sous une forme que le site pourra garder dans son URL (spec, section 5), validée champ par champ (un second lieu de travail sans second revenu est un 400 qui le nomme). Justifier la forme choisie dans le « Résultat ».
+- Les cas de personne seule et du navetteur toujours verts, par les tests et par HTTP.
+
+Critères d'acceptation : les huit cas exacts au cent par les tests et par HTTP ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : une query aux paramètres facultatifs liés entre eux et leur validateur (entrée de 1.5) ; un value object qui tient une liste (égalité écrite à la main, entrée de 1.3) ; la croissance du service du domaine.
+
+### 2.9 Données 2026 : la garde des enfants
+
+- [ ] À faire.
+
+Contexte : le poste « Garde des enfants » de la spec, pour les enfants de 0 à 5 ans : du côté d'Ottawa, le tarif plafonné des services de garde de l'Ontario et la déduction pour frais de garde ; du côté de Gatineau, la contribution réduite d'un service subventionné, ou la garde non subventionnée et son crédit d'impôt, et la déduction fédérale. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `data/README.md`, `tools/capture/README.md`, `docs/product/spec.md` (section 3, le foyer et les postes), `docs/architecture.md` (D1, D3, D6 sur les années et les tarifs qui changent en cours d'année).
+
+Travail :
+- Relever pour 2026 : le tarif plafonné des services de garde agréés de l'Ontario (et ses périodes d'effet) ; la contribution réduite du Québec ; le coût d'une place non subventionnée de chaque côté, s'il faut l'estimer (un prix courant avec sa date de fin de validité, son autorité, et sa méthode écrite dans `docs/methods/` pour une estimation D) ; la déduction fédérale pour frais de garde (plafonds par enfant, qui la demande dans un couple) ; le crédit d'impôt du Québec pour frais de garde (taux selon le revenu familial, plafonds) ; tout crédit de l'Ontario pour frais de garde, s'il s'applique en 2026.
+- Un tarif qui change en cours d'année porte sa période d'effet et se proratise au mois (D6) : le format de `data/` n'a pas encore de période d'effet. Si une valeur le demande, l'ajouter au format, au lecteur et à `data/README.md`, avec ses tests.
+- Écrire les fichiers (par exemple `data/2026/ontario/childcare.json`, `data/2026/quebec/childcare.json`, `data/2026/federal/childcare.json`) et compléter le registre. Revenu Québec et le ministère de la Famille : voir plus haut si l'outil est refusé.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; chaque prix courant a sa date de fin de validité.
+
+HardSlice à l'épreuve : comme 1.6. Noter si le format ou le catalogue empêchent d'écrire un tarif légitime.
+
+### 2.10 Données 2026 : allocations et crédits remboursables, fédéral et Ontario
+
+- [ ] À faire.
+
+Contexte : le poste « Allocations et crédits remboursables » côté fédéral (les deux côtés) et côté Ontario : l'Allocation canadienne pour enfants, le crédit pour la TPS/TVH, l'Allocation canadienne pour les travailleurs (et ses paramètres propres au Québec s'il en a), la Prestation ontarienne pour enfants, la Prestation Trillium de l'Ontario. D6 : les prestations versées de juillet N à juin N+1 se calculent sur le revenu de N, en supposant un revenu stable. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `data/README.md`, `tools/capture/README.md`, `docs/product/spec.md` (section 3), `docs/architecture.md` (D3, D6).
+
+Travail :
+- Relever les paramètres des prestations versées de juillet 2026 à juin 2027 et de l'Allocation canadienne pour les travailleurs de l'année 2026 : montants par enfant et par âge, seuils et taux de réduction selon le revenu familial net rajusté et le nombre d'enfants, montants pour adulte et pour enfant, composantes de la Prestation Trillium.
+- Les composantes qui dépendent du loyer (la part impôts fonciers de la Prestation Trillium, et toute autre trouvée), alors que le loyer n'arrive qu'en phase 3. Décision du mainteneur, proposée par défaut : la tâche relève leurs paramètres ; les cas (2.12, 2.13) fixent un loyer annuel en hypothèse écrite dans le foyer ; le calcul reçoit le loyer en paramètre ; la comparaison ne sert ces composantes qu'avec le poste loyer de la phase 3, et d'ici là le poste le dit dans ses hypothèses.
+- Sources : l'ARC (pages des prestations et leurs tableaux de calcul de 2026-2027, guide T4114), le ministère des Finances de l'Ontario.
+- Écrire les fichiers (par exemple `data/2026/federal/benefits.json` et `data/2026/ontario/benefits.json`) et compléter le registre.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; le « Résultat » dit quelles composantes dépendent du loyer.
+
+HardSlice à l'épreuve : comme 1.6.
+
+### 2.11 Données 2026 : allocations et crédits remboursables, Québec
+
+- [ ] À faire.
+
+Contexte : le même poste côté Gatineau : l'Allocation famille (avec le supplément pour l'achat de fournitures scolaires), le crédit d'impôt pour solidarité et la prime au travail. Les prestations fédérales sont dans 2.10. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : comme 2.10, plus `data/2026/quebec/`.
+
+Travail :
+- Relever les paramètres de l'Allocation famille versée de juillet 2026 à juin 2027, du crédit d'impôt pour solidarité de la même période (ses composantes, ce que la composante logement demande à un locataire) et de la prime au travail de 2026 : montants, seuils, taux, selon la situation familiale.
+- Sources : Retraite Québec (Allocation famille), Revenu Québec (solidarité, prime au travail : téléchargement du mainteneur), les paramètres de 2026 et les dépenses fiscales du ministère des Finances du Québec (déjà au registre).
+- Écrire `data/2026/quebec/benefits.json` (ou les sujets choisis) et compléter le registre.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs.
+
+HardSlice à l'épreuve : comme 1.6.
+
+### 2.12 Cas de référence et oracles 2026 : prestations des foyers sans enfant
+
+- [ ] À faire.
+
+Contexte : les personnes seules et les couples sans enfant touchent déjà des prestations (crédit pour la TPS/TVH, Allocation canadienne pour les travailleurs, Prestation Trillium, crédit pour solidarité, prime au travail) que les cas n'ont pas encore. Les relevés de Finances Québec de 1.11 les comptent peut-être déjà.
+
+À lire : `data/reference-cases/README.md`, les cas et feuilles de la phase 1, de 2.3 et de 2.7, les données de 2.10 et 2.11, `tools/capture/flows/`.
+
+Travail :
+- Les identifiants des lignes des prestations dans la table du README (par exemple `benefits.*`), avec leur signe : un montant reçu, qui s'ajoute à ce qu'il reste.
+- Ajouter ces lignes aux cas de personne seule (dix), du navetteur (2.3) et des couples (2.7), et une partie à leurs feuilles, sans changer aucune ligne existante ; le loyer en hypothèse si la décision de 2.10 le demande.
+- Les oracles des prestations : réutiliser les montants des relevés existants quand leur `amounts.json` les a, sinon relever les calculateurs (celui de Finances Québec, et un calculateur de prestations de l'ARC s'il couvre ces foyers), en étendant les parcours.
+
+Critères d'acceptation : chaque cas sans enfant a ses lignes de prestations, chacune couverte par au moins une comparaison d'oracle ou par l'explication de son absence ; `git diff` sur les cas existants ne montre que des ajouts ; `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (outillage et documents).
+
+### 2.13 Cas de référence et oracles 2026 : les familles
+
+- [ ] À faire.
+
+Contexte : les foyers avec enfants, des deux côtés : impôts et cotisations (avec la déduction pour frais de garde), garde des enfants et prestations.
+
+À lire : comme 2.12, plus les données de 2.9.
+
+Travail :
+- Les identifiants des lignes de la garde (par exemple `childcare.*`) et des prestations pour enfants dans la table du README, et les enfants et leurs besoins de garde dans le foyer des cas (jours par semaine, place subventionnée ou non, spec, section 3).
+- Quatre familles, chacune des deux côtés (huit cas), à confirmer par le mainteneur en validant la tâche : un parent seul, 55 000 $, un enfant de 3 ans en garde subventionnée cinq jours ; un couple, 85 000 $ et 55 000 $, deux enfants de 2 et 7 ans, garde subventionnée de l'enfant de 2 ans, cinq jours ; le même couple en garde non subventionnée ; un couple, 125 000 $ et 0 $, deux enfants de 10 et 14 ans, sans garde.
+- Les feuilles et les fichiers de cas, puis les oracles (Finances Québec, le calculateur de prestations de l'ARC, TaxTips.ca), chaque écart de plus d'un dollar expliqué.
+
+Critères d'acceptation : huit cas et leurs feuilles, chacun avec au moins un relevé d'oracle et aucun écart inexpliqué ; `git diff` sur les cas existants vide ; `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (outillage et documents).
+
+### 2.14 Childcare : la garde des enfants des deux côtés
+
+- [ ] À faire.
+
+Contexte : le poste « Garde des enfants » des familles de 2.13, et la déduction pour frais de garde qui change leur revenu net, donc leur impôt.
+
+À lire : comme 2.8, plus les données de 2.9, les cas et feuilles de 2.13, le skill `add-module`, `docs/architecture.md` (D6 : `HouseholdBudget` enchaîne brut, cotisations, frais de garde, revenu net, impôts, prestations, puis coûts).
+
+Travail :
+- `add-module` : module `Childcare` (route `/childcare`), enregistré dans `Program.cs` après `Taxation` et avant `Comparison`, ajouté à la carte d'`AGENTS.md`.
+- Les tests d'abord : les lignes de la garde et les lignes d'impôt des huit familles, au cent, et leurs oracles à un dollar.
+- Avec `hardslice-value-object` (module `Childcare`) : les tarifs, le coût d'une année de garde, la déduction fédérale et le crédit du Québec, avec leur trace ; la traduction des fichiers de 2.9 dans le contrat du module. L'impôt de `Taxation` reçoit la déduction (son revenu net) sans que les cas existants changent.
+- `Household` gagne les enfants (âges) et leurs besoins de garde ; `GET /comparisons` aussi, validés (un âge hors de 0 à 17, des jours de garde pour un enfant de 6 ans et plus sont des 400 qui nomment le champ). Un poste « Garde des enfants », présent seulement quand le foyer en a ; le crédit du Québec y entre comme la spec le place.
+
+Critères d'acceptation : les lignes de la garde et d'impôt des huit familles exactes au cent, par les tests et par HTTP ; tous les cas précédents toujours verts ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : un deuxième module né d'`add-module` qui nourrit le calcul d'un autre module par le domaine ; une liste dans la chaîne de requête d'une query écrite à la main ; l'ordre de quatre modules dans `Program.cs` (entrée de 1.12).
+
+### 2.15 Benefits : allocations et crédits remboursables
+
+- [ ] À faire.
+
+Contexte : le poste « Allocations et crédits remboursables » de tous les cas (2.12 et 2.13), le premier qui rapporte au lieu de coûter.
+
+À lire : comme 2.14, plus les données de 2.10 et 2.11 et le code de 2.14.
+
+Travail :
+- `add-module` : module `Benefits` (route `/benefits`), enregistré après `Childcare` et avant `Comparison`, ajouté à la carte d'`AGENTS.md`.
+- Les tests d'abord : les lignes des prestations de tous les cas, au cent, et leurs oracles à un dollar.
+- Avec `hardslice-value-object` (module `Benefits`) : chaque prestation et sa réduction selon le revenu familial, avec leur trace ; la traduction des fichiers de 2.10 et 2.11 dans le contrat du module. Les composantes qui dépendent du loyer suivent la décision de 2.10.
+- Le signe d'un poste (Résultat de 1.17) : `LineItem` et `ComparisonResult` distinguent un montant payé d'un montant reçu, et ce qu'il reste par an et par mois les compte chacun dans son sens ; l'écart d'un poste garde sa définition (Gatineau moins Ottawa) ou en prend une autre que le « Résultat » justifie, et la réponse dit dans quel sens le lire.
+- Le poste « Allocations et crédits remboursables » dans `GET /comparisons`.
+
+Critères d'acceptation : les lignes des prestations de tous les cas exactes au cent, par les tests et par HTTP ; ce qu'il reste à chaque cas est le revenu brut moins les postes payés plus les postes reçus ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : le plus grand ensemble de value objects d'un module depuis `Taxation` (entrées sur `hardslice-value-object`) ; un module qui dépend de deux autres (`Taxation` pour le revenu net, `Childcare`) ; la croissance du service du domaine.
+
+### 2.16 Comparison : les foyers types
+
+- [ ] À faire.
+
+Contexte : la spec prévoit une page par foyer type (personne seule, couple sans enfant, famille avec deux enfants en garderie, navetteur...), dont les chiffres sont calculés par l'API au build du site (phase 4). D6 prévoit la slice `GetHouseholdArchetypes`. Les foyers de la phase 2 sont ces foyers types.
+
+À lire : `docs/product/spec.md` (section 5), `docs/architecture.md` (D6, D8), la slice `CompareHouseholds` pour la forme, l'entrée du journal des frictions sur le nom des DTO d'une liste (1.5).
+
+Travail :
+- Les foyers types dans le domaine de `Comparison` (des foyers choisis par le produit, pas des valeurs citées ; un fichier de `data/` demanderait d'étendre son arborescence, Résultat de 1.4) : identifiant, nom en français, description, et le foyer complet. Un test relie chacun aux cas de référence qui le vérifient.
+- Slice `GetHouseholdArchetypes`, `GET /comparisons/archetypes` (ou la route que le « Résultat » justifie), écrite à la main sur la forme de `hardslice-query --result many` (exception D6) : la liste des foyers types, chacun avec la chaîne de requête de `GET /comparisons` qui le calcule.
+
+Critères d'acceptation : chaque foyer type a ses cas de référence ; la liste par HTTP, et chaque chaîne de requête donne par HTTP les totaux de ses cas ; le check réussit.
+
+HardSlice à l'épreuve : la troisième query sans agrégat écrite à la main (entrées de 1.5 et 1.17) ; une route sous le groupe du module.
+
+### 2.17 Bilan de la phase 2 et détail de la phase 3
+
+- [ ] À faire.
+
+Contexte : comme 1.18, pour la phase 2.
+
+À lire : ce fichier en entier (les « Résultat »), `docs/research/phase-1.md`, `docs/research/navetteur.md`, `docs/hardslice-friction.md`, `docs/architecture.md`, `docs/product/spec.md`.
+
+Travail :
+- `docs/research/phase-2.md` (en français), sur le modèle de `phase-1.md` : ce que la chaîne a donné, ce qui attend la contre-vérification du mainteneur, et un bilan HardSlice qui reprend chaque entrée du journal des frictions de la phase 2, la classe, et dit lesquelles de la phase 1 HardSlice a corrigées entre-temps.
+- Détailler la phase 3 dans ce fichier, au même niveau, dans l'ordre des dépendances, en commençant par la recherche des loyers par quartier (spec, question 1). Ne créer aucune tâche SideHub.
+
+Critères d'acceptation : le bilan cite chaque entrée du journal des frictions de la phase 2 ; la phase 3 est détaillée ; le check réussit.
+
+HardSlice à l'épreuve : le bilan lui-même.
+
 ## Phases suivantes
 
-2. **Couples, familles et navetteur.** La recherche sourcée du cas du navetteur (résident de Gatineau, emploi à Ottawa), puis son calcul et l'effet sur la trésorerie ; les couples (transferts de crédits entre conjoints) ; les allocations et crédits remboursables des deux côtés ; la garde des enfants. Chaque poste suit le même chemin que la phase 1 : données, cas de référence, oracles, calcul, comparaison.
+2. **Couples, familles et navetteur.** Détaillée plus haut (« Phase 2 : couples, familles et navetteur »).
 3. **Coût de la vie.** Les quartiers des deux villes et leurs loyers par nombre de chambres (spec, question 1), l'électricité et le chauffage, les taxes de vente sur un panier estimé (avec sa méthode), l'auto (spec, question 2), le transport en commun ; « au-delà de l'argent » sourcé.
 4. **Site en français.** Le front Astro dans `web/` (simulateur, résultat, détail de chaque poste, pages des foyers types et des quartiers, « au-delà de l'argent », Méthode et sources), avec la structure de l'anglais ; la liste d'attente (module `Waitlist`, premier agrégat et première migration, prérequis P4) et la politique de confidentialité ; accessibilité et performance sur mobile.
 5. **Mise à jour 2027 et lancement.** Les données et les cas de référence 2027, première mise à jour annuelle, en suivant une procédure écrite pour les suivantes ; la contre-vérification complète par le mainteneur ; le déploiement sur Railway et les domaines (prérequis P5 et P6), d'abord sans indexation ; puis le lancement public (prérequis P7).
