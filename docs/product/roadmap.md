@@ -621,7 +621,7 @@ HardSlice à l'épreuve : rien (outillage et documents). Le dire dans le résum�
 
 ### 1.12 Taxation : cotisations RPC et AE d'un salarié de l'Ontario
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : premier calcul. Il suit les cas de référence d'Ottawa (1.9 et 1.11) pour les lignes des cotisations. Le calcul est pur, dans le domaine ; les paramètres viennent du catalogue (tâche 1.4).
 
@@ -640,6 +640,34 @@ Critères d'acceptation :
 - Le check réussit.
 
 HardSlice à l'épreuve : des value objects de calcul, communs aux modules suivants (`Money`, `Rate`, la trace), qui naissent dans un module faute de noyau partagé (D6) ; un contrat public de module qui traduit des données de référence.
+
+#### Résultat
+
+- **Module `Taxation`** généré par `dotnet new hardslice-module --name Taxation` (route `/taxation`), enregistré dans `Program.cs` par les trois lignes imprimées, après `Sources`, et ajouté à la carte d'`AGENTS.md`. Aucune slice : la comparaison l'appellera par le domaine (D6).
+- **Dix value objects** générés un par un par `hardslice-value-object --module Taxation`, puis réécrits, dans `src/OttawaVsGatineau.Domain/Taxation/` :
+  - `Money(amount)` : des dollars et des cents, jamais plus de deux décimales (un produit passe par une règle d'arrondi nommée, jamais par le constructeur) ; un montant peut être négatif (l'écart d'une comparaison). La règle de l'ARC est `Money.RoundedToCentHalfUp(exact)` (au cent, la moitié vers le haut, symétrique pour un négatif). `+`, `-`, comparaisons, `Min`, `Max`, `AtLeastZero()` (« si négatif, inscrivez 0 »), `Zero`, `ToString()` au format canadien (`1 311,75 $`).
+  - `Rate(fraction)` : une fraction dans [0, 1] ; `Of(money)` en donne la part arrondie par la règle de l'ARC.
+  - `ComputationStep(lineId, label, form, formLine, amount)` : l'identifiant de ligne des cas (mots en minuscules et chiffres séparés par des points ou des tirets simples, au moins un point), le libellé, le formulaire facultatif (l'identifiant des `forms` d'un cas, `t1-schedule-8`), la ligne du formulaire facultative et jamais sans formulaire (`partie 3, ligne 11`), le montant.
+  - `ComputationTrace(steps)` : les étapes dans l'ordre du calcul, chaque ligne une fois ; `Step(lineId)` (une `KeyNotFoundException` qui nomme la ligne), `FindStep`, `Then(trace)` pour enchaîner, `Empty`. Égalité par séquence.
+  - `CppParameters` (maximum des gains, exemption de base, taux de base, taux du premier supplément, second plafond, taux du second supplément ; refuse une exemption négative, un maximum qui ne dépasse pas l'exemption, un second plafond sous le maximum) et sa méthode `ContributionsOn(gains)` ; `CppContributions` (les gains de chaque part, les trois cotisations, `Total`, `Trace` sur les lignes 7, 4, 11, 12 et 22 de la partie 3 de l'annexe 8).
+  - `EiParameters` (maximum de la rémunération assurable, taux de l'employé) et `PremiumOn(gains)` ; `EiPremium` (rémunération assurable, cotisation, `Trace` sur la ligne 31200 de la T1, cases 24 et 18 du T4).
+  - `FederalPayrollParameters(year, cpp, ei)` et `ContributionsOn(revenuDEmploi)`, qui rend `PayrollContributions` (RPC puis AE, `Total`, `Trace` des sept lignes dans l'ordre des cas).
+- **Calcul** : celui des feuilles de 1.9 (annexe 8, partie 3) : gains cotisables = le moins élevé du revenu et du maximum, moins l'exemption, jamais négatif ; gains du second supplément = le moins élevé du revenu et du second plafond, moins le maximum, jamais négatif ; chaque cotisation, le taux de ces gains arrondi au cent ; l'AE, le taux du moins élevé du revenu et du maximum assurable. Pour une année complète d'un salarié dont tout le revenu d'emploi est ouvrant droit à pension et assurable.
+- **Contrat public** (`src/OttawaVsGatineau/Features/Taxation/`) : `PayrollReference.Federal(document)` traduit `data/<année>/federal/payroll.json` (les huit chemins de `$.cpp` et `$.ei` que le calcul lit, constantes de la classe) et rassemble toutes les erreurs du fichier dans une `ReferenceDataException`, chacune avec le fichier et le chemin : `data/2026/federal/payroll.json: $.cpp.baseRate: value missing.`, une valeur que le domaine refuse au chemin de la valeur (un taux hors de [0, 1], un montant à trois décimales), une règle entre valeurs au chemin de leur groupe (`$.cpp: ...`). `TaxationReference.From(catalog)` traduit le fichier de chaque année qui l'a (`FederalPayrollYears`, `FederalPayroll(année)`, une `KeyNotFoundException` qui nomme le fichier d'une année sans lui). `AddTaxationModule` l'enregistre en singleton en le construisant pendant l'enregistrement des services, depuis l'instance de `ReferenceCatalog` qu'`AddSourcesModule` a enregistrée : des données refusées arrêtent le démarrage ; sans `AddSourcesModule` avant lui, il lève une `InvalidOperationException`.
+- **Tests** : 133 tests unitaires de plus (461 en tout).
+  - `OttawaPayrollCasesTests` (`tests/OttawaVsGatineau.Tests/Features/Taxation/`), écrit avant le code : pour chacun des cinq cas d'Ottawa, sur les vraies données embarquées, la trace a exactement les lignes `cpp.*` et `ei.*` du fichier de cas, dans son ordre, et chaque montant, formulaire et ligne de formulaire est celui du cas, au cent ; chaque libellé est celui de la table des identifiants du README des cas. Les cinq cas sont exacts au cent du premier coup.
+  - `PayrollReferenceTests` (18) : la traduction d'un fichier écrit par le test, chaque valeur manquante (8 cas), une valeur refusée, un montant à trois décimales, une règle entre valeurs, deux erreurs rassemblées, un document qui n'est pas le fichier de paie, le vrai fichier de 2026, et `TaxationReference` (une année avec le fichier, sans lui, les erreurs). `TaxationModuleTests` (2) : l'enregistrement et son refus sans `AddSourcesModule`.
+  - Les tests de chaque value object dans `tests/OttawaVsGatineau.Tests/Domain/Taxation/`, avec des paramètres d'exemple en nombres ronds (`TaxationSamples.cs`) : chaque refus de chaque constructeur, l'arrondi de la moitié vers le haut (2 765,525 $ donne 2 765,53 $), les gains sous l'exemption, entre les deux plafonds et au-dessus.
+- **Valeurs attendues** : `git diff` sur `data/reference-cases/` vide.
+- `bash scripts/check.sh` : code 0 (461 unitaires, 91 d'architecture, 24 d'intégration), aucun marqueur `TODO(hardslice):`.
+- Deux entrées ajoutées au journal des frictions : les dix value objects générés puis réécrits en entier (le `decimal Value` du template, les tests générés qui cassent le build en cascade, aucune place reconnue pour des value objects communs à plusieurs modules) ; l'enregistrement d'un module qui traduit le store qu'un autre charge au démarrage (l'ordre des lignes de `Program.cs` devient une règle, aucun template pour le contrat).
+
+#### Ce qui change les tâches suivantes
+
+- Tâches 1.13 à 1.16 : chaque calcul rend un value object résultat avec sa `Trace` (un `ComputationTrace` sous les identifiants des cas, enchaîné par `Then`), et ses tests suivent `OttawaPayrollCasesTests` : lire les lignes du préfixe dans les fichiers de cas, comparer montant, `form` et `formLine` au cent, et le libellé à la table du README. Les montants passent par `Money` ; un produit s'arrondit par `Rate.Of` ou `Money.RoundedToCentHalfUp`, jamais par `new Money` (qui refuse plus de deux décimales).
+- Tâche 1.13 : `PayrollReference` ne traduit pas encore `$.cpp.taxTreatment` (crédit, déduction) : l'ajouter à la traduction et au domaine avec les lignes `federal.cpp-enhanced-deduction` et `federal.cpp-base-amount`, sur `PayrollContributions.Cpp`. La traduction de `income-tax.json` suit la même forme (`PayrollReference`, une classe `Reader` qui rassemble les erreurs) et s'ajoute à `TaxationReference`, construit dans `AddTaxationModule`.
+- Tâche 1.15 : `$.ei.quebecEmployeeRate` n'est pas encore traduit : un `EiParameters` au taux du Québec (même maximum) se construit de la même façon. Le RRQ et le RQAP (`data/2026/quebec/payroll.json`) demandent leurs paramètres, sur les mêmes `Money`, `Rate` et `ComputationTrace`.
+- Tâche 1.17 : `Money`, `Rate`, `ComputationStep` et `ComputationTrace` sont dans `OttawaVsGatineau.Domain.Taxation` ; le module `Comparison` les utilise depuis le domaine (D6). Ses paramètres viennent de `TaxationReference`, singleton du contrat public de `Taxation`. `Program.cs` doit garder `AddSourcesModule` avant `AddTaxationModule`, et un `AddComparisonModule` qui lirait `TaxationReference` à l'enregistrement viendrait après les deux.
 
 ### 1.13 Taxation : impôt fédéral d'un résident de l'Ontario
 

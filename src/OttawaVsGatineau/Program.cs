@@ -1,4 +1,5 @@
 using OttawaVsGatineau.Features.Sources;
+using OttawaVsGatineau.Features.Taxation;
 using OttawaVsGatineau.Shared.Behaviors;
 using OttawaVsGatineau.Shared.Http;
 using OttawaVsGatineau.Shared.Messaging;
@@ -18,11 +19,13 @@ builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddMediator();
 builder.Services.AddPipelineBehaviors();
 builder.Services.AddSourcesModule();
+builder.Services.AddTaxationModule();
 
 var app = builder.Build();
 
 app.UseExceptionHandler();
 
 app.MapSourcesModule();
+app.MapTaxationModule();
 
 app.Run();
