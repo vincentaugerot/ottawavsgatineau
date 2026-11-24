@@ -121,7 +121,7 @@ HardSlice à l'épreuve : un outil hors .NET dans une solution HardSlice. Noter 
 
 ### 1.3 Module Sources : la grille de confiance
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : la grille de confiance (architecture, D3) est le cœur de la crédibilité du site. Elle se code une fois, dans le domaine, et tout le reste en dépend. Aucun agrégat ici : ce sont des value objects, sans base ni slice.
 
@@ -145,6 +145,30 @@ Critères d'acceptation :
 - Le module est dans la carte d'`AGENTS.md`. Le check réussit, sans marqueur `TODO(hardslice):`.
 
 HardSlice à l'épreuve : un premier module fait seulement de value objects, sans agrégat ni slice ; `hardslice-value-object` pour des valeurs à plusieurs champs (il génère un seul `decimal`) et des énumérations sans template.
+
+#### Résultat
+
+- Module `Sources` généré par `dotnet new hardslice-module --name Sources` (route `/sources`, constante `SourcesModule.Route`), enregistré dans `Program.cs` par les trois lignes imprimées, ajouté à la carte d'`AGENTS.md` (« no slice yet »).
+- Six value objects générés un par un par `hardslice-value-object --module Sources`, puis complétés, dans `src/OttawaVsGatineau.Domain/Sources/` :
+  - `Source(id, publisher, title, url, authority, authorityJustification, language)` : identifiant en mots de minuscules et chiffres séparés par un seul tiret (`cra-indexation-2026`), éditeur et titre non vides, `Uri` absolue en `https`, autorité définie, justification non vide, langue en code ISO 639-1 de deux minuscules (`fr`, `en`). `IsPublicAuthority` vaut vrai pour A et B.
+  - `Interpretation(level, justification)` : niveau `InterpretationLevel` (1 `ReadAsIs`, 2 `Derived`, 3 `Interpreted`), justification non vide.
+  - `Verification(status, by, on)` : `VerificationStatus` (`Captured`, `CounterChecked`, `Reviewed`, `Disputed`), `Verifier` (`Agent`, `Maintainer`), date `DateOnly`. Tout statut autre que `Captured` exige `Maintainer`. `IsConfirmedByMaintainer` vaut vrai pour `CounterChecked` et `Reviewed`.
+  - `Citation(source, quote, location, capture, recordedOn, interpretation, verification, validUntil = null)` : tient l'objet `Source` (pas son identifiant), texte exact et emplacement non vides, identifiant de capture au format de `tools/capture` (`<aaaa-mm-jj>-<éditeur>-<sujet>`, au moins deux mots après une date réelle), dernier jour de validité facultatif, inclus, jamais avant la date du relevé.
+  - `CitedValue(value, citation)` : un `decimal` et sa citation obligatoire.
+  - `LineConfidence(values, today)` : au moins une valeur citée ; `Level` (le plus faible), `OldestRecordedOn` (la date de relevé la plus ancienne), `Sources` (chaque source une fois, triées par identifiant ; deux sources différentes sous le même identifiant sont refusées). Égalité par valeur, liste des sources comprise.
+- Cinq énumérations écrites à la main, chacune dans son fichier, avec des valeurs explicites à partir de 1 (la valeur par défaut `0` n'est jamais valide) : `SourceAuthority` (A à D), `InterpretationLevel`, `VerificationStatus`, `Verifier`, `ConfidenceLevel` (`Official` = 1, `Estimate` = 2, `ToConfirm` = 3 : le plus faible est le plus grand). Chaque constructeur refuse une valeur non définie (`Enum.IsDefined`).
+- La règle du niveau affiché est `Citation.ConfidenceOn(DateOnly today)` (et `CitedValue.ConfidenceOn`, qui la délègue) : `ToConfirm` si la citation n'est ni contre-vérifiée ni revue (donc capturée ou contestée), si son interprétation est 3 sans le statut `Reviewed`, ou si `validUntil` est avant `today` ; sinon `Official` pour A ou B, `Estimate` pour C ou D. Aucune lecture d'horloge (HS010).
+- Tests unitaires : 139 nouveaux dans `tests/OttawaVsGatineau.Tests/Domain/Sources/` (200 en tout), avec des valeurs d'exemple partagées dans `SourcesSamples.cs` (date du jour tirée de `TestInstants`). Chaque autorité, chaque niveau d'interprétation croisé avec chaque statut (12 cas), une validité passée, une validité à venir et le dernier jour inclus ; chaque refus de chaque constructeur ; `LineConfidence` d'un poste qui mêle `Official` (relevé il y a 10 jours) et `ToConfirm` (il y a 40 jours) donne `ToConfirm` et la date d'il y a 40 jours.
+- `bash scripts/check.sh` : code 0 en 21 secondes (200 tests unitaires, 91 d'architecture, 13 d'intégration), aucun marqueur `TODO(hardslice):`.
+- Trois entrées ajoutées au journal des frictions : `hardslice-value-object` et son seul `decimal Value` (tout réécrit, tests générés qui cassent le build en cascade) ; aucune aide pour les énumérations du domaine ; un module fait seulement de value objects, qui marche, et l'étape finale d'`add-module` qui ne le prévoit pas.
+
+#### Ce qui change les tâches suivantes
+
+- D6 nomme `Cited<T>` : le domaine a `CitedValue`, une valeur `decimal`, comme le demandait cette tâche. Une valeur citée d'un autre type (un texte, une date) demandera un nouveau value object plutôt qu'un générique.
+- Tâche 1.4 : le catalogue résout l'identifiant de source de chaque citation dans le registre avant de construire la `Citation`, qui tient la `Source` entière. Les valeurs JSON à traduire : `level` 1 à 3 vers `InterpretationLevel`, `status` (`captured`, `counter-checked`, `reviewed`, `disputed`) vers `VerificationStatus`, `by` (`agent`, `maintainer`) vers `Verifier`, `authority` (`A` à `D`) vers `SourceAuthority`, `on`, la date du relevé et `validUntil` en `aaaa-mm-jj`. Une `DomainException` d'un constructeur est une erreur de données à rapporter avec son fichier et son chemin JSON. Le format d'une capture est déjà vérifié par `Citation` ; son existence dans `data/captures/` reste à tester en 1.4.
+- La date du relevé (`recordedOn`) est un champ de la citation : l'exemple de D1 ne l'a pas, le format de 1.4 doit l'ajouter (elle peut valoir la date de l'identifiant de capture, sans que le domaine l'exige).
+- Tâche 1.5 : le niveau du jour d'une citation est `citation.ConfidenceOn(DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime))` ou le jour de la zone choisie ; le dire dans la slice.
+- Un poste du résultat (1.17) construit `new LineConfidence(values, today)` à partir de toutes les valeurs citées qu'il utilise.
 
 ### 1.4 Fichiers de données : format, registre des sources et catalogue
 

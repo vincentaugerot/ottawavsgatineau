@@ -1,3 +1,4 @@
+using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Shared.Behaviors;
 using OttawaVsGatineau.Shared.Http;
 using OttawaVsGatineau.Shared.Messaging;
@@ -16,9 +17,12 @@ builder.Services.AddExceptionHandler<DomainExceptionHandler>();
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddMediator();
 builder.Services.AddPipelineBehaviors();
+builder.Services.AddSourcesModule();
 
 var app = builder.Build();
 
 app.UseExceptionHandler();
+
+app.MapSourcesModule();
 
 app.Run();

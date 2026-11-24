@@ -79,3 +79,27 @@ Template for an entry:
 - Workaround tried: none needed. The tool has its own command, written in `AGENTS.md` (section "Capturing a source") and in `tools/capture/README.md`; `bash scripts/check.sh` and `pnpm --dir tools/capture test` both run before the commit.
 - Verdict: improvement suggestion. A setting of `hardslice.json` listing extra verification commands (`"extraChecks": [{ "name": "capture", "run": "pnpm --dir tools/capture test", "paths": ["tools/capture/"] }]`), which `dotnet hardslice check` runs and the generated CI inherits, would put a tool outside .NET under the same rule "you are not done until the check passes". The hook at the end of a turn could also skip the .NET part when no file it builds or tests changed since the last check that passed.
 - Status: open.
+
+## 2026-11-24: hardslice-value-object, one `decimal Value` for value objects of several fields
+
+- Task: roadmap 1.3, the value objects of the confidence grid in module `Sources`: `Source` (seven fields), `Citation` (eight, one of them optional), `Verification` (three), `Interpretation` (two), `CitedValue` (two) and `LineConfidence` (built from a list of cited values and a day).
+- What happened: each generation writes a `sealed record` holding one `decimal Value` with the rule "cannot be negative", and two tests on it. None of the six value objects holds a lone `decimal`: every file and every test file was rewritten whole, so the template only saved the names and the paths. Worse, the generated tests break the build as soon as the constructor gets its real parameters, and since the six types reference each other, each edit of one file brought back from the edit hook the errors of the generated tests of all six (about thirty lines, repeated after every edit), until the tests were rewritten too. `LineConfidence` also exposes a list, for which the record equality is by reference: `Equals` and `GetHashCode` had to be written by hand, which neither the template nor the skill mention.
+- Workaround tried: none needed. The value objects were generated one by one, then completed, and their test files written in one go before building.
+- Verdict: improvement suggestion. An option `--fields <Name>:<Type>[,...]`, on the model of `--parameters` of `hardslice-command` (`--fields Level:InterpretationLevel,Justification:string`), that writes one constructor parameter and one property per field, a refusal and its test per required field (null or blank for a string, undefined for an enum), and a test of equality. The skill could also say how to keep value equality for a collection held by a value object.
+- Status: open.
+
+## 2026-11-24: no template nor guidance for the enumerations of the domain
+
+- Task: roadmap 1.3, `SourceAuthority` (A to D), `InterpretationLevel` (1 to 3), `VerificationStatus`, `Verifier` and `ConfidenceLevel`, each in its own file of `src/OttawaVsGatineau.Domain/Sources/`.
+- What happened: no template generates an enumeration, and neither `AGENTS.md` nor the skills say where one goes, whether it counts as a role for HS901, nor how a value object should check a value cast from a number that the enum does not define (`(SourceAuthority)7`). The rule "build each element with its template" leaves an enumeration in a gap: written by hand, as the task allowed. The analyzers accepted them without a diagnostic.
+- Workaround tried: written by hand with explicit values (`A = 1`, so that the default `0` is never valid), each value object refusing an undefined value with `Enum.IsDefined` and a test of that refusal.
+- Verdict: missing template, and documentation gap. A `hardslice-enum --module <Module> --name <Name> --values A,B,C` that writes the enum with explicit values starting at 1, or a line in the skill `add-aggregate` that says enumerations of the domain are written by hand next to the value objects and checked with `Enum.IsDefined`.
+- Status: open.
+
+## 2026-11-24: hardslice-module, a module made only of value objects works, its folders created by the first value object
+
+- Task: roadmap 1.3, module `Sources` with no aggregate and no slice yet, only value objects and enumerations of its domain.
+- What happened: nothing blocked. `hardslice-module --name Sources` wrote the contract alone, its registration took the three printed lines, and the first `hardslice-value-object` created `src/OttawaVsGatineau.Domain/Sources/` and `tests/OttawaVsGatineau.Tests/Domain/Sources/`. The generated `MapSourcesModule` declares a `group` that no slice uses yet, without a warning. The only gap is in the docs: `AGENTS.md` and the skill `add-module` go from a module straight to `add-aggregate`, and the `add-module` step "continue with add-aggregate for its first aggregate" does not say that a module may start with value objects alone.
+- Workaround tried: none needed.
+- Verdict: rule working as intended, and a small documentation suggestion: name the case of a module without aggregate in the last step of `add-module`.
+- Status: open.

@@ -27,7 +27,7 @@ OttawaVsGatineau is an ASP.NET Core API organized in vertical slices around a ri
 
 Modules and slices:
 
-- None yet: start with [Adding a first module](#adding-a-first-module).
+- `Sources`: no slice yet.
 
 ## Golden rules
 
