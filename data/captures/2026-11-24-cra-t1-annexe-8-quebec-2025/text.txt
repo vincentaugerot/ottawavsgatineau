@@ -1,0 +1,465 @@
+T1-2025 Annexe 8
+Protégé B
+une fois rempli
+Cotisations au Régime de rentes du Québec
+Le Régime de rentes du Québec (RRQ) a été modifié pour permettre la bonification des pensions. Les bonifications sont
+financées par des cotisations supplémentaires qui ont commencé à être versées en janvier 2019.
+Depuis janvier 2024, une deuxième cotisation supplémentaire au RRQ est requise sur les gains ouvrant droit à pension qui sont
+plus élevés que le maximum des gains annuels ouvrant droit à pension, mais pas plus élevés que le maximum supplémentaire
+des gains annuels ouvrant droit à pension.
+Les cotisations au RRQ se composent d'un montant de base, d'un premier montant supplémentaire et d'un deuxième montant
+supplémentaire. Les cotisations que vous êtes tenu de verser sont déterminées par le montant total de vos gains ouvrant droit
+à pension pour l'année.
+Votre employeur aura déjà déduit les cotisations de votre salaire ou de vos traitements. En tant que travailleur indépendant,
+vous calculerez vos cotisations requises (s'il y en a), y compris le montant de base ainsi que les premier et deuxième montants
+supplémentaires, dans cette annexe.
+Pour en savoir plus sur la bonification, allez à revenuquebec.ca/fr.
+Pour en savoir plus sur les lignes 22200, 22215, 30800 et 31000, allez à canada.ca/renseignements-impot-fed.
+Déterminez si cette annexe s'applique à vous
+Remplissez cette annexe pour calculer vos cotisations requises au RRQ pour 2025 si les deux conditions suivantes s'appliquent :
+• Vous étiez résident du Québec le 31 décembre 2025.
+• Vous avez gagné des revenus seulement dans la province de Québec.
+Joignez une copie de cette annexe à votre déclaration papier.
+Ne remplissez pas cette annexe si l'un de vos feuillets T4 indique des cotisations au Régime de pensions du Canada (RPC).
+Remplissez plutôt le formulaire RC381, Calcul interprovincial pour les cotisations et les paiements en trop au RPC et au RRQ.
+Parties que vous devez remplir
+Partie 1 – Remplissez cette partie pour déterminer le nombre de mois à utiliser pour vos calculs dans les parties 2 à 4
+(selon le cas).
+Partie 2 – Remplissez cette partie si vous déclarez un revenu d'emploi. Sinon, ne remplissez pas cette partie.
+Partie 3 – Remplissez cette partie si vous déclarez seulement un revenu d'un travail indépendant ou d'autres gains pour
+lesquels vous voulez verser des cotisations facultatives au RRQ. Sinon, ne remplissez pas cette partie.
+Partie 4 – Remplissez cette partie si vous déclarez à la fois :
+• un revenu d'emploi (remplir d'abord la partie 2);
+• un revenu d'un travail indépendant ou d'autres gains pour lesquels vous voulez verser des cotisations facultatives
+au RRQ.
+Sinon, ne remplissez pas cette partie.
+5005-S8 F (25) (This form is available in English.) Page 1 de 10
+
+Protégé B une fois rempli
+Partie 1 – Nombre de mois à utiliser pour votre calcul des cotisations au RRQ
+Inscrivez « 12 » à la ligne A ci-dessous sauf si l'une des conditions suivantes s'applique :
+a) Vous avez atteint l'âge de 18 ans en 2025. Inscrivez à la ligne A le nombre de mois dans l'année qui suit le mois où vous
+avez eu 18 ans.
+b) Vous receviez une prestation d'invalidité du RPC ou du RRQ pendant toute l'année 2025. Inscrivez « 0 » à la ligne A.
+Si vous avez commencé à recevoir ou cessé de recevoir une prestation d'invalidité du RPC ou du RRQ en 2025,
+inscrivez à la ligne A le nombre de mois pendant lesquels vous ne l'avez pas reçue.
+c) Vous aviez 73 ans ou plus à la fin de 2025 (ou si la personne est décédée en 2025 mais aurait eu 73 ans à la fin de
+2025), inscrivez « 0 » à la ligne A.
+d) Le particulier est décédé en 2025. Inscrivez à la ligne A le nombre de mois dans l'année jusqu'au mois incluant le mois du
+décès du particulier.
+Si plus d'une condition ci-dessus s'applique à vous, calculez le nombre de mois en fonction des conditions combinées et
+inscrivez le résultat à la ligne A.
+AInscrivez le nombre de mois pendant lesquels le RRQ s'est appliqué en 2025.
+Calcul au prorata mensuel pour 2025
+Nombre
+de mois
+Maximum des gains
+ouvrant droit à pension
+Montant maximal soumis
+aux deuxièmes cotisations
+supplémentaires
+Maximum
+supplémentaire des gains
+ouvrant droit à pension
+Exemption de base
+maximale
+1 5 941,67 $ 825,00 $ 6 766,67 $ 291,67 $
+2 11 883,33 $ 1 650,00 $ 13 533,33 $ 583,33 $
+3 17 825,00 $ 2 475,00 $ 20 300,00 $ 875,00 $
+4 23 766,67 $ 3 300,00 $ 27 066,67 $ 1 166,67 $
+5 29 708,33 $ 4 125,00 $ 33 833,33 $ 1 458,33 $
+6 35 650,00 $ 4 950,00 $ 40 600,00 $ 1 750,00 $
+7 41 591,67 $ 5 775,00 $ 47 366,67 $ 2 041,67 $
+8 47 533,33 $ 6 600,00 $ 54 133,33 $ 2 333,33 $
+9 53 475,00 $ 7 425,00 $ 60 900,00 $ 2 625,00 $
+10 59 416,67 $ 8 250,00 $ 67 666,67 $ 2 916,67 $
+11 65 358,33 $ 9 075,00 $ 74 433,33 $ 3 208,33 $
+12 71 300,00 $ 9 900,00 $ 81 200,00 $ 3 500,00 $
+Inscrivez les montants correspondants du tableau de calcul au prorata mensuel ci-dessus en utilisant le nombre de mois
+de la ligne A.
+BVotre maximum des gains ouvrant droit à pension pour 2025 (maximum 71 300 $)
+C
+Votre montant maximal soumis aux deuxièmes cotisations supplémentaires
+pour 2025 (maximum 9 900 $)
+DVotre maximum supplémentaire des gains ouvrant droit à pension pour 2025 (maximum 81 200 $)
+EVotre exemption de base maximale pour 2025 (maximum 3 500 $)
+5005-S8 F (25) Page 2 de 10
+
+Protégé B une fois rempli
+Partie 2 – Cotisations pour le revenu d'emploi
+50329 1
+Total des gains ouvrant droit à pension du RRQ de la case 26 de tous vos feuillets T4
+(si la case 26 est vide, inscrivez le montant de la case 14) (maximum 81 200 $ par feuillet)
+2Inscrivez le montant le moins élevé : ligne D de la partie 1 ou ligne 1.Ż
+3Montant de la ligne B de la partie 1 –
+4
+Gains soumis aux deuxièmes cotisations supplémentaires :
+Ligne 2 moins ligne 3 (si négatif, inscrivez « 0 ») =Ż –
+5Ligne 2 moins ligne 4 (si négatif, inscrivez « 0 ») =
+6Montant de la ligne E de la partie 1 –
+7
+Gains soumis aux cotisations de base et premières cotisations supplémentaires :
+Ligne 5 moins ligne 6 (si négatif, inscrivez « 0 ») (maximum 67 800 $) =
+50330 8
+Total des cotisations de base et des premières cotisations supplémentaires réelles sur
+les gains ouvrant droit à pension du RRQ de la case 17 de tous vos feuillets T4 •
+9
+Cotisations de base réelles sur les gains ouvrant droit à pension du RRQ :
+montant de la ligne 8 × 84,375 % = –
+10
+Premières cotisations supplémentaires réelles sur les gains ouvrant droit à pension du RRQ :
+Ligne 8 moins ligne 9 =
+11
+Cotisations de base requises sur les gains ouvrant droit à pension du RRQ :
+montant de la ligne 7 × 5,4 % = (maximum 3 661,20 $)
+12
+Premières cotisations supplémentaires requises sur les gains ouvrant droit à pension du RRQ :
+montant de la ligne 7 × 1 % = (maximum 678,00 $) +
+13
+Cotisations de base et premières cotisations supplémentaires requises sur les gains ouvrant droit
+à pension : ligne 11 plus ligne 12 =
+14Montant de la ligne 9
+15Montant de la ligne 11 –
+16Ligne 14 moins ligne 15 (si négatif, indiquez entre parenthèses) =
+17Montant de la ligne 10
+18Montant de la ligne 12 –
+19Ligne 17 moins ligne 18 (si négatif, indiquez entre parenthèses) =
+Ż +
+20Ligne 16 plus ligne 19 (si négatif, indiquez entre parenthèses) =
+50331 21
+Total des deuxièmes cotisations supplémentaires réelles sur les gains
+ouvrant droit à pension du RRQ de la case 17A de tous vos feuillets T4 •
+22
+Deuxièmes cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RRQ :
+montant de la ligne 4 × 4 % = (maximum 396,00 $) –
+23Ligne 21 moins ligne 22 (si négatif, indiquez entre parenthèses) =
+Ż +
+24Ligne 20 plus ligne 23 (si négatif, indiquez entre parenthèses) =
+5005-S8 F (25) Page 3 de 10
+
+Protégé B une fois rempli
+Partie 2 – Cotisations pour le revenu d'emploi (suite)
+Si vous êtes un travailleur indépendant ou si vous voulez verser des cotisations facultatives au RRQ sur d'autres gains,
+continuez à la partie 4. Si, après avoir rempli la partie 4, vous obtenez un résultat de « 0 » en calculant les montants des
+lignes 29 et 41 de la partie 4, suivez les instructions ci-dessous.
+Crédit d'impôt et déduction pour cotisations au RRQ sur les revenus d'emploi
+Si vos gains soumis aux cotisations proviennent seulement de revenu d'emploi et que le montant de la ligne 24 est :
+• positif, remplissez la partie 2a ci-dessous et consultez la ligne 452 du Guide de la déclaration de revenus de
+Revenu Québec;
+• « 0 », remplissez la partie 2b ci-dessous;
+• négatif, vous pourriez être en mesure de verser des cotisations supplémentaires au RRQ (consultez la ligne 445 du
+Guide de la déclaration de revenus de Revenu Québec). Si vous choisissez de verser des cotisations facultatives,
+continuez à la partie 4. Sinon, remplissez la partie 2b ci-dessous.
+Partie 2a – Montant de la ligne 24 est positif
+25
+Cotisations de base au RRQ pour les revenus d'emploi :
+Inscrivez le montant de la ligne 15.
+Inscrivez ce montant (en dollars et en cents) à la ligne 30800 de votre déclaration.
+26Montant de la ligne 18
+27Montant de la ligne 22 (s'il y en a) +
+28
+Déduction pour les cotisations bonifiées au RRQ sur un revenu d'emploi :
+Ligne 26 plus ligne 27
+Inscrivez ce montant (en dollars et en cents) à la ligne 22215 de votre déclaration. =
+Partie 2b – Montant de la ligne 24 est « 0 » ou négatif
+29
+Si le montant de la ligne 16 est positif ou « 0 », inscrivez le montant de la ligne 15 à la ligne 29
+et à la ligne 35, et continuez à la ligne 36. Sinon, inscrivez le montant de la ligne 14 et continuez
+à la ligne 30.
+Si le montant de la ligne 16 est négatif :
+30Inscrivez le montant de la ligne 16 comme montant positif.
+31
+Si le montant de la ligne 16 est négatif et celui de la ligne 19 est
+positif, inscrivez le montant le moins élevé : ligne 19 ou ligne 30.
+Sinon, inscrivez « 0 ». –Ż +
+32Ligne 30 moins ligne 31 =
+33Ligne 29 plus ligne 31 =
+34
+Si le montant de la ligne 23 et celui de la ligne 32 sont tous deux positifs, inscrivez le montant
+le moins élevé. Sinon, inscrivez « 0 ». +
+35
+Cotisations de base au RRQ pour les revenus d'emploi :
+Ligne 33 plus ligne 34
+Inscrivez ce montant (en dollars et en cents) à la ligne 30800 de votre déclaration. =
+5005-S8 F (25) Page 4 de 10
+
+Protégé B une fois rempli
+Partie 2 – Cotisations pour le revenu d'emploi (suite)
+36
+Si le montant de la ligne 19 est positif ou « 0 », inscrivez le montant de la ligne 18 à la ligne 36
+et à la ligne 42, et continuez à la ligne 43. Sinon, inscrivez le montant de la ligne 17 et continuez
+à la ligne 37.
+Si le montant de la ligne 19 est négatif :
+37Inscrivez le montant de la ligne 19 comme montant positif.
+38
+Si le montant de la ligne 16 est positif, inscrivez le montant le
+moins élevé : ligne 16 ou ligne 37. Sinon, inscrivez « 0 ». –Ż +
+39Ligne 37 moins ligne 38 =
+40Ligne 36 plus ligne 38 =
+41
+Si le montant de la ligne 23 et celui de la ligne 39 sont tous deux positifs, inscrivez le montant
+le moins élevé : ligne 39 ou le résultat de la ligne 23 moins ligne 34. Sinon, inscrivez « 0 ». +
+42Ligne 40 plus ligne 41 =
+43
+Si le montant de la ligne 23 est positif ou « 0 », inscrivez le montant
+de la ligne 22 à la ligne 43 et à la ligne 46, et continuez à la ligne 47.
+Sinon, inscrivez le montant de la ligne 21 et continuez à la ligne 44.
+Si le montant de la ligne 23 est négatif :
+44
+Inscrivez le montant de la ligne 23 comme
+montant positif.
+45
+Si le montant de la ligne 20 est positif, inscrivez le montant le
+moins élevé : ligne 20 ou ligne 44. Sinon, inscrivez « 0 ». +
+46Ligne 43 plus ligne 45 =
+Ż +
+47
+Déduction pour les cotisations bonifiées au RRQ sur un revenu d'emploi :
+Ligne 42 plus ligne 46
+Inscrivez ce montant (en dollars et en cents) à la ligne 22215 de votre déclaration. =
+Partie 3 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains seulement
+(aucun revenu d'emploi)
+50371 1
+Revenu net d'entreprise :
+montant de la ligne 30 de l'annexe U de votre déclaration de revenus de Revenu Québec
+(si négatif, inscrivez « 0 »)
+50373 2
+Revenu pour lequel vous désirez verser des cotisations facultatives :
+montant de la ligne 32 de l'annexe U de votre déclaration de revenus de Revenu Québec +
+3Gains ouvrant droit à pension du RRQ : ligne 1 plus ligne 2 (si négatif, inscrivez « 0 ») =
+4Inscrivez le montant le moins élevé : ligne D de la partie 1 ou ligne 3.Ż
+5Montant de la ligne B de la partie 1 –
+6
+Gains soumis aux deuxièmes cotisations supplémentaires :
+Ligne 4 moins ligne 5 (si négatif, inscrivez « 0 ») =Ż –
+7Ligne 4 moins ligne 6 (si négatif, inscrivez « 0 ») =
+8Montant de la ligne E de la partie 1 –
+9
+Gains soumis aux cotisations de base et aux premières cotisations supplémentaires :
+Ligne 7 moins ligne 8 (si négatif, inscrivez « 0 ») (maximum 67 800 $) =
+5005-S8 F (25) Page 5 de 10
+
+Protégé B une fois rempli
+Partie 3 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains seulement
+(aucun revenu d'emploi) (suite)
+Crédit d'impôt et déduction pour les cotisations au RRQ pour le revenu d'un travail indépendant et
+pour d'autres gains
+10
+Cotisations de base requises sur les gains ouvrant droit à pension du RRQ :
+montant de la ligne 9 × 10,8 % = (maximum 7 322,40 $)
+11
+Premières cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RRQ :
+montant de la ligne 9 × 2 % = (maximum 1 356,00 $)
+12
+Deuxièmes cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RRQ :
+montant de la ligne 6 × 8 % = (maximum 792,00 $) +
+13Ligne 11 plus ligne 12 =
+14
+Cotisations de base au RRQ pour le revenu d'un travail indépendant et pour d'autres gains :
+Inscrivez le résultat du calcul suivant (en dollars et en cents) à la ligne 31000 de votre déclaration :
+montant de la ligne 10 × 50 % = +
+15
+Déduction pour cotisations au RRQ pour le revenu d'un travail indépendant et pour
+d'autres gains : ligne 13 plus ligne 14
+Inscrivez ce montant (en dollars et en cents) à la ligne 22200 de votre déclaration. =
+Partie 4 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi
+50371 1
+Revenu net d'entreprise :
+montant de la ligne 30 de l'annexe U de votre déclaration de revenus de Revenu Québec
+(si négatif, inscrivez « 0 »)
+50373 2
+Revenu pour lequel vous désirez verser des cotisations facultatives :
+montant de la ligne 32 de l'annexe U de votre déclaration de revenus de Revenu Québec +
+3Ligne 1 plus ligne 2 =
+4
+Total des cotisations de base et des premières cotisations supplémentaires réelles de la ligne 8
+de la partie 2
+5Inscrivez le montant de la ligne 20 de la partie 2 si positif. Sinon, inscrivez « 0 ». –
+6Ligne 4 moins ligne 5 =
+Si le montant de la ligne 20 de la partie 2 est négatif et celui de la ligne 23 de la partie 2 est positif,
+remplissez les lignes 7 et 8. Sinon, inscrivez « 0 » à la ligne 8 et continuez à la ligne 9.
+7Inscrivez le montant de la ligne 20 de la partie 2 comme montant positif.
+8Inscrivez le montant le moins élevé : ligne 23 de la partie 2 ou ligne 7. +
+9Ligne 6 plus ligne 8 =
+5005-S8 F (25) Page 6 de 10
+
+Protégé B une fois rempli
+Partie 4 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi (suite)
+10Total des deuxièmes cotisations supplémentaires réelles de la ligne 21 de la partie 2
+11Inscrivez le montant de la ligne 23 de la partie 2 si positif. Sinon, inscrivez « 0 ». –
+12Ligne 10 moins ligne 11 =
+Si le montant de la ligne 20 de la partie 2 est positif et celui de la ligne 23 de la partie 2 est négatif,
+remplissez les lignes 13 et 14. Sinon, inscrivez « 0 » à la ligne 14 et continuez à la ligne 15.
+13Inscrivez le montant de la ligne 23 de la partie 2 comme montant positif.
+14Inscrivez le montant le moins élevé : ligne 20 de la partie 2 ou ligne 13. +
+15Ligne 12 plus ligne 14 =
+16Montant de la ligne B de la partie 1
+17Montant de la ligne E de la partie 1 –
+18Ligne 16 moins ligne 17 (si négatif, inscrivez « 0 ») (maximum 67 800 $) =
+19Montant de la ligne 9 × 15,625 = –
+20Ligne 18 moins ligne 19 (si négatif, inscrivez « 0 ») =
+21Inscrivez le montant le moins élevé : ligne 3 ou ligne 20.
+Si le montant de la ligne 1 de la partie 2 est moins élevé que celui de la ligne 17, remplissez
+les lignes 22 à 28. Sinon, inscrivez « 0 » à la ligne 28 et continuez à la ligne 29.
+22Montant de la ligne 17
+23Montant de la ligne 1 de la partie 2 –
+24
+Ligne 22 moins ligne 23
+(si négatif, inscrivez « 0 » aux lignes 24 et 28, et continuez à la ligne 29) =
+25Montant de la ligne 3
+26Montant de la ligne 18 –
+27Ligne 25 moins ligne 26 (si négatif, inscrivez « 0 ») =
+Ż –
+28Ligne 24 moins ligne 27 (si négatif, inscrivez « 0 ») =
+Ż –
+29
+Revenu d'un travail indépendant et autres gains soumis aux cotisations de base et aux premières
+cotisations supplémentaires : ligne 21 moins ligne 28 (si négatif, inscrivez « 0 ») =
+30Montant de la ligne 3
+31Montant de la ligne 2 de la partie 2 +
+32Ligne 30 plus ligne 31 =
+Si le montant de la ligne 32 est plus élevé que celui de la ligne 16, remplissez les lignes 33 à 41.
+Sinon, inscrivez « 0 » à la ligne 41 et continuez à la ligne 42.
+33Montant de la ligne C de la partie 1
+34Montant de la ligne 15 ÷ 4 % = –
+35Ligne 33 moins ligne 34 =
+36Montant de la ligne 3
+37Montant de la ligne 24 (s'il y en a) –
+38Ligne 36 moins ligne 37 =
+39Montant de la ligne 29 –
+40Ligne 38 moins ligne 39 =
+5005-S8 F (25) Page 7 de 10
+
+Protégé B une fois rempli
+Partie 4 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi (suite)
+41
+Revenu d'un travail indépendant et autres gains soumis aux deuxièmes cotisations supplémentaires :
+Inscrivez le montant le moins élevé : ligne 35 ou ligne 40.
+Remarque : Si les montants des lignes 29 et 41 sont tous deux « 0 », retournez à la partie 2 (page 4) et suivez
+les instructions pour calculer votre demande de crédit d'impôt et de déduction pour les cotisations sur votre
+revenu d'emploi.
+Crédit d'impôt et déduction pour les cotisations au RRQ pour les revenus d'emploi, le revenu d'un travail
+indépendant et d'autres gains
+42
+Cotisations de base requises sur les gains ouvrant droit à pension du RRQ :
+montant de la ligne 29 × 10,8 % = (maximum 7 322,40 $)
+43
+Premières cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RRQ :
+montant de la ligne 29 × 2 % = (maximum 1 356,00 $)
+44
+Deuxièmes cotisations supplémentaires requises sur les gains ouvrant
+droit à pension du RRQ :
+montant de la ligne 41 × 8 % = (maximum 792,00 $) +
+45Ligne 43 plus ligne 44 =
+Ż +
+46Ligne 42 plus ligne 45 =
+47Montant de la ligne 24 de la partie 2 (si positif) × 2 = –
+48Ligne 46 moins ligne 47 (si négatif, indiquez-le entre parenthèses) (1) =
+49
+Si le montant de la ligne 16 de la partie 2 est positif ou « 0 », inscrivez le montant de la ligne 11
+de la partie 2 à la ligne 49 et à la ligne 55, et continuez à la ligne 56. Sinon, inscrivez le montant
+de la ligne 9 de la partie 2 et continuez à la ligne 50.
+Si le montant de la ligne 16 de la partie 2 est négatif :
+50Inscrivez le montant de la ligne 16 de la partie 2 comme montant positif.
+51
+Si le montant de la ligne 16 de la partie 2 est négatif et celui de la
+ligne 19 de la partie 2 est positif, inscrivez le montant le moins élevé :
+ligne 19 de la partie 2 ou ligne 50. Sinon, inscrivez « 0 ». –Ż +
+52Ligne 50 moins ligne 51 =
+53Ligne 49 plus ligne 51 =
+54
+Si le montant de la ligne 23 de la partie 2 et celui de la ligne 52 sont tous deux positifs,
+inscrivez le montant le moins élevé. Sinon, inscrivez « 0 ». +
+55
+Cotisations de base au RRQ pour les revenus d'emploi :
+Ligne 53 plus ligne 54
+Inscrivez ce montant (en dollars et en cents) à la ligne 30800 de votre déclaration. =
+(1) Si le montant à la ligne 48 est négatif, consultez la ligne 452 du Guide de la déclaration de revenus de Revenu Québec.
+5005-S8 F (25) Page 8 de 10
+
+Protégé B une fois rempli
+Partie 4 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi (suite)
+56
+Si le montant de la ligne 19 de la partie 2 est positif ou « 0 », inscrivez le montant de la ligne 12
+de la partie 2 à la ligne 56 et à la ligne 62, et continuez à la ligne 63. Sinon, inscrivez le montant
+de la ligne 10 de la partie 2 et continuez à ligne 57.
+Si le montant de la ligne 19 de la partie 2 est négatif :
+57Inscrivez le montant de la ligne 19 de la partie 2 comme montant positif.
+58
+Si le montant de la ligne 16 de la partie 2 est positif, inscrivez le
+montant le moins élevé : ligne 16 de la partie 2 ou ligne 57.
+Sinon, inscrivez « 0 ». –Ż +
+59Ligne 57 moins ligne 58 =
+60Ligne 56 plus ligne 58 =
+61
+Si le montant de la ligne 23 de la partie 2 et celui de la ligne 59 sont tous deux positifs,
+inscrivez le montant le moins élevé : ligne 59 ou le résultat de la ligne 23 de la partie 2 moins
+ligne 54. Sinon, inscrivez « 0 ». +
+62Ligne 60 plus ligne 61 =
+63
+Si le montant de la ligne 23 de la partie 2 est positif ou « 0 », inscrivez
+le montant de la ligne 22 de la partie 2 à la ligne 63 et à la ligne 66, et
+continuez à ligne 67. Sinon, inscrivez le montant de la ligne 21 de la
+partie 2 et continuez à la ligne 64.
+Si le montant de la ligne 23 de la partie 2 est négatif :
+64
+Inscrivez le montant de la ligne 23 de la partie 2
+comme montant positif.
+65
+Si le montant de la ligne 20 de la partie 2 est positif, inscrivez le
+montant le moins élevé : ligne 20 de la partie 2 ou ligne 64.
+Sinon, inscrivez « 0 ». +
+66Ligne 63 plus ligne 65 =
+Ż +
+67
+Déduction pour cotisations bonifiées au RRQ sur le revenu d'emploi :
+Ligne 62 plus ligne 66
+Inscrivez ce montant (en dollars et en cents) à la ligne 22215 de votre déclaration. =
+68
+Cotisations de base au RRQ pour le revenu d'un travail indépendant et pour d'autres gains :
+Inscrivez le résultat du calcul suivant (en dollars et en cents) à la ligne 31000 de votre déclaration :
+montant de la ligne 42 × 50 % =
+69Montant de la ligne 43 × 50 % = +
+70Ligne 68 plus ligne 69 =
+71Inscrivez le montant de la ligne 24 de la partie 2 si positif. Sinon, inscrivez « 0 ». –
+72Ligne 70 moins ligne 71 (si négatif, indiquez entre parenthèses) =
+73A
+Inscrivez le montant le moins élevé :
+ligne 70 ou ligne 71. × 84,3750 % =
+74Montant de la ligne 73 –
+75Montant A moins ligne 74 =
+5005-S8 F (25) Page 9 de 10
+
+Protégé B une fois rempli
+Partie 4 – Cotisations pour le revenu d'un travail indépendant et pour d'autres gains lorsque
+vous avez aussi un revenu d'emploi (suite)
+76Montant de la ligne 68
+77Montant de la ligne 73 –
+78Ligne 76 moins ligne 77 =
+Ż
+79Montant de la ligne 69Ż +
+80Montant de la ligne 75 –
+81Ligne 79 moins ligne 80 =
+Ż +
+82Montant de la ligne 44 × 50 % = +
+83Montant de la ligne 82
+84
+Si le montant de la ligne 72 est négatif, inscrivez-le comme un montant positif.
+Si le montant de la ligne 72 est positif ou « 0 », inscrivez le montant de la
+ligne 83 à la ligne 85 et continuez à la ligne 86. –
+85Ligne 83 moins ligne 84 (si négatif, inscrivez « 0 ») =
+Ż +
+86
+Déduction pour cotisations bonifiées au RRQ pour le revenu d'un travail indépendant
+et pour d'autres gains : Additionnez les lignes 78, 79, 81, 82 et 85.
+Inscrivez ce montant (en dollars et en cents) à la ligne 22200 de votre déclaration. =
+Consultez l'avis de confidentialité dans votre déclaration.
+5005-S8 F (25) Page 10 de 10

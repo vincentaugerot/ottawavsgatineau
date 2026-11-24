@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-t1-annexe-8-quebec-2025",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-25f.pdf",
+  "capturedAt": "2026-11-24T12:28:19.444Z",
+  "httpStatus": 200,
+  "title": "Cotisations au Régime de rentes du Québec",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 10,
+  "fileSha256": "80c538ae4f2b711131cb86c45995e7032597158f62f1fefd1f189f628a3c06b8",
+  "textSha256": "aac44cdb1540e3c7046440b0230426eb4155aacd616ef7e8fb2a4babf1a44166",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

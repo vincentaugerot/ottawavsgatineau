@@ -84,57 +84,84 @@ La rangée commence par l'identifiant de la ligne entre accents graves et finit 
 Chaque feuille écrit la règle de chaque autorité qu'elle suit. Pour les cas de 2026 :
 
 - **Agence du revenu du Canada** (impôt fédéral, impôt de l'Ontario de l'ON428, RPC, AE) : des montants en dollars et en cents, jamais arrondis au dollar ; un produit ou un quotient de plus de deux décimales s'arrondit au cent, la moitié vers le haut (règle du T4127, page 9, et constantes des formulaires de 2025), sans arrondir la division qui précède ; l'impôt sur le revenu imposable se calcule par colonne, comme la partie A de la T1 et de l'ON428.
-- **Revenu Québec** : à écrire par la tâche 1.10.
+- **Revenu Québec** (impôt du Québec de la TP-1, cotisations au RRQ et au RQAP du relevé 1) : des montants en dollars et en cents, jamais arrondis au dollar (la TP-1, ses annexes et ses grilles ont une colonne des cents, et l'annexe U écrit ses maximums au cent) ; le guide de la TP-1 de 2025 n'écrit aucune règle d'arrondi, et les cas appliquent celle de l'ARC : un produit de plus de deux décimales s'arrondit au cent, la moitié vers le haut (une lecture, notée dans chaque feuille) ; l'impôt sur le revenu imposable se calcule par colonne, comme la grille de calcul 401 (constante de la ligne 7, l'impôt exact des tranches inférieures, plus l'excédent multiplié par le taux, arrondi au cent).
+- Les pourcentages qu'un formulaire de 2025 dérive des taux de l'année (84,375 % de l'annexe 8 du Québec, 0,156250 de l'annexe U) se dérivent des taux de 2026 de la même façon, et chaque feuille le dit.
 
 D5 demande la précision au cent sur les feuilles, au dollar face à un oracle qui arrondit.
 
 ## Identifiants de ligne
 
-Les identifiants sont stables : le code les reprend dans sa trace (`docs/architecture.md`, D5), les tests comparent ligne par ligne. Un identifiant nouveau s'ajoute à ce tableau avant d'entrer dans un cas ; on ne renomme jamais un identifiant qu'un cas utilise. La colonne « Formulaire » donne la ligne suivie par les cas d'Ottawa de 2026 ; les cas de Gatineau (tâche 1.10) ajoutent les leurs.
+Les identifiants sont stables : le code les reprend dans sa trace (`docs/architecture.md`, D5), les tests comparent ligne par ligne. Un identifiant nouveau s'ajoute à ce tableau avant d'entrer dans un cas ; on ne renomme jamais un identifiant qu'un cas utilise. Les deux dernières colonnes donnent la ligne suivie par les cas de 2026 de chaque côté (T1 5006-R et ON428 pour Ottawa, T1 5005-R et TP-1 pour Gatineau), « sans objet » pour une ligne que ce côté n'a pas.
 
-| Identifiant | Libellé | Formulaire |
-|---|---|---|
-| `cpp.contributory-earnings` | Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 7 |
-| `cpp.second-contributory-earnings` | Gains soumis aux deuxièmes cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 4 |
-| `cpp.base` | Cotisation de base au RPC | annexe 8, partie 3, ligne 11 |
-| `cpp.first-enhancement` | Première cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 12 |
-| `cpp.second-enhancement` | Deuxième cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 22 |
-| `ei.insurable-earnings` | Rémunération assurable | T1, ligne 31200 (case 24 du T4) |
-| `ei.premium` | Cotisation de l'employé à l'assurance-emploi | T1, ligne 31200 (case 18 du T4) |
-| `federal.employment-income` | Revenus d'emploi | T1, ligne 10100 |
-| `federal.cpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RPC | T1, ligne 22215 |
-| `federal.net-income` | Revenu net | T1, ligne 23600 |
-| `federal.taxable-income` | Revenu imposable | T1, ligne 26000 |
-| `federal.tax-on-taxable-income` | Impôt fédéral sur le revenu imposable | T1, étape 5, partie A, ligne 76 (puis 40400) |
-| `federal.basic-personal-amount` | Montant personnel de base | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) |
-| `federal.cpp-base-amount` | Cotisations de base au RPC pour les revenus d'emploi | T1, ligne 30800 |
-| `federal.ei-premium-amount` | Cotisations à l'assurance-emploi | T1, ligne 31200 |
-| `federal.canada-employment-amount` | Montant canadien pour emploi | T1, ligne 31260 |
-| `federal.credit-amounts` | Total des montants des crédits non remboursables | T1, ligne 33500 |
-| `federal.non-refundable-credits` | Crédits d'impôt non remboursables fédéraux | T1, ligne 33800 (puis 35000) |
-| `federal.basic-tax` | Impôt fédéral de base | T1, ligne 42900 |
-| `federal.net-tax` | Impôt fédéral net | T1, ligne 42000 |
-| `ontario.tax-on-taxable-income` | Impôt de l'Ontario sur le revenu imposable | ON428, partie A, ligne 8 |
-| `ontario.basic-personal-amount` | Montant personnel de base de l'Ontario | ON428, ligne 58040 |
-| `ontario.cpp-base-amount` | Cotisations de base au RPC | ON428, ligne 58240 |
-| `ontario.ei-premium-amount` | Cotisations à l'assurance-emploi | ON428, ligne 58300 |
-| `ontario.credit-amounts` | Total des montants des crédits non remboursables de l'Ontario | ON428, ligne 58800 |
-| `ontario.non-refundable-credits` | Crédits d'impôt non remboursables de l'Ontario | ON428, ligne 58840 (puis 61500) |
-| `ontario.basic-tax` | Impôt de l'Ontario après les crédits non remboursables | ON428, partie C, ligne 53 |
-| `ontario.surtax` | Surtaxe de l'Ontario | ON428, partie C, lignes 66 à 68 |
-| `ontario.tax-before-reduction` | Impôt de l'Ontario avant la réduction | ON428, partie C, ligne 73 |
-| `ontario.tax-reduction` | Réduction de l'impôt de l'Ontario | ON428, partie C, ligne 80 |
-| `ontario.tax-after-reduction` | Impôt de l'Ontario après la réduction | ON428, partie C, ligne 84 |
-| `ontario.lift.maximum` | Crédit maximal admissible du CIPFR | ON428-A, ligne 5 |
-| `ontario.lift.adjusted-net-income` | Revenu net rajusté du CIPFR | ON428-A, ligne 13 |
-| `ontario.lift.reduction` | Réduction du CIPFR selon le revenu | ON428-A, partie A, ligne 19 |
-| `ontario.lift.credit` | Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR) | ON428-A, partie A, ligne 20 (puis ON428, ligne 62140) |
-| `ontario.tax-after-lift` | Impôt de l'Ontario après le CIPFR | ON428, partie C, ligne 88 |
-| `ontario.health-premium` | Contribution-santé de l'Ontario | ON428, partie C, ligne 89 |
-| `ontario.tax` | Impôt de l'Ontario | ON428, partie C, ligne 90 (puis T1, ligne 42800) |
-| `total.contributions` | Cotisations retenues sur le salaire | aucun : somme propre au simulateur |
-| `total.income-tax` | Impôts sur le revenu | T1, ligne 43500 |
-| `total.taxes-and-contributions` | Impôts et cotisations | aucun : somme propre au simulateur |
+| Identifiant | Libellé | Formulaire (Ottawa) | Formulaire (Gatineau) |
+|---|---|---|---|
+| `cpp.contributory-earnings` | Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 7 | sans objet |
+| `cpp.second-contributory-earnings` | Gains soumis aux deuxièmes cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 4 | sans objet |
+| `cpp.base` | Cotisation de base au RPC | annexe 8, partie 3, ligne 11 | sans objet |
+| `cpp.first-enhancement` | Première cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 12 | sans objet |
+| `cpp.second-enhancement` | Deuxième cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 22 | sans objet |
+| `qpp.contributory-earnings` | Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 7 |
+| `qpp.second-contributory-earnings` | Gains soumis aux deuxièmes cotisations supplémentaires au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 4 |
+| `qpp.base` | Cotisation de base au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 11 |
+| `qpp.first-enhancement` | Première cotisation supplémentaire au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 12 |
+| `qpp.second-enhancement` | Deuxième cotisation supplémentaire au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 22 |
+| `ei.insurable-earnings` | Rémunération assurable | T1, ligne 31200 (case 24 du T4) | T1, ligne 31200 (case 24 du T4) |
+| `ei.premium` | Cotisation de l'employé à l'assurance-emploi | T1, ligne 31200 (case 18 du T4) | T1, ligne 31200 (case 18 du T4), au taux du Québec |
+| `qpip.insurable-earnings` | Gains assurables du RQAP | sans objet | T1, ligne 31205 (case 56 du T4) |
+| `qpip.premium` | Cotisation de l'employé au RQAP | sans objet | T1, ligne 31205 (case 55 du T4 ; TP-1, ligne 97) |
+| `federal.employment-income` | Revenus d'emploi | T1, ligne 10100 | T1, ligne 10100 |
+| `federal.cpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RPC | T1, ligne 22215 | sans objet |
+| `federal.qpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RRQ | sans objet | annexe 8 du Québec, partie 2b, ligne 47 (puis T1, ligne 22215) |
+| `federal.net-income` | Revenu net | T1, ligne 23600 | T1, ligne 23600 |
+| `federal.taxable-income` | Revenu imposable | T1, ligne 26000 | T1, ligne 26000 |
+| `federal.tax-on-taxable-income` | Impôt fédéral sur le revenu imposable | T1, étape 5, partie A, ligne 76 (puis 40400) | T1, étape 5, partie A, ligne 77 (puis 40400) |
+| `federal.basic-personal-amount` | Montant personnel de base | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) |
+| `federal.cpp-base-amount` | Cotisations de base au RPC pour les revenus d'emploi | T1, ligne 30800 | sans objet |
+| `federal.qpp-base-amount` | Cotisations de base au RRQ pour les revenus d'emploi | sans objet | annexe 8 du Québec, partie 2b, ligne 35 (puis T1, ligne 30800) |
+| `federal.ei-premium-amount` | Cotisations à l'assurance-emploi | T1, ligne 31200 | T1, ligne 31200 |
+| `federal.qpip-premium-amount` | Cotisations au régime provincial d'assurance parentale (RPAP) | sans objet | T1, ligne 31205 |
+| `federal.canada-employment-amount` | Montant canadien pour emploi | T1, ligne 31260 | T1, ligne 31260 |
+| `federal.credit-amounts` | Total des montants des crédits non remboursables | T1, ligne 33500 | T1, ligne 33500 |
+| `federal.non-refundable-credits` | Crédits d'impôt non remboursables fédéraux | T1, ligne 33800 (puis 35000) | T1, ligne 33800 (puis 35000) |
+| `federal.basic-tax` | Impôt fédéral de base | T1, ligne 42900 | T1, ligne 42900 |
+| `federal.net-tax` | Impôt fédéral net | T1, ligne 42000 | T1, ligne 42000 |
+| `federal.quebec-abatement` | Abattement du Québec remboursable | sans objet | T1, ligne 44000 |
+| `ontario.tax-on-taxable-income` | Impôt de l'Ontario sur le revenu imposable | ON428, partie A, ligne 8 | sans objet |
+| `ontario.basic-personal-amount` | Montant personnel de base de l'Ontario | ON428, ligne 58040 | sans objet |
+| `ontario.cpp-base-amount` | Cotisations de base au RPC | ON428, ligne 58240 | sans objet |
+| `ontario.ei-premium-amount` | Cotisations à l'assurance-emploi | ON428, ligne 58300 | sans objet |
+| `ontario.credit-amounts` | Total des montants des crédits non remboursables de l'Ontario | ON428, ligne 58800 | sans objet |
+| `ontario.non-refundable-credits` | Crédits d'impôt non remboursables de l'Ontario | ON428, ligne 58840 (puis 61500) | sans objet |
+| `ontario.basic-tax` | Impôt de l'Ontario après les crédits non remboursables | ON428, partie C, ligne 53 | sans objet |
+| `ontario.surtax` | Surtaxe de l'Ontario | ON428, partie C, lignes 66 à 68 | sans objet |
+| `ontario.tax-before-reduction` | Impôt de l'Ontario avant la réduction | ON428, partie C, ligne 73 | sans objet |
+| `ontario.tax-reduction` | Réduction de l'impôt de l'Ontario | ON428, partie C, ligne 80 | sans objet |
+| `ontario.tax-after-reduction` | Impôt de l'Ontario après la réduction | ON428, partie C, ligne 84 | sans objet |
+| `ontario.lift.maximum` | Crédit maximal admissible du CIPFR | ON428-A, ligne 5 | sans objet |
+| `ontario.lift.adjusted-net-income` | Revenu net rajusté du CIPFR | ON428-A, ligne 13 | sans objet |
+| `ontario.lift.reduction` | Réduction du CIPFR selon le revenu | ON428-A, partie A, ligne 19 | sans objet |
+| `ontario.lift.credit` | Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR) | ON428-A, partie A, ligne 20 (puis ON428, ligne 62140) | sans objet |
+| `ontario.tax-after-lift` | Impôt de l'Ontario après le CIPFR | ON428, partie C, ligne 88 | sans objet |
+| `ontario.health-premium` | Contribution-santé de l'Ontario | ON428, partie C, ligne 89 | sans objet |
+| `ontario.tax` | Impôt de l'Ontario | ON428, partie C, ligne 90 (puis T1, ligne 42800) | sans objet |
+| `quebec.employment-income` | Revenus d'emploi du Québec | sans objet | TP-1, ligne 101 (case A du relevé 1) |
+| `quebec.worker-deduction` | Déduction pour travailleur | sans objet | grille de calcul 201, ligne 9 (puis TP-1, ligne 201) |
+| `quebec.qpp-deduction` | Déduction pour cotisation au RRQ | sans objet | annexe U, partie B, ligne 23 (puis TP-1, ligne 248) |
+| `quebec.net-income` | Revenu net du Québec | sans objet | TP-1, ligne 275 |
+| `quebec.taxable-income` | Revenu imposable du Québec | sans objet | TP-1, ligne 299 |
+| `quebec.tax-on-taxable-income` | Impôt du Québec sur le revenu imposable | sans objet | grille de calcul 401, ligne 8 (puis TP-1, ligne 401) |
+| `quebec.basic-personal-amount` | Montant personnel de base du Québec | sans objet | TP-1, ligne 350 |
+| `quebec.living-alone-reduction` | Réduction du montant pour personne vivant seule selon le revenu familial | sans objet | annexe B, partie B, ligne 31 |
+| `quebec.living-alone-amount` | Montant pour personne vivant seule | sans objet | annexe B, partie B, ligne 32 (puis TP-1, ligne 361) |
+| `quebec.credit-amounts` | Total des montants des crédits non remboursables du Québec | sans objet | TP-1, ligne 377 |
+| `quebec.non-refundable-credits` | Crédits d'impôt non remboursables du Québec | sans objet | TP-1, ligne 377.1 (puis 399) |
+| `quebec.tax-after-credits` | Impôt du Québec après les crédits non remboursables | sans objet | TP-1, ligne 413 (puis 430 et 432) |
+| `quebec.health-services-fund` | Cotisation au Fonds des services de santé | sans objet | TP-1, ligne 446 |
+| `quebec.drug-insurance-premium` | Cotisation au régime d'assurance médicaments du Québec | sans objet | TP-1, ligne 447 |
+| `quebec.tax` | Impôt et cotisations du Québec | sans objet | TP-1, ligne 450 |
+| `total.contributions` | Cotisations retenues sur le salaire | aucun : somme propre au simulateur | aucun : somme propre au simulateur (RRQ, AE et RQAP) |
+| `total.income-tax` | Impôts sur le revenu | T1, ligne 43500 | aucun : T1, ligne 43500 moins ligne 44000, plus TP-1, ligne 450 |
+| `total.taxes-and-contributions` | Impôts et cotisations | aucun : somme propre au simulateur | aucun : somme propre au simulateur |
 
 ## Vérification par les tests
 

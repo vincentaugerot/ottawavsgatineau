@@ -520,7 +520,7 @@ HardSlice à l'épreuve : rien de nouveau (documents et un test). Noter si les c
 
 ### 1.10 Cas de référence 2026 : personne seule côté Gatineau
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : la même chose que 1.9, pour un résident de Gatineau qui travaille à Gatineau pour un employeur du Québec et vit seul. Mêmes cinq revenus. Le côté fédéral suit les règles d'un résident du Québec (abattement, AE au taux du Québec, crédits liés au RRQ et au RQAP).
 
@@ -533,6 +533,34 @@ Travail :
 Critères d'acceptation : ceux de 1.9, pour ces cinq cas.
 
 HardSlice à l'épreuve : comme 1.9.
+
+#### Résultat
+
+- **Cinq cas** (`data/reference-cases/2026/gatineau-single-<revenu>.json`, statut `captured`, 42 lignes chacun) et **cinq feuilles** (`docs/reference-cases/2026/gatineau-single-<revenu>.md`), au format de 1.9 : le foyer, les formulaires et leurs captures, les règles d'arrondi des deux autorités, les hypothèses, puis un tableau par partie (cotisations, impôt fédéral, impôt du Québec, total). Le salarié travaille à Gatineau pour un employeur du Québec (`workplace` à `gatineau`).
+
+| Revenu brut | Impôt fédéral net (42000) | Abattement (44000) | Impôt du Québec (450) | RRQ, AE et RQAP | Impôts et cotisations |
+|---|---|---|---|---|---|
+| 30 000 $ | 1 380,19 $ | 227,73 $ | 1 002,54 $ | 2 188,50 $ | 4 343,50 $ |
+| 55 000 $ | 4 599,14 $ | 758,86 $ | 4 732,14 $ | 4 196,00 $ | 12 768,42 $ |
+| 85 000 $ | 10 172,42 $ | 1 678,45 $ | 10 289,84 $ | 6 156,50 $ | 24 940,31 $ |
+| 125 000 $ | 18 737,12 $ | 3 091,62 $ | 18 576,99 $ | 6 233,90 $ | 40 456,39 $ |
+| 250 000 $ | 53 458,99 $ | 8 820,73 $ | 50 592,61 $ | 6 233,90 $ | 101 464,77 $ |
+
+- Ce que les cas exercent : le montant pour personne vivant seule entier à 30 000 $ (2 172 $) et réduit à 55 000 $ (282 $), nul au-delà ; la déduction pour travailleur à son maximum dans les cinq cas (1 450 $, atteint dès 24 166,67 $ de revenu) ; le second supplément du RRQ dès 85 000 $ ; le plafond du RQAP (103 000 $) à 125 000 $ et 250 000 $ ; les quatre colonnes de la grille 401 (A à 30 000 $ et 55 000 $, B, C et D ensuite) ; la réduction du montant personnel de base fédéral à 250 000 $ (15 031,43 $, comme à Ottawa) ; l'arrondi de la moitié vers le haut (impôt du Québec à 250 000 $, 29 658,335 $ arrondi à 29 658,34 $).
+- **Identifiants de ligne** : 26 de plus dans la table du README (67 en tout), qui a maintenant une colonne de formulaire par côté : `qpp.*` (cinq, comme `cpp.*`), `qpip.insurable-earnings`, `qpip.premium`, `federal.qpp-enhanced-deduction` (22215), `federal.qpp-base-amount` (30800), `federal.qpip-premium-amount` (31205), `federal.quebec-abatement` (44000) et quinze `quebec.*`, de `quebec.employment-income` (ligne 101) à `quebec.tax` (ligne 450), dont `quebec.health-services-fund` (446) et `quebec.drug-insurance-premium` (447), nuls ici. Les cas reprennent `ei.*`, `federal.*` (même ligne de la T1) et `total.*` ; `total.income-tax` y est l'impôt fédéral net moins l'abattement, plus la ligne 450 de la TP-1, sans formulaire.
+- **Formulaires** (2025, les plus récents ; sept sources ajoutées au registre, autorité A, aucune valeur citée) : `cra-t1-quebec-2025` (T1 5005-R) et `cra-t1-annexe-8-quebec-2025` (5005-S8), capturés par l'outil ; `revenu-quebec-tp1-2025`, `-annexe-b-2025`, `-annexe-u-2025`, `-grilles-2025` et `-guide-2025` (TP-1.D, TP-1.D.B, TP-1.D.U, TP-1.D.GR, TP-1.G), que Revenu Québec refuse à l'outil (HTTP 403, depuis le VPS comme depuis le Mac du mainteneur) : le mainteneur les a téléchargés dans son navigateur et enregistrés avec la nouvelle option `--file` de `tools/capture` (version 0.2.0, `acquisition` à `manual-download` dans `meta.json`), décision ajoutée en complément daté de D4 dans `docs/architecture.md`. La feuille de travail fédérale (5000-D1) de 1.9 sert aussi. La copie de web.archive.org a été écartée : elle contourne le blocage et n'a pas les formulaires de 2025.
+- **Règle d'arrondi de Revenu Québec**, écrite dans le README et les feuilles : des montants en dollars et en cents ; le guide de 2025 n'écrit aucune règle d'arrondi, et les cas appliquent celle de l'ARC (produit au cent, la moitié vers le haut), une lecture ; l'impôt par colonne comme la grille 401, dont les constantes de 2025 sont l'impôt exact des tranches inférieures (celles de 2026 : 7 608,30 $, 17 931,95 $, 23 587,55 $).
+- **Points d'interprétation notés dans les feuilles**, aucun n'empêche le calcul : les numéros de ligne de 2025 supposés inchangés ; les retenues exactes (annexe 8 du Québec, partie 2b, ligne 16 nulle dans les cinq cas) ; les pourcentages que les formulaires dérivent des taux du RRQ (84,375 % et 0,156250 en 2025) dérivés de ceux de 2026 (84,1270 % et 0,158730, sur 5,3 % et 6,3 %), sans effet au cent ; le traitement fiscal du RRQ (interprétation 3 de `data/`) ; le crédit d'impôt compensatoire (34990) nul, la ligne 33800 restant sous l'impôt de la première tranche ; le seuil d'exclusion de l'annexe B (64 699 $ en 2025) sans valeur de 2026, sans effet ; aucune cotisation au FSS sur un revenu d'emploi (bulletin 2025-8, tâche 1.8).
+- **Décision du mainteneur** (2026-11-24) : le salarié a l'assurance médicaments de base du régime collectif de son employeur toute l'année (numéro 14 à la case 449 de la TP-1), donc aucune cotisation à la ligne 447. La description du foyer le dit.
+- **Test** : `The_five_single_persons_of_Gatineau_of_2026_have_their_case` dans `ReferenceCasesTests`, et `Every_reference_case_has_the_shape_of_the_README` vérifie les dix cas ; aucun changement de `ReferenceCases`, qui acceptait déjà `gatineau`.
+- `bash scripts/check.sh` : code 0 (323 unitaires, 91 d'architecture, 24 d'intégration). `pnpm --dir tools/capture test` : 34 tests, dont 8 pour `--file`.
+- HardSlice : aucune entrée au journal des frictions. Le blocage venait du site de Revenu Québec et de l'outil de capture, pas de HardSlice.
+
+#### Ce qui change les tâches suivantes
+
+- Tâche 1.11 : les relevés du calculateur du revenu disponible du ministère des Finances du Québec vont dans `oracles` des cinq cas de Gatineau. Ce calculateur inclut des crédits remboursables (solidarité, prime au travail) absents des cas : comparer ligne à ligne, et expliquer chaque écart. Si le site du ministère refuse aussi l'outil, le mainteneur peut enregistrer une page HTML, mais `--file` n'accepte que des PDF : imprimer la page en PDF dans le navigateur, ou étendre l'option.
+- Tâches 1.12 à 1.14 : un résident du Québec suit `qpp.federalTaxTreatment`, `qpip.federalTaxTreatment` et `ei.quebecEmployeeRate` au fédéral, puis l'abattement de 16,5 % sur la ligne 42900 ; l'impôt du Québec ne donne aucun crédit pour le RRQ, le RQAP ni l'AE, et retire de son revenu la déduction pour travailleur et les deux suppléments du RRQ. Les lignes nulles (`quebec.health-services-fund`, `quebec.drug-insurance-premium`) sont des étapes de la trace à part entière : la prime d'assurance médicaments deviendra un choix du profil (régime collectif ou non) quand une tâche l'ajoutera, avec le barème de l'annexe K de 2026.
+- Toute source que Revenu Québec seul publie passe par un téléchargement du mainteneur et `tools/capture --file`. Quand Revenu Québec et l'ARC publieront les formulaires de 2026, les recapturer, ajouter leurs sources, pointer `forms` des cas vers eux et relire les numéros de ligne, les pourcentages dérivés et la ligne 34990.
 
 ### 1.11 Relever les oracles officiels des dix cas
 

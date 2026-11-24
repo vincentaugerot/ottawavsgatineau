@@ -41,9 +41,27 @@ public sealed class ReferenceCasesTests : IDisposable
     }
 
     [Fact]
+    public void The_five_single_persons_of_Gatineau_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/gatineau-single-125000.json",
+            "data/reference-cases/2026/gatineau-single-250000.json",
+            "data/reference-cases/2026/gatineau-single-30000.json",
+            "data/reference-cases/2026/gatineau-single-55000.json",
+            "data/reference-cases/2026/gatineau-single-85000.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
     public void The_line_identifiers_of_the_README_are_listed_once_each()
     {
         LineIds.ShouldContain("cpp.base");
+        LineIds.ShouldContain("qpp.base");
+        LineIds.ShouldContain("quebec.tax");
+        LineIds.ShouldContain("federal.quebec-abatement");
         LineIds.ShouldContain("total.taxes-and-contributions");
         LineIds.ShouldBeUnique();
     }

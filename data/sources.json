@@ -161,6 +161,69 @@
       "authority": "A",
       "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario sur le revenu des particuliers pour le compte de la province ; la version de 2025, la plus récente publiée, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
       "language": "fr"
+    },
+    {
+      "id": "cra-t1-quebec-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Déclaration de revenus et de prestations T1 2025 (5005-R), pour les résidents du Québec",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu des particuliers et l’abattement du Québec ; la version de 2025, la plus récente publiée, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-8-quebec-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe 8, Cotisations au Régime de rentes du Québec, T1-2025 (5005-S8)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu des particuliers et le traitement fédéral des cotisations au Régime de rentes du Québec ; la version de 2025, la plus récente publiée, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-2025",
+      "publisher": "Revenu Québec",
+      "title": "Déclaration de revenus 2025 (TP-1.D)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers ; la version de 2025, la plus récente publiée, téléchargée par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-b-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe B, Allègements fiscaux, 2025 (TP-1.D.B)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.B%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers ; la version de 2025, la plus récente publiée, téléchargée par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-u-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe U, Cotisation et déduction relatives au Régime de rentes du Québec (RRQ), 2025 (TP-1.D.U)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.U%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers et les cotisations au Régime de rentes du Québec ; la version de 2025, la plus récente publiée, téléchargée par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-grilles-2025",
+      "publisher": "Revenu Québec",
+      "title": "Grilles de calcul 2025 (TP-1.D.GR)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.GR%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Grilles de calcul de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers ; la version de 2025, la plus récente publiée, téléchargée par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-guide-2025",
+      "publisher": "Revenu Québec",
+      "title": "Guide de la déclaration de revenus 2025 (TP-1.G)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.G%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Guide de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers ; la version de 2025, la plus récente publiée, téléchargée par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
     }
   ]
 }

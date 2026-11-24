@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-t1-quebec-2025",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-25f.pdf",
+  "capturedAt": "2026-11-24T12:28:13.470Z",
+  "httpStatus": 200,
+  "title": "Déclaration de revenus et de prestations",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": 8,
+  "fileSha256": "3af500f0f333d92153d98f3e5f7783eec8d867edec848f7e650bbd7e39c24040",
+  "textSha256": "51791d1c4e09cef072294449412d882b24b8b5582c0a288f7ff211dbd6906939",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
