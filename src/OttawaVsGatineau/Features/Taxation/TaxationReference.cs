@@ -14,12 +14,16 @@ public sealed class TaxationReference
 
     private readonly IReadOnlyDictionary<int, FederalIncomeTaxParameters> _federalIncomeTax;
 
+    private readonly IReadOnlyDictionary<int, OntarioIncomeTaxParameters> _ontarioIncomeTax;
+
     private TaxationReference(
         IReadOnlyDictionary<int, FederalPayrollParameters> federalPayroll,
-        IReadOnlyDictionary<int, FederalIncomeTaxParameters> federalIncomeTax)
+        IReadOnlyDictionary<int, FederalIncomeTaxParameters> federalIncomeTax,
+        IReadOnlyDictionary<int, OntarioIncomeTaxParameters> ontarioIncomeTax)
     {
         _federalPayroll = federalPayroll;
         _federalIncomeTax = federalIncomeTax;
+        _ontarioIncomeTax = ontarioIncomeTax;
     }
 
     // The years whose federal payroll file exists, ascending.
@@ -27,6 +31,9 @@ public sealed class TaxationReference
 
     // The years whose federal income tax file exists, ascending.
     public IReadOnlyList<int> FederalIncomeTaxYears => [.. _federalIncomeTax.Keys.Order()];
+
+    // The years whose Ontario income tax file exists, ascending.
+    public IReadOnlyList<int> OntarioIncomeTaxYears => [.. _ontarioIncomeTax.Keys.Order()];
 
     // The payroll parameters of an employee outside Quebec, from data/<year>/federal/payroll.json.
     public FederalPayrollParameters FederalPayroll(int year) =>
@@ -38,6 +45,11 @@ public sealed class TaxationReference
         _federalIncomeTax.GetValueOrDefault(year)
         ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Federal, IncomeTaxReference.Subject)}: no such reference file.");
 
+    // The Ontario income tax parameters, from data/<year>/ontario/income-tax.json.
+    public OntarioIncomeTaxParameters OntarioIncomeTax(int year) =>
+        _ontarioIncomeTax.GetValueOrDefault(year)
+        ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Ontario, IncomeTaxReference.Subject)}: no such reference file.");
+
     public static TaxationReference From(ReferenceCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
@@ -45,8 +57,11 @@ public sealed class TaxationReference
         var errors = new List<string>();
         var federalPayroll = Translate(catalog, Jurisdiction.Federal, PayrollReference.Subject, PayrollReference.Federal, errors);
         var federalIncomeTax = Translate(catalog, Jurisdiction.Federal, IncomeTaxReference.Subject, IncomeTaxReference.Federal, errors);
+        var ontarioIncomeTax = Translate(catalog, Jurisdiction.Ontario, IncomeTaxReference.Subject, IncomeTaxReference.Ontario, errors);
 
-        return errors.Count == 0 ? new TaxationReference(federalPayroll, federalIncomeTax) : throw new ReferenceDataException(errors);
+        return errors.Count == 0
+            ? new TaxationReference(federalPayroll, federalIncomeTax, ontarioIncomeTax)
+            : throw new ReferenceDataException(errors);
     }
 
     // The parameters of each year that has the file, its errors added to those of the other files.

@@ -35,6 +35,33 @@ internal static class TaxationSamples
 
     public static FederalIncomeTaxParameters FederalIncomeTax() => new(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m));
 
+    // Ontario brackets of 5 % up to 50 000 $, then 10 %.
+    public static BracketSchedule OntarioBrackets() => new(
+    [
+        new TaxBracket(Dollars(50000m), new Rate(0.05m)),
+        new TaxBracket(null, new Rate(0.10m)),
+    ]);
+
+    // 20 % of the tax above 5 000 $, plus 36 % of the tax above 7 000 $.
+    public static OntarioSurtax Surtax() => new([new SurtaxTier(Dollars(5000m), new Rate(0.20m)), new SurtaxTier(Dollars(7000m), new Rate(0.36m))]);
+
+    // Nothing up to 20 000 $, then 6 % up to 300 $, 300 $ plus 6 % above 36 000 $ up to 450 $, 450 $ plus 25 % above 48 000 $ up to 600 $.
+    public static OntarioHealthPremium HealthPremium() => new(
+    [
+        new HealthPremiumTier(Dollars(20000m), Money.Zero, new Rate(0.06m), Dollars(300m)),
+        new HealthPremiumTier(Dollars(36000m), Dollars(300m), new Rate(0.06m), Dollars(450m)),
+        new HealthPremiumTier(Dollars(48000m), Dollars(450m), new Rate(0.25m), Dollars(600m)),
+    ]);
+
+    // 300 $ multiplied by 2: 600 $.
+    public static OntarioTaxReduction TaxReduction() => new(Dollars(300m), 2m);
+
+    // 800 $ at most, 5 % of the employment income, reduced by 5 % of the adjusted net income above 30 000 $.
+    public static LowIncomeTaxCredit LowIncomeTaxCredit() => new(Dollars(800m), new Rate(0.05m), new Rate(0.05m), Dollars(30000m), Dollars(60000m));
+
+    public static OntarioIncomeTaxParameters OntarioIncomeTax() =>
+        new(2026, OntarioBrackets(), new Rate(0.05m), Dollars(12000m), Surtax(), HealthPremium(), TaxReduction(), LowIncomeTaxCredit());
+
     public static ComputationStep Step(string lineId, decimal amount) =>
         new(lineId, $"Libellé de {lineId}", "t1", "ligne 1", Dollars(amount));
 }

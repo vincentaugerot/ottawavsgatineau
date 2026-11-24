@@ -4,13 +4,15 @@ using OttawaVsGatineau.Tests.Features.Sources;
 
 namespace OttawaVsGatineau.Tests.Features.Taxation;
 
-// The federal files of Taxation written by the tests in the format of data/README.md, every value cited, with the values of 2026:
-// one value left out or changed by its path without "$.", such as "cpp.taxTreatment.creditRate" or "brackets[1].upTo".
+// The files of Taxation written by the tests in the format of data/README.md, every value cited, with the values of 2026: one value
+// left out or changed by its path without "$.", such as "cpp.taxTreatment.creditRate" or "brackets[1].upTo".
 internal static class TaxationFiles
 {
     public const string PayrollFile = "data/2026/federal/payroll.json";
 
     public const string IncomeTaxFile = "data/2026/federal/income-tax.json";
+
+    public const string OntarioIncomeTaxFile = "data/2026/ontario/income-tax.json";
 
     public static readonly IReadOnlyDictionary<string, decimal> PayrollValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
     {
@@ -42,15 +44,50 @@ internal static class TaxationFiles
         ["canadaEmploymentAmount"] = 1501m,
     };
 
+    public static readonly IReadOnlyDictionary<string, decimal> OntarioIncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["brackets[0].upTo"] = 53891m,
+        ["brackets[0].rate"] = 0.0505m,
+        ["brackets[1].upTo"] = 107785m,
+        ["brackets[1].rate"] = 0.0915m,
+        ["brackets[2].rate"] = 0.1116m,
+        ["nonRefundableCreditRate"] = 0.0505m,
+        ["basicPersonalAmount"] = 12989m,
+        ["surtax[0].threshold"] = 5818m,
+        ["surtax[0].rate"] = 0.20m,
+        ["surtax[1].threshold"] = 7446m,
+        ["surtax[1].rate"] = 0.36m,
+        ["healthPremium[0].threshold"] = 20000m,
+        ["healthPremium[0].rate"] = 0.06m,
+        ["healthPremium[0].maximum"] = 300m,
+        ["healthPremium[1].threshold"] = 36000m,
+        ["healthPremium[1].base"] = 300m,
+        ["healthPremium[1].rate"] = 0.06m,
+        ["healthPremium[1].maximum"] = 450m,
+        ["taxReduction.basicAmount"] = 300m,
+        ["taxReduction.multiplier"] = 2m,
+        ["lowIncomeTaxCredit.maximum"] = 875m,
+        ["lowIncomeTaxCredit.employmentIncomeRate"] = 0.0505m,
+        ["lowIncomeTaxCredit.reductionRate"] = 0.05m,
+        ["lowIncomeTaxCredit.individualThreshold"] = 32500m,
+        ["lowIncomeTaxCredit.familyThreshold"] = 65000m,
+    };
+
     public static string Payroll(string? without = null, (string Path, decimal Value)? changed = null) =>
         File("payroll", Values(PayrollValues, without, changed));
 
     public static string IncomeTax(string? without = null, (string Path, decimal Value)? changed = null) =>
         File("income-tax", Values(IncomeTaxValues, without, changed));
 
+    public static string OntarioIncomeTax(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("income-tax", Values(OntarioIncomeTaxValues, without, changed), "ontario");
+
     // The income tax file without every value whose path the predicate selects, such as every bracket.
     public static string IncomeTaxWithout(Func<string, bool> removed) =>
         File("income-tax", IncomeTaxValues.Where(value => !removed(value.Key)).ToDictionary(StringComparer.Ordinal));
+
+    public static string OntarioIncomeTaxWithout(Func<string, bool> removed) =>
+        File("income-tax", OntarioIncomeTaxValues.Where(value => !removed(value.Key)).ToDictionary(StringComparer.Ordinal), "ontario");
 
     // A catalog of the given files, each at its path.
     public static ReferenceCatalog Catalog(params (string Path, string Content)[] files)
@@ -61,8 +98,8 @@ internal static class TaxationFiles
         return ReferenceCatalog.Load(all);
     }
 
-    public static ReferenceDocument Document(string path, string content, string subject) =>
-        Catalog((path, content)).Document(2026, Jurisdiction.Federal, subject);
+    public static ReferenceDocument Document(string path, string content, string subject, Jurisdiction jurisdiction = Jurisdiction.Federal) =>
+        Catalog((path, content)).Document(2026, jurisdiction, subject);
 
     private static Dictionary<string, decimal> Values(IReadOnlyDictionary<string, decimal> valid, string? without, (string Path, decimal Value)? changed)
     {
@@ -75,7 +112,7 @@ internal static class TaxationFiles
     }
 
     // The document, its values nested by their dotted paths, a path "name[n].field" in the item n of the list "name".
-    private static string File(string subject, Dictionary<string, decimal> values)
+    private static string File(string subject, Dictionary<string, decimal> values, string jurisdiction = "federal")
     {
         var root = new SortedDictionary<string, object>(StringComparer.Ordinal);
         foreach (var (path, value) in values)
@@ -103,7 +140,7 @@ internal static class TaxationFiles
             node[parts[^1]] = value;
         }
 
-        return $$"""{ "year": 2026, "jurisdiction": "federal", "subject": "{{subject}}", {{Members(root)}} }""";
+        return $$"""{ "year": 2026, "jurisdiction": "{{jurisdiction}}", "subject": "{{subject}}", {{Members(root)}} }""";
     }
 
     private static string Members(SortedDictionary<string, object> node) =>

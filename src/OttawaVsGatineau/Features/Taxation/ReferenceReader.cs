@@ -23,6 +23,17 @@ internal sealed class ReferenceReader(ReferenceDocument document)
 
     public Rate? Rate(string path) => Read(path, value => new Rate(value));
 
+    // The number at that path as the file writes it, such as a multiplier; null, with an error, when the file has none there.
+    public decimal? Number(string path)
+    {
+        if (document.FindValue(path) is { } cited)
+            return cited.Value;
+
+        Error(path, "value missing.");
+        _complete = false;
+        return null;
+    }
+
     // The number of items of the list at that path; zero, with an error, when the file has no list there.
     public int Count(string path)
     {

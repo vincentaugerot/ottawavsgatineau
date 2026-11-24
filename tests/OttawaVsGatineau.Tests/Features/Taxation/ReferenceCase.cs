@@ -6,9 +6,10 @@ using OttawaVsGatineau.Tests.Features.Sources;
 namespace OttawaVsGatineau.Tests.Features.Taxation;
 
 // A reference case of data/reference-cases/2026/ (docs/architecture.md, D5), as the tests of the calculations read it: the employment
-// income of its single adult and its lines whose identifier starts with one of the prefixes, in the order of the file. The expected
-// amounts are read from the case, never written in a test.
-internal sealed partial record ReferenceCase(string Id, Money EmploymentIncome, IReadOnlyList<ReferenceCase.Line> Lines)
+// income of its single adult, its lines whose identifier starts with one of the prefixes, in the order of the file, and the
+// comparisons of its oracle readings. The expected amounts are read from the case, never written in a test.
+internal sealed partial record ReferenceCase(
+    string Id, Money EmploymentIncome, IReadOnlyList<ReferenceCase.Line> Lines, IReadOnlyList<ReferenceCase.OracleLine> OracleLines)
 {
     public static TheoryData<string> Ottawa() =>
         ["ottawa-single-30000", "ottawa-single-55000", "ottawa-single-85000", "ottawa-single-125000", "ottawa-single-250000"];
@@ -27,7 +28,18 @@ internal sealed partial record ReferenceCase(string Id, Money EmploymentIncome, 
             .Where(line => prefixes.Any(prefix => line.Id.StartsWith(prefix, StringComparison.Ordinal)))
             .ToArray();
 
-        return new ReferenceCase(id, new Money(adult.GetProperty("employmentIncome").GetDecimal()), lines);
+        var oracleLines = root.GetProperty("oracles").EnumerateArray()
+            .SelectMany(oracle => oracle.GetProperty("lines").EnumerateArray().Select(line => new OracleLine(
+                oracle.GetProperty("source").GetString()!,
+                line.GetProperty("label").GetString()!,
+                line.GetProperty("amount").GetDecimal(),
+                Strings(line, "add"),
+                Strings(line, "subtract"),
+                line.GetProperty("expected").GetDecimal(),
+                line.TryGetProperty("explanation", out var explanation) ? explanation.GetString() : null)))
+            .ToArray();
+
+        return new ReferenceCase(id, new Money(adult.GetProperty("employmentIncome").GetDecimal()), lines, oracleLines);
     }
 
     // The label of each line identifier, from the table of data/reference-cases/README.md.
@@ -53,8 +65,22 @@ internal sealed partial record ReferenceCase(string Id, Money EmploymentIncome, 
         }
     }
 
+    private static string[] Strings(JsonElement element, string property) =>
+        element.TryGetProperty(property, out var list) ? [.. list.EnumerateArray().Select(item => item.GetString()!)] : [];
+
     [GeneratedRegex(@"^\| `(?<id>[a-z0-9]+(?:[.-][a-z0-9]+)*)` \| (?<label>[^|]+)\|", RegexOptions.Multiline)]
     private static partial Regex LineRow();
 
     public sealed record Line(string Id, decimal Amount, string? Form, string? FormLine);
+
+    // One comparison of an oracle reading (data/reference-cases/README.md, oracles): the amount of the oracle, the lines of the case
+    // it compares to (the sum of Add less that of Subtract), their expected sum, and the explanation of a gap above one dollar.
+    public sealed record OracleLine(
+        string Source, string Label, decimal Amount, IReadOnlyList<string> Add, IReadOnlyList<string> Subtract, decimal Expected, string? Explanation)
+    {
+        // The sum that this comparison covers, read from a trace.
+        public Money In(ComputationTrace trace) =>
+            Add.Aggregate(Money.Zero, (sum, line) => sum + trace.Step(line).Amount)
+            - Subtract.Aggregate(Money.Zero, (sum, line) => sum + trace.Step(line).Amount);
+    }
 }

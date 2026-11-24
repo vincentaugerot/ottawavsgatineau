@@ -1,0 +1,134 @@
+using OttawaVsGatineau.Domain;
+using OttawaVsGatineau.Domain.Taxation;
+using static OttawaVsGatineau.Tests.Domain.Taxation.TaxationSamples;
+
+namespace OttawaVsGatineau.Tests.Domain.Taxation;
+
+public sealed class OntarioIncomeTaxParametersTests
+{
+    [Fact]
+    public void Holds_its_parameters_and_equals_another_with_the_same()
+    {
+        var parameters = OntarioIncomeTax();
+
+        parameters.Year.ShouldBe(2026);
+        parameters.Brackets.ShouldBe(OntarioBrackets());
+        parameters.NonRefundableCreditRate.ShouldBe(new Rate(0.05m));
+        parameters.BasicPersonalAmount.ShouldBe(Dollars(12000m));
+        parameters.Surtax.ShouldBe(Surtax());
+        parameters.HealthPremium.ShouldBe(HealthPremium());
+        parameters.TaxReduction.ShouldBe(TaxReduction());
+        parameters.LowIncomeTaxCredit.ShouldBe(LowIncomeTaxCredit());
+        parameters.ShouldBe(OntarioIncomeTax());
+        parameters.ShouldNotBe(new OntarioIncomeTaxParameters(2026, OntarioBrackets(), new Rate(0.05m), Dollars(12001m), Surtax(), HealthPremium(), TaxReduction(), LowIncomeTaxCredit()));
+    }
+
+    [Theory]
+    [InlineData(1999)]
+    [InlineData(2100)]
+    public void Refuses_a_year_outside_the_century(int year)
+    {
+        Should.Throw<DomainException>(() =>
+            new OntarioIncomeTaxParameters(year, OntarioBrackets(), new Rate(0.05m), Dollars(12000m), Surtax(), HealthPremium(), TaxReduction(), LowIncomeTaxCredit()));
+    }
+
+    [Fact]
+    public void Refuses_a_missing_or_negative_basic_personal_amount()
+    {
+        Should.Throw<DomainException>(() =>
+            new OntarioIncomeTaxParameters(2026, OntarioBrackets(), new Rate(0.05m), Dollars(-1m), Surtax(), HealthPremium(), TaxReduction(), LowIncomeTaxCredit()));
+        Should.Throw<DomainException>(() =>
+            new OntarioIncomeTaxParameters(2026, OntarioBrackets(), new Rate(0.05m), null!, Surtax(), HealthPremium(), TaxReduction(), LowIncomeTaxCredit()));
+    }
+
+    [Fact]
+    public void Refuses_each_missing_parameter()
+    {
+        Should.Throw<DomainException>(() => new OntarioIncomeTaxParameters(2026, null!, new Rate(0.05m), Dollars(12000m), Surtax(), HealthPremium(), TaxReduction(), LowIncomeTaxCredit()));
+        Should.Throw<DomainException>(() => new OntarioIncomeTaxParameters(2026, OntarioBrackets(), null!, Dollars(12000m), Surtax(), HealthPremium(), TaxReduction(), LowIncomeTaxCredit()));
+        Should.Throw<DomainException>(() => new OntarioIncomeTaxParameters(2026, OntarioBrackets(), new Rate(0.05m), Dollars(12000m), null!, HealthPremium(), TaxReduction(), LowIncomeTaxCredit()));
+        Should.Throw<DomainException>(() => new OntarioIncomeTaxParameters(2026, OntarioBrackets(), new Rate(0.05m), Dollars(12000m), Surtax(), null!, TaxReduction(), LowIncomeTaxCredit()));
+        Should.Throw<DomainException>(() => new OntarioIncomeTaxParameters(2026, OntarioBrackets(), new Rate(0.05m), Dollars(12000m), Surtax(), HealthPremium(), null!, LowIncomeTaxCredit()));
+        Should.Throw<DomainException>(() => new OntarioIncomeTaxParameters(2026, OntarioBrackets(), new Rate(0.05m), Dollars(12000m), Surtax(), HealthPremium(), TaxReduction(), null!));
+    }
+
+    [Fact]
+    public void Computes_the_tax_on_the_federal_taxable_income_with_the_health_premium_and_no_credit_left()
+    {
+        // Net income 59 500 $: 2 500 $ + 9 500 $ x 0,10 = 3 450 $, less (12 000 $ + 2 800 $ + 900 $) x 0,05 = 785 $; the credit is
+        // reduced to zero; the premium of the tier above 48 000 $ reaches its maximum.
+        var tax = OntarioIncomeTax().TaxOn(Federal(60000m, 500m, 2800m, 900m));
+
+        tax.TaxOnTaxableIncome.ShouldBe(Dollars(3450m));
+        tax.NonRefundableCredits.ShouldBe(Dollars(785m));
+        tax.BasicTax.ShouldBe(Dollars(2665m));
+        tax.Surtax.ShouldBe(Money.Zero);
+        tax.TaxReduction.ShouldBe(Money.Zero);
+        tax.LowIncomeTaxCreditMaximum.ShouldBe(Dollars(800m));
+        tax.AdjustedNetIncome.ShouldBe(Dollars(59500m));
+        tax.LowIncomeTaxCreditReduction.ShouldBe(Dollars(1475m));
+        tax.LowIncomeTaxCredit.ShouldBe(Money.Zero);
+        tax.HealthPremium.ShouldBe(Dollars(600m));
+        tax.Tax.ShouldBe(Dollars(3265m));
+    }
+
+    [Fact]
+    public void Computes_the_surtax_on_the_basic_tax()
+    {
+        // Net income 149 000 $: 12 400 $ less 805 $ = 11 595 $; (11 595 $ - 5 000 $) x 0,20 + (11 595 $ - 7 000 $) x 0,36 = 2 973,20 $.
+        var tax = OntarioIncomeTax().TaxOn(Federal(150000m, 1000m, 3000m, 1100m));
+
+        tax.BasicTax.ShouldBe(Dollars(11595m));
+        tax.Surtax.ShouldBe(Dollars(2973.20m));
+        tax.TaxBeforeReduction.ShouldBe(Dollars(14568.20m));
+        tax.Tax.ShouldBe(Dollars(15168.20m));
+    }
+
+    [Fact]
+    public void Reduces_a_small_tax_to_zero_and_limits_the_credit_to_the_employment_income()
+    {
+        // Net income 15 000 $: 750 $ less 637 $ = 113 $, all reduced; the credit is 5 % of 15 000 $, 750 $; no health premium.
+        var tax = OntarioIncomeTax().TaxOn(Federal(15000m, 0m, 500m, 240m));
+
+        tax.BasicTax.ShouldBe(Dollars(113m));
+        tax.TaxReduction.ShouldBe(Dollars(113m));
+        tax.TaxAfterReduction.ShouldBe(Money.Zero);
+        tax.LowIncomeTaxCreditMaximum.ShouldBe(Dollars(750m));
+        tax.LowIncomeTaxCredit.ShouldBe(Dollars(750m));
+        tax.HealthPremium.ShouldBe(Money.Zero);
+        tax.Tax.ShouldBe(Money.Zero);
+    }
+
+    [Fact]
+    public void Subtracts_a_credit_partly_reduced_by_the_adjusted_net_income()
+    {
+        // Net income 32 000 $: 1 600 $ less 700 $ = 900 $; the credit, 800 $ less (32 000 $ - 30 000 $) x 0,05 = 700 $, leaves 200 $.
+        var tax = OntarioIncomeTax().TaxOn(Federal(32000m, 0m, 1500m, 500m));
+
+        tax.BasicTax.ShouldBe(Dollars(900m));
+        tax.LowIncomeTaxCreditReduction.ShouldBe(Dollars(100m));
+        tax.LowIncomeTaxCredit.ShouldBe(Dollars(700m));
+        tax.TaxAfterLowIncomeTaxCredit.ShouldBe(Dollars(200m));
+        tax.HealthPremium.ShouldBe(Dollars(300m));
+        tax.Tax.ShouldBe(Dollars(500m));
+    }
+
+    [Fact]
+    public void Refuses_a_missing_federal_income_tax()
+    {
+        Should.Throw<DomainException>(() => OntarioIncomeTax().TaxOn(null!));
+    }
+
+    // A federal income tax whose only amounts that the Ontario tax reads are these: the employment income, the deduction that gives
+    // the net and taxable income, the base CPP contributions and the EI premium.
+    private static FederalIncomeTax Federal(decimal employmentIncome, decimal cppEnhancedDeduction, decimal cppBaseAmount, decimal eiPremium) => new(
+        Dollars(employmentIncome),
+        Dollars(cppEnhancedDeduction),
+        Money.Zero,
+        Dollars(15000m),
+        false,
+        Dollars(cppBaseAmount),
+        Dollars(eiPremium),
+        Money.Min(Dollars(1500m), Dollars(employmentIncome)),
+        Money.Zero);
+}

@@ -6,8 +6,8 @@ using static OttawaVsGatineau.Tests.Features.Taxation.TaxationFiles;
 
 namespace OttawaVsGatineau.Tests.Features.Taxation;
 
-// The translation of data/<year>/federal/income-tax.json into the federal income tax parameters of the domain, on files written by
-// the tests in the format of data/README.md, then on the real file.
+// The translation of data/<year>/federal/income-tax.json and data/<year>/ontario/income-tax.json into the income tax parameters of the
+// domain, on files written by the tests in the format of data/README.md, then on the real files.
 public sealed class IncomeTaxReferenceTests
 {
     private const string File = IncomeTaxFile;
@@ -158,6 +158,152 @@ public sealed class IncomeTaxReferenceTests
             $"{File}: $.canadaEmploymentAmount: value missing.",
         ]);
     }
+
+    [Fact]
+    public void Translates_the_ontario_brackets_credits_surtax_health_premium_tax_reduction_and_low_income_tax_credit()
+    {
+        var parameters = IncomeTaxReference.Ontario(OntarioDocument(OntarioIncomeTax()));
+
+        parameters.ShouldBe(new OntarioIncomeTaxParameters(
+            2026,
+            new BracketSchedule(
+            [
+                new TaxBracket(new Money(53891m), new Rate(0.0505m)),
+                new TaxBracket(new Money(107785m), new Rate(0.0915m)),
+                new TaxBracket(null, new Rate(0.1116m)),
+            ]),
+            new Rate(0.0505m),
+            new Money(12989m),
+            new OntarioSurtax([new SurtaxTier(new Money(5818m), new Rate(0.20m)), new SurtaxTier(new Money(7446m), new Rate(0.36m))]),
+            new OntarioHealthPremium(
+            [
+                new HealthPremiumTier(new Money(20000m), Money.Zero, new Rate(0.06m), new Money(300m)),
+                new HealthPremiumTier(new Money(36000m), new Money(300m), new Rate(0.06m), new Money(450m)),
+            ]),
+            new OntarioTaxReduction(new Money(300m), 2m),
+            new LowIncomeTaxCredit(new Money(875m), new Rate(0.0505m), new Rate(0.05m), new Money(32500m), new Money(65000m))));
+    }
+
+    public static TheoryData<string> OntarioRequiredPaths() =>
+        [.. OntarioIncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal))];
+
+    [Theory]
+    [MemberData(nameof(OntarioRequiredPaths))]
+    public void Fails_on_a_missing_ontario_value_naming_its_file_and_its_path(string name)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Ontario(OntarioDocument(OntarioIncomeTax(without: name))));
+
+        exception.Errors.ShouldBe([$"{OntarioIncomeTaxFile}: $.{name}: value missing."]);
+    }
+
+    [Fact]
+    public void Reads_a_base_of_the_first_tier_of_the_health_premium_when_the_file_has_one()
+    {
+        var parameters = IncomeTaxReference.Ontario(OntarioDocument(OntarioIncomeTax(changed: ("healthPremium[0].base", 10m))));
+
+        parameters.HealthPremium.Tiers[0].Base.ShouldBe(new Money(10m));
+    }
+
+    [Theory]
+    [InlineData("surtax", "$.surtax")]
+    [InlineData("healthPremium", "$.healthPremium")]
+    [InlineData("brackets", "$.brackets")]
+    public void Fails_on_an_ontario_file_without_a_list_naming_it(string list, string path)
+    {
+        var without = OntarioIncomeTaxWithout(name => name.StartsWith($"{list}[", StringComparison.Ordinal));
+
+        Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Ontario(OntarioDocument(without)))
+            .Errors.ShouldBe([$"{OntarioIncomeTaxFile}: {path}: list missing."]);
+    }
+
+    [Theory]
+    [InlineData("surtax[1].threshold", 5818, "$.surtax", "The threshold of the tier 2 of the surtax")]
+    [InlineData("healthPremium[1].threshold", 20000, "$.healthPremium", "The threshold of the tier 2 of the health premium")]
+    [InlineData("healthPremium[1].maximum", 299, "$.healthPremium", "The maximum of the tier of the health premium")]
+    [InlineData("taxReduction.multiplier", 0, "$.taxReduction", "The multiplier of the Ontario tax reduction")]
+    [InlineData("lowIncomeTaxCredit.familyThreshold", 32000, "$.lowIncomeTaxCredit", "The family threshold of the low-income tax credit")]
+    public void Fails_on_a_rule_of_an_ontario_group_naming_the_group(string name, double value, string group, string message)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() =>
+            IncomeTaxReference.Ontario(OntarioDocument(OntarioIncomeTax(changed: (name, (decimal)value)))));
+
+        exception.Errors.Single().ShouldStartWith($"{OntarioIncomeTaxFile}: {group}: {message}");
+    }
+
+    [Fact]
+    public void Gathers_every_error_of_the_ontario_file_at_once()
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Ontario(
+            OntarioDocument(OntarioIncomeTax(without: "basicPersonalAmount", changed: ("surtax[0].rate", 20m)))));
+
+        exception.Errors.Count.ShouldBe(2);
+        exception.Errors[0].ShouldBe($"{OntarioIncomeTaxFile}: $.basicPersonalAmount: value missing.");
+        exception.Errors[1].ShouldStartWith($"{OntarioIncomeTaxFile}: $.surtax[0].rate: The rate 20");
+    }
+
+    [Fact]
+    public void Refuses_a_document_that_is_not_the_ontario_income_tax_file()
+    {
+        Should.Throw<ArgumentException>(() => IncomeTaxReference.Ontario(Document(IncomeTax())))
+            .Message.ShouldContain("not the ontario income tax file");
+        Should.Throw<ArgumentException>(() => IncomeTaxReference.Federal(OntarioDocument(OntarioIncomeTax())))
+            .Message.ShouldContain("not the federal income tax file");
+    }
+
+    [Fact]
+    public void Translates_the_real_ontario_income_tax_file_of_2026()
+    {
+        var parameters = IncomeTaxReference.Ontario(ReferenceCatalog.LoadEmbedded().Document(2026, Jurisdiction.Ontario, IncomeTaxReference.Subject));
+
+        parameters.Year.ShouldBe(2026);
+        parameters.Brackets.Brackets.Select(bracket => (bracket.UpTo?.Amount, bracket.Rate.Fraction)).ShouldBe(
+        [
+            (53891m, 0.0505m),
+            (107785m, 0.0915m),
+            (150000m, 0.1116m),
+            (220000m, 0.1216m),
+            ((decimal?)null, 0.1316m),
+        ]);
+        parameters.NonRefundableCreditRate.ShouldBe(new Rate(0.0505m));
+        parameters.BasicPersonalAmount.ShouldBe(new Money(12989m));
+        parameters.Surtax.Tiers.Select(tier => (tier.Threshold.Amount, tier.Rate.Fraction)).ShouldBe([(5818m, 0.20m), (7446m, 0.36m)]);
+        parameters.HealthPremium.Tiers.Select(tier => (tier.Threshold.Amount, tier.Base.Amount, tier.Rate.Fraction, tier.Maximum.Amount)).ShouldBe(
+        [
+            (20000m, 0m, 0.06m, 300m),
+            (36000m, 300m, 0.06m, 450m),
+            (48000m, 450m, 0.25m, 600m),
+            (72000m, 600m, 0.25m, 750m),
+            (200000m, 750m, 0.25m, 900m),
+        ]);
+        parameters.TaxReduction.ShouldBe(new OntarioTaxReduction(new Money(300m), 2m));
+        parameters.LowIncomeTaxCredit.ShouldBe(new LowIncomeTaxCredit(new Money(875m), new Rate(0.0505m), new Rate(0.05m), new Money(32500m), new Money(65000m)));
+    }
+
+    [Fact]
+    public void Gives_the_ontario_parameters_of_each_year_that_has_the_file_and_names_the_file_of_a_year_without_it()
+    {
+        var reference = TaxationReference.From(Catalog((OntarioIncomeTaxFile, OntarioIncomeTax())));
+
+        reference.OntarioIncomeTaxYears.ShouldBe([2026]);
+        reference.FederalIncomeTaxYears.ShouldBeEmpty();
+        reference.OntarioIncomeTax(2026).ShouldBe(IncomeTaxReference.Ontario(OntarioDocument(OntarioIncomeTax())));
+        Should.Throw<KeyNotFoundException>(() => reference.OntarioIncomeTax(2027)).Message.ShouldContain("data/2027/ontario/income-tax.json");
+    }
+
+    [Fact]
+    public void Fails_on_the_errors_of_the_federal_and_the_ontario_files_at_once()
+    {
+        var catalog = Catalog((File, IncomeTax(without: "canadaEmploymentAmount")), (OntarioIncomeTaxFile, OntarioIncomeTax(without: "basicPersonalAmount")));
+
+        Should.Throw<ReferenceDataException>(() => TaxationReference.From(catalog)).Errors.ShouldBe(
+        [
+            $"{File}: $.canadaEmploymentAmount: value missing.",
+            $"{OntarioIncomeTaxFile}: $.basicPersonalAmount: value missing.",
+        ]);
+    }
+
+    private static ReferenceDocument OntarioDocument(string incomeTax) =>
+        TaxationFiles.Document(OntarioIncomeTaxFile, incomeTax, IncomeTaxReference.Subject, Jurisdiction.Ontario);
 
     private static ReferenceDocument Document(string incomeTax) => TaxationFiles.Document(File, incomeTax, IncomeTaxReference.Subject);
 }

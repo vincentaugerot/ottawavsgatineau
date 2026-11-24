@@ -1,0 +1,82 @@
+namespace OttawaVsGatineau.Domain.Taxation;
+
+// The Ontario income tax parameters of one year (data/<year>/ontario/income-tax.json): the brackets, the rate of the non-refundable
+// credits, the basic personal amount, the surtax, the health premium, the tax reduction and the low-income tax credit (LIFT).
+public sealed record OntarioIncomeTaxParameters
+{
+    public OntarioIncomeTaxParameters(
+        int year,
+        BracketSchedule brackets,
+        Rate nonRefundableCreditRate,
+        Money basicPersonalAmount,
+        OntarioSurtax surtax,
+        OntarioHealthPremium healthPremium,
+        OntarioTaxReduction taxReduction,
+        LowIncomeTaxCredit lowIncomeTaxCredit)
+    {
+        if (year is < 2000 or > 2099)
+            throw new DomainException($"The year {year} of Ontario income tax parameters is not between 2000 and 2099.");
+        if (basicPersonalAmount is null || basicPersonalAmount < Money.Zero)
+            throw new DomainException($"The Ontario basic personal amount of {year}, {basicPersonalAmount}, is missing or negative.");
+
+        Year = year;
+        Brackets = brackets ?? throw new DomainException($"The Ontario income tax parameters of {year} need their brackets.");
+        NonRefundableCreditRate = nonRefundableCreditRate
+            ?? throw new DomainException($"The Ontario income tax parameters of {year} need the rate of the non-refundable credits.");
+        BasicPersonalAmount = basicPersonalAmount;
+        Surtax = surtax ?? throw new DomainException($"The Ontario income tax parameters of {year} need the surtax.");
+        HealthPremium = healthPremium ?? throw new DomainException($"The Ontario income tax parameters of {year} need the health premium.");
+        TaxReduction = taxReduction ?? throw new DomainException($"The Ontario income tax parameters of {year} need the tax reduction.");
+        LowIncomeTaxCredit = lowIncomeTaxCredit
+            ?? throw new DomainException($"The Ontario income tax parameters of {year} need the low-income tax credit.");
+    }
+
+    public int Year { get; }
+
+    public BracketSchedule Brackets { get; }
+
+    public Rate NonRefundableCreditRate { get; }
+
+    public Money BasicPersonalAmount { get; }
+
+    public OntarioSurtax Surtax { get; }
+
+    public OntarioHealthPremium HealthPremium { get; }
+
+    public OntarioTaxReduction TaxReduction { get; }
+
+    public LowIncomeTaxCredit LowIncomeTaxCredit { get; }
+
+    // The Ontario income tax of a person without spouse nor dependant whose federal income tax is this one, as the ON428 of 2025 and
+    // its schedule ON428-A compute it: the tax on the federal taxable income by the brackets (part A); the basic personal amount, the
+    // base CPP contributions (line 30800 of the T1) and the EI premium (31200) make the credit amounts (58800), at the rate of the
+    // credits (58840, then 61500); the basic tax is the tax less the credits, never negative (part C, line 53); the surtax on it
+    // (lines 66 to 68), then the tax reduction on the basic tax plus the surtax (lines 74 to 80); the low-income tax credit, the lesser
+    // of its maximum and its rate of the employment income (line 10100), reduced on the federal net income (23600), the adjusted net
+    // income without any other line, reduces what is left without making it negative (line 86); the health premium on the taxable
+    // income is added last (line 89).
+    public OntarioIncomeTax TaxOn(FederalIncomeTax federal)
+    {
+        if (federal is null)
+            throw new DomainException("The Ontario income tax needs the federal income tax of the same income.");
+
+        var taxableIncome = federal.TaxableIncome;
+        var taxOnTaxableIncome = Brackets.TaxOn(taxableIncome);
+        var nonRefundableCredits = NonRefundableCreditRate.Of(BasicPersonalAmount + federal.CppBaseAmount + federal.EiPremiumAmount);
+        var basicTax = (taxOnTaxableIncome - nonRefundableCredits).AtLeastZero();
+        var surtax = Surtax.On(basicTax);
+
+        return new OntarioIncomeTax(
+            taxOnTaxableIncome,
+            BasicPersonalAmount,
+            federal.CppBaseAmount,
+            federal.EiPremiumAmount,
+            nonRefundableCredits,
+            surtax,
+            TaxReduction.For(basicTax + surtax),
+            LowIncomeTaxCredit.MaximumFor(federal.EmploymentIncome),
+            federal.NetIncome,
+            LowIncomeTaxCredit.ReductionFor(federal.NetIncome),
+            HealthPremium.On(taxableIncome));
+    }
+}
