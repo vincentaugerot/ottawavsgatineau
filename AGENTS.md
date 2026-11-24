@@ -19,6 +19,7 @@ OttawaVsGatineau is an ASP.NET Core API organized in vertical slices around a ri
 | `tests/OttawaVsGatineau.IntegrationTests/` | Tests on a real PostgreSQL (Testcontainers), at the same path as the slice they test. `AppFactory` reads no user secret and starts no hosted service of the application: a test of a hosted service keeps it with `new AppFactory(database).KeepHostedService<TService>()`, and the logs name each one removed. |
 | `tests/OttawaVsGatineau.ArchitectureTests/` | Architecture tests of HS001, HS012 to HS014 and HS016 to HS018, on the compiled assemblies and the test sources. |
 | `docs/rules/` | One sheet per HardSlice rule: what it forbids and how to fix it. |
+| `data/` | Reference data: the registry `sources.json` and the files `<year>/<jurisdiction>/<subject>.json`, embedded in the web project and read by `ReferenceCatalog` at startup; the captures and the reference cases, never embedded. Format in `data/README.md`. |
 | `hardslice.json` | HardSlice configuration: the `slices` style, the `contracts` that classify entities, events, commands, queries and handlers, and the folders allowed in `Shared`. |
 | `.editorconfig` | Severity of the HardSlice analyzer rules. |
 | `Directory.Build.props` | Build settings of every project, including `HardSliceAnalysisMode`, set to `All`: every HardSlice analyzer rule is on. |
@@ -27,7 +28,7 @@ OttawaVsGatineau is an ASP.NET Core API organized in vertical slices around a ri
 
 Modules and slices:
 
-- `Sources`: no slice yet.
+- `Sources`: no slice yet. Public contract: `ReferenceCatalog`, the reference data of `data/`, loaded and validated by `AddSourcesModule`.
 
 ## Golden rules
 

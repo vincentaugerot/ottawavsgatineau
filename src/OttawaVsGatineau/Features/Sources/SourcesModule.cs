@@ -7,8 +7,11 @@ public static class SourcesModule
     public const string Route = "/sources";
 
     // Handlers are registered by their contract only: endpoints reach them through IMediator, never directly.
+    // The reference catalog is read here, while the application registers its services: invalid reference data throw a
+    // ReferenceDataException that lists every error, and the application never starts on them.
     public static IServiceCollection AddSourcesModule(this IServiceCollection services) =>
-        services;
+        services
+            .AddSingleton(ReferenceCatalog.LoadEmbedded());
 
     // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
     public static IEndpointRouteBuilder MapSourcesModule(this IEndpointRouteBuilder endpoints)

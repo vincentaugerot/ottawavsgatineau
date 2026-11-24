@@ -103,3 +103,27 @@ Template for an entry:
 - Workaround tried: none needed.
 - Verdict: rule working as intended, and a small documentation suggestion: name the case of a module without aggregate in the last step of `add-module`.
 - Status: open.
+
+## 2026-11-24: a store loaded at startup that several modules read, placed in the public contract of a module
+
+- Task: roadmap 1.4, `ReferenceCatalog`, which reads the embedded files of `data/`, validates them and serves them to every module (`docs/architecture.md`, D1 and D6). Follows the entry "no place for reference data that several modules read".
+- What happened: two places were open. `Shared/Persistence` hosts "the stores outside the database that several modules use, such as a file or object store", and nothing in HardSlice would have refused the catalog there (HS017 only forbids a dependency on `Features`). The public contract of module `Sources` (`Features/Sources/ReferenceCatalog.cs`, the namespace `OttawaVsGatineau.Features.Sources`) was chosen, as D6 planned: the catalog is not a mere store of bytes, it builds the value objects of `Domain/Sources` (`Source`, `Citation`, `CitedValue`), applies the rules of the confidence grid (every citation names a source of the registry), serves the edition that `GetSources` (1.5) and `CompareHouseholds` (1.17) return, and the other modules reach it through a public contract, as HS012 wants. `Shared/Persistence` keeps the writes. No diagnostic either way: HardSlice says nothing of what a public contract may hold besides the module registration and the types its slices share. Second gap: how to make the application refuse to start on invalid data. A hosted service that validates at start would never run in the integration tests, whose `AppFactory` removes the hosted services of the application, and `AGENTS.md` steers away from `ValidateOnStart` for the settings of a job. The catalog is therefore loaded inside `AddSourcesModule` (`services.AddSingleton(ReferenceCatalog.LoadEmbedded())`): invalid data throw while `Program.cs` registers the services, in production and in every test that starts the application.
+- Workaround tried: none needed.
+- Verdict: documentation gap. The sheet of HS017 or `AGENTS.md` could say that a store which builds the types of one module's domain belongs to that module's public contract, and `Shared/Persistence` only to a store of bytes; and name the documented way to validate at startup a store loaded from files, which also holds under `AppFactory`.
+- Status: open.
+
+## 2026-11-24: embedded resources from a folder outside the web project, which works but which the edit hook does not watch
+
+- Task: roadmap 1.4, embedding `data/**/*.json` (captures and reference cases left out) in the web project, under their path in the repository.
+- What happened: nothing blocked. One `EmbeddedResource` of `src/OttawaVsGatineau/OttawaVsGatineau.csproj`, which the application owns, with `Include="../../data/**/*.json"`, `Exclude` for `data/captures/**` and `data/reference-cases/**` and `LogicalName="data/%(RecursiveDir)%(Filename)%(Extension)"`, needed no protected file. MSBuild writes `%(RecursiveDir)` with the separator of the machine, so the catalog turns a backslash into a slash. A new data file is embedded with no change to the project. One gap: the edit hook builds after the edit of a `.cs` file only, so the edit of a data file, which can stop the application from starting, is checked only by the full check at the end of the turn (the unit tests of the catalog and of the citations).
+- Workaround tried: none needed.
+- Verdict: improvement suggestion. The edit hook could also run the build, or a configured fast test, after the edit of a file that a project embeds (`EmbeddedResource`), or `hardslice.json` could list such paths.
+- Status: open.
+
+## 2026-11-24: no template for a service of a module's public contract
+
+- Task: roadmap 1.4, `ReferenceCatalog`, `ReferenceDocument`, `ReferenceValue`, `ReferenceDataException` and the internal reader `ReferenceDataReader`, in `Features/Sources/`.
+- What happened: the rule of this repository is to build each element with its template, but no template generates a service of a public contract, one that several slices or modules use, and that `AGENTS.md` places in `Features/<Module>/` (the skill `add-slice` speaks of one for "one use case run by two slices"). The catalog and its tests were written by hand, the task asking for it; only `ReferenceEdition` came from a template (`hardslice-value-object`, rewritten whole once more: a list of years and a fingerprint, with `Equals` written by hand for the list, as logged in 1.3). The enumeration `Jurisdiction` was written by hand too, next to the value objects of `Domain/Sources`, as the entry on enumerations says.
+- Workaround tried: none needed. The unit tests live at the path of the code, in `tests/OttawaVsGatineau.Tests/Features/Sources/`, which HS018 accepts as the test folder of the module.
+- Verdict: improvement suggestion. A `hardslice-contract-service --module <Module> --name <Name>` that writes the service in the module namespace, its registration line for `Add<Module>Module` and its unit test file, would close the last gap of "never by hand".
+- Status: open.

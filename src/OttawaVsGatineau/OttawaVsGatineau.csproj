@@ -16,6 +16,16 @@
     <ProjectReference Include="../OttawaVsGatineau.Domain/OttawaVsGatineau.Domain.csproj" />
   </ItemGroup>
 
+  <!-- The reference data (docs/architecture.md, D1; format in data/README.md), embedded under their path in the repository, such
+       as data/2026/federal/income-tax.json, and read by ReferenceCatalog at startup. The captures and the reference cases are
+       proofs and tests, never read by the application. -->
+  <ItemGroup>
+    <EmbeddedResource Include="../../data/**/*.json"
+                      Exclude="../../data/captures/**;../../data/reference-cases/**"
+                      LogicalName="data/%(RecursiveDir)%(Filename)%(Extension)"
+                      Link="data/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="OttawaVsGatineau.Tests" />
     <InternalsVisibleTo Include="OttawaVsGatineau.IntegrationTests" />

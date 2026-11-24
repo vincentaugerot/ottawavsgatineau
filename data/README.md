@@ -1,0 +1,192 @@
+# Données de référence
+
+Les barèmes, taux, seuils et tarifs dont le calcul a besoin, un fichier JSON par année, juridiction et sujet, et le registre des sources qu'ils citent (`docs/architecture.md`, D1, D3 et D4). Le projet web les embarque et `ReferenceCatalog` (module `Sources`) les lit et les valide au démarrage : l'API ne démarre pas sur des données invalides, et le calcul ne lit jamais la base.
+
+## Arborescence
+
+```text
+data/
+  README.md                          ce fichier
+  sources.json                       registre des sources, embarqué
+  <année>/<juridiction>/<sujet>.json  valeurs citées, embarquées (data/2026/federal/income-tax.json)
+  captures/<captureId>/              preuve de chaque citation (tools/capture), jamais embarquée
+  reference-cases/<année>/           cas de référence (D5), jamais embarqués
+```
+
+Le projet web embarque `data/**/*.json` sauf `data/captures/` et `data/reference-cases/`, chacun sous son chemin dans le dépôt (`data/sources.json`). Tout autre fichier JSON de `data/` doit suivre le chemin `data/<année>/<juridiction>/<sujet>.json` :
+
+- `<année>` : l'année d'imposition, quatre chiffres (`2026`) ;
+- `<juridiction>` : `federal`, `ontario`, `quebec`, `ottawa` ou `gatineau` ;
+- `<sujet>` : des mots en minuscules et chiffres séparés par un tiret (`income-tax`, `payroll`, `transit`).
+
+## Registre des sources : `data/sources.json`
+
+Un objet qui n'a qu'un champ, `sources`, la liste des documents cités. Chaque source a exactement ces champs, tous obligatoires, et aucun autre :
+
+| Champ | Contenu |
+|---|---|
+| `id` | identifiant unique, des mots en minuscules et chiffres séparés par un tiret (`cra-taux-imposition-2026`) ; une citation le nomme |
+| `publisher` | l'organisme qui publie le document |
+| `title` | le titre du document, tel qu'il le donne |
+| `url` | l'adresse du document, absolue et en `https` |
+| `authority` | `A`, `B`, `C` ou `D` (D3) : `A` l'organisme qui fixe la valeur, `B` un organisme public qui mesure sans fixer, `C` une source privée reconnue, `D` notre estimation |
+| `authorityJustification` | la phrase qui justifie l'autorité |
+| `language` | la langue du document, code ISO 639-1 en minuscules (`fr`, `en`) |
+
+L'autorité est fixée une fois par source : une valeur d'une autre autorité cite une autre source.
+
+## Fichier de données : `data/<année>/<juridiction>/<sujet>.json`
+
+Un objet qui commence par trois champs d'en-tête, qui répètent le chemin du fichier : `year` (un nombre, `2026`), `jurisdiction` (`"federal"`) et `subject` (`"income-tax"`). Tous ses autres champs sont des valeurs nommées, au moins une :
+
+- un **nom** est en camelCase, des lettres et chiffres qui commencent par une minuscule (`basicPersonalAmount`) ;
+- une **valeur citée** est un objet qui a exactement deux champs : `value`, un nombre, et `citation`, sa citation ;
+- un **groupe** est un objet de valeurs nommées (`"credits": { "basicPersonalAmount": { ... } }`) ;
+- une **liste** est une liste de valeurs citées ou de groupes, par exemple une tranche d'imposition, groupe de valeurs citées.
+
+Chaque feuille est une valeur citée, jamais un nombre nu, un texte, un booléen ou `null`. Une valeur qui n'existe pas s'omet : une tranche sans plafond s'écrit sans plafond, jamais avec un nombre arbitraire ni `null`. Un groupe ou une liste vide est refusé.
+
+Chaque valeur se lit par son chemin JSON : `$.brackets[1].rate` (le taux de la deuxième tranche), `$.credits.basicPersonalAmount.maximum`.
+
+La forme des valeurs d'un sujet (leurs noms, leurs groupes, leurs listes) est fixée par la tâche qui écrit le fichier, et lue par le module qui le traduit en value objects dans son contrat public. Conventions communes :
+
+- un montant s'écrit en dollars, avec ses cents s'il en a (`58523`, `1234.56`) ;
+- un taux s'écrit en fraction (`0.205` pour 20,5 %) ;
+- une tranche d'imposition est un groupe `{ "upTo": ..., "rate": ... }` dont le plancher est le plafond de la tranche précédente (0 pour la première) ; la dernière n'a pas de `upTo`.
+
+## Citation
+
+Chaque valeur citée porte sa citation (D3), avec exactement ces champs :
+
+| Champ | Contenu |
+|---|---|
+| `source` | l'`id` d'une source du registre |
+| `quote` | le texte exact de la source qui donne la valeur, copié du `text.txt` de sa capture (voir [Citations et captures](#citations-et-captures)) |
+| `location` | l'emplacement précis de la citation dans la source (tableau, ligne, page) |
+| `capture` | l'identifiant de la capture, `<aaaa-mm-jj>-<éditeur>-<sujet>`, un dossier de `data/captures/` |
+| `recordedOn` | la date du relevé, `aaaa-mm-jj` (en général celle de la capture) |
+| `interpretation` | `{ "level": 1, "justification": "..." }` : 1 lue telle quelle, 2 dérivée par un calcul simple et écrit, 3 règle interprétée d'un texte ; la justification en une phrase |
+| `verification` | `{ "status": "captured", "by": "agent", "on": "aaaa-mm-jj" }` : statut `captured`, `counter-checked`, `reviewed` ou `disputed` ; `by` `agent` ou `maintainer` ; la date |
+| `validUntil` | facultatif : le dernier jour où vaut un prix courant (loyer affiché, essence), `aaaa-mm-jj` ; absent pour une valeur d'une année d'imposition, qui ne vieillit pas |
+
+Un agent n'écrit jamais que `"status": "captured", "by": "agent"`. `counter-checked`, `reviewed` et `disputed` exigent `maintainer` : c'est le mainteneur qui les pose (D3). Le niveau affiché (Officiel, Estimation, À confirmer) n'est jamais écrit : le domaine le calcule (`Citation.ConfidenceOn`).
+
+## Exemple complet
+
+Le registre, avec la source de la page des taux fédéraux capturée par la tâche 1.2 :
+
+<!-- example: data/sources.json -->
+```json
+{
+  "sources": [
+    {
+      "id": "cra-taux-imposition-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Taux d’imposition et tranches de revenu pour l’année en cours (2026)",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/taux-imposition-tranches-revenu/annee-en-cours.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu et publie les taux et les tranches fédéraux de l’année ; la page précise que le taux est établi par le gouvernement du Canada.",
+      "language": "fr"
+    }
+  ]
+}
+```
+
+Un fichier de données abrégé à deux tranches, la première et la dernière, sans plafond (ce n'est pas un fichier de `data/` : le barème fédéral de 2026 est écrit par la tâche 1.6) :
+
+<!-- example: data/2026/federal/income-tax.json -->
+```json
+{
+  "year": 2026,
+  "jurisdiction": "federal",
+  "subject": "income-tax",
+  "brackets": [
+    {
+      "upTo": {
+        "value": 58523,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "0 $ 58 523 $ 14 %",
+          "location": "Tableau « Taux fédéral : 2026 », première ligne, colonne « jusqu’à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": { "level": 1, "justification": "Plafond de la première tranche lu tel quel dans le tableau." },
+          "verification": { "status": "captured", "by": "agent", "on": "2026-11-24" }
+        }
+      },
+      "rate": {
+        "value": 0.14,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "0 $ 58 523 $ 14 %",
+          "location": "Tableau « Taux fédéral : 2026 », première ligne, colonne « est imposée à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": { "level": 1, "justification": "Taux lu tel quel dans le tableau, écrit en fraction." },
+          "verification": { "status": "captured", "by": "agent", "on": "2026-11-24" }
+        }
+      }
+    },
+    {
+      "rate": {
+        "value": 0.33,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "258 482,01 $ illimité 33 %",
+          "location": "Tableau « Taux fédéral : 2026 », dernière ligne, colonne « est imposée à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": { "level": 1, "justification": "Taux de la dernière tranche, sans plafond (« illimité »), lu tel quel dans le tableau." },
+          "verification": { "status": "captured", "by": "agent", "on": "2026-11-24" }
+        }
+      }
+    }
+  ]
+}
+```
+
+Un test (`ReferenceDataTests`) charge ces deux exemples avec le catalogue et vérifie leurs citations dans leur capture : ils restent valides.
+
+## Validation au démarrage
+
+`ReferenceCatalog` lit chaque fichier embarqué et refuse :
+
+- un JSON invalide, un fichier hors de l'arborescence, un registre absent ;
+- un champ inconnu ou écrit deux fois, à tous les niveaux (registre, source, valeur citée, citation, interprétation, vérification), et un champ obligatoire absent ;
+- un en-tête qui ne répète pas le chemin du fichier, un nom qui n'est pas en camelCase, une feuille qui n'est pas une valeur citée, un groupe ou une liste vide ;
+- une citation dont la source n'est pas dans le registre, une source déclarée deux fois ;
+- une valeur que les value objects du domaine refusent (`Source`, `Citation`, `Interpretation`, `Verification`) : URL qui n'est pas en `https`, identifiant de capture mal formé, statut du mainteneur posé par un agent, fin de validité avant le relevé.
+
+Il rassemble toutes les erreurs de tous les fichiers en une fois, chacune avec son fichier et son chemin JSON, et l'application s'arrête au démarrage sur une `ReferenceDataException` qui les liste :
+
+```text
+The reference data are invalid (2 errors, format in data/README.md):
+  data/2026/federal/income-tax.json: $.brackets[2].rate: citation missing.
+  data/2026/federal/income-tax.json: $.brackets[3].rate.citation.source: unknown source 'cra-indexation-2026': declare it in data/sources.json.
+```
+
+Une règle d'un value object n'est vérifiée qu'une fois l'objet bien formé : une citation dont un champ manque n'affiche pas, en plus, l'erreur de son identifiant de capture. Les règles propres à un sujet (des tranches qui montent, un taux dans [0, 1]) appartiennent au module qui traduit le fichier, à la tâche qui l'écrit.
+
+## Citations et captures
+
+Un test (`ReferenceDataTests`, dans les tests unitaires) parcourt les vrais fichiers embarqués : chaque citation doit nommer une capture de `data/captures/` dont le `text.txt` correspond encore à l'empreinte `textSha256` de son `meta.json`, et son `quote` doit se trouver dans ce `text.txt`. Le check échoue sinon.
+
+La comparaison est exacte, à une normalisation près : toute suite d'espaces des deux textes (espaces, espaces insécables U+00A0 et U+202F, tabulations entre les cellules d'un tableau, retours à la ligne) compte pour une espace ordinaire. Ainsi `0 $ 58 523 $ 14 %` se trouve dans la ligne `0 $⇥58 523 $⇥14 %` de la capture, avec ses insécables. Rien d'autre n'est normalisé : la casse, les accents, les apostrophes (`’` ou `'`) et les virgules décimales restent ceux de la source (`Citation.IsQuotedIn`).
+
+## Édition
+
+`ReferenceCatalog.Edition` donne les années présentes et l'empreinte SHA-256 des fichiers embarqués : l'empreinte de la liste que `sha256sum` écrit pour eux, triés par chemin. La même commande la recalcule depuis la racine d'un clone :
+
+```text
+find data -name '*.json' -not -path 'data/captures/*' -not -path 'data/reference-cases/*' | LC_ALL=C sort | xargs sha256sum | sha256sum
+```
+
+## Lire les données dans le code
+
+`ReferenceCatalog`, singleton enregistré par `AddSourcesModule` :
+
+- `Years`, `Edition`, `Sources`, `Source(id)`, `Documents`, `Files` ;
+- `Document(année, juridiction, sujet)`, ou `FindDocument` qui rend `null` ;
+- `Value(année, juridiction, sujet, chemin)`, ou sur un document `Value(chemin)`, `FindValue(chemin)` qui rend `null` pour une valeur omise (le plafond de la dernière tranche), et `Count(chemin)` pour le nombre d'éléments d'une liste (`Count("$.brackets")`).
+
+Un fichier, une valeur ou une liste absents lèvent une `KeyNotFoundException` qui nomme le fichier et le chemin.

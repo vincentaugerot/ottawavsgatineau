@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "id": "cra-taux-imposition-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Taux d’imposition et tranches de revenu pour l’année en cours (2026)",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/taux-imposition-tranches-revenu/annee-en-cours.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu et publie les taux et les tranches fédéraux de l’année ; la page précise que le taux est établi par le gouvernement du Canada.",
+      "language": "fr"
+    }
+  ]
+}

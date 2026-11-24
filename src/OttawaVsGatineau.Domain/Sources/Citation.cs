@@ -78,6 +78,34 @@ public sealed partial record Citation
         return Source.IsPublicAuthority ? ConfidenceLevel.Official : ConfidenceLevel.Estimate;
     }
 
+    // Whether the quote is in the text of its capture (text.txt, written by tools/capture), word for word once every run of
+    // whitespace of both texts is one ordinary space: a page separates the cells of a table with tabs and writes non-breaking
+    // spaces inside numbers ("58\u00a0523\u00a0$"), which a quote writes as ordinary spaces. Nothing else is normalized: the case,
+    // the accents, the apostrophes (’ or ') and the decimal commas stay as the source writes them.
+    public bool IsQuotedIn(string captureText) =>
+        captureText is not null && NormalizeSpaces(captureText).Contains(NormalizeSpaces(Quote), StringComparison.Ordinal);
+
+    private static string NormalizeSpaces(string text)
+    {
+        var normalized = new System.Text.StringBuilder(text.Length);
+        var pendingSpace = false;
+        foreach (var character in text)
+        {
+            if (char.IsWhiteSpace(character))
+            {
+                pendingSpace = normalized.Length > 0;
+                continue;
+            }
+
+            if (pendingSpace)
+                normalized.Append(' ');
+            normalized.Append(character);
+            pendingSpace = false;
+        }
+
+        return normalized.ToString();
+    }
+
     private static bool IsCaptureId(string? capture)
     {
         if (capture is null)

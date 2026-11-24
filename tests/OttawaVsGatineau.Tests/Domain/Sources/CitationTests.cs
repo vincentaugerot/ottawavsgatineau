@@ -207,4 +207,35 @@ public sealed class CitationTests
         citation.ConfidenceOn(Today).ShouldBe(ConfidenceLevel.Official);
         citation.ConfidenceOn(Today.AddDays(1)).ShouldBe(ConfidenceLevel.ToConfirm);
     }
+
+    // A row of the table of the federal rates, as tools/capture wrote it in text.txt: tabs between the cells, non-breaking spaces
+    // inside the numbers and before the symbols.
+    private const string CapturedRow = "Taux fédéral : 2026\n0\u00a0$\t58\u00a0523\u00a0$\t14\u00a0%\n58\u00a0523,01\u00a0$\t117\u00a0045\u00a0$\t20,5\u00a0%\n";
+
+    [Theory]
+    [InlineData("58 523,01 $ 117 045 $ 20,5 %")]
+    [InlineData("  58 523,01 $\t117 045 $  20,5 %\n")]
+    [InlineData("14 % 58 523,01 $")]
+    [InlineData("Taux fédéral : 2026")]
+    public void Is_quoted_in_a_capture_that_holds_its_text_once_whitespace_is_normalized(string quote)
+    {
+        Build(quote: quote).IsQuotedIn(CapturedRow).ShouldBeTrue();
+    }
+
+    [Theory]
+    [InlineData("58 523.01 $")]
+    [InlineData("58523,01 $")]
+    [InlineData("taux fédéral : 2026")]
+    [InlineData("Taux federal : 2026")]
+    [InlineData("20,5 % 58 523 $")]
+    public void Is_not_quoted_in_a_capture_whose_text_differs_by_more_than_whitespace(string quote)
+    {
+        Build(quote: quote).IsQuotedIn(CapturedRow).ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Is_not_quoted_in_a_missing_capture_text()
+    {
+        Build().IsQuotedIn(null!).ShouldBeFalse();
+    }
 }
