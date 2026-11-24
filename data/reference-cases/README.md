@@ -27,7 +27,7 @@ Un objet qui a exactement ces champs. Un champ inconnu ou absent est refusé, sa
 | `worksheet` | le chemin de la feuille de calcul dans le dépôt, `docs/reference-cases/<année>/<cas>.md` |
 | `forms` | les formulaires officiels que les lignes suivent (ci-dessous) |
 | `lines` | les valeurs attendues, une par ligne (ci-dessous) |
-| `oracles` | les relevés des oracles officiels (ci-dessous), une liste vide tant que la tâche 1.11 ne les a pas faits |
+| `oracles` | les relevés des oracles (ci-dessous), un au moins |
 | `verification` | la vérification du cas, sur la grille des citations (ci-dessous) |
 
 ### Foyer : `household`
@@ -62,7 +62,28 @@ Chaque cas a la ligne `total.taxes-and-contributions`.
 
 ### Relevés d'oracle : `oracles`
 
-Vides jusqu'à la tâche 1.11, qui peut compléter cette forme. Chaque relevé : `source` (le calculateur dans `data/sources.json`), `capture` (la capture de sa page de résultat), `lines` (les montants relevés, chacun `{ "id", "amount" }` avec un identifiant de ligne du tableau ci-dessous et, facultatif, `gap`, l'écart avec la feuille) et, facultatif, `explanation` (l'explication de tout écart de plus d'un dollar).
+Un relevé au moins par cas (tâche 1.11). Un relevé est pris par un parcours scripté de `tools/capture/flows/` (`tools/capture/README.md`) : il remplit le calculateur avec le foyer du cas, capture ses pages de résultat dans `data/captures/<id>/` et y écrit les montants lus, dans `amounts.json`. Chaque relevé :
+
+| Champ | Contenu |
+|---|---|
+| `source` | le calculateur, dans `data/sources.json` |
+| `capture` | la capture que le parcours a prise sur ce cas : son `meta.json` nomme le parcours et le fichier du cas |
+| `flow` | le nom du parcours, celui de son fichier dans `tools/capture/flows/` |
+| `lines` | les comparaisons, une par montant comparé (ci-dessous) |
+
+Chaque comparaison :
+
+| Champ | Contenu |
+|---|---|
+| `label` | le libellé du montant sur la page de résultat, celui de `amounts.json` |
+| `amount` | le montant de l'oracle, sans signe : la somme des montants de `from`, chacun sans son signe (le calculateur du Québec affiche les impôts en négatif), un montant absent (un tiret) valant zéro |
+| `from` | les clés de `amounts.json` dont il est la somme |
+| `add` et `subtract` | les lignes du cas auxquelles il se compare : la somme de `add`, moins celle de `subtract`, facultatif (l'impôt fédéral net de l'abattement du Québec) |
+| `expected` | cette somme |
+| `gap` | `amount` moins `expected` |
+| `explanation` | obligatoire pour un écart de plus d'un dollar, facultatif sinon : la raison de l'écart, un arrondi de l'oracle, une hypothèse différente ou une erreur de la feuille (corrigée avant tout code, la feuille disant pourquoi) |
+
+Un écart d'au plus un dollar est l'arrondi d'un oracle qui arrondit au dollar ou des paies d'un calcul de retenues ; un écart de plus d'un dollar sans explication fait échouer le test des cas. La feuille de calcul reprend chaque relevé dans un tableau d'écarts.
 
 ### Vérification : `verification`
 

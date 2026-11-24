@@ -5,11 +5,14 @@ import { basename, join } from 'node:path';
 import { chromium, errors, type Browser, type BrowserContext, type Page, type Response } from 'playwright';
 import { assertCaptureId } from './capture-id.ts';
 import { CaptureError } from './errors.ts';
+import { pageText, type Flow, type FlowAmount, type FlowInputs, type ReferenceCase } from './flow.ts';
 import { extractPdfText } from './pdf.ts';
 
 const TOOL = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { name: string; version: string };
 
 export const DEFAULT_TIMEOUT_MS = 60_000;
+/** Budget of a flow, from the request to the last result page: the payroll calculator takes ten pays. */
+export const DEFAULT_FLOW_TIMEOUT_MS = 300_000;
 const LAUNCH_TIMEOUT_MS = 60_000;
 const NETWORK_IDLE_MS = 5_000;
 const SELECTOR_WAIT_MS = 5_000;
@@ -33,6 +36,19 @@ export interface CaptureOptions {
    * Nothing is fetched: the capture records the file, its hash and its text.
    */
   readonly file?: string | undefined;
+  /**
+   * A scripted run of a calculator (`tools/capture/flows/`), with the reference case whose data it enters: the capture keeps the text
+   * of each result page it records, the screenshot of the last one and the amounts it reads, in `amounts.json`.
+   */
+  readonly flow?: { readonly flow: Flow; readonly referenceCase: ReferenceCase; readonly casePath: string } | undefined;
+}
+
+/** The content of `amounts.json`, written by a flow only. */
+export interface FlowAmounts {
+  readonly flow: string;
+  readonly case: string;
+  readonly inputs: FlowInputs;
+  readonly amounts: readonly FlowAmount[];
 }
 
 /** The content of `meta.json`. */
@@ -60,7 +76,13 @@ export interface CaptureMeta {
   readonly fileSha256: string | null;
   /** SHA-256 of the bytes of `text.txt`. */
   readonly textSha256: string;
-  readonly files: { readonly screenshot: string | null; readonly text: string };
+  /** `amounts` only for a flow. */
+  readonly files: { readonly screenshot: string | null; readonly text: string; readonly amounts?: string };
+  /**
+   * The flow that filled the form before the capture: its name, the case file whose data it entered, the inputs, and the number of
+   * result pages whose text `text.txt` keeps, separated by a form feed. Absent from the captures of the versions before 0.3.0.
+   */
+  readonly flow?: { readonly name: string; readonly case: string; readonly inputs: FlowInputs; readonly pages: number } | null;
   /** The file of a manual download: its name and its last modification, in UTC, usually the instant of the download. */
   readonly downloadedFile: { readonly name: string; readonly modifiedAt: string } | null;
   /** Null for a manual download. */
@@ -82,6 +104,7 @@ interface Snapshot {
   readonly text: string;
   readonly screenshot: Buffer | null;
   readonly pdf: { readonly sha256: string; readonly pageCount: number } | null;
+  readonly flow: { readonly inputs: FlowInputs; readonly pages: number; readonly amounts: readonly FlowAmount[] } | null;
 }
 
 /**
@@ -100,11 +123,19 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
   }
   const directory = join(options.capturesDir, options.id);
   assertFree(directory, options.id);
+  if (options.flow !== undefined && options.file !== undefined) {
+    throw new CaptureError('invalid-argument', '--file records a PDF, and a flow fills the form of a page: give one of them.');
+  }
+  // A case the flow does not cover is refused before the browser starts.
+  const flowInputs = options.flow?.flow.inputsOf(options.flow.referenceCase);
   if (options.file !== undefined) {
     return captureFile(options, options.file, url, directory);
   }
+  if (options.flow !== undefined && (options.selector !== undefined || options.pdfPage !== undefined)) {
+    throw new CaptureError('invalid-argument', '--selector and --pdf-page do not apply to a flow, which captures its last result page whole.');
+  }
 
-  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const timeoutMs = options.timeoutMs ?? (options.flow === undefined ? DEFAULT_TIMEOUT_MS : DEFAULT_FLOW_TIMEOUT_MS);
   const locale = options.locale ?? 'fr-CA';
   const browser = await launch();
   let snapshot: Snapshot;
@@ -117,7 +148,7 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
       viewport: { width: 1280, height: 1024 },
       deviceScaleFactor: 1,
     });
-    snapshot = await take(context, url, options, deadline, timeoutMs);
+    snapshot = await take(context, url, options, deadline, timeoutMs, flowInputs);
   } finally {
     await browser.close();
   }
@@ -138,12 +169,19 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
     pdfPageCount: snapshot.pdf?.pageCount ?? null,
     fileSha256: snapshot.pdf?.sha256 ?? null,
     textSha256: sha256(textBytes),
-    files: { screenshot: snapshot.screenshot === null ? null : 'screenshot.png', text: 'text.txt' },
+    files: { screenshot: snapshot.screenshot === null ? null : 'screenshot.png', text: 'text.txt', ...(snapshot.flow === null ? {} : { amounts: 'amounts.json' }) },
+    ...(options.flow === undefined || snapshot.flow === null
+      ? {}
+      : { flow: { name: options.flow.flow.name, case: options.flow.casePath, inputs: snapshot.flow.inputs, pages: snapshot.flow.pages } }),
     downloadedFile: null,
     locale,
     tool: { name: TOOL.name, version: TOOL.version, browser: `chromium ${browser.version()}` },
   };
-  await write(directory, options, meta, textBytes, snapshot.screenshot);
+  const amounts: FlowAmounts | null =
+    options.flow === undefined || snapshot.flow === null
+      ? null
+      : { flow: options.flow.flow.name, case: options.flow.casePath, inputs: snapshot.flow.inputs, amounts: snapshot.flow.amounts };
+  await write(directory, options, meta, textBytes, snapshot.screenshot, amounts);
   return { directory, meta };
 }
 
@@ -209,7 +247,14 @@ async function launch(): Promise<Browser> {
   }
 }
 
-async function take(context: BrowserContext, url: string, options: CaptureOptions, deadline: number, timeoutMs: number): Promise<Snapshot> {
+async function take(
+  context: BrowserContext,
+  url: string,
+  options: CaptureOptions,
+  deadline: number,
+  timeoutMs: number,
+  flowInputs: FlowInputs | undefined,
+): Promise<Snapshot> {
   const page = await context.newPage();
   let response: Response | null;
   try {
@@ -232,16 +277,79 @@ async function take(context: BrowserContext, url: string, options: CaptureOption
   if (options.pdfPage !== undefined) {
     throw new CaptureError('invalid-argument', `--pdf-page applies to a PDF only, and ${url} answered ${contentType ?? 'without a content type'}.`);
   }
-  const capturedAt = new Date().toISOString();
+  let capturedAt = new Date().toISOString();
   // Best effort: a page that keeps polling never goes idle, and still counts as loaded.
   await page.waitForLoadState('networkidle', { timeout: Math.min(NETWORK_IDLE_MS, remaining(deadline, timeoutMs)) }).catch(() => undefined);
+  if (options.flow !== undefined && flowInputs !== undefined) {
+    const run = await runFlow(page, options.flow.flow, flowInputs, deadline, timeoutMs);
+    capturedAt = run.capturedAt;
+    const screenshot = await screenshotOf(page, undefined, deadline, timeoutMs);
+    const title = (await page.title()).trim() || null;
+    return {
+      finalUrl: page.url(),
+      capturedAt,
+      httpStatus: response.status(),
+      title,
+      contentType,
+      // Like the pages of a PDF, the result pages are separated by a form feed.
+      text: normalize(run.pages.map((text) => text.replace(/\n+$/, '')).join('\f\n')),
+      screenshot,
+      pdf: null,
+      flow: { inputs: run.inputs, pages: run.pages.length, amounts: run.amounts },
+    };
+  }
   const screenshot = await screenshotOf(page, options.selector, deadline, timeoutMs);
   const text = normalize(await page.evaluate(() => document.body?.innerText ?? ''));
   const title = (await page.title()).trim() || null;
-  return { finalUrl: page.url(), capturedAt, httpStatus: response.status(), title, contentType, text, screenshot, pdf: null };
+  return { finalUrl: page.url(), capturedAt, httpStatus: response.status(), title, contentType, text, screenshot, pdf: null, flow: null };
+}
+
+interface FlowRun {
+  readonly inputs: FlowInputs;
+  readonly pages: readonly string[];
+  readonly amounts: readonly FlowAmount[];
+  /** The instant of the last result page recorded. */
+  readonly capturedAt: string;
+}
+
+async function runFlow(page: Page, flow: Flow, inputs: FlowInputs, deadline: number, timeoutMs: number): Promise<FlowRun> {
+  const pages: string[] = [];
+  let capturedAt = new Date().toISOString();
+  const record = async (current: Page): Promise<string> => {
+    const text = (await pageText(current)).replace(/\r\n?/g, '\n');
+    capturedAt = new Date().toISOString();
+    pages.push(text);
+    return text;
+  };
+  page.setDefaultTimeout(Math.min(30_000, remaining(deadline, timeoutMs)));
+  let timer: NodeJS.Timeout | undefined;
+  const expired = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new CaptureError('timeout', `The flow ${flow.name} did not finish within ${timeoutMs / 1000} s.`)),
+      remaining(deadline, timeoutMs),
+    );
+  });
+  let amounts: readonly FlowAmount[];
+  try {
+    amounts = await Promise.race([flow.run(page, inputs, record), expired]);
+  } catch (error) {
+    if (error instanceof CaptureError) {
+      throw error;
+    }
+    throw new CaptureError('navigation-failed', `The flow ${flow.name} failed on ${page.url()}: ${firstLine(error)}`, { cause: error });
+  } finally {
+    clearTimeout(timer);
+  }
+  if (pages.length === 0) {
+    throw new CaptureError('navigation-failed', `The flow ${flow.name} recorded no result page.`);
+  }
+  return { inputs, pages, amounts, capturedAt };
 }
 
 async function takePdf(context: BrowserContext, url: string, options: CaptureOptions, deadline: number, timeoutMs: number): Promise<Snapshot> {
+  if (options.flow !== undefined) {
+    throw new CaptureError('navigation-failed', `The flow ${options.flow.flow.name} fills a form, and ${url} is a PDF.`);
+  }
   if (options.selector !== undefined) {
     throw new CaptureError('invalid-argument', `--selector applies to a page only, and ${url} is a PDF: use --pdf-page.`);
   }
@@ -264,6 +372,7 @@ async function takePdf(context: BrowserContext, url: string, options: CaptureOpt
     text: normalize(pdf.text),
     screenshot: null,
     pdf: { sha256: sha256(body), pageCount: pdf.pageCount },
+    flow: null,
   };
 }
 
@@ -283,7 +392,14 @@ async function screenshotOf(page: Page, selector: string | undefined, deadline: 
   return zone.screenshot({ timeout: remaining(deadline, timeoutMs) });
 }
 
-async function write(directory: string, options: CaptureOptions, meta: CaptureMeta, text: Buffer, screenshot: Buffer | null): Promise<void> {
+async function write(
+  directory: string,
+  options: CaptureOptions,
+  meta: CaptureMeta,
+  text: Buffer,
+  screenshot: Buffer | null,
+  amounts: FlowAmounts | null = null,
+): Promise<void> {
   // Written next to its final place, then renamed: a capture appears whole or not at all.
   await mkdir(options.capturesDir, { recursive: true });
   const staging = join(options.capturesDir, `.${options.id}.${randomUUID()}.tmp`);
@@ -294,6 +410,9 @@ async function write(directory: string, options: CaptureOptions, meta: CaptureMe
     }
     await writeFile(join(staging, 'text.txt'), text);
     await writeFile(join(staging, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);
+    if (amounts !== null) {
+      await writeFile(join(staging, 'amounts.json'), `${JSON.stringify(amounts, null, 2)}\n`);
+    }
     assertFree(directory, options.id);
     await rename(staging, directory);
   } catch (error) {

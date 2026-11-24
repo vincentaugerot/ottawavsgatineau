@@ -1,0 +1,40 @@
+{
+  "id": "2026-11-24-taxtips-impot-ottawa-single-85000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "finalUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "capturedAt": "2026-11-24T14:36:37.184Z",
+  "httpStatus": 200,
+  "title": "Tax Calculator 2025 and 2026 Canada",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "63c4beeaf629fdccb932cd233883b24439b94b31d5411d4464d7ebcfe9831ec0",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "taxtips-ontario",
+    "case": "data/reference-cases/2026/ottawa-single-85000.json",
+    "inputs": {
+      "province": "ON",
+      "year": "2026",
+      "birthYear": "1986",
+      "workersBenefit": "N",
+      "employmentIncome": "85000"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.3.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

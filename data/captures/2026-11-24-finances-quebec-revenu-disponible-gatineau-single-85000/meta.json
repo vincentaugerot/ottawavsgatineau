@@ -1,0 +1,38 @@
+{
+  "id": "2026-11-24-finances-quebec-revenu-disponible-gatineau-single-85000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "finalUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "capturedAt": "2026-11-24T14:36:40.349Z",
+  "httpStatus": 200,
+  "title": "Calculateur : Calcul de votre revenu disponible, Outils de calcul, Ministère des Finances du Québec",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "7e0b74dc47d22aa4b30f49fa40a1873c0a3c274a79a4b7904d18b4df1d3323be",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "finances-quebec-revenu-disponible",
+    "case": "data/reference-cases/2026/gatineau-single-85000.json",
+    "inputs": {
+      "situation": "Personne vivant seule",
+      "income": "85000",
+      "age": "40"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.3.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

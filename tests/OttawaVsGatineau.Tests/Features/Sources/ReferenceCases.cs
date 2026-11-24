@@ -136,7 +136,7 @@ internal static partial class ReferenceCases
 
             Lines(@case.Lines, forms, year);
             Worksheet(worksheet, @case.Lines);
-            Oracles(@case.Oracles);
+            Oracles(@case.Oracles, @case.Lines, $"data/reference-cases/{year}/{id}.json");
             Verification(@case.Verification);
         }
 
@@ -255,8 +255,16 @@ internal static partial class ReferenceCases
                 Error("worksheet", $"the row of line '{extra}' in '{worksheet}' is not a line of the case.");
         }
 
-        private void Oracles(IReadOnlyList<OracleEntry> oracles)
+        // Each case has at least one reading of an oracle (docs/architecture.md, D5), taken by a flow of tools/capture/flows/ on that case.
+        // Each amount of a reading is the sum of amounts of the amounts.json of its capture, as shown without their sign, and compares
+        // with the lines of the case it adds and subtracts: its expected amount and its gap are those lines, and a gap of more than a
+        // dollar has its explanation.
+        private void Oracles(IReadOnlyList<OracleEntry> oracles, IReadOnlyList<LineEntry> lines, string caseFile)
         {
+            if (oracles.Count == 0)
+                Error("oracles", "no reading of an oracle: every case has at least one (task 1.11).");
+
+            var amounts = lines.GroupBy(line => line.Id, StringComparer.Ordinal).ToDictionary(group => group.Key, group => group.First().Amount, StringComparer.Ordinal);
             for (var index = 0; index < oracles.Count; index++)
             {
                 var oracle = oracles[index];
@@ -264,16 +272,88 @@ internal static partial class ReferenceCases
                 if (!catalog.Sources.Any(source => source.Id == oracle.Source))
                     Error($"{field}.source", $"'{oracle.Source}' is not in data/sources.json.");
                 Capture($"{field}.capture", oracle.Capture);
-                if (oracle.Explanation is { } explanation && string.IsNullOrWhiteSpace(explanation))
-                    Error($"{field}.explanation", "empty.");
+                // The flows of the clone whose data/captures/ these are.
+                if (!File.Exists(Path.Combine(capturesFolder, "..", "..", "tools", "capture", "flows", $"{oracle.Flow}.ts")))
+                    Error($"{field}.flow", $"'{oracle.Flow}' is not a flow of tools/capture/flows/.");
+                var read = FlowCapture($"{field}.capture", oracle.Capture, oracle.Flow, caseFile);
+                if (oracle.Lines.Count == 0)
+                    Error($"{field}.lines", "no amount: a reading compares at least one amount of the oracle with the case.");
+
                 for (var line = 0; line < oracle.Lines.Count; line++)
-                {
-                    if (!lineIds.Contains(oracle.Lines[line].Id))
-                        Error($"{field}.lines[{line}].id", $"'{oracle.Lines[line].Id}' is not a line identifier of {Readme}.");
-                    if (!IsInCents(oracle.Lines[line].Amount))
-                        Error($"{field}.lines[{line}].amount", $"{oracle.Lines[line].Amount} has more than two decimals.");
-                }
+                    OracleLine($"{field}.lines[{line}]", oracle.Lines[line], amounts, read);
             }
+        }
+
+        private void OracleLine(string field, OracleLineEntry line, Dictionary<string, decimal> amounts, IReadOnlyDictionary<string, decimal?>? read)
+        {
+            if (string.IsNullOrWhiteSpace(line.Label))
+                Error($"{field}.label", "empty.");
+            if (!IsInCents(line.Amount))
+                Error($"{field}.amount", $"{line.Amount} has more than two decimals.");
+            if (line.From.Count == 0)
+                Error($"{field}.from", "empty: an amount is read from amounts.json of its capture.");
+            else if (read is not null)
+            {
+                var missing = line.From.Where(key => !read.ContainsKey(key)).ToList();
+                if (missing.Count > 0)
+                    Error($"{field}.from", $"'{string.Join("', '", missing)}' is not an amount of amounts.json of the capture.");
+                else if (line.From.Sum(key => Math.Abs(read[key] ?? 0m)) != line.Amount)
+                    Error($"{field}.amount", $"{line.Amount} is not the sum of {string.Join(", ", line.From)} in amounts.json of the capture, {line.From.Sum(key => Math.Abs(read[key] ?? 0m))}.");
+            }
+
+            if (line.Add.Count == 0)
+                Error($"{field}.add", "empty: an amount of an oracle compares with at least one line of the case.");
+            var unknown = line.Add.Concat(line.Subtract ?? []).Where(id => !amounts.ContainsKey(id)).ToList();
+            if (unknown.Count > 0)
+            {
+                Error($"{field}.add", $"'{string.Join("', '", unknown)}' is not a line of the case.");
+                return;
+            }
+
+            var expected = line.Add.Sum(id => amounts[id]) - (line.Subtract ?? []).Sum(id => amounts[id]);
+            if (line.Expected != expected)
+                Error($"{field}.expected", $"{line.Expected} is not the amount of the lines of the case it compares with, {expected}.");
+            if (line.Gap != line.Amount - expected)
+                Error($"{field}.gap", $"{line.Gap} is not the amount of the oracle less the expected amount, {line.Amount - expected}.");
+            if (line.Explanation is { } explanation && string.IsNullOrWhiteSpace(explanation))
+                Error($"{field}.explanation", "empty.");
+            if (Math.Abs(line.Amount - expected) > 1m && string.IsNullOrWhiteSpace(line.Explanation))
+                Error($"{field}.explanation", $"a gap of {line.Amount - expected} is more than a dollar, and every such gap has its explanation.");
+        }
+
+        // The amounts of the amounts.json of a capture taken by a flow, after checking that its meta.json names that flow and that case.
+        private IReadOnlyDictionary<string, decimal?>? FlowCapture(string field, string id, string flow, string caseFile)
+        {
+            var folder = Path.Combine(capturesFolder, id);
+            var metaFile = Path.Combine(folder, "meta.json");
+            var amountsFile = Path.Combine(folder, "amounts.json");
+            if (!File.Exists(metaFile))
+                return null;
+            if (!File.Exists(amountsFile))
+            {
+                Error(field, $"the capture '{id}' has no amounts.json: an oracle is read by a flow of tools/capture.");
+                return null;
+            }
+
+            using (var meta = JsonDocument.Parse(File.ReadAllBytes(metaFile)))
+            {
+                if (!meta.RootElement.TryGetProperty("flow", out var run) || run.ValueKind != JsonValueKind.Object)
+                {
+                    Error(field, $"the meta.json of the capture '{id}' names no flow.");
+                    return null;
+                }
+
+                if (run.GetProperty("name").GetString() != flow)
+                    Error(field, $"the capture '{id}' was taken by the flow '{run.GetProperty("name").GetString()}', not '{flow}'.");
+                if (run.GetProperty("case").GetString() != caseFile)
+                    Error(field, $"the capture '{id}' was taken on the case '{run.GetProperty("case").GetString()}', not '{caseFile}'.");
+            }
+
+            using var amounts = JsonDocument.Parse(File.ReadAllBytes(amountsFile));
+            return amounts.RootElement.GetProperty("amounts").EnumerateArray().ToDictionary(
+                amount => amount.GetProperty("key").GetString()!,
+                amount => amount.GetProperty("amount").ValueKind == JsonValueKind.Null ? (decimal?)null : amount.GetProperty("amount").GetDecimal(),
+                StringComparer.Ordinal);
         }
 
         private void Verification(VerificationEntry verification)
@@ -347,9 +427,17 @@ internal static partial class ReferenceCases
 
     private sealed record DataEntry(string File, string Path);
 
-    private sealed record OracleEntry(string Source, string Capture, IReadOnlyList<OracleLineEntry> Lines, string? Explanation = null);
+    private sealed record OracleEntry(string Source, string Capture, string Flow, IReadOnlyList<OracleLineEntry> Lines);
 
-    private sealed record OracleLineEntry(string Id, decimal Amount, decimal? Gap = null);
+    private sealed record OracleLineEntry(
+        string Label,
+        decimal Amount,
+        IReadOnlyList<string> From,
+        IReadOnlyList<string> Add,
+        decimal Expected,
+        decimal Gap,
+        IReadOnlyList<string>? Subtract = null,
+        string? Explanation = null);
 
     private sealed record VerificationEntry(string Status, string By, DateOnly On, string? Note = null);
 }

@@ -6,6 +6,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PDOC_PAGE, QUEBEC_PAGE, TAXTIPS_PAGE } from './oracle-pages.ts';
 
 export const RATES_PAGE = `<!doctype html>
 <html lang="fr">
@@ -32,7 +33,18 @@ export const PDF = buildPdf(PDF_PAGES, 'Guide de test');
 /** A local server of the pages the tests capture. Nothing reaches the Internet. */
 export async function startServer(): Promise<{ server: Server; baseUrl: string }> {
   const server = createServer((request, response) => {
+    // The payroll calculator answers its page at the path of each of its steps, as a single-page application does.
+    if (request.url?.startsWith('/pdoc/beta/') === true) {
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      response.end(PDOC_PAGE);
+      return;
+    }
     switch (request.url) {
+      case '/quebec.html':
+      case '/taxtips.html':
+        response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        response.end(request.url === '/quebec.html' ? QUEBEC_PAGE : TAXTIPS_PAGE);
+        return;
       case '/rates.html':
         response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
         response.end(RATES_PAGE);

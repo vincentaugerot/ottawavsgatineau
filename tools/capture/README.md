@@ -66,7 +66,7 @@ Pour un PDF (type de contenu `application/pdf`, ou téléchargement déclenché 
   "files": { "screenshot": "screenshot.png", "text": "text.txt" },
   "downloadedFile": null,
   "locale": "fr-CA",
-  "tool": { "name": "@ottawavsgatineau/capture", "version": "0.2.0", "browser": "chromium 145.0.7632.6" }
+  "tool": { "name": "@ottawavsgatineau/capture", "version": "0.3.0", "browser": "chromium 145.0.7632.6" }
 }
 ```
 
@@ -87,6 +87,35 @@ pnpm --dir tools/capture capture --url <URL officielle du PDF> --file <PDF tél�
 
 L'outil vérifie que le fichier est un PDF, n'ouvre aucune URL et écrit `text.txt` et `meta.json` comme pour un PDF téléchargé par lui, avec `acquisition` à `manual-download`. `finalUrl`, `httpStatus`, `contentType`, `locale` et `tool.browser` valent `null`, puisque rien n'a été téléchargé, et `downloadedFile` donne le nom du fichier et sa dernière modification en UTC, en général l'instant du téléchargement. `fileSha256` permet à quiconque retélécharge le PDF depuis `requestedUrl` de vérifier que c'est le même fichier. `--selector`, `--timeout` et `--locale` sont refusés avec `--file`.
 
+## Relever un oracle : `--flow`
+
+Un oracle des cas de référence (`docs/architecture.md`, D5) est un calculateur en ligne : il faut remplir son formulaire avant de capturer son résultat. Un parcours scripté de `tools/capture/flows/<nom>.ts` le fait pour un cas de `data/reference-cases/` :
+
+```text
+pnpm --dir tools/capture capture --flow <nom> --case data/reference-cases/2026/<cas>.json --id <captureId> [--url <URL>]
+```
+
+Le parcours lit le foyer du cas, ouvre l'URL officielle de son calculateur (`--url` en donne une autre, ce que font les tests), le remplit, et enregistre chaque page de résultat. La capture est celle d'une page HTML : `screenshot.png` est la dernière page de résultat, `text.txt` le texte de toutes les pages enregistrées, séparées par un saut de page (`\f`), chaque champ du formulaire écrit à sa place avec sa valeur (un calculateur affiche ses résultats dans des champs en lecture seule, que `innerText` omet), et `capturedAt` l'instant de la dernière. L'outil écrit en plus `amounts.json`, les montants lus sur les pages :
+
+```json
+{
+  "flow": "cra-pdoc",
+  "case": "data/reference-cases/2026/ottawa-single-55000.json",
+  "inputs": { "year": "2026", "province": "ONTARIO", "periods": "10", "salaryPerPeriod": "5500.00", "claimCode": "CLAIM_CODE_1" },
+  "amounts": [{ "key": "federal-tax", "label": "Retenue d'impôt fédéral, somme des 10 paies", "amount": 4632.1 }]
+}
+```
+
+Chaque montant est en dollars, avec le signe que le calculateur affiche (le calculateur du Québec écrit les impôts en négatif), et `null` quand il n'en affiche aucun (un tiret). `meta.json` nomme le fichier dans `files.amounts` et le relevé dans `flow` : `name`, `case` (le fichier du cas, relatif à la racine du dépôt), `inputs` (les valeurs saisies) et `pages` (le nombre de pages enregistrées) ; `flow` est absent d'une capture sans parcours. Le délai par défaut d'un parcours est de 300 secondes en tout, 30 au plus par action. `--selector`, `--pdf-page` et `--file` sont refusés avec `--flow`, et un cas que le parcours ne couvre pas est refusé avant d'ouvrir une page.
+
+| Parcours | Calculateur | Cas couverts | Ce qu'il fait |
+|---|---|---|---|
+| `cra-pdoc` | Calculateur en direct de retenues sur la paie (CDRP) de l'ARC, `https://apps.cra-arc.gc.ca/ebci/rhpd/beta/entry` | personne seule de moins de 65 ans sans enfant, Ottawa et Gatineau | Rejoue l'année en dix paies (le CDRP n'a pas de période annuelle, et son mode de vérification des cotisations ne couvre que 2025), datées du 15 mars au 15 décembre, avec le code de demande 1 et les cumuls annuels des paies précédentes ; additionne les dix retenues d'impôt et lit les cotisations totales de la dixième paie, après avoir vérifié qu'elles sont la somme des dix paies. Il n'y a ni RQAP ni impôt du Québec dans le CDRP. |
+| `finances-quebec-revenu-disponible` | Calcul de votre revenu disponible 2025 et 2026 du ministère des Finances du Québec | personne seule de moins de 65 ans sans enfant vivant seule, Gatineau, 2026 | Saisit la situation, le revenu de travail et un âge de 40 ans, ouvre le détail des régimes du Québec et fédéral et des cotisations, et lit chaque montant de la colonne 2026, arrondi au dollar. |
+| `taxtips-ontario` | Canadian Income Tax Calculator de TaxTips.ca | personne seule de moins de 65 ans sans enfant, Ottawa | Saisit la province, l'année, l'année de naissance (l'année moins 40), aucune Allocation canadienne pour les travailleurs et le revenu d'emploi (case 14 du T4), puis lit les lignes fédérales et de l'Ontario, arrondies au dollar. |
+
+Les relevés de la tâche 1.11 ont été pris ainsi le 2026-11-24, depuis le VPS, sur les dix cas de 2026 (`data/reference-cases/README.md` décrit leur comparaison avec les cas) : les tests ne remplacent pas un relevé réel, puisque leurs pages ne font que reproduire la forme des calculateurs.
+
 ## Une capture est immuable
 
 Un identifiant qui existe déjà dans `data/captures/` est refusé, sans rien écrire. Une capture se prépare dans un dossier temporaire caché du dossier des captures, puis prend sa place d'un coup : un relevé qui échoue n'écrit rien. Une capture commitée ne se modifie, ne se remplace ni ne se supprime jamais : une page qui change se capture de nouveau sous un nouvel identifiant, et la citation pointe vers lui.
@@ -98,13 +127,14 @@ Le message dit ce qui a échoué, précédé de sa nature entre parenthèses, et
 | Code | Cas |
 |---|---|
 | 0 | Capture écrite. |
-| 1 | `already-exists` (identifiant pris), `unreachable` (URL injoignable : nom inconnu, connexion refusée), `http-error` (statut 4xx ou 5xx), `timeout` (chargement trop long), `selector-not-found` (aucun élément visible ne correspond au sélecteur, après 5 secondes d'attente), `pdf-page-out-of-range`, `navigation-failed`, `browser-failed` (Chromium ne démarre pas). |
-| 2 | Argument invalide : option inconnue ou manquante, identifiant mal formé ou date impossible, URL relative, sélecteur invalide, `--selector` sur un PDF, `--pdf-page` sur une page HTML, `--file` illisible ou qui n'est pas un PDF, `--selector`, `--timeout` ou `--locale` avec `--file`. |
+| 1 | `already-exists` (identifiant pris), `unreachable` (URL injoignable : nom inconnu, connexion refusée), `http-error` (statut 4xx ou 5xx), `timeout` (chargement trop long), `selector-not-found` (aucun élément visible ne correspond au sélecteur, après 5 secondes d'attente), `pdf-page-out-of-range`, `navigation-failed` (dont un parcours qui ne trouve pas un champ, une page ou un montant attendu, ou que le calculateur refuse), `browser-failed` (Chromium ne démarre pas). |
+| 2 | Argument invalide : option inconnue ou manquante, identifiant mal formé ou date impossible, URL relative, sélecteur invalide, `--selector` sur un PDF, `--pdf-page` sur une page HTML, `--file` illisible ou qui n'est pas un PDF, `--selector`, `--timeout` ou `--locale` avec `--file`, `--flow` sans `--case` ou l'inverse, parcours inconnu, cas illisible ou que le parcours ne couvre pas, `--selector`, `--pdf-page` ou `--file` avec `--flow`. |
 
 ## Limites
 
 - Le texte caché de la page n'est pas dans `text.txt`, par exemple le contenu d'un `<details>` fermé (les taux provinciaux de la page des taux de l'ARC). Capturer la page où la valeur s'affiche, ou le PDF du même document.
-- Une page qui exige une action (cookie, formulaire, calculateur) n'est pas couverte : l'outil ne fait que charger l'URL. Les oracles qui demandent de remplir un formulaire auront besoin d'une option de plus.
+- Une page qui exige une action (cookie, formulaire) n'est pas couverte, sauf un calculateur qui a son parcours dans `flows/` (ci-dessus) : l'outil ne fait sinon que charger l'URL.
+- Un parcours suit la page de son calculateur telle qu'elle est le jour de son écriture : une refonte du calculateur le casse, et le relevé échoue (`navigation-failed`, `timeout`) sans rien écrire. Il se corrige alors dans `flows/`, avec sa page de test.
 
 ## Tests
 
@@ -112,4 +142,4 @@ Le message dit ce qui a échoué, précédé de sa nature entre parenthèses, et
 pnpm --dir tools/capture test
 ```
 
-Vérifie les types (`tsc --noEmit`), puis lance `node --test` sans Internet : un serveur local sert une page HTML, un PDF de deux pages généré par les tests, une redirection, un 404, un 500 et une URL qui ne répond jamais. Les tests passent par la ligne de commande, comme un agent : page entière, zone d'un sélecteur, redirection, PDF entier et une de ses pages, PDF téléchargé à la main (`--file`), identifiant déjà pris, et chaque erreur, qui ne doit rien écrire. `bash scripts/check.sh` ne lance pas ces tests : les lancer après toute modification de l'outil.
+Vérifie les types (`tsc --noEmit`), puis lance `node --test` sans Internet : un serveur local sert une page HTML, un PDF de deux pages généré par les tests, une redirection, un 404, un 500 et une URL qui ne répond jamais. Le serveur sert aussi, pour chaque parcours, une page qui reproduit la forme de son calculateur (ses champs, ses boutons, ses étapes, ses formats de montant) avec des formules simples : les tests vérifient que le parcours remplit et lit la page, pas les montants du vrai calculateur. Les tests passent par la ligne de commande, comme un agent : page entière, zone d'un sélecteur, redirection, PDF entier et une de ses pages, PDF téléchargé à la main (`--file`), chaque parcours sur un cas réel, identifiant déjà pris, et chaque erreur, qui ne doit rien écrire. `bash scripts/check.sh` ne lance pas ces tests : les lancer après toute modification de l'outil.

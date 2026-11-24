@@ -274,7 +274,7 @@ describe('a failed capture writes nothing and exits with a clear error', { concu
 
 describe('arguments', { concurrency: 3 }, () => {
   const cases: { name: string; args: string[]; message: RegExp }[] = [
-    { name: 'a missing --id', args: ['--url', 'http://127.0.0.1/'], message: /--url and --id are required/ },
+    { name: 'a missing --id', args: ['--url', 'http://127.0.0.1/'], message: /--url \(or --flow\) and --id are required/ },
     { name: 'an id in uppercase', args: ['--url', 'http://127.0.0.1/', '--id', '2026-11-24-CRA-taux'], message: /Invalid capture id/ },
     { name: 'an id without a subject', args: ['--url', 'http://127.0.0.1/', '--id', '2026-11-24-cra'], message: /Invalid capture id/ },
     { name: 'an id with a date that does not exist', args: ['--url', 'http://127.0.0.1/', '--id', '2026-02-30-cra-taux'], message: /2026-02-30 is not a calendar date/ },

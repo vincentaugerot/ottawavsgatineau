@@ -224,6 +224,33 @@
       "authority": "A",
       "authorityJustification": "Guide de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers ; la version de 2025, la plus récente publiée, téléchargée par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne l’ordre des lignes que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
       "language": "fr"
+    },
+    {
+      "id": "cra-cdrp",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Calculateur en direct de retenues sur la paie (CDRP)",
+      "url": "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/entry",
+      "authority": "A",
+      "authorityJustification": "Calculateur officiel de l’Agence du revenu du Canada, qui fixe les formules des retenues sur la paie (T4127) et perçoit l’impôt fédéral, l’impôt de l’Ontario, le RPC et l’AE ; il applique les tables de 2026 (version du 2026-10-28 affichée sur ses pages) et sert d’oracle des cas de référence (D5), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "finances-quebec-calculateur-revenu-disponible",
+      "publisher": "Ministère des Finances du Québec",
+      "title": "Calcul de votre revenu disponible 2025 et 2026",
+      "url": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+      "authority": "A",
+      "authorityJustification": "Calculateur du ministère des Finances du Québec, qui fixe les paramètres du régime fiscal du Québec ; mis à jour le 18 juin 2026, il calcule l’impôt, les transferts et les cotisations de 2026 d’un ménage du Québec, arrondis au dollar, et sert d’oracle des cas de référence de Gatineau (D5), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "taxtips-calculateur-impot-canada",
+      "publisher": "TaxTips.ca",
+      "title": "Canadian Income Tax Calculator 2025 & 2026",
+      "url": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+      "authority": "C",
+      "authorityJustification": "Calculateur privé et reconnu de l’impôt des particuliers, qui calcule ligne à ligne l’impôt fédéral, l’impôt de l’Ontario, le RPC et l’AE de 2026 d’un revenu d’emploi ; il n’existe pas d’oracle officiel complet de l’impôt de l’Ontario, et ce calculateur en est le second contrôle pour les cas d’Ottawa (D5), sans qu’aucune valeur n’en soit citée.",
+      "language": "en"
     }
   ]
 }

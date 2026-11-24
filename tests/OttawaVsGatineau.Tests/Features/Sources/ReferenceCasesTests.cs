@@ -1,10 +1,11 @@
+using System.Text.RegularExpressions;
 using OttawaVsGatineau.Features.Sources;
 
 namespace OttawaVsGatineau.Tests.Features.Sources;
 
 // The reference cases of data/reference-cases/ and their worksheets (docs/architecture.md, D5), checked for their shape only: no
 // test here computes an amount. The real cases first, then each refusal of the check on a copy of a real case, in a folder of the test.
-public sealed class ReferenceCasesTests : IDisposable
+public sealed partial class ReferenceCasesTests : IDisposable
 {
     private const string Case = "data/reference-cases/2026/ottawa-single-30000.json";
 
@@ -86,12 +87,15 @@ public sealed class ReferenceCasesTests : IDisposable
         ErrorsOfCopy().ShouldBeEmpty();
     }
 
+    // The line that the tests below change is one that no reading of an oracle compares with, so that only its own error is reported.
     [Fact]
     public void Reports_a_line_identifier_missing_from_the_README()
     {
-        Copy(json => json.Replace("\"id\": \"cpp.base\"", "\"id\": \"cpp.basic\""), sheet => sheet.Replace("| `cpp.base` |", "| `cpp.basic` |"));
+        Copy(
+            json => json.Replace("\"id\": \"cpp.contributory-earnings\"", "\"id\": \"cpp.pensionable-earnings\""),
+            sheet => sheet.Replace("| `cpp.contributory-earnings` |", "| `cpp.pensionable-earnings` |"));
 
-        ErrorsOfCopy().ShouldBe([$"{Case}: lines[2].id: 'cpp.basic' is not a line identifier of {ReferenceCases.Readme}: add it to its table first."]);
+        ErrorsOfCopy().ShouldBe([$"{Case}: lines[0].id: 'cpp.pensionable-earnings' is not a line identifier of {ReferenceCases.Readme}: add it to its table first."]);
     }
 
     [Fact]
@@ -135,12 +139,12 @@ public sealed class ReferenceCasesTests : IDisposable
     [Fact]
     public void Reports_an_amount_of_more_than_two_decimals_and_a_worksheet_that_disagrees()
     {
-        Copy(json => json.Replace("\"id\": \"cpp.base\",\n      \"amount\": 1311.75,", "\"id\": \"cpp.base\",\n      \"amount\": 1311.755,"));
+        Copy(json => json.Replace("\"id\": \"cpp.contributory-earnings\",\n      \"amount\": 26500.00,", "\"id\": \"cpp.contributory-earnings\",\n      \"amount\": 26500.005,"));
 
         ErrorsOfCopy().ShouldBe(
         [
-            $"{Case}: lines[2].amount: 1311.755 has more than two decimals: an expected amount is to the cent.",
-            $"{Case}: worksheet: the row of line 'cpp.base' in '{Worksheet}' ends with '1 311,75 $', not with the amount of the case, '1 311,76 $'.",
+            $"{Case}: lines[0].amount: 26500.005 has more than two decimals: an expected amount is to the cent.",
+            $"{Case}: worksheet: the row of line 'cpp.contributory-earnings' in '{Worksheet}' ends with '26 500,00 $', not with the amount of the case, '26 500,01 $'.",
         ]);
     }
 
@@ -167,6 +171,7 @@ public sealed class ReferenceCasesTests : IDisposable
         [
             $"{Case}: lines[40].id: 'total.income-tax-and-contributions' is not a line identifier of {ReferenceCases.Readme}: add it to its table first.",
             $"{Case}: lines: no line 'total.taxes-and-contributions': every case gives its total of taxes and contributions.",
+            $"{Case}: oracles[1].lines[26].add: 'total.taxes-and-contributions' is not a line of the case.",
         ]);
     }
 
@@ -196,6 +201,64 @@ public sealed class ReferenceCasesTests : IDisposable
     }
 
     [Fact]
+    public void Reports_a_case_without_a_reading_of_an_oracle()
+    {
+        Copy(json => OracleBlock().Replace(json, "\"oracles\": [],\n  \"verification\""));
+
+        ErrorsOfCopy().ShouldBe([$"{Case}: oracles: no reading of an oracle: every case has at least one (task 1.11)."]);
+    }
+
+    [Fact]
+    public void Reports_a_gap_of_more_than_a_dollar_without_its_explanation()
+    {
+        Copy(json => Explanation().Replace(json, "", 1));
+
+        ErrorsOfCopy().ShouldBe([$"{Case}: oracles[0].lines[1].explanation: a gap of 754.80 is more than a dollar, and every such gap has its explanation."]);
+    }
+
+    [Fact]
+    public void Reports_an_expected_amount_and_a_gap_that_are_not_those_of_the_case()
+    {
+        Copy(json => json.Replace(
+            "\"add\": [\"federal.net-tax\"],\n          \"expected\": 1397.37,\n          \"gap\": 0.03",
+            "\"add\": [\"federal.net-tax\"],\n          \"expected\": 1397.00,\n          \"gap\": 0.03"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Case}: oracles[0].lines[0].expected: 1397.00 is not the amount of the lines of the case it compares with, 1397.37.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_an_amount_that_is_not_read_in_its_capture_and_a_line_that_is_not_in_the_case()
+    {
+        Copy(json => json
+            .Replace(
+                "\"amount\": 1397.40,\n          \"from\": [\"federal-tax\"],\n          \"add\": [\"federal.net-tax\"],\n          \"expected\": 1397.37,\n          \"gap\": 0.03",
+                "\"amount\": 1397.37,\n          \"from\": [\"federal-tax\"],\n          \"add\": [\"federal.net-tax\"],\n          \"expected\": 1397.37,\n          \"gap\": 0.00")
+            .Replace("\"from\": [\"second-pension\"],\n          \"add\": [\"cpp.second-enhancement\"]", "\"from\": [\"cpp2\"],\n          \"add\": [\"qpp.second-enhancement\"]"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Case}: oracles[0].lines[0].amount: 1397.37 is not the sum of federal-tax in amounts.json of the capture, 1397.4.",
+            $"{Case}: oracles[0].lines[4].from: 'cpp2' is not an amount of amounts.json of the capture.",
+            $"{Case}: oracles[0].lines[4].add: 'qpp.second-enhancement' is not a line of the case.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_reading_whose_capture_another_flow_took_or_on_another_case()
+    {
+        Copy(json => json
+            .Replace("\"flow\": \"cra-pdoc\"", "\"flow\": \"taxtips-ontario\"")
+            .Replace("\"capture\": \"2026-11-24-taxtips-impot-ottawa-single-30000\"", "\"capture\": \"2026-11-24-taxtips-impot-ottawa-single-55000\""));
+
+        var errors = ErrorsOfCopy();
+        errors.ShouldContain($"{Case}: oracles[0].capture: the capture '2026-11-24-cra-cdrp-ottawa-single-30000' was taken by the flow 'cra-pdoc', not 'taxtips-ontario'.");
+        errors.ShouldContain($"{Case}: oracles[1].capture: the capture '2026-11-24-taxtips-impot-ottawa-single-55000' was taken on the case 'data/reference-cases/2026/ottawa-single-55000.json', not '{Case}'.");
+    }
+
+    [Fact]
     public void Reports_a_case_outside_the_tree()
     {
         Copy();
@@ -204,6 +267,14 @@ public sealed class ReferenceCasesTests : IDisposable
         ErrorsOfCopy().ShouldBe(
             ["data/reference-cases/2026/Ottawa_Single.json: a reference case is data/reference-cases/<year>/<case>.json, <case> in lowercase words and digits separated by a hyphen."]);
     }
+
+    // The readings of the oracles of a case file, up to the field that follows them.
+    [GeneratedRegex("\"oracles\": \\[.*?\\n  \\],\\n  \"verification\"", RegexOptions.Singleline)]
+    private static partial Regex OracleBlock();
+
+    // An explanation of a gap, with the comma that precedes it.
+    [GeneratedRegex(",\\n\\s*\"explanation\": \"[^\"]*\"")]
+    private static partial Regex Explanation();
 
     private IReadOnlyList<string> ErrorsOfCopy() => ReferenceCases.ErrorsOf(_root, Catalog, Repository.Captures, LineIds);
 

@@ -514,7 +514,310 @@
       "data": []
     }
   ],
-  "oracles": [],
+  "oracles": [
+    {
+      "source": "cra-cdrp",
+      "capture": "2026-11-24-cra-cdrp-ottawa-single-55000",
+      "flow": "cra-pdoc",
+      "lines": [
+        {
+          "label": "Retenue d'impôt fédéral, somme des 10 paies",
+          "amount": 4632.10,
+          "from": ["federal-tax"],
+          "add": ["federal.net-tax"],
+          "expected": 4632.07,
+          "gap": 0.03
+        },
+        {
+          "label": "Retenue d'impôt provincial, somme des 10 paies",
+          "amount": 2545.40,
+          "from": ["provincial-tax"],
+          "add": ["ontario.tax"],
+          "expected": 2545.90,
+          "gap": -0.50
+        },
+        {
+          "label": "Retenues d'impôt fédéral et provincial, somme des 10 paies",
+          "amount": 7177.50,
+          "from": ["federal-tax", "provincial-tax"],
+          "add": ["total.income-tax"],
+          "expected": 7177.97,
+          "gap": -0.47
+        },
+        {
+          "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 3064.30,
+          "from": ["pension"],
+          "add": ["cpp.base", "cpp.first-enhancement"],
+          "expected": 3064.25,
+          "gap": 0.05
+        },
+        {
+          "label": "Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 0.00,
+          "from": ["second-pension"],
+          "add": ["cpp.second-enhancement"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies",
+          "amount": 515.00,
+          "from": ["additional-pension"],
+          "add": ["cpp.first-enhancement", "cpp.second-enhancement"],
+          "expected": 515.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Gains assurables, « Total pour ce dossier » de la paie 10",
+          "amount": 55000.00,
+          "from": ["insurable-earnings"],
+          "add": ["ei.insurable-earnings"],
+          "expected": 55000.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10",
+          "amount": 896.50,
+          "from": ["ei"],
+          "add": ["ei.premium"],
+          "expected": 896.50,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC, au RPC2 et à l'AE, « Total pour ce dossier » de la paie 10",
+          "amount": 3960.80,
+          "from": ["pension", "second-pension", "ei"],
+          "add": ["total.contributions"],
+          "expected": 3960.75,
+          "gap": 0.05
+        }
+      ]
+    },
+    {
+      "source": "taxtips-calculateur-impot-canada",
+      "capture": "2026-11-24-taxtips-impot-ottawa-single-55000",
+      "flow": "taxtips-ontario",
+      "lines": [
+        {
+          "label": "Deduction for enhanced CPP contributions on employment income, 22215",
+          "amount": 515.00,
+          "from": ["cpp-enhanced-deduction"],
+          "add": ["federal.cpp-enhanced-deduction"],
+          "expected": 515.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Federal tax before non-refundable tax credits (A), Line 40400",
+          "amount": 7628.00,
+          "from": ["federal-tax-before-credits"],
+          "add": ["federal.tax-on-taxable-income"],
+          "expected": 7627.90,
+          "gap": 0.10
+        },
+        {
+          "label": "Basic personal amount, federal, Line 30000",
+          "amount": 16452.00,
+          "from": ["federal-basic-personal-amount"],
+          "add": ["federal.basic-personal-amount"],
+          "expected": 16452.00,
+          "gap": 0.00
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), federal, Line 30800",
+          "amount": 2549.00,
+          "from": ["federal-cpp-amount"],
+          "add": ["federal.cpp-base-amount"],
+          "expected": 2549.25,
+          "gap": -0.25
+        },
+        {
+          "label": "Employment insurance, federal, Lines 31200",
+          "amount": 897.00,
+          "from": ["federal-ei-amount"],
+          "add": ["federal.ei-premium-amount"],
+          "expected": 896.50,
+          "gap": 0.50
+        },
+        {
+          "label": "Canada employment credit amount, Line 31260",
+          "amount": 1501.00,
+          "from": ["federal-canada-employment-amount"],
+          "add": ["federal.canada-employment-amount"],
+          "expected": 1501.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), federal, Line 33500",
+          "amount": 21399.00,
+          "from": ["federal-credit-amounts"],
+          "add": ["federal.credit-amounts"],
+          "expected": 21398.75,
+          "gap": 0.25
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, federal",
+          "amount": 2996.00,
+          "from": ["federal-non-refundable-credits"],
+          "add": ["federal.non-refundable-credits"],
+          "expected": 2995.83,
+          "gap": 0.17
+        },
+        {
+          "label": "Subtotal basic federal tax (zero if negative), Line 42900",
+          "amount": 4632.00,
+          "from": ["federal-basic-tax"],
+          "add": ["federal.basic-tax"],
+          "expected": 4632.07,
+          "gap": -0.07
+        },
+        {
+          "label": "Fed Line 42000 Net federal tax",
+          "amount": 4632.00,
+          "from": ["federal-net-tax"],
+          "add": ["federal.net-tax"],
+          "expected": 4632.07,
+          "gap": -0.07
+        },
+        {
+          "label": "ON tax before non-refundable tax credits (A), Line 40400",
+          "amount": 2776.00,
+          "from": ["ontario-tax-before-credits"],
+          "add": ["ontario.tax-on-taxable-income"],
+          "expected": 2775.85,
+          "gap": 0.15
+        },
+        {
+          "label": "Basic personal amount, ON, Line 30000",
+          "amount": 12989.00,
+          "from": ["ontario-basic-personal-amount"],
+          "add": ["ontario.basic-personal-amount"],
+          "expected": 12989.00,
+          "gap": 0.00
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), ON, Line 30800",
+          "amount": 2549.00,
+          "from": ["ontario-cpp-amount"],
+          "add": ["ontario.cpp-base-amount"],
+          "expected": 2549.25,
+          "gap": -0.25
+        },
+        {
+          "label": "Employment insurance, ON, Lines 31200",
+          "amount": 897.00,
+          "from": ["ontario-ei-amount"],
+          "add": ["ontario.ei-premium-amount"],
+          "expected": 896.50,
+          "gap": 0.50
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), ON, Line 33500",
+          "amount": 16435.00,
+          "from": ["ontario-credit-amounts"],
+          "add": ["ontario.credit-amounts"],
+          "expected": 16434.75,
+          "gap": 0.25
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, ON",
+          "amount": 830.00,
+          "from": ["ontario-non-refundable-credits"],
+          "add": ["ontario.non-refundable-credits"],
+          "expected": 829.95,
+          "gap": 0.05
+        },
+        {
+          "label": "Tax subtotal before dividend tax credits (A) - (C), ON",
+          "amount": 1946.00,
+          "from": ["ontario-tax-after-credits"],
+          "add": ["ontario.basic-tax"],
+          "expected": 1945.90,
+          "gap": 0.10
+        },
+        {
+          "label": "Ontario provincial surtax",
+          "amount": 0.00,
+          "from": ["ontario-surtax"],
+          "add": ["ontario.surtax"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Subtotal basic ON tax (zero if negative), Line 42900",
+          "amount": 1946.00,
+          "from": ["ontario-basic-tax"],
+          "add": ["ontario.tax-before-reduction"],
+          "expected": 1945.90,
+          "gap": 0.10
+        },
+        {
+          "label": "Tax reduction - non-refundable, can’t exceed tax prior to reduction",
+          "amount": 0.00,
+          "from": ["ontario-tax-reduction"],
+          "add": ["ontario.tax-reduction"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "ON low income individuals and families tax (LIFT) credit - non-refundable",
+          "amount": 0.00,
+          "from": ["ontario-lift-credit"],
+          "add": ["ontario.lift.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Ontario health premium",
+          "amount": 600.00,
+          "from": ["ontario-health-premium"],
+          "add": ["ontario.health-premium"],
+          "expected": 600.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Provincial or territorial tax (zero if negative), Line 42800",
+          "amount": 2546.00,
+          "from": ["ontario-tax"],
+          "add": ["ontario.tax"],
+          "expected": 2545.90,
+          "gap": 0.10
+        },
+        {
+          "label": "Total federal and ON income taxes",
+          "amount": 7178.00,
+          "from": ["total-income-tax"],
+          "add": ["total.income-tax"],
+          "expected": 7177.97,
+          "gap": 0.03
+        },
+        {
+          "label": "CPP & enhanced CPP paid on employment income",
+          "amount": 3064.00,
+          "from": ["cpp-paid"],
+          "add": ["cpp.base", "cpp.first-enhancement", "cpp.second-enhancement"],
+          "expected": 3064.25,
+          "gap": -0.25
+        },
+        {
+          "label": "EI paid on employment income",
+          "amount": 897.00,
+          "from": ["ei-paid"],
+          "add": ["ei.premium"],
+          "expected": 896.50,
+          "gap": 0.50
+        },
+        {
+          "label": "Total taxes, clawbacks, CPP/EI premiums",
+          "amount": 11139.00,
+          "from": ["total"],
+          "add": ["total.taxes-and-contributions"],
+          "expected": 11138.72,
+          "gap": 0.28
+        }
+      ]
+    }
+  ],
   "verification": {
     "status": "captured",
     "by": "agent",

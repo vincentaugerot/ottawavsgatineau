@@ -1,0 +1,266 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import type { Server } from 'node:http';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { after, before, describe, test } from 'node:test';
+import type { CaptureMeta, FlowAmounts } from '../src/capture.ts';
+import { parseEnglishAmount, parseFrenchAmount, readCase, sum } from '../src/flow.ts';
+import { amountsOf, parsePdocResult, PERIODS, type PdocResult } from '../flows/cra-pdoc.ts';
+import { flow as quebec } from '../flows/finances-quebec-revenu-disponible.ts';
+import { flow as taxtips } from '../flows/taxtips-ontario.ts';
+import { entries, newCapturesDir, pngSize, runCapture, startServer, stopServer } from './fixtures.ts';
+
+const CASES = fileURLToPath(new URL('../../../data/reference-cases/2026/', import.meta.url));
+const ottawa = (income: number) => join(CASES, `ottawa-single-${income}.json`);
+const gatineau = (income: number) => join(CASES, `gatineau-single-${income}.json`);
+
+const readJson = async <T>(path: string) => JSON.parse(await readFile(path, 'utf8')) as T;
+const amountOf = (amounts: FlowAmounts, key: string) => {
+  const found = amounts.amounts.find((amount) => amount.key === key);
+  assert.ok(found !== undefined, `no amount ${key}`);
+  return found.amount;
+};
+
+let server: Server;
+let baseUrl: string;
+
+before(async () => {
+  ({ server, baseUrl } = await startServer());
+});
+
+after(async () => {
+  await stopServer(server);
+});
+
+describe('amounts as the calculators write them', () => {
+  test('French: spaces between thousands, a decimal comma, a minus sign, a dash for none', () => {
+    assert.equal(parseFrenchAmount('16 452,00'), 16452);
+    assert.equal(parseFrenchAmount('25 000,00'), 25000);
+    assert.equal(parseFrenchAmount('−1 003'), -1003);
+    assert.equal(parseFrenchAmount('-4 632,07'), -4632.07);
+    assert.equal(parseFrenchAmount('0,5'), 0.5);
+    assert.equal(parseFrenchAmount('―'), null);
+    assert.equal(parseFrenchAmount(''), null);
+    assert.throws(() => parseFrenchAmount('(Maximum)'), /is not an amount/);
+  });
+
+  test('English: commas between thousands, parentheses for a negative amount, a hyphen for zero, n/a for none', () => {
+    assert.equal(parseEnglishAmount('4,632'), 4632);
+    assert.equal(parseEnglishAmount('$11,139'), 11139);
+    assert.equal(parseEnglishAmount('(2,996)'), -2996);
+    assert.equal(parseEnglishAmount(' - '), 0);
+    assert.equal(parseEnglishAmount('1,234.56'), 1234.56);
+    assert.equal(parseEnglishAmount('n/a in ON'), null);
+    assert.throws(() => parseEnglishAmount('(2,996'), /is not an amount/);
+    assert.throws(() => parseEnglishAmount('4.632,07'), /is not an amount/);
+  });
+
+  test('amounts add up in cents', () => {
+    assert.equal(sum([0.1, 0.2]), 0.3);
+    assert.equal(sum(Array.from({ length: 10 }, () => 1029.06)), 10290.6);
+  });
+});
+
+describe('the result page of the payroll calculator', () => {
+  // The tenth pay of the year of ottawa-single-250000, as the real calculator answered it on 2026-11-24 (an excerpt of text.txt).
+  const TENTH_PAY = [
+    "Revenu du salaire ou traitement\t\t25 000,00\t",
+    "Retenue d'impôt fédéral\t5 385,38\t\t",
+    "Retenue d'impôt provincial\t3 439,23\t\t",
+    "Total des retenues d'impôts sur le revenu\t\t8 824,61\t",
+    'Retenues pour le RPC\t\t0,00\t',
+    'Retenues pour le RPC2\t\t0,00\t',
+    "Retenues pour l'AE\t\t0,00\t",
+    'Total des retenues\t\t\t8 824,61',
+    'Autres montants',
+    'Retenues des cotisations supplémentaires du RPC',
+    '0,00',
+    'Montants cumulatifs annuel\tMontant inscrit\tTotal pour ce dossier',
+    'Gains ouvrant droit à pension\t85 000,00\t85 000,00\t(Maximum)',
+    'Cotisations au RPC\t4 230,45\t4 230,45\t(Maximum)',
+    'Cotisations au RPC2\t416,00\t416,00\t(Maximum)',
+    'Gains assurables\t68 900,00\t68 900,00\t(Maximum)',
+    "Cotisations à l'AE retenues\t1 123,07\t1 123,07\t(Maximum)",
+  ].join('\n');
+
+  test('gives the withholdings of the pay and the totals of the year, a note « (Maximum) » left aside', () => {
+    assert.deepEqual(parsePdocResult(TENTH_PAY), {
+      federalTax: 5385.38,
+      provincialTax: 3439.23,
+      pension: 0,
+      secondPension: 0,
+      ei: 0,
+      additionalPension: 0,
+      total: { pensionableEarnings: 85000, pension: 4230.45, secondPension: 416, insurableEarnings: 68900, ei: 1123.07 },
+    });
+  });
+
+  test('reads the QPP for a pay in Quebec', () => {
+    const quebecPay = TENTH_PAY.replace('le RPC\t', 'le RRQ (1)\t').replace('le RPC2\t', 'le RRQ2(1)\t').replace(/au RPC/g, 'au RRQ').replace('du RPC', 'du RRQ');
+    assert.equal(parsePdocResult(quebecPay).total.pension, 4230.45);
+  });
+
+  test('refuses a page without its lines', () => {
+    assert.throws(() => parsePdocResult('Calcul du salaire'), /No (line|amount)/);
+  });
+
+  test('refuses a year whose pays do not add up to the totals of the calculator', () => {
+    const pay = (pension: number, total: number): PdocResult => ({
+      federalTax: 1,
+      provincialTax: 1,
+      pension,
+      secondPension: 0,
+      ei: 0,
+      additionalPension: 0,
+      total: { pensionableEarnings: 1, pension: total, secondPension: 0, insurableEarnings: 1, ei: 0 },
+    });
+    assert.equal(amountsOf([pay(10, 10), pay(10, 20)]).find((amount) => amount.key === 'pension')?.amount, 20);
+    assert.throws(() => amountsOf([pay(10, 10), pay(10, 10)]), /the year was not replayed/);
+  });
+});
+
+describe('a flow', { concurrency: 3 }, () => {
+  test('cra-pdoc pays the salary in ten pays and replays the year to date, the contributions stopping at their maximums', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'cra-pdoc', '--case', ottawa(250000), '--url', `${baseUrl}/pdoc/beta/entry`, '--id', '2026-11-24-test-cdrp', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const dir = join(capturesDir, '2026-11-24-test-cdrp');
+    assert.deepEqual(await entries(dir), ['amounts.json', 'meta.json', 'screenshot.png', 'text.txt']);
+    const text = await readFile(join(dir, 'text.txt'), 'utf8');
+    const pages = text.split('\f\n');
+    assert.equal(pages.length, PERIODS);
+    assert.match(pages[0]!, /Gains ouvrant droit à pension\t0,00\t25 000,00/);
+    assert.match(pages[9]!, /Cotisations au RPC\t4 230,45\t4 230,45\t\(Maximum\)/);
+
+    const meta = await readJson<CaptureMeta>(join(dir, 'meta.json'));
+    assert.equal(meta.kind, 'html');
+    assert.equal(meta.finalUrl, `${baseUrl}/pdoc/beta/results`);
+    assert.equal(meta.textSha256, createHash('sha256').update(await readFile(join(dir, 'text.txt'))).digest('hex'));
+    assert.deepEqual(meta.files, { screenshot: 'screenshot.png', text: 'text.txt', amounts: 'amounts.json' });
+    assert.deepEqual(meta.flow, {
+      name: 'cra-pdoc',
+      // A case of the repository is named by its path from the root, as the case files name each other.
+      case: 'data/reference-cases/2026/ottawa-single-250000.json',
+      inputs: { year: '2026', province: 'ONTARIO', periods: '10', salaryPerPeriod: '25000.00', claimCode: 'CLAIM_CODE_1' },
+      pages: PERIODS,
+    });
+    assert.equal(pngSize(await readFile(join(dir, 'screenshot.png'))).width, 1280);
+
+    const amounts = await readJson<FlowAmounts>(join(dir, 'amounts.json'));
+    assert.equal(amounts.flow, 'cra-pdoc');
+    // The stand-in withholds 10 % and 5 % of each pay once the claim codes are chosen.
+    assert.equal(amountOf(amounts, 'federal-tax'), 25000);
+    assert.equal(amountOf(amounts, 'provincial-tax'), 12500);
+    assert.equal(amountOf(amounts, 'pension'), 4230.45);
+    assert.equal(amountOf(amounts, 'second-pension'), 416);
+    assert.equal(amountOf(amounts, 'ei'), 1123.07);
+    assert.equal(amountOf(amounts, 'pensionable-earnings'), 85000);
+    assert.equal(amountOf(amounts, 'insurable-earnings'), 68900);
+  });
+
+  test('cra-pdoc calculates a pay in Quebec without provincial tax', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'cra-pdoc', '--case', gatineau(30000), '--url', `${baseUrl}/pdoc/beta/entry`, '--id', '2026-11-24-test-cdrp-qc', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-24-test-cdrp-qc', 'amounts.json'));
+    assert.equal(amounts.inputs['province'], 'QUEBEC');
+    assert.equal(amountOf(amounts, 'federal-tax'), 3000);
+    assert.equal(amountOf(amounts, 'provincial-tax'), 0);
+    assert.equal(amountOf(amounts, 'pension'), sum(Array.from({ length: PERIODS }, () => Math.round((3000 - 350) * 0.0595 * 100) / 100)));
+    assert.equal(amountOf(amounts, 'second-pension'), 0);
+  });
+
+  test('finances-quebec-revenu-disponible enters a person living alone and reads the column 2026, a dash read as none', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'finances-quebec-revenu-disponible', '--case', gatineau(55000), '--url', `${baseUrl}/quebec.html`, '--id', '2026-11-24-test-rd', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const dir = join(capturesDir, '2026-11-24-test-rd');
+    const text = await readFile(join(dir, 'text.txt'), 'utf8');
+    // The amounts are read-only fields, written in the text as their values; the blocks of detail are open.
+    assert.match(text, /Personne vivant seule/);
+    assert.match(text, /Impôt sur le revenu des particuliers\s+−5 500/);
+    assert.match(text, /Régime d’assurance médicaments du Québec\s+―/);
+    const amounts = await readJson<FlowAmounts>(join(dir, 'amounts.json'));
+    assert.deepEqual(amounts.inputs, { situation: 'Personne vivant seule', income: '55000', age: '40' });
+    assert.equal(amountOf(amounts, 'quebec-income-tax'), -5500);
+    assert.equal(amountOf(amounts, 'federal-income-tax'), -3850);
+    assert.equal(amountOf(amounts, 'quebec-solidarity'), 500);
+    assert.equal(amountOf(amounts, 'qpp'), -3245);
+    assert.equal(amountOf(amounts, 'drug-insurance'), null);
+    assert.equal(amountOf(amounts, 'disposable-income'), 55000 * 0.83 - 3000 + 40);
+    assert.equal(amounts.amounts.length, 29);
+  });
+
+  test('taxtips-ontario enters an employment income of Ontario in 2026 and reads each line by its row and column', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'taxtips-ontario', '--case', ottawa(85000), '--url', `${baseUrl}/taxtips.html`, '--id', '2026-11-24-test-taxtips', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const dir = join(capturesDir, '2026-11-24-test-taxtips');
+    const amounts = await readJson<FlowAmounts>(join(dir, 'amounts.json'));
+    assert.deepEqual(amounts.inputs, { province: 'ON', year: '2026', birthYear: '1986', workersBenefit: 'N', employmentIncome: '85000' });
+    assert.equal(amountOf(amounts, 'federal-net-tax'), 8500);
+    assert.equal(amountOf(amounts, 'ontario-tax'), 4750);
+    assert.equal(amountOf(amounts, 'federal-tax-before-credits'), 11900);
+    assert.equal(amountOf(amounts, 'ontario-tax-before-credits'), 4293);
+    assert.equal(amountOf(amounts, 'federal-canada-employment-amount'), 1501);
+    assert.equal(amountOf(amounts, 'ontario-lift-credit'), -100);
+    assert.equal(amountOf(amounts, 'ontario-surtax'), 0);
+    assert.equal(amountOf(amounts, 'cpp-enhanced-deduction'), -850);
+    assert.equal(amounts.amounts.length, 28);
+    assert.match(await readFile(join(dir, 'text.txt'), 'utf8'), /Fed Line 42000 Net federal tax\s+8,500/);
+  });
+
+  test('that the page does not support fails, and writes nothing', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'taxtips-ontario', '--case', ottawa(85000), '--url', `${baseUrl}/quebec.html`, '--id', '2026-11-24-test-wrong-page', '--timeout', '20', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 1);
+    assert.match(run.stderr, /capture failed \((navigation-failed|timeout)\)/);
+    assert.deepEqual(await entries(capturesDir), []);
+  });
+});
+
+describe('the arguments of a flow', { concurrency: 3 }, () => {
+  const refusals: [string, string[], RegExp][] = [
+    ['--flow without --case', ['--flow', 'cra-pdoc', '--id', '2026-11-24-test-x'], /--flow and --case go together/],
+    ['--case without --flow', ['--case', ottawa(30000), '--url', 'https://example.org/', '--id', '2026-11-24-test-x'], /--flow and --case go together/],
+    ['an unknown flow', ['--flow', 'wealthsimple', '--case', ottawa(30000), '--id', '2026-11-24-test-x'], /Unknown flow "wealthsimple"/],
+    ['a case that does not exist', ['--flow', 'cra-pdoc', '--case', ottawa(31000), '--id', '2026-11-24-test-x'], /Cannot read the case/],
+    ['a case of Gatineau for the calculator of Ontario', ['--flow', 'taxtips-ontario', '--case', gatineau(30000), '--id', '2026-11-24-test-x'], /covers a resident of Ontario/],
+    ['a case of Ottawa for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawa(30000), '--id', '2026-11-24-test-x'], /covers a person living alone in Quebec/],
+    ['a flow with a selector', ['--flow', 'cra-pdoc', '--case', ottawa(30000), '--selector', 'main', '--id', '2026-11-24-test-x'], /do not apply to a flow/],
+    ['a flow with a file', ['--flow', 'cra-pdoc', '--case', ottawa(30000), '--file', 'guide.pdf', '--url', 'https://example.org/', '--id', '2026-11-24-test-x'], /give one of them/],
+  ];
+  for (const [name, args, message] of refusals) {
+    test(`${name} is refused with exit code 2, before any page opens`, async () => {
+      const capturesDir = await newCapturesDir();
+      const run = await runCapture([...args, '--captures-dir', capturesDir]);
+
+      assert.equal(run.code, 2, run.stderr);
+      assert.match(run.stderr, message);
+      assert.deepEqual(await entries(capturesDir), []);
+    });
+  }
+
+  test('a flow knows the official URL of its calculator, and the inputs of each case', () => {
+    assert.equal(quebec.url, 'https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp');
+    assert.equal(taxtips.url, 'https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm');
+    assert.deepEqual(taxtips.inputsOf(readCase(ottawa(125000))), { province: 'ON', year: '2026', birthYear: '1986', workersBenefit: 'N', employmentIncome: '125000' });
+  });
+});

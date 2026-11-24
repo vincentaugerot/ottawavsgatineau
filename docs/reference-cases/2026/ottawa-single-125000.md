@@ -106,4 +106,58 @@ Total « impôts et cotisations » : **34 827,72 $**, soit l'impôt fédéral ne
 
 ## Relevés d'oracle
 
-Aucun pour l'instant : la tâche 1.11 relève le calculateur en ligne des retenues sur la paie de l'ARC et un second calculateur de l'impôt de l'Ontario, et ajoute ici la table des écarts.
+Chaque relevé compare les montants d'un oracle aux lignes du cas (tâche 1.11, `data/reference-cases/README.md`) : le montant de l'oracle sans son signe, le montant attendu (les lignes du cas qu'il couvre) et l'écart, oracle moins feuille. Un écart d'au plus un dollar est l'arrondi de l'oracle ; chaque écart de plus d'un dollar a son explication sous le tableau.
+
+### Calculateur en direct de retenues sur la paie de l'ARC
+
+Calculateur en direct de retenues sur la paie de l'ARC (`cra-cdrp`, autorité A, version du 2026-10-28 affichée sur ses pages), capture `2026-11-24-cra-cdrp-ottawa-single-125000`, prise par le parcours `cra-pdoc` de `tools/capture`. Le CDRP n'a pas de période de paie annuelle (dix paies par an au moins) et son mode « Vérifier les cotisations au RPC et à l'AE » ne couvre que 2025 : le parcours rejoue l'année en dix paies de 12 500,00 $ (125 000,00 $ ÷ 10), datées du 15 mars au 15 décembre 2026, avec le code de demande 1 (le CDRP calcule lui-même le montant personnel de base) et, à chaque paie, les cumuls annuels des paies précédentes, puis additionne les dix retenues. Une retenue d'impôt annualise sa paie (facteur P = 10) et s'arrondit au cent à chaque paie : elle approche l'impôt de l'année, sans l'égaler.
+
+| Montant de l'oracle | Lignes du cas | Oracle | Feuille | Écart |
+|---|---|---|---|---|
+| Retenue d'impôt fédéral, somme des 10 paies | `federal.net-tax` | 18 802,58 $ | 18 802,14 $ | +0,44 $ |
+| Retenue d'impôt provincial, somme des 10 paies | `ontario.tax` | 10 256,10 $ | 10 256,06 $ | +0,04 $ |
+| Retenues d'impôt fédéral et provincial, somme des 10 paies | `total.income-tax` | 29 058,68 $ | 29 058,20 $ | +0,48 $ |
+| Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10 | `cpp.base` + `cpp.first-enhancement` | 4 230,45 $ | 4 230,45 $ | 0,00 $ |
+| Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10 | `cpp.second-enhancement` | 416,00 $ | 416,00 $ | 0,00 $ |
+| Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies | `cpp.first-enhancement` + `cpp.second-enhancement` | 1 127,00 $ | 1 127,00 $ | 0,00 $ |
+| Gains assurables, « Total pour ce dossier » de la paie 10 | `ei.insurable-earnings` | 68 900,00 $ | 68 900,00 $ | 0,00 $ |
+| Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10 | `ei.premium` | 1 123,07 $ | 1 123,07 $ | 0,00 $ |
+| Cotisations au RPC, au RPC2 et à l'AE, « Total pour ce dossier » de la paie 10 | `total.contributions` | 5 769,52 $ | 5 769,52 $ | 0,00 $ |
+
+Aucun écart de plus d'un dollar.
+
+### Calculateur de l'impôt de TaxTips.ca
+
+Canadian Income Tax Calculator de TaxTips.ca (`taxtips-calculateur-impot-canada`, autorité C : un calculateur privé reconnu, faute d'oracle officiel complet de l'impôt de l'Ontario), capture `2026-11-24-taxtips-impot-ottawa-single-125000`, prise par le parcours `taxtips-ontario` de `tools/capture` : Ontario, 2026, né en 1986, revenu d'emploi de 125 000,00 $ (case 14 du T4), sans l'Allocation canadienne pour les travailleurs. Le calculateur arrondit chaque ligne au dollar.
+
+| Montant de l'oracle | Lignes du cas | Oracle | Feuille | Écart |
+|---|---|---|---|---|
+| Deduction for enhanced CPP contributions on employment income, 22215 | `federal.cpp-enhanced-deduction` | 1 127,00 $ | 1 127,00 $ | 0,00 $ |
+| Federal tax before non-refundable tax credits (A), Line 40400 | `federal.tax-on-taxable-income` | 21 966,00 $ | 21 965,51 $ | +0,49 $ |
+| Basic personal amount, federal, Line 30000 | `federal.basic-personal-amount` | 16 452,00 $ | 16 452,00 $ | 0,00 $ |
+| CPP on employment earnings (excluding enhanced CPP), federal, Line 30800 | `federal.cpp-base-amount` | 3 519,00 $ | 3 519,45 $ | −0,45 $ |
+| Employment insurance, federal, Lines 31200 | `federal.ei-premium-amount` | 1 123,00 $ | 1 123,07 $ | −0,07 $ |
+| Canada employment credit amount, Line 31260 | `federal.canada-employment-amount` | 1 501,00 $ | 1 501,00 $ | 0,00 $ |
+| Subtotal for non-refundable tax credits (B), federal, Line 33500 | `federal.credit-amounts` | 22 596,00 $ | 22 595,52 $ | +0,48 $ |
+| Line 33800 Non-refundable tax credits, federal | `federal.non-refundable-credits` | 3 163,00 $ | 3 163,37 $ | −0,37 $ |
+| Subtotal basic federal tax (zero if negative), Line 42900 | `federal.basic-tax` | 18 802,00 $ | 18 802,14 $ | −0,14 $ |
+| Fed Line 42000 Net federal tax | `federal.net-tax` | 18 802,00 $ | 18 802,14 $ | −0,14 $ |
+| ON tax before non-refundable tax credits (A), Line 40400 | `ontario.tax-on-taxable-income` | 9 448,00 $ | 9 448,22 $ | −0,22 $ |
+| Basic personal amount, ON, Line 30000 | `ontario.basic-personal-amount` | 12 989,00 $ | 12 989,00 $ | 0,00 $ |
+| CPP on employment earnings (excluding enhanced CPP), ON, Line 30800 | `ontario.cpp-base-amount` | 3 519,00 $ | 3 519,45 $ | −0,45 $ |
+| Employment insurance, ON, Lines 31200 | `ontario.ei-premium-amount` | 1 123,00 $ | 1 123,07 $ | −0,07 $ |
+| Subtotal for non-refundable tax credits (B), ON, Line 33500 | `ontario.credit-amounts` | 17 632,00 $ | 17 631,52 $ | +0,48 $ |
+| Line 33800 Non-refundable tax credits, ON | `ontario.non-refundable-credits` | 890,00 $ | 890,39 $ | −0,39 $ |
+| Tax subtotal before dividend tax credits (A) - (C), ON | `ontario.basic-tax` | 8 558,00 $ | 8 557,83 $ | +0,17 $ |
+| Ontario provincial surtax | `ontario.surtax` | 948,00 $ | 948,23 $ | −0,23 $ |
+| Subtotal basic ON tax (zero if negative), Line 42900 | `ontario.tax-before-reduction` | 9 506,00 $ | 9 506,06 $ | −0,06 $ |
+| Tax reduction - non-refundable, can’t exceed tax prior to reduction | `ontario.tax-reduction` | 0,00 $ | 0,00 $ | 0,00 $ |
+| ON low income individuals and families tax (LIFT) credit - non-refundable | `ontario.lift.credit` | 0,00 $ | 0,00 $ | 0,00 $ |
+| Ontario health premium | `ontario.health-premium` | 750,00 $ | 750,00 $ | 0,00 $ |
+| Provincial or territorial tax (zero if negative), Line 42800 | `ontario.tax` | 10 256,00 $ | 10 256,06 $ | −0,06 $ |
+| Total federal and ON income taxes | `total.income-tax` | 29 058,00 $ | 29 058,20 $ | −0,20 $ |
+| CPP & enhanced CPP paid on employment income | `cpp.base` + `cpp.first-enhancement` + `cpp.second-enhancement` | 4 646,00 $ | 4 646,45 $ | −0,45 $ |
+| EI paid on employment income | `ei.premium` | 1 123,00 $ | 1 123,07 $ | −0,07 $ |
+| Total taxes, clawbacks, CPP/EI premiums | `total.taxes-and-contributions` | 34 828,00 $ | 34 827,72 $ | +0,28 $ |
+
+Aucun écart de plus d'un dollar.

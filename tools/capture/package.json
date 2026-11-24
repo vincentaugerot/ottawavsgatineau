@@ -1,7 +1,7 @@
 {
   "name": "@ottawavsgatineau/capture",
-  "version": "0.2.0",
-  "description": "Captures a source page or PDF into data/captures/<captureId>/ as the proof of a cited value.",
+  "version": "0.3.0",
+  "description": "Captures a source page or PDF, or the result of a calculator filled by a scripted flow, into data/captures/<captureId>/ as the proof of a cited value or an oracle.",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.23.0",

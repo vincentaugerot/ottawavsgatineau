@@ -1,0 +1,53 @@
+{
+  "flow": "cra-pdoc",
+  "case": "data/reference-cases/2026/gatineau-single-125000.json",
+  "inputs": {
+    "year": "2026",
+    "province": "QUEBEC",
+    "periods": "10",
+    "salaryPerPeriod": "12500.00",
+    "claimCode": "CLAIM_CODE_1"
+  },
+  "amounts": [
+    {
+      "key": "federal-tax",
+      "label": "Retenue d'impôt fédéral, somme des 10 paies",
+      "amount": 15645.91
+    },
+    {
+      "key": "provincial-tax",
+      "label": "Retenue d'impôt provincial, somme des 10 paies",
+      "amount": 0
+    },
+    {
+      "key": "pension",
+      "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+      "amount": 4479.3
+    },
+    {
+      "key": "second-pension",
+      "label": "Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10",
+      "amount": 416
+    },
+    {
+      "key": "ei",
+      "label": "Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10",
+      "amount": 895.7
+    },
+    {
+      "key": "additional-pension",
+      "label": "Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies",
+      "amount": 1127
+    },
+    {
+      "key": "pensionable-earnings",
+      "label": "Gains ouvrant droit à pension, « Total pour ce dossier » de la paie 10",
+      "amount": 85000
+    },
+    {
+      "key": "insurable-earnings",
+      "label": "Gains assurables, « Total pour ce dossier » de la paie 10",
+      "amount": 68900
+    }
+  ]
+}

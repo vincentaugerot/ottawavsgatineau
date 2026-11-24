@@ -1,0 +1,40 @@
+{
+  "id": "2026-11-24-cra-cdrp-gatineau-single-85000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/entry",
+  "finalUrl": "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/results",
+  "capturedAt": "2026-11-24T14:38:56.054Z",
+  "httpStatus": 200,
+  "title": "Calcul du salaire : résultats",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "4346c2c4e1ecff74ef52c1e27494c21c0bf5208084f48c670de4402e1bf0de27",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "cra-pdoc",
+    "case": "data/reference-cases/2026/gatineau-single-85000.json",
+    "inputs": {
+      "year": "2026",
+      "province": "QUEBEC",
+      "periods": "10",
+      "salaryPerPeriod": "8500.00",
+      "claimCode": "CLAIM_CODE_1"
+    },
+    "pages": 10
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.3.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

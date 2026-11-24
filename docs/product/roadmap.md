@@ -564,7 +564,7 @@ HardSlice à l'épreuve : comme 1.9.
 
 ### 1.11 Relever les oracles officiels des dix cas
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : les feuilles de 1.9 et 1.10 sont calculées à la main. Les oracles officiels les confrontent avant qu'aucun code n'existe (architecture, D5) : le calculateur du revenu disponible du ministère des Finances du Québec pour les cas de Gatineau, et le calculateur en ligne des retenues sur la paie de l'ARC (PDOC) pour les cotisations des dix cas et pour les retenues d'impôt sur une paie annuelle, qui approchent l'impôt annuel d'un salarié sans autre revenu. Il n'existe pas d'oracle officiel complet de l'impôt de l'Ontario : pour les cas d'Ottawa, ajouter un second calculateur réputé, cité comme autorité C.
 
@@ -581,6 +581,43 @@ Critères d'acceptation :
 - `pnpm --dir tools/capture test` et le check réussissent.
 
 HardSlice à l'épreuve : rien (outillage et documents). Le dire dans le résumé.
+
+#### Résultat
+
+- **Trois parcours scriptés** dans `tools/capture/flows/` (version 0.3.0 de l'outil, options `--flow <nom> --case <cas.json>`) : chacun lit le foyer d'un cas, remplit son calculateur, enregistre ses pages de résultat comme une capture ordinaire et écrit les montants lus dans `amounts.json` ; `meta.json` nomme le parcours, le cas, les valeurs saisies et le nombre de pages (`flow`). `text.txt` écrit chaque champ du formulaire avec sa valeur, puisque les calculateurs affichent leurs résultats dans des champs que `innerText` omet. Les tests (`pnpm --dir tools/capture test`, 55 tests, 21 de plus) font tourner les trois parcours sur des cas réels contre des pages locales qui reproduisent la forme des calculateurs ; les vingt relevés réels du 2026-11-24 en sont l'essai documenté (`tools/capture/README.md`).
+- **Les oracles retenus**, trois sources ajoutées au registre, aucune valeur citée :
+  - `cra-cdrp`, le calculateur en direct de retenues sur la paie de l'ARC (autorité A, version du 2026-10-28), pour les dix cas. Il n'a pas de paie annuelle (dix paies par an au moins) et son mode « Vérifier les cotisations au RPC et à l'AE » ne couvre que 2025 : le parcours rejoue l'année en dix paies, avec le code de demande 1 et les cumuls des paies précédentes saisis à chaque paie (le CDRP ne les reporte pas et refuse un cumul nul). Au Québec, il ne calcule ni le RQAP ni l'impôt du Québec.
+  - `finances-quebec-calculateur-revenu-disponible`, le calculateur du revenu disponible 2025 et 2026 du ministère des Finances du Québec (autorité A, mis à jour le 18 juin 2026), pour les cinq cas de Gatineau : impôt du Québec, impôt fédéral net de l'abattement, RRQ, AE, RQAP, au dollar.
+  - `taxtips-calculateur-impot-canada`, le calculateur de TaxTips.ca (autorité C), pour les cinq cas d'Ottawa, ligne à ligne : 27 montants du fédéral et de l'Ontario, au dollar. Écartés : le calculateur d'EY (le revenu imposable seulement, le seul montant personnel de base, sans contribution-santé) et celui de Wealthsimple (HTTP 403 à l'outil).
+- **Vingt relevés** (`data/captures/2026-11-24-cra-cdrp-<cas>`, `-finances-quebec-revenu-disponible-<cas>`, `-taxtips-impot-<cas>`), deux par cas, dans `oracles` des dix cas (255 comparaisons) et dans une table d'écarts à la fin de chaque feuille. Le format du README change : chaque comparaison donne le montant de l'oracle sans signe, les clés de `amounts.json` qu'il additionne, les lignes du cas qu'il couvre (`add`, `subtract`), le montant attendu, l'écart et son explication, obligatoire au-delà d'un dollar ; `ReferenceCases` vérifie chacun de ces champs contre la capture et le cas, et qu'un cas a au moins un relevé.
+
+| Cas | Impôt fédéral (feuille) | CDRP | TaxTips ou Finances Québec | Plus grand des autres écarts |
+|---|---|---|---|---|
+| Ottawa 30 000 $ | 1 397,37 $ | 1 397,40 $ | 1 397 $ | 0,47 $ |
+| Ottawa 55 000 $ | 4 632,07 $ | 4 632,10 $ | 4 632 $ | 0,50 $ |
+| Ottawa 85 000 $ | 10 226,60 $ | 10 226,63 $ | 10 227 $ | 0,50 $ |
+| Ottawa 125 000 $ | 18 802,14 $ | 18 802,58 $ | 18 802 $ | 0,49 $ |
+| Ottawa 250 000 $ | 53 524,01 $ | 53 523,65 $ | 53 524 $ | 0,50 $ |
+| Gatineau 30 000 $ (net de l'abattement) | 1 152,46 $ | 1 152,50 $ | 1 152 $ | 0,50 $ |
+| Gatineau 55 000 $ | 3 840,28 $ | 3 840,30 $ | 3 840 $ | 1,00 $ (trois arrondis au dollar, expliqué) |
+| Gatineau 85 000 $ | 8 493,97 $ | 8 493,99 $ | 8 494 $ | 0,50 $ |
+| Gatineau 125 000 $ | 15 645,50 $ | 15 645,91 $ | 15 646 $ | 0,51 $ |
+| Gatineau 250 000 $ | 44 638,26 $ | 44 638,01 $ | 44 638 $ | 0,39 $ |
+
+- **Écarts de plus d'un dollar**, tous expliqués, aucune erreur de feuille :
+  - Ottawa 30 000 $, CDRP : la retenue de l'Ontario (1 054,80 $ pour 300,00 $) n'a pas de terme pour le CIPFR (formule T2 du T4127 de 2026) : elle retient l'impôt de l'Ontario après la réduction (754,74 $) plus la contribution-santé, que la déclaration ramène à 300 $ par le CIPFR.
+  - Ottawa 30 000 $, TaxTips.ca : le CIPFR affiché est le crédit utilisé (755 $, limité à l'impôt), la feuille donne le crédit calculé de l'ON428-A (875 $) ; l'impôt de l'Ontario est le même (300 $).
+  - Gatineau, Finances Québec : la prime du régime public d'assurance médicaments (744 $ à 30 000 $, 766 $ au-delà), que le calculateur suppose sans option pour un régime collectif, alors que le cas a celui de l'employeur (décision du mainteneur de 1.10).
+- Tous les autres écarts sont d'au plus un dollar : l'arrondi au dollar de TaxTips.ca et de Finances Québec (la moitié vers le haut), et l'arrondi au cent de chacune des dix paies du CDRP, qui annualise chaque paie. Les cotisations au RPC, au RRQ et à l'AE du CDRP égalent les feuilles à 0,05 $ près ; les maximums (RPC 4 230,45 $, RRQ 4 479,30 $, RPC2 et RRQ2 416,00 $, AE 1 123,07 $ et 895,70 $) sont exacts.
+- `bash scripts/check.sh` : code 0 (328 unitaires, 91 d'architecture, 24 d'intégration). `pnpm --dir tools/capture test` : 55 tests.
+- HardSlice : aucune entrée au journal des frictions. La tâche ne touche que l'outil de capture, les données et les documents.
+
+#### Ce qui change les tâches suivantes
+
+- Tâches 1.12 à 1.14, puis 1.15 et suivantes : les tests du calcul comparent au cent avec les lignes des cas, jamais avec les oracles ; les relevés d'oracle restent la contre-vérification des cas. Un test peut lire `oracles` pour vérifier à un dollar près (1.14), en reprenant les explications : la retenue du CDRP à 30 000 $ à Ottawa ne se compare pas à `ontario.tax`, et la prime d'assurance médicaments de Finances Québec ne se compare pas tant que le profil n'a pas de choix de régime.
+- Tâche 1.14 : TaxTips.ca affiche le CIPFR utilisé, pas le crédit calculé ; la trace peut garder les deux, comme la feuille (`ontario.lift.credit` puis `ontario.tax-after-lift`).
+- Un nouveau cas (couple, enfants, 65 ans et plus) demande d'étendre le parcours de chaque calculateur (`singleAdult` de `tools/capture/src/flow.ts` refuse tout autre foyer), puis un relevé par oracle. Un calculateur qui change de page casse son parcours : le relevé échoue sans rien écrire, et le parcours se corrige avec sa page de test.
+- Quand le mode de vérification des cotisations du CDRP couvrira 2026, ou s'il gagne une paie annuelle, le parcours `cra-pdoc` peut le suivre sous un nouvel identifiant de capture.
 
 ### 1.12 Taxation : cotisations RPC et AE d'un salarié de l'Ontario
 
