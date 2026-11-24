@@ -227,7 +227,7 @@ HardSlice à l'épreuve : où vit un store chargé au démarrage que plusieurs m
 
 ### 1.5 Sources : lister les sources et les citations à contre-vérifier
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : le mainteneur contre-vérifie lui-même chaque citation avec codex, hors de la file (architecture, D3 et D4). Il lui faut la liste de ce qui l'attend, et une procédure que codex peut suivre seul. C'est aussi la première slice de l'API.
 
@@ -244,6 +244,26 @@ Critères d'acceptation :
 - Le check réussit.
 
 HardSlice à l'épreuve : une première query sans agrégat ni base, écrite à la main sur la forme du template ; HS004, HS006, HS015, HS016 et HS018 sur un handler qui ne lit pas EF Core.
+
+#### Résultat
+
+- **Slice `GetSources`**, `GET /sources` (`src/OttawaVsGatineau/Features/Sources/GetSources/GetSources.cs`), écrite à la main comme le prévoit D6, sur la forme copiée d'un `hardslice-query --result filtered --parameters Year:int,Status:string` généré contre un agrégat jetable dans une copie de la solution hors du dépôt : la query `GetSourcesQuery(int? Year, string? Status)`, ses DTO, son validateur, son handler `internal` et son endpoint `TypedResults`, enregistrés dans `SourcesModule` par les lignes que le template imprime. Le handler lit `ReferenceCatalog` et `TimeProvider`, jamais `AppDbContext`.
+  - Réponse : la liste des `SourceDto` (`id`, `publisher`, `title`, `url`, `authority` `A` à `D`, `authorityJustification`, `language`, `citations`), chaque `CitationDto` avec `file`, `year`, `path`, `value`, `quote`, `location`, `capture`, `recordedOn`, `interpretation { level, justification }`, `verification { status, by, on, note }` (codes des fichiers : `counter-checked`, `maintainer`), `validUntil` et `confidence` (`official`, `estimate`, `to-confirm`), calculé par `Citation.ConfidenceOn`.
+  - Ordre : dans chaque source, les citations par niveau d'interprétation décroissant (les 3 d'abord), puis dans l'ordre des fichiers et des valeurs ; les sources par le niveau le plus haut de leurs citations, puis dans l'ordre du registre.
+  - Filtres facultatifs et cumulables : `year` (de 2000 à 2099, le format des fichiers ; une année sans fichier rend une liste vide) et `status` (`captured`, `counter-checked`, `reviewed`, `disputed`). Sans filtre, toutes les sources du registre, même sans citation ; avec un filtre, seules celles qui gardent au moins une citation. Un filtre invalide répond 400 par le validateur (`?status=verified`, `?status=`, `?year=1999`), une année qui n'est pas un nombre répond 400 au binding.
+  - La date du jour est celle d'Ottawa (`America/Toronto`), tirée de `TimeProvider` : c'est elle qui décide si un prix courant vaut encore.
+- **Note de vérification** (demandée par le Résultat de 1.4) : `verification.note`, facultatif, ajouté au format (`data/README.md`), au lecteur et à `Verification(status, by, on, note = null)`. Une note vide est refusée, et `disputed` exige une note (ce qui n'a pas été retrouvé dans la source).
+- **Procédure** `docs/sources/contre-verification.md` (en français) : lancer l'API sans base, lister `?status=captured`, puis pour chaque citation ouvrir l'URL sans la capture, retrouver, comparer, poser `counter-checked`, `reviewed` (une interprétation 3 acceptée par le mainteneur) ou `disputed` avec sa note, `maintainer` et la date ; relancer l'API, lancer le check, commiter ; avec le texte à donner à codex, qui commite sans pousser et laisse au mainteneur la décision `reviewed`. Suivie telle quelle depuis cette copie : `dotnet run` sur une chaîne de connexion vers un port fermé démarre, `curl` sert la liste (une source, aucune citation), `?status=captured` rend `[]`, `?status=verified` et `?year=abc` répondent 400.
+- **Tests** : 22 tests unitaires de plus (301 en tout) : `GetSourcesValidatorTests` (15), la note dans `VerificationTests` (7 cas de plus, moins celui d'une contestation sans note, désormais refusée) et dans `ReferenceCatalogTests` (1). 10 tests d'intégration de plus (24 en tout), dans `GetSourcesTests`, sur un catalogue de test (trois sources A, B et C, dont une sans citation ; huit citations de chaque niveau et de chaque statut, deux prix courants autour du jour) et une `FakeTimeProvider` : la liste complète et son ordre, le filtre par statut, le filtre par année et les deux filtres ensemble, quatre 400, le niveau de chaque citation comparé à la règle du domaine, le jour d'Ottawa plutôt que celui d'UTC, et la liste des vraies données embarquées.
+- `bash scripts/check.sh` : code 0 en 26 secondes (301 unitaires, 91 d'architecture, 24 d'intégration), aucun marqueur `TODO(hardslice):`.
+- HardSlice : HS004, HS015, HS016 et HS018 s'appliquent à la slice comme à une autre (le hook d'édition a signalé HS015 entre l'écriture de la slice et son enregistrement, puis plus rien). HS006 n'a rien à examiner dans un handler qui ne lit aucun `DbSet`. Deux entrées ajoutées au journal des frictions : la query sans agrégat écrite à la main (ce que les règles ont vu, aucun filtre facultatif ni filtre d'énumération dans le template) ; le DTO d'une liste nommé au pluriel pour chacun de ses éléments (`SourceDto` choisi plutôt que `SourcesDto`).
+
+#### Ce qui change les tâches suivantes
+
+- P3 peut commencer dès qu'une tâche de données (1.6 à 1.11) a commité ses citations : `GET /sources?status=captured` les liste.
+- Une citation `disputed` porte une `note` ; un agent n'en écrit jamais (il n'écrit que `captured` par `agent`). Une citation recapturée repart de `captured`.
+- Les codes des statuts, autorités et vérificateurs (`ReferenceDataReader.NameOf`, `StatusOf`, `StatusNames`) sont `internal` au module `Sources`, et les noms des niveaux (`official`, `estimate`, `to-confirm`) sont dans la slice `GetSources`. La tâche 1.17 (`CompareHouseholds`) qui affiche le niveau d'un poste ne peut pas utiliser un type d'une autre slice (HS016) ni l'interne d'un autre module (HS012) : elle met ces noms au contrat public de `Sources` et `GetSources` les y reprend. Elle prend aussi le jour d'Ottawa (`America/Toronto`) pour `LineConfidence`, comme `GetSources`.
+- Sur le VPS des agents, le port 5080 est déjà pris par une autre application : y lancer l'API sur un autre port (`--urls http://localhost:5081`), comme le dit la procédure.
 
 ### 1.6 Données 2026 : impôt fédéral et cotisations hors Québec
 

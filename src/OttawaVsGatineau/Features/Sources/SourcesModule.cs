@@ -1,3 +1,7 @@
+using FluentValidation;
+using OttawaVsGatineau.Features.Sources.GetSources;
+using OttawaVsGatineau.Shared.Messaging;
+
 namespace OttawaVsGatineau.Features.Sources;
 
 // The public contract of the module: Program.cs registers and maps it, other modules use only the types of this namespace (HS012).
@@ -11,12 +15,15 @@ public static class SourcesModule
     // ReferenceDataException that lists every error, and the application never starts on them.
     public static IServiceCollection AddSourcesModule(this IServiceCollection services) =>
         services
-            .AddSingleton(ReferenceCatalog.LoadEmbedded());
+            .AddSingleton(ReferenceCatalog.LoadEmbedded())
+            .AddScoped<IRequestHandler<GetSourcesQuery, IReadOnlyList<SourceDto>>, GetSourcesHandler>()
+            .AddScoped<IValidator<GetSourcesQuery>, GetSourcesValidator>();
 
     // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
     public static IEndpointRouteBuilder MapSourcesModule(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup(Route);
+        GetSourcesEndpoint.Map(group);
         return endpoints;
     }
 }

@@ -12,7 +12,6 @@ public sealed class VerificationTests
     [InlineData(VerificationStatus.Captured, Verifier.Maintainer)]
     [InlineData(VerificationStatus.CounterChecked, Verifier.Maintainer)]
     [InlineData(VerificationStatus.Reviewed, Verifier.Maintainer)]
-    [InlineData(VerificationStatus.Disputed, Verifier.Maintainer)]
     public void Holds_its_status_who_set_it_and_when(VerificationStatus status, Verifier by)
     {
         var verification = new Verification(status, by, On);
@@ -20,8 +19,38 @@ public sealed class VerificationTests
         verification.Status.ShouldBe(status);
         verification.By.ShouldBe(by);
         verification.On.ShouldBe(On);
+        verification.Note.ShouldBeNull();
         verification.ShouldBe(new Verification(status, by, On));
         verification.ShouldNotBe(new Verification(status, by, On.AddDays(1)));
+    }
+
+    [Theory]
+    [InlineData(VerificationStatus.Captured, Verifier.Agent)]
+    [InlineData(VerificationStatus.CounterChecked, Verifier.Maintainer)]
+    [InlineData(VerificationStatus.Reviewed, Verifier.Maintainer)]
+    [InlineData(VerificationStatus.Disputed, Verifier.Maintainer)]
+    public void Holds_the_note_of_its_status(VerificationStatus status, Verifier by)
+    {
+        var verification = new Verification(status, by, On, "Le taux est au tableau 2 et non au tableau 1.");
+
+        verification.Note.ShouldBe("Le taux est au tableau 2 et non au tableau 1.");
+        verification.ShouldBe(new Verification(status, by, On, "Le taux est au tableau 2 et non au tableau 1."));
+        verification.ShouldNotBe(new Verification(status, by, On, "Une autre note."));
+    }
+
+    [Fact]
+    public void Refuses_a_dispute_without_its_note()
+    {
+        Should.Throw<DomainException>(() => new Verification(VerificationStatus.Disputed, Verifier.Maintainer, On))
+            .Message.ShouldBe("A disputed citation needs a note that says what was not found in the source.");
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("  ")]
+    public void Refuses_a_blank_note(string note)
+    {
+        Should.Throw<DomainException>(() => new Verification(VerificationStatus.CounterChecked, Verifier.Maintainer, On, note));
     }
 
     [Theory]
@@ -30,7 +59,7 @@ public sealed class VerificationTests
     [InlineData(VerificationStatus.Disputed)]
     public void Refuses_a_status_of_the_maintainer_set_by_an_agent(VerificationStatus status)
     {
-        Should.Throw<DomainException>(() => new Verification(status, Verifier.Agent, On));
+        Should.Throw<DomainException>(() => new Verification(status, Verifier.Agent, On, "Une note."));
     }
 
     [Theory]

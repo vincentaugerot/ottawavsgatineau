@@ -28,7 +28,7 @@ OttawaVsGatineau is an ASP.NET Core API organized in vertical slices around a ri
 
 Modules and slices:
 
-- `Sources`: no slice yet. Public contract: `ReferenceCatalog`, the reference data of `data/`, loaded and validated by `AddSourcesModule`.
+- `Sources`: slice `GetSources` (`GET /sources?year=&status=`: the sources of the registry with their citations and the level each one shows today, the interpretations 3 first; a query without stored aggregate, written by hand as D6 says). Public contract: `ReferenceCatalog`, the reference data of `data/`, loaded and validated by `AddSourcesModule`. The maintainer cross-checks citations with `docs/sources/contre-verification.md`.
 
 ## Golden rules
 

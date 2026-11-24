@@ -151,7 +151,7 @@ public sealed class ReferenceCatalogTests
     {
         var citation = Citation(extra: """, "note": "à revoir" """)
             .Replace("\"level\": 1,", "\"level\": 1, \"by\": \"agent\",")
-            .Replace("\"on\": \"2026-11-24\" }", "\"on\": \"2026-11-24\", \"note\": \"\" }");
+            .Replace("\"on\": \"2026-11-24\" }", "\"on\": \"2026-11-24\", \"comment\": \"\" }");
         var document = IncomeTax(firstRate: $$"""{ "value": 0.14, "unit": "percent", "citation": {{citation}} }""");
         var registry = Registry.Replace("\"language\": \"fr\"", "\"language\": \"fr\", \"lang\": \"fr\"").Replace("\"sources\": [", "\"version\": 1, \"sources\": [");
 
@@ -164,7 +164,7 @@ public sealed class ReferenceCatalogTests
             "data/2026/federal/income-tax.json: $.brackets[0].rate.unit: unknown field, expected value, citation.",
             "data/2026/federal/income-tax.json: $.brackets[0].rate.citation.note: unknown field, expected source, quote, location, capture, recordedOn, interpretation, verification, validUntil.",
             "data/2026/federal/income-tax.json: $.brackets[0].rate.citation.interpretation.by: unknown field, expected level, justification.",
-            "data/2026/federal/income-tax.json: $.brackets[0].rate.citation.verification.note: unknown field, expected status, by, on.",
+            "data/2026/federal/income-tax.json: $.brackets[0].rate.citation.verification.comment: unknown field, expected status, by, on, note.",
         ]);
     }
 
@@ -221,6 +221,25 @@ public sealed class ReferenceCatalogTests
         ErrorsOf(Files(IncomeTax(firstRate: Cited(0.14m, Citation(extra: """, "validUntil": "2026-11-23" """))))).ShouldBe(
         [
             "data/2026/federal/income-tax.json: $.brackets[0].rate.citation: A citation of the source 'cra-taux-imposition-2026' cannot stop holding on 2026-11-23, before it was recorded on 2026-11-24.",
+        ]);
+    }
+
+    [Fact]
+    public void Reads_the_note_of_a_verification_and_refuses_a_dispute_without_one()
+    {
+        var disputed = Citation(status: "disputed", by: "maintainer")
+            .Replace("\"on\": \"2026-11-24\" }", "\"on\": \"2026-11-24\", \"note\": \"Valeur absente de la page à cette date.\" }");
+        var valid = ReferenceCatalog.Load(Files(IncomeTax(firstRate: Cited(0.14m, disputed))));
+
+        valid.Value(2026, Jurisdiction.Federal, "income-tax", "$.brackets[0].rate").Citation.Verification.ShouldBe(
+            new Verification(VerificationStatus.Disputed, Verifier.Maintainer, new DateOnly(2026, 11, 24), "Valeur absente de la page à cette date."));
+        ErrorsOf(Files(IncomeTax(firstRate: Cited(0.14m, Citation(status: "disputed", by: "maintainer"))))).ShouldBe(
+        [
+            "data/2026/federal/income-tax.json: $.brackets[0].rate.citation.verification: A disputed citation needs a note that says what was not found in the source.",
+        ]);
+        ErrorsOf(Files(IncomeTax(firstRate: Cited(0.14m, disputed.Replace("\"Valeur absente de la page à cette date.\"", "12"))))).ShouldBe(
+        [
+            "data/2026/federal/income-tax.json: $.brackets[0].rate.citation.verification.note: expected a string, found the number 12.",
         ]);
     }
 

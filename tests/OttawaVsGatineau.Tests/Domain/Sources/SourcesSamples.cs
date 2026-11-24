@@ -18,7 +18,11 @@ internal static class SourcesSamples
         new(level, "Read as it stands in the table.");
 
     public static Verification Verification(VerificationStatus status = VerificationStatus.CounterChecked) =>
-        new(status, status == VerificationStatus.Captured ? Verifier.Agent : Verifier.Maintainer, Today.AddDays(-1));
+        new(
+            status,
+            status == VerificationStatus.Captured ? Verifier.Agent : Verifier.Maintainer,
+            Today.AddDays(-1),
+            status == VerificationStatus.Disputed ? "The rate is not in the table of the source." : null);
 
     public static Citation Citation(
         SourceAuthority authority = SourceAuthority.A,

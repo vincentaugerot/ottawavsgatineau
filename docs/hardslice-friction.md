@@ -127,3 +127,19 @@ Template for an entry:
 - Workaround tried: none needed. The unit tests live at the path of the code, in `tests/OttawaVsGatineau.Tests/Features/Sources/`, which HS018 accepts as the test folder of the module.
 - Verdict: improvement suggestion. A `hardslice-contract-service --module <Module> --name <Name>` that writes the service in the module namespace, its registration line for `Add<Module>Module` and its unit test file, would close the last gap of "never by hand".
 - Status: open.
+
+## 2026-11-24: hardslice-query, a query without stored aggregate written by hand: what the rules saw, and optional filters
+
+- Task: roadmap 1.5, slice `GetSources` (`GET /sources?year=&status=`), which reads `ReferenceCatalog` and `TimeProvider`, never `AppDbContext`.
+- What happened: as D6 decided, the slice was written by hand, after generating `hardslice-query --result filtered --parameters Year:int,Status:string` against a throwaway aggregate in a scratch copy of the solution to copy its exact form (one `GetSources.cs` with the query, its DTO, its validator, an `internal` handler and a `TypedResults` endpoint; validator tests and integration tests at the same path). HS004, HS015, HS016 and HS018 held it as any slice: the edit hook reported HS015 (`'GetSourcesEndpoint.Map', which 'SourcesModule' never calls`) right after the slice file was written and before its registration, the only order in which a hand-written slice can be written, then nothing. HS006 has nothing to examine in a handler that reads no `DbSet`: it neither reports nor proves anything there, which is right, but leaves a hand-written query without the guarantee the template gives. Two gaps of the template for this need: a filter is always required (`NotNull`, `NotEmpty`, and a generated test of the 400 of a request without the filters), with no form for an optional one such as `?year=`; and a filter of an enum of the domain is a `string` whose validator checks the codes by hand, as the skill says.
+- Workaround tried: nullable filters validated only when present (`InclusiveBetween(2000, 2099)` on `int?`, `Must(...).When(status is not null)` against the codes of the reference files), and the generated 400 test turned into a theory of invalid filters.
+- Verdict: missing template option. Suggestions: `hardslice-query --result computed` (already logged), an optional filter in `--parameters` (`Year:int?`) with a rule applied only when present and a test of the request without it, and an enum type for a filter, bound from its code.
+- Status: open.
+
+## 2026-11-24: hardslice-query, the DTO of a list is named in the plural for each of its elements
+
+- Task: roadmap 1.5, slice `GetSources`.
+- What happened: the skill names the DTO "after the slice without its verb" (`GetScheduledTrips` returns `ScheduledTripsDto`), and `--result filtered` keeps that name for each element of the list it returns: `GetProbes` returns `IReadOnlyList<ProbesDto>`, each one a single probe. For `GetSources`, that is one `SourcesDto` per source, which reads as a list in the OpenAPI document and the TypeScript types the site will generate from it. Nothing says how to name the DTOs nested in it either (here the citations of a source, their interpretation and verification).
+- Workaround tried: `SourceDto`, one source with its `CitationDto` list, `InterpretationDto` and `VerificationDto`, all in `GetSources.cs`. No rule checks the name.
+- Verdict: improvement suggestion: name the element of a list in the singular (`GetSources` returns `IReadOnlyList<SourceDto>`), and say in the skill where nested DTOs go and how they are named.
+- Status: open.

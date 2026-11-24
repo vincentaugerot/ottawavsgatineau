@@ -17,6 +17,7 @@ internal sealed partial class ReferenceDataReader
     private static readonly string[] CitationOptionalFields = ["validUntil"];
     private static readonly string[] InterpretationFields = ["level", "justification"];
     private static readonly string[] VerificationFields = ["status", "by", "on"];
+    private static readonly string[] VerificationOptionalFields = ["note"];
     private static readonly string[] DocumentFields = ["year", "jurisdiction", "subject"];
 
     private static readonly Dictionary<string, Jurisdiction> Jurisdictions = new(StringComparer.Ordinal)
@@ -61,6 +62,19 @@ internal sealed partial class ReferenceDataReader
 
     public static string NameOf(Jurisdiction jurisdiction) =>
         Jurisdictions.Single(entry => entry.Value == jurisdiction).Key;
+
+    // The code of a status, an authority or a verifier in the reference files, such as counter-checked, A or maintainer.
+    public static string NameOf(VerificationStatus status) => Statuses.Single(entry => entry.Value == status).Key;
+
+    public static string NameOf(SourceAuthority authority) => Authorities.Single(entry => entry.Value == authority).Key;
+
+    public static string NameOf(Verifier verifier) => Verifiers.Single(entry => entry.Value == verifier).Key;
+
+    // The codes of the verification statuses, in the order of the format: captured, counter-checked, reviewed, disputed.
+    public static IReadOnlyCollection<string> StatusNames => Statuses.Keys;
+
+    // The status of that code, or null when it is none of StatusNames.
+    public static VerificationStatus? StatusOf(string code) => Statuses.TryGetValue(code, out var status) ? status : null;
 
     public static ReferenceCatalog Read(IReadOnlyDictionary<string, byte[]> files)
     {
@@ -309,13 +323,17 @@ internal sealed partial class ReferenceDataReader
 
     private Verification? Verification(JsonElement element, string path)
     {
-        if (Fields(element, path, VerificationFields) is not { } fields)
+        if (Fields(element, path, VerificationFields, VerificationOptionalFields) is not { } fields)
             return null;
 
         var status = Code(fields, "status", path, Statuses);
         var by = Code(fields, "by", path, Verifiers);
         var on = Date(fields, "on", path);
-        return status is null || by is null || on is null ? null : Build(path, () => new Verification(status.Value, by.Value, on.Value));
+        var note = fields.ContainsKey("note") ? Text(fields, "note", path) : null;
+        if (status is null || by is null || on is null || (fields.ContainsKey("note") && note is null))
+            return null;
+
+        return Build(path, () => new Verification(status.Value, by.Value, on.Value, note));
     }
 
     // The fields of an object, each refused when it is not one of those expected or comes twice, and the missing required ones
