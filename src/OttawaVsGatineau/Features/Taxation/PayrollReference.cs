@@ -4,7 +4,8 @@ using OttawaVsGatineau.Features.Sources;
 
 namespace OttawaVsGatineau.Features.Taxation;
 
-// The translation of data/<year>/federal/payroll.json (format in data/README.md) into the payroll parameters of the domain. It reads
+// The translation of data/<year>/federal/payroll.json and data/<year>/quebec/payroll.json (format in data/README.md) into the payroll
+// parameters of the domain, outside Quebec (Federal) and in Quebec (Quebec). It reads
 // the values by their JSON path and fails with a ReferenceDataException that lists every error at once, each naming the file and the
 // path at fault: a value missing, a value the domain refuses (an amount with more than two decimals, a rate outside [0, 1]), or a
 // rule between values that the domain refuses (a basic exemption above the maximum), reported at the path of their group.
@@ -12,8 +13,7 @@ public static class PayrollReference
 {
     public const string Subject = "payroll";
 
-    // The paths that the parameters of an employee outside Quebec read. $.ei.quebecEmployeeRate (an employee in Quebec) is read by
-    // the calculation that uses it.
+    // The paths of data/<year>/federal/payroll.json that the parameters of an employee outside Quebec read.
     public const string MaximumPensionableEarnings = "$.cpp.maximumPensionableEarnings";
     public const string BasicExemption = "$.cpp.basicExemption";
     public const string BaseRate = "$.cpp.baseRate";
@@ -25,6 +25,20 @@ public static class PayrollReference
     public const string SecondEnhancementDeductedShare = "$.cpp.taxTreatment.secondEnhancementDeductedShare";
     public const string MaximumInsurableEarnings = "$.ei.maximumInsurableEarnings";
     public const string EmployeeRate = "$.ei.employeeRate";
+
+    // The path of data/<year>/federal/payroll.json that the parameters of an employee in Quebec read, with $.ei.maximumInsurableEarnings.
+    public const string QuebecEmployeeRate = "$.ei.quebecEmployeeRate";
+
+    // The paths of data/<year>/quebec/payroll.json that the parameters of an employee in Quebec read. The tax treatments of the QPP and
+    // of the QPIP ($.qpp.federalTaxTreatment, $.qpp.quebecTaxTreatment, $.qpip.federalTaxTreatment) are read by the income tax.
+    public const string QppMaximumPensionableEarnings = "$.qpp.maximumPensionableEarnings";
+    public const string QppBasicExemption = "$.qpp.basicExemption";
+    public const string QppBaseRate = "$.qpp.baseRate";
+    public const string QppFirstEnhancementRate = "$.qpp.firstEnhancementRate";
+    public const string QppAdditionalMaximumPensionableEarnings = "$.qpp.additionalMaximumPensionableEarnings";
+    public const string QppSecondEnhancementRate = "$.qpp.secondEnhancementRate";
+    public const string QpipMaximumInsurableEarnings = "$.qpip.maximumInsurableEarnings";
+    public const string QpipEmployeeRate = "$.qpip.employeeRate";
 
     public static FederalPayrollParameters Federal(ReferenceDocument document)
     {
@@ -57,6 +71,50 @@ public static class PayrollReference
         var ei = reader.Build("$.ei", () => new EiParameters(maximumInsurableEarnings!, employeeRate!));
         var parameters = reader.Build("$", () => new FederalPayrollParameters(document.Year, cpp!, ei!));
 
+        return reader.Result(parameters);
+    }
+
+    // The parameters of an employee in Quebec: the QPP and the QPIP of data/<year>/quebec/payroll.json, and employment insurance at the
+    // rate in Quebec of data/<year>/federal/payroll.json of the same year. The errors of both files are gathered, each naming its file.
+    public static QuebecPayrollParameters Quebec(ReferenceDocument quebec, ReferenceDocument federal)
+    {
+        ArgumentNullException.ThrowIfNull(quebec);
+        ArgumentNullException.ThrowIfNull(federal);
+        if (quebec.Jurisdiction != Jurisdiction.Quebec || quebec.Subject != Subject)
+            throw new ArgumentException($"{quebec.File} is not the Quebec payroll file: read data/<year>/quebec/{Subject}.json.", nameof(quebec));
+        if (federal.Jurisdiction != Jurisdiction.Federal || federal.Subject != Subject)
+            throw new ArgumentException($"{federal.File} is not the federal payroll file: read data/<year>/federal/{Subject}.json.", nameof(federal));
+        if (federal.Year != quebec.Year)
+            throw new ArgumentException($"{federal.File} is not of the year of {quebec.File}: read data/{quebec.Year}/federal/{Subject}.json.", nameof(federal));
+
+        var reader = new ReferenceReader(quebec);
+        var maximumPensionableEarnings = reader.Money(QppMaximumPensionableEarnings);
+        var basicExemption = reader.Money(QppBasicExemption);
+        var baseRate = reader.Rate(QppBaseRate);
+        var firstEnhancementRate = reader.Rate(QppFirstEnhancementRate);
+        var additionalMaximumPensionableEarnings = reader.Money(QppAdditionalMaximumPensionableEarnings);
+        var secondEnhancementRate = reader.Rate(QppSecondEnhancementRate);
+        var qpipMaximumInsurableEarnings = reader.Money(QpipMaximumInsurableEarnings);
+        var qpipEmployeeRate = reader.Rate(QpipEmployeeRate);
+
+        var qpp = reader.Build("$.qpp", () => new QppParameters(
+            maximumPensionableEarnings!,
+            basicExemption!,
+            baseRate!,
+            firstEnhancementRate!,
+            additionalMaximumPensionableEarnings!,
+            secondEnhancementRate!));
+        var qpip = reader.Build("$.qpip", () => new QpipParameters(qpipMaximumInsurableEarnings!, qpipEmployeeRate!));
+
+        var federalReader = new ReferenceReader(federal);
+        var eiMaximumInsurableEarnings = federalReader.Money(MaximumInsurableEarnings);
+        var quebecEmployeeRate = federalReader.Rate(QuebecEmployeeRate);
+        var ei = federalReader.Build("$.ei", () => new EiParameters(eiMaximumInsurableEarnings!, quebecEmployeeRate!));
+
+        if (federalReader.Errors.Count > 0)
+            throw new ReferenceDataException([.. reader.Errors, .. federalReader.Errors]);
+
+        var parameters = reader.Build("$", () => new QuebecPayrollParameters(quebec.Year, qpp!, qpip!, ei!));
         return reader.Result(parameters);
     }
 }

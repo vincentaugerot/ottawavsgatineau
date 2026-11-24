@@ -22,6 +22,21 @@ internal static class TaxationSamples
 
     public static EiParameters Ei() => new(Dollars(65000m), new Rate(0.016m));
 
+    public static QppParameters Qpp() => new(
+        maximumPensionableEarnings: Dollars(70000m),
+        basicExemption: Dollars(3500m),
+        baseRate: new Rate(0.053m),
+        firstEnhancementRate: new Rate(0.01m),
+        additionalMaximumPensionableEarnings: Dollars(80000m),
+        secondEnhancementRate: new Rate(0.04m));
+
+    public static QpipParameters Qpip() => new(Dollars(100000m), new Rate(0.005m));
+
+    // Employment insurance at the rate of an employee in Quebec, with the same maximum as outside Quebec.
+    public static EiParameters QuebecEi() => new(Dollars(65000m), new Rate(0.013m));
+
+    public static QuebecPayrollParameters QuebecPayroll() => new(2026, Qpp(), Qpip(), QuebecEi());
+
     // Brackets of 10 % up to 50 000 $, 20 % up to 100 000 $, then 30 %.
     public static BracketSchedule Brackets() => new(
     [

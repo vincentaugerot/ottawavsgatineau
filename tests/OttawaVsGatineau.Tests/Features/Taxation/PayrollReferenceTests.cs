@@ -7,8 +7,8 @@ using static OttawaVsGatineau.Tests.Features.Taxation.TaxationFiles;
 
 namespace OttawaVsGatineau.Tests.Features.Taxation;
 
-// The translation of data/<year>/federal/payroll.json into the parameters of the domain, on files written by the tests in the format
-// of data/README.md, then on the real file.
+// The translation of data/<year>/federal/payroll.json and data/<year>/quebec/payroll.json into the parameters of the domain, on files
+// written by the tests in the format of data/README.md, then on the real files.
 public sealed class PayrollReferenceTests
 {
     private const string File = PayrollFile;
@@ -26,7 +26,8 @@ public sealed class PayrollReferenceTests
             new EiParameters(new Money(68900m), new Rate(0.0163m))));
     }
 
-    public static TheoryData<string> PayrollPaths() => [.. PayrollValues.Keys];
+    // The paths that the parameters outside Quebec read: the rate in Quebec is read by those in Quebec.
+    public static TheoryData<string> PayrollPaths() => [.. PayrollValues.Keys.Where(path => path != "ei.quebecEmployeeRate")];
 
     [Theory]
     [MemberData(nameof(PayrollPaths))]
@@ -35,6 +36,12 @@ public sealed class PayrollReferenceTests
         var exception = Should.Throw<ReferenceDataException>(() => PayrollReference.Federal(Document(Payroll(without: name))));
 
         exception.Errors.ShouldBe([$"{File}: $.{name}: value missing."]);
+    }
+
+    [Fact]
+    public void Reads_no_rate_in_quebec_for_the_parameters_outside_quebec()
+    {
+        PayrollReference.Federal(Document(Payroll(without: "ei.quebecEmployeeRate"))).Ei.EmployeeRate.ShouldBe(new Rate(0.0163m));
     }
 
     [Fact]
@@ -128,5 +135,143 @@ public sealed class PayrollReferenceTests
             .Errors.ShouldBe([$"{File}: $.ei.employeeRate: value missing."]);
     }
 
+    [Fact]
+    public void Translates_every_value_of_the_qpp_and_of_the_qpip_and_ei_at_the_rate_in_quebec()
+    {
+        var parameters = PayrollReference.Quebec(QuebecDocument(QuebecPayroll()), Document(Payroll()));
+
+        parameters.ShouldBe(new QuebecPayrollParameters(
+            2026,
+            new QppParameters(new Money(74600m), new Money(3500m), new Rate(0.053m), new Rate(0.01m), new Money(85000m), new Rate(0.04m)),
+            new QpipParameters(new Money(103000m), new Rate(0.0043m)),
+            new EiParameters(new Money(68900m), new Rate(0.013m))));
+    }
+
+    public static TheoryData<string> QuebecPayrollPaths() => [.. QuebecPayrollValues.Keys];
+
+    [Theory]
+    [MemberData(nameof(QuebecPayrollPaths))]
+    public void Fails_on_a_missing_value_of_the_quebec_file_naming_its_file_and_its_path(string name)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() =>
+            PayrollReference.Quebec(QuebecDocument(QuebecPayroll(without: name)), Document(Payroll())));
+
+        exception.Errors.ShouldBe([$"{QuebecPayrollFile}: $.{name}: value missing."]);
+    }
+
+    [Theory]
+    [InlineData("ei.maximumInsurableEarnings")]
+    [InlineData("ei.quebecEmployeeRate")]
+    public void Fails_on_a_missing_value_of_ei_in_the_federal_file_naming_that_file(string name)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() =>
+            PayrollReference.Quebec(QuebecDocument(QuebecPayroll()), Document(Payroll(without: name))));
+
+        exception.Errors.ShouldBe([$"{File}: $.{name}: value missing."]);
+    }
+
+    [Fact]
+    public void Reads_nothing_of_the_cpp_nor_the_rate_outside_quebec_for_the_parameters_in_quebec()
+    {
+        var federal = Document(Payroll(without: "ei.employeeRate"));
+
+        PayrollReference.Quebec(QuebecDocument(QuebecPayroll()), federal).Ei.EmployeeRate.ShouldBe(new Rate(0.013m));
+    }
+
+    [Theory]
+    [InlineData("qpp.baseRate", 5.3, "$.qpp.baseRate", "The rate 5.3 is not a fraction between 0 and 1.")]
+    [InlineData("qpip.maximumInsurableEarnings", 103000.005, "$.qpip.maximumInsurableEarnings", "The amount 103000.005 $ has more than two decimals")]
+    [InlineData("qpp.basicExemption", 80000, "$.qpp", "The maximum pensionable earnings of the QPP")]
+    [InlineData("qpp.additionalMaximumPensionableEarnings", 70000, "$.qpp", "The additional maximum pensionable earnings of the QPP")]
+    [InlineData("qpip.maximumInsurableEarnings", 0, "$.qpip", "The maximum insurable earnings of the QPIP")]
+    public void Fails_on_a_value_or_a_rule_that_the_domain_refuses_naming_its_path_or_its_group(string name, double value, string path, string message)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() =>
+            PayrollReference.Quebec(QuebecDocument(QuebecPayroll(changed: (name, (decimal)value))), Document(Payroll())));
+
+        exception.Errors.Single().ShouldStartWith($"{QuebecPayrollFile}: {path}: {message}");
+    }
+
+    [Fact]
+    public void Gathers_every_error_of_both_files_at_once()
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => PayrollReference.Quebec(
+            QuebecDocument(QuebecPayroll(without: "qpp.baseRate", changed: ("qpip.employeeRate", -0.0043m))),
+            Document(Payroll(without: "ei.quebecEmployeeRate"))));
+
+        exception.Errors.Count.ShouldBe(3);
+        exception.Errors[0].ShouldBe($"{QuebecPayrollFile}: $.qpp.baseRate: value missing.");
+        exception.Errors[1].ShouldStartWith($"{QuebecPayrollFile}: $.qpip.employeeRate: The rate -0.0043");
+        exception.Errors[2].ShouldBe($"{File}: $.ei.quebecEmployeeRate: value missing.");
+    }
+
+    [Fact]
+    public void Refuses_documents_that_are_not_both_payroll_files_of_the_same_year()
+    {
+        var quebec = QuebecDocument(QuebecPayroll());
+        var federal = Document(Payroll());
+        var federal2027 = TaxationFiles.Catalog(("data/2027/federal/payroll.json", Payroll().Replace("\"year\": 2026", "\"year\": 2027", StringComparison.Ordinal)))
+            .Document(2027, Jurisdiction.Federal, PayrollReference.Subject);
+
+        Should.Throw<ArgumentException>(() => PayrollReference.Quebec(federal, federal)).Message.ShouldContain("not the Quebec payroll file");
+        Should.Throw<ArgumentException>(() => PayrollReference.Quebec(quebec, quebec)).Message.ShouldContain("not the federal payroll file");
+        Should.Throw<ArgumentException>(() => PayrollReference.Quebec(quebec, federal2027)).Message.ShouldContain("not of the year of");
+    }
+
+    [Fact]
+    public void Translates_the_real_payroll_files_of_2026_for_an_employee_in_quebec()
+    {
+        var catalog = ReferenceCatalog.LoadEmbedded();
+
+        var parameters = PayrollReference.Quebec(
+            catalog.Document(2026, Jurisdiction.Quebec, PayrollReference.Subject), catalog.Document(2026, Jurisdiction.Federal, PayrollReference.Subject));
+
+        parameters.Year.ShouldBe(2026);
+        parameters.Qpp.BaseRate.ShouldBe(new Rate(0.053m));
+        parameters.Qpip.MaximumInsurableEarnings.ShouldBe(new Money(103000m));
+        parameters.Ei.ShouldBe(new EiParameters(new Money(68900m), new Rate(0.013m)));
+    }
+
+    [Fact]
+    public void Gives_the_quebec_parameters_of_each_year_that_has_the_file_and_names_the_file_of_a_year_without_it()
+    {
+        var reference = TaxationReference.From(Catalog((File, Payroll()), (QuebecPayrollFile, QuebecPayroll())));
+
+        reference.QuebecPayrollYears.ShouldBe([2026]);
+        reference.QuebecPayroll(2026).ShouldBe(PayrollReference.Quebec(QuebecDocument(QuebecPayroll()), Document(Payroll())));
+        Should.Throw<KeyNotFoundException>(() => reference.QuebecPayroll(2027)).Message.ShouldContain("data/2027/quebec/payroll.json");
+    }
+
+    [Fact]
+    public void Gives_no_quebec_parameters_for_a_catalog_without_the_quebec_file()
+    {
+        TaxationReference.From(Catalog((File, Payroll()))).QuebecPayrollYears.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Fails_on_a_quebec_file_without_the_federal_file_of_its_year()
+    {
+        Should.Throw<ReferenceDataException>(() => TaxationReference.From(Catalog((QuebecPayrollFile, QuebecPayroll()))))
+            .Errors.ShouldBe(
+            [
+                $"{QuebecPayrollFile}: the payroll parameters of an employee in Quebec read $.ei.maximumInsurableEarnings and $.ei.quebecEmployeeRate of {File}, which is missing.",
+            ]);
+    }
+
+    [Fact]
+    public void Reports_once_an_error_of_ei_that_both_payroll_parameters_read()
+    {
+        Should.Throw<ReferenceDataException>(() => TaxationReference.From(
+                Catalog((File, Payroll(without: "ei.maximumInsurableEarnings")), (QuebecPayrollFile, QuebecPayroll(without: "qpip.employeeRate")))))
+            .Errors.ShouldBe(
+            [
+                $"{File}: $.ei.maximumInsurableEarnings: value missing.",
+                $"{QuebecPayrollFile}: $.qpip.employeeRate: value missing.",
+            ]);
+    }
+
     private static ReferenceDocument Document(string payroll) => TaxationFiles.Document(File, payroll, PayrollReference.Subject);
+
+    private static ReferenceDocument QuebecDocument(string payroll) =>
+        TaxationFiles.Document(QuebecPayrollFile, payroll, PayrollReference.Subject, Jurisdiction.Quebec);
 }

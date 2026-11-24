@@ -12,22 +12,29 @@ public sealed class TaxationReference
 {
     private readonly IReadOnlyDictionary<int, FederalPayrollParameters> _federalPayroll;
 
+    private readonly IReadOnlyDictionary<int, QuebecPayrollParameters> _quebecPayroll;
+
     private readonly IReadOnlyDictionary<int, FederalIncomeTaxParameters> _federalIncomeTax;
 
     private readonly IReadOnlyDictionary<int, OntarioIncomeTaxParameters> _ontarioIncomeTax;
 
     private TaxationReference(
         IReadOnlyDictionary<int, FederalPayrollParameters> federalPayroll,
+        IReadOnlyDictionary<int, QuebecPayrollParameters> quebecPayroll,
         IReadOnlyDictionary<int, FederalIncomeTaxParameters> federalIncomeTax,
         IReadOnlyDictionary<int, OntarioIncomeTaxParameters> ontarioIncomeTax)
     {
         _federalPayroll = federalPayroll;
+        _quebecPayroll = quebecPayroll;
         _federalIncomeTax = federalIncomeTax;
         _ontarioIncomeTax = ontarioIncomeTax;
     }
 
     // The years whose federal payroll file exists, ascending.
     public IReadOnlyList<int> FederalPayrollYears => [.. _federalPayroll.Keys.Order()];
+
+    // The years whose Quebec payroll file exists, ascending.
+    public IReadOnlyList<int> QuebecPayrollYears => [.. _quebecPayroll.Keys.Order()];
 
     // The years whose federal income tax file exists, ascending.
     public IReadOnlyList<int> FederalIncomeTaxYears => [.. _federalIncomeTax.Keys.Order()];
@@ -39,6 +46,12 @@ public sealed class TaxationReference
     public FederalPayrollParameters FederalPayroll(int year) =>
         _federalPayroll.GetValueOrDefault(year)
         ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Federal, PayrollReference.Subject)}: no such reference file.");
+
+    // The payroll parameters of an employee in Quebec, from data/<year>/quebec/payroll.json and the rate in Quebec of
+    // data/<year>/federal/payroll.json.
+    public QuebecPayrollParameters QuebecPayroll(int year) =>
+        _quebecPayroll.GetValueOrDefault(year)
+        ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Quebec, PayrollReference.Subject)}: no such reference file.");
 
     // The federal income tax parameters, from data/<year>/federal/income-tax.json.
     public FederalIncomeTaxParameters FederalIncomeTax(int year) =>
@@ -56,13 +69,24 @@ public sealed class TaxationReference
 
         var errors = new List<string>();
         var federalPayroll = Translate(catalog, Jurisdiction.Federal, PayrollReference.Subject, PayrollReference.Federal, errors);
+        var quebecPayroll = Translate(catalog, Jurisdiction.Quebec, PayrollReference.Subject, quebec => QuebecPayroll(catalog, quebec), errors);
         var federalIncomeTax = Translate(catalog, Jurisdiction.Federal, IncomeTaxReference.Subject, IncomeTaxReference.Federal, errors);
         var ontarioIncomeTax = Translate(catalog, Jurisdiction.Ontario, IncomeTaxReference.Subject, IncomeTaxReference.Ontario, errors);
 
+        // The Quebec payroll reads $.ei of the federal file too: an error there is reported once.
         return errors.Count == 0
-            ? new TaxationReference(federalPayroll, federalIncomeTax, ontarioIncomeTax)
-            : throw new ReferenceDataException(errors);
+            ? new TaxationReference(federalPayroll, quebecPayroll, federalIncomeTax, ontarioIncomeTax)
+            : throw new ReferenceDataException([.. errors.Distinct(StringComparer.Ordinal)]);
     }
+
+    // The Quebec payroll of the year of the document, which also needs the federal payroll file of that year for employment insurance.
+    private static QuebecPayrollParameters QuebecPayroll(ReferenceCatalog catalog, ReferenceDocument quebec) =>
+        catalog.FindDocument(quebec.Year, Jurisdiction.Federal, PayrollReference.Subject) is { } federal
+            ? PayrollReference.Quebec(quebec, federal)
+            : throw new ReferenceDataException(
+            [
+                $"{quebec.File}: the payroll parameters of an employee in Quebec read $.ei.maximumInsurableEarnings and {PayrollReference.QuebecEmployeeRate} of {ReferenceCatalog.PathOf(quebec.Year, Jurisdiction.Federal, PayrollReference.Subject)}, which is missing.",
+            ]);
 
     // The parameters of each year that has the file, its errors added to those of the other files.
     private static Dictionary<int, T> Translate<T>(

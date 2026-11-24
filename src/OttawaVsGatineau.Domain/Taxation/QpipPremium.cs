@@ -1,0 +1,38 @@
+namespace OttawaVsGatineau.Domain.Taxation;
+
+// The premium of an employee to the Quebec parental insurance plan for one year, from QpipParameters.PremiumOn: the insurable earnings,
+// the premium, and their trace under the line identifiers of the reference cases (data/reference-cases/README.md), on line 31205 of
+// the T1.
+public sealed record QpipPremium
+{
+    public const string InsurableEarningsLine = "qpip.insurable-earnings";
+
+    public const string PremiumLine = "qpip.premium";
+
+    public const string Form = "t1";
+
+    public QpipPremium(Money insurableEarnings, Money premium)
+    {
+        if (insurableEarnings is null || insurableEarnings < Money.Zero)
+            throw new DomainException($"The insurable earnings of the QPIP, {insurableEarnings}, are missing or negative.");
+        if (premium is null || premium < Money.Zero)
+            throw new DomainException($"The premium of the QPIP, {premium}, is missing or negative.");
+        if (premium > insurableEarnings)
+            throw new DomainException($"The premium of the QPIP, {premium}, is above its insurable earnings, {insurableEarnings}.");
+
+        InsurableEarnings = insurableEarnings;
+        Premium = premium;
+    }
+
+    // The insurable earnings, up to the maximum (box 56 of the T4, box I of the relevé 1).
+    public Money InsurableEarnings { get; }
+
+    // The premium of the employee (box 55 of the T4, box H of the relevé 1).
+    public Money Premium { get; }
+
+    public ComputationTrace Trace => new(
+    [
+        new(InsurableEarningsLine, "Gains assurables du RQAP", Form, "31205 (case 56 du T4)", InsurableEarnings),
+        new(PremiumLine, "Cotisation de l'employé au RQAP", Form, "31205 (case 55 du T4)", Premium),
+    ]);
+}

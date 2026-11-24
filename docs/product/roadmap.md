@@ -755,7 +755,7 @@ HardSlice à l'épreuve : comme 1.13.
 
 ### 1.15 Taxation : cotisations RRQ, RQAP et AE d'un salarié du Québec
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : les cotisations des cinq cas de Gatineau (1.10 et 1.11).
 
@@ -768,6 +768,28 @@ Travail :
 Critères d'acceptation : les lignes de cotisations des cinq cas de Gatineau exactes au cent ; les cas d'Ottawa toujours verts ; aucune valeur attendue changée ; le check réussit.
 
 HardSlice à l'épreuve : comme 1.12.
+
+#### Résultat
+
+- **Six value objects** générés un par un par `hardslice-value-object --module Taxation`, puis réécrits, dans `src/OttawaVsGatineau.Domain/Taxation/` :
+  - `QppParameters` (maximum des gains, exemption de base, taux de base, taux du premier supplément, second plafond, taux du second supplément ; mêmes refus que `CppParameters`) et sa méthode `ContributionsOn(gains)` ; `QppContributions` (les gains de chaque part, les trois cotisations, `Total`, `Trace` sur les lignes 7, 4, 11, 12 et 22 de la partie 2 de l'annexe 8 du Québec, formulaire `t1-schedule-8` comme dans les cas). Le traitement fiscal du RRQ (`$.qpp.federalTaxTreatment`, `$.qpp.quebecTaxTreatment`) n'est pas encore porté : c'est l'impôt (1.16).
+  - `QpipParameters` (maximum des gains assurables, taux de l'employé) et `PremiumOn(gains)` ; `QpipPremium` (gains assurables, cotisation, `Trace` sur la ligne 31205 de la T1, cases 56 et 55 du T4).
+  - `QuebecPayrollParameters(year, qpp, qpip, ei)` et `ContributionsOn(revenuDEmploi)`, qui rend `QuebecPayrollContributions` (RRQ, AE puis RQAP, `Total`, `Trace` des neuf lignes dans l'ordre des cas).
+  - L'AE au taux du Québec réutilise `EiParameters` et `EiPremium` de 1.12 tels quels (même maximum, taux `$.ei.quebecEmployeeRate`, mêmes lignes `ei.*`).
+- **Calcul** : celui des feuilles de 1.10 : gains cotisables = le moins élevé du revenu et du maximum, moins l'exemption, jamais négatif ; gains du second supplément = le moins élevé du revenu et du second plafond, moins le maximum, jamais négatif ; chaque cotisation, le taux de ces gains arrondi au cent ; l'AE et le RQAP, le taux du moins élevé du revenu et de leur maximum assurable. Pour une année complète d'un salarié dont tout le revenu d'emploi est ouvrant droit à pension et assurable.
+- **Contrat public** : `PayrollReference.Quebec(quebec, federal)` traduit les huit chemins de `$.qpp` et `$.qpip` de `data/<année>/quebec/payroll.json` (constantes `Qpp*` et `Qpip*`) et `$.ei.maximumInsurableEarnings` et `$.ei.quebecEmployeeRate` de `data/<année>/federal/payroll.json` de la même année ; il rassemble les erreurs des deux fichiers, chacune avec son fichier, et refuse des documents qui ne sont pas les deux fichiers de paie d'une même année. `PayrollReference.Federal` ne lit toujours pas le taux du Québec. `TaxationReference` ajoute `QuebecPayrollYears` et `QuebecPayroll(année)` ; un fichier du Québec sans le fichier fédéral de son année est une erreur qui les nomme, et une erreur de `$.ei` que les deux traductions lisent n'est rapportée qu'une fois.
+- **Tests** : 79 tests unitaires de plus (784 en tout).
+  - `GatineauPayrollCasesTests` (`tests/OttawaVsGatineau.Tests/Features/Taxation/`), écrit avant le code : pour chacun des cinq cas de Gatineau, sur les vraies données embarquées, la trace a exactement les lignes `qpp.*`, `ei.*` et `qpip.*` du fichier de cas, dans son ordre, et chaque montant, formulaire et ligne de formulaire est celui du cas, au cent ; chaque libellé est celui de la table du README des cas. Les cinq cas sont exacts au cent du premier coup. `ReferenceCase.Gatineau()` liste les cinq cas.
+  - `PayrollReferenceTests` (25 de plus) : la traduction de deux fichiers écrits par le test, chaque valeur manquante du fichier du Québec (8) et de l'AE du fichier fédéral (2), une valeur refusée, un montant à trois décimales, les règles de `$.qpp` et `$.qpip`, les erreurs des deux fichiers rassemblées, des documents de la mauvaise juridiction ou d'une autre année, les vrais fichiers de 2026 et `TaxationReference` (une année avec le fichier, sans lui, sans le fichier fédéral, une erreur rapportée une fois). `TaxationFiles` écrit aussi le fichier de paie du Québec, et celui de l'ARC porte `ei.quebecEmployeeRate`.
+  - Les tests de chaque value object, avec des paramètres d'exemple en nombres ronds (`TaxationSamples`) : chaque refus, l'arrondi de la moitié vers le haut (0,50 $ à 0,053 donne 0,03 $, 101 $ à 0,005 donne 0,51 $), les gains sous l'exemption, entre les deux plafonds et au-dessus.
+- **Valeurs attendues** : `git diff` sur `data/reference-cases/` et `docs/reference-cases/` vide ; les cas d'Ottawa toujours verts.
+- `bash scripts/check.sh` : code 0 (784 unitaires, 91 d'architecture, 24 d'intégration), aucun marqueur `TODO(hardslice):`.
+- Une entrée ajoutée au journal des frictions : le RRQ se calcule comme le RPC et le RQAP comme l'AE, mais deux value objects d'un module n'ont aucune forme pour partager un calcul (un `sealed record` ne se dérive pas, une base abstraite ou un service n'ont pas de template) : le calcul est répété, une quarantaine de lignes ; et, comme avant, les six fichiers générés réécrits en entier et des instructions imprimées qui supposent une requête.
+
+#### Ce qui change les tâches suivantes
+
+- Tâche 1.16 : l'impôt d'un résident du Québec part de `QuebecPayrollContributions` (`Qpp`, `Ei`, `Qpip`), comme celui de l'Ontario part de `PayrollContributions`. Le traitement fiscal du RRQ reste à traduire et à porter : `$.qpp.federalTaxTreatment` a la forme de `$.cpp.taxTreatment` (`CppTaxTreatment` peut servir tel quel, sa règle « crédit plus déduction égalent le taux de base plus le premier supplément » tient pour le RRQ), `$.qpp.quebecTaxTreatment` n'a pas de crédit (déduction et part du second supplément seulement), et `$.qpip.federalTaxTreatment.creditShare` donne la ligne 31205. `FederalIncomeTaxParameters.TaxOn` prend aujourd'hui des `PayrollContributions` : un résident du Québec demande une autre entrée (ou une méthode sœur) qui lit `federal.qpp-base-amount`, `federal.qpp-enhanced-deduction`, `federal.ei-premium-amount` et `federal.qpip-premium-amount`.
+- Tâche 1.17 : `HouseholdBudget` compose, côté Gatineau, `TaxationReference.QuebecPayroll(année).ContributionsOn(revenu)`. `TaxationReference.QuebecPayrollYears` n'a que les années qui ont aussi le fichier fédéral : sans lui, le démarrage s'arrête.
 
 ### 1.16 Taxation : impôt du Québec et impôt fédéral d'un résident du Québec
 

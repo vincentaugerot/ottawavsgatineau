@@ -10,6 +10,8 @@ internal static class TaxationFiles
 {
     public const string PayrollFile = "data/2026/federal/payroll.json";
 
+    public const string QuebecPayrollFile = "data/2026/quebec/payroll.json";
+
     public const string IncomeTaxFile = "data/2026/federal/income-tax.json";
 
     public const string OntarioIncomeTaxFile = "data/2026/ontario/income-tax.json";
@@ -27,6 +29,19 @@ internal static class TaxationFiles
         ["cpp.taxTreatment.secondEnhancementDeductedShare"] = 1m,
         ["ei.maximumInsurableEarnings"] = 68900m,
         ["ei.employeeRate"] = 0.0163m,
+        ["ei.quebecEmployeeRate"] = 0.013m,
+    };
+
+    public static readonly IReadOnlyDictionary<string, decimal> QuebecPayrollValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["qpp.maximumPensionableEarnings"] = 74600m,
+        ["qpp.basicExemption"] = 3500m,
+        ["qpp.baseRate"] = 0.053m,
+        ["qpp.firstEnhancementRate"] = 0.01m,
+        ["qpp.additionalMaximumPensionableEarnings"] = 85000m,
+        ["qpp.secondEnhancementRate"] = 0.04m,
+        ["qpip.maximumInsurableEarnings"] = 103000m,
+        ["qpip.employeeRate"] = 0.0043m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> IncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -75,6 +90,9 @@ internal static class TaxationFiles
 
     public static string Payroll(string? without = null, (string Path, decimal Value)? changed = null) =>
         File("payroll", Values(PayrollValues, without, changed));
+
+    public static string QuebecPayroll(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("payroll", Values(QuebecPayrollValues, without, changed), "quebec");
 
     public static string IncomeTax(string? without = null, (string Path, decimal Value)? changed = null) =>
         File("income-tax", Values(IncomeTaxValues, without, changed));

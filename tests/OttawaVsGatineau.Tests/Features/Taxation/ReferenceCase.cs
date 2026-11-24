@@ -14,6 +14,9 @@ internal sealed partial record ReferenceCase(
     public static TheoryData<string> Ottawa() =>
         ["ottawa-single-30000", "ottawa-single-55000", "ottawa-single-85000", "ottawa-single-125000", "ottawa-single-250000"];
 
+    public static TheoryData<string> Gatineau() =>
+        ["gatineau-single-30000", "gatineau-single-55000", "gatineau-single-85000", "gatineau-single-125000", "gatineau-single-250000"];
+
     public static ReferenceCase Read(string id, params string[] prefixes)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
