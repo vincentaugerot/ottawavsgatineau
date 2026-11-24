@@ -62,6 +62,60 @@
       "authority": "A",
       "authorityJustification": "Page du ministère des Finances de l’Ontario, la province qui établit ce crédit d’impôt de l’Ontario (connu comme le crédit d’impôt pour les personnes et les familles à faible revenu) et en publie le calcul ; l’ARC l’administre dans la déclaration.",
       "language": "fr"
+    },
+    {
+      "id": "finances-quebec-parametres-imposition-2026",
+      "publisher": "Ministère des Finances du Québec",
+      "title": "Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTFR_RegimeImpot2026.pdf",
+      "authority": "A",
+      "authorityJustification": "Publication de novembre 2025 du ministère des Finances du Québec, qui applique l’indexation automatique que prévoit la Loi sur les impôts et publie les montants de 2026 qui en découlent (seuils des tranches, montant personnel de base, montant pour personne vivant seule et son seuil de réduction, maximum de la déduction pour les travailleurs).",
+      "language": "fr"
+    },
+    {
+      "id": "finances-quebec-depenses-fiscales-2025",
+      "publisher": "Ministère des Finances du Québec",
+      "title": "Dépenses fiscales, Édition 2025",
+      "url": "https://www.budget.finances.gouv.qc.ca/Budget/outils/depenses-fiscales/documents/AUTFR_Depenses_fiscales_2025.pdf",
+      "authority": "A",
+      "authorityJustification": "Rapport de mars 2026 du ministère des Finances du Québec, qui conçoit la politique fiscale du Québec, préparé avec Revenu Québec : il décrit chaque mesure fiscale en vigueur avec sa référence dans la Loi sur les impôts et ses paramètres jusqu’à 2026 ; en novembre 2026, la déclaration TP-1 de 2026 n’est pas publiée et le site de Revenu Québec refuse l’outil de capture.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-loi-2023-chapitre-19",
+      "publisher": "Éditeur officiel du Québec",
+      "title": "Loi modifiant la Loi sur les impôts, la Loi sur la taxe de vente du Québec et d’autres dispositions (projet de loi no 27, 2023, chapitre 19)",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2023/2023C19F.PDF",
+      "authority": "A",
+      "authorityJustification": "Texte officiel, publié par l’Éditeur officiel du Québec, de la loi sanctionnée le 26 septembre 2023 qui fixe les taux de la table d’impôt des particuliers (article 750 de la Loi sur les impôts) et le taux des crédits d’impôt personnels (article 750.1) à compter de l’année d’imposition 2023 ; la Loi codifiée de LégisQuébec refuse l’outil de capture.",
+      "language": "fr"
+    },
+    {
+      "id": "retraite-quebec-role-employeur-rrq",
+      "publisher": "Retraite Québec",
+      "title": "Le rôle de l’employeur et le Régime de rentes du Québec",
+      "url": "https://www.retraitequebec.gouv.qc.ca/fr/professionnels-et-employeurs/role-employeur-et-regime-rentes-quebec",
+      "authority": "A",
+      "authorityJustification": "Page de Retraite Québec, qui administre le Régime de rentes du Québec et publie pour chaque année l’exemption générale, le maximum des gains admissibles, le maximum supplémentaire et les taux de cotisation du régime de base et du régime supplémentaire.",
+      "language": "fr"
+    },
+    {
+      "id": "cgap-baisse-taux-rqap-2026",
+      "publisher": "Conseil de gestion de l’assurance parentale",
+      "title": "Baisse des taux de cotisation au Régime québécois d’assurance parentale en 2026",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/baisse-des-taux-de-cotisation-au-regime-quebecois-dassurance-parentale-en-2026",
+      "authority": "A",
+      "authorityJustification": "Communiqué du 16 décembre 2025 du Conseil de gestion de l’assurance parentale, qui administre le Régime québécois d’assurance parentale et en établit les taux de cotisation, annonçant les taux en vigueur à compter du 1er janvier 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-rqap-revenu-maximal-assurable",
+      "publisher": "Gouvernement du Québec",
+      "title": "Revenu maximal assurable aux fins du Régime québécois d’assurance parentale (RQAP)",
+      "url": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/revenu-maximal-assurable",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du gouvernement du Québec, section « Assurance parentale » destinée aux employeurs, qui publie le revenu maximal assurable du régime pour chaque année, ajusté selon le taux fixé par la CNESST ; elle remplace le site du RQAP, auquel renvoie le communiqué du Conseil de gestion de l’assurance parentale.",
+      "language": "fr"
     }
   ]
 }

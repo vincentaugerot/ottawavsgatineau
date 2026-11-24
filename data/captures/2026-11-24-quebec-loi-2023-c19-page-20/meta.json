@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-quebec-loi-2023-c19-page-20",
+  "requestedUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2023/2023C19F.PDF",
+  "finalUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2023/2023C19F.PDF",
+  "capturedAt": "2026-11-24T11:49:25.222Z",
+  "httpStatus": 200,
+  "title": "Projet de loi numéro 27 - Sanctionnée (2023, chapitre 19)",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "pdfPage": 20,
+  "pdfPageCount": 96,
+  "fileSha256": "730d3b9e4a4664605d988272a7ab786ebf2a6ea76bb64ee6d5bdfb4c3c6a2647",
+  "textSha256": "c928f5b705b058c070d2a035368bf45f0af535be1a2282a78fd716c68712896f",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

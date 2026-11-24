@@ -1,0 +1,281 @@
+{
+  "year": 2026,
+  "jurisdiction": "quebec",
+  "subject": "payroll",
+  "qpp": {
+    "maximumPensionableEarnings": {
+      "value": 74600,
+      "citation": {
+        "source": "retraite-quebec-role-employeur-rrq",
+        "quote": "maximum des gains admissibles (MGA) 74 600",
+        "location": "Page « Le rôle de l’employeur et le Régime de rentes du Québec », tableau « Données de base pour l’année 2026 », ligne « Maximum des revenus de travail admissibles par année, aussi appelé maximum des gains admissibles (MGA) »",
+        "capture": "2026-11-24-retraite-quebec-rrq-employeur",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Maximum des gains admissibles de 2026 lu tel quel ; le tableau 8.3 du T4127 de 2026 donne le même 74 600 $ pour le RRQ."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "basicExemption": {
+      "value": 3500,
+      "citation": {
+        "source": "retraite-quebec-role-employeur-rrq",
+        "quote": "Sur les revenus compris entre 3 500 $ et 74 600 $",
+        "location": "Page « Le rôle de l’employeur et le Régime de rentes du Québec », tableau « Données de base pour l’année 2026 », ligne « Exemption générale » et ligne « Sur les revenus compris entre 3 500 $ et 74 600 $ » des taux de cotisation",
+        "capture": "2026-11-24-retraite-quebec-rrq-employeur",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Exemption générale de 2026 lue telle quelle : la cotisation porte sur les revenus au-delà de 3 500 $ ; la ligne « Exemption générale » porte une espace sans chasse (U+200B) devant le nombre, la citation reprend donc la ligne des taux."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "baseRate": {
+      "value": 0.053,
+      "citation": {
+        "source": "retraite-quebec-role-employeur-rrq",
+        "quote": "Régime de base (5,3 %) 3 768 $",
+        "location": "Page « Le rôle de l’employeur et le Régime de rentes du Québec », tableau « Données de base pour l’année 2026 », section « Cotisation maximale pour le salarié ou la salariée et l’employeur », ligne « Régime de base (5,3 %) »",
+        "capture": "2026-11-24-retraite-quebec-rrq-employeur",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de base de l’employé lu tel quel (la moitié du taux de 10,6 %, note 1), abaissé de 5,4 % à 5,3 % pour 2026 (bulletin d’information 2025-8 du ministère des Finances, tableau 1) ; le tableau 8.4 du T4127 donne 0,0530."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "firstEnhancementRate": {
+      "value": 0.01,
+      "citation": {
+        "source": "retraite-quebec-role-employeur-rrq",
+        "quote": "Régime supplémentaire (1 %) 711 $",
+        "location": "Page « Le rôle de l’employeur et le Régime de rentes du Québec », tableau « Données de base pour l’année 2026 », section « Cotisation maximale pour le salarié ou la salariée et l’employeur », ligne « Régime supplémentaire (1 %) » sur 71 100 $",
+        "capture": "2026-11-24-retraite-quebec-rrq-employeur",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de la première cotisation supplémentaire de l’employé lu tel quel, sur les mêmes gains que la cotisation de base (de 3 500 $ au MGA) ; le tableau 8.5 du T4127 donne 0,0100."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "additionalMaximumPensionableEarnings": {
+      "value": 85000,
+      "citation": {
+        "source": "retraite-quebec-role-employeur-rrq",
+        "quote": "maximum supplémentaire des gains admissibles (MSGA) 85 000 $",
+        "location": "Page « Le rôle de l’employeur et le Régime de rentes du Québec », tableau « Données de base pour l’année 2026 », ligne « Maximum supplémentaire des revenus de travail admissibles par année, aussi appelé maximum supplémentaire des gains admissibles (MSGA) »",
+        "capture": "2026-11-24-retraite-quebec-rrq-employeur",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Maximum supplémentaire des gains admissibles de 2026 lu tel quel ; le tableau 8.6 du T4127 donne le même 85 000 $ pour le RRQ."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "secondEnhancementRate": {
+      "value": 0.04,
+      "citation": {
+        "source": "retraite-quebec-role-employeur-rrq",
+        "quote": "Régime supplémentaire (4 %) 416 $",
+        "location": "Page « Le rôle de l’employeur et le Régime de rentes du Québec », tableau « Données de base pour l’année 2026 », section « Cotisation maximale pour le salarié ou la salariée et l’employeur », ligne « Régime supplémentaire (4 %) » sur 10 400 $ (revenus compris entre 74 600 $ et 85 000 $)",
+        "capture": "2026-11-24-retraite-quebec-rrq-employeur",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de la seconde cotisation supplémentaire de l’employé lu tel quel, sur les gains compris entre le MGA et le MSGA ; le tableau 8.6 du T4127 donne 0,0400."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "federalTaxTreatment": {
+      "creditRate": {
+        "value": 0.053,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "(0,14 × (P × C × (0,0530/0,0630), maximum 3 768,30 $ × (PM/12)))",
+          "location": "T4127, 122e édition, page 15, formule K2Q « Crédits d’impôt fédéraux annuels pour les cotisations au Régime de rentes du Québec, à l’assurance-emploi et au Régime québécois d’assurance parentale », premier terme",
+          "capture": "2026-11-24-cra-t4127-2026-page-15",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "Seule la part 0,0530/0,0630 de la cotisation au taux de 6,30 %, la cotisation de base, donne le crédit fédéral au taux le plus bas ; la déclaration fédérale de 2026 et son guide ne sont pas encore publiés, c’est la règle de la paie appliquée à la déclaration (lignes 22215 et 30800), comme pour le RPC."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "deductionRate": {
+        "value": 0.01,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "F5Q = C × (0,0100/0,0630) + C2",
+          "location": "T4127, 122e édition, page 14, formule F5Q (pour les employés du Québec seulement)",
+          "capture": "2026-11-24-cra-t4127-2026-page-14",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "La part 0,0100/0,0630 de la cotisation au taux de 6,30 %, le premier supplément, se déduit du revenu au lieu de donner un crédit fédéral ; la déclaration fédérale de 2026 et son guide ne sont pas encore publiés, c’est la règle de la paie appliquée à la déclaration (lignes 22215 et 30800), comme pour le RPC."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "secondEnhancementDeductedShare": {
+        "value": 1,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "F5Q = C × (0,0100/0,0630) + C2",
+          "location": "T4127, 122e édition, page 14, formule F5Q (pour les employés du Québec seulement), terme « + C2 »",
+          "capture": "2026-11-24-cra-t4127-2026-page-14",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "La seconde cotisation supplémentaire (C2) s’ajoute entière à la déduction F5Q, sans crédit fédéral, d’où la part 1 ; la déclaration fédérale de 2026 et son guide ne sont pas encore publiés, c’est la règle de la paie appliquée à la déclaration (lignes 22215 et 30800), comme pour le RPC."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    "quebecTaxTreatment": {
+      "deductionRate": {
+        "value": 0.01,
+        "citation": {
+          "source": "finances-quebec-depenses-fiscales-2025",
+          "quote": "Les travailleurs, qu’ils soient salariés ou travailleurs autonomes, peuvent déduire dans le calcul de leur revenu leurs première et deuxième cotisations supplémentaires versées à l’un ou l’autre de ces régimes.",
+          "location": "Dépenses fiscales, édition 2025, page C.224, mesure 1.3.2.3 « Cotisations au Régime de rentes du Québec ou au Régime de pensions du Canada », section « Description »",
+          "capture": "2026-11-24-finances-quebec-depenses-fiscales-2025-page-304",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "La première cotisation supplémentaire, au taux de 1 % sur les gains de 3 500 $ au MGA, se déduit dans le calcul du revenu pour l’impôt du Québec ; la cotisation de base ne donne aucun crédit (même page : « le régime d’imposition n’accorde aucun allègement fiscal particulier », elle est prise en compte dans le crédit de base), d’où l’absence de creditRate ; la déclaration TP-1 de 2026 n’est pas publiée et Revenu Québec refuse l’outil de capture."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "secondEnhancementDeductedShare": {
+        "value": 1,
+        "citation": {
+          "source": "finances-quebec-depenses-fiscales-2025",
+          "quote": "Les travailleurs, qu’ils soient salariés ou travailleurs autonomes, peuvent déduire dans le calcul de leur revenu leurs première et deuxième cotisations supplémentaires versées à l’un ou l’autre de ces régimes.",
+          "location": "Dépenses fiscales, édition 2025, page C.224, mesure 1.3.2.3 « Cotisations au Régime de rentes du Québec ou au Régime de pensions du Canada », section « Description »",
+          "capture": "2026-11-24-finances-quebec-depenses-fiscales-2025-page-304",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "La seconde cotisation supplémentaire se déduit entière dans le calcul du revenu pour l’impôt du Québec, sans crédit, d’où la part 1 ; la déclaration TP-1 de 2026 n’est pas publiée et Revenu Québec refuse l’outil de capture."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    }
+  },
+  "qpip": {
+    "maximumInsurableEarnings": {
+      "value": 103000,
+      "citation": {
+        "source": "quebec-rqap-revenu-maximal-assurable",
+        "quote": "Le revenu maximal assurable pris en compte pour le calcul du montant des prestations s’établit à 98 000 $ pour 2025 et à 103 000 $ pour 2026.",
+        "location": "Page « Revenu maximal assurable aux fins du Régime québécois d’assurance parentale (RQAP) », section « Revenu maximal assurable »",
+        "capture": "2026-11-24-quebec-rqap-revenu-maximal-assurable",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Maximum du revenu assurable de 2026 lu tel quel ; la page définit le revenu assurable comme celui « qui est assujetti aux cotisations du RQAP », et le tableau 8.8 du T4127 donne le même 103 000 $ avec une cotisation maximale de 442,90 $ (103 000 × 0,00430)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "employeeRate": {
+      "value": 0.0043,
+      "citation": {
+        "source": "cgap-baisse-taux-rqap-2026",
+        "quote": "de 0,430 % pour les travailleuses et travailleurs salariés;",
+        "location": "Communiqué « Baisse des taux de cotisation au Régime québécois d’assurance parentale en 2026 » du 16 décembre 2025, liste des taux de cotisation à compter du 1er janvier 2026, premier élément",
+        "capture": "2026-11-24-cgap-rqap-taux-2026",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de l’employé salarié de 2026 lu tel quel, écrit en fraction ; le tableau 8.8 du T4127 donne 0,00430."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "federalTaxTreatment": {
+      "creditShare": {
+        "value": 1,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "(0,14 × (P × IE × 0,0043, maximum 442,90 $ ))",
+          "location": "T4127, 122e édition, page 15, formule K2Q, troisième terme",
+          "capture": "2026-11-24-cra-t4127-2026-page-15",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "Toute la cotisation au RQAP de l’employé donne le crédit fédéral au taux le plus bas, d’où la part 1 ; pour l’impôt du Québec, elle ne donne aucun allègement (dépenses fiscales, page C.222) ; la déclaration fédérale de 2026 et son guide ne sont pas encore publiés, c’est la règle de la paie appliquée à la déclaration (lignes 22215 et 30800), comme pour le RPC."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    }
+  }
+}

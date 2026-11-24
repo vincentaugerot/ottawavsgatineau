@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-retraite-quebec-rrq-employeur",
+  "requestedUrl": "https://www.retraitequebec.gouv.qc.ca/fr/professionnels-et-employeurs/role-employeur-et-regime-rentes-quebec",
+  "finalUrl": "https://www.retraitequebec.gouv.qc.ca/fr/professionnels-et-employeurs/role-employeur-et-regime-rentes-quebec",
+  "capturedAt": "2026-11-24T11:49:33.920Z",
+  "httpStatus": 200,
+  "title": "Le rôle de l'employeur et le Régime de rentes du Québec - Retraite Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "2f60963bc3fae94e044cc8dc4f2eec15dc6514da1e49458a3b31dacc53d7f872",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

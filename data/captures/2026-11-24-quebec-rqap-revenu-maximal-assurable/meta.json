@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-quebec-rqap-revenu-maximal-assurable",
+  "requestedUrl": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/revenu-maximal-assurable",
+  "finalUrl": "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/revenu-maximal-assurable",
+  "capturedAt": "2026-11-24T11:49:41.265Z",
+  "httpStatus": 200,
+  "title": "Revenu maximal assurable aux fins du Régime québécois d’assurance parentale (RQAP) | Gouvernement du Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "7cff0f4fc3d94e9977d99ab8e9e692f786bcc8539283edddc4cc1395205cf42b",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

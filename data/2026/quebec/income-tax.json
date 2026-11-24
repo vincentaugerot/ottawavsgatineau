@@ -1,0 +1,285 @@
+{
+  "year": 2026,
+  "jurisdiction": "quebec",
+  "subject": "income-tax",
+  "brackets": [
+    {
+      "upTo": {
+        "value": 54345,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "– Seuil maximal de la première tranche de revenu imposable 53 255 54 345",
+          "location": "Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026, page 9, tableau 3 « Paramètres du régime d’imposition des particuliers visés par l’indexation », section « Table d’imposition », ligne « Seuil maximal de la première tranche de revenu imposable », colonne 2026",
+          "capture": "2026-11-24-finances-quebec-parametres-2026-page-13",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil de 2026 lu tel quel (colonne 2026) ; le plancher de la tranche suivante, l’indexation de 2,05 % des montants de l’article 750 appliquée par le ministère des Finances."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.14,
+        "citation": {
+          "source": "quebec-loi-2023-chapitre-19",
+          "quote": "« a) 14 % du moindre de 49 275 $ et de son revenu imposable pour cette année;",
+          "location": "Loi modifiant la Loi sur les impôts, la Loi sur la taxe de vente du Québec et d’autres dispositions (2023, chapitre 19), page 20, article 48, paragraphe 1, qui remplace les paragraphes a à d de l’article 750 de la Loi sur les impôts, paragraphe a de l’article 750",
+          "capture": "2026-11-24-quebec-loi-2023-c19-page-20",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "Taux lu tel quel dans l’article 750 de la Loi sur les impôts, tel que la loi de 2023 le remplace « à compter de l’année d’imposition 2023 » (article 48, paragraphe 2, page 21) ; qu’il vaille encore en 2026 est une lecture : seuils indexés chaque année (article 750.2), taux inchangés, aucune modification trouvée depuis dans les publications du ministère des Finances (paramètres de 2026, dépenses fiscales de mars 2026, budget 2026-2027), la Loi codifiée (LégisQuébec) et Revenu Québec refusant le navigateur de l’outil de capture."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "upTo": {
+        "value": 108680,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "– Seuil maximal de la deuxième tranche de revenu imposable 106 495 108 680",
+          "location": "Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026, page 9, tableau 3 « Paramètres du régime d’imposition des particuliers visés par l’indexation », section « Table d’imposition », ligne « Seuil maximal de la deuxième tranche de revenu imposable », colonne 2026",
+          "capture": "2026-11-24-finances-quebec-parametres-2026-page-13",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil de 2026 lu tel quel (colonne 2026) ; le plancher de la tranche suivante, l’indexation de 2,05 % des montants de l’article 750 appliquée par le ministère des Finances."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.19,
+        "citation": {
+          "source": "quebec-loi-2023-chapitre-19",
+          "quote": "« b) 19 % de l’excédent, sur 49 275 $, du moindre de 98 540 $ et de son revenu imposable pour cette année;",
+          "location": "Loi modifiant la Loi sur les impôts, la Loi sur la taxe de vente du Québec et d’autres dispositions (2023, chapitre 19), page 20, article 48, paragraphe 1, qui remplace les paragraphes a à d de l’article 750 de la Loi sur les impôts, paragraphe b de l’article 750",
+          "capture": "2026-11-24-quebec-loi-2023-c19-page-20",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "Taux lu tel quel dans l’article 750 de la Loi sur les impôts, tel que la loi de 2023 le remplace « à compter de l’année d’imposition 2023 » (article 48, paragraphe 2, page 21) ; qu’il vaille encore en 2026 est une lecture : seuils indexés chaque année (article 750.2), taux inchangés, aucune modification trouvée depuis dans les publications du ministère des Finances (paramètres de 2026, dépenses fiscales de mars 2026, budget 2026-2027), la Loi codifiée (LégisQuébec) et Revenu Québec refusant le navigateur de l’outil de capture."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "upTo": {
+        "value": 132245,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "– Seuil maximal de la troisième tranche de revenu imposable 129 590 132 245",
+          "location": "Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026, page 9, tableau 3 « Paramètres du régime d’imposition des particuliers visés par l’indexation », section « Table d’imposition », ligne « Seuil maximal de la troisième tranche de revenu imposable », colonne 2026",
+          "capture": "2026-11-24-finances-quebec-parametres-2026-page-13",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil de 2026 lu tel quel (colonne 2026) ; le plancher de la tranche suivante, l’indexation de 2,05 % des montants de l’article 750 appliquée par le ministère des Finances."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.24,
+        "citation": {
+          "source": "quebec-loi-2023-chapitre-19",
+          "quote": "« c) 24 % de l’excédent, sur 98 540 $, du moindre de 119 910 $ et de son revenu imposable pour cette année;",
+          "location": "Loi modifiant la Loi sur les impôts, la Loi sur la taxe de vente du Québec et d’autres dispositions (2023, chapitre 19), page 20, article 48, paragraphe 1, qui remplace les paragraphes a à d de l’article 750 de la Loi sur les impôts, paragraphe c de l’article 750",
+          "capture": "2026-11-24-quebec-loi-2023-c19-page-20",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "Taux lu tel quel dans l’article 750 de la Loi sur les impôts, tel que la loi de 2023 le remplace « à compter de l’année d’imposition 2023 » (article 48, paragraphe 2, page 21) ; qu’il vaille encore en 2026 est une lecture : seuils indexés chaque année (article 750.2), taux inchangés, aucune modification trouvée depuis dans les publications du ministère des Finances (paramètres de 2026, dépenses fiscales de mars 2026, budget 2026-2027), la Loi codifiée (LégisQuébec) et Revenu Québec refusant le navigateur de l’outil de capture."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "rate": {
+        "value": 0.2575,
+        "citation": {
+          "source": "quebec-loi-2023-chapitre-19",
+          "quote": "« d) 25,75 % de l’excédent, sur 119 910 $, de son revenu imposable pour cette année. ».",
+          "location": "Loi modifiant la Loi sur les impôts, la Loi sur la taxe de vente du Québec et d’autres dispositions (2023, chapitre 19), page 20, article 48, paragraphe 1, qui remplace les paragraphes a à d de l’article 750 de la Loi sur les impôts, paragraphe d de l’article 750",
+          "capture": "2026-11-24-quebec-loi-2023-c19-page-20",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "Taux lu tel quel dans l’article 750 de la Loi sur les impôts, tel que la loi de 2023 le remplace « à compter de l’année d’imposition 2023 » (article 48, paragraphe 2, page 21) ; qu’il vaille encore en 2026 est une lecture : seuils indexés chaque année (article 750.2), taux inchangés, aucune modification trouvée depuis dans les publications du ministère des Finances (paramètres de 2026, dépenses fiscales de mars 2026, budget 2026-2027), la Loi codifiée (LégisQuébec) et Revenu Québec refusant le navigateur de l’outil de capture."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    }
+  ],
+  "nonRefundableCreditRate": {
+    "value": 0.14,
+    "citation": {
+      "source": "quebec-loi-2023-chapitre-19",
+      "quote": "b) 14 %, lorsque l’année d’imposition est l’année 2023 ou une année subséquente. ».",
+      "location": "Loi modifiant la Loi sur les impôts, la Loi sur la taxe de vente du Québec et d’autres dispositions (2023, chapitre 19), page 21, article 49, paragraphe 1, deuxième alinéa de l’article 750.1 de la Loi sur les impôts, paragraphe b",
+      "capture": "2026-11-24-quebec-loi-2023-c19-page-21",
+      "recordedOn": "2026-11-24",
+      "interpretation": {
+        "level": 3,
+        "justification": "Pourcentage auquel renvoient les articles 752.0.0.1 (montant personnel de base), 752.0.1 et 752.0.7.4 (montant pour personne vivant seule et sa réduction), lu tel quel pour « l’année 2023 ou une année subséquente » ; qu’aucune loi ne l’ait changé depuis est une lecture, que confirment les dépenses fiscales de mars 2026 (page C.220 : « soit 14 % à compter de 2023 »), la Loi codifiée et Revenu Québec étant inaccessibles à l’outil de capture."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-24"
+      }
+    }
+  },
+  "basicPersonalAmount": {
+    "value": 18952,
+    "citation": {
+      "source": "finances-quebec-parametres-imposition-2026",
+      "quote": "– Montant personnel de base 18 571 18 952",
+      "location": "Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026, page 9, tableau 3 « Paramètres du régime d’imposition des particuliers visés par l’indexation », section « Table d’imposition », ligne « Montant personnel de base », colonne 2026",
+      "capture": "2026-11-24-finances-quebec-parametres-2026-page-13",
+      "recordedOn": "2026-11-24",
+      "interpretation": {
+        "level": 1,
+        "justification": "Montant personnel de base de 2026 lu tel quel ; le tableau C.48 des dépenses fiscales de mars 2026 (page C.220) donne le même 18 952 $."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-24"
+      }
+    }
+  },
+  "workerDeduction": {
+    "rate": {
+      "value": 0.06,
+      "citation": {
+        "source": "finances-quebec-depenses-fiscales-2025",
+        "quote": "déduction égale à 6 % de leur revenu de travail admissible, jusqu’à concurrence du montant maximal applicable pour l’année.",
+        "location": "Dépenses fiscales, édition 2025, page C.140, mesure 1.1.9.6 « Déduction pour les travailleurs », section « Description »",
+        "capture": "2026-11-24-finances-quebec-depenses-fiscales-2025-page-220",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de la déduction lu tel quel ; le revenu de travail admissible d’un salarié est sa rémunération d’emploi (même page)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "maximum": {
+      "value": 1450,
+      "citation": {
+        "source": "finances-quebec-parametres-imposition-2026",
+        "quote": "– Montant maximal de la déduction pour les travailleurs 1 420 1 450",
+        "location": "Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026, page 9, tableau 3, section « Certaines déductions et exemptions », ligne « Montant maximal de la déduction pour les travailleurs », colonne 2026",
+        "capture": "2026-11-24-finances-quebec-parametres-2026-page-13",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Maximum de 2026 lu tel quel ; le tableau C.42 des dépenses fiscales de mars 2026 (page C.140) donne le même 1 450 $."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    }
+  },
+  "livingAloneAmount": {
+    "amount": {
+      "value": 2172,
+      "citation": {
+        "source": "finances-quebec-parametres-imposition-2026",
+        "quote": "▪ Montant de base 2 128 2 172",
+        "location": "Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026, page 9, tableau 3, section « Montant des besoins essentiels reconnus », sous « Montant pour personne vivant seule », ligne « Montant de base », colonne 2026",
+        "capture": "2026-11-24-finances-quebec-parametres-2026-page-13",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant de base pour personne vivant seule de 2026 lu tel quel ; le tableau C.31 des dépenses fiscales de mars 2026 (page C.107) donne le même 2 172 $."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "reductionThreshold": {
+      "value": 42955,
+      "citation": {
+        "source": "finances-quebec-parametres-imposition-2026",
+        "quote": "et pour revenus de retraite 42 090 42 955",
+        "location": "Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026, page 10, tableau 3 (suite), section « Seuils de réduction », ligne « Seuil de réduction du crédit d’impôt pour personne vivant seule, en raison de l’âge et pour revenus de retraite », colonne 2026",
+        "capture": "2026-11-24-finances-quebec-parametres-2026-page-14",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Seuil de réduction de 2026 lu tel quel, sur le revenu familial (le revenu net du particulier seul, sans conjoint) ; le tableau C.31 des dépenses fiscales de mars 2026 donne le même 42 955 $."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "reductionRate": {
+      "value": 0.1875,
+      "citation": {
+        "source": "finances-quebec-depenses-fiscales-2025",
+        "quote": "Le taux de cette réduction est de 18,75 % pour chaque dollar de revenu familial du particulier (soit le revenu net du particulier et, le cas échéant, celui de son conjoint admissible) qui excède le seuil de réduction applicable pour l’année",
+        "location": "Dépenses fiscales, édition 2025, page C.107, mesure 1.1.6.6 « Crédit d’impôt pour personne vivant seule », section « Description »",
+        "capture": "2026-11-24-finances-quebec-depenses-fiscales-2025-page-187",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de réduction lu tel quel : le montant pour personne vivant seule (avec ceux en raison de l’âge et pour revenus de retraite, nuls à moins de 65 ans) se réduit de 18,75 % de l’excédent, puis se convertit en crédit au taux de 14 % (même page)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    }
+  }
+}

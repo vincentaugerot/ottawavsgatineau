@@ -399,7 +399,7 @@ Valeurs relevées :
 
 ### 1.8 Données 2026 : impôt du Québec, RRQ et RQAP
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : l'impôt du Québec d'un salarié de moins de 65 ans, seul, qui vit seul, dont le seul revenu est un revenu d'emploi d'un employeur du Québec, et ses cotisations au RRQ et au RQAP. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
 
@@ -413,6 +413,61 @@ Travail :
 Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs.
 
 HardSlice à l'épreuve : comme 1.6.
+
+#### Résultat
+
+- **Fichiers** : `data/2026/quebec/income-tax.json` (14 valeurs citées) et `data/2026/quebec/payroll.json` (14 valeurs citées), au format de `data/README.md`, sans toucher au projet web. Forme :
+  - `income-tax` : `brackets` (quatre tranches `{ upTo, rate }`, la dernière sans `upTo`), `nonRefundableCreditRate`, `basicPersonalAmount`, `workerDeduction { rate, maximum }` (le moins élevé de `maximum` et de `rate` × revenu d'emploi), `livingAloneAmount { amount, reductionThreshold, reductionRate }` (le montant se réduit de `reductionRate` × l'excédent du revenu familial sur `reductionThreshold`, sans devenir négatif, puis se convertit en crédit au taux `nonRefundableCreditRate`).
+  - `payroll` : `qpp { maximumPensionableEarnings, basicExemption, baseRate, firstEnhancementRate, additionalMaximumPensionableEarnings, secondEnhancementRate, federalTaxTreatment { creditRate, deductionRate, secondEnhancementDeductedShare }, quebecTaxTreatment { deductionRate, secondEnhancementDeductedShare } }` et `qpip { maximumInsurableEarnings, employeeRate, federalTaxTreatment { creditShare } }`. Les noms suivent `cpp` et `ei` de `data/2026/federal/payroll.json` ; les taux sont ceux de l'employé. `quebecTaxTreatment` n'a pas de `creditRate` : pour l'impôt du Québec, la cotisation de base au RRQ ne donne aucun crédit (valeur omise, comme le veut `data/README.md`).
+- **Registre** : six sources de plus, toutes d'autorité A et en français : `finances-quebec-parametres-imposition-2026` (paramètres indexés de 2026, ministère des Finances, novembre 2025), `finances-quebec-depenses-fiscales-2025` (dépenses fiscales, édition 2025, ministère des Finances avec Revenu Québec, mars 2026), `quebec-loi-2023-chapitre-19` (loi de 2023 qui fixe les taux, Éditeur officiel du Québec), `retraite-quebec-role-employeur-rrq`, `cgap-baisse-taux-rqap-2026` (communiqué du Conseil de gestion de l'assurance parentale) et `quebec-rqap-revenu-maximal-assurable` (Québec.ca). La source `cra-t4127-122e-edition` de 1.6 sert au traitement fiscal fédéral du RRQ et du RQAP (formules K2Q et F5Q).
+- **Captures** (16 nouvelles, toutes du 2026-11-24, en français) : `2026-11-24-finances-quebec-parametres-2026-page-13` et `-page-14` ; `2026-11-24-finances-quebec-depenses-fiscales-2025-page-<n>` pour les pages 187, 220, 300, 301, 302 et 304 du PDF ; `2026-11-24-quebec-loi-2023-c19-page-20` et `-page-21` ; `2026-11-24-retraite-quebec-rrq-employeur` ; `2026-11-24-cgap-rqap-taux-2026` ; `2026-11-24-quebec-rqap-revenu-maximal-assurable`. Trois servent de preuve sans être citées : `2026-11-24-finances-quebec-bulletin-2025-8-page-10` et `-page-11` (cotisation au FSS) et `2026-11-24-ramq-tarifs-assurance-medicaments` (prime de l'assurance médicaments), voir plus bas. Les pages 14 et 15 du T4127 sont celles de 1.6.
+- **Revenu Québec, LégisQuébec et la RAMQ refusent l'outil de capture** : leurs sites répondent HTTP 403 (protection Cloudflare) à Chromium sans interface comme à `curl`, pages et PDF compris (TP-1015.F, « Principaux changements pour l'année 2026 », taux d'imposition, Loi sur les impôts codifiée). Aucune valeur n'en est citée. Les taux viennent donc de la loi elle-même (texte de l'Éditeur officiel), les montants indexés du ministère des Finances, les règles des dépenses fiscales du même ministère. Aucune copie tierce de ces pages (Internet Archive) n'a été capturée à leur place.
+
+Valeurs relevées :
+
+| Chemin | Valeur | Source (capture) | Interprétation |
+|---|---|---|---|
+| `income-tax` `$.brackets[0..2].upTo` | 54 345, 108 680, 132 245 | `finances-quebec-parametres-imposition-2026` (page 13 du PDF, tableau 3) | 1 |
+| `income-tax` `$.brackets[0..3].rate` | 0,14 ; 0,19 ; 0,24 ; 0,2575 | `quebec-loi-2023-chapitre-19` (page 20, article 48, article 750 de la Loi sur les impôts) | 3 |
+| `income-tax` `$.nonRefundableCreditRate` | 0,14 | `quebec-loi-2023-chapitre-19` (page 21, article 49, article 750.1) | 3 |
+| `income-tax` `$.basicPersonalAmount` | 18 952 | `finances-quebec-parametres-imposition-2026` (page 13) | 1 |
+| `income-tax` `$.workerDeduction.rate` | 0,06 | `finances-quebec-depenses-fiscales-2025` (page C.140, mesure 1.1.9.6) | 1 |
+| `income-tax` `$.workerDeduction.maximum` | 1 450 | `finances-quebec-parametres-imposition-2026` (page 13) | 1 |
+| `income-tax` `$.livingAloneAmount.amount` | 2 172 | `finances-quebec-parametres-imposition-2026` (page 13) | 1 |
+| `income-tax` `$.livingAloneAmount.reductionThreshold` | 42 955 | `finances-quebec-parametres-imposition-2026` (page 14) | 1 |
+| `income-tax` `$.livingAloneAmount.reductionRate` | 0,1875 | `finances-quebec-depenses-fiscales-2025` (page C.107, mesure 1.1.6.6) | 1 |
+| `payroll` `$.qpp.maximumPensionableEarnings` | 74 600 | `retraite-quebec-role-employeur-rrq` | 1 |
+| `payroll` `$.qpp.basicExemption` | 3 500 | `retraite-quebec-role-employeur-rrq` | 1 |
+| `payroll` `$.qpp.baseRate` | 0,053 | `retraite-quebec-role-employeur-rrq` | 1 |
+| `payroll` `$.qpp.firstEnhancementRate` | 0,01 | `retraite-quebec-role-employeur-rrq` | 1 |
+| `payroll` `$.qpp.additionalMaximumPensionableEarnings` | 85 000 | `retraite-quebec-role-employeur-rrq` | 1 |
+| `payroll` `$.qpp.secondEnhancementRate` | 0,04 | `retraite-quebec-role-employeur-rrq` | 1 |
+| `payroll` `$.qpp.federalTaxTreatment.creditRate` | 0,053 | `cra-t4127-122e-edition` (page 15, formule K2Q) | 3 |
+| `payroll` `$.qpp.federalTaxTreatment.deductionRate` | 0,01 | `cra-t4127-122e-edition` (page 14, formule F5Q) | 3 |
+| `payroll` `$.qpp.federalTaxTreatment.secondEnhancementDeductedShare` | 1 | `cra-t4127-122e-edition` (page 14, formule F5Q) | 3 |
+| `payroll` `$.qpp.quebecTaxTreatment.deductionRate` | 0,01 | `finances-quebec-depenses-fiscales-2025` (page C.224, mesure 1.3.2.3) | 3 |
+| `payroll` `$.qpp.quebecTaxTreatment.secondEnhancementDeductedShare` | 1 | `finances-quebec-depenses-fiscales-2025` (page C.224, mesure 1.3.2.3) | 3 |
+| `payroll` `$.qpip.maximumInsurableEarnings` | 103 000 | `quebec-rqap-revenu-maximal-assurable` | 1 |
+| `payroll` `$.qpip.employeeRate` | 0,0043 | `cgap-baisse-taux-rqap-2026` | 1 |
+| `payroll` `$.qpip.federalTaxTreatment.creditShare` | 1 | `cra-t4127-122e-edition` (page 15, formule K2Q) | 3 |
+
+- **Autres cotisations d'un salarié de ce profil** :
+  - Cotisation des particuliers au Fonds des services de santé : aucune. Elle porte sur le revenu total moins, notamment, « la plupart des revenus provenant d’un emploi » (bulletin d'information 2025-8 du ministère des Finances, 25 novembre 2025, page 11 ; seuils de 2026, 18 500 $ et 64 355 $, page 10). Un salarié sans autre revenu n'en paie pas ; aucune valeur écrite.
+  - Prime du régime public d'assurance médicaments : due par la personne assurée par le régime public, c'est-à-dire sans régime collectif qui offre la protection de base. Elle dépend donc de l'employeur, que le profil ne fixe pas. La RAMQ annonce une prime annuelle maximale de 766 $ du 1er juillet 2025 au 30 juin 2026 et de 789 $ du 1er juillet 2026 au 30 juin 2027, « en fonction du revenu » (communiqué du 30 juin 2026 sur Québec.ca). Le barème de l'année d'imposition 2026 (annexe K de la TP-1) est de Revenu Québec, pas encore publié et inaccessible à l'outil : aucune valeur écrite.
+  - Les cotisations de l'employeur (FSS, CNESST) ne sont pas retenues sur le salaire. L'AE au taux du Québec est dans `data/2026/federal/payroll.json` (`ei.quebecEmployeeRate`, 1.6).
+- **« À confirmer »** : aucune valeur n'est restée sans source officielle. Comme toute citation `captured`, les 28 s'affichent « À confirmer » jusqu'à la contre-vérification du mainteneur (P3). Onze interprétations 3 demandent en plus sa revue :
+  - les quatre taux de la table d'impôt et le taux des crédits : lus dans la loi de 2023, qui les fixe « à compter de l’année d’imposition 2023 » (et « l’année 2023 ou une année subséquente » pour les crédits). Qu'ils valent encore en 2026 est une lecture : aucune modification trouvée dans les publications du ministère des Finances (paramètres de 2026, qui n'indexent que les seuils et les montants ; dépenses fiscales de mars 2026 : « soit 14 % à compter de 2023 » ; budget 2026-2027 sans changement des taux). La Loi codifiée et la page des taux de Revenu Québec, qui le diraient directement, sont à vérifier par le mainteneur dans un navigateur ;
+  - le traitement fiscal du RRQ et du RQAP. Au fédéral, comme pour le RPC en 1.6, la règle vient des formules de paie du T4127 (K2Q, F5Q) : la cotisation de base au RRQ (part 0,0530/0,0630) et toute la cotisation au RQAP donnent le crédit, le premier supplément (part 0,0100/0,0630) et tout le second supplément se déduisent. Au Québec, les dépenses fiscales disent que les deux suppléments se déduisent et que la cotisation de base au RRQ, la cotisation au RQAP et celle à l'AE ne donnent « aucun allègement fiscal particulier » (pages C.221 à C.224), la TP-1 de 2026 n'étant pas publiée.
+- **Contrôle** : chaque `quote` se trouve dans le `text.txt` de sa capture (test de la tâche 1.4). Les valeurs se recoupent : les tableaux 8.3 à 8.6 et 8.8 du T4127 (captures 35 et 36 de 1.6 : RRQ 74 600 $, 3 500 $, 0,0530, 0,0100, 85 000 $, 0,0400 ; RQAP 103 000 $, 0,00430) ; 71 100 × 0,053 = 3 768,30 $, 71 100 × 0,01 = 711 $, 10 400 × 0,04 = 416 $ (les cotisations maximales de Retraite Québec) et 103 000 × 0,0043 = 442,90 $ (celle du RQAP) ; les tableaux C.31, C.42 et C.48 des dépenses fiscales redonnent 2 172 $, 42 955 $, 1 450 $ et 18 952 $ ; la baisse du taux de base du RRQ de 5,4 % à 5,3 % pour 2026 est dans le bulletin 2025-8 (tableau 1).
+- `bash scripts/check.sh` : code 0 (301 unitaires, 91 d'architecture, 24 d'intégration).
+- HardSlice : aucune entrée ajoutée au journal des frictions, rien ne touchait HardSlice (des données JSON). Le refus de Revenu Québec est une limite de `tools/capture` et des sites, pas de HardSlice. Une citation ne peut pas contenir un caractère invisible sans l'écrire dans le JSON : la ligne « Exemption générale » de Retraite Québec porte une espace sans chasse (U+200B) devant « 3 500 », et le maximum des gains admissibles une marque d'ordre d'octet (U+FEFF) avant « $ », que `Citation.IsQuotedIn` ne normalise pas ; les citations s'arrêtent avant eux ou citent une autre ligne de la même page.
+
+#### Ce qui change les tâches suivantes
+
+- Tâche 1.10 : les crédits non remboursables du Québec d'un salarié seul sont le montant personnel de base et le montant pour personne vivant seule réduit, au taux `nonRefundableCreditRate` ; ni la cotisation de base au RRQ, ni le RQAP, ni l'AE n'en donnent (`quebecTaxTreatment`). Le revenu net du Québec retire la déduction pour les travailleurs et les deux suppléments du RRQ. Au fédéral, un résident du Québec suit `qpp.federalTaxTreatment` au lieu de `cpp.taxTreatment`, ajoute le crédit du RQAP (`qpip.federalTaxTreatment.creditShare`) et l'AE au taux `ei.quebecEmployeeRate`, puis l'abattement (`quebecAbatementRate`).
+- Tâche 1.10, décision à prendre (spec ou mainteneur) : le profil a-t-il un régime collectif d'assurance médicaments par son employeur ? Sinon, la prime du régime public s'ajoute aux cotisations, et son barème de 2026 (annexe K de la TP-1, Revenu Québec) est à relever quand il sera publié, par une capture que le mainteneur fera dans un navigateur si le site refuse encore l'outil.
+- Tâches 1.10 et 1.11 : les règles d'arrondi et l'ordre des lignes de la TP-1 ne sont dans aucune source capturée ici ; le guide de la TP-1 de 2025 et le calculateur du revenu disponible du ministère des Finances (oracle de 1.11) sont les pistes. Revenu Québec refuse l'outil de capture : pour toute valeur que seul Revenu Québec publie, prévoir une capture du mainteneur.
+- Quand Revenu Québec publiera la TP-1 de 2026 et son guide, les recapturer (par le mainteneur si l'outil est toujours refusé) et pointer vers eux les interprétations 3 : les taux, le taux des crédits et `qpp.quebecTaxTreatment`.
 
 ### 1.9 Cas de référence 2026 : personne seule côté Ottawa
 

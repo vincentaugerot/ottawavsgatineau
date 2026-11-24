@@ -1,0 +1,27 @@
+Dépenses fiscales liées au
+régime d’imposition des particuliers C.107
+Toutefois, lorsqu’un particulier a reçu un crédit d’impôt remboursable accordant une allocation aux
+familles au cours d’une année donnée, le supplément pour famille monoparentale qui peut être
+ajouté au montant pour personne vivant seule doit être réduit en fonction du nombre de mois compris
+dans l’année pour lesquels il a eu droit à ce crédit d’impôt.
+Aux fins du calcul du crédit d’impôt, le montant accordé pour personne vivant seule, y compris le
+montant accordé à titre de supplément pour famille monoparentale, doit s’ajouter aux montants pour
+revenus de retraite et en raison de l’âge. L’ensemble de ces montants est ensuite réduit une seule
+fois. Le taux de cette réduction est de 18,75 % pour chaque dollar de revenu familial du particulier
+(soit le revenu net du particulier et, le cas échéant, celui de son conjoint admissible) qui excède le
+seuil de réduction applicable pour l’année (sujet à une indexation annuelle).
+L’ensemble des montants ainsi réduits est transformé en un crédit d’impôt en fonction d’un taux
+de 14 % depuis le 1er janvier 2023 (15 % pour les années antérieures).
+Le tableau ci-dessous présente les paramètres utilisés pour la détermination du crédit d’impôt pour
+personne vivant seule.
+TABLEAU C.31
+Paramètres utilisés pour la détermination du crédit d’impôt pour personne vivant seule
+(en dollars)
+2020 2021 2022 2023 2024 2025 2026
+Montant de besoins
+essentiels reconnus(1) 1 780 1 802 1 850 1 969 2 069 2 128 2 172
+Supplément pour famille
+monoparentale(1) 2 197 2 225 2 284 2 431 2 554 2 627 2 681
+Seuil de réduction(2) 35 205 35 650 36 590 38 945 40 925 42 090 42 955
+(1) Ce paramètre fait l’objet d’une indexation annuelle automatique.
+(2) Le seuil de réduction fait l’objet d’une indexation annuelle automatique. L’arrondissement se fait au 5 $ près.

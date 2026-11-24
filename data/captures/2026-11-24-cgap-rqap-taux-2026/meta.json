@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cgap-rqap-taux-2026",
+  "requestedUrl": "https://www.quebec.ca/nouvelles/actualites/details/baisse-des-taux-de-cotisation-au-regime-quebecois-dassurance-parentale-en-2026",
+  "finalUrl": "https://www.quebec.ca/nouvelles/actualites/details/baisse-des-taux-de-cotisation-au-regime-quebecois-dassurance-parentale-en-2026",
+  "capturedAt": "2026-11-24T11:49:37.692Z",
+  "httpStatus": 200,
+  "title": "Détails Gouvernement du Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "632148b8f1c19de972eaa86f047df263c45ccda80ca1dbae116f10205a6fb1e5",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
