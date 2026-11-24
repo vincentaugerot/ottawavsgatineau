@@ -117,9 +117,9 @@ P1 (hook pre-commit, facultatif), P2 (pousser `main`), P3 (ci-dessus) ; P4 à P8
 
 Elles sont reprises dans la phase 2 de la feuille de route, là où une tâche en dépend.
 
-1. **Les éléments écrits à la main.** La phase 1 a écrit à la main, faute de template, des éléments que la règle « toujours le template » ne couvre pas par D6 : le service du domaine `HouseholdBudget`, les services des contrats publics (`ReferenceCatalog`, `PayrollReference`, `IncomeTaxReference`, `TaxationReference`, `ComparisonReference`) et les énumérations du domaine. Chaque fois, la tâche le demandait. La phase 2 en écrira d'autres (les modules `Childcare` et `Benefits`). Proposition : un complément daté de D6 qui les ajoute aux exceptions, jusqu'à ce que HardSlice ait leurs templates, sur la forme que la phase 1 a fixée.
+1. **Les éléments écrits à la main** (décidé le 2026-11-24 : complément daté de D6, repris dans `AGENTS.md`). La phase 1 a écrit à la main, faute de template, des éléments que la règle « toujours le template » ne couvre pas par D6 : le service du domaine `HouseholdBudget`, les services des contrats publics (`ReferenceCatalog`, `PayrollReference`, `IncomeTaxReference`, `TaxationReference`, `ComparisonReference`) et les énumérations du domaine. Chaque fois, la tâche le demandait. La phase 2 en écrira d'autres (les modules `Childcare` et `Benefits`). Proposition : un complément daté de D6 qui les ajoute aux exceptions, jusqu'à ce que HardSlice ait leurs templates, sur la forme que la phase 1 a fixée.
 2. **Les prestations qui dépendent du loyer** (la part impôts fonciers de la Prestation Trillium de l'Ontario, et toute autre que la recherche trouvera) alors que le loyer n'arrive qu'en phase 3. Proposition dans la tâche 2.10.
-3. **La contre-vérification d'un cas de référence** : sa procédure (ci-dessus).
+3. **La contre-vérification d'un cas de référence** : sa procédure (ci-dessus), écrite par la tâche 2.0.
 4. **Le lieu de travail par défaut de `GET /comparisons`**, quand la chaîne de requête ne le donne pas. Proposition dans la tâche 2.4.
 
 ## 3. Bilan HardSlice

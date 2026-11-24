@@ -907,7 +907,7 @@ HardSlice à l'épreuve : le bilan lui-même.
 - **Bilan** : [`../research/phase-1.md`](../research/phase-1.md), en français. Ce que la chaîne a donné : 97 valeurs citées dans cinq fichiers (82 d'interprétation 1, 1 d'interprétation 2, 14 d'interprétation 3), 13 sources citées sur 28 au registre, 63 captures (43 de sources, 20 relevés d'oracle) ; dix cas de référence exacts au cent par `GET /comparisons`, 255 comparaisons d'oracle dont trois écarts de plus d'un dollar, tous expliqués (le CIPFR à Ottawa 30 000 $ pour le CDRP et TaxTips.ca, la prime d'assurance médicaments pour Finances Québec). Tout reste « À confirmer » : les 97 citations et les dix cas sont `captured`, quatorze interprétations 3 attendent une revue, les formulaires de 2026 ne sont pas publiés, les règles d'arrondi sont des lectures, Revenu Québec refuse l'outil.
 - **Ce qui attend le mainteneur** : la contre-vérification des 97 citations (les quatorze interprétations 3 en trois groupes, le T4127 qui porte 49 valeurs), celle des dix cas et de leurs relevés (dont la procédure reste à écrire), les recaptures quand les formulaires de 2026 paraîtront, et quatre décisions avant la phase 2 (les éléments écrits à la main faute de template, les prestations qui dépendent du loyer, la procédure de contre-vérification d'un cas, le lieu de travail par défaut de la comparaison).
 - **Bilan HardSlice** : les 25 entrées du journal des frictions de la phase, chacune citée et classée : 5 bloquantes (la query qui calcule sans agrégat, entrées 2, 15 et 24 ; le service du domaine, 20 ; le service d'un contrat public, 14), 8 à corriger avant la prochaine version (`hardslice-value-object` et ses tests générés, 9, 18 et 21 ; le partage d'un calcul, 22 et 23 ; l'ordre des modules au démarrage, 19 ; le nom des DTO d'une liste, 16 ; les énumérations, 10), 12 à mettre dans ses issues. Elles se ramènent à huit demandes, dans l'ordre où elles soulageraient la phase 2. Aucune tâche arrêtée, aucune règle affaiblie, aucun faux positif d'un analyseur.
-- **Phase 2 détaillée** ci-dessous, dix-sept tâches dans l'ordre des dépendances : le navetteur (recherche, données, cas et oracles, impôt annuel, trésorerie : 2.1 à 2.5), les couples (données, cas et oracles, calcul : 2.6 à 2.8), les familles (données de la garde, des prestations fédérales et de l'Ontario, des prestations du Québec, cas des foyers sans enfant puis des familles, modules `Childcare` et `Benefits` : 2.9 à 2.15), les foyers types (2.16) et le bilan de la phase (2.17). Aucune tâche SideHub créée.
+- **Phase 2 détaillée** ci-dessous, dix-sept tâches dans l'ordre des dépendances : le navetteur (recherche, données, cas et oracles, impôt annuel, trésorerie : 2.1 à 2.5), les couples (données, cas et oracles, calcul : 2.6 à 2.8), les familles (données de la garde, des prestations fédérales et de l'Ontario, des prestations du Québec, cas des foyers sans enfant puis des familles, modules `Childcare` et `Benefits` : 2.9 à 2.15), les foyers types (2.16) et le bilan de la phase (2.17). Aucune tâche SideHub créée. Ajoutée ensuite, sur décision du mainteneur : 2.0, la procédure de contre-vérification d'un cas de référence.
 - `bash scripts/check.sh` : code 0 (993 unitaires, 91 d'architecture, 41 d'intégration), aucun code touché.
 - HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des documents.
 
@@ -926,7 +926,8 @@ Bilan de la phase 1 : [`../research/phase-1.md`](../research/phase-1.md).
 
 Le mainteneur valide ces tâches, puis décide :
 
-- **Les éléments écrits à la main** (bilan de la phase 1, décision 1). La phase 1 a écrit à la main, parce que la tâche le demandait, un service du domaine (`HouseholdBudget`), les services des contrats publics (traductions des données) et les énumérations du domaine, faute de template. Les tâches 2.4, 2.8, 2.14 et 2.15 en écrivent d'autres. Elles supposent un complément daté de D6 qui les ajoute aux exceptions, sur la forme de la phase 1 ; sans lui, chacune doit le rappeler elle-même.
+- ~~Les éléments écrits à la main~~ : décidé le 2026-11-24, complément daté de D6 (`docs/architecture.md`, repris dans `AGENTS.md`). Un service du domaine, un service du contrat public d'un module et une énumération du domaine s'écrivent à la main, sur la forme que D6 décrit. Les tâches 2.4, 2.8, 2.14 et 2.15 s'y appuient.
+- **La procédure de contre-vérification d'un cas de référence** : tâche 2.0.
 - **Les prestations qui dépendent du loyer** (tâche 2.10).
 - **Le lieu de travail par défaut de `GET /comparisons`** (tâche 2.4).
 
@@ -939,6 +940,29 @@ Le mainteneur valide ces tâches, puis décide :
 - **Les value objects générés** par `hardslice-value-object` sont réécrits en entier, et leurs tests générés cessent de compiler dès qu'ils prennent leur forme (journal des frictions, entrées de 1.3 à 1.16) : générer les value objects d'une tâche d'abord, puis écrire leur forme et leurs tests avant de lancer le build, sans jamais retarder les tests des cas.
 - **L'ordre des modules dans `Program.cs`** est une règle : chaque `Add<Module>Module` qui lit l'instance d'un autre module vient après lui, et lève une `InvalidOperationException` sinon (`Sources`, `Taxation`, `Comparison` aujourd'hui).
 - Le check de fin de phase 1 : 993 tests unitaires, 91 d'architecture, 41 d'intégration ; `pnpm --dir tools/capture test` : 55 tests.
+
+### 2.0 Sources : la procédure de contre-vérification d'un cas de référence
+
+- [ ] À faire.
+
+Contexte : la spec (section 4) ne publie un poste que si ses cas de référence ont été contre-vérifiés par le mainteneur, et D5 (point 6) veut qu'il contre-vérifie leurs relevés d'oracle avec codex. Les cas ont un champ `verification` sur la grille des citations, mais `docs/sources/contre-verification.md` ne couvre que les citations. Indépendante du reste de la phase : elle peut passer en premier, et doit être faite avant que le mainteneur contre-vérifie un cas.
+
+À lire : `docs/sources/contre-verification.md`, `data/reference-cases/README.md`, une feuille de chaque côté (`docs/reference-cases/2026/ottawa-single-85000.md`, `gatineau-single-85000.md`), `tools/capture/README.md` (parcours scriptés), `docs/architecture.md` (D3, D4, D5), `docs/research/phase-1.md`.
+
+Travail :
+- Une section « Contre-vérifier un cas de référence » dans `docs/sources/contre-verification.md` (en français), pour le mainteneur et codex, depuis un clone du dépôt :
+  1. lister les cas qui attendent (`verification.status` à `captured`), par une commande qui se copie telle quelle ;
+  2. pour chaque cas, relire la feuille : le foyer et ses hypothèses, chaque ligne avec son formulaire et ses chemins de `data/` (les citations elles-mêmes suivent la procédure des citations) ;
+  3. refaire chaque relevé d'oracle sans partir de la capture de l'agent : le même parcours (`pnpm --dir tools/capture capture --flow <nom> --case <cas.json> --id <nouvel identifiant>`), sous un nouvel identifiant du jour, puis comparer ses montants à ceux du cas, à un dollar près selon les explications du cas ; si un calculateur ne se rejoue pas (page changée, site qui refuse l'outil), le remplir à la main dans un navigateur et noter ce qui a été lu ;
+  4. poser `counter-checked`, `maintainer` et la date dans `verification` du cas, ou `disputed` avec sa note (quelle ligne, quel écart) ; ne jamais changer une valeur attendue : un cas contesté arrête toute tâche qui le lit ;
+  5. lancer le check, commiter.
+- Le texte prêt à donner à codex, sur le modèle de celui des citations, qui laisse au mainteneur la décision finale et ne pousse pas.
+- Si le format d'un cas ne permet pas d'écrire ce que la procédure demande (le nouvel identifiant de capture du relevé refait, par exemple), l'ajouter au README des cas et à `ReferenceCases`, avec ses tests.
+- Suivre la procédure une fois sur un cas, dans une copie de travail, jusqu'à l'étape 3 comprise, sans rien commiter de la vérification (un agent ne pose jamais `counter-checked`), et dire dans le « Résultat » ce qui a été relevé.
+
+Critères d'acceptation : la procédure se suit telle quelle depuis un clone ; l'essai de l'étape 3 est décrit ; aucun cas ni capture existants modifiés ; `pnpm --dir tools/capture test` (si l'outil change) et le check réussissent.
+
+HardSlice à l'épreuve : rien (documentation). Le dire dans le résumé.
 
 ### 2.1 Recherche : le navetteur, résident de Gatineau qui travaille à Ottawa
 
