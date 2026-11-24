@@ -24,7 +24,7 @@
       "title": "T4127, Formules pour le calcul des retenues sur la paie, 122e édition, en vigueur le 1er janvier 2026",
       "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26f.pdf",
       "authority": "A",
-      "authorityJustification": "Guide officiel de l’Agence du revenu du Canada qui fixe les formules et les paramètres de l’impôt fédéral, du RPC et de l’AE que les employeurs appliquent en 2026 ; en novembre 2026, les formulaires de la déclaration de 2026 ne sont pas encore publiés et ce guide fixe déjà ces valeurs.",
+      "authorityJustification": "Guide officiel de l’Agence du revenu du Canada qui fixe les formules et les paramètres de l’impôt fédéral, du RPC et de l’AE que les employeurs appliquent en 2026, et ceux de l’impôt des provinces dont elle perçoit l’impôt, l’Ontario compris (tranches, crédits, surtaxe, contribution-santé, réduction d’impôt) ; en novembre 2026, les formulaires de la déclaration de 2026 ne sont pas encore publiés et ce guide fixe déjà ces valeurs.",
       "language": "fr"
     },
     {
@@ -52,6 +52,15 @@
       "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/assurance-emploi-ae/taux-cotisation-a-ae-maximums.html",
       "authority": "A",
       "authorityJustification": "Page de l’Agence du revenu du Canada, qui perçoit les cotisations d’assurance-emploi et publie pour chaque année le maximum de la rémunération assurable et le taux de l’employé, hors Québec et au Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-credit-travailleurs-faible-revenu",
+      "publisher": "Ministère des Finances de l’Ontario",
+      "title": "Crédit d’impôt pour les travailleurs à faible revenu",
+      "url": "https://www.ontario.ca/fr/page/credit-dimpot-pour-les-travailleurs-faible-revenu",
+      "authority": "A",
+      "authorityJustification": "Page du ministère des Finances de l’Ontario, la province qui établit ce crédit d’impôt de l’Ontario (connu comme le crédit d’impôt pour les personnes et les familles à faible revenu) et en publie le calcul ; l’ARC l’administre dans la déclaration.",
       "language": "fr"
     }
   ]

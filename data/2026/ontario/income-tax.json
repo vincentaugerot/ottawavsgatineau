@@ -1,0 +1,818 @@
+{
+  "year": 2026,
+  "jurisdiction": "ontario",
+  "subject": "income-tax",
+  "brackets": [
+    {
+      "upTo": {
+        "value": 53891,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+          "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, seuil A du 2e palier (53 891)",
+          "capture": "2026-11-24-cra-t4127-2026-page-34",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil A du 2e palier lu tel quel : le revenu au-delà de 53 891 $ est imposé au taux suivant, ce seuil est donc le plafond de la premier tranche."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.0505,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+          "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, taux V du 1er palier",
+          "capture": "2026-11-24-cra-t4127-2026-page-34",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux V du 1er palier lu tel quel (5,05 %), écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "upTo": {
+        "value": 107785,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+          "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, seuil A du 3e palier (107 785)",
+          "capture": "2026-11-24-cra-t4127-2026-page-34",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil A du 3e palier lu tel quel : le revenu au-delà de 107 785 $ est imposé au taux suivant, ce seuil est donc le plafond de la deuxième tranche."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.0915,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+          "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, taux V du 2e palier",
+          "capture": "2026-11-24-cra-t4127-2026-page-34",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux V du 2e palier lu tel quel (9,15 %), écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "upTo": {
+        "value": 150000,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+          "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, seuil A du 4e palier (150 000)",
+          "capture": "2026-11-24-cra-t4127-2026-page-34",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil A du 4e palier lu tel quel : le revenu au-delà de 150 000 $ est imposé au taux suivant, ce seuil est donc le plafond de la troisième tranche."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.1116,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+          "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, taux V du 3e palier",
+          "capture": "2026-11-24-cra-t4127-2026-page-34",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux V du 3e palier lu tel quel (11,16 %), écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "upTo": {
+        "value": 220000,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+          "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, seuil A du 5e palier (220 000)",
+          "capture": "2026-11-24-cra-t4127-2026-page-34",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil A du 5e palier lu tel quel : le revenu au-delà de 220 000 $ est imposé au taux suivant, ce seuil est donc le plafond de la quatrième tranche."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.1216,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+          "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, taux V du 4e palier",
+          "capture": "2026-11-24-cra-t4127-2026-page-34",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux V du 4e palier lu tel quel (12,16 %), écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "rate": {
+        "value": 0.1316,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+          "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, taux V du 5e palier",
+          "capture": "2026-11-24-cra-t4127-2026-page-34",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux V du 5e palier lu tel quel (13,16 %), écrit en fraction ; dernière tranche, sans plafond (aucun seuil A au-delà de 220 000)."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    }
+  ],
+  "nonRefundableCreditRate": {
+    "value": 0.0505,
+    "citation": {
+      "source": "cra-t4127-122e-edition",
+      "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316",
+      "location": "Tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », page 34, ligne ON, taux V du 1er palier ; règle de la formule K1P, page 21",
+      "capture": "2026-11-24-cra-t4127-2026-page-34",
+      "recordedOn": "2026-11-24",
+      "interpretation": {
+        "level": 2,
+        "justification": "La formule K1P (page 21, capture 2026-11-24-cra-t4127-2026-page-21 : « K1P = Taux d’impôt provincial ou territorial le moins élevé × TCP ») applique aux crédits le taux le moins élevé de la province, soit le premier taux V de la ligne ON (5,05 %)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-24"
+      }
+    }
+  },
+  "basicPersonalAmount": {
+    "value": 12989,
+    "citation": {
+      "source": "cra-t4127-122e-edition",
+      "quote": "ON 12 989 0,019 300",
+      "location": "Tableau 8.2 « Autres taux et montants pour 2026 », page 35, ligne ON, colonne « Montant de base »",
+      "capture": "2026-11-24-cra-t4127-2026-page-35",
+      "recordedOn": "2026-11-24",
+      "interpretation": {
+        "level": 1,
+        "justification": "Montant personnel de base de l’Ontario lu tel quel dans la colonne « Montant de base » (0,019 est le taux de l’index, 300 le montant S2)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-24"
+      }
+    }
+  },
+  "surtax": [
+    {
+      "threshold": {
+        "value": 5818,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où T4 > 5 818 $ ≤ 7 446 $ V1 = 0,20 × (T4 – 5 818 $)",
+          "location": "Chapitre 5, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, premier palier",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil du premier palier de la surtaxe lu tel quel : la surtaxe frappe la part de l’impôt de base de l’Ontario qui dépasse 5 818 $."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.2,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où T4 > 5 818 $ ≤ 7 446 $ V1 = 0,20 × (T4 – 5 818 $)",
+          "location": "Chapitre 5, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, premier palier",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux du premier palier lu tel quel (0,20), appliqué à la part de l’impôt de base qui dépasse le seuil."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "threshold": {
+        "value": 7446,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où T4 > 7 446 $ V1 = (0,20 × (T4 – 5 818 $)) + (0,36 × (T4 – 7 446 $))",
+          "location": "Chapitre 5, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, second palier",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil du second palier lu tel quel : au-delà de 7 446 $ d’impôt de base, un second taux s’ajoute au premier."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.36,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où T4 > 7 446 $ V1 = (0,20 × (T4 – 5 818 $)) + (0,36 × (T4 – 7 446 $))",
+          "location": "Chapitre 5, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, second palier",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux du second palier lu tel quel (0,36), qui s’ajoute au premier (0,20) sur la part de l’impôt de base qui dépasse 7 446 $."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    }
+  ],
+  "healthPremium": [
+    {
+      "threshold": {
+        "value": 20000,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 20 000 $ ≤ 36 000 $, V2 = le moins élevé des deux montants suivants : i) 300 $; ii) 0,06 × (A – 20 000 $)",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 20 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 20 000 $ ; en deçà de 20 000 $, elle est nulle (« Où A ≤ 20 000 $, V2 = 0 $ »)."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.06,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 20 000 $ ≤ 36 000 $, V2 = le moins élevé des deux montants suivants : i) 300 $; ii) 0,06 × (A – 20 000 $)",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 20 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux du palier lu tel quel (0,06), appliqué au revenu imposable qui dépasse le seuil."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "maximum": {
+        "value": 300,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 20 000 $ ≤ 36 000 $, V2 = le moins élevé des deux montants suivants : i) 300 $; ii) 0,06 × (A – 20 000 $)",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 20 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond du palier lu tel quel (300 $) : la contribution est le moins élevé de ce plafond et du calcul du palier."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "threshold": {
+        "value": 36000,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 36 000 $ ≤ 48 000 $, V2 = le moins élevé des deux montants suivants : i) 450 $; ii) 300 $ + (0,06 × (A – 36 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 36 000 $."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "base": {
+        "value": 300,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 36 000 $ ≤ 48 000 $, V2 = le moins élevé des deux montants suivants : i) 450 $; ii) 300 $ + (0,06 × (A – 36 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant fixe du palier lu tel quel (300 $), auquel s’ajoute le taux appliqué au revenu qui dépasse le seuil ; c’est le maximum du palier précédent."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.06,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 36 000 $ ≤ 48 000 $, V2 = le moins élevé des deux montants suivants : i) 450 $; ii) 300 $ + (0,06 × (A – 36 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux du palier lu tel quel (0,06), appliqué au revenu imposable qui dépasse le seuil."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "maximum": {
+        "value": 450,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 36 000 $ ≤ 48 000 $, V2 = le moins élevé des deux montants suivants : i) 450 $; ii) 300 $ + (0,06 × (A – 36 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond du palier lu tel quel (450 $) : la contribution est le moins élevé de ce plafond et du calcul du palier."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "threshold": {
+        "value": 48000,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 48 000 $ ≤ 72 000 $, V2 = le moins élevé des deux montants suivants : i) 600 $; ii) 450 $ + (0,25 × (A – 48 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 48 000 $."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "base": {
+        "value": 450,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 48 000 $ ≤ 72 000 $, V2 = le moins élevé des deux montants suivants : i) 600 $; ii) 450 $ + (0,25 × (A – 48 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant fixe du palier lu tel quel (450 $), auquel s’ajoute le taux appliqué au revenu qui dépasse le seuil ; c’est le maximum du palier précédent."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.25,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 48 000 $ ≤ 72 000 $, V2 = le moins élevé des deux montants suivants : i) 600 $; ii) 450 $ + (0,25 × (A – 48 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux du palier lu tel quel (0,25), appliqué au revenu imposable qui dépasse le seuil."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "maximum": {
+        "value": 600,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 48 000 $ ≤ 72 000 $, V2 = le moins élevé des deux montants suivants : i) 600 $; ii) 450 $ + (0,25 × (A – 48 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond du palier lu tel quel (600 $) : la contribution est le moins élevé de ce plafond et du calcul du palier."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "threshold": {
+        "value": 72000,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 72 000 $ ≤ 200 000 $, V2 = le moins élevé des deux montants suivants : i) 750 $; ii) 600 $ + (0,25 × (A – 72 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 72 000 $."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "base": {
+        "value": 600,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 72 000 $ ≤ 200 000 $, V2 = le moins élevé des deux montants suivants : i) 750 $; ii) 600 $ + (0,25 × (A – 72 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant fixe du palier lu tel quel (600 $), auquel s’ajoute le taux appliqué au revenu qui dépasse le seuil ; c’est le maximum du palier précédent."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.25,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 72 000 $ ≤ 200 000 $, V2 = le moins élevé des deux montants suivants : i) 750 $; ii) 600 $ + (0,25 × (A – 72 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux du palier lu tel quel (0,25), appliqué au revenu imposable qui dépasse le seuil."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "maximum": {
+        "value": 750,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 72 000 $ ≤ 200 000 $, V2 = le moins élevé des deux montants suivants : i) 750 $; ii) 600 $ + (0,25 × (A – 72 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond du palier lu tel quel (750 $) : la contribution est le moins élevé de ce plafond et du calcul du palier."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "threshold": {
+        "value": 200000,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 200 000 $, V2 = le moins élevé des deux montants suivants : i) 900 $; ii) 750 $ + (0,25 × (A – 200 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 200 000 $."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "base": {
+        "value": 750,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 200 000 $, V2 = le moins élevé des deux montants suivants : i) 900 $; ii) 750 $ + (0,25 × (A – 200 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant fixe du palier lu tel quel (750 $), auquel s’ajoute le taux appliqué au revenu qui dépasse le seuil ; c’est le maximum du palier précédent."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.25,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 200 000 $, V2 = le moins élevé des deux montants suivants : i) 900 $; ii) 750 $ + (0,25 × (A – 200 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux du palier lu tel quel (0,25), appliqué au revenu imposable qui dépasse le seuil."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "maximum": {
+        "value": 900,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "Où A > 200 000 $, V2 = le moins élevé des deux montants suivants : i) 900 $; ii) 750 $ + (0,25 × (A – 200 000 $))",
+          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
+          "capture": "2026-11-24-cra-t4127-2026-page-23",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond du palier lu tel quel (900 $) : la contribution est le moins élevé de ce plafond et du calcul du palier ; 900 $ est la contribution maximale."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    }
+  ],
+  "taxReduction": {
+    "basicAmount": {
+      "value": 300,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "S = Le moins élevé des deux montants suivants : i) T4 + V1; ii) [2 × (300 $ + Y)] – [T4 + V1].",
+        "location": "Chapitre 5, section « Ontario », formule S (réduction d’impôt de l’Ontario), page 23, terme « 300 $ »",
+        "capture": "2026-11-24-cra-t4127-2026-page-23",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant de base de la réduction lu tel quel dans la formule S (le montant S2 de 300 du tableau 8.2) ; Y, les montants des personnes à charge, est nul pour une personne seule."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "multiplier": {
+      "value": 2,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "S = Le moins élevé des deux montants suivants : i) T4 + V1; ii) [2 × (300 $ + Y)] – [T4 + V1].",
+        "location": "Chapitre 5, section « Ontario », formule S (réduction d’impôt de l’Ontario), page 23, facteur « 2 × »",
+        "capture": "2026-11-24-cra-t4127-2026-page-23",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Facteur lu tel quel dans la formule S : la réduction vaut deux fois le montant de base, moins l’impôt de l’Ontario (T4 + V1), sans dépasser cet impôt ni descendre sous zéro."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    }
+  },
+  "lowIncomeTaxCredit": {
+    "maximum": {
+      "value": 875,
+      "citation": {
+        "source": "ontario-credit-travailleurs-faible-revenu",
+        "quote": "Le crédit maximum dont vous pouvez vous prévaloir est de 875 $ ou d'un montant équivalant à 5,05 % de votre revenu d'emploi, s'il est moins élevé.",
+        "location": "Section « Comment le crédit est calculé », sous-section « 2022 et après », premier paragraphe",
+        "capture": "2026-11-24-ontario-credit-travailleurs-faible-revenu",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Crédit maximal lu tel quel (875 $) ; la sous-section « 2022 et après » couvre 2026 (page mise à jour le 15 juillet 2026)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "employmentIncomeRate": {
+      "value": 0.0505,
+      "citation": {
+        "source": "ontario-credit-travailleurs-faible-revenu",
+        "quote": "Le crédit maximum dont vous pouvez vous prévaloir est de 875 $ ou d'un montant équivalant à 5,05 % de votre revenu d'emploi, s'il est moins élevé.",
+        "location": "Section « Comment le crédit est calculé », sous-section « 2022 et après », premier paragraphe",
+        "capture": "2026-11-24-ontario-credit-travailleurs-faible-revenu",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux appliqué au revenu d’emploi lu tel quel (5,05 %), écrit en fraction : le crédit avant réduction est le moins élevé de 875 $ et de ce taux appliqué au revenu d’emploi ; la sous-section « 2022 et après » couvre 2026 (page mise à jour le 15 juillet 2026)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "reductionRate": {
+      "value": 0.05,
+      "citation": {
+        "source": "ontario-credit-travailleurs-faible-revenu",
+        "quote": "Ce montant maximum est alors réduit de 5 % du montant le plus élevé parmi les suivants :",
+        "location": "Section « Comment le crédit est calculé », sous-section « 2022 et après », deuxième paragraphe",
+        "capture": "2026-11-24-ontario-credit-travailleurs-faible-revenu",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de réduction lu tel quel (5 %), appliqué au plus élevé des deux excédents de revenu net rajusté (individuel, familial) ; la sous-section « 2022 et après » couvre 2026 (page mise à jour le 15 juillet 2026)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "individualThreshold": {
+      "value": 32500,
+      "citation": {
+        "source": "ontario-credit-travailleurs-faible-revenu",
+        "quote": "votre revenu individuel net rajusté supérieur à 32 500 $",
+        "location": "Section « Comment le crédit est calculé », sous-section « 2022 et après », liste qui suit le deuxième paragraphe, premier point",
+        "capture": "2026-11-24-ontario-credit-travailleurs-faible-revenu",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Seuil du revenu individuel net rajusté lu tel quel ; la sous-section « 2022 et après » couvre 2026 (page mise à jour le 15 juillet 2026)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "familyThreshold": {
+      "value": 65000,
+      "citation": {
+        "source": "ontario-credit-travailleurs-faible-revenu",
+        "quote": "votre revenu familial net rajusté supérieur à 65 000 $",
+        "location": "Section « Comment le crédit est calculé », sous-section « 2022 et après », liste qui suit le deuxième paragraphe, second point",
+        "capture": "2026-11-24-ontario-credit-travailleurs-faible-revenu",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Seuil du revenu familial net rajusté lu tel quel ; la sous-section « 2022 et après » couvre 2026 (page mise à jour le 15 juillet 2026)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    }
+  }
+}

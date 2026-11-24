@@ -1,0 +1,35 @@
+canada.ca/impots 21
+Étape 4 – Formule pour calculer l’impôt provincial ou territorial de base
+annuel (T4)
+T4 = (V × A) – KP – K1P – K2P* – K3P – K4P – K5P
+Si le résultat est négatif, T4 = 0 $.
+* Pour les employés qui sont transférés du Québec vers un emplacement hors Québec, remplacez K2P par K2RP.
+Étape 5 – Formules pour calculer la retenue annuelle d’impôt provincial ou
+territorial (T2)
+T2 = T4 + V1 + V2 – S – (P × LCP)
+Si le résultat est négatif, T2 = 0 $.
+Employés du Québec seulement :
+T2 = 0 $
+Employés de l’extérieur du Canada ou au Canada au-delà des limites d’une province ou d’un territoire
+seulement :
+T2 = 0 $
+Où :
+T4 = (V × A) – KP – K1P – K2P – K3P – K4P – K5P
+V et KP sont basés sur les valeurs 2026 du facteur A. Voir Taux (R,V), seuils de revenu (A) et constantes (K, KP)
+pour 2026 au Tableau 8.1 dans le chapitre 8.
+K1P = Taux d’impôt provincial ou territorial le moins élevé × TCP
+K2P = [(Taux d’impôt provincial le moins élevé × (P × C × (0,0495/0,0595), maximum 3 519,45 $ × (PM/12))) +
+(taux d’impôt provincial le moins élevé × (P × AE, maximum 1 123,07 $))]
+K2RP = [(Taux d’impôt provincial le moins élevé × (P × C × (0,0495/0,0595), maximum (3 519,45 $ × (PM/12) –
+(DQ × (0,0495/0,0630)) + (DQ × (0,0530/0,0630))))) + (taux d’impôt provincial le moins élevé × (P × AE,
+maximum 1 123,07 $))]
+Remplacez le taux d’impôt provincial ou territorial le moins élevé par le taux indiqué pour la province ou le territoire qui
+s’applique à l’employé ou au pensionné.
+Sauf indication contraire, la valeur pour K4P, LCP, S, V1 et V2 = 0.
+Remarque :
+Si vous voulez calculer le crédit LCP sur une base annuelle, (P x LCP) est remplacé par LCP. Le crédit LCP
+maximal pour toute l’année ne peut pas dépasser le crédit d’impôt maximal pour les fonds de travailleurs de la
+province ou du territoire.
+Seulement pour les employés payés à commission :
+Pour les employés rémunérés à la commission, utilisez les formules fédérales K2 et K2R pour les commissions et remplacez le
+taux fédéral le moins élevé dans les formules K2 et K2R par le taux d’imposition provincial ou territorial le moins élevé.

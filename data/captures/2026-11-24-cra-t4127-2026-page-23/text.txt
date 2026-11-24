@@ -1,0 +1,50 @@
+canada.ca/impots 23
+Où T4 > 5 818 $ ≤ 7 446 $
+V1 = 0,20 × (T4 – 5 818 $)
+Où T4 > 7 446 $
+V1 = (0,20 × (T4 – 5 818 $)) + (0,36 × (T4 – 7 446 $))
+V2 = Où A ≤ 20 000 $, V2 = 0 $
+Où A > 20 000 $ ≤ 36 000 $, V2 = le moins élevé des deux montants suivants :
+i) 300 $;
+ii) 0,06 × (A – 20 000 $)
+Où A > 36 000 $ ≤ 48 000 $, V2 = le moins élevé des deux montants suivants :
+i) 450 $;
+ii) 300 $ + (0,06 × (A – 36 000 $))
+Où A > 48 000 $ ≤ 72 000 $, V2 = le moins élevé des deux montants suivants :
+i) 600 $;
+ii) 450 $ + (0,25 × (A – 48 000 $))
+Où A > 72 000 $ ≤ 200 000 $, V2 = le moins élevé des deux montants suivants :
+i) 750 $;
+ii) 600 $ + (0,25 × (A – 72 000 $))
+Où A > 200 000 $, V2 = le moins élevé des deux montants suivants :
+i) 900 $;
+ii) 750 $ + (0,25 × (A – 200 000 $))
+Remarque :
+La contribution-santé de l’Ontario n’est pas réduite par la réduction de l’impôt de l’Ontario (facteur S). De plus, la
+contribution n’est pas liée à l’impôt-santé des employeurs de l’Ontario. Incluez la contribution-santé de l’Ontario
+dans le total des retenues d’impôt fédéral et provincial que vous inscrivez sur le feuillet T4.
+S = Le moins élevé des deux montants suivants :
+i) T4 + V1;
+ii) [2 × (300 $ + Y)] – [T4 + V1].
+Si le résultat est négatif, S = 0 $.
+Où :
+Y = Total des montants suivants qui sont indiqués sur le formulaire TD1ON ou pour lesquelles l’employé ou le
+pensionné a fait une demande écrite ou électronique :
+■ 554 $ multiplié par le nombre de personnes à charge ayant une déficience;
+■ 554 $ multiplié par le nombre de personnes à charge âgées de moins de 19 ans
+Remarque :
+Si Y n’est pas utilisé, toute retenue d’impôt en trop sera prise en compte lorsque le particulier produira une
+déclaration de revenus et de prestations. Lorsque cela est possible, utilisez le facteur Y.
+Québec
+Dans cette publication, nous référons à la retenue annuelle d’impôt provincial ou territorial comme étant le « facteur T2 ».
+Toutefois, le facteur T2 ne s’applique pas au Québec. Cette province administre elle-même l’impôt sur le revenu provincial et les
+cotisations au Régime des rentes du Québec. Si vous avez des questions à propos des formules pour le Québec, communiquez
+avec Revenu Québec, à l’adresse suivante :
+Revenu Québec
+3800, rue de Marly
+Québec (Québec) G1X 4A5
+Téléphone : ................................. 1-800-567-4692
+Extérieur du Canada : ................. 1-418-659-4692
+Les employeurs du Québec dont les employés reçoivent un revenu de pourboires et de primes devraient lire la section « Calcul des
+retenues sur la paie pour les employés du secteur de l’hôtellerie et de la restauration au Québec », dans la publication T4032QC,
+Tables de retenues sur la paie.

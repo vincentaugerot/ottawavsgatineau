@@ -336,7 +336,7 @@ Valeurs relevées :
 
 ### 1.7 Données 2026 : impôt de l'Ontario
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : l'impôt de l'Ontario d'un salarié de moins de 65 ans, seul, dont le seul revenu est un revenu d'emploi. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
 
@@ -350,6 +350,52 @@ Travail :
 Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs.
 
 HardSlice à l'épreuve : comme 1.6.
+
+#### Résultat
+
+- **Fichier** : `data/2026/ontario/income-tax.json` (41 valeurs citées), au format de `data/README.md`, sans toucher au projet web. Forme :
+  - `brackets` : cinq tranches `{ upTo, rate }`, la dernière sans `upTo` ;
+  - `nonRefundableCreditRate`, `basicPersonalAmount` ;
+  - `surtax` : deux paliers `{ threshold, rate }`, sur l'impôt de base de l'Ontario (après crédits non remboursables), cumulatifs : 0,20 de la part qui dépasse 5 818 $, plus 0,36 de la part qui dépasse 7 446 $ ;
+  - `healthPremium` : cinq paliers `{ threshold, base, rate, maximum }` sur le revenu imposable, le premier sans `base` : dans le palier dont le seuil est le plus haut sous le revenu, la contribution est le moins élevé de `maximum` et de `base + rate × (revenu − threshold)` ; nulle jusqu'à 20 000 $ ;
+  - `taxReduction { basicAmount, multiplier }` : la réduction est le moins élevé de l'impôt de l'Ontario (impôt de base plus surtaxe) et de `multiplier × basicAmount` moins cet impôt, jamais négative (formule S, `Y` nul pour une personne seule) ;
+  - `lowIncomeTaxCredit { maximum, employmentIncomeRate, reductionRate, individualThreshold, familyThreshold }` (le crédit LIFT).
+- **Registre** : une source de plus, `ontario-credit-travailleurs-faible-revenu` (ministère des Finances de l'Ontario, autorité A, page en français). La justification d'autorité de `cra-t4127-122e-edition` dit désormais qu'elle couvre aussi les paramètres de l'impôt de l'Ontario, que l'ARC perçoit.
+- **Captures** (4 nouvelles, du 2026-11-24, en français) : `2026-11-24-cra-t4127-2026-page-21` (règle K1P, citée par la justification du taux des crédits), `2026-11-24-cra-t4127-2026-page-23` (formules V1, V2 et S de l'Ontario), `2026-11-24-cra-t4127-2026-page-34` (tableau 8.1), même empreinte de fichier `dd4da484...` que les pages de 1.6, et `2026-11-24-ontario-credit-travailleurs-faible-revenu`. Le montant personnel de base cite la capture `2026-11-24-cra-t4127-2026-page-35` de 1.6 (tableau 8.2).
+- **ON428 de 2026** : pas encore publié (`5006-c-26f.pdf` répond 404 ; le TD1ON de 2026 l'est, et donne aussi 12 989). Le T4127 fixe déjà les valeurs, comme en 1.6.
+
+Valeurs relevées :
+
+| Chemin | Valeur | Source (capture) | Interprétation |
+|---|---|---|---|
+| `$.brackets[0..3].upTo` | 53 891, 107 785, 150 000, 220 000 | `cra-t4127-122e-edition` (page 34, tableau 8.1, seuils A de la ligne ON) | 1 |
+| `$.brackets[0..4].rate` | 0,0505 ; 0,0915 ; 0,1116 ; 0,1216 ; 0,1316 | `cra-t4127-122e-edition` (page 34, tableau 8.1, taux V) | 1 |
+| `$.nonRefundableCreditRate` | 0,0505 | `cra-t4127-122e-edition` (page 34 ; règle K1P de la page 21) | 2 |
+| `$.basicPersonalAmount` | 12 989 | `cra-t4127-122e-edition` (page 35, tableau 8.2) | 1 |
+| `$.surtax[0..1].threshold` | 5 818, 7 446 | `cra-t4127-122e-edition` (page 23, formule V1) | 1 |
+| `$.surtax[0..1].rate` | 0,20 ; 0,36 | `cra-t4127-122e-edition` (page 23, formule V1) | 1 |
+| `$.healthPremium[0..4].threshold` | 20 000, 36 000, 48 000, 72 000, 200 000 | `cra-t4127-122e-edition` (page 23, formule V2) | 1 |
+| `$.healthPremium[1..4].base` | 300, 450, 600, 750 | `cra-t4127-122e-edition` (page 23, formule V2) | 1 |
+| `$.healthPremium[0..4].rate` | 0,06 ; 0,06 ; 0,25 ; 0,25 ; 0,25 | `cra-t4127-122e-edition` (page 23, formule V2) | 1 |
+| `$.healthPremium[0..4].maximum` | 300, 450, 600, 750, 900 | `cra-t4127-122e-edition` (page 23, formule V2) | 1 |
+| `$.taxReduction.basicAmount` | 300 | `cra-t4127-122e-edition` (page 23, formule S) | 1 |
+| `$.taxReduction.multiplier` | 2 | `cra-t4127-122e-edition` (page 23, formule S) | 1 |
+| `$.lowIncomeTaxCredit.maximum` | 875 | `ontario-credit-travailleurs-faible-revenu` | 1 |
+| `$.lowIncomeTaxCredit.employmentIncomeRate` | 0,0505 | `ontario-credit-travailleurs-faible-revenu` | 1 |
+| `$.lowIncomeTaxCredit.reductionRate` | 0,05 | `ontario-credit-travailleurs-faible-revenu` | 1 |
+| `$.lowIncomeTaxCredit.individualThreshold` | 32 500 | `ontario-credit-travailleurs-faible-revenu` | 1 |
+| `$.lowIncomeTaxCredit.familyThreshold` | 65 000 | `ontario-credit-travailleurs-faible-revenu` | 1 |
+
+- **« À confirmer »** : aucune valeur n'est restée sans source officielle. Comme toute citation `captured`, les 41 s'affichent « À confirmer » jusqu'à la contre-vérification du mainteneur (P3). Aucune interprétation 3. Une interprétation 2 : le taux des crédits non remboursables, que le T4127 n'écrit pas en chiffres pour l'Ontario (« le taux d’impôt provincial ou territorial le moins élevé », formule K1P) et qui est donc le premier taux du tableau 8.1. Les valeurs du LIFT sont celles de la sous-section « 2022 et après » de la page du ministère (mise à jour le 15 juillet 2026), qui couvre 2026 ; la page appelle désormais ce crédit « crédit d’impôt pour les travailleurs à faible revenu ».
+- **Contrôle** : chaque `quote` se trouve dans le `text.txt` de sa capture (test de la tâche 1.4). Les valeurs se recoupent : les constantes KP du tableau 8.1 (2 210 = (0,0915 − 0,0505) × 53 891, arrondi), le montant S2 de 300 du tableau 8.2 et le 300 de la formule S, et le fichier « Taux et crédits d’impôt sur le revenu des particuliers » de 2026 du ministère des Finances de l'Ontario (data.ontario.ca, XLSX publié le 2025-12-12), qui donne les mêmes tranches, taux, montant de base (12 989 $), surtaxe (« Plus de 7 446 $ (56 %) », soit 0,20 + 0,36), réduction de base (300 $) et paramètres du LIFT (875 $, 5 %, 32 500 $, 65 000 $). Ce fichier n'est pas cité : `tools/capture` ne lit que le HTML et le PDF.
+- `bash scripts/check.sh` : code 0 (301 unitaires, 91 d'architecture, 24 d'intégration).
+- HardSlice : aucune entrée ajoutée au journal des frictions, rien ne touchait HardSlice (des données JSON). Le format de `data/` a suffi pour un barème à paliers plafonnés (la contribution-santé) et pour une surtaxe cumulative.
+
+#### Ce qui change les tâches suivantes
+
+- Tâches 1.9 et 1.14 : la surtaxe se calcule sur l'impôt de base de l'Ontario après crédits non remboursables (`T4` dans le T4127), et la réduction d'impôt sur cet impôt plus la surtaxe (`T4 + V1`). La contribution-santé se calcule sur le revenu imposable, ne se réduit ni par la réduction d'impôt ni par le LIFT (« La contribution-santé de l’Ontario n’est pas réduite par la réduction de l’impôt de l’Ontario (facteur S) », page 23 ; le LIFT réduit l'impôt de l'Ontario « à l'exclusion de la Contribution-santé de l'Ontario »), et s'ajoute après eux. Le LIFT se réduit sur le revenu net rajusté (individuel ou familial, le plus grand excédent) ; pour une personne seule, les deux seuils donnent le même calcul tant que le revenu familial est le revenu individuel. L'ordre de la réduction d'impôt et du LIFT entre eux vient de l'ON428 : le relever dans le formulaire de 2025 (le plus récent publié) pour la feuille de calcul, en le disant.
+- Les crédits non remboursables de l'Ontario d'un salarié seul : montant de base, cotisations RPC de base et AE au taux `nonRefundableCreditRate` (formule K2P, même part 0,0495/0,0595 qu'au fédéral) ; il n'y a pas de montant canadien pour emploi en Ontario.
+- Quand l'ARC publiera l'ON428 de 2026, recapturer sous un nouvel identifiant et pointer vers lui les citations dont la règle vient d'une formule de paie (surtaxe, contribution-santé, réduction).
 
 ### 1.8 Données 2026 : impôt du Québec, RRQ et RQAP
 
