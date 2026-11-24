@@ -1,6 +1,6 @@
 {
   "name": "@ottawavsgatineau/capture",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Captures a source page or PDF, or the result of a calculator filled by a scripted flow, into data/captures/<captureId>/ as the proof of a cited value or an oracle.",
   "private": true,
   "type": "module",

@@ -22,7 +22,7 @@ pnpm --dir tools/capture exec playwright install chromium
 Depuis la racine du dépôt :
 
 ```text
-pnpm --dir tools/capture capture --url <URL> --id <captureId> [--selector <css>] [--pdf-page <n>]
+pnpm --dir tools/capture capture --url <URL> --id <captureId> [--selector <css>] [--open-details] [--pdf-page <n>]
 ```
 
 | Option | Rôle |
@@ -31,6 +31,7 @@ pnpm --dir tools/capture capture --url <URL> --id <captureId> [--selector <css>]
 | `--file <chemin>` | Un PDF téléchargé à la main depuis `--url`, pour une source qui refuse Chromium sans interface : rien n'est téléchargé (voir plus bas). |
 | `--id <captureId>` | `<aaaa-mm-jj>-<éditeur>-<sujet>`, en minuscules, chiffres et tirets, daté du jour du relevé : `2026-11-25-cra-taux-federaux`. |
 | `--selector <css>` | Capture d'écran de cette zone seulement, au lieu de la page entière (page HTML seulement). Le texte reste celui de toute la page. |
+| `--open-details` | Ouvre chaque élément `<details>` de la page avant la capture d'écran et le texte (page HTML seulement), pour une valeur qu'une section repliée affiche quand le lecteur la déplie (les sections « Tout développer » de canada.ca). |
 | `--pdf-page <n>` | Texte de la page `n` du PDF (à partir de 1), au lieu du document entier (PDF seulement). |
 | `--timeout <secondes>` | Délai du chargement de la source, 60 par défaut. |
 | `--locale <locale>` | Langue du navigateur et de son en-tête `Accept-Language`, `fr-CA` par défaut. |
@@ -59,6 +60,7 @@ Pour un PDF (type de contenu `application/pdf`, ou téléchargement déclenché 
   "contentType": "text/html;charset=utf-8",
   "kind": "html",
   "selector": null,
+  "openDetails": false,
   "pdfPage": null,
   "pdfPageCount": null,
   "fileSha256": null,
@@ -74,6 +76,7 @@ Pour un PDF (type de contenu `application/pdf`, ou téléchargement déclenché 
 
 - `capturedAt` : instant de la réponse, en UTC (ISO 8601).
 - `finalUrl` : l'URL après les redirections.
+- `openDetails` : `true` quand les sections repliées de la page ont été ouvertes (`--open-details`). Absent des captures des versions antérieures à 0.5.0, qui ne les ouvraient jamais.
 - `kind` : `html` ou `pdf`. Pour un PDF, `pdfPage` (`null` pour tout le document), `pdfPageCount` et `fileSha256` sont remplis, et `files.screenshot` vaut `null`.
 - `textSha256` : empreinte des octets exacts de `text.txt`.
 
@@ -85,7 +88,7 @@ Certains sites refusent Chromium sans interface : Revenu Québec répond HTTP 40
 pnpm --dir tools/capture capture --url <URL officielle du PDF> --file <PDF téléchargé> --id <captureId> [--pdf-page <n>]
 ```
 
-L'outil vérifie que le fichier est un PDF, n'ouvre aucune URL et écrit `text.txt` et `meta.json` comme pour un PDF téléchargé par lui, avec `acquisition` à `manual-download`. `finalUrl`, `httpStatus`, `contentType`, `locale` et `tool.browser` valent `null`, puisque rien n'a été téléchargé, et `downloadedFile` donne le nom du fichier et sa dernière modification en UTC, en général l'instant du téléchargement. `fileSha256` permet à quiconque retélécharge le PDF depuis `requestedUrl` de vérifier que c'est le même fichier. `--selector`, `--timeout` et `--locale` sont refusés avec `--file`.
+L'outil vérifie que le fichier est un PDF, n'ouvre aucune URL et écrit `text.txt` et `meta.json` comme pour un PDF téléchargé par lui, avec `acquisition` à `manual-download`. `finalUrl`, `httpStatus`, `contentType`, `locale` et `tool.browser` valent `null`, puisque rien n'a été téléchargé, et `downloadedFile` donne le nom du fichier et sa dernière modification en UTC, en général l'instant du téléchargement. `fileSha256` permet à quiconque retélécharge le PDF depuis `requestedUrl` de vérifier que c'est le même fichier. `--selector`, `--open-details`, `--timeout` et `--locale` sont refusés avec `--file`.
 
 ## Relever un oracle : `--flow`
 
@@ -106,7 +109,7 @@ Le parcours lit le foyer du cas, ouvre l'URL officielle de son calculateur (`--u
 }
 ```
 
-Chaque montant est en dollars, avec le signe que le calculateur affiche (le calculateur du Québec écrit les impôts en négatif), et `null` quand il n'en affiche aucun (un tiret). `meta.json` nomme le fichier dans `files.amounts` et le relevé dans `flow` : `name`, `case` (le fichier du cas, relatif à la racine du dépôt), `inputs` (les valeurs saisies) et `pages` (le nombre de pages enregistrées) ; `flow` est absent d'une capture sans parcours. Le délai par défaut d'un parcours est de 300 secondes en tout, 30 au plus par action. `--selector`, `--pdf-page` et `--file` sont refusés avec `--flow`, et un cas que le parcours ne couvre pas est refusé avant d'ouvrir une page.
+Chaque montant est en dollars, avec le signe que le calculateur affiche (le calculateur du Québec écrit les impôts en négatif), et `null` quand il n'en affiche aucun (un tiret). `meta.json` nomme le fichier dans `files.amounts` et le relevé dans `flow` : `name`, `case` (le fichier du cas, relatif à la racine du dépôt), `inputs` (les valeurs saisies) et `pages` (le nombre de pages enregistrées) ; `flow` est absent d'une capture sans parcours. Le délai par défaut d'un parcours est de 300 secondes en tout, 30 au plus par action. `--selector`, `--open-details`, `--pdf-page` et `--file` sont refusés avec `--flow`, et un cas que le parcours ne couvre pas est refusé avant d'ouvrir une page.
 
 | Parcours | Calculateur | Cas couverts | Ce qu'il fait |
 |---|---|---|---|
@@ -144,11 +147,11 @@ Le message dit ce qui a échoué, précédé de sa nature entre parenthèses, et
 |---|---|
 | 0 | Capture écrite. |
 | 1 | `already-exists` (identifiant pris), `unreachable` (URL injoignable : nom inconnu, connexion refusée), `http-error` (statut 4xx ou 5xx), `timeout` (chargement trop long), `selector-not-found` (aucun élément visible ne correspond au sélecteur, après 5 secondes d'attente), `pdf-page-out-of-range`, `navigation-failed` (dont un parcours qui ne trouve pas un champ, une page ou un montant attendu, ou que le calculateur refuse), `browser-failed` (Chromium ne démarre pas). |
-| 2 | Argument invalide : option inconnue ou manquante, identifiant mal formé ou date impossible, URL relative, sélecteur invalide, `--selector` sur un PDF, `--pdf-page` sur une page HTML, `--file` illisible ou qui n'est pas un PDF, `--selector`, `--timeout` ou `--locale` avec `--file`, `--flow` sans `--case` ou l'inverse, parcours inconnu, cas illisible ou que le parcours ne couvre pas, `--selector`, `--pdf-page` ou `--file` avec `--flow`. |
+| 2 | Argument invalide : option inconnue ou manquante, identifiant mal formé ou date impossible, URL relative, sélecteur invalide, `--selector` ou `--open-details` sur un PDF, `--pdf-page` sur une page HTML, `--file` illisible ou qui n'est pas un PDF, `--selector`, `--open-details`, `--timeout` ou `--locale` avec `--file`, `--flow` sans `--case` ou l'inverse, parcours inconnu, cas illisible ou que le parcours ne couvre pas, `--selector`, `--open-details`, `--pdf-page` ou `--file` avec `--flow`. |
 
 ## Limites
 
-- Le texte caché de la page n'est pas dans `text.txt`, par exemple le contenu d'un `<details>` fermé (les taux provinciaux de la page des taux de l'ARC). Capturer la page où la valeur s'affiche, ou le PDF du même document.
+- Le texte caché de la page n'est pas dans `text.txt`, par exemple le contenu d'un `<details>` fermé (les taux provinciaux de la page des taux de l'ARC), sauf avec `--open-details`, qui ouvre chaque `<details>` comme le lecteur déplie chaque section. Un autre texte caché (un onglet, un élément `display:none`) reste absent : capturer la page où la valeur s'affiche, ou le PDF du même document.
 - Une page qui exige une action (cookie, formulaire) n'est pas couverte, sauf un calculateur qui a son parcours dans `flows/` (ci-dessus) : l'outil ne fait sinon que charger l'URL.
 - Un parcours suit la page de son calculateur telle qu'elle est le jour de son écriture : une refonte du calculateur le casse, et le relevé échoue (`navigation-failed`, `timeout`) sans rien écrire. Il se corrige alors dans `flows/`, avec sa page de test.
 

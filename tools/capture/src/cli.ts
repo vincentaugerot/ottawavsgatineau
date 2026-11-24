@@ -22,6 +22,8 @@ Options:
                           --url then defaults to the official URL of the calculator.
   --case <path>           With --flow, the reference case of data/reference-cases/ whose data the flow enters.
   --selector <css>        Screenshot this zone of the page instead of the whole page.
+  --open-details          Open every <details> element of the page before the screenshot and the text (HTML only),
+                          for a value shown in a section the reader expands.
   --pdf-page <n>          Keep the text of page n of a PDF (from 1) instead of the whole document.
   --timeout <seconds>     Budget of the loading of the source (default ${DEFAULT_TIMEOUT_MS / 1000}, ${DEFAULT_FLOW_TIMEOUT_MS / 1000} for a flow).
   --locale <locale>       Locale of the browser and its Accept-Language (default fr-CA).
@@ -42,6 +44,7 @@ async function main(argv: readonly string[]): Promise<number> {
         id: { type: 'string' },
         selector: { type: 'string' },
         'pdf-page': { type: 'string' },
+        'open-details': { type: 'boolean' },
         timeout: { type: 'string' },
         locale: { type: 'string' },
         file: { type: 'string' },
@@ -83,6 +86,7 @@ async function main(argv: readonly string[]): Promise<number> {
       id: values.id,
       capturesDir,
       selector: values.selector,
+      openDetails: values['open-details'] === true ? true : undefined,
       pdfPage,
       timeoutMs: timeout === undefined ? undefined : timeout * 1000,
       locale: values.locale,

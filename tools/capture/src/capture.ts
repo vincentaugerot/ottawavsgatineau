@@ -25,6 +25,11 @@ export interface CaptureOptions {
   readonly capturesDir: string;
   /** CSS selector of the zone to screenshot, instead of the whole page. HTML only. */
   readonly selector?: string | undefined;
+  /**
+   * Opens every `<details>` element of the page before the screenshot and the text, for a value that the page shows in a section
+   * the reader expands (the closed sections of canada.ca). HTML only.
+   */
+  readonly openDetails?: boolean | undefined;
   /** 1-based page of a PDF whose text is kept, instead of the whole document. PDF only. */
   readonly pdfPage?: number | undefined;
   /** Budget of the source, from the request to the last byte read (60 s by default). */
@@ -70,6 +75,11 @@ export interface CaptureMeta {
   readonly contentType: string | null;
   readonly kind: 'html' | 'pdf';
   readonly selector: string | null;
+  /**
+   * True when every `<details>` element of the page was opened before the screenshot and the text (`--open-details`). Absent from the
+   * captures of the versions before 0.5.0, none of which opened them.
+   */
+  readonly openDetails?: boolean;
   readonly pdfPage: number | null;
   readonly pdfPageCount: number | null;
   /** SHA-256 of the PDF file as downloaded, null for a page. */
@@ -131,8 +141,8 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
   if (options.file !== undefined) {
     return captureFile(options, options.file, url, directory);
   }
-  if (options.flow !== undefined && (options.selector !== undefined || options.pdfPage !== undefined)) {
-    throw new CaptureError('invalid-argument', '--selector and --pdf-page do not apply to a flow, which captures its last result page whole.');
+  if (options.flow !== undefined && (options.selector !== undefined || options.pdfPage !== undefined || options.openDetails === true)) {
+    throw new CaptureError('invalid-argument', '--selector, --pdf-page and --open-details do not apply to a flow, which captures its last result page whole.');
   }
 
   const timeoutMs = options.timeoutMs ?? (options.flow === undefined ? DEFAULT_TIMEOUT_MS : DEFAULT_FLOW_TIMEOUT_MS);
@@ -165,6 +175,7 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
     contentType: snapshot.contentType,
     kind: snapshot.pdf === null ? 'html' : 'pdf',
     selector: options.selector ?? null,
+    openDetails: snapshot.pdf === null && options.openDetails === true,
     pdfPage: snapshot.pdf === null ? null : (options.pdfPage ?? null),
     pdfPageCount: snapshot.pdf?.pageCount ?? null,
     fileSha256: snapshot.pdf?.sha256 ?? null,
@@ -186,8 +197,8 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
 }
 
 async function captureFile(options: CaptureOptions, file: string, url: string, directory: string): Promise<CaptureResult> {
-  if (options.selector !== undefined) {
-    throw new CaptureError('invalid-argument', '--selector applies to a page only, and --file is a PDF: use --pdf-page.');
+  if (options.selector !== undefined || options.openDetails === true) {
+    throw new CaptureError('invalid-argument', '--selector and --open-details apply to a page only, and --file is a PDF: use --pdf-page.');
   }
   if (options.timeoutMs !== undefined || options.locale !== undefined) {
     throw new CaptureError('invalid-argument', '--timeout and --locale apply to a fetch only, and --file fetches nothing.');
@@ -217,6 +228,7 @@ async function captureFile(options: CaptureOptions, file: string, url: string, d
     contentType: null,
     kind: 'pdf',
     selector: null,
+    openDetails: false,
     pdfPage: options.pdfPage ?? null,
     pdfPageCount: pdf.pageCount,
     fileSha256: sha256(body),
@@ -298,6 +310,14 @@ async function take(
       flow: { inputs: run.inputs, pages: run.pages.length, amounts: run.amounts },
     };
   }
+  if (options.openDetails === true) {
+    // A closed <details> keeps its content out of innerText and of the screenshot: open them all, as a reader expands each section.
+    await page.evaluate(() => {
+      for (const details of document.querySelectorAll('details')) {
+        details.open = true;
+      }
+    });
+  }
   const screenshot = await screenshotOf(page, options.selector, deadline, timeoutMs);
   const text = normalize(await page.evaluate(() => document.body?.innerText ?? ''));
   const title = (await page.title()).trim() || null;
@@ -350,8 +370,8 @@ async function takePdf(context: BrowserContext, url: string, options: CaptureOpt
   if (options.flow !== undefined) {
     throw new CaptureError('navigation-failed', `The flow ${options.flow.flow.name} fills a form, and ${url} is a PDF.`);
   }
-  if (options.selector !== undefined) {
-    throw new CaptureError('invalid-argument', `--selector applies to a page only, and ${url} is a PDF: use --pdf-page.`);
+  if (options.selector !== undefined || options.openDetails === true) {
+    throw new CaptureError('invalid-argument', `--selector and --open-details apply to a page only, and ${url} is a PDF: use --pdf-page.`);
   }
   let response;
   try {

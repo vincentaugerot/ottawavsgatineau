@@ -245,6 +245,7 @@ describe('the arguments of a flow', { concurrency: 3 }, () => {
     ['a case of Gatineau for the calculator of Ontario', ['--flow', 'taxtips-ontario', '--case', gatineau(30000), '--id', '2026-11-24-test-x'], /covers a resident of Ontario/],
     ['a case of Ottawa for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawa(30000), '--id', '2026-11-24-test-x'], /covers a person living alone in Quebec/],
     ['a flow with a selector', ['--flow', 'cra-pdoc', '--case', ottawa(30000), '--selector', 'main', '--id', '2026-11-24-test-x'], /do not apply to a flow/],
+    ['a flow with open details', ['--flow', 'cra-pdoc', '--case', ottawa(30000), '--open-details', '--id', '2026-11-24-test-x'], /do not apply to a flow/],
     ['a flow with a file', ['--flow', 'cra-pdoc', '--case', ottawa(30000), '--file', 'guide.pdf', '--url', 'https://example.org/', '--id', '2026-11-24-test-x'], /give one of them/],
   ];
   for (const [name, args, message] of refusals) {

@@ -40,6 +40,8 @@ describe('an HTML page', { concurrency: 3 }, () => {
     assert.match(content, /20,5 % sur la tranche suivante/);
     assert.match(content, /Ajouté par le script/);
     assert.doesNotMatch(content, /Texte caché/);
+    assert.match(content, /Travail dans une province et résidence dans une autre/);
+    assert.doesNotMatch(content, /Texte de la section repliée/);
     assert.ok(content.endsWith('\n'));
 
     const size = pngSize(await readFile(join(dir, 'screenshot.png')));
@@ -55,6 +57,7 @@ describe('an HTML page', { concurrency: 3 }, () => {
     assert.equal(meta.contentType, 'text/html; charset=utf-8');
     assert.equal(meta.kind, 'html');
     assert.equal(meta.selector, null);
+    assert.equal(meta.openDetails, false);
     assert.equal(meta.fileSha256, null);
     assert.equal(meta.textSha256, sha256(text));
     assert.deepEqual(meta.files, { screenshot: 'screenshot.png', text: 'text.txt' });
@@ -80,6 +83,18 @@ describe('an HTML page', { concurrency: 3 }, () => {
     assert.ok(size.height < 200, `zone expected, got a height of ${size.height}`);
     assert.match(await readFile(join(dir, 'text.txt'), 'utf8'), /Bas de page/);
     assert.equal((await readMeta(dir)).selector, '#rates');
+  });
+
+  test('with --open-details, opens every closed section before the text and the screenshot', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture(['--url', `${baseUrl}/rates.html`, '--id', '2026-11-24-test-sections', '--open-details', '--captures-dir', capturesDir]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const dir = join(capturesDir, '2026-11-24-test-sections');
+    const content = await readFile(join(dir, 'text.txt'), 'utf8');
+    assert.match(content, /Travail dans une province et résidence dans une autre\n+Texte de la section repliée/);
+    assert.doesNotMatch(content, /Texte caché/);
+    assert.equal((await readMeta(dir)).openDetails, true);
   });
 
   test('records the final URL after a redirect', async () => {
@@ -200,7 +215,8 @@ describe('a PDF downloaded by hand (--file)', { concurrency: 3 }, () => {
   const refused: { name: string; args: (file: string) => string[]; bytes?: Uint8Array; code: number; message: RegExp }[] = [
     { name: 'a file that is not a PDF', args: (file) => ['--url', OFFICIAL_URL, '--file', file], bytes: Buffer.from('<!doctype html><title>Formulaire</title>'), code: 2, message: /is not a PDF/ },
     { name: 'a missing file', args: (file) => ['--url', OFFICIAL_URL, '--file', `${file}.absent`], code: 2, message: /Cannot read --file/ },
-    { name: 'a selector', args: (file) => ['--url', OFFICIAL_URL, '--file', file, '--selector', 'body'], code: 2, message: /--selector applies to a page only/ },
+    { name: 'a selector', args: (file) => ['--url', OFFICIAL_URL, '--file', file, '--selector', 'body'], code: 2, message: /--selector and --open-details apply to a page only/ },
+    { name: 'open details', args: (file) => ['--url', OFFICIAL_URL, '--file', file, '--open-details'], code: 2, message: /--selector and --open-details apply to a page only/ },
     { name: 'a timeout', args: (file) => ['--url', OFFICIAL_URL, '--file', file, '--timeout', '5'], code: 2, message: /--timeout and --locale apply to a fetch only/ },
     { name: 'a relative URL', args: (file) => ['--url', 'TP-1.D.pdf', '--file', file], code: 2, message: /Invalid URL/ },
     { name: 'a page beyond the document', args: (file) => ['--url', OFFICIAL_URL, '--file', file, '--pdf-page', '3'], code: 1, message: /--pdf-page 3 is out of range/ },
@@ -257,7 +273,8 @@ describe('a failed capture writes nothing and exits with a clear error', { concu
     { name: 'a 500', args: (base) => ['--url', `${base}/server-error`], code: 1, message: /answered HTTP 500 Internal Server Error/ },
     { name: 'a timeout', args: (base) => ['--url', `${base}/slow`, '--timeout', '2'], code: 1, message: /\(timeout\).*did not finish loading within 2 s/ },
     { name: 'an unreachable URL', args: () => ['--url', unreachableUrl], code: 1, message: /\(unreachable\).*net::ERR_CONNECTION_REFUSED/ },
-    { name: 'a selector on a PDF', args: (base) => ['--url', `${base}/guide.pdf`, '--selector', 'body'], code: 2, message: /--selector applies to a page only/ },
+    { name: 'a selector on a PDF', args: (base) => ['--url', `${base}/guide.pdf`, '--selector', 'body'], code: 2, message: /--selector and --open-details apply to a page only/ },
+    { name: 'open details on a PDF', args: (base) => ['--url', `${base}/guide.pdf`, '--open-details'], code: 2, message: /--selector and --open-details apply to a page only/ },
     { name: '--pdf-page on a page', args: (base) => ['--url', `${base}/rates.html`, '--pdf-page', '1'], code: 2, message: /--pdf-page applies to a PDF only/ },
   ];
   for (const { name, args, code, message } of cases) {

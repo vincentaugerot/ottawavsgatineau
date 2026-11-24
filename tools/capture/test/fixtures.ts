@@ -18,6 +18,7 @@ export const RATES_PAGE = `<!doctype html>
     <tr><td>20,5 % sur la tranche suivante</td></tr>
   </table>
   <p style="display:none">Texte caché</p>
+  <details><summary>Travail dans une province et résidence dans une autre</summary><p>Texte de la section repliée</p></details>
   <div style="height:3000px">Bas de page</div>
   <script>document.addEventListener('DOMContentLoaded', () => {
     const p = document.createElement('p');
