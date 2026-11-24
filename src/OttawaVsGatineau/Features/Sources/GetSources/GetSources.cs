@@ -59,14 +59,12 @@ internal sealed class GetSourcesValidator : AbstractValidator<GetSourcesQuery>
 }
 
 // Reads the catalog loaded at startup: no database, no tracking, no write. The level of each citation is that of the day in Ottawa
-// (America/Toronto), where the site's households live, from the TimeProvider of the application (HS010).
+// (America/Toronto), where the site's households live, from the TimeProvider of the application (ConfidenceDay, HS010).
 internal sealed class GetSourcesHandler(ReferenceCatalog catalog, TimeProvider clock) : IRequestHandler<GetSourcesQuery, IReadOnlyList<SourceDto>>
 {
-    private static readonly TimeZoneInfo Ottawa = TimeZoneInfo.FindSystemTimeZoneById("America/Toronto");
-
     public Task<IReadOnlyList<SourceDto>> Handle(GetSourcesQuery query, CancellationToken cancellationToken)
     {
-        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(clock.GetUtcNow(), Ottawa).DateTime);
+        var today = ConfidenceDay.Of(clock);
         var status = query.Status is { } code ? ReferenceDataReader.StatusOf(code) : null;
         var citations = catalog.Documents
             .Where(document => query.Year is null || document.Year == query.Year)
@@ -89,7 +87,7 @@ internal sealed class GetSourcesHandler(ReferenceCatalog catalog, TimeProvider c
             source.Publisher,
             source.Title,
             source.Url.OriginalString,
-            ReferenceDataReader.NameOf(source.Authority),
+            ReferenceNames.NameOf(source.Authority),
             source.AuthorityJustification,
             source.Language,
             citations);
@@ -110,17 +108,9 @@ internal sealed class GetSourcesHandler(ReferenceCatalog catalog, TimeProvider c
             new InterpretationDto((int)citation.Interpretation.Level, citation.Interpretation.Justification),
             new VerificationDto(ReferenceDataReader.NameOf(verification.Status), ReferenceDataReader.NameOf(verification.By), verification.On, verification.Note),
             citation.ValidUntil,
-            NameOf(citation.ConfidenceOn(today)));
+            ReferenceNames.NameOf(citation.ConfidenceOn(today)));
         return (citation.Source.Id, verification.Status, dto);
     }
-
-    private static string NameOf(ConfidenceLevel level) =>
-        level switch
-        {
-            ConfidenceLevel.Official => "official",
-            ConfidenceLevel.Estimate => "estimate",
-            _ => "to-confirm",
-        };
 }
 
 internal static class GetSourcesEndpoint

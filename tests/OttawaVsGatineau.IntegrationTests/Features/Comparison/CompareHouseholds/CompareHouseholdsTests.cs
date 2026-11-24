@@ -1,0 +1,251 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Time.Testing;
+using OttawaVsGatineau.Features.Comparison;
+using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
+using OttawaVsGatineau.Features.Sources;
+using OttawaVsGatineau.Features.Taxation;
+
+namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.CompareHouseholds;
+
+// GET /comparisons on the real reference data: each pair of reference cases of a single person (data/reference-cases/2026/),
+// found by HTTP exact to the cent, the total of each side, the gap and every line of their traces; the 400 of each invalid filter;
+// and the confidence of the line, on the real data, all captured, then on the same data cross-checked by the maintainer but for one
+// value. The expected amounts are read from the cases, never written here.
+public sealed class CompareHouseholdsTests(PostgresDatabase database)
+{
+    private const string Route = ComparisonModule.Route;
+
+    private const string TotalLine = "total.taxes-and-contributions";
+
+    // TestInstants.Start, 2100-01-04 at 09:00 UTC, is 04:00 on the same day in Ottawa.
+    private static readonly DateOnly Today = new(2100, 1, 4);
+
+    [Theory]
+    [InlineData(30000)]
+    [InlineData(55000)]
+    [InlineData(85000)]
+    [InlineData(125000)]
+    [InlineData(250000)]
+    public async Task Finds_the_total_of_each_side_and_the_gap_of_the_reference_cases_exact_to_the_cent(int income)
+    {
+        var ottawa = Case($"ottawa-single-{income}");
+        var gatineau = Case($"gatineau-single-{income}");
+        await using var app = new AppFactory(database);
+
+        var comparison = await Get(app, $"?year=2026&income={income}");
+
+        comparison.Year.ShouldBe(2026);
+        comparison.GrossIncome.ShouldBe(ottawa.EmploymentIncome);
+        var line = comparison.Lines.ShouldHaveSingleItem();
+        line.Id.ShouldBe("taxes-and-contributions");
+        line.Label.ShouldBe("Impôts et cotisations");
+        line.Ottawa.ShouldBe(ottawa.Amounts[TotalLine]);
+        line.Gatineau.ShouldBe(gatineau.Amounts[TotalLine]);
+        line.Gap.ShouldBe(gatineau.Amounts[TotalLine] - ottawa.Amounts[TotalLine]);
+        line.Trace.Ottawa.Select(step => (step.LineId, step.Amount)).ShouldBe(ottawa.Amounts.Select(amount => (amount.Key, amount.Value)));
+        line.Trace.Gatineau.Select(step => (step.LineId, step.Amount)).ShouldBe(gatineau.Amounts.Select(amount => (amount.Key, amount.Value)));
+        var ottawaRemaining = ottawa.EmploymentIncome - ottawa.Amounts[TotalLine];
+        var gatineauRemaining = gatineau.EmploymentIncome - gatineau.Amounts[TotalLine];
+        comparison.Remaining.ShouldBe(new SidesDto(ottawaRemaining, gatineauRemaining, gatineauRemaining - ottawaRemaining));
+        var ottawaMonthly = decimal.Round(ottawaRemaining / 12, 2, MidpointRounding.AwayFromZero);
+        var gatineauMonthly = decimal.Round(gatineauRemaining / 12, 2, MidpointRounding.AwayFromZero);
+        comparison.MonthlyRemaining.ShouldBe(new SidesDto(ottawaMonthly, gatineauMonthly, gatineauMonthly - ottawaMonthly));
+    }
+
+    [Fact]
+    public async Task Answers_with_the_trace_the_sources_and_the_edition_of_the_reference_data()
+    {
+        await using var app = new AppFactory(database);
+        var catalog = app.Services.GetRequiredService<ReferenceCatalog>();
+        var taxation = app.Services.GetRequiredService<TaxationReference>();
+
+        var comparison = await Get(app, "?year=2026&income=85000");
+
+        comparison.Edition.Years.ShouldBe([2026]);
+        comparison.Edition.Fingerprint.ShouldBe(catalog.Edition.Fingerprint);
+        comparison.ConfidenceOn.ShouldBe(Today);
+        var line = comparison.Lines.Single();
+        var federal = line.Trace.Ottawa.Single(step => step.LineId == "federal.net-tax");
+        federal.Label.ShouldNotBeNullOrWhiteSpace();
+        federal.Form.ShouldBe("t1");
+        line.Trace.Gatineau.Select(step => step.LineId).ShouldContain("quebec.tax");
+        var values = taxation.OntarioResidentValues(2026).Concat(taxation.QuebecResidentValues(2026)).ToArray();
+        var cited = values
+            .Select(value => value.Citation.Source)
+            .DistinctBy(source => source.Id)
+            .OrderBy(source => source.Id, StringComparer.Ordinal)
+            .Select(source => new LineSourceDto(source.Id, source.Publisher, source.Title, source.Url.OriginalString, ReferenceNames.NameOf(source.Authority)));
+        line.Sources.ShouldBe(cited);
+        line.Sources.ShouldNotBeEmpty();
+        // Every value of data/2026/ is captured by an agent and waits for the cross-check of the maintainer.
+        line.Confidence.Level.ShouldBe(ReferenceNames.ToConfirm);
+        line.Confidence.OldestRecordedOn.ShouldBe(values.Min(value => value.Citation.RecordedOn));
+    }
+
+    [Fact]
+    public async Task A_line_whose_values_are_all_cross_checked_is_official_and_one_value_that_is_not_makes_it_to_confirm()
+    {
+        await using var app = new AppFactory(database);
+
+        var confirmed = await Get(app, "?year=2026&income=85000", Confirmed());
+        var oneLeft = await Get(app, "?year=2026&income=85000", Confirmed(except: ("data/2026/quebec/income-tax.json", "$.livingAloneAmount.amount")));
+
+        confirmed.Lines.Single().Confidence.Level.ShouldBe(ReferenceNames.Official);
+        oneLeft.Lines.Single().Confidence.Level.ShouldBe(ReferenceNames.ToConfirm);
+        oneLeft.Lines.Single().Ottawa.ShouldBe(confirmed.Lines.Single().Ottawa);
+    }
+
+    [Fact]
+    public async Task Rejects_a_request_without_its_filters_with_a_validation_problem_naming_each()
+    {
+        await using var app = new AppFactory(database);
+
+        var problem = await Rejected(app, "");
+
+        problem.Errors.Keys.ShouldBe(["year", "income"]);
+    }
+
+    [Theory]
+    [InlineData("?year=2025&income=85000", "year")]
+    [InlineData("?year=2027&income=85000", "year")]
+    [InlineData("?year=2026&income=-0.01", "income")]
+    [InlineData("?year=2026&income=1000000.01", "income")]
+    [InlineData("?year=2026&income=85000.005", "income")]
+    [InlineData("?income=85000", "year")]
+    [InlineData("?year=2026", "income")]
+    public async Task Rejects_each_invalid_filter_with_a_validation_problem_that_names_it(string queryString, string field)
+    {
+        await using var app = new AppFactory(database);
+
+        var problem = await Rejected(app, queryString);
+
+        problem.Errors.Keys.ShouldBe([field]);
+    }
+
+    [Theory]
+    [InlineData("?year=abc&income=85000", "Year")]
+    [InlineData("?year=2026&income=abc", "Income")]
+    public async Task Rejects_a_filter_that_is_not_a_number_when_it_binds_the_request(string queryString, string field)
+    {
+        await using var app = new AppFactory(database);
+
+        var response = await app.CreateClient().GetAsync(Route + queryString, TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken)).ShouldContain(field);
+    }
+
+    private static async Task<ComparisonDto> Get(AppFactory app, string queryString, ReferenceCatalog? catalog = null)
+    {
+        var instance = app.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        {
+            services.AddSingleton<TimeProvider>(new FakeTimeProvider(TestInstants.Start));
+            if (catalog is null)
+                return;
+
+            // The catalog of the test, and the parameters of Taxation and the household budgets built on it, as Program.cs builds them.
+            var taxation = TaxationReference.From(catalog);
+            services.AddSingleton(catalog);
+            services.AddSingleton(taxation);
+            services.AddSingleton(ComparisonReference.From(taxation, catalog.Edition));
+        }));
+        var response = await instance.CreateClient().GetAsync(Route + queryString, TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var comparison = await response.Content.ReadFromJsonAsync<ComparisonDto>(TestContext.Current.CancellationToken);
+        comparison.ShouldNotBeNull();
+        return comparison;
+    }
+
+    private static async Task<HttpValidationProblemDetails> Rejected(WebApplicationFactory<Program> app, string queryString)
+    {
+        var response = await app.CreateClient().GetAsync(Route + queryString, TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        var problem = await response.Content.ReadFromJsonAsync<HttpValidationProblemDetails>(TestContext.Current.CancellationToken);
+        problem.ShouldNotBeNull();
+        return problem;
+    }
+
+    // The real reference data of the clone, each citation counter-checked by the maintainer, or reviewed for an interpretation 3, but
+    // the value at except, left as the file writes it (captured).
+    private static ReferenceCatalog Confirmed((string File, string Path)? except = null) =>
+        ReferenceCatalog.Load(DataFiles().ToDictionary(
+            file => file.Key,
+            file => file.Key == ReferenceCatalog.SourcesFile ? file.Value : Confirm(file.Key, file.Value, except),
+            StringComparer.Ordinal));
+
+    private static byte[] Confirm(string file, byte[] bytes, (string File, string Path)? except)
+    {
+        var root = JsonNode.Parse(bytes)!;
+        Visit(root, "$");
+        return Encoding.UTF8.GetBytes(root.ToJsonString());
+
+        void Visit(JsonNode node, string path)
+        {
+            switch (node)
+            {
+                case JsonObject value when value["citation"] is JsonObject citation:
+                    if (except != (file, path))
+                    {
+                        var level = citation["interpretation"]!["level"]!.GetValue<int>();
+                        citation["verification"] = new JsonObject
+                        {
+                            ["status"] = level == 3 ? "reviewed" : "counter-checked",
+                            ["by"] = "maintainer",
+                            ["on"] = "2026-11-25",
+                        };
+                    }
+
+                    break;
+                case JsonObject group:
+                    foreach (var (name, child) in group.ToArray())
+                        if (child is not null)
+                            Visit(child, $"{path}.{name}");
+                    break;
+                case JsonArray list:
+                    for (var index = 0; index < list.Count; index++)
+                        Visit(list[index]!, $"{path}[{index}]");
+                    break;
+            }
+        }
+    }
+
+    // data/**/*.json of the clone, the captures and the reference cases left out, by their path in the repository.
+    private static Dictionary<string, byte[]> DataFiles() =>
+        Directory.EnumerateFiles(Path.Combine(Root, "data"), "*.json", SearchOption.AllDirectories)
+            .Select(file => Path.GetRelativePath(Root, file).Replace('\\', '/'))
+            .Where(path => !path.StartsWith("data/captures/", StringComparison.Ordinal) && !path.StartsWith("data/reference-cases/", StringComparison.Ordinal))
+            .ToDictionary(path => path, path => File.ReadAllBytes(Path.Combine(Root, path)), StringComparer.Ordinal);
+
+    // The employment income of the single adult of a reference case, and the amount of each of its lines, in the order of the file.
+    private static (decimal EmploymentIncome, IReadOnlyDictionary<string, decimal> Amounts) Case(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "data", "reference-cases", "2026", $"{id}.json")));
+        var root = json.RootElement;
+        var income = root.GetProperty("household").GetProperty("adults").EnumerateArray().Single().GetProperty("employmentIncome").GetDecimal();
+        var amounts = new OrderedDictionary<string, decimal>(StringComparer.Ordinal);
+        foreach (var line in root.GetProperty("lines").EnumerateArray())
+            amounts.Add(line.GetProperty("id").GetString()!, line.GetProperty("amount").GetDecimal());
+        return (income, amounts);
+    }
+
+    private static string Root
+    {
+        get
+        {
+            var root = new DirectoryInfo(AppContext.BaseDirectory);
+            while (!File.Exists(Path.Combine(root.FullName, "OttawaVsGatineau.slnx")))
+                root = root.Parent ?? throw new InvalidOperationException($"No OttawaVsGatineau.slnx above {AppContext.BaseDirectory}.");
+            return root.FullName;
+        }
+    }
+}

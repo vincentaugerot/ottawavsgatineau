@@ -8,7 +8,8 @@ namespace OttawaVsGatineau.Features.Taxation;
 // parameters of the domain, outside Quebec (Federal) and in Quebec (Quebec). It reads
 // the values by their JSON path and fails with a ReferenceDataException that lists every error at once, each naming the file and the
 // path at fault: a value missing, a value the domain refuses (an amount with more than two decimals, a rate outside [0, 1]), or a
-// rule between values that the domain refuses (a basic exemption above the maximum), reported at the path of their group.
+// rule between values that the domain refuses (a basic exemption above the maximum), reported at the path of their group. Each method
+// adds the cited values it reads to read, when given, those of both files for an employee in Quebec.
 public static class PayrollReference
 {
     public const string Subject = "payroll";
@@ -46,13 +47,13 @@ public static class PayrollReference
     public const string QpipEmployeeRate = "$.qpip.employeeRate";
     public const string QpipFederalCreditShare = "$.qpip.federalTaxTreatment.creditShare";
 
-    public static FederalPayrollParameters Federal(ReferenceDocument document)
+    public static FederalPayrollParameters Federal(ReferenceDocument document, ICollection<ReferenceValue>? read = null)
     {
         ArgumentNullException.ThrowIfNull(document);
         if (document.Jurisdiction != Jurisdiction.Federal || document.Subject != Subject)
             throw new ArgumentException($"{document.File} is not the federal payroll file: read data/<year>/federal/{Subject}.json.", nameof(document));
 
-        var reader = new ReferenceReader(document);
+        var reader = new ReferenceReader(document, read);
         var maximumPensionableEarnings = reader.Money(MaximumPensionableEarnings);
         var basicExemption = reader.Money(BasicExemption);
         var baseRate = reader.Rate(BaseRate);
@@ -82,7 +83,7 @@ public static class PayrollReference
 
     // The parameters of an employee in Quebec: the QPP and the QPIP of data/<year>/quebec/payroll.json, and employment insurance at the
     // rate in Quebec of data/<year>/federal/payroll.json of the same year. The errors of both files are gathered, each naming its file.
-    public static QuebecPayrollParameters Quebec(ReferenceDocument quebec, ReferenceDocument federal)
+    public static QuebecPayrollParameters Quebec(ReferenceDocument quebec, ReferenceDocument federal, ICollection<ReferenceValue>? read = null)
     {
         ArgumentNullException.ThrowIfNull(quebec);
         ArgumentNullException.ThrowIfNull(federal);
@@ -93,7 +94,7 @@ public static class PayrollReference
         if (federal.Year != quebec.Year)
             throw new ArgumentException($"{federal.File} is not of the year of {quebec.File}: read data/{quebec.Year}/federal/{Subject}.json.", nameof(federal));
 
-        var reader = new ReferenceReader(quebec);
+        var reader = new ReferenceReader(quebec, read);
         var maximumPensionableEarnings = reader.Money(QppMaximumPensionableEarnings);
         var basicExemption = reader.Money(QppBasicExemption);
         var baseRate = reader.Rate(QppBaseRate);
@@ -124,7 +125,7 @@ public static class PayrollReference
             qppQuebecTaxTreatment!));
         var qpip = reader.Build("$.qpip", () => new QpipParameters(qpipMaximumInsurableEarnings!, qpipEmployeeRate!, qpipFederalCreditShare!));
 
-        var federalReader = new ReferenceReader(federal);
+        var federalReader = new ReferenceReader(federal, read);
         var eiMaximumInsurableEarnings = federalReader.Money(MaximumInsurableEarnings);
         var quebecEmployeeRate = federalReader.Rate(QuebecEmployeeRate);
         var ei = federalReader.Build("$.ei", () => new EiParameters(eiMaximumInsurableEarnings!, quebecEmployeeRate!));

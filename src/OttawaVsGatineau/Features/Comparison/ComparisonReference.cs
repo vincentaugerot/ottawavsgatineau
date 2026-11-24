@@ -1,0 +1,41 @@
+using OttawaVsGatineau.Domain.Comparison;
+using OttawaVsGatineau.Domain.Sources;
+using OttawaVsGatineau.Features.Taxation;
+
+namespace OttawaVsGatineau.Features.Comparison;
+
+// The household budget of every year that a comparison covers, built once, while the application registers its services
+// (AddComparisonModule), from the parameters of Taxation and the edition of the reference catalog. A year is covered when every file
+// the lines need exists: today, the five files of the taxes and contributions (TaxationReference.TaxesAndContributionsYears).
+public sealed class ComparisonReference
+{
+    private readonly IReadOnlyDictionary<int, HouseholdBudget> _budgets;
+
+    private ComparisonReference(IReadOnlyDictionary<int, HouseholdBudget> budgets) => _budgets = budgets;
+
+    // The years a comparison covers, ascending.
+    public IReadOnlyList<int> Years => [.. _budgets.Keys.Order()];
+
+    // The household budget of that year; a KeyNotFoundException that names the year when a comparison does not cover it.
+    public HouseholdBudget Budget(int year) =>
+        _budgets.GetValueOrDefault(year)
+        ?? throw new KeyNotFoundException($"No comparison covers the year {year}: the reference data do not have every file of its lines.");
+
+    public static ComparisonReference From(TaxationReference taxation, ReferenceEdition edition)
+    {
+        ArgumentNullException.ThrowIfNull(taxation);
+        ArgumentNullException.ThrowIfNull(edition);
+
+        return new ComparisonReference(taxation.TaxesAndContributionsYears.ToDictionary(
+            year => year,
+            year => new HouseholdBudget(
+                taxation.FederalPayroll(year),
+                taxation.FederalIncomeTax(year),
+                taxation.OntarioIncomeTax(year),
+                taxation.OntarioResidentValues(year),
+                taxation.QuebecPayroll(year),
+                taxation.QuebecIncomeTax(year),
+                taxation.QuebecResidentValues(year),
+                edition)));
+    }
+}

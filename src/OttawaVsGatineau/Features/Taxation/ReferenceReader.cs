@@ -6,8 +6,9 @@ namespace OttawaVsGatineau.Features.Taxation;
 
 // Reads the cited values of one reference document into the value objects of the domain and gathers its errors, each naming the file
 // and the path at fault: a value missing, a value the domain refuses, or a rule between values reported at the path of their group.
-// A group is built only when every value it needs was read, so that one error is never reported twice.
-internal sealed class ReferenceReader(ReferenceDocument document)
+// A group is built only when every value it needs was read, so that one error is never reported twice. Each cited value found is
+// added to read, when given: the values the parameters are translated from, whose citations give the confidence of a result.
+internal sealed class ReferenceReader(ReferenceDocument document, ICollection<ReferenceValue>? read = null)
 {
     private readonly List<string> _errors = [];
 
@@ -27,7 +28,10 @@ internal sealed class ReferenceReader(ReferenceDocument document)
     public decimal? Number(string path)
     {
         if (document.FindValue(path) is { } cited)
+        {
+            read?.Add(new ReferenceValue(path, cited));
             return cited.Value;
+        }
 
         Error(path, "value missing.");
         _complete = false;
@@ -79,6 +83,7 @@ internal sealed class ReferenceReader(ReferenceDocument document)
             return null;
         }
 
+        read?.Add(new ReferenceValue(path, cited));
         try
         {
             return build(cited.Value);

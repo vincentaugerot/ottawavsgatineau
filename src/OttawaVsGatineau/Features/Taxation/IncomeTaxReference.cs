@@ -8,7 +8,7 @@ namespace OttawaVsGatineau.Features.Taxation;
 // (format in data/README.md) into the income tax parameters of the domain, in the same form as PayrollReference: every error at once
 // in a ReferenceDataException, each naming the file and the path at fault, a rule between values at the path of their group
 // ($.brackets, $.basicPersonalAmount, $.surtax, $.healthPremium, $.taxReduction, $.lowIncomeTaxCredit, $.workerDeduction,
-// $.livingAloneAmount).
+// $.livingAloneAmount). Each method adds the cited values it reads to read, when given.
 public static class IncomeTaxReference
 {
     public const string Subject = "income-tax";
@@ -67,11 +67,11 @@ public static class IncomeTaxReference
 
     public static string HealthPremiumMaximum(int index) => $"{HealthPremium}[{index}].maximum";
 
-    public static FederalIncomeTaxParameters Federal(ReferenceDocument document)
+    public static FederalIncomeTaxParameters Federal(ReferenceDocument document, ICollection<ReferenceValue>? read = null)
     {
         Check(document, Jurisdiction.Federal, "federal");
 
-        var reader = new ReferenceReader(document);
+        var reader = new ReferenceReader(document, read);
         var brackets = ReadBrackets(reader);
         var nonRefundableCreditRate = reader.Rate(NonRefundableCreditRate);
         var maximum = reader.Money(BasicPersonalAmountMaximum);
@@ -90,11 +90,11 @@ public static class IncomeTaxReference
         return reader.Result(parameters);
     }
 
-    public static OntarioIncomeTaxParameters Ontario(ReferenceDocument document)
+    public static OntarioIncomeTaxParameters Ontario(ReferenceDocument document, ICollection<ReferenceValue>? read = null)
     {
         Check(document, Jurisdiction.Ontario, "ontario");
 
-        var reader = new ReferenceReader(document);
+        var reader = new ReferenceReader(document, read);
         var brackets = ReadBrackets(reader);
         var nonRefundableCreditRate = reader.Rate(NonRefundableCreditRate);
         var basicPersonalAmount = reader.Money(BasicPersonalAmount);
@@ -129,11 +129,11 @@ public static class IncomeTaxReference
         return reader.Result(parameters);
     }
 
-    public static QuebecIncomeTaxParameters Quebec(ReferenceDocument document)
+    public static QuebecIncomeTaxParameters Quebec(ReferenceDocument document, ICollection<ReferenceValue>? read = null)
     {
         Check(document, Jurisdiction.Quebec, "quebec");
 
-        var reader = new ReferenceReader(document);
+        var reader = new ReferenceReader(document, read);
         var brackets = ReadBrackets(reader);
         var nonRefundableCreditRate = reader.Rate(NonRefundableCreditRate);
         var basicPersonalAmount = reader.Money(BasicPersonalAmount);

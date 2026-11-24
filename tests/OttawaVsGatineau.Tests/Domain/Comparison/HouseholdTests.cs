@@ -1,0 +1,52 @@
+using OttawaVsGatineau.Domain;
+using OttawaVsGatineau.Domain.Comparison;
+using OttawaVsGatineau.Domain.Taxation;
+
+namespace OttawaVsGatineau.Tests.Domain.Comparison;
+
+public sealed class HouseholdTests
+{
+    [Fact]
+    public void Holds_its_year_and_the_employment_income_of_its_adult_and_equals_another_built_with_the_same()
+    {
+        var household = new Household(2026, new Money(85000m));
+
+        household.Year.ShouldBe(2026);
+        household.EmploymentIncome.ShouldBe(new Money(85000m));
+        household.ShouldBe(new Household(2026, new Money(85000m)));
+        household.ShouldNotBe(new Household(2027, new Money(85000m)));
+        household.ShouldNotBe(new Household(2026, new Money(85000.01m)));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(0.01)]
+    [InlineData(1000000)]
+    public void Accepts_an_income_from_zero_to_one_million_dollars(decimal income)
+    {
+        new Household(2026, new Money(income)).EmploymentIncome.ShouldBe(new Money(income));
+    }
+
+    [Theory]
+    [InlineData(-0.01)]
+    [InlineData(1000000.01)]
+    public void Refuses_an_income_below_zero_or_above_one_million_dollars(decimal income)
+    {
+        Should.Throw<DomainException>(() => new Household(2026, new Money(income)))
+            .Message.ShouldContain("is not between 0,00 $ and 1 000 000,00 $");
+    }
+
+    [Fact]
+    public void Refuses_a_missing_income()
+    {
+        Should.Throw<DomainException>(() => new Household(2026, null!));
+    }
+
+    [Theory]
+    [InlineData(1999)]
+    [InlineData(2100)]
+    public void Refuses_a_year_outside_the_years_of_the_reference_data(int year)
+    {
+        Should.Throw<DomainException>(() => new Household(year, new Money(85000m)));
+    }
+}
