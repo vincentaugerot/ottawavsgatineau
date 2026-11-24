@@ -267,7 +267,7 @@ HardSlice à l'épreuve : une première query sans agrégat ni base, écrite à 
 
 ### 1.6 Données 2026 : impôt fédéral et cotisations hors Québec
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : premières données fiscales. Elles servent au calcul de l'impôt fédéral d'un salarié de moins de 65 ans dont le seul revenu est un revenu d'emploi, résident de l'Ontario ou du Québec, et à ses cotisations RPC et AE quand il ne réside pas au Québec. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
 
@@ -285,6 +285,54 @@ Critères d'acceptation :
 - Le check réussit.
 
 HardSlice à l'épreuve : peu de chose (des données). Noter si le format ou le catalogue empêchent d'écrire une donnée légitime (un seuil, une réduction progressive).
+
+#### Résultat
+
+- **Fichiers** : `data/2026/federal/income-tax.json` (16 valeurs citées) et `data/2026/federal/payroll.json` (12 valeurs citées), au format de `data/README.md`, sans toucher au projet web. Forme :
+  - `income-tax` : `brackets` (cinq tranches `{ upTo, rate }`, la dernière sans `upTo`), `nonRefundableCreditRate`, `basicPersonalAmount { maximum, minimum, reductionStartsAbove, reductionEndsAt }` (seuils de revenu net), `canadaEmploymentAmount`, `quebecAbatementRate`.
+  - `payroll` : `cpp { maximumPensionableEarnings, basicExemption, baseRate, firstEnhancementRate, additionalMaximumPensionableEarnings, secondEnhancementRate, taxTreatment { creditRate, deductionRate, secondEnhancementDeductedShare } }` et `ei { maximumInsurableEarnings, employeeRate, quebecEmployeeRate }`. Les taux sont ceux de l'employé, en fraction.
+- **Registre** : cinq sources de plus, toutes de l'ARC, autorité A : `cra-indexation-montants-2026` (page d'indexation), `cra-t4127-122e-edition` (PDF du T4127 en vigueur le 1er janvier 2026), `cra-taux-rpc-maximums-exemptions`, `cra-taux-rpc2-maximums`, `cra-taux-ae-maximums`. La source `cra-taux-imposition-2026` de la tâche 1.2 sert aux tranches.
+- **Captures** (10 nouvelles, toutes du 2026-11-24, en français) : `2026-11-24-cra-indexation-2026`, `2026-11-24-cra-taux-rpc`, `2026-11-24-cra-taux-rpc2`, `2026-11-24-cra-taux-ae`, et six pages du T4127, `2026-11-24-cra-t4127-2026-page-<n>` pour les pages 9, 14, 15, 16, 35 et 36 (`--pdf-page`, même empreinte de fichier `dd4da484...`). Les tranches citent `2026-11-24-cra-taux-federaux` (tâche 1.2).
+- **T4127 de 2026** : la page « T4127-JAN » de l'ARC montre déjà la 124e édition, en vigueur le 1er janvier 2027. La 122e édition (en vigueur le 1er janvier 2026, « T4127(F) Rév. 26 (26/05) », révisée en mai 2026 pour l'Île-du-Prince-Édouard) reste servie à son adresse directe, `https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26f.pdf`, que le registre cite.
+
+Valeurs relevées :
+
+| Chemin | Valeur | Source (capture) | Interprétation |
+|---|---|---|---|
+| `income-tax` `$.brackets[0..3].upTo` | 58 523, 117 045, 181 440, 258 482 | `cra-taux-imposition-2026` (`cra-taux-federaux`) | 1 |
+| `income-tax` `$.brackets[0..4].rate` | 0,14 ; 0,205 ; 0,26 ; 0,29 ; 0,33 | `cra-taux-imposition-2026` (`cra-taux-federaux`) | 1 |
+| `income-tax` `$.nonRefundableCreditRate` | 0,14 | `cra-t4127-122e-edition` (page 15, formule K1) | 1 |
+| `income-tax` `$.basicPersonalAmount.maximum` | 16 452 | `cra-indexation-montants-2026` | 1 |
+| `income-tax` `$.basicPersonalAmount.minimum` | 14 829 | `cra-indexation-montants-2026` | 1 |
+| `income-tax` `$.basicPersonalAmount.reductionStartsAbove` | 181 440 | `cra-t4127-122e-edition` (page 9, formule du MPBF) | 1 |
+| `income-tax` `$.basicPersonalAmount.reductionEndsAt` | 258 482 | `cra-t4127-122e-edition` (page 9, formule du MPBF) | 1 |
+| `income-tax` `$.canadaEmploymentAmount` | 1 501 | `cra-indexation-montants-2026` | 1 |
+| `income-tax` `$.quebecAbatementRate` | 0,165 | `cra-t4127-122e-edition` (page 16, formule T1 du Québec) | 1 |
+| `payroll` `$.cpp.maximumPensionableEarnings` | 74 600 | `cra-taux-rpc-maximums-exemptions` | 1 |
+| `payroll` `$.cpp.basicExemption` | 3 500 | `cra-taux-rpc-maximums-exemptions` | 1 |
+| `payroll` `$.cpp.baseRate` | 0,0495 | `cra-t4127-122e-edition` (page 35, tableau 8.4) | 1 |
+| `payroll` `$.cpp.firstEnhancementRate` | 0,01 | `cra-t4127-122e-edition` (page 36, tableau 8.5) | 1 |
+| `payroll` `$.cpp.additionalMaximumPensionableEarnings` | 85 000 | `cra-taux-rpc2-maximums` | 1 |
+| `payroll` `$.cpp.secondEnhancementRate` | 0,04 | `cra-taux-rpc2-maximums` | 1 |
+| `payroll` `$.cpp.taxTreatment.creditRate` | 0,0495 | `cra-t4127-122e-edition` (page 15, formule K2) | 3 |
+| `payroll` `$.cpp.taxTreatment.deductionRate` | 0,01 | `cra-t4127-122e-edition` (page 14, formule F5) | 3 |
+| `payroll` `$.cpp.taxTreatment.secondEnhancementDeductedShare` | 1 | `cra-t4127-122e-edition` (page 14, formule F5) | 3 |
+| `payroll` `$.ei.maximumInsurableEarnings` | 68 900 | `cra-taux-ae-maximums` | 1 |
+| `payroll` `$.ei.employeeRate` | 0,0163 | `cra-taux-ae-maximums` | 1 |
+| `payroll` `$.ei.quebecEmployeeRate` | 0,013 | `cra-taux-ae-maximums` | 1 |
+
+- **« À confirmer »** : aucune valeur n'est restée sans source officielle. Comme toute citation `captured`, les 28 s'affichent « À confirmer » jusqu'à la contre-vérification du mainteneur (P3). Les trois interprétations 3 (`cpp.taxTreatment`) demandent en plus sa revue : ce qui donne un crédit (la cotisation de base, part 0,0495/0,0595 dans la formule K2) et ce qui se déduit (le premier supplément, part 0,0100/0,0595, et tout le second supplément, terme `+ C2` de la formule F5) est lu dans les formules de paie du T4127, et appliqué à la déclaration annuelle (lignes 22215 et 30800) parce que la déclaration de 2026 et son guide (5000-G) ne sont pas encore publiés.
+- **Contrôle** : chaque `quote` se trouve dans le `text.txt` de sa capture (test de la tâche 1.4). Les montants dérivés se recoupent : 258 482 − 181 440 = 77 042 et 16 452 − 14 829 = 1 623 (le dénominateur et le numérateur de la formule du MPBF), 68 900 × 0,0163 = 1 123,07 $ et 68 900 × 0,0130 = 895,70 $ (les cotisations maximales des pages de l'AE), (74 600 − 3 500) × 0,0595 = 4 230,45 $ et (85 000 − 74 600) × 0,04 = 416 $ (celles du RPC).
+- **Test changé** : `ReferenceDataTests.The_example_registry_of_the_README_is_the_registry_of_data` exigeait que le registre d'exemple de `data/README.md` soit tout le registre, ce qui échoue dès la deuxième source. Il devient `Every_source_of_the_example_registry_of_the_README_is_in_the_registry_of_data` : l'exemple, abrégé à sa première source, doit être le début du registre, mot pour mot. Le README le dit, et ne dit plus que le barème fédéral n'est pas un fichier de `data/`.
+- `bash scripts/check.sh` : code 0 (301 unitaires, 91 d'architecture, 24 d'intégration).
+- HardSlice : aucune entrée ajoutée au journal des frictions, rien ne touchait HardSlice (des données JSON et un test). Le format de `data/` (propre au dépôt) a permis d'écrire un seuil et une réduction progressive (un groupe de quatre valeurs citées). Une règle (« tout le second supplément se déduit ») n'a pas d'autre forme qu'un nombre, `secondEnhancementDeductedShare` à 1 : acceptable, sans changement du format.
+
+#### Ce qui change les tâches suivantes
+
+- Tâches 1.7 et 1.8 : le T4127 de 2026 se cite par la source `cra-t4127-122e-edition`. Les captures de ses pages 35 et 36 contiennent déjà le tableau 8.2 (Ontario : montant de base 12 989, S2 300, seuils et taux de la surtaxe) et les tableaux 8.3 à 8.8 (RRQ, RQAP) : une citation peut les reprendre telles quelles. Le tableau 8.1 (tranches et taux de l'Ontario) est page 34, à capturer sous `2026-11-24-cra-t4127-2026-page-34` ou un identifiant du jour. Pour le RRQ et le RQAP, Retraite Québec et le Conseil de gestion de l'assurance parentale fixent la valeur : les préférer au T4127.
+- Tâches 1.9 et 1.10 : les seuils du montant personnel de base sont ceux du revenu net (`RN` dans le T4127, ligne 23600 de la déclaration), et la réduction est linéaire entre `reductionStartsAbove` et `reductionEndsAt`, de `maximum` à `minimum` ; l'arrondi du MPBF est au cent (page 9). Le crédit des cotisations d'AE suit le même taux que les autres crédits (formule K2) : aucune valeur à part. Le montant canadien pour emploi est le moins élevé de `canadaEmploymentAmount` et du revenu d'emploi (formule K4). Les cotisations maximales (4 230,45 $, 416 $, 1 123,07 $, 895,70 $) ne sont pas dans les fichiers : elles se calculent des plafonds et des taux.
+- Quand l'ARC publiera la déclaration de 2026 (annexe 1, guide 5000-G, RC381), recapturer sous un nouvel identifiant la règle des lignes 22215 et 30800 et pointer les trois citations de `cpp.taxTreatment` vers elle.
+- La tâche 1.12 traduit `payroll.json` par ces chemins ; le taux de l'AE du Québec (`ei.quebecEmployeeRate`) sert à 1.10 et au calcul de Gatineau.
 
 ### 1.7 Données 2026 : impôt de l'Ontario
 

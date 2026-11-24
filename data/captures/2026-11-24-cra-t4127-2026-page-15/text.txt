@@ -1,0 +1,37 @@
+canada.ca/impots 15
+K1 = 0,14 × TC
+K2 = [(0,14 × (P × C × (0,0495/0,0595), maximum 3 519,45 $ × (PM/12))) + (0,14 × (P × AE, maximum 1 123,07 $))]*
+K2R = [(0,14 × (P × C × (0,0495/0,0595), maximum (3 519,45 $ × (PM/12) – (DQ × (0,0495/0,0630)) + (DQ ×
+(0,0530/0,0630))))) + (0,14 × (P × AE, maximum 1 123,07 $))]*
+Pour les employés du Québec seulement :
+K2Q = Crédits d’impôt fédéraux annuels pour les cotisations au Régime de rentes du Québec, à l’assurance-
+emploi et au Régime québécois d’assurance parentale
+= [(0,14 × (P × C × (0,0530/0,0630), maximum 3 768,30 $ × (PM/12))) + (0,14 × (P × AE, maximum
+895,70 $)) + (0,14 × (P × IE × 0,0043, maximum 442,90 $ ))]*
+K2RQ = [(0,14 × (P × C × (0,0530/0,0630), maximum (3 768,30 $ × (PM/12) – (D × (0,0530/0,0595)) + (D ×
+(0,0495/0,0595))))) + (0,14 × (P × AE, maximum 895,70 $)) + (0,14 × (P × IE × 0,0043, maximum
+442,90 $ ))]*
+Remarque :
+Afin de s’assurer que l’employé recevra le crédit d’impôt approprié pour le RPC, l’AE et le RQAP, il est recommandé que,
+pendant la période où les cotisations ou les primes de l’employé ont atteint le maximum annuel pour le RPC, l’AE ou le
+RQAP, et pour les autres périodes de paie de l’année, (P × C (taux de base/taux total de cotisation)), (P × AE) ou
+(P × IE × 0,0043) (selon le cas) est remplacé par la cotisation ou prime annuelle maximale de base de l’employé.
+Il est également recommandé d’utiliser le plus grand des montants i) (P × C × (taux de base/taux de cotisation total)) ou
+(P × AE) et ii) D ou D1 pour toutes les périodes de paie, afin de fournir un montant annualisé plus exact.
+Si vous voulez utiliser la méthode cumulative pour calculer les crédits d’impôt fédéraux relatifs au RPC, à l’AE et au RQAP :
+Remplacez (P × C × (0,0495/0,0595)) par le moins élevé des montants suivants :
+i) 3 519,45 $ × (PM/12);
+ii) (D × (0,0495/0,0595)) + (PR × C × (0,0495/0,0595))
+Remplacez (P × AE) par le moins élevé des montants suivants :
+i) 1 123,07 $;
+ii) D1 + (PR × AE)
+Pour les employés du Québec seulement :
+Remplacez (P × C × (0,0530/0,0630)) par le moins élevé des montants suivants :
+i) 3 768,30 $ × (PM/12);
+ii) (DQ × (0,0530/0,0630)) + (PR × C × (0,0530/0,0630))
+Remplacez (P × AE) par le moins élevé des montants suivants :
+i) 895,70 $;
+ii) D1 + (PR × AE)
+Remplacez (P × IE × 0,0043) par le moins élevé des montants suivants :
+i) 442,90 $;
+ii) RQAPTCA + (PR × IE × 0,0043)

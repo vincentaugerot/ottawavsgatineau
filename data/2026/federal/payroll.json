@@ -1,0 +1,239 @@
+{
+  "year": 2026,
+  "jurisdiction": "federal",
+  "subject": "payroll",
+  "cpp": {
+    "maximumPensionableEarnings": {
+      "value": 74600,
+      "citation": {
+        "source": "cra-taux-rpc-maximums-exemptions",
+        "quote": "2026 74 600 $ 3 500 $ 71 100 $ 5,95 4 230,45 $",
+        "location": "Tableau « Taux de cotisations au RPC, les maximums et les exemptions toutes les années », ligne 2026, colonne « Plafond des gains annuels ouvrant droit à pension »",
+        "capture": "2026-11-24-cra-taux-rpc",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Maximum des gains annuels ouvrant droit à pension de 2026 lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "basicExemption": {
+      "value": 3500,
+      "citation": {
+        "source": "cra-taux-rpc-maximums-exemptions",
+        "quote": "2026 74 600 $ 3 500 $ 71 100 $ 5,95 4 230,45 $",
+        "location": "Tableau « Taux de cotisations au RPC, les maximums et les exemptions toutes les années », ligne 2026, colonne « Exemption de base »",
+        "capture": "2026-11-24-cra-taux-rpc",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Exemption de base annuelle de 2026 lue telle quelle."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "baseRate": {
+      "value": 0.0495,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "RPC (Canada à l’exception du QC) 74 600,00 0,0495 3 519,45",
+        "location": "T4127, 122e édition, page 35, tableau 8.4 « Taux et montants de base pour l’année 2026 », ligne « RPC (Canada à l’exception du QC) », colonne « Taux de cotisation de base de l’employé et de l’employeur »",
+        "capture": "2026-11-24-cra-t4127-2026-page-35",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de base de l’employé lu tel quel (l’employeur paie le même) ; avec le premier supplément, il fait le taux total de 5,95 % de la page des taux du RPC."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "firstEnhancementRate": {
+      "value": 0.01,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "RPC (Canada à l’exception du QC) 74 600,00 0,0100 711,00",
+        "location": "T4127, 122e édition, page 36, tableau 8.5 « Taux et montants de la première cotisation supplémentaire pour l’année 2026 », ligne « RPC (Canada à l’exception du QC) », colonne « Taux de la première cotisation supplémentaire de l’employé et de l’employeur »",
+        "capture": "2026-11-24-cra-t4127-2026-page-36",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux du premier supplément de l’employé lu tel quel (0,0100), sur les mêmes gains que la cotisation de base."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "additionalMaximumPensionableEarnings": {
+      "value": 85000,
+      "citation": {
+        "source": "cra-taux-rpc2-maximums",
+        "quote": "2026 85 000 $ 4 % 416 $",
+        "location": "Tableau « Taux de cotisations au RPC2 et maximums », ligne 2026, colonne « Maximum supplémentaire des gains annuels ouvrant droit à pension »",
+        "capture": "2026-11-24-cra-taux-rpc2",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Second plafond (MSGAP) de 2026 lu tel quel ; le second supplément porte sur les gains entre le premier plafond et lui."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "secondEnhancementRate": {
+      "value": 0.04,
+      "citation": {
+        "source": "cra-taux-rpc2-maximums",
+        "quote": "2026 85 000 $ 4 % 416 $",
+        "location": "Tableau « Taux de cotisations au RPC2 et maximums », ligne 2026, colonne « Taux (%) de cotisations des employés et des employeurs »",
+        "capture": "2026-11-24-cra-taux-rpc2",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux du second supplément de l’employé lu tel quel (4 %), écrit en fraction."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "taxTreatment": {
+      "creditRate": {
+        "value": 0.0495,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "K2 = [(0,14 × (P × C × (0,0495/0,0595), maximum 3 519,45 $ × (PM/12))) + (0,14 × (P × AE, maximum 1 123,07 $))]*",
+          "location": "T4127, 122e édition, page 15, chapitre 4, étape 2, formule du facteur K2 (crédits d’impôt pour les cotisations de base au RPC et à l’AE)",
+          "capture": "2026-11-24-cra-t4127-2026-page-15",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "Seule la part 0,0495/0,0595 de la cotisation au taux de 5,95 %, la cotisation de base, donne le crédit fédéral au taux le plus bas ; la déclaration de 2026 et son guide ne sont pas encore publiés, c’est la règle de la paie appliquée à la déclaration (lignes 22215 et 30800)."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "deductionRate": {
+        "value": 0.01,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "F5 = C × (0,0100/0,0595) + C2",
+          "location": "T4127, 122e édition, page 14, chapitre 4, étape 1, formule du facteur F5 (déduction des cotisations supplémentaires au RPC)",
+          "capture": "2026-11-24-cra-t4127-2026-page-14",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "La part 0,0100/0,0595 de la cotisation au taux de 5,95 %, le premier supplément, se déduit du revenu au lieu de donner un crédit ; la déclaration de 2026 et son guide ne sont pas encore publiés, c’est la règle de la paie appliquée à la déclaration (lignes 22215 et 30800)."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "secondEnhancementDeductedShare": {
+        "value": 1,
+        "citation": {
+          "source": "cra-t4127-122e-edition",
+          "quote": "F5 = C × (0,0100/0,0595) + C2",
+          "location": "T4127, 122e édition, page 14, chapitre 4, étape 1, formule du facteur F5, terme « + C2 »",
+          "capture": "2026-11-24-cra-t4127-2026-page-14",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 3,
+            "justification": "La cotisation au second supplément (C2) s’ajoute entière à la déduction F5, sans crédit, d’où la part 1 ; la déclaration de 2026 et son guide ne sont pas encore publiés, c’est la règle de la paie appliquée à la déclaration (lignes 22215 et 30800)."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    }
+  },
+  "ei": {
+    "maximumInsurableEarnings": {
+      "value": 68900,
+      "citation": {
+        "source": "cra-taux-ae-maximums",
+        "quote": "2026 68 900 $ 1,63 1 123,07 $",
+        "location": "Tableau « Taux de cotisation à l'AE et maximums – Fédéral », ligne 2026, colonne « Rémunération assurable annuelle maximale »",
+        "capture": "2026-11-24-cra-taux-ae",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Maximum de la rémunération assurable de 2026 lu tel quel ; le tableau du Québec donne le même."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "employeeRate": {
+      "value": 0.0163,
+      "citation": {
+        "source": "cra-taux-ae-maximums",
+        "quote": "2026 68 900 $ 1,63 1 123,07 $",
+        "location": "Tableau « Taux de cotisation à l'AE et maximums – Fédéral », ligne 2026, colonne « Taux (%) »",
+        "capture": "2026-11-24-cra-taux-ae",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de l’employé hors Québec lu tel quel en pour cent (1,63), écrit en fraction ; la cotisation maximale de l’employé, 1 123,07 $, en est le produit par le maximum."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "quebecEmployeeRate": {
+      "value": 0.013,
+      "citation": {
+        "source": "cra-taux-ae-maximums",
+        "quote": "2026 68 900 $ 1,30 895,70 $",
+        "location": "Tableau « Taux de cotisation à l'AE et maximums – Québec », ligne 2026, colonne « Taux (%) »",
+        "capture": "2026-11-24-cra-taux-ae",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de l’employé au Québec lu tel quel en pour cent (1,30), écrit en fraction ; la cotisation maximale de l’employé au Québec, 895,70 $, en est le produit par le maximum."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    }
+  }
+}

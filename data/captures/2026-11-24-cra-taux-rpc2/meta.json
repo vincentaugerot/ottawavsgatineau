@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-taux-rpc2",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/calculer-retenues/preparer-deductions/deuxieme-taux-maximums-cotisation-supplementaires-rpc.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/calculer-retenues/preparer-deductions/deuxieme-taux-maximums-cotisation-supplementaires-rpc.html",
+  "capturedAt": "2026-11-24T11:21:32.569Z",
+  "httpStatus": 200,
+  "title": "Taux de la deuxième cotisation supplémentaire au RPC (RPC2) et maximums - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "958f25290b65eb2606ad03f411200dbdc4ed89613e66a3aeead638a925839a2f",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

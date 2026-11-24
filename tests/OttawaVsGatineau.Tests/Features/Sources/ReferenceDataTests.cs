@@ -46,13 +46,16 @@ public sealed partial class ReferenceDataTests
     }
 
     [Fact]
-    public void The_example_registry_of_the_README_is_the_registry_of_data()
+    public void Every_source_of_the_example_registry_of_the_README_is_in_the_registry_of_data()
     {
         var readme = File.ReadAllText(Path.Combine(Repository.Data, "README.md"));
         var registry = Example().Matches(readme).Single(match => match.Groups["path"].Value == ReferenceCatalog.SourcesFile).Groups["json"].Value;
 
-        ReferenceCatalog.Load(new Dictionary<string, byte[]> { [ReferenceCatalog.SourcesFile] = Encoding.UTF8.GetBytes(registry) }).Sources
-            .ShouldBe(ReferenceCatalog.LoadEmbedded().Sources);
+        // The README shows the registry abridged to its first sources: each one must be in data/sources.json, word for word,
+        // at the same position, while the registry grows with every task that writes data.
+        var example = ReferenceCatalog.Load(new Dictionary<string, byte[]> { [ReferenceCatalog.SourcesFile] = Encoding.UTF8.GetBytes(registry) }).Sources;
+        example.ShouldNotBeEmpty();
+        ReferenceCatalog.LoadEmbedded().Sources.Take(example.Count).ShouldBe(example);
     }
 
     [GeneratedRegex("<!-- example: (?<path>\\S+) -->\\r?\\n```json\\r?\\n(?<json>.*?)\\r?\\n```", RegexOptions.Singleline)]

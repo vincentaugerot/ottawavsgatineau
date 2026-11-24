@@ -8,6 +8,51 @@
       "authority": "A",
       "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu et publie les taux et les tranches fédéraux de l’année ; la page précise que le taux est établi par le gouvernement du Canada.",
       "language": "fr"
+    },
+    {
+      "id": "cra-indexation-montants-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Rajustement de montants en fonction de l’indexation pour l’impôt des particuliers et les prestations",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/foire-questions-particuliers/rajustement-montants-fonction-indexation-impot-particuliers-prestations.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu et publie les montants des crédits non remboursables indexés pour chaque année d’imposition, dont 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t4127-122e-edition",
+      "publisher": "Agence du revenu du Canada",
+      "title": "T4127, Formules pour le calcul des retenues sur la paie, 122e édition, en vigueur le 1er janvier 2026",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26f.pdf",
+      "authority": "A",
+      "authorityJustification": "Guide officiel de l’Agence du revenu du Canada qui fixe les formules et les paramètres de l’impôt fédéral, du RPC et de l’AE que les employeurs appliquent en 2026 ; en novembre 2026, les formulaires de la déclaration de 2026 ne sont pas encore publiés et ce guide fixe déjà ces valeurs.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-taux-rpc-maximums-exemptions",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Taux de cotisations au RPC, les maximums et les exemptions",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/regime-pensions-canada-rpc/taux-cotisations-rpc-maximums-exemptions.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui perçoit les cotisations au Régime de pensions du Canada et publie pour chaque année le maximum des gains ouvrant droit à pension, l’exemption de base et le taux à retenir.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-taux-rpc2-maximums",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Taux de la deuxième cotisation supplémentaire au RPC (RPC2) et maximums",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/calculer-retenues/preparer-deductions/deuxieme-taux-maximums-cotisation-supplementaires-rpc.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui perçoit les cotisations au Régime de pensions du Canada et publie pour chaque année le maximum supplémentaire des gains ouvrant droit à pension et le taux de la deuxième cotisation supplémentaire.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-taux-ae-maximums",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Taux de cotisation à l'AE et maximums",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/assurance-emploi-ae/taux-cotisation-a-ae-maximums.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui perçoit les cotisations d’assurance-emploi et publie pour chaque année le maximum de la rémunération assurable et le taux de l’employé, hors Québec et au Québec.",
+      "language": "fr"
     }
   ]
 }

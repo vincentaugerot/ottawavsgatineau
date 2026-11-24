@@ -1,0 +1,45 @@
+16 canada.ca/impots
+Pour les employés payés à commission seulement :
+K2 = [(0,14 × (0,0495 × (I1 – 3 500,00 $)*, maximum 3 519,45 $ × (PM/12))) + (0,14 × (0,0163 × I1,
+maximum 1 123,07 $))]
+* Si le résultat est négatif, inscrire 0 $.
+K2R = [(0,14 × (0,0495 × (I1 – 3 500,00 $)*, maximum (3 519,45 $ × (PM/12) – (DQ × (0,0495/0,0630)) + (DQ ×
+(0,0530/0,0630))))) + (0,14 × (0,0163 × I1, maximum 1 123,07 $))]
+* Si le résultat est négatif, inscrire 0 $.
+Pour les employés du Québec seulement :
+K2Q = [(0,14 × (0,0530 × (I1 – 3 500,00 $)*, maximum 3 768,30 $ × (PM/12))) +
+(0,14 × (0,0130 × I1, maximum 895,70 $)) + (0,14 × (0,0043 × I1, maximum 442,90 $))]
+* Si le résultat est négatif, inscrire 0 $.
+K2RQ = [(0,14 × (0,0530 × (I1 – 3 500,00 $)*, maximum (3 768,30 $ × (PM/12) – (D × (0,0530/0,0595)) +
+(D × (0,0495/0,0595))))) + (0,14 × (0,0130 × I1, maximum 895,70 $)) + (0,14 × (0,0043 × I1,
+maximum 442,90 $ ))]
+* Si le résultat est négatif, inscrire 0 $.
+Remarque :
+Ce qui précède est sous réserve des règles du chapitre 6 – « Régime de pensions du Canada » et du chapitre 7 – « Assurance-
+Emploi ».
+K3 = Si le montant K3 s’applique après votre première période de paie pour l’année, vous devez rajuster K3 au moyen de
+la formule suivante :
+(P × K3) / PR.
+K4 = le moins élevé des deux montants :
+i) 0,14 × A*;
+ii) 0,14 × CCE
+Le CCE est un montant indexé. Voir le Tableau 8.2 Autres taux et montants.
+* Aux fins du calcul de crédit canadien pour emploi, le facteur A représente le revenu annuel brut d’une charge ou d’un emploi
+avant les déductions. Seulement inclure les montants d’une charge ou d’un emploi, soit les montants que vous trouvez
+normalement dans la boîte 14 de votre/vos feuillet(s) T4.
+Étape 3 – Formule pour calculer l’impôt fédéral à payer (T1)
+T1 = Retenues annuelles d’impôt fédéral, sauf pour les employés du Québec, de l’extérieur du Canada et au Canada
+au-delà des limites d’une province ou d’un territoire.
+= T3 – (P × LCF)*
+* Si le résultat est négatif, inscrire 0 $.
+Employés du Québec seulement :
+T1 = [(T3 – (P × LCF))* – (0,165 × T3)]*
+* Si le résultat est négatif, inscrire 0 $.
+Employés de l’extérieur du Canada ou au Canada au-delà des limites d’une province ou d’un territoire
+seulement :
+T1 = [T3 + (0,48 × T3) – (P × LCF)]*
+* Si le résultat est négatif, inscrire 0 $.
+LCF = Le moins élevé des deux montants suivants :
+i) 750 $;
+ii) 15 % du montant déduit ou retenu pour la période de paie en vue d’acquérir votre bien, par l’employé, d’actions
+approuvées du capital-actions d’une société à capital de risque de travailleurs visés par règlement

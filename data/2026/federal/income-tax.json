@@ -1,0 +1,323 @@
+{
+  "year": 2026,
+  "jurisdiction": "federal",
+  "subject": "income-tax",
+  "brackets": [
+    {
+      "upTo": {
+        "value": 58523,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "0 $ 58 523 $ 14 %",
+          "location": "Tableau « Taux fédéral : 2026 », première ligne, colonne « jusqu’à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond de la première tranche lu tel quel dans le tableau ; le plancher de la tranche suivante commence un cent plus haut."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.14,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "0 $ 58 523 $ 14 %",
+          "location": "Tableau « Taux fédéral : 2026 », première ligne, colonne « est imposée à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux de la première tranche lu tel quel dans le tableau (14 %), écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "upTo": {
+        "value": 117045,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "58 523,01 $ 117 045 $ 20,5 %",
+          "location": "Tableau « Taux fédéral : 2026 », deuxième ligne, colonne « jusqu’à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond de la deuxième tranche lu tel quel dans le tableau ; le plancher de la tranche suivante commence un cent plus haut."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.205,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "58 523,01 $ 117 045 $ 20,5 %",
+          "location": "Tableau « Taux fédéral : 2026 », deuxième ligne, colonne « est imposée à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux de la deuxième tranche lu tel quel dans le tableau (20,5 %), écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "upTo": {
+        "value": 181440,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "117 045,01 $ 181 440 $ 26 %",
+          "location": "Tableau « Taux fédéral : 2026 », troisième ligne, colonne « jusqu’à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond de la troisième tranche lu tel quel dans le tableau ; le plancher de la tranche suivante commence un cent plus haut."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.26,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "117 045,01 $ 181 440 $ 26 %",
+          "location": "Tableau « Taux fédéral : 2026 », troisième ligne, colonne « est imposée à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux de la troisième tranche lu tel quel dans le tableau (26 %), écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "upTo": {
+        "value": 258482,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "181 440,01 $ 258 482 $ 29 %",
+          "location": "Tableau « Taux fédéral : 2026 », quatrième ligne, colonne « jusqu’à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond de la quatrième tranche lu tel quel dans le tableau ; le plancher de la tranche suivante commence un cent plus haut."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      },
+      "rate": {
+        "value": 0.29,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "181 440,01 $ 258 482 $ 29 %",
+          "location": "Tableau « Taux fédéral : 2026 », quatrième ligne, colonne « est imposée à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux de la quatrième tranche lu tel quel dans le tableau (29 %), écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    },
+    {
+      "rate": {
+        "value": 0.33,
+        "citation": {
+          "source": "cra-taux-imposition-2026",
+          "quote": "258 482,01 $ illimité 33 %",
+          "location": "Tableau « Taux fédéral : 2026 », dernière ligne, colonne « est imposée à »",
+          "capture": "2026-11-24-cra-taux-federaux",
+          "recordedOn": "2026-11-24",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux de la dernière tranche, sans plafond (« illimité »), lu tel quel dans le tableau et écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-24"
+          }
+        }
+      }
+    }
+  ],
+  "nonRefundableCreditRate": {
+    "value": 0.14,
+    "citation": {
+      "source": "cra-t4127-122e-edition",
+      "quote": "K1 = 0,14 × TC",
+      "location": "T4127, 122e édition, page 15, chapitre 4, étape 2, formule du facteur K1 (crédit d’impôt personnel fédéral non remboursable)",
+      "capture": "2026-11-24-cra-t4127-2026-page-15",
+      "recordedOn": "2026-11-24",
+      "interpretation": {
+        "level": 1,
+        "justification": "Taux lu tel quel dans la formule du crédit personnel non remboursable (0,14), qui est celui de la première tranche ; la formule K4 du montant canadien pour emploi, page 16, applique le même taux."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-24"
+      }
+    }
+  },
+  "basicPersonalAmount": {
+    "maximum": {
+      "value": 16452,
+      "citation": {
+        "source": "cra-indexation-montants-2026",
+        "quote": "Montant personnel de base (maximum) pour les particuliers dont le revenu net pour l’année est inférieur ou égal au montant à partir duquel le taux d’impôt de 29 % s’applique Note de bas de page 1 16 452 $",
+        "location": "Tableau « Montants relatifs aux crédits d'impôt non remboursables », ligne « Montant personnel de base (maximum) [...] 29 % », colonne 2026",
+        "capture": "2026-11-24-cra-indexation-2026",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant maximal lu tel quel dans la colonne 2026 ; il vaut pour un revenu net jusqu’au seuil de la tranche à 29 %."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "minimum": {
+      "value": 14829,
+      "citation": {
+        "source": "cra-indexation-montants-2026",
+        "quote": "Montant personnel de base pour les particuliers dont le revenu net pour l’année est supérieur ou égal au montant à partir duquel le taux d’impôt de 33 % s’applique Note de bas de page 1 14 829 $",
+        "location": "Tableau « Montants relatifs aux crédits d'impôt non remboursables », ligne « Montant personnel de base [...] 33 % », colonne 2026",
+        "capture": "2026-11-24-cra-indexation-2026",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant lu tel quel dans la colonne 2026 ; il vaut pour un revenu net à partir du seuil de la tranche à 33 %."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "reductionStartsAbove": {
+      "value": 181440,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "Où 181 440 $ < RN* < 258 482 $, MPBF** = 16 452 $ - (RN* - 181 440 $) × (1 623 $ / 77 042 $)***",
+        "location": "T4127, 122e édition, page 9, « Formule du montant personnel de base fédéral (MPBF) », deuxième ligne",
+        "capture": "2026-11-24-cra-t4127-2026-page-9",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Seuil lu tel quel : au-delà de 181 440 $ de revenu net (RN), le montant de base baisse en ligne droite de 1 623 $ sur 77 042 $, jusqu’au seuil suivant."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    },
+    "reductionEndsAt": {
+      "value": 258482,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "Où le RN* ≥ 258 482 $, MPBF = 14 829 $.",
+        "location": "T4127, 122e édition, page 9, « Formule du montant personnel de base fédéral (MPBF) », troisième ligne",
+        "capture": "2026-11-24-cra-t4127-2026-page-9",
+        "recordedOn": "2026-11-24",
+        "interpretation": {
+          "level": 1,
+          "justification": "Seuil lu tel quel : à partir de 258 482 $ de revenu net (RN), le montant de base est le minimum de 14 829 $."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-24"
+        }
+      }
+    }
+  },
+  "canadaEmploymentAmount": {
+    "value": 1501,
+    "citation": {
+      "source": "cra-indexation-montants-2026",
+      "quote": "Montant canadien pour emploi (maximum) 1 501 $",
+      "location": "Tableau « Montants relatifs aux crédits d'impôt non remboursables », ligne « Montant canadien pour emploi (maximum) », colonne 2026",
+      "capture": "2026-11-24-cra-indexation-2026",
+      "recordedOn": "2026-11-24",
+      "interpretation": {
+        "level": 1,
+        "justification": "Montant maximal lu tel quel dans la colonne 2026 ; la formule K4 du T4127 (page 16) le limite au revenu d’emploi."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-24"
+      }
+    }
+  },
+  "quebecAbatementRate": {
+    "value": 0.165,
+    "citation": {
+      "source": "cra-t4127-122e-edition",
+      "quote": "Employés du Québec seulement : T1 = [(T3 – (P × LCF))* – (0,165 × T3)]*",
+      "location": "T4127, 122e édition, page 16, chapitre 4, étape 3, formule du facteur T1 pour les employés du Québec",
+      "capture": "2026-11-24-cra-t4127-2026-page-16",
+      "recordedOn": "2026-11-24",
+      "interpretation": {
+        "level": 1,
+        "justification": "Taux lu tel quel (0,165) : l’impôt fédéral de base T3 est réduit de 16,5 % ; c’est la colonne « L’abattement » du tableau 8.2 pour le Québec."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-24"
+      }
+    }
+  }
+}

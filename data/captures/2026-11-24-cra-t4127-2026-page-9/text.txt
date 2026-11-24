@@ -1,0 +1,50 @@
+canada.ca/impots 9
+Codes de demande fédéraux, provinciaux et territoriaux
+Les montants des codes de demande correspondant aux codes de demande fédéraux diffèrent des montants qui correspondent aux
+codes de demandes provinciaux ou territoriaux. Vous trouverez une liste des codes de demande et de leurs montants
+correspondants au chapitre 8.
+Remarque :
+Si vous avez reçu un nouveau formulaire TD1 et que le montant personnel de base n’est pas le montant maximal du MPBF, du
+MPBMB ou du MPBYT, vous devrez créer vos propres tableaux de codes de demande en suivant les instructions ci-dessous.
+Sinon, utilisez le tableau des codes de demande en utilisant les maximums MPBF, MPBMB et MPBYT dans les tableaux 8.9,
+8.12 et 8.21 respectivement.
+Les tableaux des codes de demande fédéraux et du Yukon ont une tranche de revenu de 2 833 $ entre chaque code de demande,
+lorsque le MPBF ou le MPBYT est calculé. Par exemple, si le MPBF fédéral est de 14 829 $ pour un employé en particulier, la
+tranche de revenu pour le code de demande 2 sera de 14 829 $ à 17,662 $, et ainsi de suite jusqu’au code de demande 10. D’après
+l’exemple ci-dessus, pour calculer les crédits d’impôt non remboursables pour le total de la demande du formulaire TD1 de
+15,000 $, trouvez le point médian entre 14 829 $ et 17,662 $, ce montant sera le nouveau montant total de demande (facteur TC)
+pour votre calcul. Multipliez ce TC par le taux d’imposition fédéral le plus bas. Si l’employé ne demande que la MPBF, utilisez le
+code de demande 1.
+Le tableau des codes de demande du Manitoba est de 1 693 $ entre tous les codes de demande, une fois que le MPBMB a été
+calculé. Par exemple, si le MPBMB est 0 $ pour un employé en particulier, la tranche du code de demande 2 serait de 0 $ à
+1 693 $ et ainsi de suite jusqu’au code de demande 10. D’après l’exemple ci-dessus, pour calculer les crédits d’impôt non
+remboursables pour le total de la demande du formulaire TD1MB de 1 500 $, trouvez le point médian entre 0 $ et 1 693 $. Ce
+montant sera le nouveau montant total de demande (facteur TCP) pour votre calcul, multipliez ce TCP par le taux d’imposition
+provincial le plus bas. Si l’employé ne demande que le MPBMB, utilisez le code de demande 1.
+Le CDRP acceptera la saisie directe de TC et TCP. Pour vérifier vos calculs à l’aide du CDRP, saisissez simplement le montant
+pour TC et TCP obtenu à partir du tableau des codes de demande approprié.
+Si le formulaire TD1 fédéral n’est pas soumis par l’employé ou le pensionné, TC est calculé à l’aide de la formule du MPBF. Si le
+formulaire TD1 provincial ou territorial approprié n’est pas soumis par l’employé ou le pensionné, le TCP est le montant
+personnel de base de la province ou du territoire. Pour le Manitoba et le Yukon, utilisez la formule du MPBMB et MPBYT
+respectivement.
+Formule du montant personnel de base fédéral (MPBF)
+Où RN* ≤ 181 440 $, MPBF = 16 452 $
+Où 181 440 $ < RN* < 258 482 $, MPBF** = 16 452 $ - (RN* - 181 440 $) × (1 623 $ / 77 042 $)***
+Où le RN* ≥ 258 482 $, MPBF = 14 829 $.
+* RN = A + HD.
+** Si le MPBF est un nombre ayant trois chiffres ou plus après la décimale, la deuxième décimale doit être arrondie au
+nombre supérieur, si la troisième décimale est égale ou supérieure à cinq et laissez tomber le troisième chiffre. Si le
+troisième chiffre suivant la décimale est inférieur à cinq, laissez-le tomber.
+*** Notez qu’il n’y a pas d’arrondissement pour cette division.
+Formule du montant personnel de base du Manitoba (MPBMB)
+Où RN* ≤ 200 000 $, MPBMB = 15 780 $;
+Où 200 000 $ < RN* < 400 000 $, MPBMB** = 15 780 $ - (RN* - 200 000 $) × (15 780 $ / 200 000 $)***
+Où le RN* ≥ 400 000 $, MPBMB = 0 $.
+* RN = A + HD.
+** Si le MPBMB est un nombre ayant trois chiffres ou plus après la décimale, la deuxième décimale doit être arrondie au
+nombre supérieur, si la troisième décimale est égale ou supérieure à cinq et laissez tomber le troisième chiffre. Si le
+troisième chiffre suivant la décimale est inférieur à cinq, laissez-le tomber.
+*** Notez qu’il n’y a pas d’arrondissement pour cette division.
+Formule du montant personnel de base du Yukon (MPBYT)
+La formule du montant personnel de base du Yukon (MPBYT) reflète la formule du montant de base fédéral (MPBF).
+MPBYT = MPBF

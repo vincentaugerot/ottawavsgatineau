@@ -1,0 +1,47 @@
+14 canada.ca/impots
+F2 = Dans les cas où une saisie-arrêt ou une ordonnance semblable de la cour ou d’un tribunal compétent indique que le
+paiement de la pension alimentaire ou le versement d’allocation d’entretien ne peut dépasser un certain pourcentage
+du salaire net de l’employé (salaire net déterminé dans la saisie-arrêt ou l’ordonnance), d’autres calculs pourraient
+être nécessaires comme suit :
+1. Calculez le montant de la retenue d’impôt et le montant du salaire net en utilisant le montant de la pension
+alimentaire ou le versement d’allocation d’entretien indiqué dans la saisie-arrêt ou dans l’ordonnance.
+2. Déterminez le paiement de la pension alimentaire ou le versement d’allocation d’entretien qui doit être retenu
+sur la paie (F2). Il s’agira du moins élevé des deux montants suivants : le maximum admissible comme
+pourcentage du salaire net de l’employé calculé dans (1) ou le montant indiqué dans la saisie-arrêt ou
+l’ordonnance.
+3. Déterminez la retenue d’impôt pour la période de paie en utilisant le montant F2 dans (2).
+F1 = Si le montant F1 s’applique après la première période de paie de l’année, vous devrez rajuster F1 au moyen de la
+formule suivante :
+(P × F1) / PR.
+F5 = C × (0,0100/0,0595) + C2
+Pour les employés du Québec seulement :
+F5Q = C × (0,0100/0,0630) + C2
+Remarque:
+Lorsque C = 0 et C2 = 0, F5 = 0.
+Pour les employés payés à commission seulement :
+F5* = (0,0100 × (I1 – 3 500,00 $)**, maximum 711,00 $ × (PM/12)) + (0,04 × (I1 – (74 600,00 $ × (PM/12)))**,
+maximum 416,00 $ x (PM/12))
+* Montant estimé pour l’année
+** Si le résultat est négatif, inscrire 0 $.
+Pour les employés du Québec seulement :
+F5Q* = (0,0100 × (I1 – 3 500,00 $)**, maximum 711,00 $ × (PM/12)) + (0,04 × (I1 – (74 600,00 $ × (PM/12)))**,
+maximum 416,00 $ x (PM/12))
+* Montant estimé pour l’année
+** Si le résultat est négatif, inscrire 0 $.
+F5A = F5* × ((PI – B)/PI)
+* Dans la province de Québec, remplacez F5 par F5Q.
+F5B = F5* × (B/PI)
+* Dans la province de Québec, remplacez F5 par F5Q.
+Remarque :
+Exclure le revenu non pesnionnabledu facteur B
+Étape 2 – Formule pour calculer l’impôt fédéral de base (T3)
+T3 = Impôt fédéral de base annuel
+= (R × A) – K – K1 – K2* – K3 – K4
+Si le résultat est négatif, T3 = 0 $.
+* Pour les employés qui sont transférés du Québec vers un emplacement hors Québec, remplacez K2 par K2R.
+Pour les employés du Québec seulement :
+(R × A) – K – K1 – K2Q* – K3 – K4
+Si le résultat est négatif, T3 = 0 $.
+* Pour les employés qui sont transférés au Québec d’un emplacement hors Québec, remplacez K2Q par K2RQ.
+R et K sont basés sur les valeurs indexées 2026 du facteur A. Voir Taux (R,V), seuils de revenu (A) et
+constantes (K, KP) pour 2026 au Tableau 8.1 dans le chapitre 8.

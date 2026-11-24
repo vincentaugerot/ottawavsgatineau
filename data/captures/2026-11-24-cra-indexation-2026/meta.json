@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-indexation-2026",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/foire-questions-particuliers/rajustement-montants-fonction-indexation-impot-particuliers-prestations.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/foire-questions-particuliers/rajustement-montants-fonction-indexation-impot-particuliers-prestations.html",
+  "capturedAt": "2026-11-24T11:17:46.797Z",
+  "httpStatus": 200,
+  "title": "Rajustement de montants en fonction de l’indexation pour l’impôt des particuliers et les prestations - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "59a973644c230f713a397bb81f9d6f967bdcf0bef02727f3407eb3e99e7a483e",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

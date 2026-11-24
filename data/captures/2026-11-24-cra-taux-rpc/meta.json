@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-taux-rpc",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/regime-pensions-canada-rpc/taux-cotisations-rpc-maximums-exemptions.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/regime-pensions-canada-rpc/taux-cotisations-rpc-maximums-exemptions.html",
+  "capturedAt": "2026-11-24T11:20:50.872Z",
+  "httpStatus": 200,
+  "title": "Taux de cotisations au RPC, les maximums et les exemptions – Calculer les retenues sur la paie et les cotisations - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "59d8fb06117d7b7b8f1c5c9aee54ee2f6246a6ba9e906f301371f6702205ebee",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2026-11-24-cra-taux-ae",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/assurance-emploi-ae/taux-cotisation-a-ae-maximums.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/assurance-emploi-ae/taux-cotisation-a-ae-maximums.html",
+  "capturedAt": "2026-11-24T11:21:05.060Z",
+  "httpStatus": 200,
+  "title": "Taux de cotisation à l'AE et maximums – Calculer les retenues sur la paie et les cotisations - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "c6b98deae32e3bf0062a46c4919fb90b6664d597e590157ab4a37eb56433159c",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.1.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -73,7 +73,7 @@ Un agent n'écrit jamais que `"status": "captured", "by": "agent"`. `counter-che
 
 ## Exemple complet
 
-Le registre, avec la source de la page des taux fédéraux capturée par la tâche 1.2 :
+Le registre, abrégé à sa première source, celle de la page des taux fédéraux capturée par la tâche 1.2 (un test vérifie que chaque source de l'exemple est dans `data/sources.json`, mot pour mot et à la même place) :
 
 <!-- example: data/sources.json -->
 ```json
@@ -92,7 +92,7 @@ Le registre, avec la source de la page des taux fédéraux capturée par la tâc
 }
 ```
 
-Un fichier de données abrégé à deux tranches, la première et la dernière, sans plafond (ce n'est pas un fichier de `data/` : le barème fédéral de 2026 est écrit par la tâche 1.6) :
+Un fichier de données abrégé à deux tranches, la première et la dernière, sans plafond (le barème fédéral complet de 2026 est `data/2026/federal/income-tax.json`, écrit par la tâche 1.6) :
 
 <!-- example: data/2026/federal/income-tax.json -->
 ```json
