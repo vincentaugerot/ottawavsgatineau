@@ -1,10 +1,10 @@
-import { relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { capture, DEFAULT_FLOW_TIMEOUT_MS, DEFAULT_TIMEOUT_MS } from './capture.ts';
 import { CaptureError, exitCodeOf } from './errors.ts';
 import { readCase } from './flow.ts';
 import { FLOWS, flowNamed } from './flows.ts';
+import { casePathOf, DEFAULT_CAPTURES_DIR } from './repository.ts';
 
 const USAGE = `Usage: pnpm --dir tools/capture capture --url <url> --id <captureId> [options]
        pnpm --dir tools/capture capture --flow <name> --case <case.json> --id <captureId> [--url <url>]
@@ -29,9 +29,6 @@ Options:
   --help                  Print this help.
 
 Exit codes: 0 captured, 1 capture failed, 2 wrong argument.`;
-
-const REPOSITORY = fileURLToPath(new URL('../../../', import.meta.url));
-const DEFAULT_CAPTURES_DIR = fileURLToPath(new URL('../../../data/captures', import.meta.url));
 
 async function main(argv: readonly string[]): Promise<number> {
   let values;
@@ -121,12 +118,6 @@ async function main(argv: readonly string[]): Promise<number> {
     }
     return exitCodeOf(error);
   }
-}
-
-/** A case of the repository by its path from the root of the repository, as the case files name each other; any other by its full path. */
-function casePathOf(path: string): string {
-  const fromRoot = relative(REPOSITORY, path);
-  return fromRoot.startsWith('..') ? path : fromRoot.split(sep).join('/');
 }
 
 function parsePositiveInteger(name: string, value: string): number | null {

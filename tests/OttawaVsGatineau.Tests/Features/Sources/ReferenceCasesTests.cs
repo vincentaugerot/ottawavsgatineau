@@ -11,6 +11,17 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
     private const string Worksheet = "docs/reference-cases/2026/ottawa-single-30000.md";
 
+    private const string PdocFlow = "\"flow\": \"cra-pdoc\",";
+
+    private const string TaxTipsFlow = "\"flow\": \"taxtips-ontario\",";
+
+    private const string PdocReading = "2026-11-24-cra-cdrp-ottawa-single-30000";
+
+    private const string TaxTipsReading = "2026-11-24-taxtips-impot-ottawa-single-30000";
+
+    // A reading of the CDRP redone by the maintainer, in the tests a copy of the capture of the agent under another id.
+    private const string MyPdocReading = "2026-11-25-cra-cdrp-ottawa-single-30000";
+
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
 
     private static readonly IReadOnlyList<string> LineIds =
@@ -268,15 +279,113 @@ public sealed partial class ReferenceCasesTests : IDisposable
             ["data/reference-cases/2026/Ottawa_Single.json: a reference case is data/reference-cases/<year>/<case>.json, <case> in lowercase words and digits separated by a hyphen."]);
     }
 
+    [Fact]
+    public void Accepts_the_readings_redone_by_the_maintainer_under_their_capture_and_by_hand_with_their_note()
+    {
+        Copy(json => CounterChecked(json
+            .Replace(PdocFlow, $"{PdocFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"capture\": \"{MyPdocReading}\" }},")
+            .Replace(TaxTipsFlow, $"{TaxTipsFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"note\": \"Rempli à la main : les 27 montants lus sont ceux du relevé de l'agent.\" }},")));
+        var captures = CopyCaptures((MyPdocReading, PdocReading));
+
+        ErrorsOfCopy(captures).ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Reports_a_counter_checked_case_with_a_reading_that_was_not_redone()
+    {
+        Copy(json => CounterChecked(json.Replace(PdocFlow, $"{PdocFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"capture\": \"{MyPdocReading}\" }},")));
+        var captures = CopyCaptures((MyPdocReading, PdocReading));
+
+        ErrorsOfCopy(captures).ShouldBe(
+        [
+            $"{Case}: oracles[1].counterCheck: missing: the maintainer redoes every reading of an oracle of a case before counter-checking it (docs/sources/contre-verification.md).",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_reading_redone_under_the_capture_of_the_agent_by_hand_without_its_note_or_on_another_case()
+    {
+        const string otherCase = "2026-11-25-cra-cdrp-ottawa-single-55000";
+        Copy(json => json
+            .Replace(PdocFlow, $"{PdocFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"capture\": \"{PdocReading}\" }},")
+            .Replace(TaxTipsFlow, $"{TaxTipsFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\" }},"));
+        var captures = CopyCaptures();
+
+        ErrorsOfCopy(captures).ShouldBe(
+        [
+            $"{Case}: oracles[0].counterCheck.capture: '{PdocReading}' is the capture of the agent: the maintainer redoes the reading under a capture of their own.",
+            $"{Case}: oracles[1].counterCheck.note: missing: a reading redone by hand, without a capture, says in its note what was read.",
+        ]);
+
+        Copy(json => json.Replace(PdocFlow, $"{PdocFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"capture\": \"{otherCase}\" }},"));
+        captures = CopyCaptures((otherCase, "2026-11-24-cra-cdrp-ottawa-single-55000"));
+
+        ErrorsOfCopy(captures).ShouldBe(
+        [
+            $"{Case}: oracles[0].counterCheck.capture: the capture '{otherCase}' was taken on the case 'data/reference-cases/2026/ottawa-single-55000.json', not '{Case}'.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_reading_redone_under_a_capture_that_does_not_exist_or_misses_an_amount()
+    {
+        Copy(json => json
+            .Replace(PdocFlow, $"{PdocFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"capture\": \"{MyPdocReading}\" }},")
+            .Replace(TaxTipsFlow, $"{TaxTipsFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"capture\": \"2026-11-25-taxtips-impot-ottawa-single-30000\" }},"));
+        var captures = CopyCaptures((MyPdocReading, PdocReading));
+        var amounts = Path.Combine(captures, MyPdocReading, "amounts.json");
+        File.WriteAllText(amounts, File.ReadAllText(amounts).Replace("\"key\": \"ei\"", "\"key\": \"employment-insurance\""));
+
+        ErrorsOfCopy(captures).ShouldBe(
+        [
+            $"{Case}: oracles[0].counterCheck.capture: 'ei' is not an amount of amounts.json of the capture '{MyPdocReading}'.",
+            $"{Case}: oracles[1].counterCheck.capture: no capture '2026-11-25-taxtips-impot-ottawa-single-30000' in data/captures/ (text.txt and meta.json).",
+        ]);
+    }
+
     // The readings of the oracles of a case file, up to the field that follows them.
     [GeneratedRegex("\"oracles\": \\[.*?\\n  \\],\\n  \"verification\"", RegexOptions.Singleline)]
     private static partial Regex OracleBlock();
+
+    // The capture of a form of a case file.
+    [GeneratedRegex("\"capture\": \"(?<id>2026-11-24-cra-[a-z0-9-]+-2025)\"")]
+    private static partial Regex FormCapture();
 
     // An explanation of a gap, with the comma that precedes it.
     [GeneratedRegex(",\\n\\s*\"explanation\": \"[^\"]*\"")]
     private static partial Regex Explanation();
 
     private IReadOnlyList<string> ErrorsOfCopy() => ReferenceCases.ErrorsOf(_root, Catalog, Repository.Captures, LineIds);
+
+    private IReadOnlyList<string> ErrorsOfCopy(string captures) => ReferenceCases.ErrorsOf(_root, Catalog, captures, LineIds);
+
+    // The verification of a case counter-checked by the maintainer.
+    private static string CounterChecked(string json) => json.Replace(
+        "\"status\": \"captured\",\n    \"by\": \"agent\"",
+        "\"status\": \"counter-checked\",\n    \"by\": \"maintainer\"");
+
+    // A captures folder in the folder of the test, beside a copy of the flows: the real captures of the case, and each copy of a real
+    // capture under the id of a capture of the maintainer. Its files are those of the real capture, meta.json included.
+    private string CopyCaptures(params (string Id, string From)[] copies)
+    {
+        var captures = Path.Combine(_root, "data", "captures");
+        var real = new[] { PdocReading, TaxTipsReading }
+            .Concat(FormCapture().Matches(File.ReadAllText(Path.Combine(Repository.Root, Case))).Select(match => match.Groups["id"].Value))
+            .Select(id => (Id: id, From: id));
+        foreach (var (id, from) in real.Concat(copies))
+        {
+            Directory.CreateDirectory(Path.Combine(captures, id));
+            foreach (var file in Directory.EnumerateFiles(Path.Combine(Repository.Captures, from)))
+                File.Copy(file, Path.Combine(captures, id, Path.GetFileName(file)), overwrite: true);
+        }
+
+        var flows = Path.Combine(_root, "tools", "capture", "flows");
+        Directory.CreateDirectory(flows);
+        foreach (var flow in Directory.EnumerateFiles(Path.Combine(Repository.Root, "tools", "capture", "flows")))
+            File.Copy(flow, Path.Combine(flows, Path.GetFileName(flow)), overwrite: true);
+
+        return captures;
+    }
 
     // Copies the real case and its worksheet into the folder of the test, each changed by its function, the worksheet left out on demand.
     private void Copy(Func<string, string>? json = null, Func<string, string>? sheet = null, bool withoutSheet = false)

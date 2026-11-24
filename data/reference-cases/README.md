@@ -70,6 +70,7 @@ Un relevé au moins par cas (tâche 1.11). Un relevé est pris par un parcours s
 | `capture` | la capture que le parcours a prise sur ce cas : son `meta.json` nomme le parcours et le fichier du cas |
 | `flow` | le nom du parcours, celui de son fichier dans `tools/capture/flows/` |
 | `lines` | les comparaisons, une par montant comparé (ci-dessous) |
+| `counterCheck` | facultatif : le relevé refait par le mainteneur pour contre-vérifier le cas (ci-dessous) ; jamais écrit par un agent |
 
 Chaque comparaison :
 
@@ -85,9 +86,29 @@ Chaque comparaison :
 
 Un écart d'au plus un dollar est l'arrondi d'un oracle qui arrondit au dollar ou des paies d'un calcul de retenues ; un écart de plus d'un dollar sans explication fait échouer le test des cas. La feuille de calcul reprend chaque relevé dans un tableau d'écarts.
 
+#### Relevé refait : `counterCheck`
+
+Le mainteneur refait chaque relevé sans partir de la capture de l'agent, puis compare ses montants à ceux du cas ([`docs/sources/contre-verification.md`](../../docs/sources/contre-verification.md), « Contre-vérifier un cas de référence »). Il écrit ce relevé dans le relevé de l'agent qu'il refait, à côté de `flow` :
+
+| Champ | Contenu |
+|---|---|
+| `on` | la date du relevé refait, `aaaa-mm-jj` |
+| `capture` | facultatif : la capture du relevé refait, prise par le même parcours sur le même cas, sous un identifiant du jour qui n'est jamais celle de l'agent (`capture` du relevé) ; son `amounts.json` a chaque clé des `from` du relevé |
+| `note` | facultative avec `capture`, obligatoire sans : pour un calculateur que le parcours ne rejoue plus, rempli à la main dans un navigateur, ce qui a été saisi et lu |
+
+```json
+"counterCheck": { "on": "2026-11-25", "capture": "2026-11-25-cra-cdrp-ottawa-single-85000" }
+```
+
+```json
+"counterCheck": { "on": "2026-11-25", "note": "Le parcours échoue (page changée). Rempli à la main le 2026-11-25 : Ontario, 2026, 85 000 $ ; lu : impôt fédéral 10 227 $, impôt de l'Ontario 5 324 $, total 21 321 $." }
+```
+
+Ses montants ne s'écrivent pas dans le cas : `amount`, `expected` et `gap` restent ceux du relevé de l'agent, et la capture du relevé refait garde les siens. Un cas `counter-checked` ou `reviewed` a un `counterCheck` à chacun de ses relevés. Un cas qui gagne des lignes repasse à `captured` et garde les `counterCheck` de ses anciens relevés ; ses nouveaux relevés n'en ont pas jusqu'à la contre-vérification suivante.
+
 ### Vérification : `verification`
 
-La même grille que les citations (`data/README.md`, `docs/architecture.md`, D3) : `status` (`captured`, `counter-checked`, `reviewed`, `disputed`), `by` (`agent` ou `maintainer`), `on` (la date, `aaaa-mm-jj`) et `note` (facultative, obligatoire pour `disputed`). Un agent n'écrit jamais que `captured` par `agent` ; le mainteneur contre-vérifie les cas avec leurs relevés d'oracle avant le lancement.
+La même grille que les citations (`data/README.md`, `docs/architecture.md`, D3) : `status` (`captured`, `counter-checked`, `reviewed`, `disputed`), `by` (`agent` ou `maintainer`), `on` (la date, `aaaa-mm-jj`) et `note` (facultative, obligatoire pour `disputed`). Un agent n'écrit jamais que `captured` par `agent`, ni aucun `counterCheck` ; le mainteneur contre-vérifie les cas avec leurs relevés d'oracle avant le lancement, selon la procédure de [`docs/sources/contre-verification.md`](../../docs/sources/contre-verification.md), et un cas `counter-checked` ou `reviewed` a refait chacun de ses relevés (`counterCheck`). Un cas `disputed` arrête toute tâche qui le lit (`sidehub-cli task blocker`) jusqu'à ce qu'une tâche le corrige, en le disant dans sa feuille, et le remette à `captured`.
 
 ## Feuille de calcul : `docs/reference-cases/<année>/<cas>.md`
 
@@ -186,6 +207,6 @@ Les identifiants sont stables : le code les reprend dans sa trace (`docs/archite
 
 ## Vérification par les tests
 
-`ReferenceCasesTests` (`tests/OttawaVsGatineau.Tests/Features/Sources/`) vérifie la forme de chaque cas, sans aucun calcul : le chemin du fichier, l'identifiant et l'année, les champs et leurs valeurs permises, les identifiants de ligne de ce tableau, des montants au cent, la feuille de calcul présente et ses rangées qui reprennent chaque ligne et son montant, chaque formulaire dont la source est au registre et la capture dans `data/captures/`, chaque valeur de `data/` qui existe, et la vérification sur la grille des citations. Il rassemble tous les écarts, chacun avec son fichier et son champ, et le check échoue tant qu'il en reste un.
+`ReferenceCasesTests` (`tests/OttawaVsGatineau.Tests/Features/Sources/`) vérifie la forme de chaque cas, sans aucun calcul : le chemin du fichier, l'identifiant et l'année, les champs et leurs valeurs permises, les identifiants de ligne de ce tableau, des montants au cent, la feuille de calcul présente et ses rangées qui reprennent chaque ligne et son montant, chaque formulaire dont la source est au registre et la capture dans `data/captures/`, chaque valeur de `data/` qui existe, la vérification sur la grille des citations, et chaque relevé refait (`counterCheck`) : sa capture, prise par le même parcours sur le même cas et autre que celle de l'agent, ou sa note, et un relevé refait à chaque relevé d'un cas contre-vérifié. Il rassemble tous les écarts, chacun avec son fichier et son champ, et le check échoue tant qu'il en reste un.
 
 Les tests du calcul (`tests/OttawaVsGatineau.Tests/Features/Taxation/`) lisent les lignes des cas et les comparent au cent, jamais aux oracles. `OttawaOntarioIncomeTaxCasesTests` compare en plus chaque relevé d'oracle des cas d'Ottawa au calcul, à un dollar près ; un écart expliqué (`explanation`) s'y compare au montant que l'oracle calcule selon son explication (sans le CIPFR pour le CDRP, le CIPFR utilisé pour TaxTips.ca), et un écart de plus d'un dollar qu'il ne sait pas expliquer le fait échouer.

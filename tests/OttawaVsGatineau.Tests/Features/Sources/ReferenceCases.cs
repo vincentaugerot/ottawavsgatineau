@@ -137,7 +137,15 @@ internal static partial class ReferenceCases
             Lines(@case.Lines, forms, year);
             Worksheet(worksheet, @case.Lines);
             Oracles(@case.Oracles, @case.Lines, $"data/reference-cases/{year}/{id}.json");
-            Verification(@case.Verification);
+            var status = Verification(@case.Verification);
+            if (status is VerificationStatus.CounterChecked or VerificationStatus.Reviewed)
+            {
+                for (var index = 0; index < @case.Oracles.Count; index++)
+                {
+                    if (@case.Oracles[index].CounterCheck is null)
+                        Error($"oracles[{index}].counterCheck", "missing: the maintainer redoes every reading of an oracle of a case before counter-checking it (docs/sources/contre-verification.md).");
+                }
+            }
         }
 
         private void Household(HouseholdEntry household)
@@ -281,7 +289,39 @@ internal static partial class ReferenceCases
 
                 for (var line = 0; line < oracle.Lines.Count; line++)
                     OracleLine($"{field}.lines[{line}]", oracle.Lines[line], amounts, read);
+                if (oracle.CounterCheck is { } counterCheck)
+                    CounterCheck($"{field}.counterCheck", counterCheck, oracle, caseFile);
             }
+        }
+
+        // The reading of an oracle redone by the maintainer to counter-check the case (docs/sources/contre-verification.md): a capture of
+        // its own, taken by the same flow on the same case, never the capture of the agent, in which every amount the reading compares is
+        // read; or, for a calculator the flow can no longer replay, a reading by hand, whose note says what was read.
+        private void CounterCheck(string field, CounterCheckEntry counterCheck, OracleEntry oracle, string caseFile)
+        {
+            if (counterCheck.Note is { } note && string.IsNullOrWhiteSpace(note))
+                Error($"{field}.note", "empty.");
+            if (counterCheck.Capture is null)
+            {
+                if (string.IsNullOrWhiteSpace(counterCheck.Note))
+                    Error($"{field}.note", "missing: a reading redone by hand, without a capture, says in its note what was read.");
+                return;
+            }
+
+            if (counterCheck.Capture == oracle.Capture)
+            {
+                Error($"{field}.capture", $"'{counterCheck.Capture}' is the capture of the agent: the maintainer redoes the reading under a capture of their own.");
+                return;
+            }
+
+            Capture($"{field}.capture", counterCheck.Capture);
+            var read = FlowCapture($"{field}.capture", counterCheck.Capture, oracle.Flow, caseFile);
+            if (read is null)
+                return;
+
+            var missing = oracle.Lines.SelectMany(line => line.From).Distinct(StringComparer.Ordinal).Where(key => !read.ContainsKey(key)).ToList();
+            if (missing.Count > 0)
+                Error($"{field}.capture", $"'{string.Join("', '", missing)}' is not an amount of amounts.json of the capture '{counterCheck.Capture}'.");
         }
 
         private void OracleLine(string field, OracleLineEntry line, Dictionary<string, decimal> amounts, IReadOnlyDictionary<string, decimal?>? read)
@@ -356,7 +396,7 @@ internal static partial class ReferenceCases
                 StringComparer.Ordinal);
         }
 
-        private void Verification(VerificationEntry verification)
+        private VerificationStatus? Verification(VerificationEntry verification)
         {
             var status = ReferenceDataReader.StatusOf(verification.Status);
             var by = Enum.GetValues<Verifier>().Where(verifier => ReferenceDataReader.NameOf(verifier) == verification.By).Cast<Verifier?>().SingleOrDefault();
@@ -365,15 +405,17 @@ internal static partial class ReferenceCases
             if (by is null)
                 Error("verification.by", $"'{verification.By}' is none of agent, maintainer.");
             if (status is null || by is null)
-                return;
+                return null;
 
             try
             {
                 _ = new Verification(status.Value, by.Value, verification.On, verification.Note);
+                return status;
             }
             catch (DomainException exception)
             {
                 Error("verification", exception.Message);
+                return null;
             }
         }
 
@@ -427,7 +469,9 @@ internal static partial class ReferenceCases
 
     private sealed record DataEntry(string File, string Path);
 
-    private sealed record OracleEntry(string Source, string Capture, string Flow, IReadOnlyList<OracleLineEntry> Lines);
+    private sealed record OracleEntry(string Source, string Capture, string Flow, IReadOnlyList<OracleLineEntry> Lines, CounterCheckEntry? CounterCheck = null);
+
+    private sealed record CounterCheckEntry(DateOnly On, string? Capture = null, string? Note = null);
 
     private sealed record OracleLineEntry(
         string Label,

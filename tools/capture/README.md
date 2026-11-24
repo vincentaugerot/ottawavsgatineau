@@ -116,6 +116,22 @@ Chaque montant est en dollars, avec le signe que le calculateur affiche (le calc
 
 Les relevés de la tâche 1.11 ont été pris ainsi le 2026-11-24, depuis le VPS, sur les dix cas de 2026 (`data/reference-cases/README.md` décrit leur comparaison avec les cas) : les tests ne remplacent pas un relevé réel, puisque leurs pages ne font que reproduire la forme des calculateurs.
 
+## Comparer un relevé refait : `compare`
+
+Pour contre-vérifier un cas de référence, le mainteneur refait chaque relevé d'oracle avec le même parcours, sous sa propre capture (`docs/sources/contre-verification.md`, « Contre-vérifier un cas de référence »), puis compare ses montants à ceux du cas :
+
+```text
+pnpm --dir tools/capture compare --case data/reference-cases/2026/<cas>.json --capture <captureId> [--captures-dir <chemin>]
+```
+
+L'outil lit le `meta.json` de la capture, vérifie qu'elle a été prise par un parcours sur ce cas et qu'elle n'est pas celle de l'agent, puis, pour chaque relevé du cas pris par ce parcours, relit chaque montant comparé dans son `amounts.json`, comme le cas le lit (la somme des montants de `from`, chacun sans son signe, un tiret valant zéro). Il écrit une ligne par montant : le montant refait, celui que l'agent a lu, celui du cas (`expected`) et l'écart au cas, précédés d'un verdict, `ok` (à un dollar ou moins du cas), `EXPLAINED` (à plus d'un dollar, mais l'oracle redonne à un dollar près ce que l'agent a lu et le cas explique l'écart, explication écrite en dessous), `GAP` (tout autre écart de plus d'un dollar) ou `MISSING` (un montant absent de la capture), puis le décompte. Il ne lit ni n'écrit rien d'autre.
+
+| Code | Cas |
+|---|---|
+| 0 | Chaque montant est `ok` ou `EXPLAINED`. |
+| 1 | Un `GAP` ou un `MISSING`. |
+| 2 | Argument invalide : option manquante ou inconnue, cas illisible, capture absente, prise sans parcours, sur un autre cas ou par un parcours que le cas n'a pas, ou capture de l'agent. |
+
 ## Une capture est immuable
 
 Un identifiant qui existe déjà dans `data/captures/` est refusé, sans rien écrire. Une capture se prépare dans un dossier temporaire caché du dossier des captures, puis prend sa place d'un coup : un relevé qui échoue n'écrit rien. Une capture commitée ne se modifie, ne se remplace ni ne se supprime jamais : une page qui change se capture de nouveau sous un nouvel identifiant, et la citation pointe vers lui.
@@ -142,4 +158,4 @@ Le message dit ce qui a échoué, précédé de sa nature entre parenthèses, et
 pnpm --dir tools/capture test
 ```
 
-Vérifie les types (`tsc --noEmit`), puis lance `node --test` sans Internet : un serveur local sert une page HTML, un PDF de deux pages généré par les tests, une redirection, un 404, un 500 et une URL qui ne répond jamais. Le serveur sert aussi, pour chaque parcours, une page qui reproduit la forme de son calculateur (ses champs, ses boutons, ses étapes, ses formats de montant) avec des formules simples : les tests vérifient que le parcours remplit et lit la page, pas les montants du vrai calculateur. Les tests passent par la ligne de commande, comme un agent : page entière, zone d'un sélecteur, redirection, PDF entier et une de ses pages, PDF téléchargé à la main (`--file`), chaque parcours sur un cas réel, identifiant déjà pris, et chaque erreur, qui ne doit rien écrire. `bash scripts/check.sh` ne lance pas ces tests : les lancer après toute modification de l'outil.
+Vérifie les types (`tsc --noEmit`), puis lance `node --test` sans Internet : un serveur local sert une page HTML, un PDF de deux pages généré par les tests, une redirection, un 404, un 500 et une URL qui ne répond jamais. Le serveur sert aussi, pour chaque parcours, une page qui reproduit la forme de son calculateur (ses champs, ses boutons, ses étapes, ses formats de montant) avec des formules simples : les tests vérifient que le parcours remplit et lit la page, pas les montants du vrai calculateur. Les tests passent par la ligne de commande, comme un agent : page entière, zone d'un sélecteur, redirection, PDF entier et une de ses pages, PDF téléchargé à la main (`--file`), chaque parcours sur un cas réel, identifiant déjà pris, et chaque erreur, qui ne doit rien écrire. Ceux de `compare` relisent une copie d'une capture réelle sous un autre identifiant, telle quelle puis changée, et chacun de ses refus. `bash scripts/check.sh` ne lance pas ces tests : les lancer après toute modification de l'outil.
