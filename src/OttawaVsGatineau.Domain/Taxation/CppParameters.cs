@@ -2,7 +2,8 @@ namespace OttawaVsGatineau.Domain.Taxation;
 
 // The parameters of the employee contributions to the Canada Pension Plan for one year (data/<year>/federal/payroll.json, $.cpp):
 // the maximum pensionable earnings and the basic exemption, the rates of the base contribution and of the first enhancement on the
-// earnings between them, then the additional maximum and the rate of the second enhancement on the earnings between both maximums.
+// earnings between them, then the additional maximum and the rate of the second enhancement on the earnings between both maximums,
+// and how the income tax treats these contributions.
 public sealed record CppParameters
 {
     public CppParameters(
@@ -11,17 +12,23 @@ public sealed record CppParameters
         Rate baseRate,
         Rate firstEnhancementRate,
         Money additionalMaximumPensionableEarnings,
-        Rate secondEnhancementRate)
+        Rate secondEnhancementRate,
+        CppTaxTreatment taxTreatment)
     {
         if (maximumPensionableEarnings is null || basicExemption is null || additionalMaximumPensionableEarnings is null
             || baseRate is null || firstEnhancementRate is null || secondEnhancementRate is null)
             throw new DomainException("The parameters of the CPP need every maximum, exemption and rate.");
+        if (taxTreatment is null)
+            throw new DomainException("The parameters of the CPP need the tax treatment of its contributions.");
         if (basicExemption < Money.Zero)
             throw new DomainException($"The basic exemption of the CPP, {basicExemption}, is negative.");
         if (maximumPensionableEarnings <= basicExemption)
             throw new DomainException($"The maximum pensionable earnings of the CPP, {maximumPensionableEarnings}, are not above its basic exemption, {basicExemption}.");
         if (additionalMaximumPensionableEarnings < maximumPensionableEarnings)
             throw new DomainException($"The additional maximum pensionable earnings of the CPP, {additionalMaximumPensionableEarnings}, are below its maximum pensionable earnings, {maximumPensionableEarnings}.");
+        if (taxTreatment.CreditRate.Fraction + taxTreatment.DeductionRate.Fraction != baseRate.Fraction + firstEnhancementRate.Fraction)
+            throw new DomainException(
+                "The credit rate and the deduction rate of the tax treatment of the CPP do not add up to its base rate plus the rate of its first enhancement: they must share the contributions at that rate between the credit and the deduction.");
 
         MaximumPensionableEarnings = maximumPensionableEarnings;
         BasicExemption = basicExemption;
@@ -29,6 +36,7 @@ public sealed record CppParameters
         FirstEnhancementRate = firstEnhancementRate;
         AdditionalMaximumPensionableEarnings = additionalMaximumPensionableEarnings;
         SecondEnhancementRate = secondEnhancementRate;
+        TaxTreatment = taxTreatment;
     }
 
     public Money MaximumPensionableEarnings { get; }
@@ -42,6 +50,8 @@ public sealed record CppParameters
     public Money AdditionalMaximumPensionableEarnings { get; }
 
     public Rate SecondEnhancementRate { get; }
+
+    public CppTaxTreatment TaxTreatment { get; }
 
     // The contributions of an employee with these pensionable earnings for a whole year, as part 3 of schedule 8 of the T1 computes
     // them: the earnings up to the maximum less the exemption (line 7), never negative, at the base rate (line 11) and at the rate of
@@ -60,6 +70,7 @@ public sealed record CppParameters
             secondContributoryEarnings,
             BaseRate.Of(contributoryEarnings),
             FirstEnhancementRate.Of(contributoryEarnings),
-            SecondEnhancementRate.Of(secondContributoryEarnings));
+            SecondEnhancementRate.Of(secondContributoryEarnings),
+            TaxTreatment);
     }
 }

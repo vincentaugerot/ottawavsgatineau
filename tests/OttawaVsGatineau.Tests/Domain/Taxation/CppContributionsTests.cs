@@ -7,7 +7,10 @@ namespace OttawaVsGatineau.Tests.Domain.Taxation;
 public sealed class CppContributionsTests
 {
     private static CppContributions Sample() =>
-        new(Dollars(71100m), Dollars(10400m), Dollars(3519.45m), Dollars(711m), Dollars(416m));
+        new(Dollars(71100m), Dollars(10400m), Dollars(3519.45m), Dollars(711m), Dollars(416m), Treatment);
+
+    // The treatment of the real data of 2026: the base rate gives the credit, the first enhancement is deducted, the second too.
+    private static readonly CppTaxTreatment Treatment = new(new Rate(0.0495m), new Rate(0.01m), new Rate(1m));
 
     [Fact]
     public void Holds_its_earnings_and_its_contributions_and_equals_another_with_the_same()
@@ -19,6 +22,7 @@ public sealed class CppContributionsTests
         contributions.Base.ShouldBe(Dollars(3519.45m));
         contributions.FirstEnhancement.ShouldBe(Dollars(711m));
         contributions.SecondEnhancement.ShouldBe(Dollars(416m));
+        contributions.TaxTreatment.ShouldBe(Treatment);
         contributions.ShouldBe(Sample());
     }
 
@@ -26,6 +30,23 @@ public sealed class CppContributionsTests
     public void Totals_the_base_contribution_and_both_enhancements()
     {
         Sample().Total.ShouldBe(Dollars(4646.45m));
+    }
+
+    [Fact]
+    public void Gives_the_base_amount_of_the_credit_and_the_deduction_of_the_enhancements_by_its_tax_treatment()
+    {
+        var contributions = Sample();
+
+        // 71 100 $ at 0.0495; 71 100 $ at 0.01 plus the whole 416 $ of the second enhancement.
+        contributions.BaseAmount.ShouldBe(Dollars(3519.45m));
+        contributions.EnhancedDeduction.ShouldBe(Dollars(1127m));
+    }
+
+    [Fact]
+    public void Refuses_a_missing_tax_treatment()
+    {
+        Should.Throw<DomainException>(() => new CppContributions(Dollars(71100m), Dollars(10400m), Dollars(3519.45m), Dollars(711m), Dollars(416m), null!))
+            .Message.ShouldContain("tax treatment");
     }
 
     [Fact]
@@ -54,9 +75,9 @@ public sealed class CppContributionsTests
         Money?[] amounts = [Dollars(71100m), Dollars(10400m), Dollars(3519.45m), Dollars(711m), Dollars(416m)];
 
         amounts[index] = null;
-        Should.Throw<DomainException>(() => new CppContributions(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, amounts[4]!));
+        Should.Throw<DomainException>(() => new CppContributions(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, amounts[4]!, Treatment));
         amounts[index] = Dollars(-0.01m);
-        Should.Throw<DomainException>(() => new CppContributions(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, amounts[4]!))
+        Should.Throw<DomainException>(() => new CppContributions(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, amounts[4]!, Treatment))
             .Message.ShouldContain("negative");
     }
 }

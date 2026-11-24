@@ -1,0 +1,119 @@
+using OttawaVsGatineau.Domain.Sources;
+using OttawaVsGatineau.Features.Sources;
+using OttawaVsGatineau.Tests.Features.Sources;
+
+namespace OttawaVsGatineau.Tests.Features.Taxation;
+
+// The federal files of Taxation written by the tests in the format of data/README.md, every value cited, with the values of 2026:
+// one value left out or changed by its path without "$.", such as "cpp.taxTreatment.creditRate" or "brackets[1].upTo".
+internal static class TaxationFiles
+{
+    public const string PayrollFile = "data/2026/federal/payroll.json";
+
+    public const string IncomeTaxFile = "data/2026/federal/income-tax.json";
+
+    public static readonly IReadOnlyDictionary<string, decimal> PayrollValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["cpp.maximumPensionableEarnings"] = 74600m,
+        ["cpp.basicExemption"] = 3500m,
+        ["cpp.baseRate"] = 0.0495m,
+        ["cpp.firstEnhancementRate"] = 0.01m,
+        ["cpp.additionalMaximumPensionableEarnings"] = 85000m,
+        ["cpp.secondEnhancementRate"] = 0.04m,
+        ["cpp.taxTreatment.creditRate"] = 0.0495m,
+        ["cpp.taxTreatment.deductionRate"] = 0.01m,
+        ["cpp.taxTreatment.secondEnhancementDeductedShare"] = 1m,
+        ["ei.maximumInsurableEarnings"] = 68900m,
+        ["ei.employeeRate"] = 0.0163m,
+    };
+
+    public static readonly IReadOnlyDictionary<string, decimal> IncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["brackets[0].upTo"] = 58523m,
+        ["brackets[0].rate"] = 0.14m,
+        ["brackets[1].upTo"] = 117045m,
+        ["brackets[1].rate"] = 0.205m,
+        ["brackets[2].rate"] = 0.26m,
+        ["nonRefundableCreditRate"] = 0.14m,
+        ["basicPersonalAmount.maximum"] = 16452m,
+        ["basicPersonalAmount.minimum"] = 14829m,
+        ["basicPersonalAmount.reductionStartsAbove"] = 181440m,
+        ["basicPersonalAmount.reductionEndsAt"] = 258482m,
+        ["canadaEmploymentAmount"] = 1501m,
+    };
+
+    public static string Payroll(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("payroll", Values(PayrollValues, without, changed));
+
+    public static string IncomeTax(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("income-tax", Values(IncomeTaxValues, without, changed));
+
+    // The income tax file without every value whose path the predicate selects, such as every bracket.
+    public static string IncomeTaxWithout(Func<string, bool> removed) =>
+        File("income-tax", IncomeTaxValues.Where(value => !removed(value.Key)).ToDictionary(StringComparer.Ordinal));
+
+    // A catalog of the given files, each at its path.
+    public static ReferenceCatalog Catalog(params (string Path, string Content)[] files)
+    {
+        var all = ReferenceFiles.Files(files[0].Content, path: files[0].Path);
+        foreach (var (path, content) in files.Skip(1))
+            all.With(path, content);
+        return ReferenceCatalog.Load(all);
+    }
+
+    public static ReferenceDocument Document(string path, string content, string subject) =>
+        Catalog((path, content)).Document(2026, Jurisdiction.Federal, subject);
+
+    private static Dictionary<string, decimal> Values(IReadOnlyDictionary<string, decimal> valid, string? without, (string Path, decimal Value)? changed)
+    {
+        var values = new Dictionary<string, decimal>(valid, StringComparer.Ordinal);
+        if (without is not null && !values.Remove(without))
+            throw new ArgumentException($"No value at {without}.", nameof(without));
+        if (changed is { } change)
+            values[change.Path] = change.Value;
+        return values;
+    }
+
+    // The document, its values nested by their dotted paths, a path "name[n].field" in the item n of the list "name".
+    private static string File(string subject, Dictionary<string, decimal> values)
+    {
+        var root = new SortedDictionary<string, object>(StringComparer.Ordinal);
+        foreach (var (path, value) in values)
+        {
+            var node = root;
+            var parts = path.Split('.');
+            foreach (var part in parts[..^1])
+            {
+                if (part.IndexOf('[', StringComparison.Ordinal) is var open and > 0)
+                {
+                    var list = (SortedDictionary<int, SortedDictionary<string, object>>)(node.TryGetValue(part[..open], out var existing)
+                        ? existing
+                        : node[part[..open]] = new SortedDictionary<int, SortedDictionary<string, object>>());
+                    var index = int.Parse(part[(open + 1)..^1], System.Globalization.CultureInfo.InvariantCulture);
+                    node = list.TryGetValue(index, out var item) ? item : list[index] = new SortedDictionary<string, object>(StringComparer.Ordinal);
+                }
+                else
+                {
+                    node = (SortedDictionary<string, object>)(node.TryGetValue(part, out var child)
+                        ? child
+                        : node[part] = new SortedDictionary<string, object>(StringComparer.Ordinal));
+                }
+            }
+
+            node[parts[^1]] = value;
+        }
+
+        return $$"""{ "year": 2026, "jurisdiction": "federal", "subject": "{{subject}}", {{Members(root)}} }""";
+    }
+
+    private static string Members(SortedDictionary<string, object> node) =>
+        string.Join(", ", node.Select(member => $"\"{member.Key}\": {Json(member.Value)}"));
+
+    private static string Json(object value) => value switch
+    {
+        decimal number => ReferenceFiles.Cited(number),
+        SortedDictionary<string, object> child => $"{{ {Members(child)} }}",
+        SortedDictionary<int, SortedDictionary<string, object>> list => $"[ {string.Join(", ", list.Values.Select(item => $"{{ {Members(item)} }}"))} ]",
+        _ => throw new ArgumentException($"Unexpected value {value}.", nameof(value)),
+    };
+}

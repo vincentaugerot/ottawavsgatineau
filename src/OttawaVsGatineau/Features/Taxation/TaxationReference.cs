@@ -12,31 +12,56 @@ public sealed class TaxationReference
 {
     private readonly IReadOnlyDictionary<int, FederalPayrollParameters> _federalPayroll;
 
-    private TaxationReference(IReadOnlyDictionary<int, FederalPayrollParameters> federalPayroll) =>
+    private readonly IReadOnlyDictionary<int, FederalIncomeTaxParameters> _federalIncomeTax;
+
+    private TaxationReference(
+        IReadOnlyDictionary<int, FederalPayrollParameters> federalPayroll,
+        IReadOnlyDictionary<int, FederalIncomeTaxParameters> federalIncomeTax)
+    {
         _federalPayroll = federalPayroll;
+        _federalIncomeTax = federalIncomeTax;
+    }
 
     // The years whose federal payroll file exists, ascending.
     public IReadOnlyList<int> FederalPayrollYears => [.. _federalPayroll.Keys.Order()];
+
+    // The years whose federal income tax file exists, ascending.
+    public IReadOnlyList<int> FederalIncomeTaxYears => [.. _federalIncomeTax.Keys.Order()];
 
     // The payroll parameters of an employee outside Quebec, from data/<year>/federal/payroll.json.
     public FederalPayrollParameters FederalPayroll(int year) =>
         _federalPayroll.GetValueOrDefault(year)
         ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Federal, PayrollReference.Subject)}: no such reference file.");
 
+    // The federal income tax parameters, from data/<year>/federal/income-tax.json.
+    public FederalIncomeTaxParameters FederalIncomeTax(int year) =>
+        _federalIncomeTax.GetValueOrDefault(year)
+        ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Federal, IncomeTaxReference.Subject)}: no such reference file.");
+
     public static TaxationReference From(ReferenceCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
 
         var errors = new List<string>();
-        var federalPayroll = new Dictionary<int, FederalPayrollParameters>();
+        var federalPayroll = Translate(catalog, Jurisdiction.Federal, PayrollReference.Subject, PayrollReference.Federal, errors);
+        var federalIncomeTax = Translate(catalog, Jurisdiction.Federal, IncomeTaxReference.Subject, IncomeTaxReference.Federal, errors);
+
+        return errors.Count == 0 ? new TaxationReference(federalPayroll, federalIncomeTax) : throw new ReferenceDataException(errors);
+    }
+
+    // The parameters of each year that has the file, its errors added to those of the other files.
+    private static Dictionary<int, T> Translate<T>(
+        ReferenceCatalog catalog, Jurisdiction jurisdiction, string subject, Func<ReferenceDocument, T> translate, List<string> errors)
+    {
+        var parameters = new Dictionary<int, T>();
         foreach (var year in catalog.Years)
         {
-            if (catalog.FindDocument(year, Jurisdiction.Federal, PayrollReference.Subject) is not { } document)
+            if (catalog.FindDocument(year, jurisdiction, subject) is not { } document)
                 continue;
 
             try
             {
-                federalPayroll.Add(year, PayrollReference.Federal(document));
+                parameters.Add(year, translate(document));
             }
             catch (ReferenceDataException exception)
             {
@@ -44,6 +69,6 @@ public sealed class TaxationReference
             }
         }
 
-        return errors.Count == 0 ? new TaxationReference(federalPayroll) : throw new ReferenceDataException(errors);
+        return parameters;
     }
 }

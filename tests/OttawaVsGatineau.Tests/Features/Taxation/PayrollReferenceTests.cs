@@ -1,9 +1,9 @@
-using System.Globalization;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
 using OttawaVsGatineau.Tests.Features.Sources;
+using static OttawaVsGatineau.Tests.Features.Taxation.TaxationFiles;
 
 namespace OttawaVsGatineau.Tests.Features.Taxation;
 
@@ -11,40 +11,25 @@ namespace OttawaVsGatineau.Tests.Features.Taxation;
 // of data/README.md, then on the real file.
 public sealed class PayrollReferenceTests
 {
-    private const string File = "data/2026/federal/payroll.json";
-
-    private static readonly Dictionary<string, decimal> Valid = new(StringComparer.Ordinal)
-    {
-        ["cpp.maximumPensionableEarnings"] = 74600m,
-        ["cpp.basicExemption"] = 3500m,
-        ["cpp.baseRate"] = 0.0495m,
-        ["cpp.firstEnhancementRate"] = 0.01m,
-        ["cpp.additionalMaximumPensionableEarnings"] = 85000m,
-        ["cpp.secondEnhancementRate"] = 0.04m,
-        ["ei.maximumInsurableEarnings"] = 68900m,
-        ["ei.employeeRate"] = 0.0163m,
-    };
+    private const string File = PayrollFile;
 
     [Fact]
-    public void Translates_every_value_of_the_cpp_and_of_ei_outside_quebec()
+    public void Translates_every_value_of_the_cpp_with_its_tax_treatment_and_of_ei_outside_quebec()
     {
         var parameters = PayrollReference.Federal(Document(Payroll()));
 
         parameters.ShouldBe(new FederalPayrollParameters(
             2026,
-            new CppParameters(new Money(74600m), new Money(3500m), new Rate(0.0495m), new Rate(0.01m), new Money(85000m), new Rate(0.04m)),
+            new CppParameters(
+                new Money(74600m), new Money(3500m), new Rate(0.0495m), new Rate(0.01m), new Money(85000m), new Rate(0.04m),
+                new CppTaxTreatment(new Rate(0.0495m), new Rate(0.01m), new Rate(1m))),
             new EiParameters(new Money(68900m), new Rate(0.0163m))));
     }
 
+    public static TheoryData<string> PayrollPaths() => [.. PayrollValues.Keys];
+
     [Theory]
-    [InlineData("cpp.maximumPensionableEarnings")]
-    [InlineData("cpp.basicExemption")]
-    [InlineData("cpp.baseRate")]
-    [InlineData("cpp.firstEnhancementRate")]
-    [InlineData("cpp.additionalMaximumPensionableEarnings")]
-    [InlineData("cpp.secondEnhancementRate")]
-    [InlineData("ei.maximumInsurableEarnings")]
-    [InlineData("ei.employeeRate")]
+    [MemberData(nameof(PayrollPaths))]
     public void Fails_on_a_missing_value_naming_its_file_and_its_path(string name)
     {
         var exception = Should.Throw<ReferenceDataException>(() => PayrollReference.Federal(Document(Payroll(without: name))));
@@ -80,6 +65,15 @@ public sealed class PayrollReferenceTests
     }
 
     [Fact]
+    public void Fails_on_a_tax_treatment_that_does_not_share_the_contributions_at_the_base_rate_and_the_rate_of_the_first_enhancement()
+    {
+        var exception = Should.Throw<ReferenceDataException>(() =>
+            PayrollReference.Federal(Document(Payroll(changed: ("cpp.taxTreatment.deductionRate", 0.0595m)))));
+
+        exception.Errors.Single().ShouldStartWith($"{File}: $.cpp: The credit rate and the deduction rate of the tax treatment of the CPP do not add up");
+    }
+
+    [Fact]
     public void Gathers_every_error_of_the_file_at_once()
     {
         var exception = Should.Throw<ReferenceDataException>(() =>
@@ -107,13 +101,14 @@ public sealed class PayrollReferenceTests
 
         parameters.Year.ShouldBe(2026);
         parameters.Cpp.MaximumPensionableEarnings.ShouldBe(new Money(74600m));
+        parameters.Cpp.TaxTreatment.ShouldBe(new CppTaxTreatment(new Rate(0.0495m), new Rate(0.01m), new Rate(1m)));
         parameters.Ei.EmployeeRate.ShouldBe(new Rate(0.0163m));
     }
 
     [Fact]
     public void Gives_the_parameters_of_each_year_that_has_the_file_and_names_the_file_of_a_year_without_it()
     {
-        var reference = TaxationReference.From(ReferenceCatalog.Load(ReferenceFiles.Files(Payroll(), path: File)));
+        var reference = TaxationReference.From(Catalog((File, Payroll())));
 
         reference.FederalPayrollYears.ShouldBe([2026]);
         reference.FederalPayroll(2026).ShouldBe(PayrollReference.Federal(Document(Payroll())));
@@ -123,42 +118,15 @@ public sealed class PayrollReferenceTests
     [Fact]
     public void Gives_no_payroll_parameters_for_a_catalog_without_the_file()
     {
-        TaxationReference.From(ReferenceCatalog.Load(ReferenceFiles.Files())).FederalPayrollYears.ShouldBeEmpty();
+        TaxationReference.From(Catalog((IncomeTaxFile, IncomeTax()))).FederalPayrollYears.ShouldBeEmpty();
     }
 
     [Fact]
     public void Fails_on_the_errors_of_every_payroll_file_of_the_catalog()
     {
-        var catalog = ReferenceCatalog.Load(ReferenceFiles.Files(Payroll(without: "ei.employeeRate"), path: File));
-
-        Should.Throw<ReferenceDataException>(() => TaxationReference.From(catalog))
+        Should.Throw<ReferenceDataException>(() => TaxationReference.From(Catalog((File, Payroll(without: "ei.employeeRate")))))
             .Errors.ShouldBe([$"{File}: $.ei.employeeRate: value missing."]);
     }
 
-    private static ReferenceDocument Document(string payroll) =>
-        ReferenceCatalog.Load(ReferenceFiles.Files(payroll, path: File)).Document(2026, Jurisdiction.Federal, PayrollReference.Subject);
-
-    // The payroll file of the tests, every value cited, one of them left out or changed.
-    private static string Payroll(string? without = null, (string Name, decimal Value)? changed = null)
-    {
-        var values = new Dictionary<string, decimal>(Valid, StringComparer.Ordinal);
-        if (without is not null)
-            values.Remove(without);
-        if (changed is { } change)
-            values[change.Name] = change.Value;
-
-        string Group(string group) => string.Join(", ", values
-            .Where(value => value.Key.StartsWith(group + ".", StringComparison.Ordinal))
-            .Select(value => $"\"{value.Key[(group.Length + 1)..]}\": {ReferenceFiles.Cited(value.Value)}"));
-
-        return $$"""
-            {
-              "year": 2026,
-              "jurisdiction": "federal",
-              "subject": "payroll",
-              "cpp": { {{Group("cpp")}} },
-              "ei": { {{Group("ei")}} }
-            }
-            """;
-    }
+    private static ReferenceDocument Document(string payroll) => TaxationFiles.Document(File, payroll, PayrollReference.Subject);
 }

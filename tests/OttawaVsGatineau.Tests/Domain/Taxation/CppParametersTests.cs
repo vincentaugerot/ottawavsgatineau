@@ -17,20 +17,46 @@ public sealed class CppParametersTests
         cpp.FirstEnhancementRate.ShouldBe(new Rate(0.01m));
         cpp.AdditionalMaximumPensionableEarnings.ShouldBe(Dollars(80000m));
         cpp.SecondEnhancementRate.ShouldBe(new Rate(0.04m));
+        cpp.TaxTreatment.ShouldBe(CppTaxTreatment());
         cpp.ShouldBe(Cpp());
     }
 
     [Fact]
     public void Refuses_a_missing_value()
     {
-        Should.Throw<DomainException>(() => new CppParameters(null!, Dollars(3500m), new Rate(0.05m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m)));
-        Should.Throw<DomainException>(() => new CppParameters(Dollars(70000m), Dollars(3500m), null!, new Rate(0.01m), Dollars(80000m), new Rate(0.04m)));
+        Should.Throw<DomainException>(() => new CppParameters(null!, Dollars(3500m), new Rate(0.05m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), CppTaxTreatment()));
+        Should.Throw<DomainException>(() => new CppParameters(Dollars(70000m), Dollars(3500m), null!, new Rate(0.01m), Dollars(80000m), new Rate(0.04m), CppTaxTreatment()));
+    }
+
+    [Fact]
+    public void Refuses_a_missing_tax_treatment()
+    {
+        Should.Throw<DomainException>(() => new CppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.05m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), null!))
+            .Message.ShouldContain("tax treatment");
+    }
+
+    [Theory]
+    [InlineData(0.05, 0.02)]
+    [InlineData(0.06, 0.01)]
+    [InlineData(0.04, 0.01)]
+    public void Refuses_a_tax_treatment_that_does_not_share_the_base_rate_and_the_rate_of_the_first_enhancement(decimal creditRate, decimal deductionRate)
+    {
+        var treatment = new CppTaxTreatment(new Rate(creditRate), new Rate(deductionRate), new Rate(1m));
+
+        Should.Throw<DomainException>(() => new CppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.05m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), treatment))
+            .Message.ShouldContain("do not add up");
+    }
+
+    [Fact]
+    public void Gives_its_tax_treatment_to_the_contributions_it_computes()
+    {
+        Cpp().ContributionsOn(Dollars(30000m)).TaxTreatment.ShouldBe(CppTaxTreatment());
     }
 
     [Fact]
     public void Refuses_a_negative_basic_exemption()
     {
-        Should.Throw<DomainException>(() => new CppParameters(Dollars(70000m), Dollars(-1m), new Rate(0.05m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m)))
+        Should.Throw<DomainException>(() => new CppParameters(Dollars(70000m), Dollars(-1m), new Rate(0.05m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), CppTaxTreatment()))
             .Message.ShouldContain("negative");
     }
 
@@ -39,14 +65,14 @@ public sealed class CppParametersTests
     [InlineData(2000)]
     public void Refuses_a_maximum_that_is_not_above_the_basic_exemption(decimal maximum)
     {
-        Should.Throw<DomainException>(() => new CppParameters(Dollars(maximum), Dollars(3500m), new Rate(0.05m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m)))
+        Should.Throw<DomainException>(() => new CppParameters(Dollars(maximum), Dollars(3500m), new Rate(0.05m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m), CppTaxTreatment()))
             .Message.ShouldContain("not above its basic exemption");
     }
 
     [Fact]
     public void Refuses_an_additional_maximum_below_the_maximum()
     {
-        Should.Throw<DomainException>(() => new CppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.05m), new Rate(0.01m), Dollars(69999.99m), new Rate(0.04m)))
+        Should.Throw<DomainException>(() => new CppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.05m), new Rate(0.01m), Dollars(69999.99m), new Rate(0.04m), CppTaxTreatment()))
             .Message.ShouldContain("below its maximum");
     }
 
@@ -65,13 +91,14 @@ public sealed class CppParametersTests
         var contributions = Cpp().ContributionsOn(Dollars(earnings));
 
         contributions.ShouldBe(new CppContributions(
-            Dollars(contributory), Dollars(secondContributory), Dollars(@base), Dollars(first), Dollars(second)));
+            Dollars(contributory), Dollars(secondContributory), Dollars(@base), Dollars(first), Dollars(second), CppTaxTreatment()));
     }
 
     [Fact]
     public void Rounds_each_contribution_to_the_cent_its_half_up()
     {
-        var cpp = new CppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.0495m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m));
+        var cpp = new CppParameters(Dollars(70000m), Dollars(3500m), new Rate(0.0495m), new Rate(0.01m), Dollars(80000m), new Rate(0.04m),
+            new CppTaxTreatment(new Rate(0.0495m), new Rate(0.01m), new Rate(1m)));
 
         var contributions = cpp.ContributionsOn(Dollars(3510.10m));
 

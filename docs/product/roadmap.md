@@ -671,7 +671,7 @@ HardSlice à l'épreuve : des value objects de calcul, communs aux modules suiva
 
 ### 1.13 Taxation : impôt fédéral d'un résident de l'Ontario
 
-- [ ] À faire.
+- [x] Fait le 2026-11-24.
 
 Contexte : l'impôt fédéral des cinq cas d'Ottawa, sur les cotisations de 1.12.
 
@@ -685,6 +685,31 @@ Travail :
 Critères d'acceptation : les lignes fédérales des cinq cas exactes au cent ; aucune valeur attendue changée ; le check réussit.
 
 HardSlice à l'épreuve : un service de domaine qui compose plusieurs value objects ; noter si les règles ou les skills poussent vers une autre forme.
+
+#### Résultat
+
+- **Six value objects** générés un par un par `hardslice-value-object --module Taxation`, puis réécrits, dans `src/OttawaVsGatineau.Domain/Taxation/` :
+  - `TaxBracket(upTo, rate)` : le plafond facultatif (aucun pour la dernière tranche, « illimité »), positif, et le taux.
+  - `BracketSchedule(brackets)` : les tranches dans l'ordre, une au moins, des plafonds strictement croissants, seule la dernière sans plafond (et elle n'en a jamais). `TaxOn(revenuImposable)` calcule comme la colonne de la partie A de la T1 et de l'ON428 : l'impôt exact des tranches inférieures arrondi au cent une seule fois (la constante de la colonne), plus l'excédent sur le plancher au taux de la tranche, arrondi au cent ; un revenu égal à un plafond est dans cette tranche. Il sert tel quel à l'ON428 (1.14) et à la grille 401 du Québec (1.16).
+  - `BasicPersonalAmount(maximum, minimum, reductionStartsAbove, reductionEndsAt)` : `For(revenuNet)` rend le maximum jusqu'au premier seuil, le minimum à partir du second, et entre les deux le maximum moins la part de l'écart, la division jamais arrondie, le résultat arrondi au cent (T4127, page 9) ; `IsReducedFor(revenuNet)` dit si la feuille de travail fédérale le calcule.
+  - `CppTaxTreatment(creditRate, deductionRate, secondEnhancementDeductedShare)` (`$.cpp.taxTreatment` de `payroll.json`) : `BaseAmountOf(cotisations)`, le taux du crédit des gains cotisables (ligne 30800), et `EnhancedDeductionOf(cotisations)`, le taux de la déduction des mêmes gains plus la part déduite du second supplément (ligne 22215).
+  - `FederalIncomeTaxParameters(year, brackets, nonRefundableCreditRate, basicPersonalAmount, canadaEmploymentAmount)` et sa méthode `TaxOn(revenuDEmploi, cotisations)`, le calcul qui compose les autres (voir la friction ci-dessous) ; `FederalIncomeTax`, le résultat : les montants de la T1, `NetIncome`, `TaxableIncome`, `CreditAmounts`, `BasicTax` (jamais négatif) et `NetTax` calculés, et sa `Trace` des treize lignes `federal.*` dans l'ordre des cas, le montant personnel de base sur `t1-federal-worksheet` quand il se réduit, sur `t1` sinon.
+- **Changements de 1.12** : `CppParameters` prend son `CppTaxTreatment` (septième paramètre) et refuse un traitement dont le taux du crédit plus celui de la déduction ne font pas le taux de base plus celui du premier supplément ; `CppContributions` le porte, avec `BaseAmount` et `EnhancedDeduction`, ce qui donne à `TaxOn` tout ce qu'il lui faut dans `PayrollContributions.Cpp`, comme le Résultat de 1.12 le demandait.
+- **Calcul** : celui des feuilles de 1.9 : revenu net = revenu d'emploi moins la déduction 22215, revenu imposable = revenu net ; impôt par la colonne de la tranche ; montant personnel de base sur le revenu net ; montant canadien pour emploi, le moins élevé du maximum et du revenu d'emploi ; total des montants (33500) au taux des crédits, arrondi au cent ; impôt de base (42900) et impôt net (42000), l'impôt moins les crédits, jamais négatif.
+- **Contrat public** (`src/OttawaVsGatineau/Features/Taxation/`) : `IncomeTaxReference.Federal(document)` traduit `data/<année>/federal/income-tax.json` (les tranches de `$.brackets`, autant qu'en compte la liste, `$.nonRefundableCreditRate`, les quatre valeurs de `$.basicPersonalAmount`, `$.canadaEmploymentAmount`) ; `PayrollReference` lit en plus les trois chemins de `$.cpp.taxTreatment`. La classe `Reader` privée de `PayrollReference` devient `ReferenceReader`, `internal`, commune aux deux traductions (avec `OptionalMoney` pour le plafond absent de la dernière tranche, `Count` pour une liste, `list missing.` si elle manque). Une règle des tranches est rapportée à `$.brackets`, une du montant de base à `$.basicPersonalAmount`. `TaxationReference` ajoute `FederalIncomeTaxYears` et `FederalIncomeTax(année)` et rassemble les erreurs de tous les fichiers des deux sujets. `$.quebecAbatementRate` n'est pas encore lu (1.16).
+- **Tests** : 107 tests unitaires de plus (568 en tout).
+  - `OttawaFederalIncomeTaxCasesTests` (`tests/OttawaVsGatineau.Tests/Features/Taxation/`), écrit avant le code : pour chacun des cinq cas d'Ottawa, sur les vraies données embarquées et les cotisations du cas, la trace a exactement les lignes `federal.*` du fichier de cas, dans son ordre, avec chaque montant, formulaire et ligne de formulaire au cent ; chaque libellé est celui du README des cas. Les cinq cas sont exacts au cent du premier coup.
+  - La lecture des cas et des libellés passe dans `ReferenceCase.cs`, commun à `OttawaPayrollCasesTests` et aux tests des calculs suivants (`ReferenceCase.Read(id, "ontario.", "total.")`, puis `ShouldMatch(trace)`). Les fichiers de test de `payroll.json` et `income-tax.json` passent dans `TaxationFiles.cs` (une valeur retirée ou changée par son chemin, `brackets[1].upTo` compris).
+  - `IncomeTaxReferenceTests` (21) et `PayrollReferenceTests` (22, dont les trois valeurs du traitement fiscal et sa règle) ; les tests de chaque value object, avec des paramètres d'exemple en nombres ronds (`TaxationSamples`) : chaque refus, l'arrondi unique de la constante d'une colonne (1,42 $ et non 1,43 $), la division non arrondie du montant de base (15 031,43 $ et non 15 023,76 $), un impôt jamais négatif.
+- **Valeurs attendues** : `git diff` sur `data/reference-cases/` vide.
+- `bash scripts/check.sh` : code 0 (568 unitaires, 91 d'architecture, 24 d'intégration), aucun marqueur `TODO(hardslice):`.
+- Une entrée ajoutée au journal des frictions : un service de domaine qui compose plusieurs value objects n'a aucune forme dans HardSlice ; les règles et le skill `add-aggregate` poussent le calcul dans une méthode d'un value object, ici `FederalIncomeTaxParameters.TaxOn`, et les instructions imprimées par `hardslice-value-object` supposent une requête (« answered with 400 ») pour des valeurs construites depuis les données au démarrage.
+
+#### Ce qui change les tâches suivantes
+
+- Tâche 1.14 : `BracketSchedule` et `TaxBracket` servent tels quels aux tranches de l'ON428. L'impôt de l'Ontario part de `FederalIncomeTax` (`NetIncome` et `TaxableIncome` pour l'ON428 et l'ON428-A, `CppBaseAmount` et `EiPremiumAmount` pour les lignes 58240 et 58300) et suit la même forme : des paramètres (`OntarioIncomeTaxParameters`, traduits par une méthode `Ontario` de `IncomeTaxReference` ou une classe sœur, avec `ReferenceReader`), une méthode `TaxOn(...)` qui rend un résultat avec sa `Trace`, testé par `ReferenceCase.Read(id, "ontario.", "total.").ShouldMatch(...)`. Le total `total.taxes-and-contributions` enchaîne `PayrollContributions.Trace`, `FederalIncomeTax.Trace` et celle de l'Ontario par `Then`, plus les lignes `total.*`. Le crédit d'impôt compensatoire fédéral (ligne 34990) n'est pas calculé : nul pour les cinq cas (feuilles de 1.9).
+- Tâche 1.16 : `$.quebecAbatementRate` reste à traduire, et la ligne `federal.tax-on-taxable-income` d'un résident du Québec suit la ligne 77 de la T1 5005-R : `FederalIncomeTax.Trace` écrit la ligne 76 de la 5006-R ; un résident du Québec demande sa propre trace (ou un formulaire en paramètre). Le RRQ demande son traitement fiscal (lignes `federal.qpp-*`), sur le modèle de `CppTaxTreatment`.
+- Tâche 1.17 : `HouseholdBudget` compose `FederalPayrollParameters.ContributionsOn`, puis `FederalIncomeTaxParameters.TaxOn` sur ces cotisations, depuis `TaxationReference.FederalPayroll(année)` et `FederalIncomeTax(année)`.
 
 ### 1.14 Taxation : impôt de l'Ontario
 
