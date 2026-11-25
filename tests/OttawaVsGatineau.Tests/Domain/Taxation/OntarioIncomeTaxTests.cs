@@ -7,10 +7,11 @@ namespace OttawaVsGatineau.Tests.Domain.Taxation;
 public sealed class OntarioIncomeTaxTests
 {
     // The amounts of an income of 30 000 $ in 2026, where the low-income tax credit exceeds the tax it reduces.
-    private static OntarioIncomeTax Sample(decimal taxReduction = 0m, decimal healthPremium = 300m) => new(
+    private static OntarioIncomeTax Sample(decimal taxReduction = 0m, decimal healthPremium = 300m, PensionPlan plan = PensionPlan.Cpp) => new(
+        plan: plan,
         taxOnTaxableIncome: Dollars(1501.62m),
         basicPersonalAmount: Dollars(12989m),
-        cppBaseAmount: Dollars(1311.75m),
+        pensionBaseAmount: Dollars(1311.75m),
         eiPremiumAmount: Dollars(489m),
         nonRefundableCredits: Dollars(746.88m),
         surtax: Money.Zero,
@@ -27,7 +28,8 @@ public sealed class OntarioIncomeTaxTests
 
         tax.TaxOnTaxableIncome.ShouldBe(Dollars(1501.62m));
         tax.BasicPersonalAmount.ShouldBe(Dollars(12989m));
-        tax.CppBaseAmount.ShouldBe(Dollars(1311.75m));
+        tax.Plan.ShouldBe(PensionPlan.Cpp);
+        tax.PensionBaseAmount.ShouldBe(Dollars(1311.75m));
         tax.EiPremiumAmount.ShouldBe(Dollars(489m));
         tax.NonRefundableCredits.ShouldBe(Dollars(746.88m));
         tax.Surtax.ShouldBe(Money.Zero);
@@ -38,6 +40,7 @@ public sealed class OntarioIncomeTaxTests
         tax.HealthPremium.ShouldBe(Dollars(300m));
         tax.ShouldBe(Sample());
         tax.ShouldNotBe(Sample(healthPremium: 0m));
+        tax.ShouldNotBe(Sample(plan: PensionPlan.Qpp));
     }
 
     [Fact]
@@ -68,7 +71,7 @@ public sealed class OntarioIncomeTaxTests
     [Fact]
     public void Never_gives_a_negative_basic_tax_nor_a_negative_credit()
     {
-        var tax = new OntarioIncomeTax(Dollars(100m), Dollars(12989m), Money.Zero, Money.Zero, Dollars(655.94m), Money.Zero, Money.Zero,
+        var tax = new OntarioIncomeTax(PensionPlan.Cpp, Dollars(100m), Dollars(12989m), Money.Zero, Money.Zero, Dollars(655.94m), Money.Zero, Money.Zero,
             Dollars(100m), Dollars(40000m), Dollars(375m), Money.Zero);
 
         tax.BasicTax.ShouldBe(Money.Zero);
@@ -80,10 +83,25 @@ public sealed class OntarioIncomeTaxTests
     [Fact]
     public void Refuses_a_missing_or_negative_amount()
     {
-        Should.Throw<DomainException>(() => new OntarioIncomeTax(Dollars(-1m), Dollars(12989m), Money.Zero, Money.Zero, Money.Zero, Money.Zero,
+        Should.Throw<DomainException>(() => new OntarioIncomeTax(PensionPlan.Cpp, Dollars(-1m), Dollars(12989m), Money.Zero, Money.Zero, Money.Zero, Money.Zero,
             Money.Zero, Money.Zero, Money.Zero, Money.Zero, Money.Zero)).Message.ShouldContain("tax on the taxable income");
-        Should.Throw<DomainException>(() => new OntarioIncomeTax(Dollars(100m), Dollars(12989m), Money.Zero, Money.Zero, Money.Zero, Money.Zero,
+        Should.Throw<DomainException>(() => new OntarioIncomeTax(PensionPlan.Cpp, Dollars(100m), Dollars(12989m), Money.Zero, Money.Zero, Money.Zero, Money.Zero,
             Money.Zero, Money.Zero, Money.Zero, Money.Zero, null!)).Message.ShouldContain("health premium");
+    }
+
+    [Fact]
+    public void Refuses_a_pension_plan_that_is_not_one()
+    {
+        Should.Throw<DomainException>(() => Sample(plan: (PensionPlan)3)).Message.ShouldContain("not a plan");
+    }
+
+    [Fact]
+    public void Traces_the_base_contributions_to_the_qpp_under_their_own_line()
+    {
+        var step = Sample(plan: PensionPlan.Qpp).Trace.Steps[2];
+
+        (step.LineId, step.Label, step.Form, step.FormLine, step.Amount)
+            .ShouldBe(("ontario.qpp-base-amount", "Cotisations de base au RRQ", "on428", "58240 (ligne 19)", Dollars(1311.75m)));
     }
 
     [Fact]

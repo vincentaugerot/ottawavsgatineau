@@ -6,7 +6,8 @@ namespace OttawaVsGatineau.Features.Comparison;
 
 // The household budget of every year that a comparison covers, built once, when the application starts (AddComparisonModule,
 // AddSingletonBuiltAtStart), from the parameters of Taxation and the edition of the reference catalog. A year is covered when every
-// file the lines need exists: today, the five files of the taxes and contributions (TaxationReference.TaxesAndContributionsYears).
+// file the lines need exists: today, the seven files of the taxes and contributions, the payroll and the income tax of each side and the
+// settlement files of the commuter and of the reverse case (TaxationReference.TaxesAndContributionsYears).
 public sealed class ComparisonReference
 {
     private readonly IReadOnlyDictionary<int, HouseholdBudget> _budgets;
@@ -36,6 +37,10 @@ public sealed class ComparisonReference
                 taxation.QuebecPayroll(year),
                 taxation.QuebecIncomeTax(year),
                 taxation.QuebecResidentValues(year),
+                taxation.QuebecCommuterPayroll(year),
+                taxation.QuebecCommuterValues(year),
+                taxation.OntarioCommuterPayroll(year),
+                taxation.OntarioCommuterValues(year),
                 edition)));
     }
 }

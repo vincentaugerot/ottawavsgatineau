@@ -17,5 +17,13 @@ public sealed record PayrollContributions
     // What the employer withholds for the CPP and EI over the year.
     public Money Total => Cpp.Total + Ei.Premium;
 
+    // The amounts that the T1 of a resident outside Quebec takes from them (schedule 8): lines 22215, 30800 and 31200.
+    public FederalContributionAmounts FederalAmounts => new(
+        PensionPlan.Cpp,
+        FederalContributionAmounts.EnhancedDeductionStep(PensionPlan.Cpp, FederalIncomeTax.Form, "22215", Cpp.EnhancedDeduction),
+        FederalContributionAmounts.BaseAmountStep(PensionPlan.Cpp, FederalIncomeTax.Form, "30800", Cpp.BaseAmount),
+        FederalContributionAmounts.EiPremiumStep(FederalIncomeTax.Form, "31200", Ei.Premium),
+        null);
+
     public ComputationTrace Trace => Cpp.Trace.Then(Ei.Trace);
 }

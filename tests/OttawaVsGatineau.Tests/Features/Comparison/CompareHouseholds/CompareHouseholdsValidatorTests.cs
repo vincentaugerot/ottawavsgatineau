@@ -59,4 +59,28 @@ public sealed class CompareHouseholdsValidatorTests
             .ShouldHaveValidationErrorFor(query => query.Income)
             .WithErrorMessage("'income' must be in dollars and cents, with two decimals at most.");
     }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("ottawa")]
+    [InlineData("gatineau")]
+    public void Accepts_no_workplace_or_the_city_of_the_employer(string? workplace)
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, workplace)).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Theory]
+    [InlineData("remote")]
+    [InlineData("Ottawa")]
+    [InlineData("GATINEAU")]
+    [InlineData("")]
+    [InlineData(" ")]
+    [InlineData("montreal")]
+    public void Refuses_a_workplace_other_than_the_city_of_the_employer_and_names_both(string workplace)
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, workplace));
+
+        result.ShouldHaveValidationErrorFor(query => query.Workplace).WithErrorMessage("'workplace' must be the city of the employer: ottawa or gatineau.");
+        result.Errors.Count.ShouldBe(1);
+    }
 }

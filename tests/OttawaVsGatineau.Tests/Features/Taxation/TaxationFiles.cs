@@ -18,6 +18,10 @@ internal static class TaxationFiles
 
     public const string QuebecIncomeTaxFile = "data/2026/quebec/income-tax.json";
 
+    public const string FederalSettlementFile = "data/2026/federal/settlement.json";
+
+    public const string QuebecSettlementFile = "data/2026/quebec/settlement.json";
+
     public static readonly IReadOnlyDictionary<string, decimal> PayrollValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
     {
         ["cpp.maximumPensionableEarnings"] = 74600m,
@@ -32,6 +36,8 @@ internal static class TaxationFiles
         ["ei.maximumInsurableEarnings"] = 68900m,
         ["ei.employeeRate"] = 0.0163m,
         ["ei.quebecEmployeeRate"] = 0.013m,
+        ["cpp.quebecTaxTreatment.deductionRate"] = 0.01m,
+        ["cpp.quebecTaxTreatment.secondEnhancementDeductedShare"] = 1m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> QuebecPayrollValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -114,6 +120,42 @@ internal static class TaxationFiles
         ["livingAloneAmount.reductionThreshold"] = 42955m,
         ["livingAloneAmount.reductionRate"] = 0.1875m,
     };
+
+    // The values of the settlement files that the commuter and the reverse case read (task 2.4), and one of those that task 2.5 will
+    // read, which no translation reads yet.
+    public static readonly IReadOnlyDictionary<string, decimal> FederalSettlementValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["eiOverpayment.minimumInsurableEarnings"] = 2000m,
+        ["instalments.quebecResidentThreshold"] = 1800m,
+    };
+
+    public static readonly IReadOnlyDictionary<string, decimal> QuebecSettlementValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["qpipOutsideQuebec.minimumWorkIncome"] = 2000m,
+        ["instalments.threshold"] = 1800m,
+    };
+
+    public static string FederalSettlement(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("settlement", Values(FederalSettlementValues, without, changed));
+
+    public static string QuebecSettlement(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("settlement", Values(QuebecSettlementValues, without, changed), "quebec");
+
+    // The seven files of the taxes and contributions, each valid, one of them replaced when given.
+    public static ReferenceCatalog AllFiles(params (string Path, string Content)[] replaced)
+    {
+        (string Path, string Content)[] valid =
+        [
+            (PayrollFile, Payroll()),
+            (QuebecPayrollFile, QuebecPayroll()),
+            (IncomeTaxFile, IncomeTax()),
+            (OntarioIncomeTaxFile, OntarioIncomeTax()),
+            (QuebecIncomeTaxFile, QuebecIncomeTax()),
+            (FederalSettlementFile, FederalSettlement()),
+            (QuebecSettlementFile, QuebecSettlement()),
+        ];
+        return Catalog([.. valid.Select(file => replaced.FirstOrDefault(other => other.Path == file.Path) is { Path: not null } other ? other : file)]);
+    }
 
     public static string Payroll(string? without = null, (string Path, decimal Value)? changed = null) =>
         File("payroll", Values(PayrollValues, without, changed));

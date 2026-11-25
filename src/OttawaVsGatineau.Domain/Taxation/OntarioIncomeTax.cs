@@ -2,12 +2,14 @@ namespace OttawaVsGatineau.Domain.Taxation;
 
 // The Ontario income tax of a resident of Ontario for one year, from OntarioIncomeTaxParameters.TaxOn: each amount of the ON428 and of
 // its schedule ON428-A it goes through, and their trace under the line identifiers of the reference cases
-// (data/reference-cases/README.md).
+// (data/reference-cases/README.md). The base contributions of line 58240 are those of the plan of the employee, the CPP or, for an
+// employer in Quebec, the QPP (task 2.4), each under its own line identifier.
 public sealed record OntarioIncomeTax
 {
     public const string TaxOnTaxableIncomeLine = "ontario.tax-on-taxable-income";
     public const string BasicPersonalAmountLine = "ontario.basic-personal-amount";
     public const string CppBaseAmountLine = "ontario.cpp-base-amount";
+    public const string QppBaseAmountLine = "ontario.qpp-base-amount";
     public const string EiPremiumAmountLine = "ontario.ei-premium-amount";
     public const string CreditAmountsLine = "ontario.credit-amounts";
     public const string NonRefundableCreditsLine = "ontario.non-refundable-credits";
@@ -29,9 +31,10 @@ public sealed record OntarioIncomeTax
     public const string LowIncomeTaxCreditForm = "on428-a";
 
     public OntarioIncomeTax(
+        PensionPlan plan,
         Money taxOnTaxableIncome,
         Money basicPersonalAmount,
-        Money cppBaseAmount,
+        Money pensionBaseAmount,
         Money eiPremiumAmount,
         Money nonRefundableCredits,
         Money surtax,
@@ -45,7 +48,7 @@ public sealed record OntarioIncomeTax
         {
             ("tax on the taxable income", taxOnTaxableIncome),
             ("basic personal amount", basicPersonalAmount),
-            ("base CPP contributions", cppBaseAmount),
+            ("base contributions to the pension plan", pensionBaseAmount),
             ("EI premium", eiPremiumAmount),
             ("non-refundable credits", nonRefundableCredits),
             ("surtax", surtax),
@@ -60,9 +63,13 @@ public sealed record OntarioIncomeTax
                 throw new DomainException($"The {name} of the Ontario income tax, {amount}, is missing or negative.");
         }
 
+        if (!Enum.IsDefined(plan))
+            throw new DomainException($"The pension plan {plan} of the Ontario income tax is not a plan.");
+
+        Plan = plan;
         TaxOnTaxableIncome = taxOnTaxableIncome;
         BasicPersonalAmount = basicPersonalAmount;
-        CppBaseAmount = cppBaseAmount;
+        PensionBaseAmount = pensionBaseAmount;
         EiPremiumAmount = eiPremiumAmount;
         NonRefundableCredits = nonRefundableCredits;
         Surtax = surtax;
@@ -77,20 +84,23 @@ public sealed record OntarioIncomeTax
         HealthPremium = healthPremium;
     }
 
+    // The plan of the base contributions of line 58240.
+    public PensionPlan Plan { get; }
+
     // Part A, line 8, then line 51.
     public Money TaxOnTaxableIncome { get; }
 
     // Line 58040.
     public Money BasicPersonalAmount { get; }
 
-    // Line 58240: line 30800 of the T1.
-    public Money CppBaseAmount { get; }
+    // Line 58240: line 30800 of the T1, the base contributions to the CPP or to the QPP.
+    public Money PensionBaseAmount { get; }
 
     // Line 58300: line 31200 of the T1.
     public Money EiPremiumAmount { get; }
 
     // Line 58800.
-    public Money CreditAmounts => BasicPersonalAmount + CppBaseAmount + EiPremiumAmount;
+    public Money CreditAmounts => BasicPersonalAmount + PensionBaseAmount + EiPremiumAmount;
 
     // Line 58840, then 61500, without any donation.
     public Money NonRefundableCredits { get; }
@@ -134,11 +144,21 @@ public sealed record OntarioIncomeTax
     // Part C, line 90, then line 42800 of the T1.
     public Money Tax => TaxAfterLowIncomeTaxCredit + HealthPremium;
 
+    // Whether this tax was computed on that federal income tax: the same plan, credits of the contributions and net income.
+    public bool WasComputedOn(FederalIncomeTax federal) =>
+        federal is not null
+        && Plan == federal.Contributions.Plan
+        && PensionBaseAmount == federal.PensionBaseAmount
+        && EiPremiumAmount == federal.EiPremiumAmount
+        && AdjustedNetIncome == federal.NetIncome;
+
     public ComputationTrace Trace => new(
     [
         new(TaxOnTaxableIncomeLine, "Impôt de l'Ontario sur le revenu imposable", Form, "partie A, ligne 8 (puis 51)", TaxOnTaxableIncome),
         new(BasicPersonalAmountLine, "Montant personnel de base de l'Ontario", Form, "58040 (ligne 9)", BasicPersonalAmount),
-        new(CppBaseAmountLine, "Cotisations de base au RPC", Form, "58240 (ligne 19)", CppBaseAmount),
+        Plan == PensionPlan.Cpp
+            ? new(CppBaseAmountLine, "Cotisations de base au RPC", Form, "58240 (ligne 19)", PensionBaseAmount)
+            : new(QppBaseAmountLine, "Cotisations de base au RRQ", Form, "58240 (ligne 19)", PensionBaseAmount),
         new(EiPremiumAmountLine, "Cotisations à l'assurance-emploi", Form, "58300 (ligne 21)", EiPremiumAmount),
         new(CreditAmountsLine, "Total des montants des crédits non remboursables de l'Ontario", Form, "58800 (ligne 44)", CreditAmounts),
         new(NonRefundableCreditsLine, "Crédits d'impôt non remboursables de l'Ontario", Form, "58840 (ligne 46), puis 61500 (ligne 50)", NonRefundableCredits),

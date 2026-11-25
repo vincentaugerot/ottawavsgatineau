@@ -114,21 +114,44 @@ public sealed class OntarioIncomeTaxParametersTests
     }
 
     [Fact]
-    public void Refuses_a_missing_federal_income_tax()
+    public void Refuses_a_missing_federal_income_tax_and_that_of_a_resident_of_quebec()
     {
         Should.Throw<DomainException>(() => OntarioIncomeTax().TaxOn(null!));
+        var quebecResident = new FederalIncomeTax(
+            Province.Quebec, Dollars(1000m), QppAmounts(0m, 0m, 0m, 0m), Money.Zero, Dollars(15000m), false, Dollars(1000m), Money.Zero);
+        Should.Throw<DomainException>(() => OntarioIncomeTax().TaxOn(quebecResident)).Message.ShouldContain("resident of Ontario");
+    }
+
+    [Fact]
+    public void Credits_the_base_contributions_to_the_qpp_of_the_reverse_case_like_those_to_the_cpp()
+    {
+        var federal = new FederalIncomeTax(
+            Province.Ontario,
+            Dollars(75000m),
+            OntarioCommuterPayroll().ContributionsOn(Dollars(75000m)).FederalAmounts,
+            Money.Zero,
+            Dollars(15000m),
+            false,
+            Dollars(1500m),
+            Money.Zero);
+        var tax = OntarioIncomeTax().TaxOn(federal);
+
+        tax.Plan.ShouldBe(PensionPlan.Qpp);
+        tax.PensionBaseAmount.ShouldBe(Dollars(3524.50m));
+        tax.EiPremiumAmount.ShouldBe(Dollars(1040m));
+        tax.CreditAmounts.ShouldBe(Dollars(12000m + 3524.50m + 1040m));
+        tax.Trace.Steps.ShouldContain(step => step.LineId == "ontario.qpp-base-amount");
     }
 
     // A federal income tax whose only amounts that the Ontario tax reads are these: the employment income, the deduction that gives
     // the net and taxable income, the base CPP contributions and the EI premium.
     private static FederalIncomeTax Federal(decimal employmentIncome, decimal cppEnhancedDeduction, decimal cppBaseAmount, decimal eiPremium) => new(
+        Province.Ontario,
         Dollars(employmentIncome),
-        Dollars(cppEnhancedDeduction),
+        CppAmounts(cppEnhancedDeduction, cppBaseAmount, eiPremium),
         Money.Zero,
         Dollars(15000m),
         false,
-        Dollars(cppBaseAmount),
-        Dollars(eiPremium),
         Money.Min(Dollars(1500m), Dollars(employmentIncome)),
         Money.Zero);
 }

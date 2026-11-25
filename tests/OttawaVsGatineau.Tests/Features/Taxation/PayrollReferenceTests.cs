@@ -26,8 +26,10 @@ public sealed class PayrollReferenceTests
             new EiParameters(new Money(68900m), new Rate(0.0163m))));
     }
 
-    // The paths that the parameters outside Quebec read: the rate in Quebec is read by those in Quebec.
-    public static TheoryData<string> PayrollPaths() => [.. PayrollValues.Keys.Where(path => path != "ei.quebecEmployeeRate")];
+    // The paths that the parameters outside Quebec read: the rate in Quebec is read by those in Quebec, the Quebec tax treatment of the
+    // CPP by those of the commuter of Gatineau.
+    public static TheoryData<string> PayrollPaths() =>
+        [.. PayrollValues.Keys.Where(path => path != "ei.quebecEmployeeRate" && !path.StartsWith("cpp.quebecTaxTreatment.", StringComparison.Ordinal))];
 
     [Theory]
     [MemberData(nameof(PayrollPaths))]
@@ -279,7 +281,145 @@ public sealed class PayrollReferenceTests
             ]);
     }
 
+    [Fact]
+    public void Translates_the_payroll_of_the_commuter_of_gatineau_from_both_payroll_files_and_both_settlement_files()
+    {
+        var parameters = PayrollReference.QuebecCommuter(Document(Payroll()), QuebecDocument(QuebecPayroll()), FederalSettlementDocument(), QuebecSettlementDocument());
+
+        parameters.ShouldBe(new QuebecCommuterPayrollParameters(
+            2026,
+            PayrollReference.Federal(Document(Payroll())).Cpp,
+            new EiParameters(new Money(68900m), new Rate(0.0163m)),
+            new EiParameters(new Money(68900m), new Rate(0.013m)),
+            new QpipParameters(new Money(103000m), new Rate(0.0043m), new Rate(1m)),
+            new QppQuebecTaxTreatment(new Rate(0.01m), new Rate(1m)),
+            new Money(2000m),
+            new Money(2000m)));
+    }
+
+    [Fact]
+    public void Translates_the_payroll_of_the_reverse_case_from_both_payroll_files_and_the_federal_settlement_file()
+    {
+        var parameters = PayrollReference.OntarioCommuter(QuebecDocument(QuebecPayroll()), Document(Payroll()), FederalSettlementDocument());
+
+        parameters.ShouldBe(new OntarioCommuterPayrollParameters(
+            2026,
+            PayrollReference.Quebec(QuebecDocument(QuebecPayroll()), Document(Payroll())).Qpp,
+            new EiParameters(new Money(68900m), new Rate(0.013m)),
+            new QpipParameters(new Money(103000m), new Rate(0.0043m), new Rate(1m)),
+            new EiParameters(new Money(68900m), new Rate(0.0163m)),
+            new Money(2000m)));
+    }
+
+    [Theory]
+    [InlineData("cpp.quebecTaxTreatment.deductionRate", PayrollFile)]
+    [InlineData("cpp.quebecTaxTreatment.secondEnhancementDeductedShare", PayrollFile)]
+    [InlineData("ei.quebecEmployeeRate", PayrollFile)]
+    [InlineData("eiOverpayment.minimumInsurableEarnings", FederalSettlementFile)]
+    [InlineData("qpipOutsideQuebec.minimumWorkIncome", QuebecSettlementFile)]
+    [InlineData("qpip.employeeRate", QuebecPayrollFile)]
+    public void Fails_on_a_missing_value_of_the_payroll_of_the_commuter_naming_its_file_and_its_path(string name, string file)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => PayrollReference.QuebecCommuter(
+            Document(file == PayrollFile ? Payroll(without: name) : Payroll()),
+            QuebecDocument(file == QuebecPayrollFile ? QuebecPayroll(without: name) : QuebecPayroll()),
+            FederalSettlementDocument(file == FederalSettlementFile ? name : null),
+            QuebecSettlementDocument(file == QuebecSettlementFile ? name : null)));
+
+        exception.Errors.ShouldBe([$"{file}: $.{name}: value missing."]);
+    }
+
+    [Theory]
+    [InlineData("qpp.baseRate", QuebecPayrollFile)]
+    [InlineData("ei.employeeRate", PayrollFile)]
+    [InlineData("ei.quebecEmployeeRate", PayrollFile)]
+    [InlineData("eiOverpayment.minimumInsurableEarnings", FederalSettlementFile)]
+    public void Fails_on_a_missing_value_of_the_payroll_of_the_reverse_case_naming_its_file_and_its_path(string name, string file)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => PayrollReference.OntarioCommuter(
+            QuebecDocument(file == QuebecPayrollFile ? QuebecPayroll(without: name) : QuebecPayroll()),
+            Document(file == PayrollFile ? Payroll(without: name) : Payroll()),
+            FederalSettlementDocument(file == FederalSettlementFile ? name : null)));
+
+        exception.Errors.ShouldBe([$"{file}: $.{name}: value missing."]);
+    }
+
+    [Fact]
+    public void Reads_nothing_of_the_qpp_for_the_commuter_nor_of_the_cpp_for_the_reverse_case()
+    {
+        PayrollReference.QuebecCommuter(Document(Payroll()), QuebecDocument(QuebecPayroll(without: "qpp.baseRate")), FederalSettlementDocument(), QuebecSettlementDocument())
+            .Cpp.BaseRate.ShouldBe(new Rate(0.0495m));
+        PayrollReference.OntarioCommuter(QuebecDocument(QuebecPayroll()), Document(Payroll(without: "cpp.baseRate")), FederalSettlementDocument())
+            .Qpp.BaseRate.ShouldBe(new Rate(0.053m));
+    }
+
+    [Fact]
+    public void Gathers_every_error_of_the_four_files_of_the_commuter_at_once()
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => PayrollReference.QuebecCommuter(
+            Document(Payroll(changed: ("cpp.quebecTaxTreatment.deductionRate", 1.5m))),
+            QuebecDocument(QuebecPayroll(without: "qpip.maximumInsurableEarnings")),
+            FederalSettlementDocument("eiOverpayment.minimumInsurableEarnings"),
+            Settlement(QuebecSettlementFile, QuebecSettlement(changed: ("qpipOutsideQuebec.minimumWorkIncome", 2000.001m)), Jurisdiction.Quebec)));
+
+        exception.Errors.Count.ShouldBe(4);
+        exception.Errors[0].ShouldStartWith($"{File}: $.cpp.quebecTaxTreatment.deductionRate: The rate 1.5");
+        exception.Errors[1].ShouldBe($"{QuebecPayrollFile}: $.qpip.maximumInsurableEarnings: value missing.");
+        exception.Errors[2].ShouldBe($"{FederalSettlementFile}: $.eiOverpayment.minimumInsurableEarnings: value missing.");
+        exception.Errors[3].ShouldStartWith($"{QuebecSettlementFile}: $.qpipOutsideQuebec.minimumWorkIncome: The amount 2000.001 $ has more than two decimals");
+    }
+
+    [Fact]
+    public void Refuses_documents_of_the_commuters_that_are_not_their_files_of_the_same_year()
+    {
+        var federal2027 = TaxationFiles.Catalog(("data/2027/federal/payroll.json", Payroll().Replace("\"year\": 2026", "\"year\": 2027", StringComparison.Ordinal)))
+            .Document(2027, Jurisdiction.Federal, PayrollReference.Subject);
+
+        Should.Throw<ArgumentException>(() => PayrollReference.QuebecCommuter(Document(Payroll()), QuebecDocument(QuebecPayroll()), QuebecSettlementDocument(), QuebecSettlementDocument()))
+            .Message.ShouldContain("not the federal settlement file");
+        Should.Throw<ArgumentException>(() => PayrollReference.QuebecCommuter(federal2027, QuebecDocument(QuebecPayroll()), FederalSettlementDocument(), QuebecSettlementDocument()))
+            .Message.ShouldContain("not of the year of");
+        Should.Throw<ArgumentException>(() => PayrollReference.OntarioCommuter(Document(Payroll()), Document(Payroll()), FederalSettlementDocument()))
+            .Message.ShouldContain("not the Quebec payroll file");
+    }
+
+    [Fact]
+    public void Translates_the_payroll_of_the_commuters_of_the_real_files_of_2026_when_the_application_starts()
+    {
+        var reference = TaxationReference.From(ReferenceCatalog.LoadEmbedded());
+
+        reference.QuebecCommuterPayrollYears.ShouldBe([2026]);
+        reference.OntarioCommuterPayrollYears.ShouldBe([2026]);
+        reference.QuebecCommuterPayroll(2026).CppQuebecTaxTreatment.ShouldBe(new QppQuebecTaxTreatment(new Rate(0.01m), new Rate(1m)));
+        reference.QuebecCommuterPayroll(2026).QpipMinimumWorkIncome.ShouldBe(new Money(2000m));
+        reference.OntarioCommuterPayroll(2026).MinimumInsurableEarnings.ShouldBe(new Money(2000m));
+    }
+
+    [Fact]
+    public void Fails_on_a_settlement_file_without_the_payroll_files_of_its_year()
+    {
+        Should.Throw<ReferenceDataException>(() => TaxationReference.From(Catalog((FederalSettlementFile, FederalSettlement()))))
+            .Errors.ShouldBe(
+            [
+                $"{FederalSettlementFile}: the payroll parameters of the reverse case read {QuebecPayrollFile}, which is missing.",
+            ]);
+        Should.Throw<ReferenceDataException>(() => TaxationReference.From(Catalog((File, Payroll()), (QuebecPayrollFile, QuebecPayroll()), (QuebecSettlementFile, QuebecSettlement()))))
+            .Errors.ShouldBe(
+            [
+                $"{QuebecSettlementFile}: the payroll parameters of the commuter of Gatineau read {FederalSettlementFile}, which is missing.",
+            ]);
+    }
+
     private static ReferenceDocument Document(string payroll) => TaxationFiles.Document(File, payroll, PayrollReference.Subject);
+
+    private static ReferenceDocument FederalSettlementDocument(string? without = null) =>
+        Settlement(FederalSettlementFile, FederalSettlement(without), Jurisdiction.Federal);
+
+    private static ReferenceDocument QuebecSettlementDocument(string? without = null) =>
+        Settlement(QuebecSettlementFile, QuebecSettlement(without), Jurisdiction.Quebec);
+
+    private static ReferenceDocument Settlement(string file, string content, Jurisdiction jurisdiction) =>
+        TaxationFiles.Document(file, content, PayrollReference.SettlementSubject, jurisdiction);
 
     private static ReferenceDocument QuebecDocument(string payroll) =>
         TaxationFiles.Document(QuebecPayrollFile, payroll, PayrollReference.Subject, Jurisdiction.Quebec);

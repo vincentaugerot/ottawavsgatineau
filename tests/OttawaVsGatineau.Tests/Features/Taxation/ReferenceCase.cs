@@ -17,6 +17,18 @@ internal sealed partial record ReferenceCase(
     public static TheoryData<string> Gatineau() =>
         ["gatineau-single-30000", "gatineau-single-55000", "gatineau-single-85000", "gatineau-single-125000", "gatineau-single-250000"];
 
+    // The commuter of Gatineau, a resident of Quebec whose employer is in Ottawa (workplace ottawa), task 2.3.
+    public static TheoryData<string> GatineauCommuter() =>
+        ["gatineau-commuter-30000", "gatineau-commuter-55000", "gatineau-commuter-85000", "gatineau-commuter-125000", "gatineau-commuter-250000"];
+
+    // The reverse case, a resident of Ottawa whose employer is in Gatineau (workplace gatineau), task 2.3.
+    public static TheoryData<string> OttawaCommuter() =>
+        ["ottawa-commuter-30000", "ottawa-commuter-55000", "ottawa-commuter-85000", "ottawa-commuter-125000", "ottawa-commuter-250000"];
+
+    // The prefixes of the lines of the cash flow of a commuter (withholding.*, settlement.*, instalments.*), which task 2.5 computes:
+    // the annual taxes and contributions never read them.
+    public static readonly string[] CashFlowPrefixes = ["withholding.", "settlement.", "instalments."];
+
     public static ReferenceCase Read(string id, params string[] prefixes)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
@@ -81,6 +93,13 @@ internal sealed partial record ReferenceCase(
     public sealed record OracleLine(
         string Source, string Label, decimal Amount, IReadOnlyList<string> Add, IReadOnlyList<string> Subtract, decimal Expected, string? Explanation)
     {
+        // Whether the comparison reads a line of the cash flow of a commuter, which task 2.5 computes.
+        public bool ReadsTheCashFlow =>
+            Add.Concat(Subtract).Any(line => CashFlowPrefixes.Any(prefix => line.StartsWith(prefix, StringComparison.Ordinal)));
+
+        // The same comparison on other lines, such as those of the case of the same household whose employer is on its side.
+        public OracleLine On(Func<string, string> line) => this with { Add = [.. Add.Select(line)], Subtract = [.. Subtract.Select(line)] };
+
         // The sum that this comparison covers, read from a trace.
         public Money In(ComputationTrace trace) =>
             Add.Aggregate(Money.Zero, (sum, line) => sum + trace.Step(line).Amount)

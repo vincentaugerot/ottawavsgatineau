@@ -59,17 +59,20 @@ public sealed record OntarioIncomeTaxParameters
     {
         if (federal is null)
             throw new DomainException("The Ontario income tax needs the federal income tax of the same income.");
+        if (federal.Residence != Province.Ontario)
+            throw new DomainException($"The Ontario income tax needs the federal income tax of a resident of Ontario, not of {federal.Residence}.");
 
         var taxableIncome = federal.TaxableIncome;
         var taxOnTaxableIncome = Brackets.TaxOn(taxableIncome);
-        var nonRefundableCredits = NonRefundableCreditRate.Of(BasicPersonalAmount + federal.CppBaseAmount + federal.EiPremiumAmount);
+        var nonRefundableCredits = NonRefundableCreditRate.Of(BasicPersonalAmount + federal.PensionBaseAmount + federal.EiPremiumAmount);
         var basicTax = (taxOnTaxableIncome - nonRefundableCredits).AtLeastZero();
         var surtax = Surtax.On(basicTax);
 
         return new OntarioIncomeTax(
+            federal.Contributions.Plan,
             taxOnTaxableIncome,
             BasicPersonalAmount,
-            federal.CppBaseAmount,
+            federal.PensionBaseAmount,
             federal.EiPremiumAmount,
             nonRefundableCredits,
             surtax,

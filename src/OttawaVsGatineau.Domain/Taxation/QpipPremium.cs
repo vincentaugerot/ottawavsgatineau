@@ -37,9 +37,12 @@ public sealed record QpipPremium
     // The premium that gives the federal non-refundable credit (T1, line 31205).
     public Money FederalCreditAmount => FederalCreditShare.Of(Premium);
 
-    public ComputationTrace Trace => new(
+    public ComputationTrace Trace => TraceOn(Form, "31205 (case 56 du T4)", "31205 (case 55 du T4)");
+
+    // The trace on another form that reconciles the premium, such as the T2204 of a resident outside Quebec.
+    public ComputationTrace TraceOn(string form, string insurableEarningsLine, string premiumLine) => new(
     [
-        new(InsurableEarningsLine, "Gains assurables du RQAP", Form, "31205 (case 56 du T4)", InsurableEarnings),
-        new(PremiumLine, "Cotisation de l'employé au RQAP", Form, "31205 (case 55 du T4)", Premium),
+        new(InsurableEarningsLine, "Gains assurables du RQAP", form, insurableEarningsLine, InsurableEarnings),
+        new(PremiumLine, "Cotisation de l'employé au RQAP", form, premiumLine, Premium),
     ]);
 }

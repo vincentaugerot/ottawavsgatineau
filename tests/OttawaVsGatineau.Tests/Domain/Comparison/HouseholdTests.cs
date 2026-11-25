@@ -16,6 +16,26 @@ public sealed class HouseholdTests
         household.ShouldBe(new Household(2026, new Money(85000m)));
         household.ShouldNotBe(new Household(2027, new Money(85000m)));
         household.ShouldNotBe(new Household(2026, new Money(85000.01m)));
+        household.Workplace.ShouldBeNull();
+    }
+
+    [Theory]
+    [InlineData(Workplace.Ottawa)]
+    [InlineData(Workplace.Gatineau)]
+    public void Holds_the_workplace_of_its_adult_and_equals_only_a_household_with_the_same(Workplace workplace)
+    {
+        var household = new Household(2026, new Money(85000m), workplace);
+
+        household.Workplace.ShouldBe(workplace);
+        household.ShouldBe(new Household(2026, new Money(85000m), workplace));
+        household.ShouldNotBe(new Household(2026, new Money(85000m)));
+    }
+
+    [Fact]
+    public void Refuses_a_workplace_that_is_neither_ottawa_nor_gatineau()
+    {
+        Should.Throw<DomainException>(() => new Household(2026, new Money(85000m), (Workplace)3))
+            .Message.ShouldContain("neither Ottawa nor Gatineau");
     }
 
     [Theory]

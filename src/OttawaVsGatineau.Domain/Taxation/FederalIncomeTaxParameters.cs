@@ -44,80 +44,58 @@ public sealed record FederalIncomeTaxParameters
     public Rate QuebecAbatementRate { get; }
 
     // The federal income tax of a resident outside Quebec whose only income is this employment income for the whole year, with these
-    // contributions withheld on it, as the T1 computes it: the deduction of the enhanced CPP contributions (line 22215) gives the net
-    // income (23600), which is also the taxable income (26000) without any deduction of step 4; the tax on it by the brackets (part A,
-    // then 40400); the basic personal amount for the net income (30000), the base CPP contributions (30800), the EI premium (31200)
-    // and the Canada employment amount (31260) make the credit amounts (33500), at the rate of the credits (33800, then 35000); the
-    // basic federal tax (42900) is the tax less the credits, never negative, and the net federal tax (42000) the same, without any
-    // other credit.
-    public FederalIncomeTax TaxOn(Money employmentIncome, PayrollContributions contributions)
+    // contributions of an employee outside Quebec withheld on it (schedule 8 of the T1).
+    public FederalIncomeTax TaxOn(Money employmentIncome, PayrollContributions contributions) =>
+        TaxOn(employmentIncome, contributions?.FederalAmounts!);
+
+    // The federal income tax of a resident outside Quebec whose only income is this employment income for the whole year, on the amounts
+    // that the T1 takes from its payroll contributions, whatever the province of employment (task 2.4).
+    public FederalIncomeTax TaxOn(Money employmentIncome, FederalContributionAmounts contributions) =>
+        Compute(Province.Ontario, employmentIncome, contributions);
+
+    // The federal income tax of a resident of Quebec whose only income is this employment income for the whole year, with these
+    // contributions of an employee in Quebec withheld on it (schedule 8 of Quebec, 5005-S8).
+    public QuebecResidentFederalIncomeTax TaxOnQuebecResident(Money employmentIncome, QuebecPayrollContributions contributions) =>
+        TaxOnQuebecResident(employmentIncome, contributions?.FederalAmounts!);
+
+    // The federal income tax of a resident of Quebec whose only income is this employment income for the whole year, on the amounts that
+    // the T1 of a resident of Quebec (5005-R) takes from its payroll contributions, whatever the province of employment: the tax of
+    // the T1, then the refundable Quebec abatement (44000), the rate of the abatement of the basic federal tax.
+    public QuebecResidentFederalIncomeTax TaxOnQuebecResident(Money employmentIncome, FederalContributionAmounts contributions)
+    {
+        var federal = Compute(Province.Quebec, employmentIncome, contributions);
+        return new QuebecResidentFederalIncomeTax(federal, QuebecAbatementRate.Of(federal.BasicTax));
+    }
+
+    // The federal income tax of the T1 of the province of residence, as it computes it, once for every situation: the deduction of the
+    // enhanced contributions (line 22215) gives the net income (23600), which is also the taxable income (26000) without any deduction
+    // of step 4; the tax on it by the brackets (part A, then 40400); the basic personal amount for the net income (30000), the base
+    // contributions (30800), the EI premium (31200), for a resident of Quebec the QPIP premium (31205 or 31210), and the Canada
+    // employment amount (31260) make the credit amounts (33500), at the rate of the credits (33800, then 35000); the basic federal tax
+    // (42900) is the tax less the credits, never negative, and the net federal tax (42000) the same, without any other credit.
+    private FederalIncomeTax Compute(Province residence, Money employmentIncome, FederalContributionAmounts contributions)
     {
         if (employmentIncome is null || employmentIncome < Money.Zero)
             throw new DomainException($"The employment income, {employmentIncome}, is missing or negative.");
         if (contributions is null)
             throw new DomainException("The federal income tax needs the payroll contributions of the employment income.");
 
-        var cppEnhancedDeduction = contributions.Cpp.EnhancedDeduction;
-        if (cppEnhancedDeduction > employmentIncome)
-            throw new DomainException($"The deduction of the enhanced CPP contributions, {cppEnhancedDeduction}, is above the employment income, {employmentIncome}.");
+        var enhancedDeduction = contributions.EnhancedDeduction.Amount;
+        if (enhancedDeduction > employmentIncome)
+            throw new DomainException($"The deduction of the enhanced contributions, {enhancedDeduction}, is above the employment income, {employmentIncome}.");
 
-        var netIncome = employmentIncome - cppEnhancedDeduction;
+        var netIncome = employmentIncome - enhancedDeduction;
         var basicPersonalAmount = BasicPersonalAmount.For(netIncome);
-        var cppBaseAmount = contributions.Cpp.BaseAmount;
-        var eiPremiumAmount = contributions.Ei.Premium;
         var canadaEmploymentAmount = Money.Min(CanadaEmploymentAmount, employmentIncome);
 
         return new FederalIncomeTax(
+            residence,
             employmentIncome,
-            cppEnhancedDeduction,
+            contributions,
             Brackets.TaxOn(netIncome),
             basicPersonalAmount,
             BasicPersonalAmount.IsReducedFor(netIncome),
-            cppBaseAmount,
-            eiPremiumAmount,
             canadaEmploymentAmount,
-            NonRefundableCreditRate.Of(basicPersonalAmount + cppBaseAmount + eiPremiumAmount + canadaEmploymentAmount));
-    }
-
-    // The federal income tax of a resident of Quebec whose only income is this employment income for the whole year, with these
-    // contributions withheld on it, as the T1 of a resident of Quebec (5005-R) computes it: the deduction of the enhanced QPP
-    // contributions (line 22215, schedule 8 of Quebec) gives the net income (23600), which is also the taxable income (26000); the tax
-    // on it by the brackets (part A, then 40400); the basic personal amount for the net income (30000), the base QPP contributions
-    // (30800), the EI premium (31200), the QPIP premium (31205) and the Canada employment amount (31260) make the credit amounts
-    // (33500), at the rate of the credits (33800, then 35000); the basic federal tax (42900) and the net federal tax (42000) as outside
-    // Quebec; the refundable Quebec abatement (44000), the rate of the abatement of the basic federal tax.
-    public QuebecResidentFederalIncomeTax TaxOnQuebecResident(Money employmentIncome, QuebecPayrollContributions contributions)
-    {
-        if (employmentIncome is null || employmentIncome < Money.Zero)
-            throw new DomainException($"The employment income, {employmentIncome}, is missing or negative.");
-        if (contributions is null)
-            throw new DomainException("The federal income tax needs the payroll contributions of the employment income.");
-
-        var qppEnhancedDeduction = contributions.Qpp.FederalEnhancedDeduction;
-        if (qppEnhancedDeduction > employmentIncome)
-            throw new DomainException($"The deduction of the enhanced QPP contributions, {qppEnhancedDeduction}, is above the employment income, {employmentIncome}.");
-
-        var netIncome = employmentIncome - qppEnhancedDeduction;
-        var basicPersonalAmount = BasicPersonalAmount.For(netIncome);
-        var qppBaseAmount = contributions.Qpp.FederalBaseAmount;
-        var eiPremiumAmount = contributions.Ei.Premium;
-        var qpipPremiumAmount = contributions.Qpip.FederalCreditAmount;
-        var canadaEmploymentAmount = Money.Min(CanadaEmploymentAmount, employmentIncome);
-        var taxOnTaxableIncome = Brackets.TaxOn(netIncome);
-        var nonRefundableCredits =
-            NonRefundableCreditRate.Of(basicPersonalAmount + qppBaseAmount + eiPremiumAmount + qpipPremiumAmount + canadaEmploymentAmount);
-
-        return new QuebecResidentFederalIncomeTax(
-            employmentIncome,
-            qppEnhancedDeduction,
-            taxOnTaxableIncome,
-            basicPersonalAmount,
-            BasicPersonalAmount.IsReducedFor(netIncome),
-            qppBaseAmount,
-            eiPremiumAmount,
-            qpipPremiumAmount,
-            canadaEmploymentAmount,
-            nonRefundableCredits,
-            QuebecAbatementRate.Of((taxOnTaxableIncome - nonRefundableCredits).AtLeastZero()));
+            NonRefundableCreditRate.Of(basicPersonalAmount + contributions.CreditAmounts + canadaEmploymentAmount));
     }
 }

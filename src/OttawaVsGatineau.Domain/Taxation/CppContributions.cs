@@ -18,6 +18,9 @@ public sealed record CppContributions
 
     public const string Form = "t1-schedule-8";
 
+    // Page 5 of the form RC381, part 3 for the CPP.
+    public const string Rc381Form = "rc381-page-5";
+
     public CppContributions(
         Money contributoryEarnings,
         Money secondContributoryEarnings,
@@ -70,12 +73,19 @@ public sealed record CppContributions
     // The base contribution and both enhancements: what the employer withholds, boxes 16 and 16A of the T4.
     public Money Total => Base + FirstEnhancement + SecondEnhancement;
 
-    public ComputationTrace Trace => new(
+    // The trace on part 3 of schedule 8 of the T1 of a resident outside Quebec.
+    public ComputationTrace Trace => TraceOn(Form, "partie 3, ligne 7", "partie 3, ligne 4", "partie 3, ligne 11", "partie 3, ligne 12", "partie 3, ligne 22");
+
+    // The trace on part 3 of the form RC381, which a resident of Quebec who contributed to the CPP fills in place of schedule 8.
+    public ComputationTrace Rc381Trace =>
+        TraceOn(Rc381Form, "partie 3, ligne 18", "partie 3, ligne 15", "partie 3, ligne 22", "partie 3, ligne 23", "partie 3, ligne 26");
+
+    private ComputationTrace TraceOn(string form, string contributoryEarnings, string secondContributoryEarnings, string @base, string firstEnhancement, string secondEnhancement) => new(
     [
-        new(ContributoryEarningsLine, "Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC", Form, "partie 3, ligne 7", ContributoryEarnings),
-        new(SecondContributoryEarningsLine, "Gains soumis aux deuxièmes cotisations supplémentaires au RPC", Form, "partie 3, ligne 4", SecondContributoryEarnings),
-        new(BaseLine, "Cotisation de base au RPC", Form, "partie 3, ligne 11", Base),
-        new(FirstEnhancementLine, "Première cotisation supplémentaire au RPC", Form, "partie 3, ligne 12", FirstEnhancement),
-        new(SecondEnhancementLine, "Deuxième cotisation supplémentaire au RPC", Form, "partie 3, ligne 22", SecondEnhancement),
+        new(ContributoryEarningsLine, "Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC", form, contributoryEarnings, ContributoryEarnings),
+        new(SecondContributoryEarningsLine, "Gains soumis aux deuxièmes cotisations supplémentaires au RPC", form, secondContributoryEarnings, SecondContributoryEarnings),
+        new(BaseLine, "Cotisation de base au RPC", form, @base, Base),
+        new(FirstEnhancementLine, "Première cotisation supplémentaire au RPC", form, firstEnhancement, FirstEnhancement),
+        new(SecondEnhancementLine, "Deuxième cotisation supplémentaire au RPC", form, secondEnhancement, SecondEnhancement),
     ]);
 }

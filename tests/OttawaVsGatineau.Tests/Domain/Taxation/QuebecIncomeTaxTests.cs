@@ -7,7 +7,7 @@ namespace OttawaVsGatineau.Tests.Domain.Taxation;
 public sealed class QuebecIncomeTaxTests
 {
     private static QuebecIncomeTax Sample() =>
-        new(Dollars(45000m), Dollars(1000m), Dollars(415m), Dollars(6537.75m), Dollars(18000m), Dollars(717m), Dollars(1283m), Dollars(2892.45m));
+        new(Dollars(45000m), Dollars(1000m), QppDeduction(415m), Dollars(6537.75m), Dollars(18000m), Dollars(717m), Dollars(1283m), Dollars(2892.45m));
 
     [Fact]
     public void Holds_its_amounts_and_computes_the_lines_that_follow_from_them()
@@ -16,7 +16,8 @@ public sealed class QuebecIncomeTaxTests
 
         tax.EmploymentIncome.ShouldBe(Dollars(45000m));
         tax.WorkerDeduction.ShouldBe(Dollars(1000m));
-        tax.QppDeduction.ShouldBe(Dollars(415m));
+        tax.PensionDeduction.ShouldBe(Dollars(415m));
+        tax.OutsideQuebecQpipPremium.ShouldBe(Money.Zero);
         tax.NetIncome.ShouldBe(Dollars(43585m));
         tax.TaxableIncome.ShouldBe(Dollars(43585m));
         tax.TaxOnTaxableIncome.ShouldBe(Dollars(6537.75m));
@@ -35,7 +36,7 @@ public sealed class QuebecIncomeTaxTests
     [Fact]
     public void Never_gives_a_negative_tax_after_the_credits()
     {
-        var tax = new QuebecIncomeTax(Dollars(10000m), Dollars(500m), Dollars(65m), Dollars(1415.25m), Dollars(18000m), Money.Zero, Dollars(2000m), Dollars(3000m));
+        var tax = new QuebecIncomeTax(Dollars(10000m), Dollars(500m), QppDeduction(65m), Dollars(1415.25m), Dollars(18000m), Money.Zero, Dollars(2000m), Dollars(3000m));
 
         tax.TaxAfterCredits.ShouldBe(Money.Zero);
         tax.Tax.ShouldBe(Money.Zero);
@@ -72,10 +73,9 @@ public sealed class QuebecIncomeTaxTests
     [InlineData(4)]
     [InlineData(5)]
     [InlineData(6)]
-    [InlineData(7)]
     public void Refuses_a_missing_or_negative_amount(int index)
     {
-        Money?[] amounts = [Dollars(45000m), Dollars(1000m), Dollars(415m), Dollars(6537.75m), Dollars(18000m), Dollars(717m), Dollars(1283m), Dollars(2892.45m)];
+        Money?[] amounts = [Dollars(45000m), Dollars(1000m), Dollars(6537.75m), Dollars(18000m), Dollars(717m), Dollars(1283m), Dollars(2892.45m)];
 
         amounts[index] = null;
         Should.Throw<DomainException>(() => Build(amounts));
@@ -87,10 +87,34 @@ public sealed class QuebecIncomeTaxTests
     public void Refuses_deductions_above_the_employment_income()
     {
         Should.Throw<DomainException>(() =>
-                new QuebecIncomeTax(Dollars(1000m), Dollars(900m), Dollars(100.01m), Money.Zero, Dollars(18000m), Money.Zero, Dollars(2000m), Dollars(3000m)))
+                new QuebecIncomeTax(Dollars(1000m), Dollars(900m), QppDeduction(100.01m), Money.Zero, Dollars(18000m), Money.Zero, Dollars(2000m), Dollars(3000m)))
             .Message.ShouldContain("above the employment income");
     }
 
+    [Fact]
+    public void Refuses_missing_amounts_of_the_contributions()
+    {
+        Should.Throw<DomainException>(() => new QuebecIncomeTax(Dollars(1000m), Dollars(50m), null!, Money.Zero, Dollars(18000m), Money.Zero, Dollars(2000m), Dollars(3000m)))
+            .Message.ShouldContain("payroll contributions");
+    }
+
+    [Fact]
+    public void Adds_the_qpip_of_schedule_r_of_an_employment_outside_quebec_to_line_450_and_traces_the_deduction_of_the_le35()
+    {
+        var tax = new QuebecIncomeTax(
+            Dollars(45000m), Dollars(1000m), CppDeduction(415m, 138.13m), Dollars(6537.75m), Dollars(18000m), Dollars(717m), Dollars(1283m), Dollars(2892.45m));
+
+        tax.PensionDeduction.ShouldBe(Dollars(415m));
+        tax.NetIncome.ShouldBe(Dollars(43585m));
+        tax.TaxAfterCredits.ShouldBe(Dollars(3645.30m));
+        tax.OutsideQuebecQpipPremium.ShouldBe(Dollars(138.13m));
+        tax.Tax.ShouldBe(Dollars(3783.43m));
+        var steps = tax.Trace.Steps.Select(step => (step.LineId, step.Form, step.FormLine)).ToArray();
+        steps[2].ShouldBe(("quebec.cpp-deduction", "le35", "partie 1.4, ligne 79 (puis TP-1, 248)"));
+        steps[12].ShouldBe(("qpip.outside-quebec-premium", "tp1-schedule-r", "partie B, ligne 44 (puis TP-1, 439)"));
+        steps.Length.ShouldBe(16);
+    }
+
     private static QuebecIncomeTax Build(Money?[] amounts) =>
-        new(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, amounts[4]!, amounts[5]!, amounts[6]!, amounts[7]!);
+        new(amounts[0]!, amounts[1]!, QppDeduction(415m), amounts[2]!, amounts[3]!, amounts[4]!, amounts[5]!, amounts[6]!);
 }

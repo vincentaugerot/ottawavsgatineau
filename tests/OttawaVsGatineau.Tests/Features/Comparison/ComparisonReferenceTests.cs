@@ -10,8 +10,9 @@ using OttawaVsGatineau.Tests.Features.Taxation;
 namespace OttawaVsGatineau.Tests.Features.Comparison;
 
 // The household budgets built from the real data of data/2026/ as the web project embeds them: each pair of reference cases of a
-// single person, in Ottawa and in Gatineau, compared exact to the cent, line by line (docs/architecture.md, D5). The expected amounts
-// are read from the cases, never written here.
+// single person, in Ottawa and in Gatineau, compared exact to the cent, line by line (docs/architecture.md, D5), without a workplace
+// as in phase 1 and with each workplace as the README of the cases pairs them (task 2.4). The expected amounts are read from the cases,
+// never written here.
 public sealed class ComparisonReferenceTests
 {
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
@@ -21,7 +22,7 @@ public sealed class ComparisonReferenceTests
     private static readonly ComparisonReference Reference = ComparisonReference.From(Taxation, Catalog.Edition);
 
     [Fact]
-    public void Covers_the_years_whose_five_files_of_the_taxes_and_contributions_exist()
+    public void Covers_the_years_whose_seven_files_of_the_taxes_and_contributions_exist()
     {
         Reference.Years.ShouldBe([2026]);
         Reference.Budget(2026).Year.ShouldBe(2026);
@@ -44,6 +45,9 @@ public sealed class ComparisonReferenceTests
             (TaxationFiles.OntarioIncomeTaxFile, TaxationFiles.OntarioIncomeTax()));
 
         ComparisonReference.From(TaxationReference.From(catalog), catalog.Edition).Years.ShouldBeEmpty();
+
+        var all = TaxationFiles.AllFiles();
+        ComparisonReference.From(TaxationReference.From(all), all.Edition).Years.ShouldBe([2026]);
     }
 
     [Theory]
@@ -68,6 +72,51 @@ public sealed class ComparisonReferenceTests
         line.Gap.ShouldBe(Total(gatineau) - Total(ottawa));
         result.OttawaRemaining.ShouldBe(ottawa.EmploymentIncome - Total(ottawa));
         result.GatineauRemaining.ShouldBe(gatineau.EmploymentIncome - Total(gatineau));
+        result.Assumptions.ShouldBe([Assumption.EmployerOnEachSide]);
+    }
+
+    // The pairs of the README of the cases (task 2.3): an employer in Ottawa puts the commuter of Gatineau in face of the employee of
+    // Ottawa, an employer in Gatineau the reverse case in face of the employee of Gatineau.
+    public static TheoryData<Workplace, string, string> WorkplacePairs()
+    {
+        var pairs = new TheoryData<Workplace, string, string>();
+        foreach (var income in new[] { 30000, 55000, 85000, 125000, 250000 })
+        {
+            pairs.Add(Workplace.Ottawa, $"ottawa-single-{income}", $"gatineau-commuter-{income}");
+            pairs.Add(Workplace.Gatineau, $"ottawa-commuter-{income}", $"gatineau-single-{income}");
+        }
+
+        return pairs;
+    }
+
+    [Theory]
+    [MemberData(nameof(WorkplacePairs))]
+    public void Compares_with_a_workplace_the_pair_of_cases_of_the_README_exact_to_the_cent_line_by_line(Workplace workplace, string ottawaCase, string gatineauCase)
+    {
+        var ottawa = ReferenceCase.Read(ottawaCase, "cpp.", "qpp.", "ei.", "qpip.", "federal.", "ontario.", "total.");
+        var gatineau = ReferenceCase.Read(gatineauCase, "cpp.", "qpp.", "ei.", "qpip.", "federal.", "quebec.", "total.");
+
+        var result = Reference.Budget(2026).Compare(new Household(2026, ottawa.EmploymentIncome, workplace), SourcesSamples.Today);
+
+        gatineau.EmploymentIncome.ShouldBe(ottawa.EmploymentIncome);
+        var line = result.Lines.ShouldHaveSingleItem();
+        ottawa.ShouldMatch(line.OttawaTrace);
+        gatineau.ShouldMatch(line.GatineauTrace);
+        line.Ottawa.ShouldBe(Total(ottawa));
+        line.Gatineau.ShouldBe(Total(gatineau));
+        result.Assumptions.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Gives_the_line_with_a_workplace_the_confidence_of_the_values_that_each_side_reads_for_that_employer()
+    {
+        var budget = Reference.Budget(2026);
+        var income = new Money(85000m);
+
+        budget.Compare(new Household(2026, income, Workplace.Ottawa), SourcesSamples.Today).Lines.Single().Confidence
+            .ShouldBe(new LineConfidence([.. Taxation.OntarioResidentValues(2026), .. Taxation.QuebecCommuterValues(2026)], SourcesSamples.Today));
+        budget.Compare(new Household(2026, income, Workplace.Gatineau), SourcesSamples.Today).Lines.Single().Confidence
+            .ShouldBe(new LineConfidence([.. Taxation.OntarioCommuterValues(2026), .. Taxation.QuebecResidentValues(2026)], SourcesSamples.Today));
     }
 
     [Fact]

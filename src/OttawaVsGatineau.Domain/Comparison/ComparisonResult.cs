@@ -5,12 +5,13 @@ namespace OttawaVsGatineau.Domain.Comparison;
 
 // The result of a comparison (docs/product/spec.md, section 3): the gross income of the household, each line on both sides, what
 // is left once every line is paid, per year and per month on each side and the gap between them, and the edition of the reference
-// data it was computed on (docs/architecture.md, D7).
+// data it was computed on (docs/architecture.md, D7), with the assumptions it makes about the household, such as the employer of
+// each side when the household gives no workplace.
 public sealed record ComparisonResult
 {
     public const int MonthsPerYear = 12;
 
-    public ComparisonResult(Household household, IEnumerable<LineItem> lines, ReferenceEdition edition)
+    public ComparisonResult(Household household, IEnumerable<LineItem> lines, IEnumerable<Assumption> assumptions, ReferenceEdition edition)
     {
         Household = household ?? throw new DomainException("A comparison result needs its household.");
         var all = lines?.ToArray() ?? throw new DomainException("A comparison result needs its lines.");
@@ -20,11 +21,17 @@ public sealed record ComparisonResult
             throw new DomainException("A line of a comparison result is missing.");
         if (all.GroupBy(line => line.Id, StringComparer.Ordinal).FirstOrDefault(group => group.Count() > 1) is { } repeated)
             throw new DomainException($"The line {repeated.Key} appears twice in a comparison result.");
+        var made = assumptions?.ToArray() ?? throw new DomainException("A comparison result needs its assumptions, none when it makes none.");
+        if (made.Any(assumption => assumption is null))
+            throw new DomainException("An assumption of a comparison result is missing.");
+        if (made.GroupBy(assumption => assumption.Id, StringComparer.Ordinal).FirstOrDefault(group => group.Count() > 1) is { } twice)
+            throw new DomainException($"The assumption {twice.Key} appears twice in a comparison result.");
         Edition = edition ?? throw new DomainException("A comparison result needs the edition of the reference data it was computed on.");
         if (!edition.Years.Contains(household.Year))
             throw new DomainException($"The edition of the reference data has no year {household.Year}, the year of the household.");
 
         Lines = Array.AsReadOnly(all);
+        Assumptions = Array.AsReadOnly(made);
     }
 
     public Household Household { get; }
@@ -34,6 +41,9 @@ public sealed record ComparisonResult
 
     // The lines in the order the site shows them.
     public IReadOnlyList<LineItem> Lines { get; }
+
+    // The assumptions about the household that the comparison makes, in the order the site shows them.
+    public IReadOnlyList<Assumption> Assumptions { get; }
 
     public ReferenceEdition Edition { get; }
 
@@ -55,7 +65,8 @@ public sealed record ComparisonResult
     public Money MonthlyRemainingGap => GatineauMonthlyRemaining - OttawaMonthlyRemaining;
 
     public bool Equals(ComparisonResult? other) =>
-        other is not null && Household == other.Household && Edition == other.Edition && Lines.SequenceEqual(other.Lines);
+        other is not null && Household == other.Household && Edition == other.Edition && Lines.SequenceEqual(other.Lines)
+        && Assumptions.SequenceEqual(other.Assumptions);
 
     public override int GetHashCode()
     {
@@ -64,6 +75,8 @@ public sealed record ComparisonResult
         hash.Add(Edition);
         foreach (var line in Lines)
             hash.Add(line);
+        foreach (var assumption in Assumptions)
+            hash.Add(assumption);
         return hash.ToHashCode();
     }
 

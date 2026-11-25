@@ -14,16 +14,21 @@ namespace OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 // Year, from the query string: nullable, so that the validator answers 400 to a request without it. A year the reference data cover.
 // Income, from the query string: nullable, so that the validator answers 400 to a request without it. The gross annual employment
 // income of the single adult, in dollars and cents.
-public sealed record CompareHouseholdsQuery(int? Year, decimal? Income) : IQuery<ComparisonDto>;
+// Workplace, from the query string, optional: the city of the establishment of the employer of the adult, ottawa or gatineau
+// (ComparisonNames). Without it, each side assumes an employer in its own province, and the response says so in its assumptions.
+public sealed record CompareHouseholdsQuery(int? Year, decimal? Income, string? Workplace = null) : IQuery<ComparisonDto>;
 
-// Values only. The gross income, each line on both sides with its gap (Gatineau less Ottawa), what is left per year and per month on
-// each side, the edition of the reference data, and the day the confidence levels were computed on.
+// Values only. The gross income and the workplace of the household (null without one), each line on both sides with its gap
+// (Gatineau less Ottawa), what is left per year and per month on each side, the assumptions the comparison makes about the household,
+// the edition of the reference data, and the day the confidence levels were computed on.
 public sealed record ComparisonDto(
     int Year,
     decimal GrossIncome,
+    string? Workplace,
     IReadOnlyList<LineItemDto> Lines,
     SidesDto Remaining,
     SidesDto MonthlyRemaining,
+    IReadOnlyList<AssumptionDto> Assumptions,
     EditionDto Edition,
     DateOnly ConfidenceOn);
 
@@ -52,11 +57,15 @@ public sealed record TraceDto(IReadOnlyList<StepDto> Ottawa, IReadOnlyList<StepD
 
 public sealed record StepDto(string LineId, string Label, string? Form, string? FormLine, decimal Amount);
 
+// An assumption about the household, such as the employer of each side without a workplace: its stable identifier and its sentence.
+public sealed record AssumptionDto(string Id, string Text);
+
 // The edition of the reference data: the tax years present and the SHA-256 fingerprint of the embedded files.
 public sealed record EditionDto(IReadOnlyList<int> Years, string Fingerprint);
 
-// Checks the filters before the handler runs: a year that the reference data cover, and an income in dollars and cents between zero
-// and the maximum of a household. The rules of the household itself stay in the domain.
+// Checks the filters before the handler runs: a year that the reference data cover, an income in dollars and cents between zero and
+// the maximum of a household, and a workplace, when given, among the codes of ComparisonNames. The rules of the household itself stay
+// in the domain.
 internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHouseholdsQuery>
 {
     public CompareHouseholdsValidator(ComparisonReference comparisons)
@@ -72,6 +81,10 @@ internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHous
             .InclusiveBetween(Money.Zero.Amount, Household.MaximumEmploymentIncome.Amount)
             .Must(income => decimal.Round(income!.Value, 2) == income.Value)
             .WithMessage("'income' must be in dollars and cents, with two decimals at most.");
+        RuleFor(query => query.Workplace)
+            .Must(workplace => ComparisonNames.WorkplaceOf(workplace) is not null)
+            .When(query => query.Workplace is not null)
+            .WithMessage($"'workplace' must be the city of the employer: {string.Join(" or ", ComparisonNames.Workplaces)}.");
     }
 }
 
@@ -82,16 +95,18 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
 {
     public Task<ComparisonDto> Handle(CompareHouseholdsQuery query, CancellationToken cancellationToken)
     {
-        var household = new Household(query.Year!.Value, new Money(query.Income!.Value));
+        var household = new Household(query.Year!.Value, new Money(query.Income!.Value), ComparisonNames.WorkplaceOf(query.Workplace));
         var today = ConfidenceDay.Of(clock);
         var result = comparisons.Budget(household.Year).Compare(household, today);
 
         return Task.FromResult(new ComparisonDto(
             household.Year,
             result.GrossIncome.Amount,
+            household.Workplace is { } workplace ? ComparisonNames.NameOf(workplace) : null,
             [.. result.Lines.Select(ToDto)],
             new SidesDto(result.OttawaRemaining.Amount, result.GatineauRemaining.Amount, result.RemainingGap.Amount),
             new SidesDto(result.OttawaMonthlyRemaining.Amount, result.GatineauMonthlyRemaining.Amount, result.MonthlyRemainingGap.Amount),
+            [.. result.Assumptions.Select(assumption => new AssumptionDto(assumption.Id, assumption.Text))],
             new EditionDto(result.Edition.Years, result.Edition.Fingerprint),
             today));
     }
@@ -116,7 +131,7 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
 
 internal static class CompareHouseholdsEndpoint
 {
-    // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026&income=85000.
+    // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026&income=85000&workplace=ottawa.
     public static void Map(RouteGroupBuilder group) =>
         group.MapGet("/", async ([AsParameters] CompareHouseholdsQuery query, IMediator mediator, CancellationToken cancellationToken) =>
             TypedResults.Ok(await mediator.Send(query, cancellationToken)));

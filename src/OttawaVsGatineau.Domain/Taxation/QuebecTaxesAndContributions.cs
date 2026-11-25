@@ -15,10 +15,9 @@ public sealed record QuebecTaxesAndContributions
         Federal = federal ?? throw new DomainException("The taxes and contributions need the federal income tax.");
         Quebec = quebec ?? throw new DomainException("The taxes and contributions need the Quebec income tax.");
 
-        if (federal.QppBaseAmount != contributions.Qpp.FederalBaseAmount || federal.QppEnhancedDeduction != contributions.Qpp.FederalEnhancedDeduction
-            || federal.EiPremiumAmount != contributions.Ei.Premium || federal.QpipPremiumAmount != contributions.Qpip.FederalCreditAmount)
+        if (federal.Contributions != contributions.FederalAmounts)
             throw new DomainException("The federal income tax was not computed on these payroll contributions.");
-        if (quebec.QppDeduction != contributions.Qpp.QuebecDeduction)
+        if (quebec.Contributions != contributions.QuebecAmounts)
             throw new DomainException("The Quebec income tax was not computed on these payroll contributions.");
         if (quebec.EmploymentIncome != federal.EmploymentIncome)
             throw new DomainException("The Quebec income tax and the federal income tax were not computed on the same employment income.");

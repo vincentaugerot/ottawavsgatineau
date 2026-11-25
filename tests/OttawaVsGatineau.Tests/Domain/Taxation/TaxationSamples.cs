@@ -104,6 +104,42 @@ internal static class TaxationSamples
     public static QuebecIncomeTaxParameters QuebecIncomeTax() =>
         new(2026, QuebecBrackets(), new Rate(0.15m), Dollars(18000m), WorkerDeduction(), LivingAloneAmount());
 
+    // The amounts that the T1 of a resident outside Quebec takes from the contributions of an employee outside Quebec (schedule 8).
+    public static FederalContributionAmounts CppAmounts(decimal enhancedDeduction, decimal baseAmount, decimal eiPremium) => new(
+        PensionPlan.Cpp,
+        FederalContributionAmounts.EnhancedDeductionStep(PensionPlan.Cpp, "t1", "22215", Dollars(enhancedDeduction)),
+        FederalContributionAmounts.BaseAmountStep(PensionPlan.Cpp, "t1", "30800", Dollars(baseAmount)),
+        FederalContributionAmounts.EiPremiumStep("t1", "31200", Dollars(eiPremium)),
+        null);
+
+    // The amounts that the T1 of a resident of Quebec takes from the contributions of an employee in Quebec (schedule 8 of Quebec).
+    public static FederalContributionAmounts QppAmounts(decimal enhancedDeduction, decimal baseAmount, decimal eiPremium, decimal qpipPremium) => new(
+        PensionPlan.Qpp,
+        FederalContributionAmounts.EnhancedDeductionStep(PensionPlan.Qpp, "t1-schedule-8", "partie 2b, ligne 47 (puis T1, 22215)", Dollars(enhancedDeduction)),
+        FederalContributionAmounts.BaseAmountStep(PensionPlan.Qpp, "t1-schedule-8", "partie 2b, ligne 35 (puis T1, 30800)", Dollars(baseAmount)),
+        FederalContributionAmounts.EiPremiumStep("t1", "31200", Dollars(eiPremium)),
+        FederalContributionAmounts.QpipPremiumStep("t1", "31205", Dollars(qpipPremium)));
+
+    // The amount that the TP-1 takes from the contributions of an employee in Quebec: the deduction of schedule U.
+    public static QuebecContributionAmounts QppDeduction(decimal deduction) => new(
+        PensionPlan.Qpp,
+        QuebecContributionAmounts.PensionDeductionStep(PensionPlan.Qpp, "tp1-schedule-u", "partie B, ligne 23 (puis TP-1, 248)", Dollars(deduction)),
+        null);
+
+    // The amounts that the TP-1 takes from the contributions of a commuter: the deduction of the LE-35 and the QPIP of schedule R.
+    public static QuebecContributionAmounts CppDeduction(decimal deduction, decimal outsideQuebecQpipPremium) => new(
+        PensionPlan.Cpp,
+        QuebecContributionAmounts.PensionDeductionStep(PensionPlan.Cpp, "le35", "partie 1.4, ligne 79 (puis TP-1, 248)", Dollars(deduction)),
+        QuebecContributionAmounts.OutsideQuebecQpipPremiumStep("tp1-schedule-r", "partie B, ligne 44 (puis TP-1, 439)", Dollars(outsideQuebecQpipPremium)));
+
+    // The payroll of a commuter of Gatineau: EI refunded at or under 2 000 $ of insurable earnings, no QPIP under 2 000 $ of income.
+    public static QuebecCommuterPayrollParameters QuebecCommuterPayroll() =>
+        new(2026, Cpp(), Ei(), QuebecEi(), Qpip(), QppQuebecTaxTreatment(), Dollars(2000m), Dollars(2000m));
+
+    // The payroll of the reverse case: the T2204 subtracts 2 000 $ of insurable earnings.
+    public static OntarioCommuterPayrollParameters OntarioCommuterPayroll() =>
+        new(2026, Qpp(), QuebecEi(), Qpip(), Ei(), Dollars(2000m));
+
     public static ComputationStep Step(string lineId, decimal amount) =>
         new(lineId, $"Libellé de {lineId}", "t1", "ligne 1", Dollars(amount));
 }

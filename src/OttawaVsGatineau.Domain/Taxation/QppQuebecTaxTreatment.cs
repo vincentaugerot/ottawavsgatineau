@@ -22,6 +22,16 @@ public sealed record QppQuebecTaxTreatment
     public Money DeductionOf(QppContributions contributions)
     {
         ArgumentNullException.ThrowIfNull(contributions);
-        return DeductionRate.Of(contributions.ContributoryEarnings) + SecondEnhancementDeductedShare.Of(contributions.SecondEnhancement);
+        return DeductionOn(contributions.ContributoryEarnings, contributions.SecondEnhancement);
+    }
+
+    // The deduction for the contributions of a plan with these contributory earnings and this second enhancement: that of the QPP, and
+    // that of the CPP of a resident of Quebec who contributed to it, which the TP-1 deducts the same way with its own rates
+    // (data/<year>/federal/payroll.json, $.cpp.quebecTaxTreatment; form LE-35, part 1.4, line 79).
+    public Money DeductionOn(Money contributoryEarnings, Money secondEnhancement)
+    {
+        ArgumentNullException.ThrowIfNull(contributoryEarnings);
+        ArgumentNullException.ThrowIfNull(secondEnhancement);
+        return DeductionRate.Of(contributoryEarnings) + SecondEnhancementDeductedShare.Of(secondEnhancement);
     }
 }
