@@ -1,0 +1,102 @@
+{
+  "year": 2026,
+  "jurisdiction": "ontario",
+  "subject": "withholding",
+  "taxConstants": [
+    {
+      "value": 0,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316 KP 0 2 210 4 376 5 876 8 076",
+        "location": "Chapitre 8, tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », section « ON », ligne KP, 1re colonne, page 34",
+        "capture": "2026-11-24-cra-t4127-2026-page-34",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Constante KP de la 1re tranche de l'Ontario lue telle quelle ; elle va avec la 1re tranche de $.brackets de ontario/income-tax.json (seuil A et taux V identiques) et, arrondie au dollar par le T4127, ne se recalcule pas exactement des tranches. La première vaut 0."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    {
+      "value": 2210,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316 KP 0 2 210 4 376 5 876 8 076",
+        "location": "Chapitre 8, tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », section « ON », ligne KP, 2e colonne, page 34",
+        "capture": "2026-11-24-cra-t4127-2026-page-34",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Constante KP de la 2e tranche de l'Ontario lue telle quelle ; elle va avec la 2e tranche de $.brackets de ontario/income-tax.json (seuil A et taux V identiques) et, arrondie au dollar par le T4127, ne se recalcule pas exactement des tranches."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    {
+      "value": 4376,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316 KP 0 2 210 4 376 5 876 8 076",
+        "location": "Chapitre 8, tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », section « ON », ligne KP, 3e colonne, page 34",
+        "capture": "2026-11-24-cra-t4127-2026-page-34",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Constante KP de la 3e tranche de l'Ontario lue telle quelle ; elle va avec la 3e tranche de $.brackets de ontario/income-tax.json (seuil A et taux V identiques) et, arrondie au dollar par le T4127, ne se recalcule pas exactement des tranches."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    {
+      "value": 5876,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316 KP 0 2 210 4 376 5 876 8 076",
+        "location": "Chapitre 8, tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », section « ON », ligne KP, 4e colonne, page 34",
+        "capture": "2026-11-24-cra-t4127-2026-page-34",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Constante KP de la 4e tranche de l'Ontario lue telle quelle ; elle va avec la 4e tranche de $.brackets de ontario/income-tax.json (seuil A et taux V identiques) et, arrondie au dollar par le T4127, ne se recalcule pas exactement des tranches."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    {
+      "value": 8076,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "ON A 0 53 891 107 785 150 000 220 000 V 0,0505 0,0915 0,1116 0,1216 0,1316 KP 0 2 210 4 376 5 876 8 076",
+        "location": "Chapitre 8, tableau 8.1 « Taux (R,V), seuils de revenu (A) et constantes (K, KP) pour 2026 », section « ON », ligne KP, 5e colonne, page 34",
+        "capture": "2026-11-24-cra-t4127-2026-page-34",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Constante KP de la 5e tranche de l'Ontario lue telle quelle ; elle va avec la 5e tranche de $.brackets de ontario/income-tax.json (seuil A et taux V identiques) et, arrondie au dollar par le T4127, ne se recalcule pas exactement des tranches."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  ]
+}

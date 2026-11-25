@@ -52,7 +52,9 @@ La forme des valeurs d'un sujet (leurs noms, leurs groupes, leurs listes) est fi
 
 - un montant s'écrit en dollars, avec ses cents s'il en a (`58523`, `1234.56`) ;
 - un taux s'écrit en fraction (`0.205` pour 20,5 %) ;
-- une tranche d'imposition est un groupe `{ "upTo": ..., "rate": ... }` dont le plancher est le plafond de la tranche précédente (0 pour la première) ; la dernière n'a pas de `upTo`.
+- une tranche d'imposition est un groupe `{ "upTo": ..., "rate": ... }` dont le plancher est le plafond de la tranche précédente (0 pour la première) ; la dernière n'a pas de `upTo` ;
+- une date de l'année, comme une échéance, est un groupe de deux valeurs citées, `{ "month": ..., "day": ... }` (le mois de 1 à 12), l'année étant celle du fichier ou celle que le sujet dit (`balanceDueDate` du solde, payable l'année suivante) ;
+- une liste qui va avec les tranches d'un autre fichier, comme les constantes des formules de retenue (`withholding`), a un élément par tranche, dans le même ordre.
 
 ## Citation
 

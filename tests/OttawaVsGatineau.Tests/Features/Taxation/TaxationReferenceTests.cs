@@ -12,6 +12,14 @@ public sealed class TaxationReferenceTests
 
     private static readonly TaxationReference Reference = TaxationReference.From(Catalog);
 
+    // The values of the five files that no side reads yet, each with the task of docs/product/roadmap.md that will read it and
+    // remove it from this list (phase 2, "Ce que la phase 1 apprend").
+    private static readonly (Jurisdiction Jurisdiction, string Subject, string Path, string Task)[] NotYetRead =
+    [
+        (Jurisdiction.Federal, PayrollReference.Subject, "$.cpp.quebecTaxTreatment.deductionRate", "2.4"),
+        (Jurisdiction.Federal, PayrollReference.Subject, "$.cpp.quebecTaxTreatment.secondEnhancementDeductedShare", "2.4"),
+    ];
+
     [Fact]
     public void A_resident_of_Ontario_reads_the_federal_payroll_but_the_rate_in_Quebec_the_federal_income_tax_but_the_abatement_and_the_Ontario_file()
     {
@@ -36,6 +44,17 @@ public sealed class TaxationReferenceTests
             .. ValuesOf(Jurisdiction.Quebec, IncomeTaxReference.Subject).Select(value => value.Value),
         ],
         ignoreOrder: true);
+    }
+
+    [Fact]
+    public void A_value_not_yet_read_is_in_its_file_and_read_by_no_side()
+    {
+        foreach (var (jurisdiction, subject, path, _) in NotYetRead)
+        {
+            var value = Catalog.Value(2026, jurisdiction, subject, path);
+            Reference.OntarioResidentValues(2026).ShouldNotContain(value);
+            Reference.QuebecResidentValues(2026).ShouldNotContain(value);
+        }
     }
 
     [Fact]
@@ -69,6 +88,10 @@ public sealed class TaxationReferenceTests
         read.ShouldBe(document.Values, ignoreOrder: true);
     }
 
+    // The values of a file that a side may read, without those not yet read.
     private static IReadOnlyList<ReferenceValue> ValuesOf(Jurisdiction jurisdiction, string subject) =>
-        Catalog.Document(2026, jurisdiction, subject).Values;
+        [
+            .. Catalog.Document(2026, jurisdiction, subject).Values.Where(value => !NotYetRead.Any(unread =>
+                unread.Jurisdiction == jurisdiction && unread.Subject == subject && unread.Path == value.Path)),
+        ];
 }

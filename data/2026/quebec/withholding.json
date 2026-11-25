@@ -1,0 +1,83 @@
+{
+  "year": 2026,
+  "jurisdiction": "quebec",
+  "subject": "withholding",
+  "taxConstants": [
+    {
+      "value": 0,
+      "citation": {
+        "source": "revenu-quebec-tp1015f-2026",
+        "quote": "Inférieur ou égal à 54 345 $ 14 % 0 $",
+        "location": "Partie 2.1.1 « Paiements réguliers », étape 2 « Calcul de l’impôt pour l’année », tableau du taux d’imposition (T) et de la constante (K), 1re ligne, colonne « Constante (K) », page 15",
+        "capture": "2026-11-25-revenu-quebec-tp1015f-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Constante K de la 1re tranche, lue telle quelle dans les formules de retenue de 2026 de Revenu Québec ; elle va avec la 1re tranche de $.brackets de quebec/income-tax.json (mêmes seuils et taux) et, arrondie au dollar, ne se recalcule pas exactement des tranches. La première vaut 0."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    {
+      "value": 2717,
+      "citation": {
+        "source": "revenu-quebec-tp1015f-2026",
+        "quote": "Supérieur à 54 345 $, mais inférieur ou égal à 108 680 $ 19 % 2 717 $",
+        "location": "Partie 2.1.1 « Paiements réguliers », étape 2 « Calcul de l’impôt pour l’année », tableau du taux d’imposition (T) et de la constante (K), 2e ligne, colonne « Constante (K) », page 15",
+        "capture": "2026-11-25-revenu-quebec-tp1015f-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Constante K de la 2e tranche, lue telle quelle dans les formules de retenue de 2026 de Revenu Québec ; elle va avec la 2e tranche de $.brackets de quebec/income-tax.json (mêmes seuils et taux) et, arrondie au dollar, ne se recalcule pas exactement des tranches."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    {
+      "value": 8151,
+      "citation": {
+        "source": "revenu-quebec-tp1015f-2026",
+        "quote": "Supérieur à 108 680 $, mais inférieur ou égal à 132 245 $ 24 % 8 151 $",
+        "location": "Partie 2.1.1 « Paiements réguliers », étape 2 « Calcul de l’impôt pour l’année », tableau du taux d’imposition (T) et de la constante (K), 3e ligne, colonne « Constante (K) », page 15",
+        "capture": "2026-11-25-revenu-quebec-tp1015f-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Constante K de la 3e tranche, lue telle quelle dans les formules de retenue de 2026 de Revenu Québec ; elle va avec la 3e tranche de $.brackets de quebec/income-tax.json (mêmes seuils et taux) et, arrondie au dollar, ne se recalcule pas exactement des tranches."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    {
+      "value": 10465,
+      "citation": {
+        "source": "revenu-quebec-tp1015f-2026",
+        "quote": "Supérieur à 132 245 $ 25,75 % 10 465 $",
+        "location": "Partie 2.1.1 « Paiements réguliers », étape 2 « Calcul de l’impôt pour l’année », tableau du taux d’imposition (T) et de la constante (K), 4e ligne, colonne « Constante (K) », page 15",
+        "capture": "2026-11-25-revenu-quebec-tp1015f-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Constante K de la 4e tranche, lue telle quelle dans les formules de retenue de 2026 de Revenu Québec ; elle va avec la 4e tranche de $.brackets de quebec/income-tax.json (mêmes seuils et taux) et, arrondie au dollar, ne se recalcule pas exactement des tranches."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  ]
+}

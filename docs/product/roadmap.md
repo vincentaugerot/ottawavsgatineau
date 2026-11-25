@@ -1092,7 +1092,7 @@ HardSlice à l'épreuve : rien (recherche et documents). Le dire dans le résum�
 
 ### 2.2 Données 2026 : le navetteur
 
-- [ ] À faire.
+- [x] Fait le 2026-11-25.
 
 Contexte : les valeurs que la recherche de 2.1 a listées, pour le navetteur et le cas inverse. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
 
@@ -1106,6 +1106,48 @@ Travail :
 Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; le « Résultat » donne leur table (chemin, valeur, source, interprétation).
 
 HardSlice à l'épreuve : comme 1.6. Noter si le format manque d'une forme (un plafond de transfert, un seuil d'acomptes sur deux années).
+
+#### Résultat
+
+- **Fichiers** : cinq nouveaux sujets et deux valeurs de plus dans un fichier existant, 40 valeurs citées en tout, au format de `data/README.md`, sans toucher au calcul :
+  - `data/2026/federal/withholding.json`, `ontario/withholding.json` et `quebec/withholding.json` : `taxConstants`, la liste des constantes K (fédéral et Québec) et KP (Ontario) des formules de retenue, une par tranche, dans l'ordre des `$.brackets` du fichier `income-tax` de la même juridiction. Tout le reste des formules du T4127 (navetteur) et du TP-1015.F (cas inverse) était déjà cité : tranches, taux, montants personnels, crédit canadien pour emploi, cotisations, abattement, surtaxe, contribution-santé, réduction de l'Ontario, déduction pour travailleur. Les constantes, arrondies au dollar par l'ARC et Revenu Québec, ne se recalculent pas exactement des tranches (fédéral : 3 803,995 $ pour 3 804 $).
+  - `data/2026/federal/settlement.json` : `quebecTaxTransfer.maximumShare`, `instalments { quebecResidentThreshold, otherResidentThreshold, dueDates[0..3] { month, day } }`, `eiOverpayment.minimumInsurableEarnings`.
+  - `data/2026/quebec/settlement.json` : `instalments { threshold, dueDates[0..3] { month, day } }`, `balanceDueDate { month, day }` (le solde de l'année, payable l'année suivante), `qpipOutsideQuebec.minimumWorkIncome`.
+  - `data/2026/federal/payroll.json` gagne `$.cpp.quebecTaxTreatment { deductionRate, secondEnhancementDeductedShare }` : la déduction des suppléments du RPC à la ligne 248 de la TP-1 (LE-35), rangée avec le RPC comme `$.qpp.federalTaxTreatment` l'est avec le RRQ. `TaxationReferenceTests` a désormais sa liste des valeurs pas encore lues (`NotYetRead`, chacune avec la tâche qui la lira, 2.4 pour ces deux-là) et un test qui vérifie que chacune est dans son fichier et qu'aucun côté ne la lit.
+- **Registre et captures** : rien à ajouter. Les sources sont toutes au registre (55) depuis 2.1 et la réception des documents de Revenu Québec ; la page 34 du T4127 (tableau 8.1, constantes K et KP) était déjà capturée, et les documents de Revenu Québec le sont en entier : aucune recapture. 106 captures, inchangées.
+- **Format** : une date n'est pas un nombre ; elle s'écrit en un groupe de deux valeurs citées, `{ month, day }`, le mois de 1 à 12 (`data/README.md`, conventions communes, qui disent aussi qu'une liste qui va avec les tranches d'un autre fichier a un élément par tranche). Un plafond de transfert est un taux (0,45) ; un seuil d'acomptes sur deux années est une seule valeur, la règle (l'année courante et l'une des deux précédentes) étant celle du calcul. Le format n'a manqué d'aucune autre forme.
+
+Valeurs relevées :
+
+| Chemin | Valeur | Source (capture) | Interprétation |
+|---|---|---|---|
+| `federal/withholding` `$.taxConstants[0..4]` | 0, 3 804, 10 241, 15 685, 26 024 | `cra-t4127-122e-edition` (`cra-t4127-2026-page-34`, tableau 8.1) | 1 |
+| `ontario/withholding` `$.taxConstants[0..4]` | 0, 2 210, 4 376, 5 876, 8 076 | `cra-t4127-122e-edition` (`cra-t4127-2026-page-34`, tableau 8.1) | 1 |
+| `quebec/withholding` `$.taxConstants[0..3]` | 0, 2 717, 8 151, 10 465 | `revenu-quebec-tp1015f-2026` (`revenu-quebec-tp1015f-2026`, partie 2.1.1, page 15) | 1 |
+| `federal/settlement` `$.quebecTaxTransfer.maximumShare` | 0,45 | `cra-ligne-43800` (`cra-ligne-43800`) | 1 |
+| `federal/settlement` `$.instalments.quebecResidentThreshold` | 1 800 | `cra-acomptes-qui-paie` (`cra-acomptes-qui-paie`) | 1 |
+| `federal/settlement` `$.instalments.otherResidentThreshold` | 3 000 | `cra-acomptes-qui-paie` (`cra-acomptes-qui-paie`) | 1 |
+| `federal/settlement` `$.instalments.dueDates[0..3]` (`month`, `day`) | 3 et 15, 6 et 15, 9 et 15, 12 et 15 | `cra-acomptes-dates-limites` (`cra-acomptes-dates-limites`) | 1 |
+| `federal/settlement` `$.eiOverpayment.minimumInsurableEarnings` | 2 000 | `cra-guide-5000-g-2025` (`cra-guide-5000-g-2025-page-42`, ligne 31200) | 3 |
+| `quebec/settlement` `$.instalments.threshold` | 1 800 | `revenu-quebec-tp1026-2026` (`revenu-quebec-tp1026-2026`, « Modalités », page 3) | 1 |
+| `quebec/settlement` `$.instalments.dueDates[0..3]` (`month`, `day`) | 3 et 15, 6 et 15, 9 et 15, 12 et 15 | `revenu-quebec-tp1026-2026` (ligne 52, page 2) | 1 |
+| `quebec/settlement` `$.balanceDueDate` (`month`, `day`) | 4 et 30 | `revenu-quebec-tp1-guide-2025` (`revenu-quebec-tp1-guide-2025`, « Date limite », page 8) | 3 |
+| `quebec/settlement` `$.qpipOutsideQuebec.minimumWorkIncome` | 2 000 | `revenu-quebec-tp1-annexe-r-2025` (`revenu-quebec-tp1-annexe-r-2025`, en tête) | 3 |
+| `federal/payroll` `$.cpp.quebecTaxTreatment.deductionRate` | 0,01 | `revenu-quebec-le35-2026` (`revenu-quebec-le35-2025`, lignes 22 et 70) | 2 |
+| `federal/payroll` `$.cpp.quebecTaxTreatment.secondEnhancementDeductedShare` | 1 | `revenu-quebec-le35-2026` (`revenu-quebec-le35-2025`, lignes 78.1 et 79) | 2 |
+
+- **Changements par rapport à la liste de 2.1** : le seuil et les échéances du Québec citent le TP-1026 de 2026 plutôt que le guide de la TP-1 de 2025 (niveau 1 sur un document de l'année) ; le seuil du RQAP cite l'annexe R de 2025 plutôt que la lettre de 2010 ; `balanceDueDate`, les constantes K et KP du T4127 et `cpp.quebecTaxTreatment` s'ajoutent, que la liste de 2.1 n'avait pas vus (la date du solde sert au périmètre de la trésorerie, point 3).
+- **« À confirmer »** : aucune valeur n'est restée sans source officielle ; comme toute citation `captured`, les 40 s'affichent « À confirmer » jusqu'à la contre-vérification du mainteneur (P3). Les quatre interprétations 3 demandent sa revue : trois règles écrites pour 2025 appliquées à 2026 (seuil de 2 000 $ de l'AE, du RQAP, date du solde au 30 avril), faute du guide, de la TP-1 et de l'annexe R de 2026 ; les deux interprétations 2 combinent des lignes du LE-35 de 2026 pour un seul employeur.
+- **Lecture des documents de Revenu Québec** (nouvelle section de [`../research/navetteur.md`](../research/navetteur.md), citations retrouvées mot pour mot par un script) : l'annexe R retranche du RQAP le trop-payé d'AE transféré par l'ARC (pas de double paiement) ; le LE-35 déduit les suppléments du RPC à la ligne 248 ; le TP-1015.F donne la retenue du Québec du cas inverse, et sans TP-1015.3 l'employeur ne tient compte que du montant personnel de base ; le TP-1015.G de 2026 écrit la règle de l'établissement (niveau 1 désormais) et ne dit rien d'une retenue de l'impôt du Québec par un employeur hors du Québec ; le TP-1026 tranche l'hypothèse des acomptes égaux (ligne 52, « divisé par 4 »). **Correction** : le TP-1026 ne compte pas le RQAP de l'annexe R dans les acomptes, qui sont le quart de l'impôt de la ligne 432 moins le transfert de la ligne 454 ; à 85 000 $, l'ordre de grandeur de 2.1 donne quatre acomptes de 823,02 $, et non environ 858 $.
+- `bash scripts/check.sh` : code 0 (1 000 tests unitaires, 91 d'architecture, 47 d'intégration).
+- HardSlice : rien à l'épreuve (des données JSON, leur README et un test) ; aucune entrée ajoutée au journal des frictions. Le format de `data/` est propre au dépôt : ce qu'il a demandé (une date en deux valeurs) est écrit ci-dessus et dans `data/README.md`.
+
+#### Ce qui change les tâches suivantes
+
+- 2.3 : les feuilles citent ces chemins. Le montant transféré à la ligne 43800 attend toujours la décision du mainteneur (aucun document de Revenu Québec ne le fixe) ; les acomptes égaux sont tranchés par le TP-1026. L'acompte du navetteur est le quart de l'impôt de la ligne 432 moins la ligne 454, sans le RQAP de la ligne 439, payé avec le solde au 30 avril 2027 (`$.balanceDueDate`) ; le seuil de 1 800 $ se compare à cet impôt net (niveau 3). La retenue du Québec du cas inverse suit le TP-1015.F (partie 2.1.1) avec E au seul montant personnel de base, sans TP-1015.3 (hypothèse proposée dans la recherche, à écrire dans chaque feuille), à dix paies. La TP-1 du navetteur déduit les suppléments du RPC à la ligne 248 (`$.cpp.quebecTaxTreatment`).
+- 2.4 : lit `$.cpp.quebecTaxTreatment` de `federal/payroll.json` pour l'impôt du Québec du navetteur et retire ses deux chemins de `NotYetRead` dans `TaxationReferenceTests` ; une tâche qui ajoute une valeur à un des cinq fichiers l'y ajoute, avec la tâche qui la lira.
+- 2.5 : traduit les cinq nouveaux sujets (`withholding` des trois juridictions, `settlement` fédéral et du Québec) dans le contrat de `Taxation` ; ils ne touchent pas `TaxationReferenceTests`. La traduction de `taxConstants` vérifie qu'il y a une constante par tranche du fichier `income-tax` de la même juridiction. Le crédit « 0,14 × E » du TP-1015.F est `$.nonRefundableCreditRate` de `quebec/income-tax.json`, la déduction pour travailleur `$.workerDeduction`, la déduction des suppléments du RRQ (`CSA`) les taux de `quebec/payroll.json`. Le diviseur des acomptes est le nombre de `dueDates` (quatre).
+- Une tâche qui touche ces fichiers peut faire passer à un document de l'année deux groupes de citations d'interprétation 3 de la phase 1, sans changer leurs valeurs : les taux de `quebec/income-tax.json` (`$.brackets[*].rate`, le TP-1015.F de 2026 les écrit, page 5) et `$.qpp.quebecTaxTreatment` de `quebec/payroll.json` (le LE-35 de 2026, partie 1.4). 2.2 ne les a pas changées.
 
 ### 2.3 Cas de référence et oracles 2026 : le navetteur
 

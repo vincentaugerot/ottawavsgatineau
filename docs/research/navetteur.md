@@ -416,15 +416,77 @@ Pour situer la trésorerie du navetteur, un calcul dérivé (niveau 2) des relev
 
 Le RQAP restant dû est le RQAP d'un salarié de Gatineau (`qpip.premium`) moins le trop-payé d'AE (AE du cas d'Ottawa moins celle du cas de Gatineau), que l'ARC transfère. Lecture : dans une situation établie, le navetteur verse des acomptes au Québec dès 85 000 $ (le seuil de 1 800 $ tombe entre 55 000 $ et 85 000 $), environ 858 $ par trimestre à 85 000 $ ; il n'en verse jamais au fédéral. À 30 000 $, la retenue de l'Ontario (1 054,80 $, sans le CIPFR) dépasse de loin son impôt de l'Ontario de résident : c'est le transfert qui est plafonné par l'impôt du Québec, et le fédéral rembourse le reste.
 
+## Lecture des documents de Revenu Québec (tâche 2.2)
+
+Ajouté le 25 novembre 2026 par la tâche 2.2, qui a lu les sept documents du navetteur reçus du mainteneur (dernière section) et écrit les valeurs de `data/2026/` (« Résultat » de 2.2 dans la feuille de route). Chaque citation est copiée du `text.txt` de sa capture, la page étant celle du PDF capturé en entier.
+
+**Annexe R de la TP-1 de 2025 : le RQAP du navetteur n'est pas payé deux fois.** La partie B calcule le RQAP sur le revenu d'emploi hors du Québec (au taux de 2025, 0,494 %, jusqu'au revenu maximal assurable de 98 000 $), puis en retranche la part du trop-payé d'AE que l'ARC a transférée, c'est-à-dire la ligne 45000 de la T1 moins la ligne 45100 :
+
+> « Montant de la ligne 38 moins celui de la ligne 40 »
+> (`revenu-quebec-tp1-annexe-r-2025`, capture `2026-11-25-revenu-quebec-tp1-annexe-r-2025`, partie B, ligne 42 ; ligne 38 : « Montant de la ligne 45000 de votre déclaration de revenus fédérale », ligne 40 : « Montant de la ligne 45100 de votre déclaration de revenus fédérale »)
+
+> « Montant de la ligne 37 moins celui de la ligne 42. Reportez le résultat à la ligne 439 de votre déclaration de revenus provinciale. »
+> (même capture, partie B, ligne 44)
+
+L'effet de la section 3 se confirme (à 85 000 $ en 2026, 138,13 $ restent dus à la ligne 439). Le seuil de 2 000 $ est écrit en tête de l'annexe, pour toute l'annexe (`$.qpipOutsideQuebec.minimumWorkIncome` de `quebec/settlement.json`). Niveau 1 sur l'annexe de 2025, 3 pour 2026 : l'annexe de 2026 n'est pas publiée.
+
+**LE-35 de 2026 : la TP-1 déduit les suppléments du RPC comme ceux du RRQ.** Le formulaire vise exactement le navetteur :
+
+> « Ce formulaire s’adresse à vous si vous résidiez au Québec le 31 décembre 2026 et que vous avez versé des cotisations au Régime de pensions du Canada (RPC) ou reçu un salaire admissible au RPC. »
+> (`revenu-quebec-le35-2026`, capture `2026-11-25-revenu-quebec-le35-2025`, page 1)
+
+La partie 1.4 déduit à la ligne 248 la première cotisation supplémentaire au RPC (1,00 % des gains, ligne 22, bornée par 0,168067 fois la cotisation retenue, soit 0,0100/0,0595) et toute la deuxième (ligne 78.1). Ces deux règles sont maintenant des valeurs citées, `$.cpp.quebecTaxTreatment.deductionRate` et `$.cpp.quebecTaxTreatment.secondEnhancementDeductedShare` de `federal/payroll.json`, à côté de `$.cpp.taxTreatment` (le traitement d'un régime est rangé avec lui, comme `$.qpp.federalTaxTreatment`). Niveau 2 : formulaire de 2026, valeurs lues en combinant ses lignes pour un seul employeur. La ligne 58 du même formulaire porte un trop-payé du RPC à la ligne 452 de la TP-1, aucun avec un seul employeur.
+
+**TP-1015.F de 2026 : la retenue de l'impôt du Québec du cas inverse.** Pour une rémunération fixe, l'employeur annualise la paie, retranche la déduction pour travailleur et la déduction des suppléments du RRQ, applique le taux de la tranche moins une constante, puis le crédit des montants personnels :
+
+> « H = déduction pour travailleur pour la période de paie = (0,06 × D), jusqu’à concurrence de 1 450 $ ÷ P »
+> (`revenu-quebec-tp1015f-2026`, capture `2026-11-25-revenu-quebec-tp1015f-2026`, partie 2.1.1, étape 1, page 13)
+
+> « (T × I) – K – K1 – (0,14 × E) – (0,15 × P × Q) – (0,15 × P × Q1) »
+> (même capture, partie 2.1.1, étape 2, page 15)
+
+Tout y est déjà cité (les tranches et les taux, `$.workerDeduction`, `$.basicPersonalAmount` et `$.nonRefundableCreditRate` de `quebec/income-tax.json`, les taux du RRQ de `quebec/payroll.json` pour la déduction des suppléments `CSA`), sauf les constantes K, arrondies au dollar : elles sont dans `quebec/withholding.json`. Le crédit de 0,14 × E est le taux le plus bas, celui de `$.nonRefundableCreditRate`. Sans formulaire TP-1015.3, E est le seul montant personnel de base :
+
+> « Si vous ne remplissez pas ce formulaire, votre employeur ou le payeur déterminera l’impôt à retenir en tenant compte uniquement du montant personnel de base. »
+> (`revenu-quebec-tp10153-2026`, capture `2026-11-25-revenu-quebec-tp10153-2026`, « Devez-vous remplir ce formulaire? », page 4)
+
+**Hypothèse proposée** pour les cas de 2.3 (niveau 3) : le cas inverse ne remplit pas de TP-1015.3, son employeur retient avec le seul montant personnel de base, sans le montant pour personne vivant seule. Les formules fédérales et de l'Ontario du T4127 avaient de même leurs tranches, leurs taux et leurs montants dans `data/2026/`, sauf leurs constantes K et KP, arrondies au dollar elles aussi : `federal/withholding.json` et `ontario/withholding.json`.
+
+**TP-1015.G de 2026 : la règle de l'établissement, à jour.** Le guide de l'employeur de 2026 écrit ce que les lettres de 2016 et de 2022 disaient (sections 2 et 6, niveau 1 désormais sur un document de l'année) :
+
+> « En règle générale, si une employée ou un employé se présente au travail uniquement à l’un de vos établissements situés à l’extérieur du Québec, ou si elle ou il n’est pas obligé de se présenter au travail à l’un de vos établissements (situés au Québec ou ailleurs), mais qu’elle ou il est payé de l’un de vos établissements situés à l’extérieur du Québec, vous n’avez pas à faire de retenues à la source ni à payer de cotisations d’employeur sur les sommes que vous lui versez. »
+> (`revenu-quebec-tp1015g-2026`, capture `2026-11-25-revenu-quebec-tp1015g-2026`, partie 10.8.2, page 109)
+
+Le guide ne dit rien d'un employeur hors du Québec qui retiendrait l'impôt du Québec sur demande : la section 4 (« Un employeur de l'Ontario retient-il l'impôt du Québec ? ») reste au niveau 3, et la décision du mainteneur s'applique (aucune retenue par défaut).
+
+**TP-1026 de 2026 et IN-105 : quatre acomptes égaux.** La méthode de calcul sur l'année courante divise par quatre l'impôt et les cotisations de l'année, qui tient compte de la ligne 454 :
+
+> « Total de l’impôt du Québec retenu à la source (ligne 451) et de la partie transférable de l’impôt retenu pour une autre province (ligne 454) pour 2025, ou total estimatif de ces montants pour 2026 »
+> (`revenu-quebec-tp1026-2026`, capture `2026-11-25-revenu-quebec-tp1026-2026`, partie 1, ligne 5, page 1)
+
+> « Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026. »
+> (même capture, partie 3.1, ligne 52, page 2)
+
+> « Nous calculerons pour vous vos deux premiers versements pour 2026 en tenant compte de votre déclaration de revenus de 2024, et vos deux derniers versements pour 2026 en tenant compte de votre déclaration de revenus de 2025. »
+> (même capture, « Échéances », page 3)
+
+L'hypothèse des acomptes égaux de la section 5 est donc tranchée par le formulaire (niveau 1) : dans une situation établie au même revenu, les avis de Revenu Québec, calculés sur 2024 et 2025, donnent le même montant. Le seuil de 1 800 $ et les échéances se citent désormais sur le formulaire de 2026 (`quebec/settlement.json`).
+
+**Un constat qui corrige la section 5 et l'ordre de grandeur.** Le TP-1026 part de l'impôt de la ligne 432 de la TP-1 et n'ajoute que les cotisations d'un travail autonome (lignes 36 à 44, « Revenus nets d’entreprise (ligne 27 de l’annexe L de votre déclaration). ») et le Fonds des services de santé et l'assurance médicaments (lignes 46 et 47) : le RQAP de la partie B de l'annexe R (ligne 439) n'entre dans aucune de ses lignes. La section 5 comptait ce RQAP dans l'impôt net du Québec du navetteur. Lu sur le formulaire (niveau 3 pour l'impôt net qui sert au seuil, que les « Modalités » définissent sans nommer les cotisations) : l'acompte du navetteur est le quart de l'impôt de la ligne 432 moins le transfert de la ligne 454, et le RQAP de la ligne 439 se paie avec le solde, au 30 avril. Sur les montants de l'ordre de grandeur, à 85 000 $ : 3 430,20 $ moins 138,13 $ de RQAP, soit 3 292,07 $ d'impôt net et quatre acomptes de 823,02 $ (et non environ 858 $) ; à 55 000 $, 1 502,26 $, sous le seuil, comme avant. Les cas de 2.3 le calculent sur leurs propres montants.
+
+**IN-105 : la retenue supplémentaire au Québec.** La publication propose, à qui a des retenues insuffisantes, d'augmenter sa retenue d'impôt du Québec (« Si vous désirez augmenter votre montant d’impôt retenu à la source, remplissez le formulaire Demande de retenue supplémentaire d’impôt (TP-1017). », `revenu-quebec-in105`, capture `2026-11-25-revenu-quebec-in105`, « Pourquoi payer votre impôt par acomptes provisionnels? ») : comme le TP-1015.3, elle vise un employeur qui retient déjà l'impôt du Québec, pas l'employeur de l'Ontario du navetteur. La note de la réponse sur la retenue supplémentaire possible (périmètre, point 4) reste celle du TD1 au fédéral.
+
+**Ce qui reste ouvert après 2.2.** Le montant transféré à la ligne 43800 (section 4) : aucun de ces documents ne le fixe, l'hypothèse attend toujours la décision du mainteneur pour 2.3. La date du solde de 2026 (30 avril 2027) reste lue sur le guide de 2025 (`$.balanceDueDate`, niveau 3). Les formulaires de 2026 de l'ARC et l'annexe R de 2026.
+
 ## Ce qui reste à confirmer
 
 Tout ce document est « À confirmer » jusqu'à la contre-vérification du mainteneur. En particulier :
 
-1. **Annexe R de la TP-1** : le calcul de la ligne 439, et la prise en compte de la part du trop-payé d'AE que l'ARC transfère à Revenu Québec (section 3).
-2. **LE-35** : la déduction des suppléments du RPC à la ligne 248 (section 3).
-3. **TP-1015.F de 2026** : les formules de retenue de l'impôt du Québec, pour la trésorerie du cas inverse (section 7).
-4. **TP-1015.G et TP-1015.3** : si un employeur hors du Québec peut retenir l'impôt du Québec sur demande, et la règle d'établissement de Revenu Québec à jour (sections 2 et 4).
-5. **IN-105 et TP-1026** : le montant de chaque acompte du Québec, et la date du solde de 2026 (section 5).
+1. **Annexe R de la TP-1** (lue par 2.2 : la ligne 44 retranche le trop-payé d'AE transféré, voir la [lecture de 2.2](#lecture-des-documents-de-revenu-québec-tâche-22)) : le calcul de la ligne 439, et la prise en compte de la part du trop-payé d'AE que l'ARC transfère à Revenu Québec (section 3).
+2. **LE-35** (lue par 2.2 : la ligne 248 déduit les suppléments du RPC, `$.cpp.quebecTaxTreatment`) : la déduction des suppléments du RPC à la ligne 248 (section 3).
+3. **TP-1015.F de 2026** (lue par 2.2 : ses constantes sont dans `quebec/withholding.json`) : les formules de retenue de l'impôt du Québec, pour la trésorerie du cas inverse (section 7).
+4. **TP-1015.G et TP-1015.3** (lus par 2.2 : la règle de l'établissement est à jour ; rien sur une retenue de l'impôt du Québec par un employeur hors du Québec) : si un employeur hors du Québec peut retenir l'impôt du Québec sur demande, et la règle d'établissement de Revenu Québec à jour (sections 2 et 4).
+5. **IN-105 et TP-1026** (lus par 2.2 : quatre acomptes égaux, sans le RQAP de l'annexe R ; la date du solde de 2026 reste lue sur le guide de 2025) : le montant de chaque acompte du Québec, et la date du solde de 2026 (section 5).
 6. **Le montant transféré à la ligne 43800** : l'hypothèse de la section 4, décision du mainteneur.
 7. **Les formulaires de 2026** (5005-R, annexe 10, RC381, T2204, TP-1 et son guide), quand ils paraîtront : toutes les règles lues sur ceux de 2025 restent d'interprétation 3 pour 2026.
 8. **Les trois lettres d'interprétation de Revenu Québec** (2010, 2016, 2022) : actuelles à la date de leur rédaction, elles ne lient pas comme la loi.
@@ -444,6 +506,8 @@ Tous les taux, maximums et formules de cotisation et d'impôt que le navetteur e
 | `data/2026/quebec/settlement.json` `$.instalments.dueDates[0..3]` | les mêmes quatre dates | `revenu-quebec-tp1-guide-2025` | `2026-11-24-revenu-quebec-tp1-guide-2025` | 1 |
 | `data/2026/quebec/settlement.json` `$.qpipOutsideQuebec.minimumWorkIncome` | 2000 | `revenu-quebec-interpretation-07-010276-001` | `2026-11-24-revenu-quebec-interpretation-07-010276-001` | 3 : « d’au moins 2 000 $ » (articles 50, 54 et 55, 2010) ; à recouper par l'annexe R |
 | `data/2026/quebec/withholding.json` (les paramètres des formules de retenue de l'impôt du Québec de 2026) | à relever | `revenu-quebec-tp1015f-2026` | `2026-11-25-revenu-quebec-tp1015f-2026` | 1 attendu |
+
+**Écrites par 2.2**, avec ces changements (table complète dans le « Résultat » de 2.2) : les seuils et les échéances du Québec citent le TP-1026 de 2026 ; le seuil du RQAP cite l'annexe R de 2025 ; le seuil de l'AE cite la ligne 31200 du guide de 2025, page 42 ; `quebec/settlement.json` gagne `$.balanceDueDate` (le 30 avril, interprétation 3) ; une date s'écrit en deux valeurs citées, `month` et `day` ; `quebec/withholding.json` n'a que les constantes K du TP-1015.F, et `federal/withholding.json` et `ontario/withholding.json` les constantes K et KP du T4127, tout le reste des formules étant déjà cité ; `federal/payroll.json` gagne `$.cpp.quebecTaxTreatment` (LE-35).
 
 Ne sont pas proposés, faute d'usage dans la v1 : le taux prescrit des intérêts (fédéral et Québec), les 10 % et 75 % du Québec, la pénalité fédérale : les cas supposent des acomptes payés à temps. Les règles du RC381, de l'annexe 10 et du T2204 sont des calculs sur des valeurs existantes : elles vont dans le domaine, chacune avec sa citation dans la trace (lignes ci-dessous).
 

@@ -1,0 +1,249 @@
+{
+  "year": 2026,
+  "jurisdiction": "federal",
+  "subject": "settlement",
+  "quebecTaxTransfer": {
+    "maximumShare": {
+      "value": 0.45,
+      "citation": {
+        "source": "cra-ligne-43800",
+        "quote": "Vous pouvez transférer à la Province de Québec jusqu'à 45 % de l'impôt sur le revenu figurant dans les feuillets de renseignements qui vous ont été émis par des payeurs hors du Québec.",
+        "location": "Page « Ligne 43800 : Transfert d'impôt pour les résidents du Québec », section du montant maximal du transfert",
+        "capture": "2026-11-24-cra-ligne-43800",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Part maximale de l'impôt retenu hors du Québec que la ligne 43800 transfère au Québec, lue telle quelle et écrite en fraction ; la page, sans année, vaut pour la déclaration de 2026, et le guide 5000-G de 2025 (page 58) dit de même. Le montant transféré, au choix du contribuable jusqu'à ce maximum, n'est pas une donnée (hypothèse de la recherche du navetteur, section 4)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
+  "instalments": {
+    "quebecResidentThreshold": {
+      "value": 1800,
+      "citation": {
+        "source": "cra-acomptes-qui-paie",
+        "quote": "Si votre impôt net à payer en 2025 ou en 2024 est aussi supérieur à 3 000 $, ou 1 800 $ pour le Québec.",
+        "location": "Page « Qui doit payer des acomptes provisionnels », section « Impôt net à payer en 2025 ou en 2024 »",
+        "capture": "2026-11-24-cra-acomptes-qui-paie",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Seuil de l'impôt net fédéral à payer d'un résident du Québec au 31 décembre, lu tel quel ; la même page l'écrit pour 2026 (« supérieur à 3 000 $, ou 1 800 $ pour le Québec ») et pour 2025 ou 2024 : les acomptes sont dus quand il est dépassé l'année courante et l'une des deux précédentes."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "otherResidentThreshold": {
+      "value": 3000,
+      "citation": {
+        "source": "cra-acomptes-qui-paie",
+        "quote": "Si votre impôt net à payer est supérieur à 3 000 $, ou 1 800 $ pour le Québec.",
+        "location": "Page « Qui doit payer des acomptes provisionnels », section « Impôt net à payer en 2026 »",
+        "capture": "2026-11-24-cra-acomptes-qui-paie",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Seuil de l'impôt net fédéral à payer d'un résident d'une autre province au 31 décembre (le cas inverse), lu tel quel ; la même page l'écrit pour 2025 ou 2024, et la province de résidence au 31 décembre fixe le seuil."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "dueDates": [
+      {
+        "month": {
+          "value": 3,
+          "citation": {
+            "source": "cra-acomptes-dates-limites",
+            "quote": "La plupart des personnes qui doivent payer des acomptes provisionnels d'impôt pour 2026 doivent le faire au plus tard à ces dates limites de paiement : 15 mars 15 juin 15 septembre 15 décembre",
+            "location": "Page « Dates limites de paiement » des acomptes provisionnels, section « Dates limites de paiement », première date (« 15 mars »)",
+            "capture": "2026-11-24-cra-acomptes-dates-limites",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Mois de la première échéance de 2026 lu tel quel (« mars »), écrit en nombre (1 à 12)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "day": {
+          "value": 15,
+          "citation": {
+            "source": "cra-acomptes-dates-limites",
+            "quote": "La plupart des personnes qui doivent payer des acomptes provisionnels d'impôt pour 2026 doivent le faire au plus tard à ces dates limites de paiement : 15 mars 15 juin 15 septembre 15 décembre",
+            "location": "Page « Dates limites de paiement » des acomptes provisionnels, section « Dates limites de paiement », première date (« 15 mars »)",
+            "capture": "2026-11-24-cra-acomptes-dates-limites",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Jour de la première échéance de 2026 lu tel quel (« 15 mars »)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "month": {
+          "value": 6,
+          "citation": {
+            "source": "cra-acomptes-dates-limites",
+            "quote": "La plupart des personnes qui doivent payer des acomptes provisionnels d'impôt pour 2026 doivent le faire au plus tard à ces dates limites de paiement : 15 mars 15 juin 15 septembre 15 décembre",
+            "location": "Page « Dates limites de paiement » des acomptes provisionnels, section « Dates limites de paiement », deuxième date (« 15 juin »)",
+            "capture": "2026-11-24-cra-acomptes-dates-limites",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Mois de la deuxième échéance de 2026 lu tel quel (« juin »), écrit en nombre (1 à 12)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "day": {
+          "value": 15,
+          "citation": {
+            "source": "cra-acomptes-dates-limites",
+            "quote": "La plupart des personnes qui doivent payer des acomptes provisionnels d'impôt pour 2026 doivent le faire au plus tard à ces dates limites de paiement : 15 mars 15 juin 15 septembre 15 décembre",
+            "location": "Page « Dates limites de paiement » des acomptes provisionnels, section « Dates limites de paiement », deuxième date (« 15 juin »)",
+            "capture": "2026-11-24-cra-acomptes-dates-limites",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Jour de la deuxième échéance de 2026 lu tel quel (« 15 juin »)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "month": {
+          "value": 9,
+          "citation": {
+            "source": "cra-acomptes-dates-limites",
+            "quote": "La plupart des personnes qui doivent payer des acomptes provisionnels d'impôt pour 2026 doivent le faire au plus tard à ces dates limites de paiement : 15 mars 15 juin 15 septembre 15 décembre",
+            "location": "Page « Dates limites de paiement » des acomptes provisionnels, section « Dates limites de paiement », troisième date (« 15 septembre »)",
+            "capture": "2026-11-24-cra-acomptes-dates-limites",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Mois de la troisième échéance de 2026 lu tel quel (« septembre »), écrit en nombre (1 à 12)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "day": {
+          "value": 15,
+          "citation": {
+            "source": "cra-acomptes-dates-limites",
+            "quote": "La plupart des personnes qui doivent payer des acomptes provisionnels d'impôt pour 2026 doivent le faire au plus tard à ces dates limites de paiement : 15 mars 15 juin 15 septembre 15 décembre",
+            "location": "Page « Dates limites de paiement » des acomptes provisionnels, section « Dates limites de paiement », troisième date (« 15 septembre »)",
+            "capture": "2026-11-24-cra-acomptes-dates-limites",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Jour de la troisième échéance de 2026 lu tel quel (« 15 septembre »)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "month": {
+          "value": 12,
+          "citation": {
+            "source": "cra-acomptes-dates-limites",
+            "quote": "La plupart des personnes qui doivent payer des acomptes provisionnels d'impôt pour 2026 doivent le faire au plus tard à ces dates limites de paiement : 15 mars 15 juin 15 septembre 15 décembre",
+            "location": "Page « Dates limites de paiement » des acomptes provisionnels, section « Dates limites de paiement », quatrième date (« 15 décembre »)",
+            "capture": "2026-11-24-cra-acomptes-dates-limites",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Mois de la quatrième échéance de 2026 lu tel quel (« décembre »), écrit en nombre (1 à 12)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "day": {
+          "value": 15,
+          "citation": {
+            "source": "cra-acomptes-dates-limites",
+            "quote": "La plupart des personnes qui doivent payer des acomptes provisionnels d'impôt pour 2026 doivent le faire au plus tard à ces dates limites de paiement : 15 mars 15 juin 15 septembre 15 décembre",
+            "location": "Page « Dates limites de paiement » des acomptes provisionnels, section « Dates limites de paiement », quatrième date (« 15 décembre »)",
+            "capture": "2026-11-24-cra-acomptes-dates-limites",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Jour de la quatrième échéance de 2026 lu tel quel (« 15 décembre »)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "eiOverpayment": {
+    "minimumInsurableEarnings": {
+      "value": 2000,
+      "citation": {
+        "source": "cra-guide-5000-g-2025",
+        "quote": "Si le total de vos gains assurables est de 2 000 $ ou moins, n’inscrivez aucune cotisation à la ligne 31200 de votre déclaration. Inscrivez plutôt le total à la ligne 45000 de votre déclaration.",
+        "location": "Guide 5000-G de 2025, ligne 31200, « Gains assurables », page 42",
+        "capture": "2026-11-24-cra-guide-5000-g-2025-page-42",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 3,
+          "justification": "Seuil des gains assurables à 2 000 $ ou moins duquel toute l'AE retenue est rendue comme paiement en trop (ligne 45000) ; écrit pour 2025 (de même la ligne 18 de l'annexe 10 de 2025) et appliqué à 2026, le guide de 2026 n'étant pas publié."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  }
+}

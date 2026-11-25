@@ -175,6 +175,46 @@
           }
         }
       }
+    },
+    "quebecTaxTreatment": {
+      "deductionRate": {
+        "value": 0.01,
+        "citation": {
+          "source": "revenu-quebec-le35-2026",
+          "quote": "Montant de la ligne 21 multiplié par 1,00 % Première cotisation supplémentaire requise au RPC",
+          "location": "Formulaire LE-35 (2026-10), partie 1.1 « Cotisation requise au RPC », ligne 22, reprise à la ligne 70 de la partie 1.4 « Déduction pour les cotisations supplémentaires au RRQ ou au RPC », pages 1 et 4",
+          "capture": "2026-11-25-revenu-quebec-le35-2025",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 2,
+            "justification": "Part des gains ouvrant droit à pension au RPC que la ligne 248 de la TP-1 déduit : la ligne 72 prend le moins élevé de la cotisation au RPC retenue multipliée par 0,168067 (soit 0,0100/0,0595) et de la première cotisation supplémentaire requise (ligne 70, 1,00 % des gains de la ligne 18), égales avec un seul employeur au RPC et aucun salaire au RRQ ; formulaire de 2026 d'un résident du Québec qui a cotisé au RPC."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "secondEnhancementDeductedShare": {
+        "value": 1,
+        "citation": {
+          "source": "revenu-quebec-le35-2026",
+          "quote": "Additionnez les montants des lignes 72 et 78.1. Reportez le résultat à la ligne 248 de votre déclaration si vous n’avez gagné aucun revenu comme travailleur autonome.",
+          "location": "Formulaire LE-35 (2026-10), partie 1.4 « Déduction pour les cotisations supplémentaires au RRQ ou au RPC », lignes 78.1 et 79, page 5",
+          "capture": "2026-11-25-revenu-quebec-le35-2025",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 2,
+            "justification": "Toute la deuxième cotisation supplémentaire au RPC se déduit à la ligne 248 : la ligne 78.1 prend le moins élevé de la deuxième cotisation supplémentaire requise (ligne 75, celle du RPC à la ligne 25) et des cotisations supplémentaires retenues (ligne 78.19), égales avec un seul employeur ; formulaire de 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
     }
   },
   "ei": {
