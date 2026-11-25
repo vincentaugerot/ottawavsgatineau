@@ -1,0 +1,45 @@
+22 canada.ca/impots
+Alberta
+K1P = 0,08 × TCP
+Où :
+TCP = Le total des montants de crédits d’impôt non remboursables déclarés sur le formulaire TD1AB. Si le
+formulaire TD1AB n’est pas soumis, le TCP s’élève à 22 769 $.
+K2P = [(0,08 × (P × C × (0,0495/0,0595), maximum 3 519,45 $ × (PM/12))) + (0,08 × (P × AE, maximum 1 123,07 $))]
+K2RP = [(0,08 × (P × C × (0,0495/0,0595), maximum (3 519,45 $ × (PM/12) – (DQ × (0,0495/0,0630)) + (DQ ×
+(0,0530/0,0630))))) + (0,08 × (P × AE, maximum 1 123,07 $))]
+K5P = ((K1P + K2P*) – 4 896,00 $ ) × 0,25
+Si le résultat est négatif, K5P = 0 $
+* Pour les employés transférés du Québec à l’Alberta, remplacer K2P par K2RP
+Colombie-Britannique
+S = Où A ≤ 25 570 $, S est égal au moins élevé des deux montants suivants :
+i) T4;
+ii) 575 $
+= Où 25 570 $ < A ≤ 41 722 $, S est égal au moins élevé des deux montants suivant :
+i) T4;
+ii) 575 $ – [(A – 25 570 $) × 3,56 %]
+= Où A > 41 722 $
+= 0 $
+Manitoba
+LCP = Le moins élevé des deux montants suivants :
+i) 1 800 $;
+ii) 15 % du montant déduit ou retenu pour la période de paie pour acquérir votre bien, par l’employé, d’actions
+approuvées du capital-actions d’une société à capital de risque de travailleurs visés par règlement
+Remarque :
+Le crédit maximal du LCP pour toute l’année ne peut pas dépasser 1 800 $.
+Nouveau-Brunswick
+LCP = Le moins élevé des deux montants suivants :
+i) 2 000 $;
+ii) 20 % du montant déduit ou retenu pour la période de paie pour acquérir votre bien, par l’employé, d’actions
+approuvées du capital-actions d’une société à capital de risque de travailleurs visés par règlement
+Remarque :
+Le crédit maximal du LCP pour toute l’année ne peut pas dépasser 2 000 $.
+Nouvelle-Écosse
+LCP = Le moins élevé des deux montants suivants :
+i) 2 000 $;
+ii) 20 % du montant déduit ou retenu pour la période de paie pour acquérir votre bien, par l’employé, d’actions
+approuvées du capital-actions d’une société à capital de risque de travailleurs visés par règlement
+Remarque :
+Le crédit maximal du LCP pour toute l’année ne peut pas dépasser 2 000 $.
+Ontario
+V1 = Où T4 ≤ 5 818 $
+V1 = 0 $

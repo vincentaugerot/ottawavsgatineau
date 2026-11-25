@@ -1,0 +1,53 @@
+{
+  "flow": "cra-pdoc",
+  "case": "data/reference-cases/2026/gatineau-commuter-30000.json",
+  "inputs": {
+    "year": "2026",
+    "province": "ONTARIO",
+    "periods": "10",
+    "salaryPerPeriod": "3000.00",
+    "claimCode": "CLAIM_CODE_1"
+  },
+  "amounts": [
+    {
+      "key": "federal-tax",
+      "label": "Retenue d'impôt fédéral, somme des 10 paies",
+      "amount": 1397.4
+    },
+    {
+      "key": "provincial-tax",
+      "label": "Retenue d'impôt provincial, somme des 10 paies",
+      "amount": 1054.8
+    },
+    {
+      "key": "pension",
+      "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+      "amount": 1576.7
+    },
+    {
+      "key": "second-pension",
+      "label": "Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10",
+      "amount": 0
+    },
+    {
+      "key": "ei",
+      "label": "Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10",
+      "amount": 489
+    },
+    {
+      "key": "additional-pension",
+      "label": "Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies",
+      "amount": 265
+    },
+    {
+      "key": "pensionable-earnings",
+      "label": "Gains ouvrant droit à pension, « Total pour ce dossier » de la paie 10",
+      "amount": 30000
+    },
+    {
+      "key": "insurable-earnings",
+      "label": "Gains assurables, « Total pour ce dossier » de la paie 10",
+      "amount": 30000
+    }
+  ]
+}

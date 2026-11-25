@@ -1151,7 +1151,7 @@ Valeurs relevées :
 
 ### 2.3 Cas de référence et oracles 2026 : le navetteur
 
-- [ ] À faire.
+- [x] Fait le 2026-11-25.
 
 Contexte : la vérité contre laquelle le calcul du navetteur sera testé (D5), écrite à la main depuis les formulaires et les données de 2.2, puis confrontée aux oracles. Mêmes cinq revenus qu'en phase 1 (30 000 $, 55 000 $, 85 000 $, 125 000 $ et 250 000 $), pour lire l'écart avec les cas `gatineau-single-*` directement.
 
@@ -1171,6 +1171,25 @@ Critères d'acceptation :
 - `pnpm --dir tools/capture test` et le check réussissent.
 
 HardSlice à l'épreuve : rien (outillage et documents). Le dire dans le résumé.
+
+#### Résultat
+
+- **Lieu de travail** : `workplace` ne prend plus que `ottawa` ou `gatineau`, la ville de l'employeur, sa province d'emploi (`data/reference-cases/README.md`, `ReferenceCases`) ; `remote` est refusé (`Reports_a_workplace_other_than_the_city_of_the_employer`).
+- **Dix cas et leurs feuilles** : `gatineau-commuter-<revenu>` (le navetteur, `workplace` `ottawa`) et `ottawa-commuter-<revenu>` (le cas inverse, `workplace` `gatineau`), aux cinq revenus de la phase 1, au format de 1.10, statut `captured`. Dix paies égales du 15 mars au 15 décembre, une situation établie, aucune retenue volontaire. Chaque feuille a, en plus des lignes annuelles, un tableau des retenues de chaque paie (T4127 option 1, TP-1015.F partie 2.1.1). Les lignes reprises telles quelles d'un cas `single` (l'impôt du Québec du navetteur, le revenu net et l'impôt sur le revenu imposable du cas inverse) le sont au cent, vérifiées par le générateur des feuilles.
+- **Formulaires suivis** : le RC381 (pages 3 à 9) au lieu de l'annexe 8 ; l'annexe 10 (navetteur) et le T2204 (cas inverse) pour l'AE et le RQAP ; la TP-1 avec son annexe R (ligne 439) et le LE-35 (ligne 248) pour le navetteur ; la T1 jusqu'au solde (ligne 172 de la 5005-R, 167 de la 5006-R) ; le TP-1026 pour les acomptes du Québec. Captures ajoutées : pages 13, 22, 29, 30 et 32 du T4127, pages 3, 4 et 9 du RC381.
+- **README** : 16 identifiants nouveaux (`ei.overpayment`, `ei.net-overpayment`, `federal.qpip-outside-quebec-amount`, `qpip.outside-quebec-premium`, `quebec.cpp-deduction`, `ontario.qpp-base-amount`, `withholding.federal-tax`, `withholding.ontario-tax`, `withholding.quebec-tax`, `settlement.federal.tax-withheld`, `settlement.federal.quebec-transfer`, `settlement.federal.balance`, `settlement.quebec.transfer`, `settlement.quebec.balance`, `instalments.federal.quarterly`, `instalments.quebec.quarterly`) ; deux colonnes de formulaire de plus, une par sorte de cas `commuter` ; les paires comparées selon le lieu de travail, et les totaux des cas `commuter`. Un solde négatif est un remboursement (`-29,76 $` dans la colonne du montant, au format du test).
+- **Transfert de la ligne 43800** : décision du mainteneur du 2026-11-25, le plus petit de 45 % de l'impôt retenu, de l'excédent de l'impôt retenu sur l'impôt fédéral net après l'abattement, et de la ligne 450 de la TP-1 (RQAP compris). La ligne 432 n'aurait changé que le cas à 30 000 $.
+- **Ce que donnent les cas** (`docs/research/navetteur.md`, « Les cas de référence ») : l'effet annuel du lieu de travail est celui du régime de pension, de −81,91 $ à −219,76 $ pour le navetteur contre `gatineau-single`, de +79,77 $ à +201,44 $ pour le cas inverse contre `ottawa-single`. La trésorerie change : le navetteur reçoit un remboursement fédéral (29,76 $ à 3 559,16 $), verse dès 85 000 $ quatre acomptes au Québec (823,02 $ à 2 783,64 $) et lui doit le RQAP de la ligne 439 au 30 avril (le solde, de 0,00 $ à 1 557,26 $) ; le cas inverse ne doit aucun acompte et reçoit un remboursement fédéral de 804,71 $ à 7 816,27 $.
+- **Oracles** : deux relevés par cas, 20 captures du 2026-11-25. Le CDRP (parcours `cra-pdoc`, province d'emploi lue dans `workplace`) contrôle les retenues et les cotisations au cent près, à 0,10 $ au plus : il calcule en virgule flottante, et un demi-cent exact (0,0595 × 2 650,00 $ = 157,675 $) y est arrondi vers le bas, contre la règle du T4127 que suivent les feuilles. Le calculateur du ministère des Finances du Québec (navetteur) et TaxTips.ca (cas inverse) ne demandent pas le lieu de travail : ils calculent le cas `single` du côté de la résidence, et chaque écart de plus d'un dollar s'explique par la cotisation de base au RPC ou au RRQ, plus l'écart déjà expliqué du cas `single` (assurance médicaments, CIPFR affiché) ou l'arrondi au dollar. Aucun écart inexpliqué ; aucune erreur de feuille. Aucun oracle ne couvre `settlement.*` ni `instalments.*`.
+- **`tools/capture`** : les parcours prenaient déjà la province d'emploi du lieu de travail ; aucun code ne change (version 0.5.0, celle des relevés). Tests ajoutés : `cra-pdoc` paie le navetteur en Ontario et le cas inverse au Québec, les deux calculateurs refusent le cas `commuter` qu'ils ne couvrent pas et saisissent l'autre comme le cas `single` du même revenu. `pnpm --dir tools/capture test` : 70 tests réussis. README du parcours à jour.
+- `git diff` sur les dix cas de la phase 1 : vide. `bash scripts/check.sh` : code 0 (1 003 tests unitaires, 91 d'architecture, 47 d'intégration).
+- HardSlice : rien à l'épreuve (outillage et documents) ; aucune entrée ajoutée au journal des frictions.
+
+#### Ce qui change les tâches suivantes
+
+- 2.4 : les lignes annuelles des dix cas sont celles des tableaux « Cotisations » à « Total » de leurs feuilles. Le navetteur reprend l'impôt du Québec de `gatineau-single` (le LE-35 déduit les mêmes suppléments que l'annexe U) ; son fédéral est celui d'un résident du Québec avec la base du RPC (ligne 30800), l'AE au taux du Québec (ligne 31200, annexe 10 ligne 24) et le RQAP à payer (ligne 31210). Le cas inverse a le fédéral et l'impôt de l'Ontario d'un résident de l'Ontario avec la base du RRQ (lignes 30800 et 58240) et l'AE hors Québec (T2204 ligne 16). Les totaux : voir le README. Les comparaisons d'oracle se lisent contre les cas `single` du côté de la résidence, selon leurs explications.
+- 2.4 : les paires comparées par `GET /comparisons?workplace=` sont celles du README (`workplace=ottawa` : `ottawa-single` et `gatineau-commuter` ; `workplace=gatineau` : `ottawa-commuter` et `gatineau-single`).
+- 2.5 : les lignes `withholding.*`, `settlement.*` et `instalments.*`, et le tableau des paies de chaque feuille (facteurs au cent, la moitié vers le haut). Comparé au CDRP, un écart de quelques cents vient de l'arrondi du CDRP, pas du calcul. Le transfert suit la décision ci-dessus ; les acomptes du Québec sont le quart de la ligne 432 moins la ligne 454 quand il dépasse 1 800 $.
 
 ### 2.4 Taxation et Comparison : l'impôt et les cotisations du navetteur
 

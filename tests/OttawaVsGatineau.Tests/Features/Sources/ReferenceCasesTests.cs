@@ -68,6 +68,36 @@ public sealed partial class ReferenceCasesTests : IDisposable
     }
 
     [Fact]
+    public void The_five_commuters_of_Gatineau_who_work_in_Ottawa_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/gatineau-commuter-125000.json",
+            "data/reference-cases/2026/gatineau-commuter-250000.json",
+            "data/reference-cases/2026/gatineau-commuter-30000.json",
+            "data/reference-cases/2026/gatineau-commuter-55000.json",
+            "data/reference-cases/2026/gatineau-commuter-85000.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
+    public void The_five_residents_of_Ottawa_who_work_in_Gatineau_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/ottawa-commuter-125000.json",
+            "data/reference-cases/2026/ottawa-commuter-250000.json",
+            "data/reference-cases/2026/ottawa-commuter-30000.json",
+            "data/reference-cases/2026/ottawa-commuter-55000.json",
+            "data/reference-cases/2026/ottawa-commuter-85000.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
     public void The_line_identifiers_of_the_README_are_listed_once_each()
     {
         LineIds.ShouldContain("cpp.base");
@@ -200,6 +230,14 @@ public sealed partial class ReferenceCasesTests : IDisposable
             $"{Case}: side: 'ontario' is none of ottawa, gatineau.",
             $"{Case}: verification: Only the maintainer can set the verification status CounterChecked.",
         ]);
+    }
+
+    [Fact]
+    public void Reports_a_workplace_other_than_the_city_of_the_employer()
+    {
+        Copy(json => json.Replace("\"workplace\": \"ottawa\"", "\"workplace\": \"remote\""));
+
+        ErrorsOfCopy().ShouldBe([$"{Case}: household.adults[0].workplace: 'remote' is none of ottawa, gatineau."]);
     }
 
     [Fact]

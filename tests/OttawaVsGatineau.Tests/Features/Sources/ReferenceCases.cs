@@ -21,7 +21,7 @@ internal static partial class ReferenceCases
 
     private static readonly IReadOnlySet<string> Ages = new HashSet<string>(StringComparer.Ordinal) { "under-65" };
 
-    private static readonly IReadOnlySet<string> Workplaces = new HashSet<string>(StringComparer.Ordinal) { "ottawa", "gatineau", "remote" };
+    private static readonly IReadOnlySet<string> Workplaces = new HashSet<string>(StringComparer.Ordinal) { "ottawa", "gatineau" };
 
     private static readonly IReadOnlySet<string> Housings = new HashSet<string>(StringComparer.Ordinal) { "tenant" };
 

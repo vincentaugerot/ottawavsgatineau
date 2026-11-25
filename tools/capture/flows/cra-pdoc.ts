@@ -12,6 +12,8 @@ import { parseFrenchAmount, singleAdult, sum, type Flow, type FlowAmount, type F
  * The personal credits are those of claim code 1 on the federal and provincial TD1 forms, the basic personal amount alone, which the
  * calculator reduces itself for a high income, from the pay of the period (T4127, formula of the BPAF).
  * The calculator computes the federal tax, and the provincial tax of every province but Quebec, whose tax Revenu Québec withholds.
+ * The province of employment is that of the workplace of the adult, the city of the employer, and not the side of the case: a commuter of
+ * Gatineau who works in Ottawa is paid in Ontario, a resident of Ottawa who works in Gatineau in Quebec.
  */
 export const PERIODS = 10;
 

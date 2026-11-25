@@ -1,0 +1,50 @@
+Protégé B une fois rempli
+Partie 2 – Nombre de mois à utiliser pour votre calcul des cotisations au RPC et au RRQ
+Calculez vos cotisations en déterminant le nombre de mois pendant lesquels les règles du RPC et du RRQ s'appliquaient
+à vous en 2025.
+Inscrivez « 12 » aux lignes A et B sauf si l'une des conditions suivantes s'applique :
+Ligne A – RPC
+a) Vous avez atteint l'âge de 18 ans en 2025. Inscrivez à la ligne A le nombre de mois dans l'année qui suit le mois où vous
+avez eu 18 ans.
+b) Vous receviez une prestation d'invalidité du RPC ou du RRQ pendant toute l'année 2025. Inscrivez « 0 » à la ligne A.
+Si vous avez commencé à recevoir ou cessé de recevoir une prestation d'invalidité du RPC ou du RRQ en 2025, inscrivez
+à la ligne A le nombre de mois pendant lesquels vous ne l'avez pas reçue.
+c) Vous étiez âgé de 65 à 70 ans en 2025 et receviez une pension de retraite du RPC ou du RRQ, et vous avez choisi de
+cesser de verser des cotisations au RPC en 2025. Inscrivez à la ligne A le nombre de mois dans l'année jusqu'au mois et
+incluant le mois où vous avez fait ce choix. Si vous avez gagné un revenu d'un travail indépendant en 2025 et que vous
+avez inscrit un mois à la ligne 50372 de la partie 1, inscrivez à la ligne A le nombre de mois dans l'année avant le mois
+que vous avez inscrit à la ligne 50372.
+d) Vous étiez âgé de 65 à 70 ans en 2025 et receviez une pension de retraite du RPC ou du RRQ, et vous avez choisi de cesser
+de verser des cotisations au RPC dans une année précédente sans avoir révoqué ce choix. Inscrivez « 0 » à la ligne A.
+e) Vous étiez âgé de 65 à 70 ans en 2025 et receviez une pension de retraite du RPC ou du RRQ, vous avez choisi de
+cesser de verser des cotisations au RPC au cours d'une année précédente et vous avez révoqué ce choix en 2025.
+Inscrivez à la ligne A le nombre de mois dans l'année suivant le mois où vous avez révoqué ce choix. Si vous avez gagné
+un revenu d'un travail indépendant en 2025 et que vous avez inscrit un mois à la ligne 50374 de la partie 1, inscrivez à
+la ligne A le nombre de mois dans l'année suivant le mois et incluant le mois que vous avez inscrit à la ligne 50374.
+f) Vous avez atteint l'âge de 70 ans en 2025 et vous n'avez pas choisi de cesser de verser des cotisations au RPC.
+Inscrivez à la ligne A le nombre de mois dans l'année jusqu'au mois et incluant le mois où vous avez eu 70 ans.
+g) Vous étiez âgé de 70 ans ou plus pendant toute l'année 2025. Inscrivez « 0 » à la ligne A.
+h) Le particulier est décédé en 2025. Inscrivez à la ligne A le nombre de mois dans l'année jusqu'au mois et incluant le mois
+du décès du particulier.
+Si plus d'une condition ci-dessus s'applique à vous, calculez le nombre de mois en fonction des conditions combinées et
+inscrivez le résultat à la ligne A.
+AInscrivez le nombre de mois pendant lesquels le RPC s'est appliqué en 2025. (1) (maximum 12)
+Ligne B – RRQ
+a) Vous avez atteint l'âge de 18 ans en 2025. Inscrivez à la ligne B le nombre de mois dans l'année qui suit le mois où vous
+avez eu 18 ans.
+b) Vous receviez une prestation d'invalidité du RPC ou du RRQ pendant toute l'année 2025. Inscrivez « 0 » à la ligne B.
+Si vous avez commencé à recevoir ou cessé de recevoir une prestation d'invalidité du RPC ou du RRQ en 2025,
+inscrivez à la ligne B le nombre de mois pendant lesquels vous ne l'avez pas reçue.
+c) Vous aviez 73 ans ou plus à la fin de 2025 (ou si la personne est décédée en 2025 mais aurait eu 73 ans à la fin de
+2025), inscrivez « 0 » à la ligne B.
+d) Le particulier est décédé en 2025. Inscrivez à la ligne B le nombre de mois dans l'année jusqu'au mois incluant le mois
+du décès du particulier.
+Si plus d'une condition ci-dessus s'applique à vous, calculez le nombre de mois en fonction des conditions combinées et
+inscrivez le résultat à la ligne B.
+BInscrivez le nombre de mois pendant lesquels le RRQ s'est appliqué en 2025. (1) (maximum 12)
+(1) Le nombre de mois que vous inscrivez à la ligne A et à la ligne B sera le même sauf si l'une des conditions suivantes s'applique :
+• Vous avez choisi de cesser de verser des cotisations au RPC.
+• Vous avez révoqué au cours de l'année un choix fait au cours d'une année précédente pour cesser de cotiser au RPC.
+• Vous êtes âgé de 70 ans ou plus.
+Le nombre de mois que vous inscrivez à la ligne A ne peut pas être plus élevé que celui que vous inscrivez à la ligne B.
+RC381 F (25) Page 3 de 21

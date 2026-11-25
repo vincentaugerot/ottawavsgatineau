@@ -1,0 +1,880 @@
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-03-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	0,00	3 000,00
+Cotisations au RRQ	0,00	166,95
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	0,00	3 000,00
+Cotisations à l'AE retenues	0,00	39,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-04-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	3 000,00	6 000,00
+Cotisations au RRQ	166,95	333,90
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	3 000,00	6 000,00
+Cotisations à l'AE retenues	39,00	78,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-05-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	6 000,00	9 000,00
+Cotisations au RRQ	333,90	500,85
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	6 000,00	9 000,00
+Cotisations à l'AE retenues	78,00	117,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-06-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	9 000,00	12 000,00
+Cotisations au RRQ	500,85	667,80
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	9 000,00	12 000,00
+Cotisations à l'AE retenues	117,00	156,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-07-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	12 000,00	15 000,00
+Cotisations au RRQ	667,80	834,75
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	12 000,00	15 000,00
+Cotisations à l'AE retenues	156,00	195,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-08-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	15 000,00	18 000,00
+Cotisations au RRQ	834,75	1 001,70
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	15 000,00	18 000,00
+Cotisations à l'AE retenues	195,00	234,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-09-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	18 000,00	21 000,00
+Cotisations au RRQ	1 001,70	1 168,65
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	18 000,00	21 000,00
+Cotisations à l'AE retenues	234,00	273,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-10-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	21 000,00	24 000,00
+Cotisations au RRQ	1 168,65	1 335,60
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	21 000,00	24 000,00
+Cotisations à l'AE retenues	273,00	312,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-11-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	24 000,00	27 000,00
+Cotisations au RRQ	1 335,60	1 502,55
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	24 000,00	27 000,00
+Cotisations à l'AE retenues	312,00	351,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-12-15 (AAAA-MM-JJ)
+Province d'emploi
+Québec
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+S.O.
+Revenu du salaire ou traitement		3 000,00	
+Revenu total monétaire			3 000,00
+Retenue d'impôt fédéral	115,25		
+Retenue d'impôt provincial	0,00		
+Total des retenues d'impôts sur le revenu		115,25	
+Retenues pour le RRQ (1)		166,95	
+Retenues pour le RRQ2(1)		0,00	
+Retenues pour l'AE		39,00	
+Total des retenues			321,20
+Montant net			2 678,80
+Autres montants
+Retenues des cotisations supplémentaires du RRQ
+26,50
+Revenu imposable pour la période de paie
+2 973,50
+Gains ouvrant droit à pension pour la période de paie
+3 000,00
+Gains assurables pour la période de paie
+3 000,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	27 000,00	30 000,00
+Cotisations au RRQ	1 502,55	1 669,50
+Cotisations au RRQ2	0,00	0,00
+Gains assurables	27 000,00	30 000,00
+Cotisations à l'AE retenues	351,00	390,00
+
+1. Pour RRQ seulement, ce montant devrait être remis à Revenu Québec 
+Remarque: ce lien chargera l'information dans une autre fenêtre ou onglet
+.
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de rentes du Québec pour l'année est 4 479,30 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RRQ2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RRQ2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 

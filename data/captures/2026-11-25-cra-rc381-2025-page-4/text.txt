@@ -1,0 +1,45 @@
+Protégé B une fois rempli
+Partie 2 – Nombre de mois à utiliser pour votre calcul des cotisations au RPC et au RRQ (suite)
+Calcul au prorata mensuel pour 2025
+Nombre
+de mois Maximum des gains
+ouvrant droit à pension
+Montant maximal soumis
+aux deuxièmes cotisations
+supplémentaires
+Maximum
+supplémentaire des gains
+ouvrant droit à pension
+Exemption de base
+maximale
+1 5 941,67 $ 825,00 $ 6 766,67 $ 291,67 $
+2 11 883,33 $ 1 650,00 $ 13 533,33 $ 583,33 $
+3 17 825,00 $ 2 475,00 $ 20 300,00 $ 875,00 $
+4 23 766,67 $ 3 300,00 $ 27 066,67 $ 1 166,67 $
+5 29 708,33 $ 4 125,00 $ 33 833,33 $ 1 458,33 $
+6 35 650,00 $ 4 950,00 $ 40 600,00 $ 1 750,00 $
+7 41 591,67 $ 5 775,00 $ 47 366,67 $ 2 041,67 $
+8 47 533,33 $ 6 600,00 $ 54 133,33 $ 2 333,33 $
+9 53 475,00 $ 7 425,00 $ 60 900,00 $ 2 625,00 $
+10 59 416,67 $ 8 250,00 $ 67 666,67 $ 2 916,67 $
+11 65 358,33 $ 9 075,00 $ 74 433,33 $ 3 208,33 $
+12 71 300,00 $ 9 900,00 $ 81 200,00 $ 3 500,00 $
+Remarque : Si vous avez commencé à recevoir des prestations de retraite du RPC en 2025, votre montant de l'exemption
+de base pourrait être calculé au prorata par l'ARC.
+Inscrivez les montants correspondants du tableau de calcul au prorata mensuel ci-dessus en utilisant le nombre de mois
+des lignes A et B.
+RPC :
+CVotre maximum des gains ouvrant droit à pension pour 2025 (maximum 71 300 $)
+D
+Votre montant maximal soumis aux deuxièmes cotisations supplémentaires
+pour 2025 (maximum 9 900 $)
+EVotre maximum supplémentaire des gains ouvrant droit à pension pour 2025 (maximum 81 200 $)
+FVotre exemption de base maximale pour 2025 (maximum 3 500 $)
+RRQ :
+GVotre maximum des gains ouvrant droit à pension pour 2025 (maximum 71 300 $)
+H
+Votre montant maximal soumis aux deuxièmes cotisations supplémentaires
+pour 2025 (maximum 9 900 $)
+IVotre maximum supplémentaire des gains ouvrant droit à pension pour 2025 (maximum 81 200 $)
+JVotre exemption de base maximale pour 2025 (maximum 3 500 $)
+RC381 F (25) Page 4 de 21

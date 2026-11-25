@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-t4127-2026-page-22",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26f.pdf",
+  "capturedAt": "2026-11-25T09:16:00.743Z",
+  "httpStatus": 200,
+  "title": "T4127(F), Formules pour le calcul informatisé",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 22,
+  "pdfPageCount": 50,
+  "fileSha256": "dd4da484dbb17c837cccd95822fa999c0c24a8b3320f334abe16f893940e89d0",
+  "textSha256": "91bf7466fe6a202029fbd154a8bfc48962635d2c4780d7977952eb5b9231d116",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

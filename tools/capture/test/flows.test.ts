@@ -15,6 +15,8 @@ import { entries, newCapturesDir, pngSize, runCapture, startServer, stopServer }
 const CASES = fileURLToPath(new URL('../../../data/reference-cases/2026/', import.meta.url));
 const ottawa = (income: number) => join(CASES, `ottawa-single-${income}.json`);
 const gatineau = (income: number) => join(CASES, `gatineau-single-${income}.json`);
+const gatineauCommuter = (income: number) => join(CASES, `gatineau-commuter-${income}.json`);
+const ottawaCommuter = (income: number) => join(CASES, `ottawa-commuter-${income}.json`);
 
 const readJson = async <T>(path: string) => JSON.parse(await readFile(path, 'utf8')) as T;
 const amountOf = (amounts: FlowAmounts, key: string) => {
@@ -178,6 +180,27 @@ describe('a flow', { concurrency: 3 }, () => {
     assert.equal(amountOf(amounts, 'second-pension'), 0);
   });
 
+  test('cra-pdoc takes the province of employment from the workplace of the case, not from its side', async () => {
+    const capturesDir = await newCapturesDir();
+    const toOttawa = await runCapture([
+      '--flow', 'cra-pdoc', '--case', gatineauCommuter(30000), '--url', `${baseUrl}/pdoc/beta/entry`, '--id', '2026-11-25-test-cdrp-to-ottawa', '--captures-dir', capturesDir,
+    ]);
+    const toGatineau = await runCapture([
+      '--flow', 'cra-pdoc', '--case', ottawaCommuter(30000), '--url', `${baseUrl}/pdoc/beta/entry`, '--id', '2026-11-25-test-cdrp-to-gatineau', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(toOttawa.code, 0, toOttawa.stderr);
+    assert.equal(toGatineau.code, 0, toGatineau.stderr);
+    const ontario = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-cdrp-to-ottawa', 'amounts.json'));
+    const quebecPay = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-cdrp-to-gatineau', 'amounts.json'));
+    assert.equal(ontario.case, 'data/reference-cases/2026/gatineau-commuter-30000.json');
+    assert.equal(ontario.inputs['province'], 'ONTARIO');
+    assert.ok(amountOf(ontario, 'provincial-tax')! > 0);
+    assert.equal(quebecPay.case, 'data/reference-cases/2026/ottawa-commuter-30000.json');
+    assert.equal(quebecPay.inputs['province'], 'QUEBEC');
+    assert.equal(amountOf(quebecPay, 'provincial-tax'), 0);
+  });
+
   test('finances-quebec-revenu-disponible enters a person living alone and reads the column 2026, a dash read as none', async () => {
     const capturesDir = await newCapturesDir();
     const run = await runCapture([
@@ -244,6 +267,8 @@ describe('the arguments of a flow', { concurrency: 3 }, () => {
     ['a case that does not exist', ['--flow', 'cra-pdoc', '--case', ottawa(31000), '--id', '2026-11-24-test-x'], /Cannot read the case/],
     ['a case of Gatineau for the calculator of Ontario', ['--flow', 'taxtips-ontario', '--case', gatineau(30000), '--id', '2026-11-24-test-x'], /covers a resident of Ontario/],
     ['a case of Ottawa for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawa(30000), '--id', '2026-11-24-test-x'], /covers a person living alone in Quebec/],
+    ['a commuter of Gatineau for the calculator of Ontario', ['--flow', 'taxtips-ontario', '--case', gatineauCommuter(30000), '--id', '2026-11-25-test-x'], /covers a resident of Ontario/],
+    ['a resident of Ottawa who works in Gatineau for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawaCommuter(30000), '--id', '2026-11-25-test-x'], /covers a person living alone in Quebec/],
     ['a flow with a selector', ['--flow', 'cra-pdoc', '--case', ottawa(30000), '--selector', 'main', '--id', '2026-11-24-test-x'], /do not apply to a flow/],
     ['a flow with open details', ['--flow', 'cra-pdoc', '--case', ottawa(30000), '--open-details', '--id', '2026-11-24-test-x'], /do not apply to a flow/],
     ['a flow with a file', ['--flow', 'cra-pdoc', '--case', ottawa(30000), '--file', 'guide.pdf', '--url', 'https://example.org/', '--id', '2026-11-24-test-x'], /give one of them/],
@@ -263,5 +288,12 @@ describe('the arguments of a flow', { concurrency: 3 }, () => {
     assert.equal(quebec.url, 'https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp');
     assert.equal(taxtips.url, 'https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm');
     assert.deepEqual(taxtips.inputsOf(readCase(ottawa(125000))), { province: 'ON', year: '2026', birthYear: '1986', workersBenefit: 'N', employmentIncome: '125000' });
+  });
+
+  test('a calculator that asks no workplace enters a commuter as the single person of the same side and income', () => {
+    for (const income of [30000, 55000, 85000, 125000, 250000]) {
+      assert.deepEqual(quebec.inputsOf(readCase(gatineauCommuter(income))), quebec.inputsOf(readCase(gatineau(income))));
+      assert.deepEqual(taxtips.inputsOf(readCase(ottawaCommuter(income))), taxtips.inputsOf(readCase(ottawa(income))));
+    }
   });
 });

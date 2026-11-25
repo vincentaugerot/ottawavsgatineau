@@ -1,0 +1,153 @@
+{
+  "flow": "taxtips-ontario",
+  "case": "data/reference-cases/2026/ottawa-commuter-125000.json",
+  "inputs": {
+    "province": "ON",
+    "year": "2026",
+    "birthYear": "1986",
+    "workersBenefit": "N",
+    "employmentIncome": "125000"
+  },
+  "amounts": [
+    {
+      "key": "cpp-enhanced-deduction",
+      "label": "Deduction for enhanced CPP contributions on employment income, 22215",
+      "amount": -1127
+    },
+    {
+      "key": "federal-tax-before-credits",
+      "label": "Federal tax before non-refundable tax credits (A), Line 40400",
+      "amount": 21966
+    },
+    {
+      "key": "ontario-tax-before-credits",
+      "label": "ON tax before non-refundable tax credits (A), Line 40400",
+      "amount": 9448
+    },
+    {
+      "key": "federal-basic-personal-amount",
+      "label": "Basic personal amount, federal, Line 30000",
+      "amount": 16452
+    },
+    {
+      "key": "ontario-basic-personal-amount",
+      "label": "Basic personal amount, ON, Line 30000",
+      "amount": 12989
+    },
+    {
+      "key": "federal-ei-amount",
+      "label": "Employment insurance, federal, Lines 31200",
+      "amount": 1123
+    },
+    {
+      "key": "ontario-ei-amount",
+      "label": "Employment insurance, ON, Lines 31200",
+      "amount": 1123
+    },
+    {
+      "key": "federal-cpp-amount",
+      "label": "CPP on employment earnings (excluding enhanced CPP), federal, Line 30800",
+      "amount": 3519
+    },
+    {
+      "key": "ontario-cpp-amount",
+      "label": "CPP on employment earnings (excluding enhanced CPP), ON, Line 30800",
+      "amount": 3519
+    },
+    {
+      "key": "federal-canada-employment-amount",
+      "label": "Canada employment credit amount, Line 31260",
+      "amount": 1501
+    },
+    {
+      "key": "federal-credit-amounts",
+      "label": "Subtotal for non-refundable tax credits (B), federal, Line 33500",
+      "amount": 22596
+    },
+    {
+      "key": "ontario-credit-amounts",
+      "label": "Subtotal for non-refundable tax credits (B), ON, Line 33500",
+      "amount": 17632
+    },
+    {
+      "key": "federal-non-refundable-credits",
+      "label": "Line 33800 Non-refundable tax credits, federal",
+      "amount": -3163
+    },
+    {
+      "key": "ontario-non-refundable-credits",
+      "label": "Line 33800 Non-refundable tax credits, ON",
+      "amount": -890
+    },
+    {
+      "key": "federal-tax-after-credits",
+      "label": "Tax subtotal before dividend tax credits (A) - (C), federal",
+      "amount": 18802
+    },
+    {
+      "key": "ontario-tax-after-credits",
+      "label": "Tax subtotal before dividend tax credits (A) - (C), ON",
+      "amount": 8558
+    },
+    {
+      "key": "ontario-surtax",
+      "label": "Ontario provincial surtax",
+      "amount": 948
+    },
+    {
+      "key": "federal-basic-tax",
+      "label": "Subtotal basic federal tax (zero if negative), Line 42900",
+      "amount": 18802
+    },
+    {
+      "key": "ontario-basic-tax",
+      "label": "Subtotal basic ON tax (zero if negative), Line 42900",
+      "amount": 9506
+    },
+    {
+      "key": "federal-net-tax",
+      "label": "Fed Line 42000 Net federal tax",
+      "amount": 18802
+    },
+    {
+      "key": "ontario-tax-reduction",
+      "label": "Tax reduction - non-refundable, can’t exceed tax prior to reduction",
+      "amount": 0
+    },
+    {
+      "key": "ontario-lift-credit",
+      "label": "ON low income individuals and families tax (LIFT) credit - non-refundable",
+      "amount": 0
+    },
+    {
+      "key": "ontario-health-premium",
+      "label": "Ontario health premium",
+      "amount": 750
+    },
+    {
+      "key": "ontario-tax",
+      "label": "Provincial or territorial tax (zero if negative), Line 42800",
+      "amount": 10256
+    },
+    {
+      "key": "total-income-tax",
+      "label": "Total federal and ON income taxes",
+      "amount": 29058
+    },
+    {
+      "key": "cpp-paid",
+      "label": "CPP & enhanced CPP paid on employment income",
+      "amount": 4646
+    },
+    {
+      "key": "ei-paid",
+      "label": "EI paid on employment income",
+      "amount": 1123
+    },
+    {
+      "key": "total",
+      "label": "Total taxes, clawbacks, CPP/EI premiums",
+      "amount": 34828
+    }
+  ]
+}

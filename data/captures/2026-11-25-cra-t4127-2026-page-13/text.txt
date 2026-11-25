@@ -1,0 +1,47 @@
+canada.ca/impots 13
+Chapitre 4 – Option 1 – Formules d’impôt
+Cette option permet de déterminer les retenues d’impôt fédéral et provincial ou territorial sur les salaires, les traitements, les
+avantages imposables, le revenu de pension, les commissions et autres paiements périodiques. Cette option peut être aussi utilisée
+pour calculer l’impôt sur les primes ou les autres paiements non périodiques.
+Nous utilisons également l’option 1, à l’exception de quelques facteurs, pour déterminer les retenues d’impôt prévues dans la
+publication T4032, Tables de retenues sur la paie, et la publication T4008, Tables supplémentaires de retenues sur la paie,
+pour chaque province et territoire, ainsi que pour le Canada au-delà des limites d’une province ou d’un territoire et pour
+l’extérieur du Canada. L’option 1 est également utilisée dans le CDRP pour ses calculs fiscaux.
+Aperçu de l’option 1
+En général, les étapes de l’option 1 sont les suivantes :
+1. Déterminez le revenu imposable pour la période de paie (rémunération moins déductions admissibles) et multipliez-le par le
+nombre de périodes de paie comprises dans l’année afin d’obtenir une estimation du revenu imposable annuel. Ce montant du
+revenu imposable est le facteur A.
+2. Calculez l’impôt fédéral de base sur le revenu imposable annuel estimatif, après les crédits d’impôt fédéraux non
+remboursables admissibles. L’impôt fédéral de base est le facteur T3.
+3. Calculez l’impôt annuel fédéral à payer. Ce facteur est T1.
+4. Calculez l’impôt provincial ou territorial de base sur le revenu imposable annuel estimatif, après les crédits d’impôt
+personnels provinciaux ou territoriaux. Le facteur T4 représente l’impôt provincial ou territorial de base.
+5. Calculez la retenue annuelle d’impôt provincial ou territorial. Ce facteur est T2.
+6. Pour obtenir l’estimation des retenues d’impôt fédérales et provinciales ou territoriales pour la période de paie, additionnez
+l’impôt fédéral et provincial ou territorial et divisez le résultat par le nombre de périodes de paie. Ce facteur est T.
+Des règles spéciales s’appliquent pour déterminer le revenu annuel des employés payés à commission. Un calcul est fourni
+également pour déterminer les retenues d’impôt pour les primes, les augmentations salariales rétroactives et les autres paiements
+non périodiques.
+Remarque :
+Si un employé ou un pensionné a un revenu d’une autre source pour lequel aucune retenue d’impôt n’a été effectuée
+(notamment un revenu de placements ou une pension alimentaire), il se pourrait qu’il ait un montant d’impôt à payer
+lorsqu’il produira sa déclaration de revenus et de prestations pour l’année. Dans ce cas, l’employé ou le pensionné peut
+demander des retenues d’impôt supplémentaires, le facteur L, en utilisant le formulaire TD1.
+Étape 1 – Formule pour calculer le revenu imposable annuel (A)
+A = Revenu imposable annuel
+= [P × (I – F – F2 – F5A – U1)] – HD – F1
+Si le résultat est négatif, T = L.
+Employés à commission seulement :
+A = I1 – F* – F2* – F5A – U1* – HD – F1 – E
+Si le résultat est négatif, T = L.
+* Montant estimé des retenues pour l’année. Dans le cas des cotisations au régime enregistré incluses dans F, vous
+devrez vous informer auprès de l’employé rémunéré à commission pour connaître la retenue annuelle estimée ou
+prévue. Nous vous recommandons de prévenir vos employés de ne pas excéder le plafond de cotisation à leur
+REER pour l’année. Cela comprend uniquement les cotisations qui devraient être retenues à la source.
+P = Nombre de périodes de paie dans l’année :
+Hebdomadaire P = 52 (ou 53, selon le cas)
+Aux deux semaines P = 26 (ou 27, selon le cas)
+Bimensuelle P = 24
+Mensuelle P = 12
+Autres P = 10, 13, 22, ou tout autre nombre de périodes de paie pour l’année

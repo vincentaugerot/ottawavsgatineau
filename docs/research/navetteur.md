@@ -223,6 +223,8 @@ Le plus grand employeur de la région, la paye de la fonction publique fédéral
 
 **Niveau.** 1 pour le taux maximal de 45 % et le lien entre les deux lignes. 3 pour le montant transféré : la loi laisse le choix au contribuable, et aucune source ne dit lequel retenir. **Hypothèse proposée** (à trancher par le mainteneur pour 2.2) : le simulateur transfère le plus petit de trois montants, 45 % de l'impôt retenu, l'excédent de l'impôt retenu sur l'impôt fédéral net après abattement, et l'impôt du Québec à payer. Ainsi aucune des deux déclarations ne devient un solde dû par le transfert, et l'écart restant tombe là où l'impôt manque. Le choix ne change jamais le coût annuel, seulement la répartition entre le remboursement fédéral et le solde du Québec.
 
+**Décision du mainteneur (2026-11-25, tâche 2.3).** L'hypothèse est retenue, et l'impôt du Québec à payer du troisième montant est la ligne 450 de la TP-1, le RQAP de la ligne 439 compris, et non la ligne 432 : le transfert de la ligne 454 se déduit de la ligne 450, et le plafonner à la ligne 432 laisserait un solde du RQAP au Québec en face d'un remboursement fédéral. Sur les cas de 2026, les deux lectures ne diffèrent qu'à 30 000 $ (30,00 $ de transfert de plus).
+
 ### Les retenues supplémentaires qu'un salarié peut demander
 
 **Règle.** Le salarié peut demander une retenue d'impôt fédéral supplémentaire par le TD1 (facteur L) ; la paye fédérale le propose au salarié dont la province de résidence diffère de la province d'emploi, et nomme le formulaire TP-1015.3 pour une retenue de l'impôt du Québec.
@@ -478,6 +480,38 @@ L'hypothèse des acomptes égaux de la section 5 est donc tranchée par le formu
 
 **Ce qui reste ouvert après 2.2.** Le montant transféré à la ligne 43800 (section 4) : aucun de ces documents ne le fixe, l'hypothèse attend toujours la décision du mainteneur pour 2.3. La date du solde de 2026 (30 avril 2027) reste lue sur le guide de 2025 (`$.balanceDueDate`, niveau 3). Les formulaires de 2026 de l'ARC et l'annexe R de 2026.
 
+## Les cas de référence (tâche 2.3)
+
+Les dix cas `commuter` de 2026 (`data/reference-cases/2026/`, feuilles dans `docs/reference-cases/2026/`) suivent les règles de ce document, payés en dix paies, dans une situation établie, sans retenue volontaire, avec le transfert de la section 4 tranché par le mainteneur (le plafond est l'impôt et les cotisations du Québec de la ligne 450). Un montant négatif du solde est un remboursement.
+
+Le navetteur, contre le même foyer dont l'employeur est à Gatineau :
+
+| Revenu | Navetteur, total | `gatineau-single`, total | Écart | Retenu | Transfert (43800) | Fédéral (172) | Acomptes du Québec | Solde du Québec |
+|---|---|---|---|---|---|---|---|---|
+| 30 000,00 $ | 4 261,59 $ | 4 343,50 $ | −81,91 $ | 2 452,10 $ | 1 032,54 $ | −256,26 $ | 4 × 0,00 $ | 0,00 $ |
+| 55 000,00 $ | 12 609,24 $ | 12 768,42 $ | −159,18 $ | 7 177,50 $ | 3 229,88 $ | −86,27 $ | 4 × 0,00 $ | 1 557,26 $ |
+| 85 000,00 $ | 24 720,55 $ | 24 940,31 $ | −219,76 $ | 15 550,59 $ | 6 997,77 $ | −29,76 $ | 4 × 823,02 $ | 138,12 $ |
+| 125 000,00 $ | 40 236,63 $ | 40 456,39 $ | −219,76 $ | 29 058,68 $ | 13 076,41 $ | −307,68 $ | 4 × 1 375,15 $ | 215,51 $ |
+| 250 000,00 $ | 101 245,01 $ | 101 464,77 $ | −219,76 $ | 87 684,57 $ | 39 458,06 $ | −3 559,16 $ | 4 × 2 783,64 $ | 215,52 $ |
+
+Le cas inverse, contre le même foyer dont l'employeur est à Ottawa :
+
+| Revenu | Cas inverse, total | `ottawa-single`, total | Écart | Retenu (fédéral et Québec) | Paiement en trop d'AE et de RQAP (45000) | Fédéral (167) |
+|---|---|---|---|---|---|---|
+| 30 000,00 $ | 3 842,89 $ | 3 763,12 $ | +79,77 $ | 2 459,10 $ | 30,00 $ | −804,71 $ |
+| 55 000,00 $ | 11 284,63 $ | 11 138,72 $ | +145,91 $ | 8 611,90 $ | 55,00 $ | −1 523,27 $ |
+| 85 000,00 $ | 21 522,02 $ | 21 320,58 $ | +201,44 $ | 18 784,10 $ | 138,13 $ | −3 418,58 $ |
+| 125 000,00 $ | 35 022,11 $ | 34 827,72 $ | +194,39 $ | 34 223,13 $ | 215,53 $ | −5 434,92 $ |
+| 250 000,00 $ | 93 648,82 $ | 93 454,42 $ | +194,40 $ | 95 231,19 $ | 215,53 $ | −7 816,27 $ |
+
+Ce que les cas ont établi :
+
+- **L'effet annuel du lieu de travail est celui du régime de pension.** L'impôt du Québec du navetteur est celui d'un salarié de Gatineau, ligne pour ligne (le LE-35 déduit les mêmes suppléments que l'annexe U), et son AE et son RQAP de l'année sont ceux d'un salarié de Gatineau une fois l'annexe 10 et l'annexe R réglées. Seul le RPC change : une cotisation de base plus basse (4,95 % au lieu de 5,3 %), donc moins de cotisations et un crédit fédéral plus bas. Le cas inverse est le miroir : le RRQ coûte plus que le RPC, son crédit fédéral et de l'Ontario est plus élevé, et l'AE et le RQAP retenus reviennent par le T2204 à l'AE d'un salarié d'Ottawa.
+- **La trésorerie, elle, change.** Le navetteur reçoit un remboursement fédéral et, dès 85 000 $, verse quatre acomptes au Québec ; le solde du Québec qui reste est le RQAP de la ligne 439, que le TP-1026 n'inclut pas dans les acomptes (section « Lecture des documents de Revenu Québec »). Le cas inverse ne doit aucun acompte : l'impôt du Québec retenu dépasse l'impôt de l'Ontario, et la T1 rembourse l'écart.
+- **Les oracles ne connaissent pas le lieu de travail.** Le CDRP prend la province d'emploi (le parcours `cra-pdoc` la lit dans `workplace`) et ne connaît pas la résidence : ses relevés reprennent ceux des cas `single` du même côté que l'employeur, au cent. Le calculateur du ministère des Finances du Québec et TaxTips.ca ne demandent ni l'un ni l'autre (la question ouverte de la section « Oracles » sur TaxTips.ca est tranchée : il suppose le RPC et l'AE hors Québec) : ils calculent le cas `single` du côté de la résidence. Chaque écart de plus d'un dollar s'explique par la cotisation de base au RPC ou au RRQ, plus l'écart, déjà expliqué, du cas `single` (l'assurance médicaments, le CIPFR affiché) ou l'arrondi au dollar.
+- **Arrondi du CDRP.** Le CDRP calcule en virgule flottante : une cotisation de la paie qui tombe sur un demi-cent exact (0,0595 × 2 650,00 $ = 157,675 $) y donne 157,67 $ et non 157,68 $, la moitié vers le haut qu'écrit le T4127. Les feuilles suivent le T4127 ; les écarts de quelques cents des relevés en viennent (au plus 0,10 $ sur l'année).
+- **Aucun oracle des déclarations annuelles** : les lignes `settlement.*` et `instalments.*` ne se vérifient que par les feuilles, comme la section « Oracles » le prévoyait.
+
 ## Ce qui reste à confirmer
 
 Tout ce document est « À confirmer » jusqu'à la contre-vérification du mainteneur. En particulier :
@@ -487,7 +521,7 @@ Tout ce document est « À confirmer » jusqu'à la contre-vérification du main
 3. **TP-1015.F de 2026** (lue par 2.2 : ses constantes sont dans `quebec/withholding.json`) : les formules de retenue de l'impôt du Québec, pour la trésorerie du cas inverse (section 7).
 4. **TP-1015.G et TP-1015.3** (lus par 2.2 : la règle de l'établissement est à jour ; rien sur une retenue de l'impôt du Québec par un employeur hors du Québec) : si un employeur hors du Québec peut retenir l'impôt du Québec sur demande, et la règle d'établissement de Revenu Québec à jour (sections 2 et 4).
 5. **IN-105 et TP-1026** (lus par 2.2 : quatre acomptes égaux, sans le RQAP de l'annexe R ; la date du solde de 2026 reste lue sur le guide de 2025) : le montant de chaque acompte du Québec, et la date du solde de 2026 (section 5).
-6. **Le montant transféré à la ligne 43800** : l'hypothèse de la section 4, décision du mainteneur.
+6. **Le montant transféré à la ligne 43800** : l'hypothèse de la section 4, tranchée par le mainteneur le 2026-11-25 (plafond à la ligne 450) ; elle reste d'interprétation 3, la loi laissant le choix au contribuable.
 7. **Les formulaires de 2026** (5005-R, annexe 10, RC381, T2204, TP-1 et son guide), quand ils paraîtront : toutes les règles lues sur ceux de 2025 restent d'interprétation 3 pour 2026.
 8. **Les trois lettres d'interprétation de Revenu Québec** (2010, 2016, 2022) : actuelles à la date de leur rédaction, elles ne lient pas comme la loi.
 
@@ -518,7 +552,7 @@ Ne sont pas proposés, faute d'usage dans la v1 : le taux prescrit des intérêt
 | CDRP de l'ARC (`cra-cdrp`), province d'emploi ONTARIO | A | Navetteur : retenues fédérale et de l'Ontario, RPC, AE au taux hors Québec. Le CDRP ne connaît pas la résidence : ses relevés sont ceux des cas d'Ottawa au même revenu, déjà capturés (`2026-11-24-cra-cdrp-ottawa-single-<revenu>`), que les cas du navetteur peuvent citer tels quels, ou reprendre sous leur propre identifiant si `ReferenceCases` exige une capture par cas | l'annexe 10, le RC381, la ligne 43800, la TP-1 |
 | CDRP de l'ARC, province d'emploi QUÉBEC | A | Cas inverse : retenue fédérale avec abattement, RRQ, AE au taux du Québec (relevés des cas de Gatineau, `2026-11-24-cra-cdrp-gatineau-single-<revenu>`) | la retenue de l'impôt du Québec et le RQAP (le CDRP calcule les impôts de toutes les provinces sauf le Québec), le T2204 |
 | Calculateur du revenu disponible de Finances Québec (`finances-quebec-calculateur-revenu-disponible`) | A | L'impôt du Québec et le RQAP d'un résident du Québec : un second contrôle de la ligne 450 et du RQAP annuel du navetteur, qui sont ceux d'un salarié de Gatineau au RPC près | l'emploi hors du Québec : il ne demande que la situation, le revenu et l'âge (champs `#Situation`, `#Revenu1`, `#AgeAdulte1` du parcours), et suppose le RRQ |
-| TaxTips.ca (`taxtips-calculateur-impot-canada`) | C | L'impôt d'un résident de l'Ontario (cas inverse), comme en phase 1 | à vérifier par 2.3 : s'il prend une province d'emploi différente de la résidence ; rien ne le montre ici |
+| TaxTips.ca (`taxtips-calculateur-impot-canada`) | C | L'impôt d'un résident de l'Ontario (cas inverse), comme en phase 1 | vérifié par 2.3 : il ne demande pas la province d'emploi et suppose le RPC (section « Les cas de référence ») |
 | Calcul des retenues de Revenu Québec | A | La retenue de l'impôt du Québec du cas inverse | Revenu Québec refuse l'outil : à chercher et relever par le mainteneur s'il publie un calculateur ; sinon la feuille de calcul sur le TP-1015.F reste le seul contrôle |
 
 Aucun oracle officiel ne calcule les déclarations annuelles du navetteur (annexe 10, RC381, transfert, annexe R) : les lignes `settlement.*` ne se vérifient que par leur feuille de calcul (D5), et le restent « À confirmer » jusqu'à la contre-vérification du mainteneur.
