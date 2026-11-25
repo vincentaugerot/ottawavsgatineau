@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-cioceif-feuille-seules-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-cout-energie-impot-fonciers-feuille-calcul-personnes-seules-sans-enfants-2026.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-cout-energie-impot-fonciers-feuille-calcul-personnes-seules-sans-enfants-2026.html",
+  "capturedAt": "2026-11-25T14:40:32.096Z",
+  "httpStatus": 200,
+  "title": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers (CIOCEIF) pour 2026 – Feuille de calcul pour personnes seules sans enfants - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "7fb66a1683ffea9c2dde2a65e0f3a9a5683c50041eab2c26c8d17f4c441a5517",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

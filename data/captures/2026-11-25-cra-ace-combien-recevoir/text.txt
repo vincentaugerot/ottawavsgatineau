@@ -1,0 +1,617 @@
+Passer au contenu principal
+Passer à : Allocation canadienne pour enfants (ACE)
+Passer à « Au sujet du gouvernement »
+Passer à la version HTML simplifiée
+Sélection de la langue
+English
+/ Government of Canada
+Recherche
+Rechercher ARC
+Recherche
+Menu
+MENU
+PRINCIPAL
+ 
+Se connecter
+Se connecter à l'ARC
+Vous êtes ici :
+Canada.ca Impôts Crédits d’impôt et prestations pour les particuliers Allocation canadienne pour enfants (ACE)
+Allocation canadienne pour enfants (ACE)
+
+Sections
+
+Qui peut faire une demande
+Combien vous pourriez recevoir
+Comment faire une demande
+Dates de versement
+Continuer à recevoir vos versements
+Obtenir de l'aide concernant un problème
+
+Allocation canadienne pour enfants (ACE)
+
+Combien vous pourriez recevoir
+
+Les versements de l’allocation canadienne pour enfants (ACE) ne sont pas imposables. Vous n’avez donc pas à les indiquer dans votre déclaration de revenus.
+
+Sur cette page
+Comment les versements sont calculés
+Garde partagée et vos versements
+Recalcul des versements chaque année en juillet
+Autres prestations et crédits payés avec votre versement de l’ACE
+Comment les versements sont calculés
+
+L’Agence du revenu du Canada (ARC) détermine si vous êtes admissible à l’ACE chaque année lorsque vous produisez votre déclaration de revenus. Plus le revenu familial net augmente, moins le montant de l’allocation est élevé.
+
+Les versements de l'ACE sont rajustés en fonction des renseignements suivants :
+
+le nombre d'enfants à votre charge
+l'âge de vos enfants
+le revenu familial net rajusté (RFNR) indiqué dans votre déclaration de revenus de l'année précédente
+Définition du revenu familial net rajusté (RFNR)
+
+Votre RFNR correspond à :
+
+votre revenu familial net (somme des montants de la ligne 23600 de votre déclaration de revenus et, si cela s’applique, de celle de votre époux ou conjoint de fait)
+moins tout revenu de la prestation universelle pour la garde d'enfants (PUGE) ou d'un régime enregistré d'épargne-invalidité (REEI) (lignes 11700 et 12500 de votre déclaration et de revenus ou, si cela s’applique, de celle de votre époux ou conjoint de fait)
+plus tout montant remboursé de la PUGE ou du REEI (lignes 21300 et 23200 de votre déclaration de revenus ou, si cela s’applique, de celle de votre époux ou conjoint de fait)
+Les montants de l’ACE sont calculés en fonction du revenu familial net rajusté
+
+Montants de l'ACE que vous pourriez recevoir selon votre revenu familial net rajusté de 2025 :
+
+Moins de 38 237 $
+Vous recevez le montant maximal pour chaque enfant admissible. Il n’y a aucune réduction.
+De 38 237 $ à 82 847 $
+Le montant de votre allocation est réduit. La réduction correspond à un pourcentage de la partie de votre revenu qui dépasse 38 237 $. Ce pourcentage dépend du nombre d’enfants admissibles.
+Plus de 82 847 $
+Le montant de votre allocation est réduit. La réduction correspond à un montant fixe ajouté à un pourcentage de la partie de votre revenu qui dépasse 82 847 $. Ce pourcentage et le montant fixe dépendent du nombre d’enfants admissibles.
+Comprendre comment les versements de l’ACE sont calculés
+Année courante
+
+Les montants suivants sont pour la période de versement de juillet 2026 à juin 2027 et sont basés sur votre RFNR de 2025.
+
+Allocation canadienne pour enfants maximale
+
+Si votre RFNR est inférieur à 38 237 $, vous recevrez le montant maximal pour chaque enfant, sans réduction.
+
+Pour chaque enfant :
+
+de moins de 6 ans : 8 157 $ par année (679,75 $ par mois)
+de 6 à 17 ans : 6 883 $ par année (573,58 $ par mois)
+
+Exemples :
+
+Pour un enfant né en mars 2027, vous pourriez recevoir votre premier versement de l'ACE en avril 2027 ou au cours du mois suivant celui où vous devenez admissible.
+Pour un enfant qui aura 6 ans en mars 2027, le versement sera calculé selon le taux des moins de 6 ans pour le mois de mars et selon le taux des 6 à 17 ans pour le mois d'avril 2027.
+Pour un enfant qui aura 18 ans en décembre 2026, le dernier versement aura lieu en décembre 2026 selon le taux des 6 à 17 ans.
+Les versements de l'ACE sont calculés en fonction de votre revenu familial net rajusté (RFNR)
+
+Toute réduction du versement maximal de la prestation est liée à votre RFNR et au nombre d'enfants à votre charge.
+
+Les versements diminuent graduellement lorsque le RFNR dépasse 38 237 $.
+
+Vous avez un enfant à charge
+Votre RFNR est inférieur à 38 237 $
+
+Vous recevez le montant maximal sans réduction. Pour votre enfant admissible :
+
+de moins de 6 ans : 8 157 $ par année (679,75 $ par mois)
+de 6 à 17 ans : 6 883 $ par année (573,58 $ par mois)
+Votre RFNR est supérieur à 38 237 $ jusqu'à 82 847 $
+
+La réduction de votre versement total correspond à 7 % de la partie de votre revenu supérieur à 38 237 $.
+
+Calcul de la réduction totale :
+
+ 	 	Revenu familial net rajusté
+−	 	38 237 $
+=	 	partie du revenu qui dépasse la limite
+×	 	7 %
+=	 	réduction totale
+
+Le montant maximal est basé sur vos enfants admissibles :
+
+pour un enfant de moins de 6 ans : 8 157 $ par année
+pour un enfant de 6 à 17 ans : 6 883 $ par année
+
+Calcul de votre versement annuel :
+
+ 	 	Montant maximal des versements
+−	 	réduction totale
+=	 	votre versement annuel
+
+Exemple
+
+Karine a :
+
+un enfant de moins de 6 ans
+un revenu familial net rajusté de 45 000 $
+
+Réduction totale de Karine :
+
+ 	45 000 $	 	(RFNR)
+−	38 237 $	 	 
+=	6 763 $	 	(partie du revenu qui dépasse la limite)
+×	7	%	 
+=	473,41 $	 	(réduction totale)
+
+Le versement annuel de Karine :
+
+ 	8 157 $	 	(montant maximal = 8 157 $ x 1)
+−	473,41 $	 	(réduction totale)
+=	7 683,59 $	 	(versement annuel)
+
+Karine recevrait 7 683,59 $ (approximativement 640,29 $ par mois) de juillet 2026 à juin 2027.
+
+Votre RFNR est supérieur à 82 847 $
+
+La réduction de votre versement total correspond à 3 123 $ + 3,2 % de la partie de votre revenu supérieur à 82 847 $.
+
+Calcul de la réduction totale :
+
+ 	 	Revenu familial net rajusté
+−	 	82 847 $
+=	 	partie du revenu qui dépasse la limite
+×	 	3,2 %
+=	 	réduction partielle
++	 	3 123 $
+=	 	réduction totale
+
+Le montant maximal est basé sur vos enfants admissibles :
+
+pour un enfant de moins de 6 ans : 8 157 $ par année
+pour un enfant de 6 à 17 ans : 6 883 $ par année
+
+Calcul de votre versement annuel :
+
+ 	 	Montant maximal des versements
+−	 	réduction totale
+=	 	votre versement annuel
+
+Exemple
+
+Karine a :
+
+un enfant de moins de 6 ans
+un revenu familial net rajusté de 100 000 $
+
+Réduction totale de Karine :
+
+ 	100 000 $	 	(RFNR)
+−	82 847 $	 	 
+=	17 153 $	 	(partie du revenu qui dépasse la limite)
+×	3,2	%	 
+=	548,89 $	 	(réduction partielle)
++	3 123 $	 	 
+=	3 671,89 $	 	(réduction totale)
+
+Le versement annuel de Karine :
+
+ 	8 157 $	 	(montant maximal = 8 157 $ x 1)
+−	3 671,89 $	 	(réduction totale)
+=	4 485,11 $	 	(versement annuel)
+
+Karine recevrait 4 485,11 $ (approximativement 373,75 $ par mois) de juillet 2026 à juin 2027.
+
+Vous avez deux enfants à charge
+Votre RFNR est inférieur à 38 237 $
+
+Vous recevez le montant maximal pour chacun des enfants, sans réduction. Pour chaque enfant admissible :
+
+de moins de 6 ans : 8 157 $ par année (679,75 $ par mois)
+de 6 à 17 ans : 6 883 $ par année (573,58 $ par mois)
+Votre RFNR est supérieur à 38 237 $ jusqu'à 82 847 $
+
+La réduction totale de votre versement correspond à 13,5 % de la partie de votre revenu supérieur à 38 237 $.
+
+Calcul de la réduction totale :
+
+ 	 	Revenu familial net rajusté
+−	 	38 237 $
+=	 	partie du revenu qui dépasse la limite
+×	 	13,5 %
+=	 	réduction totale
+
+Le montant maximal est basé sur vos enfants admissibles :
+
+pour un enfant de moins de 6 ans : 8 157 $ par année
+pour un enfant de 6 à 17 ans : 6 883 $ par année
+
+Calcul de votre versement annuel :
+
+ 	 	Montant maximal des versements
+−	 	réduction totale
+=	 	votre versement annuel
+
+Exemple
+
+Fatima a :
+
+deux enfants de moins de 6 ans
+un revenu familial net rajusté de 60 000 $
+
+Réduction totale de Fatima :
+
+ 	60 000 $	 	(RFNR)
+−	38 237 $	 	 
+=	21 763 $	 	(partie du revenu qui dépasse la limite)
+×	13,5	%	 
+=	2 938,00 $	 	(réduction totale)
+
+Le versement annuel de Fatima :
+
+ 	16 314 $	 	(montant maximal = 8 157 $ x 2)
+−	2 938,00 $	 	(réduction totale)
+=	13 376,00 $	 	(versement annuel)
+
+Fatima recevrait 13 376,00 $ (approximativement 1 114,66 $ par mois) de juillet 2026 à juin 2027.
+
+Votre RFNR est supérieur à 82 847 $
+
+La réduction de votre versement correspond à 6 022 $ + 5,7 % de la partie de votre revenu supérieur à 82 847 $.
+
+Calcul de la réduction totale :
+
+ 	 	Revenu familial net rajusté
+−	 	82 847 $
+=	 	partie du revenu qui dépasse la limite
+×	 	5,7 %
+=	 	réduction partielle
++	 	6 022 $
+=	 	réduction totale
+
+Le montant maximal est basé sur vos enfants admissibles :
+
+pour un enfant de moins de 6 ans : 8 157 $ par année
+pour un enfant de 6 à 17 ans : 6 883 $ par année
+
+Calcul de votre versement annuel :
+
+ 	 	Montant maximal des versements
+−	 	réduction totale
+=	 	votre versement annuel
+
+Exemple
+
+Fatima a :
+
+deux enfants de moins de 6 ans
+un revenu familial net rajusté de 125 000 $
+
+Réduction totale de Fatima :
+
+ 	125 000 $	 	(RFNR)
+−	82 847 $	 	 
+=	42 153 $	 	(partie du revenu qui dépasse la limite)
+×	5,7	%	 
+=	2 402,72 $	 	(réduction partielle)
++	6 022 $	 	 
+=	8 424,72 $	 	(réduction totale)
+
+Le versement annuel de Fatima :
+
+ 	16 314 $	 	(montant maximal = 8 157 $ x 2)
+−	8 424,72 $	 	(réduction totale)
+=	7 889,28 $	 	(versement annuel)
+
+Fatima recevrait 7 889,28 $ (approximativement 657,44 $ par mois) de juillet 2026 à juin 2027.
+
+Vous avez trois enfants à charge
+Votre RFNR est inférieur à 38 237 $
+
+Vous recevez le montant maximal pour chacun des enfants, sans réduction. Pour chaque enfant admissible :
+
+de moins de 6 ans : 8 157 $ par année (679,75 $ par mois)
+de 6 à 17 ans : 6 883 $ par année (573,58 $ par mois)
+Votre RFNR est supérieur à 38 237 $ jusqu'à 82 847 $
+
+La réduction totale de votre versement correspond à 19 % de la partie de votre revenu supérieur à 38 237 $.
+
+Calcul de la réduction totale :
+
+ 	 	Revenu familial net rajusté
+−	 	38 237 $
+=	 	partie du revenu qui dépasse la limite
+×	 	19 %
+=	 	réduction totale
+
+Le montant maximal est basé sur vos enfants admissibles :
+
+pour un enfant de moins de 6 ans : 8 157 $ par année
+pour un enfant de 6 à 17 ans : 6 883 $ par année
+
+Calcul de votre versement annuel :
+
+ 	 	Montant maximal des versements
+−	 	réduction totale
+=	 	votre versement annuel
+
+Exemple
+
+Julie a :
+
+trois enfants de plus de 6 ans
+un revenu familial net rajusté de 50 000 $
+
+Réduction totale de Julie :
+
+ 	50 000 $	 	(RFNR)
+−	38 237 $	 	 
+=	11 763 $	 	(partie du revenu qui dépasse la limite)
+×	19	%	 
+=	2 234,97 $	 	(réduction totale)
+
+Le versement annuel de Julie :
+
+ 	20 649 $	 	(montant maximal = 6 883 $ × 3)
+−	2 234,97 $	 	(réduction totale)
+=	18 414,03 $	 	(versement annuel)
+
+Julie recevrait 18 414,03 $ (approximativement 1 534,50 $ par mois) de juillet 2026 à juin 2027.
+
+Votre RFNR est supérieur à 82 847 $
+
+La réduction de votre versement total correspond à 8 476 $ + 8 % de la partie de votre revenu supérieur à 82 847 $.
+
+Calcul de la réduction totale :
+
+ 	 	Revenu familial net rajusté
+−	 	82 847 $
+=	 	partie du revenu qui dépasse la limite
+×	 	8 %
+=	 	réduction partielle
++	 	8 476 $
+=	 	réduction totale
+
+Le montant maximal est basé sur vos enfants admissibles :
+
+pour un enfant de moins de 6 ans : 8 157 $ par année
+pour un enfant de 6 à 17 ans : 6 883 $ par année
+
+Calcul de votre versement annuel :
+
+ 	 	Montant maximal des versements
+−	 	réduction totale
+=	 	votre versement annuel
+
+Exemple
+
+Julie a :
+
+trois enfants de plus de 6 ans
+un revenu familial net rajusté de 150 000 $
+
+Réduction totale de Julie :
+
+ 	150 000 $	 	(RFNR)
+−	82 847 $	 	 
+=	67 153 $	 	(partie du revenu qui dépasse la limite)
+×	8	%	 
+=	5 372,24 $	 	(réduction partielle)
++	8 476 $	 	 
+=	13 848,24 $	 	(réduction totale)
+
+Le versement annuel de Julie :
+
+ 	20 649 $	 	(montant maximal = 6 883 $ × 3)
+−	13 848,24 $	 	(réduction totale)
+=	6 800,76 $	 	(versement annuel)
+
+Julie recevrait 6 800,76 $ (approximativement 566,73 $ par mois) de juillet 2026 à juin 2027.
+
+Vous avez quatre enfants ou plus à charge
+Votre RFNR est inférieur à 38 237 $
+
+Vous recevez le montant maximal pour chacun des enfants, sans réduction. Pour chaque enfant admissible :
+
+de moins de 6 ans : 8 157 $ par année (679,75 $ par mois)
+de 6 à 17 ans : 6 883 $ par année (573,58 $ par mois)
+Votre RFNR est supérieur à 38 237 $ jusqu'à 82 847 $
+
+La réduction de votre versement total correspond à 23 % de la partie de votre revenu supérieur à 38 237 $.
+
+Calcul de la réduction totale :
+
+ 	 	Revenu familial net rajusté
+−	 	38 237 $
+=	 	partie du revenu qui dépasse la limite
+×	 	23 %
+=	 	réduction totale
+
+Le montant maximal est basé sur vos enfants admissibles :
+
+pour un enfant de moins de 6 ans : 8 157 $ par année
+pour un enfant de 6 à 17 ans : 6 883 $ par année
+
+Calcul de votre versement annuel :
+
+ 	 	Montant maximal des versements
+−	 	réduction totale
+=	 	votre versement annuel
+
+Exemple
+
+Stéphanie a :
+
+quatre enfants de plus de 6 ans
+un revenu familial net rajusté de 45 000 $
+
+Réduction totale de Stéphanie :
+
+ 	45 000 $	 	(RFNR)
+−	38 237 $	 	 
+=	6 763 $	 	(partie du revenu qui dépasse la limite)
+×	23	%	 
+=	1 555,49 $	 	(réduction totale)
+
+Le versement annuel de Stéphanie :
+
+ 	27 532 $	 	(montant maximal = 6 883 $ × 4)
+−	1 555,49 $	 	(réduction totale)
+=	25 976,51 $	 	(versement annuel)
+
+Stéphanie recevrait 25 976,51 $ (approximativement 2 164,70 $ par mois) de juillet 2026 à juin 2027.
+
+Votre RFNR est supérieur à 82 847 $
+
+La réduction de votre versement total correspond à 10 260 $ + 9,5 % de la partie de votre revenu supérieur à 82 847 $.
+
+Calcul de la réduction totale :
+
+ 	 	Revenu familial net rajusté
+−	 	82 847 $
+=	 	partie du revenu qui dépasse la limite
+×	 	9,5 %
+=	 	réduction partielle
++	 	10 260 $
+=	 	réduction totale
+
+Le montant maximal est basé sur vos enfants admissibles :
+
+pour un enfant de moins de 6 ans : 8 157 $ par année
+pour un enfant de 6 à 17 ans : 6 883 $ par année
+
+Calcul de votre versement annuel :
+
+ 	 	Montant maximal des versements
+−	 	réduction totale
+=	 	votre versement annuel
+
+Exemple
+
+Stéphanie a :
+
+quatre enfants de plus de 6 ans
+un revenu familial net rajusté de 200 000 $
+
+Réduction totale de Stéphanie :
+
+ 	200 000 $	 	(RFNR)
+−	82 847 $	 	 
+=	117 153 $	 	(partie du revenu qui dépasse la limite)
+×	9,5	%	 
+=	11 129,53 $	 	(réduction partielle)
++	10 260 $	 	 
+=	21 389,53 $	 	(réduction totale)
+
+Le versement annuel de Stéphanie :
+
+ 	27 532 $	 	(montant maximal = 6 883 $ x 4)
+−	21 389,53 $	 	(réduction totale)
+=	6 142,47 $	 	(versement annuel)
+
+Stéphanie recevrait 6 142,47 $ (approximativement 511,87 $ par mois) de juillet 2026 à juin 2027.
+
+Années précédentes
+
+Montant des versements (années de base 2022-2024)
+
+Estimez le montant que vous pouvez obtenir
+
+Vous pouvez utiliser le calculateur de prestations pour enfants et familles pour déterminer les prestations auxquelles vous pourriez avoir droit et estimer le montant de vos versements.
+
+  Calculateur de prestations pour enfants et familles
+Garde partagée et vos versements
+
+En situation de garde partagée, chaque parent reçoit 50 % du montant qu'il recevrait s'il avait la garde complète de son enfant, et le montant est basé sur leur revenu familial net rajusté.
+
+Si l'ARC considère que votre enfant est en garde partagée, elle ne fractionne pas ce montant selon d'autres pourcentages et elle n'accorde pas le montant complet à un seul des parents.
+
+Si un enfant vit avec vous à temps partiel, allez à Déterminer si vous êtes en situation de garde partagée pour déterminer s'il s'agit d'une situation de garde partagée.
+
+Recalcul des versements chaque année en juillet
+
+Chaque année en juillet, le montant de vos versements est recalculé en fonction de votre revenu familial net rajusté de l'année précédente. L'ACE est indexée pour tenir compte de l'inflation.
+
+Ainsi, les versements de :
+
+juillet 2026 à juin 2027 : dépendent du revenu familial net rajusté de 2025
+juillet 2025 à juin 2026 : dépendent du revenu familial net rajusté de 2024
+
+Un changement à votre revenu en 2025 aura donc une incidence sur vos versements seulement à compter de juillet 2026.
+
+En cas de changement à vos versements ou d'interruption de ceux-ci, allez à Raisons de l’interruption ou de la modification des versements.
+
+Autres prestations et crédits payés avec votre versement de l’ACE
+
+Vous pourriez être admissible à des prestations et à des crédits supplémentaires lorsque vous faites une demande d’ACE. L’ACE peut comprendre un montant de la prestation pour enfants handicapés ou de tout programme provincial ou territorial connexe.
+
+Prestations provinciales et territoriales connexes
+
+L’ARC administre aussi des programmes de prestations pour enfants et familles pour certaines provinces et certains territoires qui offrent des prestations supplémentaires pour aider les familles à subvenir aux besoins de leurs enfants. Certaines de ces prestations s'ajoutent à l'ACE et sont versées un seul paiement chaque mois, tandis que d'autres sont versées séparément.
+
+Choisissez votre province ou territoire :
+
+Alberta
+
+Colombie-Britannique
+
+Île-du-Prince-Édouard
+
+Manitoba
+
+Nouveau-Brunswick
+
+Nouvelle-Écosse
+
+Nunavut
+
+Ontario
+
+Québec
+
+Saskatchewan
+
+Terre-Neuve-et-Labrador
+
+Territoires du Nord-Ouest
+
+Yukon
+
+Prestation pour enfants handicapés
+
+Si votre enfant est admissible au crédit d'impôt pour personnes handicapées, vous pourriez aussi avoir droit à la prestation pour enfants handicapés. L’ARC calcule automatiquement votre versement et l’ajoute à celui de l’ACE.
+
+De juillet 2026 à juin 2027, vous pourriez recevoir jusqu'à 3 480 $ (290,00 $ par mois) par enfant admissible au crédit d'impôt pour personnes handicapées.
+
+Pour en savoir plus : Prestation pour enfants handicapés
+
+Navigation du document
+Suivant :
+Comment faire une demande
+Détails de la page
+Donnez votre rétroaction sur cette page
+Avez-vous trouvé ce que vous cherchiez?
+Oui Non
+ 2026-10-22
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l’ARC
+Mettre à jour vos renseignements
+À propos de l'ARC
+Gouvernement du Canada
+Toutes les coordonnées
+Ministères et organismes
+À propos du gouvernement
+Thèmes et sujets
+Emplois
+Immigration et citoyenneté
+Voyage et tourisme
+Entreprises
+Prestations
+Santé
+Impôts
+Environnement et ressources naturelles
+Sécurité nationale et défense
+Culture, histoire et sport
+Services de police, justice et urgences
+Transport et infrastructure
+Le Canada et le monde
+Argent et finances
+Science et innovation
+Autochtones
+Vétérans et militaires
+Jeunesse
+Gérer les événements de la vie
+Organisation du gouvernement du Canada
+Médias sociaux Applications mobiles À propos de Canada.ca Avis Confidentialité
+ 

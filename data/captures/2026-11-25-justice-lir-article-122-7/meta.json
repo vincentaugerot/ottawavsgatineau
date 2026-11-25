@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-justice-lir-article-122-7",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://laws-lois.justice.gc.ca/fra/lois/I-3.3/section-122.7.html",
+  "finalUrl": "https://laws-lois.justice.gc.ca/fra/lois/I-3.3/section-122.7.html",
+  "capturedAt": "2026-11-25T14:40:52.233Z",
+  "httpStatus": 200,
+  "title": "Loi de l’impôt sur le revenu",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "b46705a030d1638f5d9cf87e50321528f03e7e96138ef4cf47aa04e22d238399",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
