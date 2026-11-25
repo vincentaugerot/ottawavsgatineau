@@ -1,0 +1,66 @@
+{
+  "year": 2026,
+  "jurisdiction": "federal",
+  "subject": "childcare",
+  "childcareExpenseDeduction": {
+    "annualLimitUnder7": {
+      "value": 8000,
+      "citation": {
+        "source": "justice-loi-impot-revenu-article-63",
+        "quote": "(i) 8 000 $, si l’enfant est âgé de moins de 7 ans à la fin de l’année,",
+        "location": "Paragraphe 63(3), définition de « montant annuel de frais de garde d’enfants », alinéa b), sous-alinéa (i)",
+        "capture": "2026-11-25-justice-lir-article-63",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant annuel par enfant de moins de 7 ans à la fin de l’année, sans déficience, lu tel quel dans la loi à jour au 29 octobre 2026 ; il n’est pas indexé, et le T778 de 2025 l’applique à la ligne 1 de sa partie B (8 000 $)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "earnedIncomeLimit": {
+      "numerator": {
+        "value": 2,
+        "citation": {
+          "source": "justice-loi-impot-revenu-article-63",
+          "quote": "(i) les 2/3 du revenu gagné du contribuable pour l’année,",
+          "location": "Paragraphe 63(1), alinéa e), sous-alinéa (i), numérateur de « 2/3 »",
+          "capture": "2026-11-25-justice-lir-article-63",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "La déduction ne dépasse pas les deux tiers du revenu gagné : numérateur lu tel quel dans la fraction « 2/3 », écrite en deux nombres parce que deux tiers n’a pas d’écriture décimale exacte."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "denominator": {
+        "value": 3,
+        "citation": {
+          "source": "justice-loi-impot-revenu-article-63",
+          "quote": "(i) les 2/3 du revenu gagné du contribuable pour l’année,",
+          "location": "Paragraphe 63(1), alinéa e), sous-alinéa (i), dénominateur de « 2/3 »",
+          "capture": "2026-11-25-justice-lir-article-63",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Dénominateur lu tel quel dans la fraction « 2/3 » de la limite selon le revenu gagné."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    }
+  }
+}

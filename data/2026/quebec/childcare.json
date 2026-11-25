@@ -1,0 +1,369 @@
+{
+  "year": 2026,
+  "jurisdiction": "quebec",
+  "subject": "childcare",
+  "reducedContribution": {
+    "dailyRate": {
+      "value": 9.65,
+      "citation": {
+        "source": "quebec-tarifs-services-garde",
+        "quote": "Pour 2026, le tarif quotidien en service de garde subventionné est fixé à 9,65 $. Ce montant fait l’objet d’une indexation annuelle au 1er janvier.",
+        "location": "Section « Services de garde subventionnés », « Tarif de la contribution réduite »",
+        "capture": "2026-11-25-quebec-tarifs-services-garde",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Tarif quotidien de la contribution réduite lu tel quel pour 2026 ; indexé au 1er janvier, il vaut toute l’année civile 2026, sans période d’effet plus courte."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "maximumDaysPerYear": {
+      "value": 261,
+      "citation": {
+        "source": "quebec-tarifs-services-garde",
+        "quote": "Dans un service de garde subventionné, chaque enfant peut bénéficier de 261 journées de garde par année.",
+        "location": "Section « Services de garde subventionnés », « Modalités d’utilisation »",
+        "capture": "2026-11-25-quebec-tarifs-services-garde",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Nombre de journées de garde subventionnées par enfant et par année lu tel quel (cinq jours par semaine toute l’année)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
+  "childcareTaxCredit": {
+    "expenseLimitUnder7": {
+      "value": 12525,
+      "citation": {
+        "source": "finances-quebec-parametres-imposition-2026",
+        "quote": "12 275 12 525",
+        "location": "Tableau 3 (suite), section « Crédit d’impôt remboursable pour frais de garde d’enfants », ligne « Plafond des frais pour les enfants de moins de 7 ans », colonne 2026",
+        "capture": "2026-11-24-finances-quebec-parametres-2026-page-14",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Plafond des frais par enfant de moins de 7 ans lu tel quel dans la colonne 2026 : le texte de la page donne les colonnes de nombres avant leurs libellés, dans le même ordre, et cette paire est la quatrième, après les trois du crédit pour la prolongation de carrière, en face du premier libellé de la section (12 275 $ en 2025, comme la ligne 45 de l’annexe C de 2025)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "rates": [
+      {
+        "upTo": {
+          "value": 25305,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "― 24 795 78 ― 25 305 78",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 1, colonne « Sans excéder »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel dans les colonnes de 2026 (les trois derniers nombres de la ligne, après ceux de 2025) ; le plancher est 0 $."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.78,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "― 24 795 78 ― 25 305 78",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 1, colonne « Taux du crédit d’impôt (en %) »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux lu tel quel dans la colonne de 2026, écrit en fraction ; c’est le barème de l’annexe C de 2025 (ligne 92) aux seuils indexés de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "upTo": {
+          "value": 44620,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "24 795 43 725 75 25 305 44 620 75",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 2, colonne « Sans excéder »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel dans les colonnes de 2026 (les trois derniers nombres de la ligne, après ceux de 2025) ; le plancher est 25 305 $."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.75,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "24 795 43 725 75 25 305 44 620 75",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 2, colonne « Taux du crédit d’impôt (en %) »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux lu tel quel dans la colonne de 2026, écrit en fraction ; c’est le barème de l’annexe C de 2025 (ligne 92) aux seuils indexés de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "upTo": {
+          "value": 46270,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "43 725 45 340 74 44 620 46 270 74",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 3, colonne « Sans excéder »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel dans les colonnes de 2026 (les trois derniers nombres de la ligne, après ceux de 2025) ; le plancher est 44 620 $."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.74,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "43 725 45 340 74 44 620 46 270 74",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 3, colonne « Taux du crédit d’impôt (en %) »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux lu tel quel dans la colonne de 2026, écrit en fraction ; c’est le barème de l’annexe C de 2025 (ligne 92) aux seuils indexés de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "upTo": {
+          "value": 47935,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "45 340 46 970 73 46 270 47 935 73",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 4, colonne « Sans excéder »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel dans les colonnes de 2026 (les trois derniers nombres de la ligne, après ceux de 2025) ; le plancher est 46 270 $."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.73,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "45 340 46 970 73 46 270 47 935 73",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 4, colonne « Taux du crédit d’impôt (en %) »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux lu tel quel dans la colonne de 2026, écrit en fraction ; c’est le barème de l’annexe C de 2025 (ligne 92) aux seuils indexés de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "upTo": {
+          "value": 49565,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "46 970 48 570 72 47 935 49 565 72",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 5, colonne « Sans excéder »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel dans les colonnes de 2026 (les trois derniers nombres de la ligne, après ceux de 2025) ; le plancher est 47 935 $."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.72,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "46 970 48 570 72 47 935 49 565 72",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 5, colonne « Taux du crédit d’impôt (en %) »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux lu tel quel dans la colonne de 2026, écrit en fraction ; c’est le barème de l’annexe C de 2025 (ligne 92) aux seuils indexés de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "upTo": {
+          "value": 51225,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "48 570 50 195 71 49 565 51 225 71",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 6, colonne « Sans excéder »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel dans les colonnes de 2026 (les trois derniers nombres de la ligne, après ceux de 2025) ; le plancher est 49 565 $."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.71,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "48 570 50 195 71 49 565 51 225 71",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 6, colonne « Taux du crédit d’impôt (en %) »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux lu tel quel dans la colonne de 2026, écrit en fraction ; c’est le barème de l’annexe C de 2025 (ligne 92) aux seuils indexés de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "upTo": {
+          "value": 122290,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "50 195 119 835 70 51 225 122 290 70",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 7, colonne « Sans excéder »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel dans les colonnes de 2026 (les trois derniers nombres de la ligne, après ceux de 2025) ; le plancher est 51 225 $."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.7,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "50 195 119 835 70 51 225 122 290 70",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 7, colonne « Taux du crédit d’impôt (en %) »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux lu tel quel dans la colonne de 2026, écrit en fraction ; c’est le barème de l’annexe C de 2025 (ligne 92) aux seuils indexés de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "rate": {
+          "value": 0.67,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "119 835 ou plus 67 122 290 ou plus 67",
+            "location": "Tableau 5 « Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants », colonnes « Année d’imposition 2026 », ligne 8, colonne « Taux du crédit d’impôt (en %) »",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-17",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de la dernière tranche, sans plafond (« ou plus »), lu tel quel dans la colonne de 2026, écrit en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

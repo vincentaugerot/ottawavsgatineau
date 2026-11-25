@@ -1,0 +1,325 @@
+{
+  "year": 2026,
+  "jurisdiction": "ontario",
+  "subject": "childcare",
+  "cwelccBaseFee": {
+    "dailyMaximum": {
+      "value": 22,
+      "citation": {
+        "source": "ontario-reglement-137-15",
+        "quote": "(2) Les frais de base correspondent au moins élevé des montants suivants : 1. 22 $ par jour.",
+        "location": "Article 77.2 « Frais de base : titulaires de permis inscrits au système pancanadien d’apprentissage et de garde des jeunes enfants », paragraphe (2), disposition 1",
+        "capture": "2026-11-25-ontario-reglement-137-15",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Plafond journalier des frais de base d’un enfant admissible (jusqu’au mois de ses six ans) lu tel quel dans la codification en vigueur depuis le 1er juillet 2026 ; l’article vient du Règl. de l’Ont. 488/24, en vigueur depuis le 1er janvier 2025 et jamais modifié depuis : le même plafond vaut toute l’année 2026."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
+  "childcareTaxCredit": {
+    "rates": [
+      {
+        "upTo": {
+          "value": 20000,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Jusqu'à 20 000 $ 75 %",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Jusqu'à 20 000 $ », plafond",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la première tranche lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.75,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Jusqu'à 20 000 $ 75 %",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Jusqu'à 20 000 $ », taux",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux lu tel quel, écrit en fraction ; c’est aussi le taux d’un revenu familial rajusté nul (ON479-A de 2025, ligne 7)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "upTo": {
+          "value": 40000,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 20 000 $ jusqu'à 40 000 $ 75 % moins 2 points de pourcentage pour chaque tranche de 2 500 $ (ou une partie de ce montant) au-dessus de 20 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 20 000 $ jusqu'à 40 000 $ », plafond",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel ; le plancher est le plafond de la tranche précédente (20 000 $)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.75,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 20 000 $ jusqu'à 40 000 $ 75 % moins 2 points de pourcentage pour chaque tranche de 2 500 $ (ou une partie de ce montant) au-dessus de 20 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 20 000 $ jusqu'à 40 000 $ », taux de départ",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux au plancher de la tranche lu tel quel, écrit en fraction ; il baisse de 2 points par tranche de 2500 $ (ou partie) au-dessus de 20 000 $, ce que recoupe le barème de l’ON479-A de 2025."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "reductionPerStep": {
+          "value": 0.02,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 20 000 $ jusqu'à 40 000 $ 75 % moins 2 points de pourcentage pour chaque tranche de 2 500 $ (ou une partie de ce montant) au-dessus de 20 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 20 000 $ jusqu'à 40 000 $ », « 2 points de pourcentage »",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Baisse du taux par palier lue telle quelle (2 points de pourcentage), écrite en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "stepSize": {
+          "value": 2500,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 20 000 $ jusqu'à 40 000 $ 75 % moins 2 points de pourcentage pour chaque tranche de 2 500 $ (ou une partie de ce montant) au-dessus de 20 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 20 000 $ jusqu'à 40 000 $ », taille du palier",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taille du palier de revenu lue telle quelle ; une partie de palier compte pour un palier entier (« ou une partie de ce montant »)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "upTo": {
+          "value": 60000,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 40 000 $ jusqu'à 60 000 $ 59 % moins 2 points de pourcentage pour chaque tranche de 5 000 $ (ou une partie de ce montant) au-dessus de 40 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 40 000 $ jusqu'à 60 000 $ », plafond",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel ; le plancher est le plafond de la tranche précédente (40 000 $)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.59,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 40 000 $ jusqu'à 60 000 $ 59 % moins 2 points de pourcentage pour chaque tranche de 5 000 $ (ou une partie de ce montant) au-dessus de 40 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 40 000 $ jusqu'à 60 000 $ », taux de départ",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux au plancher de la tranche lu tel quel, écrit en fraction ; il baisse de 2 points par tranche de 5000 $ (ou partie) au-dessus de 40 000 $, ce que recoupe le barème de l’ON479-A de 2025."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "reductionPerStep": {
+          "value": 0.02,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 40 000 $ jusqu'à 60 000 $ 59 % moins 2 points de pourcentage pour chaque tranche de 5 000 $ (ou une partie de ce montant) au-dessus de 40 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 40 000 $ jusqu'à 60 000 $ », « 2 points de pourcentage »",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Baisse du taux par palier lue telle quelle (2 points de pourcentage), écrite en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "stepSize": {
+          "value": 5000,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 40 000 $ jusqu'à 60 000 $ 59 % moins 2 points de pourcentage pour chaque tranche de 5 000 $ (ou une partie de ce montant) au-dessus de 40 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 40 000 $ jusqu'à 60 000 $ », taille du palier",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taille du palier de revenu lue telle quelle ; une partie de palier compte pour un palier entier (« ou une partie de ce montant »)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "upTo": {
+          "value": 150000,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 60 000 $ jusqu'à 150 000 $ 51 % moins 2 points de pourcentage pour chaque tranche de 3 600 $ (ou une partie de ce montant) au-dessus de 60 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 60 000 $ jusqu'à 150 000 $ », plafond",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Plafond du revenu familial de la tranche lu tel quel ; le plancher est le plafond de la tranche précédente (60 000 $)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "rate": {
+          "value": 0.51,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 60 000 $ jusqu'à 150 000 $ 51 % moins 2 points de pourcentage pour chaque tranche de 3 600 $ (ou une partie de ce montant) au-dessus de 60 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 60 000 $ jusqu'à 150 000 $ », taux de départ",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux au plancher de la tranche lu tel quel, écrit en fraction ; il baisse de 2 points par tranche de 3600 $ (ou partie) au-dessus de 60 000 $, ce que recoupe le barème de l’ON479-A de 2025."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "reductionPerStep": {
+          "value": 0.02,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 60 000 $ jusqu'à 150 000 $ 51 % moins 2 points de pourcentage pour chaque tranche de 3 600 $ (ou une partie de ce montant) au-dessus de 60 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 60 000 $ jusqu'à 150 000 $ », « 2 points de pourcentage »",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Baisse du taux par palier lue telle quelle (2 points de pourcentage), écrite en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "stepSize": {
+          "value": 3600,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 60 000 $ jusqu'à 150 000 $ 51 % moins 2 points de pourcentage pour chaque tranche de 3 600 $ (ou une partie de ce montant) au-dessus de 60 000 $",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 60 000 $ jusqu'à 150 000 $ », taille du palier",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taille du palier de revenu lue telle quelle ; une partie de palier compte pour un palier entier (« ou une partie de ce montant »)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "rate": {
+          "value": 0,
+          "citation": {
+            "source": "ontario-credit-impot-garde-enfants",
+            "quote": "Supérieur à 150 000 $ 0 %",
+            "location": "Tableau « Calcul du taux du crédit d'impôt de l'Ontario pour la garde d'enfants », section « Comment le crédit d'impôt est calculé », ligne « Supérieur à 150 000 $ », taux",
+            "capture": "2026-11-25-ontario-credit-impot-garde-enfants",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de la dernière tranche, sans plafond, lu tel quel : aucun crédit au-delà d’un revenu familial de 150 000 $."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

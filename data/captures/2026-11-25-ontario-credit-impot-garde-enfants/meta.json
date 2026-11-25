@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-ontario-credit-impot-garde-enfants",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/page/credit-dimpot-de-lontario-pour-la-garde-denfants",
+  "finalUrl": "https://www.ontario.ca/fr/page/credit-dimpot-de-lontario-pour-la-garde-denfants",
+  "capturedAt": "2026-11-25T13:14:52.907Z",
+  "httpStatus": 200,
+  "title": "Crédit d’impôt de l’Ontario pour la garde d’enfants | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "fdf5cd2aad2664c2219dc435f4bf7053eb3531436f4b9621896a3866c6ee14e8",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -6,7 +6,8 @@ namespace OttawaVsGatineau.Tests.Features.Taxation;
 
 // The cited values that the taxes and contributions of each side read, for an employer on its side or on the other (task 2.4), and
 // those that the cash flow of the commuter and of the reverse case read (task 2.5), on the real data of data/2026/ as the web project
-// embeds them, those that a couple adds (task 2.8), and the years whose files exist.
+// embeds them, those that a couple adds (task 2.8), and the years whose files exist. A value that a later task will read waits in
+// NotYetRead, with that task, which removes it from there.
 public sealed class TaxationReferenceTests
 {
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
@@ -18,6 +19,15 @@ public sealed class TaxationReferenceTests
     [
         (Jurisdiction.Federal, IncomeTaxReference.Subject, "$.spouseAmount."),
         (Jurisdiction.Ontario, IncomeTaxReference.Subject, "$.spouseAmount."),
+    ];
+
+    // The amounts for children (task 2.9), that the families will read (task 2.14): the amount for an eligible dependant, federal and
+    // Ontario, and the reduction of the Ontario tax per dependent child under 19.
+    private static readonly (Jurisdiction Jurisdiction, string Subject, string PathPrefix, string Task)[] NotYetRead =
+    [
+        (Jurisdiction.Federal, IncomeTaxReference.Subject, "$.eligibleDependantAmount.", "2.14"),
+        (Jurisdiction.Ontario, IncomeTaxReference.Subject, "$.eligibleDependantAmount.", "2.14"),
+        (Jurisdiction.Ontario, IncomeTaxReference.Subject, "$.taxReduction.dependantChildAmount", "2.14"),
     ];
 
     private static readonly (Jurisdiction, string)[] Files =
@@ -164,7 +174,7 @@ public sealed class TaxationReferenceTests
     }
 
     [Fact]
-    public void Every_value_of_the_ten_files_is_read_by_one_situation_one_cash_flow_or_a_couple_at_least()
+    public void Every_value_of_the_ten_files_but_those_not_yet_read_is_read_by_one_situation_one_cash_flow_or_a_couple_at_least()
     {
         var read = Reference.OntarioResidentValues(2026)
             .Concat(Reference.QuebecResidentValues(2026))
@@ -177,8 +187,30 @@ public sealed class TaxationReferenceTests
 
         foreach (var (jurisdiction, subject) in Files)
         {
-            foreach (var value in Catalog.Document(2026, jurisdiction, subject).Values)
+            foreach (var value in Catalog.Document(2026, jurisdiction, subject).Values.Where(value => !IsNotYetRead(jurisdiction, subject, value)))
                 read.ShouldContain(value.Value, $"{jurisdiction} {subject}: {value.Path}");
+        }
+    }
+
+    [Fact]
+    public void A_value_not_yet_read_is_in_its_file_and_read_by_no_situation_cash_flow_nor_couple()
+    {
+        var read = Reference.OntarioResidentValues(2026)
+            .Concat(Reference.QuebecResidentValues(2026))
+            .Concat(Reference.QuebecCommuterValues(2026))
+            .Concat(Reference.OntarioCommuterValues(2026))
+            .Concat(Reference.QuebecCommuterCashFlowValues(2026))
+            .Concat(Reference.OntarioCommuterCashFlowValues(2026))
+            .Concat(Reference.OntarioCoupleValues(2026))
+            .Concat(Reference.QuebecCoupleValues(2026))
+            .ToHashSet();
+
+        foreach (var (jurisdiction, subject, prefix, task) in NotYetRead)
+        {
+            var values = Catalog.Document(2026, jurisdiction, subject).Values.Where(value => value.Path.StartsWith(prefix, StringComparison.Ordinal)).ToArray();
+            values.ShouldNotBeEmpty($"{jurisdiction} {subject}: {prefix}");
+            foreach (var value in values)
+                read.ShouldNotContain(value.Value, $"{jurisdiction} {subject}: {value.Path} is read: remove it from NotYetRead (task {task})");
         }
     }
 
@@ -265,13 +297,20 @@ public sealed class TaxationReferenceTests
 
     private static CitedValue[] Distinct(CitedValue[] values) => [.. values.Distinct()];
 
-    // The values of a file that a situation of an adult alone or a cash flow may read, without those that only a couple reads.
+    // The values of a file that a situation of an adult alone or a cash flow may read, without those that only a couple reads nor
+    // those not yet read.
     private static IReadOnlyList<ReferenceValue> ValuesOf(Jurisdiction jurisdiction, string subject) =>
-        [.. Catalog.Document(2026, jurisdiction, subject).Values.Where(value => !IsCoupleOnly(jurisdiction, subject, value))];
+        [
+            .. Catalog.Document(2026, jurisdiction, subject).Values
+                .Where(value => !IsCoupleOnly(jurisdiction, subject, value) && !IsNotYetRead(jurisdiction, subject, value)),
+        ];
 
     // The values of the income tax file of that jurisdiction that only a couple reads, in the order of the file.
     private static IReadOnlyList<ReferenceValue> CoupleValuesOf(Jurisdiction jurisdiction) =>
         [.. Catalog.Document(2026, jurisdiction, IncomeTaxReference.Subject).Values.Where(value => IsCoupleOnly(jurisdiction, IncomeTaxReference.Subject, value))];
+
+    private static bool IsNotYetRead(Jurisdiction jurisdiction, string subject, ReferenceValue value) =>
+        NotYetRead.Any(unread => unread.Jurisdiction == jurisdiction && unread.Subject == subject && value.Path.StartsWith(unread.PathPrefix, StringComparison.Ordinal));
 
     private static bool IsCoupleOnly(Jurisdiction jurisdiction, string subject, ReferenceValue value) =>
         CoupleOnly.Any(couple => couple.Jurisdiction == jurisdiction && couple.Subject == subject && value.Path.StartsWith(couple.PathPrefix, StringComparison.Ordinal));

@@ -54,7 +54,9 @@ La forme des valeurs d'un sujet (leurs noms, leurs groupes, leurs listes) est fi
 - un taux s'écrit en fraction (`0.205` pour 20,5 %) ;
 - une tranche d'imposition est un groupe `{ "upTo": ..., "rate": ... }` dont le plancher est le plafond de la tranche précédente (0 pour la première) ; la dernière n'a pas de `upTo` ;
 - une date de l'année, comme une échéance, est un groupe de deux valeurs citées, `{ "month": ..., "day": ... }` (le mois de 1 à 12), l'année étant celle du fichier ou celle que le sujet dit (`balanceDueDate` du solde, payable l'année suivante) ;
-- une liste qui va avec les tranches d'un autre fichier, comme les constantes des formules de retenue (`withholding`), a un élément par tranche, dans le même ordre.
+- une liste qui va avec les tranches d'un autre fichier, comme les constantes des formules de retenue (`withholding`), a un élément par tranche, dans le même ordre ;
+- un taux qui baisse par paliers à l'intérieur d'une tranche est un groupe `{ "upTo": ..., "rate": ..., "reductionPerStep": ..., "stepSize": ... }` : `rate` vaut au plancher de la tranche, et baisse de `reductionPerStep` pour chaque palier de `stepSize` dollars, ou partie de palier, au-dessus du plancher (le crédit de l'Ontario pour frais de garde, `ontario/childcare` `$.childcareTaxCredit.rates`) ; une tranche à taux fixe n'a que `upTo` et `rate` ;
+- une fraction qui n'a pas d'écriture décimale exacte, comme les deux tiers, est un groupe de deux valeurs citées, `{ "numerator": ..., "denominator": ... }` (`federal/childcare` `$.childcareExpenseDeduction.earnedIncomeLimit`).
 
 ## Citation
 

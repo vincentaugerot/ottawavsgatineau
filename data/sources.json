@@ -548,6 +548,60 @@
       "authority": "A",
       "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario pour le compte de la province ; la version de 2025, la plus récente publiée, dit quels montants de l’Ontario un époux ou conjoint de fait peut transférer (ligne 58640), sans qu’aucune valeur n’en soit citée.",
       "language": "fr"
+    },
+    {
+      "id": "justice-loi-impot-revenu-article-63",
+      "publisher": "Ministère de la Justice du Canada",
+      "title": "Loi de l’impôt sur le revenu (L.R.C. (1985), ch. 1 (5e suppl.)), article 63, Frais de garde d’enfants",
+      "url": "https://laws-lois.justice.gc.ca/fra/lois/I-3.3/section-63.html",
+      "authority": "A",
+      "authorityJustification": "Texte codifié de la Loi de l’impôt sur le revenu, publié par le ministère de la Justice : la loi fixe elle-même le montant annuel de frais de garde d’enfants par enfant et la limite des deux tiers du revenu gagné de la déduction pour frais de garde, sans indexation.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t778-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "T778, Déduction pour frais de garde d'enfants pour 2025",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu ; la version de 2025, la plus récente publiée, dit qui demande la déduction dans un couple (la personne ayant le revenu net le moins élevé), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-reglement-137-15",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Règl. de l'Ont. 137/15 DISPOSITIONS GÉNÉRALES (Loi de 2014 sur la garde d’enfants et la petite enfance)",
+      "url": "https://www.ontario.ca/fr/lois/reglement/150137",
+      "authority": "A",
+      "authorityJustification": "Règlement de l’Ontario pris en vertu de la Loi de 2014 sur la garde d’enfants et la petite enfance, publié sur Lois-en-ligne : son article 77.2 fixe le plafond des frais de base qu’un titulaire de permis inscrit au système pancanadien d’apprentissage et de garde des jeunes enfants peut facturer.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-credit-impot-garde-enfants",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Crédit d’impôt de l’Ontario pour la garde d’enfants",
+      "url": "https://www.ontario.ca/fr/page/credit-dimpot-de-lontario-pour-la-garde-denfants",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe le crédit d’impôt de l’Ontario pour l’accès aux services de garde d’enfants et l’allègement des dépenses (ASGE) : elle donne le calcul du taux selon le revenu familial, mise à jour le 27 janvier 2026 et sans année d’imposition qui la borne.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-on479-a-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe ON479-A, Crédit d'impôt de l'Ontario pour l'accès aux services de garde d'enfants et l'allègement des dépenses (ASGE), 2025 (5006-TCA)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre le crédit de l’Ontario pour le compte de la province ; la version de 2025, la plus récente publiée, donne le revenu familial rajusté du crédit et le barème de ses taux tranche par tranche, qui recoupe le calcul de la page de l’Ontario, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-tarifs-services-garde",
+      "publisher": "Gouvernement du Québec (ministère de la Famille)",
+      "title": "Tarifs des services de garde éducatifs à l’enfance",
+      "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/tarifs",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement du Québec, dont le ministère de la Famille administre les services de garde subventionnés : elle donne le tarif de la contribution réduite que le gouvernement fixe pour 2026 et le nombre de journées de garde subventionnées par année.",
+      "language": "fr"
     }
   ]
 }

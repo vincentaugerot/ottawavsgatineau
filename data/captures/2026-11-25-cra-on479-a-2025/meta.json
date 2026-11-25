@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-on479-a-2025",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25f.pdf",
+  "capturedAt": "2026-11-25T13:14:55.432Z",
+  "httpStatus": 200,
+  "title": "Crédit d'impôt de l'Ontario pour l'accès aux services de garde d'enfants et l'allègement des dépenses (ASGE)",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "a2095b587231f39c1816052c6ce10420712ea8b73d244094e0d6d07caad76ccf",
+  "textSha256": "89531c0e0f9e572efa04368514cf8339a19e993520d2b044a80a28dcb19b6e25",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
