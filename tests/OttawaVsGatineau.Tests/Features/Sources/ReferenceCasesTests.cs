@@ -19,6 +19,11 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
     private const string CouplePdocReading = "2026-11-25-cra-cdrp-ottawa-couple-125000-12000-adult-1";
 
+    // A couple and its two children in childcare places that are not subsidized (task 2.13).
+    private const string Family = "data/reference-cases/2026/gatineau-family-unsubsidized-85000-55000.json";
+
+    private const string FamilyWorksheet = "docs/reference-cases/2026/gatineau-family-unsubsidized-85000-55000.md";
+
     private const string PdocFlow = "\"flow\": \"cra-pdoc\",";
 
     private const string TaxTipsFlow = "\"flow\": \"taxtips-ontario\",";
@@ -136,6 +141,34 @@ public sealed partial class ReferenceCasesTests : IDisposable
             "data/reference-cases/2026/gatineau-couple-125000-12000.json",
             "data/reference-cases/2026/gatineau-couple-55000-55000.json",
             "data/reference-cases/2026/gatineau-couple-85000-0.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
+    public void The_four_families_of_Ottawa_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/ottawa-single-parent-55000.json",
+            "data/reference-cases/2026/ottawa-family-subsidized-85000-55000.json",
+            "data/reference-cases/2026/ottawa-family-unsubsidized-85000-55000.json",
+            "data/reference-cases/2026/ottawa-family-school-age-125000-0.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
+    public void The_four_families_of_Gatineau_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/gatineau-single-parent-55000.json",
+            "data/reference-cases/2026/gatineau-family-subsidized-85000-55000.json",
+            "data/reference-cases/2026/gatineau-family-unsubsidized-85000-55000.json",
+            "data/reference-cases/2026/gatineau-family-school-age-125000-0.json",
         ];
 
         ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
@@ -333,7 +366,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*) and its benefits (benefits.*) starts with adult-1. or adult-2.");
+            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*), its benefits (benefits.*) and its childcare (childcare.*) starts with adult-1. or adult-2.");
         errors.ShouldContain($"{Couple}: lines[48].id: 'adult-3.cpp.base' names an adult the household does not have: a couple has adult-1. and adult-2.");
     }
 
@@ -345,7 +378,67 @@ public sealed partial class ReferenceCasesTests : IDisposable
             sheet => sheet.Replace("| `benefits.total` |", "| `adult-1.benefits.total` |"));
 
         ErrorsOfCopy().ShouldContain(
-            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*) are those of the household, without prefix.");
+            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*) and the childcare (childcare.*) are those of the household, without prefix.");
+    }
+
+    [Fact]
+    public void Accepts_a_copy_of_a_real_family()
+    {
+        CopyFamily();
+
+        ErrorsOfCopy().ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Reports_a_childcare_outside_the_format_of_the_README()
+    {
+        CopyFamily(json => json
+            .Replace("\"age\": 1,\n        \"childcare\": {\n          \"daysPerWeek\": 5,", "\"age\": 7,\n        \"childcare\": {\n          \"daysPerWeek\": 6,")
+            .Replace("\"subsidized\": false,\n          \"dailyRate\": 54.0", "\"subsidized\": false,\n          \"dailyRate\": 54.005"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Family}: household.children[0].childcare: for a child of 7: a child in childcare is from 0 to 5.",
+            $"{Family}: household.children[0].childcare.daysPerWeek: 6 is not a number of days from 1 to 5.",
+            $"{Family}: household.children[1].childcare.dailyRate: 54.005 is not an amount in dollars and cents.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_daily_rate_given_to_a_subsidized_place_and_missing_from_a_place_that_is_not()
+    {
+        CopyFamily(json => json
+            .Replace("\"subsidized\": false,\n          \"dailyRate\": 64.0", "\"subsidized\": true,\n          \"dailyRate\": 64.0")
+            .Replace("\"subsidized\": false,\n          \"dailyRate\": 54.0", "\"subsidized\": false"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Family}: household.children[0].childcare.dailyRate: given for a subsidized place, whose fees are those of its program: the field is absent.",
+            $"{Family}: household.children[1].childcare.dailyRate: missing or not more than zero: a place that is not subsidized has its daily rate.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_the_childcare_of_a_couple_given_to_one_of_its_adults()
+    {
+        CopyFamily(
+            json => json.Replace("\"id\": \"childcare.total\"", "\"id\": \"adult-2.childcare.total\""),
+            sheet => sheet.Replace("| `childcare.total` |", "| `adult-2.childcare.total` |"));
+
+        var errors = ErrorsOfCopy();
+        errors.ShouldContain(
+            $"{Family}: lines[{LineIndexOf(Family, "childcare.total")}].id: 'adult-2.childcare.total' names an adult: the benefits (benefits.*) and the childcare (childcare.*) are those of the household, without prefix.");
+        errors.ShouldContain($"{Family}: lines: no line 'childcare.total': a household with a child in childcare gives what its childcare costs.");
+    }
+
+    [Fact]
+    public void Reports_the_lines_of_the_childcare_of_a_household_without_a_child_in_childcare()
+    {
+        CopyFamily(json => json
+            .Replace("\"age\": 1,\n        \"childcare\": {\n          \"daysPerWeek\": 5,\n          \"subsidized\": false,\n          \"dailyRate\": 64.0\n        }", "\"age\": 1")
+            .Replace("\"age\": 3,\n        \"childcare\": {\n          \"daysPerWeek\": 5,\n          \"subsidized\": false,\n          \"dailyRate\": 54.0\n        }", "\"age\": 3"));
+
+        ErrorsOfCopy().ShouldContain($"{Family}: lines: lines childcare.* for a household without a child in childcare: they are computed on the childcare of its children.");
     }
 
     [Fact]
@@ -592,6 +685,13 @@ public sealed partial class ReferenceCasesTests : IDisposable
     {
         Write(Couple, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Couple)).ReplaceLineEndings("\n")));
         Write(CoupleWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, CoupleWorksheet)).ReplaceLineEndings("\n")));
+    }
+
+    // Copies the real family and its worksheet into the folder of the test, each changed by its function.
+    private void CopyFamily(Func<string, string>? json = null, Func<string, string>? sheet = null)
+    {
+        Write(Family, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Family)).ReplaceLineEndings("\n")));
+        Write(FamilyWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, FamilyWorksheet)).ReplaceLineEndings("\n")));
     }
 
     // The index of a line in the lines of a real case, as an error names it.

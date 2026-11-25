@@ -32,6 +32,17 @@ internal static partial class ReferenceCases
     // The benefits of the household, paid on the income of both spouses: a couple has them once, without the prefix of an adult.
     private const string BenefitsPrefix = "benefits.";
 
+    // The childcare of the household, its fees and the credits that reduce them: a couple has them once, without the prefix of an adult.
+    private const string ChildcarePrefix = "childcare.";
+
+    private const string ChildcareTotal = "childcare.total";
+
+    // The weekdays of a place five days a week, the most a week has.
+    private const int MostDaysPerWeek = 5;
+
+    // A child in childcare is under 6 at December 31: a place in a childcare service before school.
+    private const int OldestInChildcare = 5;
+
     // The lines of the Ontario energy and property tax credit, computed on the rent of the household.
     private const string RentPrefix = "benefits.ontario-energy-property.";
 
@@ -185,14 +196,33 @@ internal static partial class ReferenceCases
 
             for (var index = 0; index < household.Children.Count; index++)
             {
-                if (household.Children[index].Age is < 0 or > 17)
-                    Error($"household.children[{index}].age", $"{household.Children[index].Age} is not an age from 0 to 17.");
+                var child = household.Children[index];
+                if (child.Age is < 0 or > 17)
+                    Error($"household.children[{index}].age", $"{child.Age} is not an age from 0 to 17.");
+                if (child.Childcare is { } childcare)
+                    Childcare($"household.children[{index}]", child.Age, childcare);
             }
 
             if (!Housings.Contains(household.Housing))
                 Error("household.housing", $"'{household.Housing}' is none of {string.Join(", ", Housings)}.");
             if (household.AnnualRent is { } rent && (rent < 0 || !IsInCents(rent)))
                 Error("household.annualRent", $"{rent} is not an amount in dollars and cents, zero or more.");
+        }
+
+        // A place in childcare is taken one to five days a week by a child under 6; a place that is not subsidized has its daily rate,
+        // and a subsidized place none, its fees being those of its program.
+        private void Childcare(string field, int age, ChildcareEntry childcare)
+        {
+            if (age > OldestInChildcare)
+                Error($"{field}.childcare", $"for a child of {age}: a child in childcare is from 0 to {OldestInChildcare}.");
+            if (childcare.DaysPerWeek is < 1 or > MostDaysPerWeek)
+                Error($"{field}.childcare.daysPerWeek", $"{childcare.DaysPerWeek} is not a number of days from 1 to {MostDaysPerWeek}.");
+            if (childcare.Subsidized && childcare.DailyRate is not null)
+                Error($"{field}.childcare.dailyRate", "given for a subsidized place, whose fees are those of its program: the field is absent.");
+            else if (!childcare.Subsidized && childcare.DailyRate is not ({ } rate and > 0m))
+                Error($"{field}.childcare.dailyRate", "missing or not more than zero: a place that is not subsidized has its daily rate.");
+            else if (childcare.DailyRate is { } dailyRate && !IsInCents(dailyRate))
+                Error($"{field}.childcare.dailyRate", $"{dailyRate} is not an amount in dollars and cents.");
         }
 
         private HashSet<string> Forms(IReadOnlyList<FormEntry> forms)
@@ -213,7 +243,7 @@ internal static partial class ReferenceCases
 
         // A case of one adult has the identifiers of the table; a case of two adults has those of each adult, prefixed by adult-1. or
         // adult-2., the totals of the couple, total.* without prefix, each the sum of the same total of the two adults, and the benefits
-        // of the household, benefits.* without prefix, once.
+        // and the childcare of the household, benefits.* and childcare.* without prefix, once.
         private void Lines(IReadOnlyList<LineEntry> lines, HashSet<string> forms, int year, HouseholdEntry household)
         {
             var adults = household.Adults.Count;
@@ -226,10 +256,10 @@ internal static partial class ReferenceCases
                 var tableId = prefix.Success ? line.Id[prefix.Length..] : line.Id;
                 if (!lineIds.Contains(tableId))
                     Error($"{field}.id", $"'{tableId}' is not a line identifier of {Readme}: add it to its table first.");
-                else if (adults == 2 && !prefix.Success && !tableId.StartsWith(TotalPrefix, StringComparison.Ordinal) && !tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal))
-                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*) and its benefits ({BenefitsPrefix}*) starts with adult-1. or adult-2.");
-                else if (prefix.Success && tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal))
-                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*) are those of the household, without prefix.");
+                else if (adults == 2 && !prefix.Success && !tableId.StartsWith(TotalPrefix, StringComparison.Ordinal) && !IsOfHousehold(tableId))
+                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*), its benefits ({BenefitsPrefix}*) and its childcare ({ChildcarePrefix}*) starts with adult-1. or adult-2.");
+                else if (prefix.Success && IsOfHousehold(tableId))
+                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*) and the childcare ({ChildcarePrefix}*) are those of the household, without prefix.");
                 else if (adults == 2 && prefix.Success && int.Parse(prefix.Groups["adult"].Value, CultureInfo.InvariantCulture) is not (1 or 2))
                     Error($"{field}.id", $"'{line.Id}' names an adult the household does not have: a couple has adult-1. and adult-2.");
                 else if (adults != 2 && prefix.Success)
@@ -249,11 +279,19 @@ internal static partial class ReferenceCases
 
             if (!ids.Contains(Total))
                 Error("lines", $"no line '{Total}': every case gives its total of taxes and contributions.");
+            var inChildcare = household.Children.Any(child => child.Childcare is not null);
+            if (inChildcare && !ids.Contains(ChildcareTotal))
+                Error("lines", $"no line '{ChildcareTotal}': a household with a child in childcare gives what its childcare costs.");
+            else if (!inChildcare && ids.Any(id => id.StartsWith(ChildcarePrefix, StringComparison.Ordinal)))
+                Error("lines", $"lines {ChildcarePrefix}* for a household without a child in childcare: they are computed on the childcare of its children.");
             if (household.AnnualRent is null && ids.Any(id => id.StartsWith(RentPrefix, StringComparison.Ordinal)))
                 Error("household.annualRent", $"missing: the lines {RentPrefix}* are computed on the rent of the household.");
             if (adults == 2)
                 CoupleTotals(lines);
         }
+
+        private static bool IsOfHousehold(string tableId) =>
+            tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal) || tableId.StartsWith(ChildcarePrefix, StringComparison.Ordinal);
 
         private void CoupleTotals(IReadOnlyList<LineEntry> lines)
         {
@@ -521,7 +559,9 @@ internal static partial class ReferenceCases
 
     private sealed record AdultEntry(string Age, decimal EmploymentIncome, string? Workplace = null);
 
-    private sealed record ChildEntry(int Age);
+    private sealed record ChildEntry(int Age, ChildcareEntry? Childcare = null);
+
+    private sealed record ChildcareEntry(int DaysPerWeek, bool Subsidized, decimal? DailyRate = null);
 
     private sealed record FormEntry(string Id, string Source, string Capture);
 

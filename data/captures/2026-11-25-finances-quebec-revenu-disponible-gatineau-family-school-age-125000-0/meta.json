@@ -1,0 +1,48 @@
+{
+  "id": "2026-11-25-finances-quebec-revenu-disponible-gatineau-family-school-age-125000-0",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "finalUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "capturedAt": "2026-11-25T17:40:16.398Z",
+  "httpStatus": 200,
+  "title": "Calculateur : Calcul de votre revenu disponible, Outils de calcul, Ministère des Finances du Québec",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "49062a3a01c7be680ebcfc923fe43871451309d8c3ab1ac189b489cdf01d545a",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "finances-quebec-revenu-disponible",
+    "case": "data/reference-cases/2026/gatineau-family-school-age-125000-0.json",
+    "inputs": {
+      "situation": "Couple",
+      "income": "125000",
+      "age": "40",
+      "income2": "0",
+      "age2": "40",
+      "children": "Deux enfants",
+      "childAge1": "10",
+      "childcareFees1": "0",
+      "childcareType1": "Subventionné",
+      "childAge2": "14",
+      "childcareFees2": "0",
+      "childcareType2": "Subventionné"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

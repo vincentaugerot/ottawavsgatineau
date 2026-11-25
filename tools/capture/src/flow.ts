@@ -43,12 +43,22 @@ export interface ReferenceCase {
   readonly side: string;
   /** `workplace` is null for an adult without employment income, who has none. */
   readonly adults: readonly { readonly age: string; readonly employmentIncome: number; readonly workplace: string | null }[];
-  readonly childrenCount: number;
+  /** The children of the household (task 2.13), each with its age at December 31 and its childcare, null for a child without any. */
+  readonly children: readonly ReferenceChild[];
   readonly livesAlone: boolean;
   /** The annual rent of the household (task 2.12), null for a case without it. */
   readonly annualRent: number | null;
   /** The amount of each line of the case, by its identifier (`federal.net-income`, `adult-2.federal.net-income`). */
   readonly lines: Readonly<Record<string, number>>;
+}
+
+/**
+ * A child of a household: its age at December 31 of the year of the case, and its childcare, days per week and whether the place is
+ * subsidized, with the daily rate of a place that is not (the rate the household pays in Gatineau, task 2.9).
+ */
+export interface ReferenceChild {
+  readonly age: number;
+  readonly childcare: { readonly daysPerWeek: number; readonly subsidized: boolean; readonly dailyRate: number | null } | null;
 }
 
 /** Reads a case file of `data/reference-cases/`. */
@@ -65,7 +75,7 @@ export function readCase(path: string): ReferenceCase {
     side?: unknown;
     household?: {
       adults?: { age?: unknown; employmentIncome?: unknown; workplace?: unknown }[];
-      children?: unknown[];
+      children?: { age?: unknown; childcare?: { daysPerWeek?: unknown; subsidized?: unknown; dailyRate?: unknown } }[];
       livesAlone?: unknown;
       annualRent?: unknown;
     };
@@ -78,6 +88,14 @@ export function readCase(path: string): ReferenceCase {
     typeof value.side !== 'string' ||
     !Array.isArray(adults) ||
     !Array.isArray(value.household?.children) ||
+    !value.household.children.every(
+      (child) =>
+        typeof child.age === 'number' &&
+        (child.childcare === undefined ||
+          (typeof child.childcare.daysPerWeek === 'number' &&
+            typeof child.childcare.subsidized === 'boolean' &&
+            (child.childcare.dailyRate === undefined || typeof child.childcare.dailyRate === 'number'))),
+    ) ||
     typeof value.household?.livesAlone !== 'boolean' ||
     (value.household.annualRent !== undefined && typeof value.household.annualRent !== 'number') ||
     (value.lines !== undefined && (!Array.isArray(value.lines) || !value.lines.every((line) => typeof line.id === 'string' && typeof line.amount === 'number'))) ||
@@ -99,7 +117,17 @@ export function readCase(path: string): ReferenceCase {
       employmentIncome: adult.employmentIncome as number,
       workplace: typeof adult.workplace === 'string' ? adult.workplace : null,
     })),
-    childrenCount: value.household.children.length,
+    children: value.household.children.map((child) => ({
+      age: child.age as number,
+      childcare:
+        child.childcare === undefined
+          ? null
+          : {
+              daysPerWeek: child.childcare.daysPerWeek as number,
+              subsidized: child.childcare.subsidized as boolean,
+              dailyRate: typeof child.childcare.dailyRate === 'number' ? child.childcare.dailyRate : null,
+            },
+    })),
     livesAlone: value.household.livesAlone,
     annualRent: typeof value.household.annualRent === 'number' ? value.household.annualRent : null,
     lines: Object.fromEntries((value.lines ?? []).map((line) => [line.id as string, line.amount as number])),
@@ -109,7 +137,7 @@ export function readCase(path: string): ReferenceCase {
 /** The one adult of a case of a single person under 65 without children. */
 export function singleAdult(referenceCase: ReferenceCase, flow: string): ReferenceCase['adults'][number] {
   const adult = referenceCase.adults[0];
-  if (referenceCase.adults.length !== 1 || adult === undefined || referenceCase.childrenCount !== 0 || adult.age !== 'under-65') {
+  if (referenceCase.adults.length !== 1 || adult === undefined || referenceCase.children.length !== 0 || adult.age !== 'under-65') {
     throw new CaptureError('invalid-argument', `The flow ${flow} covers a single person under 65 without children, and ${referenceCase.id} is not one.`);
   }
   return adult;
@@ -125,7 +153,7 @@ export function coupleAdults(
     referenceCase.adults.length !== 2 ||
     first === undefined ||
     second === undefined ||
-    referenceCase.childrenCount !== 0 ||
+    referenceCase.children.length !== 0 ||
     referenceCase.livesAlone ||
     first.age !== 'under-65' ||
     second.age !== 'under-65'
@@ -133,6 +161,18 @@ export function coupleAdults(
     throw new CaptureError('invalid-argument', `The flow ${flow} covers a couple under 65 without children, and ${referenceCase.id} is not one.`);
   }
   return [first, second];
+}
+
+/**
+ * The adults of a household under 65, with or without children (task 2.13), for a flow that enters the whole household: the single person
+ * or the single parent, or the couple, adult 1 then adult 2.
+ */
+export function householdAdults(referenceCase: ReferenceCase, flow: string): readonly ReferenceCase['adults'][number][] {
+  const adults = referenceCase.adults;
+  if (adults.length < 1 || adults.length > 2 || !adults.every((adult) => adult.age === 'under-65') || (adults.length === 2 && referenceCase.livesAlone)) {
+    throw new CaptureError('invalid-argument', `The flow ${flow} covers one or two adults under 65, and ${referenceCase.id} is not such a household.`);
+  }
+  return adults;
 }
 
 /**

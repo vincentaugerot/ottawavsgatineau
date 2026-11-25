@@ -1,0 +1,362 @@
+{
+  "flow": "taxtips-ontario",
+  "case": "data/reference-cases/2026/ottawa-family-subsidized-85000-55000.json",
+  "inputs": {
+    "province": "ON",
+    "year": "2026",
+    "birthYear": "1986",
+    "workersBenefit": "N",
+    "employmentIncome": "85000",
+    "single": "N",
+    "spouseBirthYear": "1986",
+    "spouseWorkersBenefit": "N",
+    "spouseEmploymentIncome": "55000",
+    "dependants": "Y",
+    "childrenAged6OrLess": "2",
+    "childrenAged7To16": "0",
+    "childrenAged17": "0",
+    "spouseChildcareDeduction": "11484"
+  },
+  "amounts": [
+    {
+      "key": "cpp-enhanced-deduction",
+      "label": "Deduction for enhanced CPP contributions on employment income, 22215",
+      "amount": -1127
+    },
+    {
+      "key": "federal-tax-before-credits",
+      "label": "Federal tax before non-refundable tax credits (A), Line 40400",
+      "amount": 13390
+    },
+    {
+      "key": "ontario-tax-before-credits",
+      "label": "ON tax before non-refundable tax credits (A), Line 40400",
+      "amount": 5465
+    },
+    {
+      "key": "federal-basic-personal-amount",
+      "label": "Basic personal amount, federal, Line 30000",
+      "amount": 16452
+    },
+    {
+      "key": "ontario-basic-personal-amount",
+      "label": "Basic personal amount, ON, Line 30000",
+      "amount": 12989
+    },
+    {
+      "key": "federal-ei-amount",
+      "label": "Employment insurance, federal, Lines 31200",
+      "amount": 1123
+    },
+    {
+      "key": "ontario-ei-amount",
+      "label": "Employment insurance, ON, Lines 31200",
+      "amount": 1123
+    },
+    {
+      "key": "federal-cpp-amount",
+      "label": "CPP on employment earnings (excluding enhanced CPP), federal, Line 30800",
+      "amount": 3519
+    },
+    {
+      "key": "ontario-cpp-amount",
+      "label": "CPP on employment earnings (excluding enhanced CPP), ON, Line 30800",
+      "amount": 3519
+    },
+    {
+      "key": "federal-canada-employment-amount",
+      "label": "Canada employment credit amount, Line 31260",
+      "amount": 1501
+    },
+    {
+      "key": "federal-credit-amounts",
+      "label": "Subtotal for non-refundable tax credits (B), federal, Line 33500",
+      "amount": 22596
+    },
+    {
+      "key": "ontario-credit-amounts",
+      "label": "Subtotal for non-refundable tax credits (B), ON, Line 33500",
+      "amount": 17632
+    },
+    {
+      "key": "federal-non-refundable-credits",
+      "label": "Line 33800 Non-refundable tax credits, federal",
+      "amount": -3163
+    },
+    {
+      "key": "ontario-non-refundable-credits",
+      "label": "Line 33800 Non-refundable tax credits, ON",
+      "amount": -890
+    },
+    {
+      "key": "federal-tax-after-credits",
+      "label": "Tax subtotal before dividend tax credits (A) - (C), federal",
+      "amount": 10227
+    },
+    {
+      "key": "ontario-tax-after-credits",
+      "label": "Tax subtotal before dividend tax credits (A) - (C), ON",
+      "amount": 4574
+    },
+    {
+      "key": "ontario-surtax",
+      "label": "Ontario provincial surtax",
+      "amount": 0
+    },
+    {
+      "key": "federal-basic-tax",
+      "label": "Subtotal basic federal tax (zero if negative), Line 42900",
+      "amount": 10227
+    },
+    {
+      "key": "ontario-basic-tax",
+      "label": "Subtotal basic ON tax (zero if negative), Line 42900",
+      "amount": 4574
+    },
+    {
+      "key": "federal-net-tax",
+      "label": "Fed Line 42000 Net federal tax",
+      "amount": 10227
+    },
+    {
+      "key": "ontario-tax-reduction",
+      "label": "Tax reduction - non-refundable, can’t exceed tax prior to reduction",
+      "amount": 0
+    },
+    {
+      "key": "ontario-lift-credit",
+      "label": "ON low income individuals and families tax (LIFT) credit - non-refundable",
+      "amount": 0
+    },
+    {
+      "key": "ontario-health-premium",
+      "label": "Ontario health premium",
+      "amount": 750
+    },
+    {
+      "key": "ontario-tax",
+      "label": "Provincial or territorial tax (zero if negative), Line 42800",
+      "amount": 5324
+    },
+    {
+      "key": "total-income-tax",
+      "label": "Total federal and ON income taxes",
+      "amount": 15551
+    },
+    {
+      "key": "cpp-paid",
+      "label": "CPP & enhanced CPP paid on employment income",
+      "amount": 4646
+    },
+    {
+      "key": "ei-paid",
+      "label": "EI paid on employment income",
+      "amount": 1123
+    },
+    {
+      "key": "total",
+      "label": "Total taxes, clawbacks, CPP/EI premiums",
+      "amount": 21321
+    },
+    {
+      "key": "federal-spouse-amount",
+      "label": "Spouse/equivalent amount, federal, Line 30300",
+      "amount": 0
+    },
+    {
+      "key": "ontario-spouse-amount",
+      "label": "Spouse/equivalent amount, ON, Line 30300",
+      "amount": 0
+    },
+    {
+      "key": "federal-spouse-transfer",
+      "label": "Amounts transferred from spouse, federal, Schedule 2 Line 32600",
+      "amount": 0
+    },
+    {
+      "key": "ontario-spouse-transfer",
+      "label": "Amounts transferred from spouse, ON, Schedule 2 Line 32600",
+      "amount": 0
+    },
+    {
+      "key": "childcare-deduction",
+      "label": "Child care costs, Line 21400",
+      "amount": 0
+    },
+    {
+      "key": "ontario-care-credit",
+      "label": "ON refundable CARE childcare credit",
+      "amount": 0
+    },
+    {
+      "key": "spouse-cpp-enhanced-deduction",
+      "label": "Deduction for enhanced CPP contributions on employment income, 22215, spouse",
+      "amount": -515
+    },
+    {
+      "key": "spouse-federal-tax-before-credits",
+      "label": "Federal tax before non-refundable tax credits (A), Line 40400, spouse",
+      "amount": 6020
+    },
+    {
+      "key": "spouse-ontario-tax-before-credits",
+      "label": "ON tax before non-refundable tax credits (A), Line 40400, spouse",
+      "amount": 2172
+    },
+    {
+      "key": "spouse-federal-basic-personal-amount",
+      "label": "Basic personal amount, federal, Line 30000, spouse",
+      "amount": 16452
+    },
+    {
+      "key": "spouse-ontario-basic-personal-amount",
+      "label": "Basic personal amount, ON, Line 30000, spouse",
+      "amount": 12989
+    },
+    {
+      "key": "spouse-federal-ei-amount",
+      "label": "Employment insurance, federal, Lines 31200, spouse",
+      "amount": 897
+    },
+    {
+      "key": "spouse-ontario-ei-amount",
+      "label": "Employment insurance, ON, Lines 31200, spouse",
+      "amount": 897
+    },
+    {
+      "key": "spouse-federal-cpp-amount",
+      "label": "CPP on employment earnings (excluding enhanced CPP), federal, Line 30800, spouse",
+      "amount": 2549
+    },
+    {
+      "key": "spouse-ontario-cpp-amount",
+      "label": "CPP on employment earnings (excluding enhanced CPP), ON, Line 30800, spouse",
+      "amount": 2549
+    },
+    {
+      "key": "spouse-federal-canada-employment-amount",
+      "label": "Canada employment credit amount, Line 31260, spouse",
+      "amount": 1501
+    },
+    {
+      "key": "spouse-federal-credit-amounts",
+      "label": "Subtotal for non-refundable tax credits (B), federal, Line 33500, spouse",
+      "amount": 21399
+    },
+    {
+      "key": "spouse-ontario-credit-amounts",
+      "label": "Subtotal for non-refundable tax credits (B), ON, Line 33500, spouse",
+      "amount": 16435
+    },
+    {
+      "key": "spouse-federal-non-refundable-credits",
+      "label": "Line 33800 Non-refundable tax credits, federal, spouse",
+      "amount": -2996
+    },
+    {
+      "key": "spouse-ontario-non-refundable-credits",
+      "label": "Line 33800 Non-refundable tax credits, ON, spouse",
+      "amount": -830
+    },
+    {
+      "key": "spouse-federal-tax-after-credits",
+      "label": "Tax subtotal before dividend tax credits (A) - (C), federal, spouse",
+      "amount": 3024
+    },
+    {
+      "key": "spouse-ontario-tax-after-credits",
+      "label": "Tax subtotal before dividend tax credits (A) - (C), ON, spouse",
+      "amount": 1342
+    },
+    {
+      "key": "spouse-ontario-surtax",
+      "label": "Ontario provincial surtax, spouse",
+      "amount": 0
+    },
+    {
+      "key": "spouse-federal-basic-tax",
+      "label": "Subtotal basic federal tax (zero if negative), Line 42900, spouse",
+      "amount": 3024
+    },
+    {
+      "key": "spouse-ontario-basic-tax",
+      "label": "Subtotal basic ON tax (zero if negative), Line 42900, spouse",
+      "amount": 1342
+    },
+    {
+      "key": "spouse-federal-net-tax",
+      "label": "Fed Line 42000 Net federal tax, spouse",
+      "amount": 3024
+    },
+    {
+      "key": "spouse-ontario-tax-reduction",
+      "label": "Tax reduction - non-refundable, can’t exceed tax prior to reduction, spouse",
+      "amount": 0
+    },
+    {
+      "key": "spouse-ontario-lift-credit",
+      "label": "ON low income individuals and families tax (LIFT) credit - non-refundable, spouse",
+      "amount": 0
+    },
+    {
+      "key": "spouse-ontario-health-premium",
+      "label": "Ontario health premium, spouse",
+      "amount": 450
+    },
+    {
+      "key": "spouse-ontario-tax",
+      "label": "Provincial or territorial tax (zero if negative), Line 42800, spouse",
+      "amount": 1792
+    },
+    {
+      "key": "spouse-total-income-tax",
+      "label": "Total federal and ON income taxes, spouse",
+      "amount": 4012
+    },
+    {
+      "key": "spouse-cpp-paid",
+      "label": "CPP & enhanced CPP paid on employment income, spouse",
+      "amount": 3064
+    },
+    {
+      "key": "spouse-ei-paid",
+      "label": "EI paid on employment income, spouse",
+      "amount": 897
+    },
+    {
+      "key": "spouse-total",
+      "label": "Total taxes, clawbacks, CPP/EI premiums, spouse",
+      "amount": 7973
+    },
+    {
+      "key": "spouse-federal-spouse-amount",
+      "label": "Spouse/equivalent amount, federal, Line 30300, spouse",
+      "amount": 0
+    },
+    {
+      "key": "spouse-ontario-spouse-amount",
+      "label": "Spouse/equivalent amount, ON, Line 30300, spouse",
+      "amount": 0
+    },
+    {
+      "key": "spouse-federal-spouse-transfer",
+      "label": "Amounts transferred from spouse, federal, Schedule 2 Line 32600, spouse",
+      "amount": 0
+    },
+    {
+      "key": "spouse-ontario-spouse-transfer",
+      "label": "Amounts transferred from spouse, ON, Schedule 2 Line 32600, spouse",
+      "amount": 0
+    },
+    {
+      "key": "spouse-childcare-deduction",
+      "label": "Child care costs, Line 21400, spouse",
+      "amount": -11484
+    },
+    {
+      "key": "spouse-ontario-care-credit",
+      "label": "ON refundable CARE childcare credit, spouse",
+      "amount": -804
+    }
+  ]
+}

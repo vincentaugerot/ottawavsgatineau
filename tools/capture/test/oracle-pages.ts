@@ -4,7 +4,8 @@
 
 /**
  * The calculator of the disposable income of the Ministère des Finances du Québec: Quebec tax at 10 % of the income, rounded, of the
- * household (the two incomes of a couple added).
+ * household (the two incomes of a couple added). The number of children shows, for each child, its age, its fees and its type of place:
+ * a childcare credit of 67 % of the fees of the places not subsidized, the fees shown negative, and a child benefit of 1 000 $ a child.
  */
 export const QUEBEC_PAGE = `<!doctype html>
 <html lang="fr">
@@ -12,12 +13,13 @@ export const QUEBEC_PAGE = `<!doctype html>
 <body>
   <h1>Calcul de votre revenu disponible 2025 et 2026</h1>
   <label for="Situation">Votre situation familiale</label>
-  <select id="Situation"><option>Couple</option><option>Personne vivant seule</option></select>
+  <select id="Situation"><option>Couple</option><option>Personne vivant seule</option><option>Famille monoparentale</option></select>
   <label for="Revenu1">Votre revenu brut de travail</label><input id="Revenu1" type="number" value="50000">
   <label for="AgeAdulte1">Votre âge</label><input id="AgeAdulte1" type="number" value="35">
   <label for="Revenu2">Revenu brut de travail de votre conjoint</label><input id="Revenu2" type="number" value="50000">
   <label for="AgeAdulte2">Âge de votre conjoint</label><input id="AgeAdulte2" type="number" value="35">
-  <label for="NbEnfants">Nombre d'enfants</label><select id="NbEnfants"><option value="0">Aucun enfant</option><option value="1">1 enfant</option></select>
+  <label for="NbEnfants">Nombre d'enfants</label><select id="NbEnfants"><option value="0">Aucun enfant</option><option value="1">Un enfant</option><option value="2">Deux enfants</option></select>
+  <div id="enfants"></div>
   <table>
     <tr><th></th><th>2025</th><th>2026</th><th>Écart</th></tr>
     <tr><td>Revenu disponible</td><td><input id="RD_old" type="text" readonly></td><td><input id="RD_new" type="text" readonly></td><td></td></tr>
@@ -52,9 +54,15 @@ export const QUEBEC_PAGE = `<!doctype html>
     }
     const money = (amount) => (amount < 0 ? '−' : '') + Math.round(Math.abs(amount)).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' ');
     function compute() {
-      const alone = document.getElementById('Situation').value === 'Personne vivant seule';
+      const alone = document.getElementById('Situation').value !== 'Couple';
       const income = Number(document.getElementById('Revenu1').value) + (alone ? 0 : Number(document.getElementById('Revenu2').value));
       const set = (id, amount) => (document.getElementById(id).value = amount === null ? '―' : money(amount));
+      const children = Array.from(document.querySelectorAll('#enfants [id^="Frais"]')).map((fees, index) => ({
+        fees: Number(fees.value), subsidized: document.getElementById('type_garde' + (index + 1)).value === 'Subventionné' }));
+      const fees = children.reduce((total, child) => total + child.fees, 0);
+      set('Frais_garde_new', children.length === 0 ? null : -fees);
+      set('QC_garde_new', children.length === 0 ? null : children.reduce((total, child) => total + (child.subsidized ? 0 : child.fees * 0.67), 0));
+      set('CA_ace_new', children.length === 0 ? null : 1000 * children.length);
       set('QC_impot_new', -income * 0.1);
       set('QC_total_new', -income * 0.1 + (alone ? 500 : 0));
       set('QC_sol_new', alone ? 500 : null);
@@ -69,11 +77,20 @@ export const QUEBEC_PAGE = `<!doctype html>
       document.getElementById(id).addEventListener('input', compute);
       document.getElementById(id).addEventListener('change', compute);
     }
-    // As the calculator does, the choice of the number of children first writes 0 in every field, then computes.
+    // As the calculator does, the choice of the number of children first writes 0 in every field, shows the fields of each child, then
+    // computes.
     document.getElementById('NbEnfants').addEventListener('change', () => {
       for (const field of document.querySelectorAll('input[readonly]')) field.value = '0';
+      const count = Number(document.getElementById('NbEnfants').value);
+      document.getElementById('enfants').innerHTML = Array.from({ length: count }, (_, index) => {
+        const child = index + 1;
+        return '<label for="AgeEnfant' + child + '">Enfant ' + child + '</label><input id="AgeEnfant' + child + '" type="number" value="0">' +
+          '<input id="Frais' + child + '" type="number" value="0">' +
+          '<select id="type_garde' + child + '"><option>Subventionné</option><option>Non subventionné</option></select>';
+      }).join('');
       setTimeout(compute, 300);
     });
+    document.getElementById('enfants').addEventListener('change', compute);
   </script>
 </body>
 </html>`;
@@ -81,13 +98,28 @@ export const QUEBEC_PAGE = `<!doctype html>
 /**
  * The tax calculator of TaxTips.ca: a spreadsheet of `XLEW_1_<row>_<column>` fields, federal tax at 10 % of the income, Ontario at 5 %.
  * With « N » to « Are you single? », it computes the spouse too, from its income, in columns 10 (federal) and 12 (provincial, or the
- * total of a line of income), and the spouse amount of each, 16 452 $ less the income of the other.
+ * total of a line of income), and the spouse amount of each, 16 452 $ less the income of the other. Its tab « Dependants » takes the
+ * children and an eligible dependant, whose amounts show in the row of the spouse amount of a single person (16 452 $ and 11 029 $); the
+ * childcare deduction of line 21400 shows negative in the total of its line, and the Ontario childcare credit is half of it, negative.
  */
 export const TAXTIPS_PAGE = `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Tax Calculator 2025 and 2026 Canada (test)</title></head>
 <body>
-  <table id="sheet">
+  <a href="#sheet-1">Tax</a> <a href="#sheet-2">Dependants</a>
+  <div id="sheet-2" style="display:none">
+    <table>
+      <tr><td>Do you have children age 18 or less at December 31 of the taxation year?</td><td><select id="ChildrenList"><option>N</option><option>Y</option></select></td></tr>
+      <tr><td># children age 6 or less</td><td><input id="children6andless" type="text" value="0"></td></tr>
+      <tr><td># children age 7 to 16</td><td><input id="kidsfit" type="text" value="0"></td></tr>
+      <tr><td># children age 17</td><td><input id="XLEW_2_9_5" type="text" value="0"></td></tr>
+      <tr><td>Can you claim a child under 18 as an eligible dependant?</td><td><select id="equivtospouse"><option>N</option><option>Y</option></select></td></tr>
+      <tr><td>Child age 18 or less at the end of year</td><td><select id="spouseequiv"><option>N</option><option>Y</option></select></td></tr>
+      <tr><td>Age of this child at the end of year</td><td><select id="agechild">${Array.from({ length: 19 }, (_, age) => `<option>${age}</option>`).join('')}</select></td></tr>
+      <tr><td>Net income of dependant claimed as equivalent to spouse</td><td><input id="equivnetinc" type="text" value="0"></td></tr>
+    </table>
+  </div>
+  <table id="sheet-1">
     <tr><td>Choose your province</td><td><select id="prov"><option>AB</option><option>ON</option></select></td>
       <td>Choose tax year</td><td><select id="taxyear"><option>2025</option><option>2026</option></select></td></tr>
     <tr><td>Birth Year &amp; Month</td><td><input id="byear" type="text" value="2000"></td></tr>
@@ -95,7 +127,9 @@ export const TAXTIPS_PAGE = `<!doctype html>
       <td>Spouse birth year</td><td><input id="sbyear" type="text" value="2000"></td></tr>
     <tr><td>Are you eligible to claim the Canada Workers' Benefit (CWB)?</td><td><select id="witb"><option>Y</option><option>N</option></select></td>
       <td>Spouse</td><td><select id="witbspouse"><option>Y</option><option>N</option></select></td></tr>
+    <tr><td>Do you have dependants or caregiver credits to claim?</td><td><select id="Dependants"><option>N</option><option>Y</option></select></td></tr>
     <tr><td>Employment (T4 box 14)</td><td>10100/10400</td><td><input id="XLEW_1_15_6" type="text" value="0"></td><td><input id="XLEW_1_15_8" type="text" value="0"></td><td><input id="XLEW_1_15_10" type="text" readonly value=" - "></td><td><input id="XLEW_1_15_12" type="text" readonly value=" - "></td></tr>
+    <tr><td>Child care costs - not checked to see if exceeding limits</td><td>21400</td><td><input id="XLEW_1_79_6" type="text" value="0"></td><td><input id="XLEW_1_79_8" type="text" value="0"></td><td><input id="XLEW_1_79_10" type="text" readonly value=" - "></td><td><input id="XLEW_1_79_12" type="text" readonly value=" - "></td></tr>
   </table>
   <script>
     // [label, label in a read-only field of column 2?, row, columns and their formulas of the income of the adult and of the other one,
@@ -104,7 +138,7 @@ export const TAXTIPS_PAGE = `<!doctype html>
       ['Deduction for enhanced CPP contributions on employment income', false, 82, { 10: (i) => -i * 0.01 }],
       ['Federal and ON tax before non-refundable tax credits (A) Line 40400', true, 169, { 6: (i) => i * 0.14, 8: (i) => i * 0.0505 }],
       ['Basic personal amount (Fed, MB, NS & YT reduced above certain income levels) Line 30000', false, 170, { 6: () => 16452, 8: () => 12989 }],
-      ['Spouse/equivalent, plus family caregiver amt (Fed/YT) if applicable Line 30300/30400', false, 172, { 6: (i, o) => (o === null ? 0 : Math.max(0, 16452 - o)), 8: (i, o) => (o === null ? 0 : Math.max(0, 12132 - o)) }],
+      ['Spouse/equivalent, plus family caregiver amt (Fed/YT) if applicable Line 30300/30400', false, 172, { 6: (i, o) => (o === null ? (eligible() ? 16452 : 0) : Math.max(0, 16452 - o)), 8: (i, o) => (o === null ? (eligible() ? 11029 : 0) : Math.max(0, 12132 - o)) }],
       ['Employment insurance Lines 31200', false, 183, { 6: (i) => i * 0.0163, 8: (i) => i * 0.0163 }],
       ['CPP on empl earnings (excluding Enhanced CPP deducted above) Line 30800', false, 184, { 6: (i) => (i - 3500) * 0.0495, 8: (i) => (i - 3500) * 0.0495 }],
       ['Canada employment credit amount (Fed/YT) Line 31260', false, 188, { 6: () => 1501, 8: () => 'n/a in ON' }],
@@ -118,13 +152,22 @@ export const TAXTIPS_PAGE = `<!doctype html>
       ['Tax reduction - non-refundable, can\\'t exceed tax prior to reduction', false, 226, { 8: () => 0 }],
       ['ON low income individuals and families tax (LIFT) credit - non-refundable', false, 227, { 8: () => -100 }],
       ['Ontario health premium', false, 229, { 8: () => 600 }],
+      ['ON refundable CARE childcare credit', false, 234, { 8: (i, o, deduction) => -deduction * 0.5 }],
       ['Provincial or territorial tax (zero if negative) Line 42800', false, 230, { 8: (i) => i * 0.05 + 500 }],
       ['Total federal and ON income taxes (refundable if negative)', true, 260, { 6: (i) => i * 0.15 + 500 }],
       ['CPP & enhanced CPP paid on employment income', false, 263, { 6: (i) => (i - 3500) * 0.0595 }],
       ['EI paid on employment income', false, 264, { 6: (i) => i * 0.0163 }],
       ['Total taxes, clawbacks, CPP/EI premiums', false, 265, { 6: (i) => i * 0.15 + 500 + (i - 3500) * 0.0595 + i * 0.0163 }],
     ];
-    const sheet = document.getElementById('sheet');
+    const sheet = document.getElementById('sheet-1');
+    const eligible = () => document.getElementById('Dependants').value === 'Y' && document.getElementById('equivtospouse').value === 'Y' &&
+      document.getElementById('spouseequiv').value === 'Y';
+    for (const link of document.querySelectorAll('a[href^="#sheet-"]')) {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        for (const id of ['sheet-1', 'sheet-2']) document.getElementById(id).style.display = link.getAttribute('href') === '#' + id ? '' : 'none';
+      });
+    }
     for (const [label, computed, row, columns] of lines) {
       const tr = document.createElement('tr');
       tr.innerHTML = (computed ? '<td><input id="XLEW_1_' + row + '_2" type="text" readonly value="' + label + '"></td>' : '<td>' + label + '</td>') +
@@ -143,13 +186,17 @@ export const TAXTIPS_PAGE = `<!doctype html>
       const income = ontario && document.getElementById('witb').value === 'N' ? Number(document.getElementById('XLEW_1_15_6').value) : 0;
       const couple = document.getElementById('single').value === 'N' && document.getElementById('witbspouse').value === 'N';
       const spouse = couple ? Number(document.getElementById('XLEW_1_15_8').value) : null;
+      const deduction = ontario ? Number(document.getElementById('XLEW_1_79_6').value) : 0;
+      const spouseDeduction = couple ? Number(document.getElementById('XLEW_1_79_8').value) : 0;
       document.getElementById('XLEW_1_15_10').value = english(income);
       document.getElementById('XLEW_1_15_12').value = english(spouse ?? 0);
+      document.getElementById('XLEW_1_79_10').value = english(-deduction);
+      document.getElementById('XLEW_1_79_12').value = english(-spouseDeduction);
       for (const [, , row, columns] of lines) {
         for (const [column, formula] of Object.entries(columns)) {
-          document.getElementById('XLEW_1_' + row + '_' + column).value = english(formula(income, spouse));
+          document.getElementById('XLEW_1_' + row + '_' + column).value = english(formula(income, spouse, deduction));
           if (spouse !== null) {
-            document.getElementById('XLEW_1_' + row + '_' + (column === '6' ? 10 : 12)).value = english(formula(spouse, income));
+            document.getElementById('XLEW_1_' + row + '_' + (column === '6' ? 10 : 12)).value = english(formula(spouse, income, spouseDeduction));
           }
         }
       }
@@ -270,7 +317,9 @@ export const PDOC_PAGE = `<!doctype html>
  * new form whose « Suivant » (#nxt) shows the next one, and the summary. Simple formulas of the family net income (the two net incomes
  * of a couple added), of the rent and of the working income; a family net income over 100 000 $ gets the total alone, without any row,
  * as the calculator does when every benefit is zero. The panel « Information du calcul » repeats the inputs in rows of its own, and the
- * summary ends with a note in an item of a list without columns, « Renseignements supplémentaires », which is not a row.
+ * summary ends with a note in an item of a list without columns, « Renseignements supplémentaires », which is not a row. A household with
+ * children adds each child on a step of its own, and gets the child benefits by month: 500 $ a child under 6 and 400 $ a child of 6 or
+ * more for the Canada child benefit, and 100 $ a child for the Ontario child benefit.
  */
 export const CFBC_PAGE = `<!doctype html>
 <html lang="fr">
@@ -300,13 +349,25 @@ export const CFBC_PAGE = `<!doctype html>
       () => Object.assign(entered, { residency: checked('residencyStatus'), province: value('province'), maritalStatus: value('maritalStatus') }), family);
     const couple = () => entered.maritalStatus === 'MARRIED';
     const family = () => step('Renseignements familiales',
-      '<select id="numOfChildren"><option>0</option><option>1</option></select><input type="date" id="dateOfBirth">' +
+      '<select id="numOfChildren"><option>0</option><option>1</option><option>2</option></select><input type="date" id="dateOfBirth">' +
       radio('eligibleForDisabilitySupplement', 'proc_family_eligibleForDisabilitySupplementtrue', 'Oui') +
       radio('eligibleForDisabilitySupplement', 'proc_family_eligibleForDisabilitySupplementfalse', 'Non') +
       (couple() ? '<input type="date" id="spouse_dateOfBirth">' +
         radio('spouse.eligibleForDisabilitySupplement', 'proc_family_spouse_eligibleForDisabilitySupplementtrue', 'Oui') +
         radio('spouse.eligibleForDisabilitySupplement', 'proc_family_spouse_eligibleForDisabilitySupplementfalse', 'Non') : ''),
-      () => Object.assign(entered, { children: value('numOfChildren'), birthDate: value('dateOfBirth'), spouseBirthDate: value('spouse_dateOfBirth') }), financial);
+      () => Object.assign(entered, { children: value('numOfChildren'), birthDate: value('dateOfBirth'), spouseBirthDate: value('spouse_dateOfBirth'), childBirthDates: [] }),
+      () => (entered.children === '0' ? financial() : child()));
+    const child = () => {
+      step("Information de l'enfant", '<input type="date" id="dateOfBirth">' +
+        radio('disabled', 'addchld_disabledtrue', 'Oui') + radio('disabled', 'addchld_disabledfalse', 'Non') +
+        radio('inSharedCustody', 'addchld_inSharedCustodytrue', 'Oui') + radio('inSharedCustody', 'addchld_inSharedCustodyfalse', 'Non') +
+        '<input type="submit" id="addchld_0" value="Ajoutez cet enfant">' +
+        (entered.childBirthDates.length === 0 ? '' : "<p>Nombre total d'enfants : " + entered.childBirthDates.length + '</p>'), () => undefined, financial);
+      document.getElementById('addchld_0').addEventListener('click', () => {
+        if (checked('disabled') === 'false' && checked('inSharedCustody') === 'false') entered.childBirthDates.push(value('dateOfBirth'));
+        setTimeout(child, 50);
+      });
+    };
     const financial = () => step('Information financière',
       '<input type="text" id="netIncome"><input type="text" id="workingIncome">' +
       (couple() ? '<input type="text" id="spouse.netIncome"><input type="text" id="spouse.workingIncome">' : ''),
@@ -323,13 +384,18 @@ export const CFBC_PAGE = `<!doctype html>
       const energy = entered.rent / 1000;
       const salesTax = entered.northern === 'false' ? 10 : 0;
       const advance = entered.workingIncome / 100;
-      const rows = family > 100000 ? '' :
+      const young = entered.childBirthDates.filter((date) => Number(date.slice(0, 4)) >= 2020).length;
+      const childBenefit = 500 * young + 400 * (entered.childBirthDates.length - young);
+      const ontarioChildBenefit = 100 * entered.childBirthDates.length;
+      const childRows = entered.childBirthDates.length === 0 ? '' : '<ul>' + row("Montant mensuel d'allocation canadienne pour enfants", childBenefit) +
+        row('Montant mensuel de la prestation ontarienne pour enfants', ontarioChildBenefit) + '</ul>';
+      const rows = family > 100000 ? childRows : childRows +
         '<ul>' + row('Le montant trimestriel de l’Allocation canadienne pour l’épicerie et les besoins essentiels', groceries) + '</ul>' +
         '<ul>' + row("Montant mensuel de la prestation trillium de l'Ontario", energy + salesTax) +
         row("Montant mensuel du crédit d'impôt de l'Ontario pour les coûts d'énergie et l'impôt foncier", energy) +
         row("Montant mensuel du crédit de taxe de vente de l'Ontario", salesTax) + '</ul>' +
         '<ul>' + row("Montant annuel de l'AACT ", advance) + row('Montant total annuel ', advance) + row("Montant trimestriel de l'AACT (3 versements au total)", advance / 3) + '</ul>';
-      const total = family > 100000 ? 0 : groceries * 4 + (energy + salesTax) * 12 + advance;
+      const total = (childBenefit + ontarioChildBenefit) * 12 + (family > 100000 ? 0 : groceries * 4 + (energy + salesTax) * 12 + advance);
       main.innerHTML = '<h1 id="wb-cont">Estimé des prestations</h1>' +
         '<details id="results-panel" open><summary>Sommaire des prestations</summary>' +
         '<div class="jumbotron"><h3>' + money(total) + '</h3></div>' + rows +

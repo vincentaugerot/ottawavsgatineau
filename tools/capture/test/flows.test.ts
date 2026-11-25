@@ -19,6 +19,7 @@ const gatineau = (income: number) => join(CASES, `gatineau-single-${income}.json
 const gatineauCommuter = (income: number) => join(CASES, `gatineau-commuter-${income}.json`);
 const ottawaCommuter = (income: number) => join(CASES, `ottawa-commuter-${income}.json`);
 const couple = (side: string, first: number, second: number) => join(CASES, `${side}-couple-${first}-${second}.json`);
+const family = (side: string, household: string) => join(CASES, `${side}-${household}.json`);
 
 const readJson = async <T>(path: string) => JSON.parse(await readFile(path, 'utf8')) as T;
 const amountOf = (amounts: FlowAmounts, key: string) => {
@@ -140,7 +141,19 @@ describe('the summary of the benefits calculator', () => {
     assert.equal(of('sales-tax-monthly'), null);
     assert.equal(of('sales-tax'), null);
     assert.equal(of('workers-advance'), null);
-    assert.equal(amounts.length, 11);
+    assert.equal(of('child-benefit'), null);
+    assert.equal(amounts.length, 15);
+  });
+
+  test('gives the child benefits of a family by month and for the period', () => {
+    const amounts = cfbcAmountsOf('7 782,36 $', [
+      ["Montant mensuel d'allocation canadienne pour enfants", '648,53 $'],
+      ['Montant mensuel de la prestation ontarienne pour enfants', '0,81 $'],
+    ]);
+    const of = (key: string) => amounts.find((amount) => amount.key === key)?.amount;
+    assert.equal(of('child-benefit-monthly'), 648.53);
+    assert.equal(of('child-benefit'), 7782.36);
+    assert.equal(of('ontario-child-benefit'), 9.72);
   });
 
   test('refuses a row it does not know, a benefit the reading would leave out', () => {
@@ -350,7 +363,7 @@ describe('a flow', { concurrency: 3 }, () => {
     assert.equal(amountOf(amounts, 'trillium'), 336);
     assert.equal(amountOf(amounts, 'workers-advance'), 300);
     assert.equal(amountOf(amounts, 'total'), 1189.4 + 336 + 300);
-    assert.equal(amounts.amounts.length, 11);
+    assert.equal(amounts.amounts.length, 15);
     const text = await readFile(join(dir, 'text.txt'), 'utf8');
     assert.match(text, /Estimé des prestations/);
     assert.match(text, /Date de naissance\s+1986-01-01/);
@@ -375,6 +388,97 @@ describe('a flow', { concurrency: 3 }, () => {
     }
   });
 
+  test('finances-quebec-revenu-disponible enters a parent alone, its child, the fees of its subsidized place and its type', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'finances-quebec-revenu-disponible', '--case', family('gatineau', 'single-parent-55000'), '--url', `${baseUrl}/quebec.html`, '--id', '2026-11-25-test-rd-parent', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-rd-parent', 'amounts.json'));
+    // The fees of the subsidized place are the line childcare.fees of the case (2 518,65 $), rounded to the dollar.
+    assert.deepEqual(amounts.inputs, {
+      situation: 'Famille monoparentale', income: '55000', age: '40', children: 'Un enfant', childAge1: '3', childcareFees1: '2519', childcareType1: 'Subventionné',
+    });
+    assert.equal(amountOf(amounts, 'childcare-fees'), -2519);
+    assert.equal(amountOf(amounts, 'quebec-childcare'), 0);
+    assert.equal(amountOf(amounts, 'federal-child-benefit'), 1000);
+    assert.equal(amounts.amounts.length, 29);
+  });
+
+  test('finances-quebec-revenu-disponible enters the places that are not subsidized at their daily rate, at most 15 000 $ a child', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'finances-quebec-revenu-disponible', '--case', family('gatineau', 'family-unsubsidized-85000-55000'), '--url', `${baseUrl}/quebec.html`, '--id', '2026-11-25-test-rd-family', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-rd-family', 'amounts.json'));
+    // 64 $ × 261 days = 16 704 $, entered as the maximum of the calculator; 54 $ × 261 days = 14 094 $.
+    assert.deepEqual(amounts.inputs, {
+      situation: 'Couple', income: '85000', age: '40', income2: '55000', age2: '40', children: 'Deux enfants',
+      childAge1: '1', childcareFees1: '15000', childcareType1: 'Non subventionné', childAge2: '3', childcareFees2: '14094', childcareType2: 'Non subventionné',
+    });
+    assert.equal(amountOf(amounts, 'childcare-fees'), -29094);
+    assert.equal(amountOf(amounts, 'quebec-childcare'), Math.round(29094 * 0.67));
+  });
+
+  test('taxtips-ontario enters a parent alone, its child as an eligible dependant and its childcare deduction, and reads them', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'taxtips-ontario', '--case', family('ottawa', 'single-parent-55000'), '--url', `${baseUrl}/taxtips.html`, '--id', '2026-11-25-test-taxtips-parent', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-taxtips-parent', 'amounts.json'));
+    assert.deepEqual(amounts.inputs, {
+      province: 'ON', year: '2026', birthYear: '1986', workersBenefit: 'N', employmentIncome: '55000', dependants: 'Y', childrenAged6OrLess: '1',
+      childrenAged7To16: '0', childrenAged17: '0', eligibleDependant: 'Y', eligibleDependantAge: '3', eligibleDependantNetIncome: '0', childcareDeduction: '5742',
+    });
+    assert.equal(amountOf(amounts, 'childcare-deduction'), -5742);
+    assert.equal(amountOf(amounts, 'ontario-care-credit'), -2871);
+    assert.equal(amountOf(amounts, 'federal-eligible-dependant-amount'), 16452);
+    assert.equal(amountOf(amounts, 'ontario-eligible-dependant-amount'), 11029);
+    assert.equal(amounts.amounts.length, 28 + 2 + 2);
+  });
+
+  test('taxtips-ontario enters the childcare deduction of the spouse who claims it, and reads the lines of a family for each adult', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'taxtips-ontario', '--case', family('ottawa', 'family-subsidized-85000-55000'), '--url', `${baseUrl}/taxtips.html`, '--id', '2026-11-25-test-taxtips-family', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-taxtips-family', 'amounts.json'));
+    assert.equal(amounts.inputs['spouseChildcareDeduction'], '11484');
+    assert.equal(amounts.inputs['childcareDeduction'], undefined);
+    assert.equal(amounts.inputs['eligibleDependant'], undefined);
+    assert.equal(amountOf(amounts, 'childcare-deduction'), 0);
+    assert.equal(amountOf(amounts, 'spouse-childcare-deduction'), -11484);
+    assert.equal(amountOf(amounts, 'spouse-ontario-care-credit'), -5742);
+    assert.equal(amounts.amounts.length, 2 * (28 + 4 + 2));
+  });
+
+  test('cra-cfbc adds each child of a family, born on January 1 of the year of its age, and reads the child benefits', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'cra-cfbc', '--case', family('ottawa', 'family-school-age-125000-0'), '--url', `${baseUrl}/cfbc.html`, '--id', '2026-11-25-test-cfbc-family', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-cfbc-family', 'amounts.json'));
+    assert.deepEqual(amounts.inputs, {
+      taxYear: '2025', province: 'ON', maritalStatus: 'MARRIED', children: '2', birthDate: '1986-01-01', child1BirthDate: '2016-01-01', child2BirthDate: '2012-01-01',
+      spouseBirthDate: '1986-01-01', netIncome: '123873', spouseNetIncome: '0', workingIncome: '125000', spouseWorkingIncome: '0', rent: '18000', propertyTaxes: '0',
+      northernOntario: 'false', studentResidence: 'false',
+    });
+    assert.equal(amountOf(amounts, 'child-benefit-monthly'), 800);
+    assert.equal(amountOf(amounts, 'child-benefit'), 9600);
+    assert.equal(amountOf(amounts, 'ontario-child-benefit'), 2400);
+    assert.equal(amountOf(amounts, 'groceries'), null);
+    assert.equal(amountOf(amounts, 'total'), 12000);
+  });
+
   test('that the page does not support fails, and writes nothing', async () => {
     const capturesDir = await newCapturesDir();
     const run = await runCapture([
@@ -394,9 +498,9 @@ describe('the arguments of a flow', { concurrency: 3 }, () => {
     ['an unknown flow', ['--flow', 'wealthsimple', '--case', ottawa(30000), '--id', '2026-11-24-test-x'], /Unknown flow "wealthsimple"/],
     ['a case that does not exist', ['--flow', 'cra-pdoc', '--case', ottawa(31000), '--id', '2026-11-24-test-x'], /Cannot read the case/],
     ['a case of Gatineau for the calculator of Ontario', ['--flow', 'taxtips-ontario', '--case', gatineau(30000), '--id', '2026-11-24-test-x'], /covers a resident of Ontario/],
-    ['a case of Ottawa for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawa(30000), '--id', '2026-11-24-test-x'], /covers a person living alone or a couple in Quebec/],
+    ['a case of Ottawa for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawa(30000), '--id', '2026-11-24-test-x'], /covers a person living alone, a parent alone or a couple in Quebec/],
     ['a commuter of Gatineau for the calculator of Ontario', ['--flow', 'taxtips-ontario', '--case', gatineauCommuter(30000), '--id', '2026-11-25-test-x'], /covers a resident of Ontario/],
-    ['a resident of Ottawa who works in Gatineau for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawaCommuter(30000), '--id', '2026-11-25-test-x'], /covers a person living alone or a couple in Quebec/],
+    ['a resident of Ottawa who works in Gatineau for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawaCommuter(30000), '--id', '2026-11-25-test-x'], /covers a person living alone, a parent alone or a couple in Quebec/],
     ['a case of Gatineau for the benefits calculator of Ontario', ['--flow', 'cra-cfbc', '--case', gatineau(30000), '--id', '2026-11-25-test-x'], /covers a resident of Ontario/],
     ['--adult for the benefits calculator, which enters the whole household', ['--flow', 'cra-cfbc', '--case', couple('ottawa', 85000, 0), '--adult', '1', '--id', '2026-11-25-test-x'], /--adult does not apply/],
     ['--adult without --flow', ['--adult', '1', '--url', 'https://example.org/', '--id', '2026-11-25-test-x'], /--adult goes with --flow/],
@@ -443,6 +547,17 @@ describe('the arguments of a flow', { concurrency: 3 }, () => {
         assert.deepEqual(flow.inputsOf(commuters), flow.inputsOf({ ...commuters, adults: commuters.adults.map((adult) => ({ ...adult, workplace: side })) }));
       }
     }
+  });
+
+  test('a family gives its children, their age and their childcare, to the flows that read the case', () => {
+    assert.deepEqual(readCase(family('gatineau', 'family-unsubsidized-85000-55000')).children, [
+      { age: 1, childcare: { daysPerWeek: 5, subsidized: false, dailyRate: 64 } },
+      { age: 3, childcare: { daysPerWeek: 5, subsidized: false, dailyRate: 54 } },
+    ]);
+    assert.deepEqual(readCase(family('ottawa', 'family-school-age-125000-0')).children, [
+      { age: 10, childcare: null },
+      { age: 14, childcare: null },
+    ]);
   });
 
   test('an adult without employment income has no workplace in the case that the flows read', () => {

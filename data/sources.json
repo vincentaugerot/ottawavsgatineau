@@ -604,6 +604,15 @@
       "language": "fr"
     },
     {
+      "id": "garderie-ami-calin-tarifs",
+      "publisher": "Garderie Ami Câlin",
+      "title": "Tarifs et crédit d’impôt",
+      "url": "https://www.amicalin.ca/tarif",
+      "authority": "A",
+      "authorityJustification": "Page de la garderie privée non subventionnée qui fixe elle-même son tarif journalier à Gatineau (Aylmer et Plateau) : elle donne le tarif d’une place de poupon et d’une place de 23 mois à 5 ans, et le nombre de jours de garde de l’année ; les cas de référence d’une famille sans place subventionnée prennent ces tarifs comme hypothèse écrite du foyer (décision du mainteneur du 2026-11-25, tâche 2.9), sans qu’aucune valeur n’en soit citée dans data/.",
+      "language": "fr"
+    },
+    {
       "id": "cra-ace-combien-recevoir",
       "publisher": "Agence du revenu du Canada",
       "title": "Allocation canadienne pour enfants (ACE) : Combien vous pourriez recevoir",

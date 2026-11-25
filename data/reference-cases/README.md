@@ -24,6 +24,15 @@ Chacun aux revenus 30 000, 55 000, 85 000, 125 000 et 250 000 $. Puis les couple
 - `couple` : chaque adulte qui a un revenu d'emploi a un employeur du côté où le couple habite (`ottawa-couple-<revenu1>-<revenu2>`, `gatineau-couple-<revenu1>-<revenu2>`), aux revenus 55 000 et 55 000 $ (deux revenus égaux), 85 000 et 0 $ (un seul revenu) et 125 000 et 12 000 $ (un second revenu assez bas pour que le montant pour époux ou conjoint de fait ne se réduise qu'en partie et que des crédits non remboursables du Québec restent à transférer) ;
 - `commuter-couple` : l'adulte 1 travaille à Ottawa et l'adulte 2 à Gatineau, des deux côtés (`ottawa-commuter-couple-85000-55000`, `gatineau-commuter-couple-85000-55000`). Côté Gatineau, l'adulte 1 est le navetteur (les lignes de `gatineau-commuter-85000`) ; côté Ottawa, l'adulte 2 est le cas inverse (celles de `ottawa-commuter-55000`).
 
+Puis les familles (tâche 2.13), des deux côtés, chaque adulte qui travaille ayant un employeur du côté où la famille habite, dont l'identifiant porte le ou les revenus, `<côté>-<foyer>-<revenu1>[-<revenu2>]` :
+
+- `single-parent` : un parent seul et son enfant de 3 ans, gardé cinq jours par semaine dans une place subventionnée, au revenu de 55 000 $ (`ottawa-single-parent-55000`, `gatineau-single-parent-55000`) ;
+- `family-subsidized` : un couple et ses enfants de 1 et 3 ans, gardés cinq jours par semaine dans des places subventionnées, aux revenus 85 000 et 55 000 $ (`ottawa-family-subsidized-85000-55000`, `gatineau-family-subsidized-85000-55000`) ;
+- `family-unsubsidized` : le même couple, ses enfants gardés dans des places non subventionnées (`ottawa-family-unsubsidized-85000-55000`, `gatineau-family-unsubsidized-85000-55000`) : à Gatineau, au tarif journalier d'une garderie privée non subventionnée de Gatineau (64 $ pour la pouponnière, 54 $ ensuite, `garderie-ami-calin-tarifs`) ; à Ottawa, une place en garderie agréée est au tarif plafonné de 22 $ par jour (décision du mainteneur du 2026-11-25, tâche 2.9), et le cas suit la même place que la garde subventionnée ;
+- `family-school-age` : un couple à un seul revenu et ses enfants de 10 et 14 ans, sans garde, aux revenus 125 000 et 0 $ (`ottawa-family-school-age-125000-0`, `gatineau-family-school-age-125000-0`).
+
+Les cas de Gatineau des familles n'ont pas encore de lignes de l'Allocation famille : ses montants de janvier à juin 2027 (`$.familyAllowance.periods[1]` de `data/2026/quebec/benefits.json`) ne sont pas publiés le 2026-11-25. Décision du mainteneur du 2026-11-25 (tâche 2.13) : ces cas gagneront leurs lignes quand Finances Québec publiera les paramètres de 2027, et repasseront alors à `captured`.
+
 L'adulte 1 est celui dont le revenu d'emploi est le plus élevé ; c'est lui qui demande le montant pour époux ou conjoint de fait (« Seul l'un des époux ou conjoints de fait peut demander le montant indiqué à la ligne 30300 pour l'autre », annexe 5 de la T1).
 
 ### Paires comparées
@@ -36,7 +45,7 @@ Une comparaison met en face deux cas de la même année et du même revenu, un d
 | `gatineau` | `ottawa-commuter-<revenu>` | `gatineau-single-<revenu>` |
 | aucun | `ottawa-single-<revenu>` | `gatineau-single-<revenu>` |
 
-Sans lieu de travail, la comparaison suppose un employeur du côté où le foyer habite, les deux cas `single`. Un couple se compare à lui-même de l'autre côté : `ottawa-couple-<revenu1>-<revenu2>` et `gatineau-couple-<revenu1>-<revenu2>` sans lieu de travail (chaque adulte a un employeur de son côté), `ottawa-commuter-couple-85000-55000` et `gatineau-commuter-couple-85000-55000` quand l'adulte 1 travaille à Ottawa et l'adulte 2 à Gatineau. L'effet du lieu de travail se lit à l'intérieur d'un côté : `gatineau-commuter-<revenu>` contre `gatineau-single-<revenu>`, `ottawa-commuter-<revenu>` contre `ottawa-single-<revenu>`.
+Sans lieu de travail, la comparaison suppose un employeur du côté où le foyer habite, les deux cas `single`. Un couple se compare à lui-même de l'autre côté : `ottawa-couple-<revenu1>-<revenu2>` et `gatineau-couple-<revenu1>-<revenu2>` sans lieu de travail (chaque adulte a un employeur de son côté), `ottawa-commuter-couple-85000-55000` et `gatineau-commuter-couple-85000-55000` quand l'adulte 1 travaille à Ottawa et l'adulte 2 à Gatineau. Une famille se compare de même à elle-même de l'autre côté (`ottawa-family-subsidized-85000-55000` et `gatineau-family-subsidized-85000-55000`), sans lieu de travail. L'effet du lieu de travail se lit à l'intérieur d'un côté : `gatineau-commuter-<revenu>` contre `gatineau-single-<revenu>`, `ottawa-commuter-<revenu>` contre `ottawa-single-<revenu>`.
 
 ## Fichier de cas : `data/reference-cases/<année>/<cas>.json`
 
@@ -60,12 +69,22 @@ Un objet qui a exactement ces champs. Un champ inconnu ou absent est refusé, sa
 |---|---|
 | `description` | le foyer en une phrase, celle de la feuille de calcul |
 | `adults` | la liste des adultes, un ou deux, l'adulte 1 puis l'adulte 2 : `age` (`under-65` pour moins de 65 ans), `employmentIncome` (revenu d'emploi annuel brut, en dollars) et `workplace`, la ville de l'employeur où l'adulte se présente au travail : `ottawa` ou `gatineau` (sa province d'emploi, celle des retenues). Un adulte sans revenu d'emploi (`employmentIncome` à 0) n'a pas de lieu de travail : `workplace` est absent, et seulement alors |
-| `children` | la liste des enfants, chacun avec son `age` (0 à 17) ; vide pour un foyer sans enfant |
-| `livesAlone` | `true` si l'adulte vit seul (le montant pour personne vivant seule du Québec en dépend) ; toujours `false` pour un couple |
+| `children` | la liste des enfants, chacun avec son `age` au 31 décembre de l'année du cas (0 à 17) et, facultatif, sa garde `childcare` (ci-dessous), absente pour un enfant qui n'est pas gardé ; vide pour un foyer sans enfant |
+| `livesAlone` | `true` si l'adulte vit seul (le montant pour personne vivant seule du Québec en dépend) : un parent seul qui n'habite qu'avec ses enfants mineurs y a droit (annexe B de la TP-1, ligne 20), et son cas a `true` ; toujours `false` pour un couple |
 | `housing` | `tenant` (locataire) |
 | `annualRent` | le loyer annuel du foyer, en dollars, au cent près, le même l'année de base des prestations (tâche 2.12) : une hypothèse écrite du foyer, comme son revenu, et non un loyer du marché ; le crédit de l'Ontario pour les coûts d'énergie et les impôts fonciers le lit (`benefits.ontario-energy-property.occupancy-cost`), le côté Gatineau ne le lit pas. 18 000,00 $ (1 500 $ par mois) dans les cas de 2026 |
 
-Les champs du foyer s'ajoutent avec les postes qui en ont besoin (garde, logement, autos), dans ce fichier d'abord.
+La garde d'un enfant, `childcare` (tâche 2.13), un objet qui a exactement ces champs :
+
+| Champ | Contenu |
+|---|---|
+| `daysPerWeek` | les jours de garde par semaine, de 1 à 5, toute l'année : 261 jours de semaine en 2026 pour cinq jours (`spec.md`, section 3) |
+| `subsidized` | `true` pour une place subventionnée : au Québec, une place à contribution réduite (CPE, garderie subventionnée ou milieu familial reconnu) ; en Ontario, une place d'un service agréé du système pancanadien, au tarif plafonné |
+| `dailyRate` | le tarif journalier d'une place non subventionnée, en dollars, au cent près, positif ; présent si et seulement si `subsidized` est `false` (le tarif d'une place subventionnée est celui de son programme, une valeur citée de `data/`) |
+
+Seul un enfant de 0 à 5 ans est gardé, l'âge d'une place en service de garde avant l'école ; un foyer dont un enfant est gardé a la ligne `childcare.total`, et un foyer dont aucun enfant ne l'est n'a aucune ligne `childcare.*`.
+
+Les champs du foyer s'ajoutent avec les postes qui en ont besoin (logement, autos), dans ce fichier d'abord.
 
 ### Formulaires : `forms`
 
@@ -89,9 +108,13 @@ Chaque cas a la ligne `total.taxes-and-contributions` et, depuis la tâche 2.12,
 
 Les lignes `benefits.*` donnent les allocations et les crédits remboursables que le foyer reçoit pour la période de versement qui commence en juillet de l'année du cas (de juillet 2026 à juin 2027 pour 2026), calculés sur le revenu de l'année de base, pris égal à celui du cas (D6). Leur signe est l'inverse de celui des autres lignes : une prestation est un montant reçu, qui s'ajoute à ce qu'il reste, au lieu d'en être retranché. Chaque ligne `benefits.*` est positive ou nulle, une réduction comprise, que la prestation retranche dans son propre calcul, et ce qu'il reste au foyer est son revenu d'emploi moins `total.taxes-and-contributions`, plus `benefits.total`. Une prestation que le cas n'a pas n'a pas de ligne, et sa feuille dit pourquoi (l'ACT du Québec de 2026 au côté Gatineau, par exemple).
 
+#### Lignes de la garde : `childcare.*`
+
+Les lignes `childcare.*` (tâche 2.13) donnent ce que la garde des enfants coûte au foyer dans l'année : les frais payés (`childcare.fees`), le crédit remboursable de la province qui les réduit (`childcare.ontario-credit.*`, `childcare.quebec-credit.*`) et le coût net, `childcare.total`, les frais moins ce crédit. Elles sont du signe des autres lignes : un montant que le foyer paie, qui se retranche de ce qu'il reste (son revenu d'emploi moins `total.taxes-and-contributions` et `childcare.total`, plus `benefits.total`). Le crédit de la province est hors des impôts (`total.income-tax` ne le compte pas), comme les prestations : il réduit la garde dont il dépend. La déduction fédérale pour frais de garde (`federal.childcare-expense-deduction`, ligne 21400) est une ligne de l'adulte qui la demande, puisqu'elle réduit son revenu net.
+
 #### Lignes d'un couple
 
-Un cas de deux adultes a les lignes de chaque adulte, chacune préfixée par son adulte, `adult-1.` ou `adult-2.`, devant un identifiant du tableau ci-dessous (`adult-1.federal.net-tax`, `adult-2.quebec.tax`), puis les lignes du couple, sans préfixe : `total.contributions`, `total.income-tax` et `total.taxes-and-contributions`, chacune la somme de la même ligne des deux adultes. Seules les lignes `total.*` et `benefits.*` sont sans préfixe dans un cas de deux adultes, et aucune ligne n'en a dans un cas d'un adulte. Chaque adulte a ses propres totaux (`adult-1.total.taxes-and-contributions`, `adult-2.total.taxes-and-contributions`). Les prestations sont celles du foyer, calculées sur le revenu des deux conjoints et versées à l'un d'eux : leurs lignes `benefits.*` sont sans préfixe, une seule fois par cas, sans ligne d'adulte (jamais `adult-1.benefits.total`).
+Un cas de deux adultes a les lignes de chaque adulte, chacune préfixée par son adulte, `adult-1.` ou `adult-2.`, devant un identifiant du tableau ci-dessous (`adult-1.federal.net-tax`, `adult-2.quebec.tax`), puis les lignes du couple, sans préfixe : `total.contributions`, `total.income-tax` et `total.taxes-and-contributions`, chacune la somme de la même ligne des deux adultes. Seules les lignes `total.*`, `benefits.*` et `childcare.*` sont sans préfixe dans un cas de deux adultes, et aucune ligne n'en a dans un cas d'un adulte. Chaque adulte a ses propres totaux (`adult-1.total.taxes-and-contributions`, `adult-2.total.taxes-and-contributions`). Les prestations sont celles du foyer, calculées sur le revenu des deux conjoints et versées à l'un d'eux : leurs lignes `benefits.*` sont sans préfixe, une seule fois par cas, sans ligne d'adulte (jamais `adult-1.benefits.total`). La garde aussi est celle du foyer : ses lignes `childcare.*` sont sans préfixe, une seule fois par cas.
 
 Chaque adulte suit les lignes du cas d'une personne seule de son côté et de son lieu de travail (`single` ou `commuter`), un adulte sans revenu d'emploi celles d'un salarié de son côté, toutes nulles jusqu'aux crédits, sauf ce que le couple change :
 
@@ -197,12 +220,14 @@ Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et
 | `ei.net-overpayment` | Paiement net en trop d'assurance-emploi | sans objet | sans objet | T1, ligne 45100 (lignes 157 à 159) | sans objet |
 | `federal.employment-income` | Revenus d'emploi | T1, ligne 10100 | T1, ligne 10100 | T1, ligne 10100 | T1, ligne 10100 |
 | `federal.cpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RPC | T1, ligne 22215 | sans objet | RC381, partie 3b, ligne 93 (puis T1, 22215) | sans objet |
+| `federal.childcare-expense-deduction` | Déduction pour frais de garde d'enfants (familles), demandée par l'adulte au revenu net le plus bas | T778, partie B, lignes 4 à 9 (puis T1, ligne 21400) | T778, partie B, lignes 4 à 9 (puis T1, ligne 21400) | sans objet | sans objet |
 | `federal.qpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RRQ | sans objet | annexe 8 du Québec, partie 2b, ligne 47 (puis T1, ligne 22215) | sans objet | RC381, partie 3b, ligne 93 (puis T1, 22215) |
 | `federal.net-income` | Revenu net | T1, ligne 23600 | T1, ligne 23600 | T1, ligne 23600 | T1, ligne 23600 |
 | `federal.taxable-income` | Revenu imposable | T1, ligne 26000 | T1, ligne 26000 | T1, ligne 26000 | T1, ligne 26000 |
 | `federal.tax-on-taxable-income` | Impôt fédéral sur le revenu imposable | T1, étape 5, partie A, ligne 76 (puis 40400) | T1, étape 5, partie A, ligne 77 (puis 40400) | T1, étape 5, partie A, ligne 77 (puis 40400) | T1, étape 5, partie A, ligne 76 (puis 40400) |
 | `federal.basic-personal-amount` | Montant personnel de base | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) | T1, ligne 30000 | T1, ligne 30000 |
 | `federal.spouse-amount` | Montant pour époux ou conjoint de fait (couples) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) |
+| `federal.eligible-dependant-amount` | Montant pour une personne à charge admissible (familles : le parent seul, pour son premier enfant) | Annexe 5, ligne 30400, lignes 1 à 5 (puis T1, ligne 30400) | Annexe 5, ligne 30400, lignes 1 à 5 (puis T1, ligne 30400) | sans objet | sans objet |
 | `federal.cpp-base-amount` | Cotisations de base au RPC pour les revenus d'emploi | T1, ligne 30800 | sans objet | RC381, partie 3b, ligne 81 (puis T1, 30800) | sans objet |
 | `federal.qpp-base-amount` | Cotisations de base au RRQ pour les revenus d'emploi | sans objet | annexe 8 du Québec, partie 2b, ligne 35 (puis T1, ligne 30800) | sans objet | RC381, partie 3b, ligne 81 (puis T1, 30800) |
 | `federal.ei-premium-amount` | Cotisations à l'assurance-emploi | T1, ligne 31200 | T1, ligne 31200 | Annexe 10, partie C, ligne 24 (puis T1, 31200) | T2204, ligne 16 (puis T1, 31200) |
@@ -218,6 +243,7 @@ Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et
 | `ontario.tax-on-taxable-income` | Impôt de l'Ontario sur le revenu imposable | ON428, partie A, ligne 8 | sans objet | sans objet | ON428, partie A, ligne 8 (puis 51) |
 | `ontario.basic-personal-amount` | Montant personnel de base de l'Ontario | ON428, ligne 58040 | sans objet | sans objet | ON428, ligne 58040 (ligne 9) |
 | `ontario.spouse-amount` | Montant pour époux ou conjoint de fait de l'Ontario (couples) | ON428, ligne 58120 (lignes 11 à 13) | sans objet | sans objet | ON428, ligne 58120 (lignes 11 à 13) |
+| `ontario.eligible-dependant-amount` | Montant pour personne à charge admissible de l'Ontario (familles : le parent seul) | ON428, ligne 58160 (lignes 14 à 16) | sans objet | sans objet | sans objet |
 | `ontario.cpp-base-amount` | Cotisations de base au RPC | ON428, ligne 58240 | sans objet | sans objet | sans objet |
 | `ontario.qpp-base-amount` | Cotisations de base au RRQ | sans objet | sans objet | sans objet | ON428, ligne 58240 (ligne 19) |
 | `ontario.ei-premium-amount` | Cotisations à l'assurance-emploi | ON428, ligne 58300 | sans objet | sans objet | ON428, ligne 58300 (ligne 21) |
@@ -259,8 +285,19 @@ Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et
 | `total.contributions` | Cotisations retenues sur le salaire | aucun : somme propre au simulateur | aucun : somme propre au simulateur (RRQ, AE et RQAP) | aucun : somme propre au simulateur (RPC, AE retenue moins la ligne 45100, RQAP de la ligne 439 de la TP-1) | aucun : somme propre au simulateur (RRQ, AE et RQAP retenus, moins la ligne 45000) |
 | `total.income-tax` | Impôts sur le revenu | T1, ligne 43500 | aucun : T1, ligne 43500 moins ligne 44000, plus TP-1, ligne 450 | aucun : T1, ligne 42000 moins ligne 44000, plus TP-1, ligne 450 moins ligne 439 | T1, ligne 43500 |
 | `total.taxes-and-contributions` | Impôts et cotisations | aucun : somme propre au simulateur | aucun : somme propre au simulateur | aucun : somme propre au simulateur | aucun : somme propre au simulateur |
+| `childcare.fees` | Frais de garde d'enfants payés dans l'année (familles) | T778, partie A, ligne 67950 (puis partie B, ligne 5) | T778, partie A, ligne 67950 (puis partie B, ligne 5) | sans objet | sans objet |
+| `childcare.ontario-credit.family-income` | Revenu familial rajusté du crédit de l'Ontario pour l'accès aux services de garde d'enfants (CARE) | ON479-A, lignes 1 à 5 | sans objet | sans objet | sans objet |
+| `childcare.ontario-credit.credit` | Crédit d'impôt de l'Ontario pour l'accès aux services de garde d'enfants et l'allègement des dépenses (CARE) | ON479-A, lignes 6 à 8 (puis ON479, ligne 63050) | sans objet | sans objet | sans objet |
+| `childcare.quebec-credit.eligible-expenses` | Frais de garde admissibles au crédit d'impôt du Québec | sans objet | Annexe C, ligne 85 (lignes 39 à 50) | sans objet | sans objet |
+| `childcare.quebec-credit.family-income` | Revenu familial du crédit d'impôt pour frais de garde d'enfants du Québec | sans objet | Annexe C, ligne 80 (lignes 76 et 78) | sans objet | sans objet |
+| `childcare.quebec-credit.credit` | Crédit d'impôt remboursable pour frais de garde d'enfants du Québec | sans objet | Annexe C, lignes 92 à 98 (puis TP-1, ligne 455) | sans objet | sans objet |
+| `childcare.total` | Coût net de la garde : les frais moins le crédit remboursable de la province | aucun : somme propre au simulateur | aucun : somme propre au simulateur | sans objet | sans objet |
 | `benefits.adjusted-family-net-income` | Revenu familial net rajusté des prestations de l'ARC | aucun : T1, ligne 23600 | aucun : T1, ligne 23600 | aucun : T1, ligne 23600 | aucun : T1, ligne 23600 |
+| `benefits.canada-child.base-amount` | Montant maximal de l'Allocation canadienne pour enfants (ACE), selon l'âge des enfants (familles) | aucun : calcul de l'ARC | aucun : calcul de l'ARC | sans objet | sans objet |
+| `benefits.canada-child.reduction` | Réduction de l'ACE selon le revenu familial net rajusté et le nombre d'enfants | aucun : calcul de l'ARC | aucun : calcul de l'ARC | sans objet | sans objet |
+| `benefits.canada-child.benefit` | Allocation canadienne pour enfants | aucun : calcul de l'ARC | aucun : calcul de l'ARC | sans objet | sans objet |
 | `benefits.groceries.base-amount` | Montants de base de l'Allocation canadienne pour l'épicerie et les besoins essentiels (ACEBE) | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC |
+| `benefits.groceries.child-amount` | Montants pour enfants de l'ACEBE (familles ; le premier enfant d'un parent seul au montant d'un conjoint) | aucun : calcul de l'ARC | aucun : calcul de l'ARC | sans objet | sans objet |
 | `benefits.groceries.single-supplement` | Supplément pour personne seule de l'ACEBE | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC |
 | `benefits.groceries.reduction` | Réduction de l'ACEBE selon le revenu familial net rajusté | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC |
 | `benefits.groceries.benefit` | Allocation canadienne pour l'épicerie et les besoins essentiels | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC |
@@ -269,6 +306,9 @@ Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et
 | `benefits.workers.phase-in` | ACT de base avant la réduction | Annexe 6, étape 2, ligne 22 | sans objet | sans objet | Annexe 6, étape 2, ligne 22 |
 | `benefits.workers.reduction` | Réduction de l'ACT selon le revenu familial net rajusté | Annexe 6, étape 2, ligne 27 | sans objet | sans objet | Annexe 6, étape 2, ligne 27 |
 | `benefits.workers.benefit` | Allocation canadienne pour les travailleurs de base | Annexe 6, étape 2, ligne 28 (puis T1, ligne 45300) | sans objet | sans objet | Annexe 6, étape 2, ligne 28 (puis T1, ligne 45300) |
+| `benefits.ontario-child.base-amount` | Montant maximal de la Prestation ontarienne pour enfants (POE) (familles) | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | sans objet |
+| `benefits.ontario-child.reduction` | Réduction de la POE selon le revenu familial net rajusté | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | sans objet |
+| `benefits.ontario-child.benefit` | Prestation ontarienne pour enfants | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | sans objet |
 | `benefits.ontario-sales-tax.base-amount` | Crédit de taxe de vente de l'Ontario avant la réduction | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | aucun : calcul de l'ARC pour l'Ontario |
 | `benefits.ontario-sales-tax.reduction` | Réduction du crédit de taxe de vente de l'Ontario | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | aucun : calcul de l'ARC pour l'Ontario |
 | `benefits.ontario-sales-tax.credit` | Crédit de taxe de vente de l'Ontario | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | aucun : calcul de l'ARC pour l'Ontario |
@@ -286,6 +326,7 @@ Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et
 | `benefits.work-premium.before-reduction` | Prime au travail avant la réduction | sans objet | Annexe P, partie E, ligne 76 | Annexe P, partie E, ligne 76 | sans objet |
 | `benefits.work-premium.reduction` | Réduction de la prime au travail selon le revenu familial | sans objet | Annexe P, partie E, ligne 83 | Annexe P, partie E, ligne 83 | sans objet |
 | `benefits.work-premium.credit` | Crédit d'impôt relatif à la prime au travail | sans objet | Annexe P, partie E, ligne 84 (puis TP-1, ligne 456) | Annexe P, partie E, ligne 84 (puis TP-1, ligne 456) | sans objet |
+| `benefits.school-supplies` | Supplément pour l'achat de fournitures scolaires (familles, enfants de 4 à 16 ans) | sans objet | aucun : calcul de Retraite Québec | sans objet | sans objet |
 | `benefits.total` | Allocations et crédits remboursables reçus | aucun : somme propre au simulateur | aucun : somme propre au simulateur | aucun : somme propre au simulateur | aucun : somme propre au simulateur |
 | `withholding.federal-tax` | Impôt fédéral retenu sur la paie | sans objet | sans objet | T4127, étape 6, T = [(T1 + T2) / P] + L, formule générale de T1, 10 paies | T4127, étape 6, T = (T1 / P) + L des employés du Québec, 10 paies |
 | `withholding.ontario-tax` | Impôt de l'Ontario retenu sur la paie | sans objet | sans objet | T4127, étape 6, T = [(T1 + T2) / P] + L, facteur T2 de l'Ontario, 10 paies | sans objet |

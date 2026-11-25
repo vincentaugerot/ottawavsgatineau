@@ -1,6 +1,6 @@
 import type { Page } from 'playwright';
 import { CaptureError } from '../src/errors.ts';
-import { coupleAdults, parseFrenchAmount, singleAdult, wholeHousehold, type Flow, type FlowAmount, type FlowInputs } from '../src/flow.ts';
+import { householdAdults, parseFrenchAmount, wholeHousehold, type Flow, type FlowAmount, type FlowInputs } from '../src/flow.ts';
 
 /**
  * The child and family benefits calculator of the CRA (« Calculateur de prestations pour enfants et familles »), in French.
@@ -19,6 +19,9 @@ import { coupleAdults, parseFrenchAmount, singleAdult, wholeHousehold, type Flow
  * It reads each amount of the summary by the label of its row, as shown, and writes the amount of the period beside it: four quarters of
  * the ACEBE, twelve months of the Ontario benefits. A household whose benefits are all zero gets the total alone, without any row: each
  * row it does not show is read as none.
+ * For a family (task 2.13), it enters the number of children and adds each child, born on January 1 of the year of the case less its age
+ * at December 31, not disabled and not in shared custody; the summary then gives the Canada child benefit (ACE) and the Ontario child
+ * benefit (POE), by month.
  */
 export const AGE = 40;
 
@@ -37,6 +40,18 @@ export const ROWS: readonly CfbcRow[] = [
     row: /^Le montant trimestriel de l.Allocation canadienne pour l.épicerie et les besoins essentiels$/,
     label: 'Le montant trimestriel de l’Allocation canadienne pour l’épicerie et les besoins essentiels',
     payments: { count: 4, annualKey: 'groceries', annualLabel: 'Allocation canadienne pour l’épicerie et les besoins essentiels, montant trimestriel × 4' },
+  },
+  {
+    key: 'child-benefit-monthly',
+    row: /^Montant mensuel d.allocation canadienne pour enfants$/,
+    label: 'Montant mensuel d’allocation canadienne pour enfants',
+    payments: { count: 12, annualKey: 'child-benefit', annualLabel: 'Allocation canadienne pour enfants, montant mensuel × 12' },
+  },
+  {
+    key: 'ontario-child-benefit-monthly',
+    row: /^Montant mensuel de la prestation ontarienne pour enfants$/,
+    label: 'Montant mensuel de la prestation ontarienne pour enfants',
+    payments: { count: 12, annualKey: 'ontario-child-benefit', annualLabel: 'Prestation ontarienne pour enfants, montant mensuel × 12' },
   },
   {
     key: 'trillium-monthly',
@@ -94,7 +109,7 @@ const PROVINCES: Readonly<Record<string, string>> = { ottawa: 'ON' };
 export const flow: Flow = {
   name: 'cra-cfbc',
   url: 'https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/calculateur-prestations-enfants-familles.html',
-  description: 'CRA child and family benefits calculator: a single person or a couple of Ontario without children, base year of the case less one.',
+  description: 'CRA child and family benefits calculator: a single person, a parent alone or a couple of Ontario and their children, base year of the case less one.',
 
   inputsOf(referenceCase, adult) {
     wholeHousehold(referenceCase, 'cra-cfbc', adult);
@@ -105,8 +120,8 @@ export const flow: Flow = {
     if (referenceCase.annualRent === null) {
       throw new CaptureError('invalid-argument', `The flow cra-cfbc enters the rent of the household, and ${referenceCase.id} has no household.annualRent.`);
     }
-    const single = referenceCase.adults.length === 1;
-    const adults = single ? [singleAdult(referenceCase, 'cra-cfbc')] : coupleAdults(referenceCase, 'cra-cfbc');
+    const adults = householdAdults(referenceCase, 'cra-cfbc');
+    const single = adults.length === 1;
     const netIncomes = adults.map((_, index) => {
       const line = single ? 'federal.net-income' : `adult-${index + 1}.federal.net-income`;
       const amount = referenceCase.lines[line];
@@ -126,8 +141,9 @@ export const flow: Flow = {
       taxYear: String(referenceCase.year - 1),
       province,
       maritalStatus: single ? 'SINGLE' : 'MARRIED',
-      children: '0',
+      children: String(referenceCase.children.length),
       birthDate,
+      ...Object.fromEntries(referenceCase.children.map((child, index) => [`child${index + 1}BirthDate`, `${referenceCase.year - child.age}-01-01`])),
     };
     const ontario = { rent: dollars(referenceCase.annualRent, 'the annual rent'), propertyTaxes: '0', northernOntario: 'false', studentResidence: 'false' };
     const [first, second] = adults;
@@ -162,7 +178,19 @@ export const flow: Flow = {
       await page.fill('[id="spouse_dateOfBirth"]', inputs['spouseBirthDate'] ?? '');
       await page.locator('#proc_family_spouse_eligibleForDisabilitySupplementfalse').check();
     }
-    await next(page, '#netIncome');
+    if (inputs['child1BirthDate'] === undefined) {
+      await next(page, '#netIncome');
+    } else {
+      await next(page, '#addchld_0');
+      for (let child = 1; inputs[`child${child}BirthDate`] !== undefined; child++) {
+        await page.fill('#dateOfBirth', inputs[`child${child}BirthDate`] ?? '');
+        await page.locator('#addchld_disabledfalse').check();
+        await page.locator('#addchld_inSharedCustodyfalse').check();
+        await page.click('#addchld_0');
+        await page.getByText(`Nombre total d'enfants : ${child}`).first().waitFor();
+      }
+      await next(page, '#netIncome');
+    }
     await page.fill('#netIncome', inputs['netIncome'] ?? '');
     await page.fill('#workingIncome', inputs['workingIncome'] ?? '');
     if (couple) {
