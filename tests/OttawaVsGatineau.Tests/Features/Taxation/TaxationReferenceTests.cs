@@ -6,18 +6,18 @@ namespace OttawaVsGatineau.Tests.Features.Taxation;
 
 // The cited values that the taxes and contributions of each side read, for an employer on its side or on the other (task 2.4), and
 // those that the cash flow of the commuter and of the reverse case read (task 2.5), on the real data of data/2026/ as the web project
-// embeds them, and the years whose files exist. A value that a later task will read waits in NotYetRead, with that task.
+// embeds them, those that a couple adds (task 2.8), and the years whose files exist.
 public sealed class TaxationReferenceTests
 {
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
 
     private static readonly TaxationReference Reference = TaxationReference.From(Catalog);
 
-    // The amounts for a spouse or common-law partner (task 2.6), that the couples will read (task 2.8).
-    private static readonly (Jurisdiction Jurisdiction, string Subject, string PathPrefix, string Task)[] NotYetRead =
+    // The amounts for a spouse or common-law partner (task 2.6), that only a couple reads (task 2.8): no situation of an adult alone.
+    private static readonly (Jurisdiction Jurisdiction, string Subject, string PathPrefix)[] CoupleOnly =
     [
-        (Jurisdiction.Federal, IncomeTaxReference.Subject, "$.spouseAmount.", "2.8"),
-        (Jurisdiction.Ontario, IncomeTaxReference.Subject, "$.spouseAmount.", "2.8"),
+        (Jurisdiction.Federal, IncomeTaxReference.Subject, "$.spouseAmount."),
+        (Jurisdiction.Ontario, IncomeTaxReference.Subject, "$.spouseAmount."),
     ];
 
     private static readonly (Jurisdiction, string)[] Files =
@@ -164,7 +164,7 @@ public sealed class TaxationReferenceTests
     }
 
     [Fact]
-    public void Every_value_of_the_ten_files_is_read_by_one_situation_or_one_cash_flow_at_least()
+    public void Every_value_of_the_ten_files_is_read_by_one_situation_one_cash_flow_or_a_couple_at_least()
     {
         var read = Reference.OntarioResidentValues(2026)
             .Concat(Reference.QuebecResidentValues(2026))
@@ -172,33 +172,28 @@ public sealed class TaxationReferenceTests
             .Concat(Reference.OntarioCommuterValues(2026))
             .Concat(Reference.QuebecCommuterCashFlowValues(2026))
             .Concat(Reference.OntarioCommuterCashFlowValues(2026))
+            .Concat(Reference.OntarioCoupleValues(2026))
             .ToHashSet();
 
         foreach (var (jurisdiction, subject) in Files)
         {
-            foreach (var value in ValuesOf(jurisdiction, subject))
+            foreach (var value in Catalog.Document(2026, jurisdiction, subject).Values)
                 read.ShouldContain(value.Value, $"{jurisdiction} {subject}: {value.Path}");
         }
     }
 
     [Fact]
-    public void A_value_not_yet_read_is_in_its_file_and_read_by_no_situation_nor_cash_flow()
+    public void A_couple_adds_the_amounts_for_a_spouse_of_the_federal_and_the_ontario_files_and_in_Quebec_those_of_the_federal_file()
     {
-        var read = Reference.OntarioResidentValues(2026)
-            .Concat(Reference.QuebecResidentValues(2026))
-            .Concat(Reference.QuebecCommuterValues(2026))
-            .Concat(Reference.OntarioCommuterValues(2026))
-            .Concat(Reference.QuebecCommuterCashFlowValues(2026))
-            .Concat(Reference.OntarioCommuterCashFlowValues(2026))
-            .ToHashSet();
-
-        foreach (var (jurisdiction, subject, prefix, task) in NotYetRead)
-        {
-            var values = Catalog.Document(2026, jurisdiction, subject).Values.Where(value => value.Path.StartsWith(prefix, StringComparison.Ordinal)).ToArray();
-            values.ShouldNotBeEmpty($"{jurisdiction} {subject}: {prefix}");
-            foreach (var value in values)
-                read.ShouldNotContain(value.Value, $"{jurisdiction} {subject}: {value.Path} is read: remove it from NotYetRead (task {task})");
-        }
+        Reference.CoupleYears.ShouldBe([2026]);
+        Reference.OntarioCoupleValues(2026).ShouldBe(
+        [
+            .. CoupleValuesOf(Jurisdiction.Federal).Select(value => value.Value),
+            .. CoupleValuesOf(Jurisdiction.Ontario).Select(value => value.Value),
+        ]);
+        Reference.QuebecCoupleValues(2026).ShouldBe([.. CoupleValuesOf(Jurisdiction.Federal).Select(value => value.Value)]);
+        CoupleValuesOf(Jurisdiction.Federal).Select(value => value.Path).ShouldBe([IncomeTaxReference.SpouseAmountMaximum, IncomeTaxReference.SpouseAmountMinimum]);
+        CoupleValuesOf(Jurisdiction.Ontario).Select(value => value.Path).ShouldBe([IncomeTaxReference.SpouseAmountBaseAmount, IncomeTaxReference.SpouseAmountMaximum]);
     }
 
     [Fact]
@@ -270,10 +265,14 @@ public sealed class TaxationReferenceTests
 
     private static CitedValue[] Distinct(CitedValue[] values) => [.. values.Distinct()];
 
-    // The values of a file that a situation or a cash flow may read, without those not yet read.
+    // The values of a file that a situation of an adult alone or a cash flow may read, without those that only a couple reads.
     private static IReadOnlyList<ReferenceValue> ValuesOf(Jurisdiction jurisdiction, string subject) =>
-        [
-            .. Catalog.Document(2026, jurisdiction, subject).Values.Where(value => !NotYetRead.Any(unread =>
-                unread.Jurisdiction == jurisdiction && unread.Subject == subject && value.Path.StartsWith(unread.PathPrefix, StringComparison.Ordinal))),
-        ];
+        [.. Catalog.Document(2026, jurisdiction, subject).Values.Where(value => !IsCoupleOnly(jurisdiction, subject, value))];
+
+    // The values of the income tax file of that jurisdiction that only a couple reads, in the order of the file.
+    private static IReadOnlyList<ReferenceValue> CoupleValuesOf(Jurisdiction jurisdiction) =>
+        [.. Catalog.Document(2026, jurisdiction, IncomeTaxReference.Subject).Values.Where(value => IsCoupleOnly(jurisdiction, IncomeTaxReference.Subject, value))];
+
+    private static bool IsCoupleOnly(Jurisdiction jurisdiction, string subject, ReferenceValue value) =>
+        CoupleOnly.Any(couple => couple.Jurisdiction == jurisdiction && couple.Subject == subject && value.Path.StartsWith(couple.PathPrefix, StringComparison.Ordinal));
 }

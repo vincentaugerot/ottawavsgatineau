@@ -57,6 +57,15 @@ internal static class TaxationSamples
     // 15 000 $ up to 150 000 $ of net income, 13 000 $ from 250 000 $, in a straight line between both.
     public static BasicPersonalAmount BasicPersonalAmount() => new(Dollars(15000m), Dollars(13000m), Dollars(150000m), Dollars(250000m));
 
+    // The federal amount for a spouse: the basic personal amount of the tests, 15 000 $ up to 150 000 $ of net income of the claimant,
+    // 13 000 $ from 250 000 $.
+    public static FederalSpouseAmount FederalSpouseAmount() => new(BasicPersonalAmount());
+
+    // The Ontario amount for a spouse: 12 000 $ less the net income of the spouse, 11 000 $ at most.
+    public static OntarioSpouseAmount OntarioSpouseAmount() => new(Dollars(12000m), Dollars(11000m));
+
+    public static CoupleParameters Couple() => new(2026, FederalSpouseAmount(), OntarioSpouseAmount());
+
     // An abatement of 15 % for a resident of Quebec.
     public static FederalIncomeTaxParameters FederalIncomeTax() =>
         new(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m), new Rate(0.15m));

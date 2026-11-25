@@ -31,7 +31,9 @@ public sealed class IncomeTaxReferenceTests
             new Rate(0.165m)));
     }
 
-    public static TheoryData<string> RequiredPaths() => [.. IncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal))];
+    // The paths that the federal income tax reads: $.spouseAmount is that of a couple, below.
+    public static TheoryData<string> RequiredPaths() =>
+        [.. IncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal) && !path.StartsWith("spouseAmount.", StringComparison.Ordinal))];
 
     [Theory]
     [MemberData(nameof(RequiredPaths))]
@@ -187,7 +189,7 @@ public sealed class IncomeTaxReferenceTests
     }
 
     public static TheoryData<string> OntarioRequiredPaths() =>
-        [.. OntarioIncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal))];
+        [.. OntarioIncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal) && !path.StartsWith("spouseAmount.", StringComparison.Ordinal))];
 
     [Theory]
     [MemberData(nameof(OntarioRequiredPaths))]
@@ -418,6 +420,86 @@ public sealed class IncomeTaxReferenceTests
             $"{File}: $.quebecAbatementRate: value missing.",
             $"{QuebecIncomeTaxFile}: $.basicPersonalAmount: value missing.",
         ]);
+    }
+
+    [Fact]
+    public void Translates_the_amounts_for_a_spouse_of_the_federal_and_the_ontario_files_with_the_thresholds_of_the_basic_personal_amount()
+    {
+        var federalRead = new List<ReferenceValue>();
+        var ontarioRead = new List<ReferenceValue>();
+
+        var parameters = IncomeTaxReference.Couple(Document(IncomeTax()), OntarioDocument(OntarioIncomeTax()), federalRead, ontarioRead);
+
+        parameters.ShouldBe(new CoupleParameters(
+            2026,
+            new FederalSpouseAmount(new BasicPersonalAmount(new Money(16452m), new Money(14829m), new Money(181440m), new Money(258482m))),
+            new OntarioSpouseAmount(new Money(12132m), new Money(11029m))));
+        federalRead.Select(value => value.Path).ShouldBe(["$.spouseAmount.maximum", "$.spouseAmount.minimum"]);
+        ontarioRead.Select(value => value.Path).ShouldBe(["$.spouseAmount.baseAmount", "$.spouseAmount.maximum"]);
+    }
+
+    [Theory]
+    [InlineData("spouseAmount.maximum")]
+    [InlineData("spouseAmount.minimum")]
+    [InlineData("basicPersonalAmount.reductionStartsAbove")]
+    [InlineData("basicPersonalAmount.reductionEndsAt")]
+    public void Fails_on_a_missing_federal_value_of_a_couple_naming_its_file_and_its_path(string name)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Couple(Document(IncomeTax(without: name)), OntarioDocument(OntarioIncomeTax())));
+
+        exception.Errors.ShouldContain($"{File}: $.{name}: value missing.");
+    }
+
+    [Theory]
+    [InlineData("spouseAmount.baseAmount")]
+    [InlineData("spouseAmount.maximum")]
+    public void Fails_on_a_missing_ontario_value_of_a_couple_naming_its_file_and_its_path(string name)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Couple(Document(IncomeTax()), OntarioDocument(OntarioIncomeTax(without: name))));
+
+        exception.Errors.ShouldBe([$"{OntarioIncomeTaxFile}: $.{name}: value missing."]);
+    }
+
+    [Fact]
+    public void Fails_on_the_rules_of_the_amounts_for_a_spouse_at_the_path_of_their_group()
+    {
+        Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Couple(Document(IncomeTax(changed: ("spouseAmount.minimum", 17000m))), OntarioDocument(OntarioIncomeTax())))
+            .Errors.ShouldHaveSingleItem().ShouldStartWith($"{File}: $.spouseAmount: ");
+        Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Couple(Document(IncomeTax()), OntarioDocument(OntarioIncomeTax(changed: ("spouseAmount.maximum", 13000m)))))
+            .Errors.ShouldBe([$"{OntarioIncomeTaxFile}: $.spouseAmount: The maximum of the Ontario amount for a spouse, 13 000,00 $, is above its base amount, 12 132,00 $."]);
+    }
+
+    [Fact]
+    public void Refuses_for_a_couple_another_file_than_the_federal_and_the_ontario_income_tax_files_of_one_year()
+    {
+        Should.Throw<ArgumentException>(() => IncomeTaxReference.Couple(OntarioDocument(OntarioIncomeTax()), OntarioDocument(OntarioIncomeTax())));
+        Should.Throw<ArgumentException>(() => IncomeTaxReference.Couple(Document(IncomeTax()), QuebecDocument(QuebecIncomeTax())));
+        var ontario2027 = Catalog(("data/2027/ontario/income-tax.json", OntarioIncomeTax().Replace("\"year\": 2026", "\"year\": 2027", StringComparison.Ordinal))).Document(2027, Jurisdiction.Ontario, IncomeTaxReference.Subject);
+        Should.Throw<ArgumentException>(() => IncomeTaxReference.Couple(Document(IncomeTax()), ontario2027)).Message.ShouldContain("not of the year");
+    }
+
+    [Fact]
+    public void Gives_the_parameters_of_a_couple_of_each_year_whose_federal_and_ontario_files_exist()
+    {
+        var reference = TaxationReference.From(Catalog((File, IncomeTax()), (OntarioIncomeTaxFile, OntarioIncomeTax())));
+
+        reference.CoupleYears.ShouldBe([2026]);
+        reference.Couple(2026).ShouldBe(IncomeTaxReference.Couple(Document(IncomeTax()), OntarioDocument(OntarioIncomeTax())));
+        reference.OntarioCoupleValues(2026).Select(value => value.Value).ShouldBe([16452m, 14829m, 12132m, 11029m]);
+        reference.QuebecCoupleValues(2026).Select(value => value.Value).ShouldBe([16452m, 14829m]);
+        Should.Throw<KeyNotFoundException>(() => reference.Couple(2027)).Message.ShouldContain("data/2027/federal/income-tax.json");
+        TaxationReference.From(Catalog((File, IncomeTax()))).CoupleYears.ShouldBeEmpty();
+        TaxationReference.From(Catalog((OntarioIncomeTaxFile, OntarioIncomeTax()))).CoupleYears.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Translates_the_amounts_for_a_spouse_of_the_real_files_of_2026()
+    {
+        var couple = TaxationReference.From(ReferenceCatalog.LoadEmbedded()).Couple(2026);
+
+        couple.Federal.For(new Money(123873m), new Money(11915m)).ShouldBe(new Money(4537m));
+        couple.Ontario.For(new Money(11915m)).ShouldBe(new Money(217m));
+        couple.Ontario.For(Money.Zero).ShouldBe(new Money(11029m));
     }
 
     private static ReferenceDocument QuebecDocument(string incomeTax) =>

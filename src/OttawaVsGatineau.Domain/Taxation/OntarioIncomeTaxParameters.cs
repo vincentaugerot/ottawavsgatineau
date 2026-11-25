@@ -57,6 +57,29 @@ public sealed record OntarioIncomeTaxParameters
     // income is added last (line 89).
     public OntarioIncomeTax TaxOn(FederalIncomeTax federal)
     {
+        if (federal is { OfACouple: true })
+            throw new DomainException("The Ontario income tax of an adult of a couple needs its amount for a spouse and the adjusted net income of the family.");
+
+        return Compute(federal, null, null);
+    }
+
+    // The Ontario income tax of an adult of a couple (task 2.8), whose federal income tax is that of an adult of a couple: its amount
+    // for a spouse of line 58120 (CoupleParameters.OntarioSpouseAmounts), nil when the other adult claims it, and the amounts
+    // transferred from the spouse of line 58640, nil, add to the credit amounts; the low-income tax credit is reduced on the higher of
+    // the excess of its adjusted net income over the individual threshold and of the excess of the adjusted net income of the family
+    // (part B, line 35: that of both spouses) over the family threshold (part B, lines 36 to 40).
+    public OntarioIncomeTax TaxOn(FederalIncomeTax federal, Money spouseAmount, Money familyAdjustedNetIncome)
+    {
+        if (federal is { OfACouple: false })
+            throw new DomainException("The Ontario income tax of an adult of a couple needs the federal income tax of an adult of a couple.");
+        if (spouseAmount is null || familyAdjustedNetIncome is null)
+            throw new DomainException("The Ontario income tax of an adult of a couple needs its amount for a spouse, even nil, and the adjusted net income of the family.");
+
+        return Compute(federal!, spouseAmount, familyAdjustedNetIncome);
+    }
+
+    private OntarioIncomeTax Compute(FederalIncomeTax federal, Money? spouseAmount, Money? familyAdjustedNetIncome)
+    {
         if (federal is null)
             throw new DomainException("The Ontario income tax needs the federal income tax of the same income.");
         if (federal.Residence != Province.Ontario)
@@ -64,7 +87,8 @@ public sealed record OntarioIncomeTaxParameters
 
         var taxableIncome = federal.TaxableIncome;
         var taxOnTaxableIncome = Brackets.TaxOn(taxableIncome);
-        var nonRefundableCredits = NonRefundableCreditRate.Of(BasicPersonalAmount + federal.PensionBaseAmount + federal.EiPremiumAmount);
+        var nonRefundableCredits = NonRefundableCreditRate.Of(
+            BasicPersonalAmount + (spouseAmount ?? Money.Zero) + federal.PensionBaseAmount + federal.EiPremiumAmount);
         var basicTax = (taxOnTaxableIncome - nonRefundableCredits).AtLeastZero();
         var surtax = Surtax.On(basicTax);
 
@@ -79,7 +103,11 @@ public sealed record OntarioIncomeTaxParameters
             TaxReduction.For(basicTax + surtax),
             LowIncomeTaxCredit.MaximumFor(federal.EmploymentIncome),
             federal.NetIncome,
-            LowIncomeTaxCredit.ReductionFor(federal.NetIncome),
-            HealthPremium.On(taxableIncome));
+            familyAdjustedNetIncome is null
+                ? LowIncomeTaxCredit.ReductionFor(federal.NetIncome)
+                : LowIncomeTaxCredit.ReductionFor(federal.NetIncome, familyAdjustedNetIncome),
+            HealthPremium.On(taxableIncome),
+            spouseAmount,
+            familyAdjustedNetIncome);
     }
 }

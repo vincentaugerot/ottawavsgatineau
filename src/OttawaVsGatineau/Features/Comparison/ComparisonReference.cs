@@ -8,7 +8,8 @@ namespace OttawaVsGatineau.Features.Comparison;
 // AddSingletonBuiltAtStart), from the parameters of Taxation and the edition of the reference catalog. A year is covered when every
 // file the lines and the cash flow need exists: today, the seven files of the taxes and contributions, the payroll and the income tax of
 // each side and the settlement files of the commuter and of the reverse case (TaxationReference.TaxesAndContributionsYears), and the
-// three withholding files of their cash flow (TaxationReference.CommuterCashFlowYears, task 2.5).
+// three withholding files of their cash flow (TaxationReference.CommuterCashFlowYears, task 2.5), whose federal and Ontario income tax
+// files also give the parameters of a couple (TaxationReference.CoupleYears, task 2.8).
 public sealed class ComparisonReference
 {
     private readonly IReadOnlyDictionary<int, HouseholdBudget> _budgets;
@@ -28,7 +29,7 @@ public sealed class ComparisonReference
         ArgumentNullException.ThrowIfNull(taxation);
         ArgumentNullException.ThrowIfNull(edition);
 
-        return new ComparisonReference(taxation.TaxesAndContributionsYears.Intersect(taxation.CommuterCashFlowYears).ToDictionary(
+        return new ComparisonReference(taxation.TaxesAndContributionsYears.Intersect(taxation.CommuterCashFlowYears).Intersect(taxation.CoupleYears).ToDictionary(
             year => year,
             year => new HouseholdBudget(
                 taxation.FederalPayroll(year),
@@ -46,6 +47,9 @@ public sealed class ComparisonReference
                 taxation.QuebecCommuterCashFlowValues(year),
                 taxation.OntarioCommuterCashFlow(year),
                 taxation.OntarioCommuterCashFlowValues(year),
+                taxation.Couple(year),
+                taxation.OntarioCoupleValues(year),
+                taxation.QuebecCoupleValues(year),
                 edition)));
     }
 }

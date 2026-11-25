@@ -8,7 +8,9 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // whose side of the comparison it belongs to (Quebec for Gatineau, Ontario for Ottawa), the trace of its withholdings and of the
 // settlement of its returns under the line identifiers of the reference cases (withholding.*, settlement.*, instalments.*), the
 // confidence of every cited value it uses, the due dates of its instalments, the date of the balance to pay when its date is cited,
-// and the notes on what it assumes, which the site shows with it.
+// and the notes on what it assumes, which the site shows with it. In a couple (task 2.8), each adult who works on the other side of its
+// residence has its own, which names the adult, 1 or 2, and whose trace puts its lines under the prefix of the adult (adult-1.,
+// adult-2.); an adult alone is adult 1, without prefix.
 public sealed record CashFlow
 {
     public CashFlow(
@@ -17,8 +19,11 @@ public sealed record CashFlow
         LineConfidence confidence,
         IEnumerable<DateOnly> instalmentDueDates,
         DateOnly? balanceDueDate,
-        IEnumerable<Assumption> notes)
+        IEnumerable<Assumption> notes,
+        int adult = 1)
     {
+        if (adult is < 1 or > Household.MaximumAdults)
+            throw new DomainException($"The adult {adult} of a cash flow is neither 1 nor 2.");
         if (!Enum.IsDefined(residence))
             throw new DomainException($"The province of residence of a cash flow, {(int)residence}, is not a province.");
         Trace = trace ?? throw new DomainException("A cash flow needs the trace of its calculation.");
@@ -38,11 +43,15 @@ public sealed record CashFlow
         if (all.GroupBy(note => note.Id, StringComparer.Ordinal).FirstOrDefault(group => group.Count() > 1) is { } twice)
             throw new DomainException($"The note {twice.Key} appears twice in a cash flow.");
 
+        Adult = adult;
         Residence = residence;
         InstalmentDueDates = Array.AsReadOnly(dates);
         BalanceDueDate = balanceDueDate;
         Notes = Array.AsReadOnly(all);
     }
+
+    // The adult of the household whose cash flow it is: 1 or 2.
+    public int Adult { get; }
 
     public Province Residence { get; }
 
@@ -64,12 +73,13 @@ public sealed record CashFlow
     public IReadOnlyList<Assumption> Notes { get; }
 
     public bool Equals(CashFlow? other) =>
-        other is not null && Residence == other.Residence && Trace == other.Trace && Confidence == other.Confidence
+        other is not null && Adult == other.Adult && Residence == other.Residence && Trace == other.Trace && Confidence == other.Confidence
         && InstalmentDueDates.SequenceEqual(other.InstalmentDueDates) && BalanceDueDate == other.BalanceDueDate && Notes.SequenceEqual(other.Notes);
 
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(Adult);
         hash.Add(Residence);
         hash.Add(Trace);
         hash.Add(Confidence);

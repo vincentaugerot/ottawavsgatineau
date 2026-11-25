@@ -14,6 +14,20 @@ public sealed partial record Assumption
         "workplace.employer-on-each-side",
         "Aucun lieu de travail n'est donné : chaque côté suppose un employeur de sa province, de l'Ontario à Ottawa et du Québec à Gatineau, comme pour le nouvel arrivant qui n'a pas encore d'emploi.");
 
+    // In a couple, without a workplace for an adult who earns an employment income, each side assumes for it an employer in its own
+    // province (task 2.8), as EmployerOnEachSide does for an adult alone.
+    public static Assumption EmployerOnEachSideOf(int adult) => adult is 1 or 2
+        ? new(
+            $"adult-{adult}.workplace.employer-on-each-side",
+            $"Aucun lieu de travail n'est donné pour l'adulte {adult} : chaque côté lui suppose un employeur de sa province, de l'Ontario à Ottawa et du Québec à Gatineau.")
+        : throw new DomainException($"The adult {adult} of a couple is neither 1 nor 2.");
+
+    // What a couple claims (task 2.6; data/reference-cases/README.md, "Lignes d'un couple"): the spouse of the highest net income claims
+    // the amount for its spouse, and in Quebec the unused part of the credits of one passes to the other.
+    public static readonly Assumption CoupleClaims = new(
+        "couple.spouse-amount-and-transfer",
+        "Les deux conjoints vivent ensemble toute l'année et produisent chacun leur déclaration. Celui dont le revenu net est le plus élevé demande le montant pour époux ou conjoint de fait, au fédéral et en Ontario ; au Québec, la partie inutilisée des crédits non remboursables de l'un est transférée à l'autre (ligne 431). Aucun des deux ne vit seul.");
+
     // The notes of the cash flow of an adult who works on the other side (task 2.5), in the order the site shows them.
 
     // The ten equal pays of the reference cases (data/reference-cases/README.md, commuter).

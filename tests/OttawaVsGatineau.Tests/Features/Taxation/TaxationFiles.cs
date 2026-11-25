@@ -78,6 +78,8 @@ internal static class TaxationFiles
         ["basicPersonalAmount.reductionEndsAt"] = 258482m,
         ["canadaEmploymentAmount"] = 1501m,
         ["quebecAbatementRate"] = 0.165m,
+        ["spouseAmount.maximum"] = 16452m,
+        ["spouseAmount.minimum"] = 14829m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> OntarioIncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -107,6 +109,8 @@ internal static class TaxationFiles
         ["lowIncomeTaxCredit.reductionRate"] = 0.05m,
         ["lowIncomeTaxCredit.individualThreshold"] = 32500m,
         ["lowIncomeTaxCredit.familyThreshold"] = 65000m,
+        ["spouseAmount.baseAmount"] = 12132m,
+        ["spouseAmount.maximum"] = 11029m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> QuebecIncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)

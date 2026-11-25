@@ -51,7 +51,12 @@ public sealed record FederalIncomeTaxParameters
     // The federal income tax of a resident outside Quebec whose only income is this employment income for the whole year, on the amounts
     // that the T1 takes from its payroll contributions, whatever the province of employment (task 2.4).
     public FederalIncomeTax TaxOn(Money employmentIncome, FederalContributionAmounts contributions) =>
-        Compute(Province.Ontario, employmentIncome, contributions);
+        Compute(Province.Ontario, employmentIncome, contributions, null);
+
+    // The same federal income tax of an adult of a couple resident outside Quebec (task 2.8), with its amount for a spouse of line 30300
+    // (CoupleParameters.FederalSpouseAmounts), nil when the other adult claims it.
+    public FederalIncomeTax TaxOn(Money employmentIncome, FederalContributionAmounts contributions, Money spouseAmount) =>
+        Compute(Province.Ontario, employmentIncome, contributions, spouseAmount ?? throw new DomainException("The federal income tax of an adult of a couple needs its amount for a spouse, even nil."));
 
     // The federal income tax of a resident of Quebec whose only income is this employment income for the whole year, with these
     // contributions of an employee in Quebec withheld on it (schedule 8 of Quebec, 5005-S8).
@@ -61,19 +66,24 @@ public sealed record FederalIncomeTaxParameters
     // The federal income tax of a resident of Quebec whose only income is this employment income for the whole year, on the amounts that
     // the T1 of a resident of Quebec (5005-R) takes from its payroll contributions, whatever the province of employment: the tax of
     // the T1, then the refundable Quebec abatement (44000), the rate of the abatement of the basic federal tax.
-    public QuebecResidentFederalIncomeTax TaxOnQuebecResident(Money employmentIncome, FederalContributionAmounts contributions)
-    {
-        var federal = Compute(Province.Quebec, employmentIncome, contributions);
-        return new QuebecResidentFederalIncomeTax(federal, QuebecAbatementRate.Of(federal.BasicTax));
-    }
+    public QuebecResidentFederalIncomeTax TaxOnQuebecResident(Money employmentIncome, FederalContributionAmounts contributions) =>
+        Abated(Compute(Province.Quebec, employmentIncome, contributions, null));
+
+    // The same federal income tax of an adult of a couple resident of Quebec (task 2.8), with its amount for a spouse of line 30300,
+    // nil when the other adult claims it.
+    public QuebecResidentFederalIncomeTax TaxOnQuebecResident(Money employmentIncome, FederalContributionAmounts contributions, Money spouseAmount) =>
+        Abated(Compute(Province.Quebec, employmentIncome, contributions, spouseAmount ?? throw new DomainException("The federal income tax of an adult of a couple needs its amount for a spouse, even nil.")));
+
+    private QuebecResidentFederalIncomeTax Abated(FederalIncomeTax federal) => new(federal, QuebecAbatementRate.Of(federal.BasicTax));
 
     // The federal income tax of the T1 of the province of residence, as it computes it, once for every situation: the deduction of the
     // enhanced contributions (line 22215) gives the net income (23600), which is also the taxable income (26000) without any deduction
     // of step 4; the tax on it by the brackets (part A, then 40400); the basic personal amount for the net income (30000), the base
     // contributions (30800), the EI premium (31200), for a resident of Quebec the QPIP premium (31205 or 31210), and the Canada
     // employment amount (31260) make the credit amounts (33500), at the rate of the credits (33800, then 35000); the basic federal tax
-    // (42900) is the tax less the credits, never negative, and the net federal tax (42000) the same, without any other credit.
-    private FederalIncomeTax Compute(Province residence, Money employmentIncome, FederalContributionAmounts contributions)
+    // (42900) is the tax less the credits, never negative, and the net federal tax (42000) the same, without any other credit. An adult
+    // of a couple adds its amount for a spouse (30300) and the amounts transferred from its spouse (32600, nil) to the credit amounts.
+    private FederalIncomeTax Compute(Province residence, Money employmentIncome, FederalContributionAmounts contributions, Money? spouseAmount)
     {
         if (employmentIncome is null || employmentIncome < Money.Zero)
             throw new DomainException($"The employment income, {employmentIncome}, is missing or negative.");
@@ -87,6 +97,8 @@ public sealed record FederalIncomeTaxParameters
         var netIncome = employmentIncome - enhancedDeduction;
         var basicPersonalAmount = BasicPersonalAmount.For(netIncome);
         var canadaEmploymentAmount = Money.Min(CanadaEmploymentAmount, employmentIncome);
+        if (spouseAmount is not null && spouseAmount < Money.Zero)
+            throw new DomainException($"The amount for a spouse, {spouseAmount}, is negative.");
 
         return new FederalIncomeTax(
             residence,
@@ -96,6 +108,7 @@ public sealed record FederalIncomeTaxParameters
             basicPersonalAmount,
             BasicPersonalAmount.IsReducedFor(netIncome),
             canadaEmploymentAmount,
-            NonRefundableCreditRate.Of(basicPersonalAmount + contributions.CreditAmounts + canadaEmploymentAmount));
+            NonRefundableCreditRate.Of(basicPersonalAmount + (spouseAmount ?? Money.Zero) + contributions.CreditAmounts + canadaEmploymentAmount),
+            spouseAmount);
     }
 }

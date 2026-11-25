@@ -6,7 +6,7 @@ using OttawaVsGatineau.Tests.Features.Sources;
 namespace OttawaVsGatineau.Tests.Features.Taxation;
 
 // A reference case of data/reference-cases/2026/ (docs/architecture.md, D5), as the tests of the calculations read it: the employment
-// income of its single adult, its lines whose identifier starts with one of the prefixes, in the order of the file, and the
+// income of its adult, adult 1 for a couple (task 2.8), whose adults AdultsOf reads, its lines whose identifier starts with one of the prefixes, in the order of the file, and the
 // comparisons of its oracle readings. The expected amounts are read from the case, never written in a test.
 internal sealed partial record ReferenceCase(
     string Id, Money EmploymentIncome, IReadOnlyList<ReferenceCase.Line> Lines, IReadOnlyList<ReferenceCase.OracleLine> OracleLines)
@@ -33,7 +33,7 @@ internal sealed partial record ReferenceCase(
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
         var root = json.RootElement;
-        var adult = root.GetProperty("household").GetProperty("adults").EnumerateArray().Single();
+        var adult = root.GetProperty("household").GetProperty("adults").EnumerateArray().First();
         var lines = root.GetProperty("lines").EnumerateArray()
             .Select(line => new Line(
                 line.GetProperty("id").GetString()!,
@@ -56,6 +56,29 @@ internal sealed partial record ReferenceCase(
 
         return new ReferenceCase(id, new Money(adult.GetProperty("employmentIncome").GetDecimal()), lines, oracleLines);
     }
+
+    // The couples of task 2.7, each compared to itself on the other side of the river (data/reference-cases/README.md, pairs).
+    public static TheoryData<string> Couples() =>
+    [
+        "ottawa-couple-55000-55000", "ottawa-couple-85000-0", "ottawa-couple-125000-12000", "ottawa-commuter-couple-85000-55000",
+        "gatineau-couple-55000-55000", "gatineau-couple-85000-0", "gatineau-couple-125000-12000", "gatineau-commuter-couple-85000-55000",
+    ];
+
+    // The employment income and the workplace (ottawa, gatineau or none) of each adult of the household of the case, adult 1 first.
+    public static IReadOnlyList<(Money EmploymentIncome, string? Workplace)> AdultsOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return
+        [
+            .. json.RootElement.GetProperty("household").GetProperty("adults").EnumerateArray().Select(adult => (
+                new Money(adult.GetProperty("employmentIncome").GetDecimal()),
+                adult.TryGetProperty("workplace", out var workplace) ? workplace.GetString() : null)),
+        ];
+    }
+
+    // The same case without its lines whose identifier starts with one of the prefixes.
+    public ReferenceCase Except(params string[] prefixes) =>
+        this with { Lines = [.. Lines.Where(line => !prefixes.Any(prefix => line.Id.StartsWith(prefix, StringComparison.Ordinal)))] };
 
     // The label of each line identifier, from the table of data/reference-cases/README.md.
     public static IReadOnlyDictionary<string, string> Labels()

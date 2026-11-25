@@ -17,6 +17,7 @@ public sealed class CashFlowTests
     {
         var value = Valid();
 
+        value.Adult.ShouldBe(1);
         value.Residence.ShouldBe(Province.Quebec);
         value.Trace.ShouldBe(ValidTrace);
         value.Confidence.ShouldBe(Confidence());
@@ -28,6 +29,24 @@ public sealed class CashFlowTests
         value.GetHashCode().ShouldBe(Valid().GetHashCode());
         value.ShouldNotBe(Create(notes: [Assumption.FirstYear]));
         value.ShouldNotBe(Create(dueDates: []));
+    }
+
+    [Fact]
+    public void Names_the_adult_of_a_couple_whose_cash_flow_it_is()
+    {
+        var second = new CashFlow(Province.Quebec, ValidTrace, Confidence(), DueDates, null, [], 2);
+
+        second.Adult.ShouldBe(2);
+        second.ShouldNotBe(new CashFlow(Province.Quebec, ValidTrace, Confidence(), DueDates, null, [], 1));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(3)]
+    public void Refuses_an_adult_other_than_1_or_2(int adult)
+    {
+        Should.Throw<DomainException>(() => new CashFlow(Province.Quebec, ValidTrace, Confidence(), DueDates, null, [], adult))
+            .Message.ShouldContain("neither 1 nor 2");
     }
 
     [Fact]

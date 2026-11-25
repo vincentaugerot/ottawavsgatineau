@@ -12,7 +12,8 @@ namespace OttawaVsGatineau.Features.Taxation;
 // commuter of Gatineau and of the reverse case (task 2.4) are translated for each year whose settlement file of their reconciliation
 // exists: data/<year>/quebec/settlement.json for the commuter, data/<year>/federal/settlement.json for the reverse case. Their cash flow
 // (task 2.5) is translated for each year whose withholding file of their employer exists: data/<year>/ontario/withholding.json for the
-// commuter, data/<year>/quebec/withholding.json for the reverse case, each with the other files it reads.
+// commuter, data/<year>/quebec/withholding.json for the reverse case, each with the other files it reads. The parameters of a couple
+// (task 2.8) are translated for each year whose federal and Ontario income tax files both exist, from $.spouseAmount of each.
 public sealed class TaxationReference
 {
     private readonly IReadOnlyDictionary<int, Translated<FederalPayrollParameters>> _federalPayroll;
@@ -33,6 +34,8 @@ public sealed class TaxationReference
 
     private readonly IReadOnlyDictionary<int, Translated<OntarioCommuterCashFlowParameters>> _ontarioCommuterCashFlow;
 
+    private readonly IReadOnlyDictionary<int, Translated<CoupleTranslation>> _couple;
+
     private TaxationReference(
         IReadOnlyDictionary<int, Translated<FederalPayrollParameters>> federalPayroll,
         IReadOnlyDictionary<int, Translated<QuebecPayrollParameters>> quebecPayroll,
@@ -42,7 +45,8 @@ public sealed class TaxationReference
         IReadOnlyDictionary<int, Translated<QuebecCommuterPayrollParameters>> quebecCommuterPayroll,
         IReadOnlyDictionary<int, Translated<OntarioCommuterPayrollParameters>> ontarioCommuterPayroll,
         IReadOnlyDictionary<int, Translated<QuebecCommuterCashFlowParameters>> quebecCommuterCashFlow,
-        IReadOnlyDictionary<int, Translated<OntarioCommuterCashFlowParameters>> ontarioCommuterCashFlow)
+        IReadOnlyDictionary<int, Translated<OntarioCommuterCashFlowParameters>> ontarioCommuterCashFlow,
+        IReadOnlyDictionary<int, Translated<CoupleTranslation>> couple)
     {
         _federalPayroll = federalPayroll;
         _quebecPayroll = quebecPayroll;
@@ -53,6 +57,7 @@ public sealed class TaxationReference
         _ontarioCommuterPayroll = ontarioCommuterPayroll;
         _quebecCommuterCashFlow = quebecCommuterCashFlow;
         _ontarioCommuterCashFlow = ontarioCommuterCashFlow;
+        _couple = couple;
     }
 
     // The years whose federal payroll file exists, ascending.
@@ -88,6 +93,22 @@ public sealed class TaxationReference
     // files, data/<year>/federal/withholding.json, data/<year>/ontario/withholding.json and data/<year>/quebec/withholding.json, with the
     // files of the taxes and contributions that they read, ascending.
     public IReadOnlyList<int> CommuterCashFlowYears => [.. _quebecCommuterCashFlow.Keys.Intersect(_ontarioCommuterCashFlow.Keys).Order()];
+
+    // The years whose parameters of a couple were translated (the federal and the Ontario income tax files, task 2.8), ascending.
+    public IReadOnlyList<int> CoupleYears => [.. _couple.Keys.Order()];
+
+    // What a couple adds to the income tax of its adults: the federal and the Ontario amounts for a spouse, from $.spouseAmount of
+    // data/<year>/federal/income-tax.json and data/<year>/ontario/income-tax.json.
+    public CoupleParameters Couple(int year) => Find(_couple, year, Jurisdiction.Federal, IncomeTaxReference.Subject).Parameters.Parameters;
+
+    // The cited values that a couple of residents of Ontario adds to those of the situation of each adult in that year: both amounts for
+    // a spouse. A KeyNotFoundException that names the file when one of them is missing.
+    public IReadOnlyList<CitedValue> OntarioCoupleValues(int year) => [.. Find(_couple, year, Jurisdiction.Federal, IncomeTaxReference.Subject).Values];
+
+    // The cited values that a couple of residents of Quebec adds to those of the situation of each adult in that year: the federal
+    // amount for a spouse; the transfer of the Quebec credits has no cited value of its own (task 2.6). A KeyNotFoundException that
+    // names the file when it is missing.
+    public IReadOnlyList<CitedValue> QuebecCoupleValues(int year) => Find(_couple, year, Jurisdiction.Federal, IncomeTaxReference.Subject).Parameters.Federal;
 
     // What the cash flow of the commuter of Gatineau reads: the withholdings of its employer in Ontario and its settlement, translated
     // with data/<year>/ontario/withholding.json.
@@ -226,12 +247,20 @@ public sealed class TaxationReference
         var ontarioCommuterCashFlow = Translate(
             catalog, Jurisdiction.Quebec, WithholdingReference.Subject, (withholding, read) => OntarioCommuterCashFlow(catalog, withholding, read), errors);
 
+        var couple = Translate(
+            catalog,
+            Jurisdiction.Federal,
+            IncomeTaxReference.Subject,
+            (federal, read) => Couple(catalog, federal, read),
+            errors,
+            year => catalog.FindDocument(year, Jurisdiction.Ontario, IncomeTaxReference.Subject) is not null);
+
         // The payroll of the commuters reads the payroll files too, as the Quebec payroll reads $.ei of the federal file: an error there
         // is reported once.
         return errors.Count == 0
             ? new TaxationReference(
                 federalPayroll, quebecPayroll, federalIncomeTax, ontarioIncomeTax, quebecIncomeTax, quebecCommuterPayroll, ontarioCommuterPayroll,
-                quebecCommuterCashFlow, ontarioCommuterCashFlow)
+                quebecCommuterCashFlow, ontarioCommuterCashFlow, couple)
             : throw new ReferenceDataException([.. errors.Distinct(StringComparer.Ordinal)]);
     }
 
@@ -285,6 +314,20 @@ public sealed class TaxationReference
             read);
     }
 
+    // The parameters of a couple of the year of the federal income tax file, which also needs the Ontario income tax file of that year,
+    // with the cited values of the federal file apart, the only ones that a couple of Quebec reads.
+    private static CoupleTranslation Couple(ReferenceCatalog catalog, ReferenceDocument federal, ICollection<ReferenceValue> read)
+    {
+        var ontario = Required(catalog, federal, Jurisdiction.Ontario, IncomeTaxReference.Subject, "the parameters of a couple");
+        var federalRead = new List<ReferenceValue>();
+        var ontarioRead = new List<ReferenceValue>();
+        var parameters = IncomeTaxReference.Couple(federal, ontario, federalRead, ontarioRead);
+        foreach (var value in federalRead.Concat(ontarioRead))
+            read.Add(value);
+
+        return new CoupleTranslation(parameters, [.. federalRead.Select(value => value.Value)]);
+    }
+
     // The file of the year of that document that a translation needs, or a ReferenceDataException that names it.
     private static ReferenceDocument Required(ReferenceCatalog catalog, ReferenceDocument document, Jurisdiction jurisdiction, string subject, string what) =>
         catalog.FindDocument(document.Year, jurisdiction, subject)
@@ -302,19 +345,20 @@ public sealed class TaxationReference
                 $"{quebec.File}: the payroll parameters of an employee in Quebec read $.ei.maximumInsurableEarnings and {PayrollReference.QuebecEmployeeRate} of {ReferenceCatalog.PathOf(quebec.Year, Jurisdiction.Federal, PayrollReference.Subject)}, which is missing.",
             ]);
 
-    // The parameters of each year that has the file, with the cited values they were translated from, its errors added to those of
-    // the other files.
+    // The parameters of each year that has the file, and that covered accepts when given, with the cited values they were translated
+    // from, its errors added to those of the other files.
     private static Dictionary<int, Translated<T>> Translate<T>(
         ReferenceCatalog catalog,
         Jurisdiction jurisdiction,
         string subject,
         Func<ReferenceDocument, ICollection<ReferenceValue>, T> translate,
-        List<string> errors)
+        List<string> errors,
+        Func<int, bool>? covered = null)
     {
         var parameters = new Dictionary<int, Translated<T>>();
         foreach (var year in catalog.Years)
         {
-            if (catalog.FindDocument(year, jurisdiction, subject) is not { } document)
+            if (catalog.FindDocument(year, jurisdiction, subject) is not { } document || covered?.Invoke(year) == false)
                 continue;
 
             try
@@ -336,6 +380,9 @@ public sealed class TaxationReference
         ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, jurisdiction, subject)}: no such reference file.");
 
     // The parameters of one file and the cited values they were translated from, by their path, in the order they were read.
+    // The parameters of a couple and the cited values of the federal file they were translated from.
+    private sealed record CoupleTranslation(CoupleParameters Parameters, IReadOnlyList<CitedValue> Federal);
+
     private sealed record Translated<T>(T Parameters, IReadOnlyList<ReferenceValue> Read)
     {
         public IEnumerable<CitedValue> Values => Read.Select(value => value.Value);

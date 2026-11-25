@@ -319,3 +319,35 @@ Template for an entry:
 - Workaround tried: none needed.
 - Verdict: rule working as intended.
 - Status: open.
+
+## 2026-11-25: hardslice-value-object, a field of a domain type of another module generates no `using`, and the value object does not build
+
+- Task: roadmap 2.8, `Adult` of module `Comparison`, generated with `dotnet new hardslice-value-object --project src/OttawaVsGatineau/OttawaVsGatineau.csproj --module Comparison --name Adult --fields EmploymentIncome:Money,Workplace:Workplace?`.
+- What happened: `Money` lives in `OttawaVsGatineau.Domain.Taxation` (the value objects that every module uses stay in `Taxation`, decision of D6), and the template writes the namespace of its module only. The build that the edit hook runs failed at once, twice: `src/OttawaVsGatineau.Domain/Comparison/Adult.cs(9,18): error CS0246: The type or namespace name 'Money' could not be found`, then the same in `tests/OttawaVsGatineau.Tests/Domain/Comparison/AdultTests.cs`. The other four value objects of the task, in `Taxation`, built as generated.
+- Workaround tried: `using OttawaVsGatineau.Domain.Taxation;` added by hand to both files.
+- Verdict: template defect: `--fields` knows the type it is given (it refuses an unknown one), so it can write the `using` of its namespace in the value object and in its tests.
+- Status: open.
+
+## 2026-11-25: hardslice-query --result computed, two optional parameters of a second adult, linked to each other, added by hand with their validator
+
+- Task: roadmap 2.8, the second adult of `GET /comparisons`: `secondIncome` and `secondWorkplace`, both optional, `secondWorkplace` refused without `secondIncome` by a 400 that names `secondWorkplace` (the entry of 1.5 already asked how to write optional filters).
+- What happened: the query existed (`--result computed`, task 2.H), so both parameters were added by hand at the end of its record, `decimal? SecondIncome = null, string? SecondWorkplace = null`, and their rules to its validator: those of `income` under `.When(query => query.SecondIncome is not null)`, and for `secondWorkplace` a rule `.Must((query, _) => query.SecondIncome is not null)` before that of its codes, in `CascadeMode.Stop`, under `.When(query => query.SecondWorkplace is not null)`. `add-slice` says how to write an optional filter, not how to write one that needs another: the guidance of FluentValidation was enough, and the error is named `secondWorkplace` as the rule of its property says. The shape of the URL had to be chosen too: `[AsParameters]` binds scalar properties only, so a list of adults in the query string (`adults[0].income=`, or `income=85000&income=55000`) would have needed a binder of its own and lost the name of the field in the 400; two flat parameters keep the URL of an adult alone as it was. The choice is justified in the Résultat of 2.8.
+- Workaround tried: none: the rules written by hand on the guidance of FluentValidation.
+- Verdict: improvement suggestion: a form in `add-slice` for a filter that needs another (`When` on the other, an error named after the one that is given alone), or an option of `--parameters` such as `SecondWorkplace:string?@SecondIncome`, with the test of its 400.
+- Status: open.
+
+## 2026-11-25: hardslice-value-object refuses a list field: `Household` of one or two adults and the cash flows of a result, the fourth time
+
+- Task: roadmap 2.8, `Household` (one or two `Adult`, adult 1 first), `ComparisonResult` (one cash flow per adult who works across the river) and `CashFlow` (the adult it belongs to).
+- What happened: `Adult` was generated with `--fields`, but `Household`, a value object of phase 1, now holds `IReadOnlyList<Adult>`: no template changes the fields of an existing value object, and `--fields` takes no list (entries of 2.H, 2.4 and 2.5). The list, its rules (one or two adults, none missing) and the `Equals` and `GetHashCode` of a record that holds a list were written by hand once more, as for the list of cash flows of `ComparisonResult`. The constructor of phase 1, `Household(year, income, workplace)`, was kept and builds a household of one adult, so that the callers of an adult alone did not change; its `Workplace` moved to `Adult`, and the eight tests that read it were changed in the same edit.
+- Workaround tried: the list and its equality written by hand.
+- Verdict: missing template option, the fourth time it is asked: a list type in `--fields` (`Adults:Adult[]`), with the copy, the sequence equality and its tests.
+- Status: open.
+
+## 2026-11-25: add-aggregate, the domain service `HouseholdBudget` grows to nineteen parameters and composes each adult then the couple
+
+- Task: roadmap 2.8, the comparison of a couple: each adult as in phase 1 and in 2.4, by its own workplace, then the amounts for a spouse, the low-income tax credit of Ontario on the family income and the transfer of the Quebec credits, the trace of each adult under its prefix and the totals of the couple.
+- What happened: the entry of 2.H on `HouseholdBudget` foresaw it. The constructor takes three more parameters (`CoupleParameters`, the cited values that a couple adds in Ottawa and in Gatineau): nineteen, which `ComparisonReference` passes in order and the test of the missing parameters lists nineteen times. Its `Compare` now has two paths, an adult alone and a couple, and the couple path holds two private records (`OttawaAdult`, `GatineauAdult`: the trace, the cited values of the situation and the commuter record of each adult, for its cash flow), which HS901 never sees as a role, as the private records of `PayWithholding` in 2.5. What the couple adds to the income tax stayed in the domain of `Taxation`: two value objects generated with `--fields` (`FederalSpouseAmount`, `OntarioSpouseAmount`), the parameters of a year (`CoupleParameters`) that choose who claims the amount, the totals of the couple (`CoupleTaxesAndContributions`, `--fields First:ComputationTrace,Second:ComputationTrace`), and one optional parameter more on `FederalIncomeTax`, `OntarioIncomeTax` and `QuebecIncomeTax`, whose trace of an adult alone stays unchanged. The phases that follow (benefits, childcare, phase 3) will each add parameters to the same constructor.
+- Workaround tried: none: kept as a `sealed class`.
+- Verdict: documentation suggestion, as in 2.H: a form for a stateless service built once from the values it composes, such as one value object of parameters per side (`OttawaParameters`, `GatineauParameters`) that the service holds instead of nineteen loose values, and a word on the private records of such a service.
+- Status: open.

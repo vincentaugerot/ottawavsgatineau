@@ -54,7 +54,15 @@ public sealed record QuebecIncomeTaxParameters
     // The same Quebec income tax on the amounts that the TP-1 takes from the payroll contributions, whatever the province of
     // employment (task 2.4): the deduction of line 248, of the QPP or of the CPP, and the QPIP premium of line 439 that an employment
     // outside Quebec adds to line 450.
-    public QuebecIncomeTax TaxOn(Money employmentIncome, QuebecContributionAmounts contributions)
+    public QuebecIncomeTax TaxOn(Money employmentIncome, QuebecContributionAmounts contributions) => Compute(employmentIncome, contributions, livesAlone: true);
+
+    // The same Quebec income tax of an adult of a couple (task 2.8), who does not live alone: no amount for a person living alone
+    // (schedule B, line 20), and no transfer of credits yet, which QuebecIncomeTax.WithSpouseTransfers settles with the tax of the
+    // other adult.
+    public QuebecIncomeTax TaxOnAdultOfACouple(Money employmentIncome, QuebecContributionAmounts contributions) =>
+        Compute(employmentIncome, contributions, livesAlone: false);
+
+    private QuebecIncomeTax Compute(Money employmentIncome, QuebecContributionAmounts contributions, bool livesAlone)
     {
         if (employmentIncome is null || employmentIncome < Money.Zero)
             throw new DomainException($"The employment income, {employmentIncome}, is missing or negative.");
@@ -67,7 +75,7 @@ public sealed record QuebecIncomeTaxParameters
             throw new DomainException($"The deductions for workers, {workerDeduction}, and of the pension contributions, {pensionDeduction}, are above the employment income, {employmentIncome}.");
 
         var netIncome = employmentIncome - workerDeduction - pensionDeduction;
-        var livingAloneAmount = LivingAloneAmount.For(netIncome);
+        var livingAloneAmount = livesAlone ? LivingAloneAmount.For(netIncome) : Money.Zero;
 
         return new QuebecIncomeTax(
             employmentIncome,
@@ -75,8 +83,9 @@ public sealed record QuebecIncomeTaxParameters
             contributions,
             Brackets.TaxOn(netIncome),
             BasicPersonalAmount,
-            LivingAloneAmount.ReductionFor(netIncome),
+            livesAlone ? LivingAloneAmount.ReductionFor(netIncome) : Money.Zero,
             livingAloneAmount,
-            NonRefundableCreditRate.Of(BasicPersonalAmount + livingAloneAmount));
+            NonRefundableCreditRate.Of(BasicPersonalAmount + livingAloneAmount),
+            livesAlone ? null : Money.Zero);
     }
 }

@@ -20,7 +20,8 @@ namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.CompareHousehold
 // GET /comparisons on the real reference data: each pair of reference cases of a single person (data/reference-cases/2026/),
 // found by HTTP exact to the cent, the total of each side, the gap and every line of their traces, without a workplace as in phase 1
 // and with each workplace as the README of the cases pairs them (task 2.4); the cash flow of the commuter and of the reverse case, served
-// apart from the lines, and absent without a workplace (task 2.5); the 400 of each invalid filter;
+// apart from the lines, and absent without a workplace (task 2.5); each pair of reference cases of a couple (task 2.8), with the second
+// adult in the query string, and the cash flow of each adult who works across the river; the 400 of each invalid filter;
 // and the confidence of the line, on the real data, all captured, then on the same data cross-checked by the maintainer but for one
 // value. The expected amounts are read from the cases, never written here.
 public sealed class CompareHouseholdsTests(PostgresDatabase database)
@@ -58,7 +59,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         line.Gap.ShouldBe(gatineau.Amounts[TotalLine] - ottawa.Amounts[TotalLine]);
         line.Trace.Ottawa.Select(step => (step.LineId, step.Amount)).ShouldBe(ottawa.Amounts.Select(amount => (amount.Key, amount.Value)));
         line.Trace.Gatineau.Select(step => (step.LineId, step.Amount)).ShouldBe(gatineau.Amounts.Select(amount => (amount.Key, amount.Value)));
-        comparison.CashFlow.ShouldBeNull();
+        comparison.CashFlows.ShouldBeEmpty();
+        comparison.Adults.ShouldBe([new AdultDto(1, ottawa.EmploymentIncome, null)]);
         var ottawaRemaining = ottawa.EmploymentIncome - ottawa.Amounts[TotalLine];
         var gatineauRemaining = gatineau.EmploymentIncome - gatineau.Amounts[TotalLine];
         comparison.Remaining.ShouldBe(new SidesDto(ottawaRemaining, gatineauRemaining, gatineauRemaining - ottawaRemaining));
@@ -91,7 +93,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
 
         var comparison = await Get(app, $"?year=2026&income={ottawa.EmploymentIncome}&workplace={workplace}");
 
-        comparison.Workplace.ShouldBe(workplace);
+        comparison.Adults.ShouldBe([new AdultDto(1, ottawa.EmploymentIncome, workplace)]);
         comparison.GrossIncome.ShouldBe(gatineau.EmploymentIncome);
         var line = comparison.Lines.ShouldHaveSingleItem();
         line.Ottawa.ShouldBe(ottawa.Amounts[TotalLine]);
@@ -115,7 +117,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
 
         var comparison = await Get(app, $"?year=2026&income={lines.EmploymentIncome}&workplace={workplace}");
 
-        var section = comparison.CashFlow.ShouldNotBeNull();
+        var section = comparison.CashFlows.ShouldHaveSingleItem();
+        section.Adult.ShouldBe(1);
         section.Side.ShouldBe(workplace == ComparisonNames.Ottawa ? ComparisonNames.Gatineau : ComparisonNames.Ottawa);
         section.Trace.Select(step => (step.LineId, step.Amount)).ShouldBe(cashFlow);
         section.Trace.ShouldAllBe(step => step.Form != null && step.FormLine != null && step.Label.Length > 0);
@@ -133,8 +136,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         await using var app = new AppFactory(database);
         var taxation = app.Services.GetRequiredService<TaxationReference>();
 
-        var commuter = (await Get(app, "?year=2026&income=250000&workplace=ottawa")).CashFlow.ShouldNotBeNull();
-        var reverse = (await Get(app, "?year=2026&income=250000&workplace=gatineau")).CashFlow.ShouldNotBeNull();
+        var commuter = (await Get(app, "?year=2026&income=250000&workplace=ottawa")).CashFlows.ShouldHaveSingleItem();
+        var reverse = (await Get(app, "?year=2026&income=250000&workplace=gatineau")).CashFlows.ShouldHaveSingleItem();
 
         commuter.InstalmentDueDates.ShouldBe([new DateOnly(2026, 3, 15), new DateOnly(2026, 6, 15), new DateOnly(2026, 9, 15), new DateOnly(2026, 12, 15)]);
         commuter.Sources.Select(source => source.Id).ShouldBe(SourceIds([.. taxation.QuebecCommuterCashFlowValues(2026)]));
@@ -144,6 +147,70 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         reverse.Notes.Select(note => note.Id).ShouldContain("cash-flow.interprovincial-indicator");
     }
 
+    // The pairs of the README of the cases for a couple (task 2.7): each couple in face of itself on the other side, without a workplace,
+    // and the couple whose adult 1 works in Ottawa and adult 2 in Gatineau, the query string of the site that keeps the household.
+    public static TheoryData<string, string, string> CouplePairs() => new()
+    {
+        { "?year=2026&income=55000&secondIncome=55000", "ottawa-couple-55000-55000", "gatineau-couple-55000-55000" },
+        { "?year=2026&income=85000&secondIncome=0", "ottawa-couple-85000-0", "gatineau-couple-85000-0" },
+        { "?year=2026&income=125000&secondIncome=12000", "ottawa-couple-125000-12000", "gatineau-couple-125000-12000" },
+        {
+            "?year=2026&income=85000&workplace=ottawa&secondIncome=55000&secondWorkplace=gatineau",
+            "ottawa-commuter-couple-85000-55000",
+            "gatineau-commuter-couple-85000-55000"
+        },
+    };
+
+    [Theory]
+    [MemberData(nameof(CouplePairs))]
+    public async Task Finds_each_pair_of_cases_of_a_couple_exact_to_the_cent_with_the_second_adult_in_the_query_string(
+        string queryString, string ottawaCase, string gatineauCase)
+    {
+        var ottawa = Case(ottawaCase);
+        var gatineau = Case(gatineauCase);
+        await using var app = new AppFactory(database);
+
+        var comparison = await Get(app, queryString);
+
+        comparison.GrossIncome.ShouldBe(ottawa.EmploymentIncome + ottawa.SecondEmploymentIncome!.Value);
+        comparison.Adults.Select(adult => (adult.Number, adult.EmploymentIncome)).ShouldBe(
+            [(1, ottawa.EmploymentIncome), (2, ottawa.SecondEmploymentIncome!.Value)]);
+        var line = comparison.Lines.ShouldHaveSingleItem();
+        line.Ottawa.ShouldBe(ottawa.Amounts[TotalLine]);
+        line.Gatineau.ShouldBe(gatineau.Amounts[TotalLine]);
+        line.Gap.ShouldBe(gatineau.Amounts[TotalLine] - ottawa.Amounts[TotalLine]);
+        line.Trace.Ottawa.Select(step => (step.LineId, step.Amount)).ShouldBe(ottawa.Amounts.Select(amount => (amount.Key, amount.Value)));
+        line.Trace.Gatineau.Select(step => (step.LineId, step.Amount)).ShouldBe(gatineau.Amounts.Select(amount => (amount.Key, amount.Value)));
+        comparison.Remaining.Ottawa.ShouldBe(comparison.GrossIncome - ottawa.Amounts[TotalLine]);
+        comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("couple.spouse-amount-and-transfer");
+    }
+
+    [Fact]
+    public async Task Serves_the_cash_flow_of_each_adult_of_a_couple_who_works_across_the_river_exact_to_the_cent()
+    {
+        await using var app = new AppFactory(database);
+
+        var comparison = await Get(app, "?year=2026&income=85000&workplace=ottawa&secondIncome=55000&secondWorkplace=gatineau");
+
+        comparison.Adults.ShouldBe([new AdultDto(1, 85000m, ComparisonNames.Ottawa), new AdultDto(2, 55000m, ComparisonNames.Gatineau)]);
+        comparison.CashFlows.Select(cashFlow => (cashFlow.Adult, cashFlow.Side)).ShouldBe([(1, ComparisonNames.Gatineau), (2, ComparisonNames.Ottawa)]);
+        comparison.CashFlows[0].Trace.Select(step => (step.LineId, step.Amount)).ShouldBe(CashFlowOf("gatineau-commuter-couple-85000-55000"));
+        comparison.CashFlows[1].Trace.Select(step => (step.LineId, step.Amount)).ShouldBe(CashFlowOf("ottawa-commuter-couple-85000-55000"));
+        comparison.CashFlows.ShouldAllBe(cashFlow => cashFlow.Confidence.Level == ReferenceNames.ToConfirm);
+        comparison.Assumptions.Select(assumption => assumption.Id).ShouldBe(["couple.spouse-amount-and-transfer"]);
+    }
+
+    [Fact]
+    public async Task Says_for_a_couple_which_adult_each_side_assumes_an_employer_of_its_province_for()
+    {
+        await using var app = new AppFactory(database);
+
+        var comparison = await Get(app, "?year=2026&income=85000&secondIncome=55000&secondWorkplace=ottawa");
+
+        comparison.Assumptions.Select(assumption => assumption.Id).ShouldBe(["adult-1.workplace.employer-on-each-side", "couple.spouse-amount-and-transfer"]);
+        comparison.CashFlows.ShouldHaveSingleItem().Adult.ShouldBe(2);
+    }
+
     [Fact]
     public async Task Says_without_a_workplace_that_each_side_assumes_an_employer_of_its_province()
     {
@@ -151,7 +218,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
 
         var comparison = await Get(app, "?year=2026&income=85000");
 
-        comparison.Workplace.ShouldBeNull();
+        comparison.Adults.ShouldHaveSingleItem().Workplace.ShouldBeNull();
         var assumption = comparison.Assumptions.ShouldHaveSingleItem();
         assumption.Id.ShouldBe("workplace.employer-on-each-side");
         assumption.Text.ShouldContain("nouvel arrivant qui n'a pas encore d'emploi");
@@ -251,6 +318,12 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     [InlineData("?year=2026&income=85000&workplace=Ottawa", "workplace")]
     [InlineData("?year=2026&income=85000&workplace=montreal", "workplace")]
     [InlineData("?year=2026&income=85000&workplace=", "workplace")]
+    [InlineData("?year=2026&income=85000&secondWorkplace=gatineau", "secondWorkplace")]
+    [InlineData("?year=2026&income=85000&secondIncome=-0.01", "secondIncome")]
+    [InlineData("?year=2026&income=85000&secondIncome=1000000.01", "secondIncome")]
+    [InlineData("?year=2026&income=85000&secondIncome=55000.005", "secondIncome")]
+    [InlineData("?year=2026&income=85000&secondIncome=55000&secondWorkplace=remote", "secondWorkplace")]
+    [InlineData("?year=2026&secondIncome=55000", "income")]
     public async Task Rejects_each_invalid_filter_with_a_validation_problem_that_names_it(string queryString, string field)
     {
         await using var app = new AppFactory(database);
@@ -263,6 +336,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     [Theory]
     [InlineData("?year=abc&income=85000", "Year")]
     [InlineData("?year=2026&income=abc", "Income")]
+    [InlineData("?year=2026&income=85000&secondIncome=abc", "SecondIncome")]
     public async Task Rejects_a_filter_that_is_not_a_number_when_it_binds_the_request(string queryString, string field)
     {
         await using var app = new AppFactory(database);
@@ -350,21 +424,30 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     private static string[] SourceIds(Domain.Sources.CitedValue[] values) =>
         [.. values.Select(value => value.Citation.Source.Id).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)];
 
-    // The employment income of the single adult of a reference case, and the amount of each of its annual lines, in the order of the
-    // file, without the lines of the cash flow of a commuter (withholding.*, settlement.*, instalments.*), which CashFlowOf reads.
-    private static (decimal EmploymentIncome, IReadOnlyDictionary<string, decimal> Amounts) Case(string id)
+    // The employment income of the adult of a reference case, and of its second adult for a couple (null otherwise), and the amount of
+    // each of its annual lines, in the order of the file, without the lines of the cash flow of a commuter (withholding.*, settlement.*,
+    // instalments.*, under the prefix of its adult in a couple), which CashFlowOf reads.
+    private static (decimal EmploymentIncome, decimal? SecondEmploymentIncome, IReadOnlyDictionary<string, decimal> Amounts) Case(string id)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "data", "reference-cases", "2026", $"{id}.json")));
         var root = json.RootElement;
-        var income = root.GetProperty("household").GetProperty("adults").EnumerateArray().Single().GetProperty("employmentIncome").GetDecimal();
+        var incomes = root.GetProperty("household").GetProperty("adults").EnumerateArray()
+            .Select(adult => adult.GetProperty("employmentIncome").GetDecimal())
+            .ToArray();
         var amounts = new OrderedDictionary<string, decimal>(StringComparer.Ordinal);
         foreach (var line in root.GetProperty("lines").EnumerateArray())
         {
             var lineId = line.GetProperty("id").GetString()!;
-            if (!CashFlowPrefixes.Any(prefix => lineId.StartsWith(prefix, StringComparison.Ordinal)))
+            if (!IsCashFlowLine(lineId))
                 amounts.Add(lineId, line.GetProperty("amount").GetDecimal());
         }
-        return (income, amounts);
+        return (incomes[0], incomes.Length > 1 ? incomes[1] : null, amounts);
+    }
+
+    private static bool IsCashFlowLine(string lineId)
+    {
+        var id = lineId.StartsWith("adult-", StringComparison.Ordinal) ? lineId[(lineId.IndexOf('.', StringComparison.Ordinal) + 1)..] : lineId;
+        return CashFlowPrefixes.Any(prefix => id.StartsWith(prefix, StringComparison.Ordinal));
     }
 
     // The lines of the cash flow of a commuter case, in the order of the file.
@@ -375,7 +458,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         [
             .. json.RootElement.GetProperty("lines").EnumerateArray()
                 .Select(line => (LineId: line.GetProperty("id").GetString()!, Amount: line.GetProperty("amount").GetDecimal()))
-                .Where(line => CashFlowPrefixes.Any(prefix => line.LineId.StartsWith(prefix, StringComparison.Ordinal))),
+                .Where(line => IsCashFlowLine(line.LineId)),
         ];
     }
 

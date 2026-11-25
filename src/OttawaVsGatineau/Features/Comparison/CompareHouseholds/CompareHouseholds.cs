@@ -13,26 +13,41 @@ namespace OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 // the handler always computes one.
 // Year, from the query string: nullable, so that the validator answers 400 to a request without it. A year the reference data cover.
 // Income, from the query string: nullable, so that the validator answers 400 to a request without it. The gross annual employment
-// income of the single adult, in dollars and cents.
-// Workplace, from the query string, optional: the city of the establishment of the employer of the adult, ottawa or gatineau
+// income of adult 1, in dollars and cents.
+// Workplace, from the query string, optional: the city of the establishment of the employer of adult 1, ottawa or gatineau
 // (ComparisonNames). Without it, each side assumes an employer in its own province, and the response says so in its assumptions.
-public sealed record CompareHouseholdsQuery(int? Year, decimal? Income, string? Workplace = null) : IQuery<ComparisonDto>;
+// SecondIncome, from the query string, optional (task 2.8): the gross annual employment income of adult 2, its spouse, in dollars and
+// cents; without it, adult 1 lives alone. 0 is a spouse without employment income.
+// SecondWorkplace, from the query string, optional: the city of the employer of adult 2, which needs SecondIncome.
+// Flat parameters, one per field of each adult, keep the household in a URL that the site shares as it is (docs/product/spec.md,
+// section 5): ?year=2026&income=85000&workplace=ottawa&secondIncome=55000&secondWorkplace=gatineau. The URL of an adult alone stays
+// the same, and a 400 names the field at fault.
+public sealed record CompareHouseholdsQuery(
+    int? Year,
+    decimal? Income,
+    string? Workplace = null,
+    decimal? SecondIncome = null,
+    string? SecondWorkplace = null) : IQuery<ComparisonDto>;
 
-// Values only. The gross income and the workplace of the household (null without one), each line on both sides with its gap
-// (Gatineau less Ottawa), what is left per year and per month on each side, the assumptions the comparison makes about the household,
-// the cash flow of the side where the adult would live across the river from its workplace (null without a workplace),
-// the edition of the reference data, and the day the confidence levels were computed on.
+// Values only. The gross income of the household, that of its adults, and each adult with its income and its workplace (null without
+// one), each line on both sides with its gap (Gatineau less Ottawa), what is left per year and per month on each side, the assumptions
+// the comparison makes about the household, the cash flow of each adult who works on the other side of one of its residences (none
+// without a workplace), the edition of the reference data, and the day the confidence levels were computed on.
 public sealed record ComparisonDto(
     int Year,
     decimal GrossIncome,
-    string? Workplace,
+    IReadOnlyList<AdultDto> Adults,
     IReadOnlyList<LineItemDto> Lines,
     SidesDto Remaining,
     SidesDto MonthlyRemaining,
     IReadOnlyList<AssumptionDto> Assumptions,
-    CashFlowDto? CashFlow,
+    IReadOnlyList<CashFlowDto> CashFlows,
     EditionDto Edition,
     DateOnly ConfidenceOn);
+
+// An adult of the household: its number, 1 or 2, which prefixes its lines in the trace of a couple (adult-1., adult-2.), its gross
+// annual employment income, and the city of its employer (ottawa or gatineau, null without one).
+public sealed record AdultDto(int Number, decimal EmploymentIncome, string? Workplace);
 
 // An amount on each side and the gap between them, Gatineau less Ottawa.
 public sealed record SidesDto(decimal Ottawa, decimal Gatineau, decimal Gap);
@@ -59,11 +74,12 @@ public sealed record TraceDto(IReadOnlyList<StepDto> Ottawa, IReadOnlyList<StepD
 
 public sealed record StepDto(string LineId, string Label, string? Form, string? FormLine, decimal Amount);
 
-// The cash flow of the adult who works on the other side of its residence (task 2.5), apart from the lines: the side of its residence
-// (ottawa or gatineau), the steps of its withholdings and of the settlement of its returns, under the line identifiers of the reference
+// The cash flow of an adult who works on the other side of its residence (task 2.5), apart from the lines: the adult, 1 or 2, whose
+// lines its trace prefixes in a couple, the side of its residence (ottawa or gatineau), the steps of its withholdings and of the settlement of its returns, under the line identifiers of the reference
 // cases (withholding.*, settlement.*, instalments.*), its confidence and its sources, the due dates of its instalments (none when no
 // instalment is required), the date its Quebec balance is due (null without one, or for the reverse case), and its notes.
 public sealed record CashFlowDto(
+    int Adult,
     string Side,
     IReadOnlyList<StepDto> Trace,
     LineConfidenceDto Confidence,
@@ -80,8 +96,8 @@ public sealed record AssumptionDto(string Id, string Text);
 public sealed record EditionDto(IReadOnlyList<int> Years, string Fingerprint);
 
 // Checks the filters before the handler runs: a year that the reference data cover, an income in dollars and cents between zero and
-// the maximum of a household, and a workplace, when given, among the codes of ComparisonNames. The rules of the household itself stay
-// in the domain.
+// the maximum of an adult, and a workplace, when given, among the codes of ComparisonNames, then the same for the second adult, when
+// given, whose workplace needs its income. The rules of the household itself stay in the domain.
 internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHouseholdsQuery>
 {
     public CompareHouseholdsValidator(ComparisonReference comparisons)
@@ -94,13 +110,26 @@ internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHous
         RuleFor(query => query.Income)
             .Cascade(CascadeMode.Stop)
             .NotNull()
-            .InclusiveBetween(Money.Zero.Amount, Household.MaximumEmploymentIncome.Amount)
+            .InclusiveBetween(Money.Zero.Amount, Adult.MaximumEmploymentIncome.Amount)
             .Must(income => decimal.Round(income!.Value, 2) == income.Value)
             .WithMessage("'income' must be in dollars and cents, with two decimals at most.");
         RuleFor(query => query.Workplace)
             .Must(workplace => ComparisonNames.WorkplaceOf(workplace) is not null)
             .When(query => query.Workplace is not null)
             .WithMessage($"'workplace' must be the city of the employer: {string.Join(" or ", ComparisonNames.Workplaces)}.");
+        RuleFor(query => query.SecondIncome)
+            .Cascade(CascadeMode.Stop)
+            .InclusiveBetween(Money.Zero.Amount, Adult.MaximumEmploymentIncome.Amount)
+            .Must(income => decimal.Round(income!.Value, 2) == income.Value)
+            .WithMessage("'secondIncome' must be in dollars and cents, with two decimals at most.")
+            .When(query => query.SecondIncome is not null);
+        RuleFor(query => query.SecondWorkplace)
+            .Cascade(CascadeMode.Stop)
+            .Must((query, _) => query.SecondIncome is not null)
+            .WithMessage("'secondWorkplace' needs 'secondIncome': the workplace of the second adult comes with its income.")
+            .Must(workplace => ComparisonNames.WorkplaceOf(workplace) is not null)
+            .WithMessage($"'secondWorkplace' must be the city of the employer of the second adult: {string.Join(" or ", ComparisonNames.Workplaces)}.")
+            .When(query => query.SecondWorkplace is not null);
     }
 }
 
@@ -111,19 +140,25 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
 {
     public Task<ComparisonDto> Handle(CompareHouseholdsQuery query, CancellationToken cancellationToken)
     {
-        var household = new Household(query.Year!.Value, new Money(query.Income!.Value), ComparisonNames.WorkplaceOf(query.Workplace));
+        Adult[] adults =
+        [
+            new(new Money(query.Income!.Value), ComparisonNames.WorkplaceOf(query.Workplace)),
+            .. query.SecondIncome is { } secondIncome ? [new Adult(new Money(secondIncome), ComparisonNames.WorkplaceOf(query.SecondWorkplace))] : Array.Empty<Adult>(),
+        ];
+        var household = new Household(query.Year!.Value, adults);
         var today = ConfidenceDay.Of(clock);
         var result = comparisons.Budget(household.Year).Compare(household, today);
 
         return Task.FromResult(new ComparisonDto(
             household.Year,
             result.GrossIncome.Amount,
-            household.Workplace is { } workplace ? ComparisonNames.NameOf(workplace) : null,
+            [.. household.Adults.Select((adult, index) => new AdultDto(
+                index + 1, adult.EmploymentIncome.Amount, adult.Workplace is { } workplace ? ComparisonNames.NameOf(workplace) : null))],
             [.. result.Lines.Select(ToDto)],
             new SidesDto(result.OttawaRemaining.Amount, result.GatineauRemaining.Amount, result.RemainingGap.Amount),
             new SidesDto(result.OttawaMonthlyRemaining.Amount, result.GatineauMonthlyRemaining.Amount, result.MonthlyRemainingGap.Amount),
             [.. result.Assumptions.Select(ToDto)],
-            result.CashFlow is { } cashFlow ? ToDto(cashFlow) : null,
+            [.. result.CashFlows.Select(ToDto)],
             new EditionDto(result.Edition.Years, result.Edition.Fingerprint),
             today));
     }
@@ -141,6 +176,7 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
 
     private static CashFlowDto ToDto(CashFlow cashFlow) =>
         new(
+            cashFlow.Adult,
             cashFlow.Residence == Province.Quebec ? ComparisonNames.Gatineau : ComparisonNames.Ottawa,
             ToDto(cashFlow.Trace),
             new LineConfidenceDto(ReferenceNames.NameOf(cashFlow.Confidence.Level), cashFlow.Confidence.OldestRecordedOn),
@@ -160,7 +196,8 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
 
 internal static class CompareHouseholdsEndpoint
 {
-    // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026&income=85000&workplace=ottawa.
+    // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026&income=85000&workplace=ottawa, and
+    // for a couple &secondIncome=55000&secondWorkplace=gatineau.
     public static void Map(RouteGroupBuilder group) =>
         group.MapGet("/", async ([AsParameters] CompareHouseholdsQuery query, IMediator mediator, CancellationToken cancellationToken) =>
             TypedResults.Ok(await mediator.Send(query, cancellationToken)));

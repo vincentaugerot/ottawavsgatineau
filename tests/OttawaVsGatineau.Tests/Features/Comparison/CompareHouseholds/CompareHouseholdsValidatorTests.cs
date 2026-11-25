@@ -83,4 +83,59 @@ public sealed class CompareHouseholdsValidatorTests
         result.ShouldHaveValidationErrorFor(query => query.Workplace).WithErrorMessage("'workplace' must be the city of the employer: ottawa or gatineau.");
         result.Errors.Count.ShouldBe(1);
     }
+
+    [Theory]
+    [InlineData(0, null)]
+    [InlineData(55000, null)]
+    [InlineData(55000.25, "ottawa")]
+    [InlineData(1000000, "gatineau")]
+    public void Accepts_a_second_adult_with_its_income_and_its_workplace_when_given(decimal secondIncome, string? secondWorkplace)
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, "ottawa", secondIncome, secondWorkplace)).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Theory]
+    [InlineData(-0.01)]
+    [InlineData(1000000.01)]
+    public void Refuses_a_second_income_below_zero_or_above_one_million_dollars(decimal secondIncome)
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, null, secondIncome));
+
+        result.ShouldHaveValidationErrorFor(query => query.SecondIncome);
+        result.Errors.Count.ShouldBe(1);
+    }
+
+    [Fact]
+    public void Refuses_a_second_income_with_more_than_two_decimals()
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, null, 55000.005m))
+            .ShouldHaveValidationErrorFor(query => query.SecondIncome)
+            .WithErrorMessage("'secondIncome' must be in dollars and cents, with two decimals at most.");
+    }
+
+    // The fields of the second adult are linked: its workplace without its income is refused, and the error names the workplace.
+    [Theory]
+    [InlineData("gatineau")]
+    [InlineData("remote")]
+    public void Refuses_a_second_workplace_without_a_second_income_and_names_it(string secondWorkplace)
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, null, null, secondWorkplace));
+
+        result.ShouldHaveValidationErrorFor(query => query.SecondWorkplace)
+            .WithErrorMessage("'secondWorkplace' needs 'secondIncome': the workplace of the second adult comes with its income.");
+        result.Errors.Count.ShouldBe(1);
+    }
+
+    [Theory]
+    [InlineData("remote")]
+    [InlineData("Ottawa")]
+    [InlineData("")]
+    public void Refuses_a_second_workplace_other_than_the_city_of_the_employer(string secondWorkplace)
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, null, 55000m, secondWorkplace));
+
+        result.ShouldHaveValidationErrorFor(query => query.SecondWorkplace)
+            .WithErrorMessage("'secondWorkplace' must be the city of the employer of the second adult: ottawa or gatineau.");
+        result.Errors.Count.ShouldBe(1);
+    }
 }

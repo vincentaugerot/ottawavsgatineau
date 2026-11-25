@@ -16,7 +16,8 @@ public sealed class HouseholdTests
         household.ShouldBe(new Household(2026, new Money(85000m)));
         household.ShouldNotBe(new Household(2027, new Money(85000m)));
         household.ShouldNotBe(new Household(2026, new Money(85000.01m)));
-        household.Workplace.ShouldBeNull();
+        household.Adults.ShouldBe([new Adult(new Money(85000m))]);
+        household.IsCouple.ShouldBeFalse();
     }
 
     [Theory]
@@ -26,7 +27,7 @@ public sealed class HouseholdTests
     {
         var household = new Household(2026, new Money(85000m), workplace);
 
-        household.Workplace.ShouldBe(workplace);
+        household.Adults.ShouldHaveSingleItem().Workplace.ShouldBe(workplace);
         household.ShouldBe(new Household(2026, new Money(85000m), workplace));
         household.ShouldNotBe(new Household(2026, new Money(85000m)));
     }
@@ -68,5 +69,32 @@ public sealed class HouseholdTests
     public void Refuses_a_year_outside_the_years_of_the_reference_data(int year)
     {
         Should.Throw<DomainException>(() => new Household(year, new Money(85000m)));
+    }
+
+    [Fact]
+    public void A_couple_holds_its_two_adults_in_order_and_the_income_of_both()
+    {
+        var first = new Adult(new Money(85000m), Workplace.Ottawa);
+        var second = new Adult(new Money(55000m), Workplace.Gatineau);
+
+        var household = new Household(2026, [first, second]);
+
+        household.Adults.ShouldBe([first, second]);
+        household.IsCouple.ShouldBeTrue();
+        household.EmploymentIncome.ShouldBe(new Money(140000m));
+        household.ShouldBe(new Household(2026, [first, second]));
+        household.ShouldNotBe(new Household(2026, [second, first]));
+        household.GetHashCode().ShouldBe(new Household(2026, [first, second]).GetHashCode());
+    }
+
+    [Fact]
+    public void Refuses_no_adult_more_than_two_or_a_missing_one()
+    {
+        var adult = new Adult(new Money(85000m));
+
+        Should.Throw<DomainException>(() => new Household(2026, [])).Message.ShouldContain("one or two adults, not 0");
+        Should.Throw<DomainException>(() => new Household(2026, [adult, adult, adult])).Message.ShouldContain("one or two adults, not 3");
+        Should.Throw<DomainException>(() => new Household(2026, [adult, null!])).Message.ShouldContain("missing");
+        Should.Throw<DomainException>(() => new Household(2026, (IEnumerable<Adult>)null!)).Message.ShouldContain("needs its adults");
     }
 }

@@ -130,7 +130,8 @@ public sealed class ComparisonReferenceTests
 
         var result = budget.Compare(new Household(2026, cashFlow.EmploymentIncome, workplace), SourcesSamples.Today);
 
-        var section = result.CashFlow.ShouldNotBeNull();
+        var section = result.CashFlows.ShouldHaveSingleItem();
+        section.Adult.ShouldBe(1);
         cashFlow.ShouldMatch(section.Trace);
         section.Residence.ShouldBe(workplace == Workplace.Ottawa ? Province.Quebec : Province.Ontario);
         section.Confidence.ShouldBe(new LineConfidence(
@@ -147,7 +148,7 @@ public sealed class ComparisonReferenceTests
     [InlineData(250000)]
     public void Has_no_cash_flow_without_a_workplace_as_in_phase_1(int income)
     {
-        Reference.Budget(2026).Compare(new Household(2026, new Money(income)), SourcesSamples.Today).CashFlow.ShouldBeNull();
+        Reference.Budget(2026).Compare(new Household(2026, new Money(income)), SourcesSamples.Today).CashFlows.ShouldBeEmpty();
     }
 
     [Fact]

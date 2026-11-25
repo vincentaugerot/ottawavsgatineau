@@ -93,20 +93,46 @@ public sealed class ComparisonResultTests
         var household = new Household(2026, new Money(85000m), Workplace.Ottawa);
         var cashFlow = new CashFlow(Province.Quebec, Trace(230m), Confidence(), [], null, [Assumption.FirstYear]);
 
-        var result = new ComparisonResult(household, [Line()], [], Edition, cashFlow);
+        var result = new ComparisonResult(household, [Line()], [], Edition, [cashFlow]);
 
-        result.CashFlow.ShouldBe(cashFlow);
+        result.CashFlows.ShouldBe([cashFlow]);
         result.GatineauRemaining.ShouldBe(new ComparisonResult(household, [Line()], [], Edition).GatineauRemaining);
         result.ShouldNotBe(new ComparisonResult(household, [Line()], [], Edition));
-        new ComparisonResult(household, [Line()], [], Edition).CashFlow.ShouldBeNull();
+        new ComparisonResult(household, [Line()], [], Edition).CashFlows.ShouldBeEmpty();
     }
 
     [Fact]
-    public void Refuses_a_cash_flow_for_a_household_without_a_workplace()
+    public void Holds_the_cash_flow_of_each_adult_of_a_couple_by_adult()
+    {
+        var household = new Household(2026, [new Adult(new Money(85000m), Workplace.Ottawa), new Adult(new Money(55000m), Workplace.Gatineau)]);
+        var first = new CashFlow(Province.Quebec, Trace(230m), Confidence(), [], null, [], 1);
+        var second = new CashFlow(Province.Ontario, Trace(120m), Confidence(), [], null, [], 2);
+
+        var result = new ComparisonResult(household, [Line()], [], Edition, [second, first]);
+
+        result.CashFlows.ShouldBe([first, second]);
+        result.ShouldBe(new ComparisonResult(household, [Line()], [], Edition, [first, second]));
+        result.GrossIncome.ShouldBe(new Money(140000m));
+    }
+
+    [Fact]
+    public void Refuses_a_cash_flow_for_an_adult_without_a_workplace()
     {
         var cashFlow = new CashFlow(Province.Quebec, Trace(230m), Confidence(), [], null, []);
 
-        Should.Throw<DomainException>(() => new ComparisonResult(Household(), [Line()], [Assumption.EmployerOnEachSide], Edition, cashFlow))
-            .Message.ShouldContain("without a workplace has no cash flow");
+        Should.Throw<DomainException>(() => new ComparisonResult(Household(), [Line()], [Assumption.EmployerOnEachSide], Edition, [cashFlow]))
+            .Message.ShouldContain("gives no workplace");
+    }
+
+    [Fact]
+    public void Refuses_a_cash_flow_of_an_adult_the_household_does_not_have_or_two_of_the_same_adult()
+    {
+        var household = new Household(2026, new Money(85000m), Workplace.Ottawa);
+        var first = new CashFlow(Province.Quebec, Trace(230m), Confidence(), [], null, [], 1);
+
+        Should.Throw<DomainException>(() => new ComparisonResult(household, [Line()], [], Edition, [new CashFlow(Province.Quebec, Trace(230m), Confidence(), [], null, [], 2)]))
+            .Message.ShouldContain("belongs to no adult");
+        Should.Throw<DomainException>(() => new ComparisonResult(household, [Line()], [], Edition, [first, first])).Message.ShouldContain("two cash flows");
+        Should.Throw<DomainException>(() => new ComparisonResult(household, [Line()], [], Edition, [null!])).Message.ShouldContain("missing");
     }
 }
