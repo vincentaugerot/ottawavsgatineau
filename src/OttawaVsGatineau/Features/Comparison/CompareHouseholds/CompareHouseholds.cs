@@ -39,7 +39,7 @@ public sealed record CompareHouseholdsQuery(
 
 // Values only. The gross income of the household, that of its adults, and each adult with its income and its workplace (null without
 // one), each child with its age and its childcare (none without children), each line on both sides with its gap (Gatineau less
-// Ottawa), what is left per year and per month on each side, the assumptions the comparison makes about the household, the cash flow of each adult who works on the other side of one of its residences (none
+// Ottawa), what is left per year and per month on each side (the gross income less the lines paid plus the lines received), the assumptions the comparison makes about the household, the cash flow of each adult who works on the other side of one of its residences (none
 // without a workplace), the edition of the reference data, and the day the confidence levels were computed on.
 public sealed record ComparisonDto(
     int Year,
@@ -69,11 +69,13 @@ public sealed record ChildcareDto(int DaysPerWeek, bool Subsidized, decimal? Dai
 // An amount on each side and the gap between them, Gatineau less Ottawa.
 public sealed record SidesDto(decimal Ottawa, decimal Gatineau, decimal Gap);
 
-// A line of the comparison: what the household pays for it in a year on each side, the gap, its confidence (official, estimate or
+// A line of the comparison: whether the household pays it or receives it (paid or received, task 2.15), what it pays or receives for it
+// in a year on each side, the gap (Gatineau less Ottawa of the amounts shown, whatever the direction), its confidence (official, estimate or
 // to-confirm, and the oldest day one of its values was recorded), its sources, and the trace of its calculation on each side.
 public sealed record LineItemDto(
     string Id,
     string Label,
+    string Direction,
     decimal Ottawa,
     decimal Gatineau,
     decimal Gap,
@@ -199,6 +201,7 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
         new(
             line.Id,
             line.Label,
+            ComparisonNames.NameOf(line.Direction),
             line.Ottawa.Amount,
             line.Gatineau.Amount,
             line.Gap.Amount,

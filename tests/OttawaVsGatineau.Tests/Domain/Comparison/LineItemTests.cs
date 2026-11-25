@@ -16,6 +16,7 @@ public sealed class LineItemTests
 
         line.Id.ShouldBe("taxes-and-contributions");
         line.Label.ShouldBe("Impôts et cotisations");
+        line.Direction.ShouldBe(LineDirection.Paid);
         line.Ottawa.ShouldBe(new Money(20000m));
         line.Gatineau.ShouldBe(new Money(25000m));
         line.Confidence.ShouldBe(Confidence());
@@ -23,6 +24,28 @@ public sealed class LineItemTests
         line.GatineauTrace.ShouldBe(Trace(25000m));
         line.ShouldBe(Line(20000m, 25000m));
         line.ShouldNotBe(Line(20000m, 25000.01m));
+        line.ShouldNotBe(Line(20000m, 25000m, direction: LineDirection.Received));
+    }
+
+    [Fact]
+    public void Takes_a_line_paid_off_what_is_left_and_adds_a_line_received_to_it_with_the_same_gap()
+    {
+        var paid = Line(20000m, 25000m);
+        var received = Line(3000m, 2000m, LineItem.Benefits, LineDirection.Received);
+
+        (paid.OttawaEffect, paid.GatineauEffect).ShouldBe((new Money(-20000m), new Money(-25000m)));
+        (received.OttawaEffect, received.GatineauEffect).ShouldBe((new Money(3000m), new Money(2000m)));
+        received.Gap.ShouldBe(new Money(-1000m));
+    }
+
+    [Fact]
+    public void Refuses_a_direction_that_it_does_not_define_and_a_line_received_of_a_negative_amount()
+    {
+        Should.Throw<DomainException>(() => Line(direction: (LineDirection)0)).Message.ShouldContain("neither paid nor received");
+        Should.Throw<DomainException>(() => Line(direction: (LineDirection)3)).Message.ShouldContain("neither paid nor received");
+        Should.Throw<DomainException>(() => Line(-1m, 0m, LineItem.Benefits, LineDirection.Received)).Message.ShouldContain("never negative");
+        Should.Throw<DomainException>(() => Line(0m, -1m, LineItem.Benefits, LineDirection.Received)).Message.ShouldContain("never negative");
+        Line(-1m, 0m).Ottawa.ShouldBe(new Money(-1m));
     }
 
     [Theory]
@@ -44,7 +67,7 @@ public sealed class LineItemTests
             ],
             SourcesSamples.Today);
 
-        var line = new LineItem("taxes-and-contributions", "Impôts et cotisations", new Money(1m), new Money(2m), confidence, Trace(1m), Trace(2m));
+        var line = new LineItem("taxes-and-contributions", "Impôts et cotisations", LineDirection.Paid, new Money(1m), new Money(2m), confidence, Trace(1m), Trace(2m));
 
         line.Sources.Select(source => source.Id).ShouldBe(["cra-t4127", "rq-tp-1"]);
     }
@@ -66,16 +89,16 @@ public sealed class LineItemTests
     public void Refuses_a_line_without_its_label(string? label)
     {
         Should.Throw<DomainException>(() =>
-            new LineItem("taxes-and-contributions", label!, new Money(1m), new Money(2m), Confidence(), Trace(1m), Trace(2m)));
+            new LineItem("taxes-and-contributions", label!, LineDirection.Paid, new Money(1m), new Money(2m), Confidence(), Trace(1m), Trace(2m)));
     }
 
     [Fact]
     public void Refuses_a_line_without_an_amount_its_confidence_or_a_trace()
     {
-        Should.Throw<DomainException>(() => new LineItem("a", "A", null!, new Money(2m), Confidence(), Trace(1m), Trace(2m)));
-        Should.Throw<DomainException>(() => new LineItem("a", "A", new Money(1m), null!, Confidence(), Trace(1m), Trace(2m)));
-        Should.Throw<DomainException>(() => new LineItem("a", "A", new Money(1m), new Money(2m), null!, Trace(1m), Trace(2m)));
-        Should.Throw<DomainException>(() => new LineItem("a", "A", new Money(1m), new Money(2m), Confidence(), null!, Trace(2m)));
-        Should.Throw<DomainException>(() => new LineItem("a", "A", new Money(1m), new Money(2m), Confidence(), Trace(1m), null!));
+        Should.Throw<DomainException>(() => new LineItem("a", "A", LineDirection.Paid, null!, new Money(2m), Confidence(), Trace(1m), Trace(2m)));
+        Should.Throw<DomainException>(() => new LineItem("a", "A", LineDirection.Paid, new Money(1m), null!, Confidence(), Trace(1m), Trace(2m)));
+        Should.Throw<DomainException>(() => new LineItem("a", "A", LineDirection.Paid, new Money(1m), new Money(2m), null!, Trace(1m), Trace(2m)));
+        Should.Throw<DomainException>(() => new LineItem("a", "A", LineDirection.Paid, new Money(1m), new Money(2m), Confidence(), null!, Trace(2m)));
+        Should.Throw<DomainException>(() => new LineItem("a", "A", LineDirection.Paid, new Money(1m), new Money(2m), Confidence(), Trace(1m), null!));
     }
 }

@@ -1,8 +1,10 @@
 using OttawaVsGatineau.Domain;
+using OttawaVsGatineau.Domain.Benefits;
 using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Tests.Domain.Benefits;
 using OttawaVsGatineau.Tests.Domain.Childcare;
 using OttawaVsGatineau.Tests.Domain.Sources;
 using static OttawaVsGatineau.Tests.Domain.Comparison.ComparisonSamples;
@@ -44,6 +46,24 @@ public sealed class HouseholdBudgetTests
 
     private static readonly CitedValue GatineauChildcareValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "rq-annexe-c", recordedOn: SourcesSamples.Today.AddDays(-16)));
 
+    // What the benefits read (task 2.15): those of every household of each side, those of the children and those of a rent.
+    private static readonly CitedValue OttawaBenefitsValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-acebe-montants-versements", recordedOn: SourcesSamples.Today.AddDays(-17)));
+
+    private static readonly CitedValue OttawaChildrenBenefitsValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "ontario-prestation-ontarienne-enfants", recordedOn: SourcesSamples.Today.AddDays(-18)));
+
+    private static readonly CitedValue OttawaRentBenefitsValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-cioceif-feuille-seules-2026", recordedOn: SourcesSamples.Today.AddDays(-19)));
+
+    private static readonly CitedValue GatineauBenefitsValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "rq-annexe-d", recordedOn: SourcesSamples.Today.AddDays(-20)));
+
+    private static readonly CitedValue GatineauChildrenBenefitsValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-ace-combien-recevoir", recordedOn: SourcesSamples.Today.AddDays(-21)));
+
+    // The assumptions of the benefits of a household without children nor rent, which every comparison of these tests makes.
+    private static readonly string[] BenefitsAssumptions =
+    [
+        "benefits.payment-period", "benefits.ontario-energy-property-rent", "benefits.solidarity-housing", "benefits.gatineau-no-workers-benefit",
+        "benefits.groceries-2027-supplement",
+    ];
+
     [Fact]
     public void Compares_the_taxes_and_contributions_of_the_household_on_both_sides()
     {
@@ -54,9 +74,11 @@ public sealed class HouseholdBudgetTests
 
         var ottawa = budget.OttawaTaxesAndContributions(income);
         var gatineau = budget.GatineauTaxesAndContributions(income);
-        var line = result.Lines.ShouldHaveSingleItem();
+        result.Lines.Select(line => line.Id).ShouldBe([LineItem.TaxesAndContributions, LineItem.Benefits]);
+        var line = TaxesOf(result);
         line.Id.ShouldBe(LineItem.TaxesAndContributions);
         line.Label.ShouldBe("Impôts et cotisations");
+        line.Direction.ShouldBe(LineDirection.Paid);
         line.Ottawa.ShouldBe(ottawa.Total);
         line.Gatineau.ShouldBe(gatineau.Total);
         line.OttawaTrace.ShouldBe(ottawa.Trace);
@@ -119,10 +141,10 @@ public sealed class HouseholdBudgetTests
         var commuter = budget.Compare(new Household(2026, income, Workplace.Ottawa), SourcesSamples.Today);
         var reverse = budget.Compare(new Household(2026, income, Workplace.Gatineau), SourcesSamples.Today);
 
-        commuter.Lines.Single().Gatineau.ShouldBe(budget.GatineauCommuterTaxesAndContributions(income).Total);
-        commuter.GatineauRemaining.ShouldBe(income - budget.GatineauCommuterTaxesAndContributions(income).Total);
-        reverse.Lines.Single().Ottawa.ShouldBe(budget.OttawaCommuterTaxesAndContributions(income).Total);
-        reverse.OttawaRemaining.ShouldBe(income - budget.OttawaCommuterTaxesAndContributions(income).Total);
+        commuter.Lines.Single(IsTaxes).Gatineau.ShouldBe(budget.GatineauCommuterTaxesAndContributions(income).Total);
+        commuter.GatineauRemaining.ShouldBe(income - budget.GatineauCommuterTaxesAndContributions(income).Total + BenefitsOf(commuter).Gatineau);
+        reverse.Lines.Single(IsTaxes).Ottawa.ShouldBe(budget.OttawaCommuterTaxesAndContributions(income).Total);
+        reverse.OttawaRemaining.ShouldBe(income - budget.OttawaCommuterTaxesAndContributions(income).Total + BenefitsOf(reverse).Ottawa);
     }
 
     [Fact]
@@ -130,7 +152,8 @@ public sealed class HouseholdBudgetTests
     {
         var result = Budget().Compare(Household(85000m), SourcesSamples.Today);
 
-        result.Assumptions.ShouldBe([Assumption.EmployerOnEachSide]);
+        result.Assumptions.ShouldBe([Assumption.EmployerOnEachSide, .. result.Assumptions.Skip(1)]);
+        result.Assumptions.Skip(1).Select(assumption => assumption.Id).ShouldBe(BenefitsAssumptions);
     }
 
     [Fact]
@@ -141,7 +164,7 @@ public sealed class HouseholdBudgetTests
 
         var result = budget.Compare(new Household(2026, income, Workplace.Ottawa), SourcesSamples.Today);
 
-        var line = result.Lines.ShouldHaveSingleItem();
+        var line = TaxesOf(result);
         var ottawa = budget.OttawaTaxesAndContributions(income);
         var gatineau = budget.GatineauCommuterTaxesAndContributions(income);
         line.Ottawa.ShouldBe(ottawa.Total);
@@ -149,7 +172,7 @@ public sealed class HouseholdBudgetTests
         line.Gatineau.ShouldBe(gatineau.Total);
         line.GatineauTrace.ShouldBe(gatineau.Trace);
         line.Confidence.ShouldBe(new LineConfidence([OntarioValue, QuebecCommuterValue], SourcesSamples.Today));
-        result.Assumptions.ShouldBeEmpty();
+        result.Assumptions.Select(assumption => assumption.Id).ShouldBe(BenefitsAssumptions);
     }
 
     [Fact]
@@ -160,7 +183,7 @@ public sealed class HouseholdBudgetTests
 
         var result = budget.Compare(new Household(2026, income, Workplace.Gatineau), SourcesSamples.Today);
 
-        var line = result.Lines.ShouldHaveSingleItem();
+        var line = TaxesOf(result);
         var ottawa = budget.OttawaCommuterTaxesAndContributions(income);
         var gatineau = budget.GatineauTaxesAndContributions(income);
         line.Ottawa.ShouldBe(ottawa.Total);
@@ -169,7 +192,7 @@ public sealed class HouseholdBudgetTests
         line.GatineauTrace.ShouldBe(gatineau.Trace);
         line.Confidence.ShouldBe(new LineConfidence([OntarioCommuterValue, QuebecValue], SourcesSamples.Today));
         line.Confidence.OldestRecordedOn.ShouldBe(SourcesSamples.Today.AddDays(-60));
-        result.Assumptions.ShouldBeEmpty();
+        result.Assumptions.Select(assumption => assumption.Id).ShouldBe(BenefitsAssumptions);
     }
 
     [Fact]
@@ -211,7 +234,7 @@ public sealed class HouseholdBudgetTests
     [Fact]
     public void Gives_the_line_the_confidence_of_every_value_it_uses_on_either_side_on_the_given_day()
     {
-        var line = Budget().Compare(Household(), SourcesSamples.Today).Lines.Single();
+        var line = Budget().Compare(Household(), SourcesSamples.Today).Lines.Single(IsTaxes);
 
         line.Confidence.ShouldBe(new LineConfidence([OntarioValue, QuebecValue], SourcesSamples.Today));
         line.Confidence.Level.ShouldBe(ConfidenceLevel.Official);
@@ -224,7 +247,7 @@ public sealed class HouseholdBudgetTests
     {
         var captured = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(status: VerificationStatus.Captured, sourceId: "rq-tp-1"));
 
-        var line = Budget(quebecValues: [QuebecValue, captured]).Compare(Household(), SourcesSamples.Today).Lines.Single();
+        var line = Budget(quebecValues: [QuebecValue, captured]).Compare(Household(), SourcesSamples.Today).Lines.Single(IsTaxes);
 
         line.Confidence.Level.ShouldBe(ConfidenceLevel.ToConfirm);
     }
@@ -235,8 +258,8 @@ public sealed class HouseholdBudgetTests
         var price = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(validUntil: SourcesSamples.Today));
         var budget = Budget(ontarioValues: [price]);
 
-        budget.Compare(Household(), SourcesSamples.Today).Lines.Single().Confidence.Level.ShouldBe(ConfidenceLevel.Official);
-        budget.Compare(Household(), SourcesSamples.Today.AddDays(1)).Lines.Single().Confidence.Level.ShouldBe(ConfidenceLevel.ToConfirm);
+        budget.Compare(Household(), SourcesSamples.Today).Lines.Single(IsTaxes).Confidence.Level.ShouldBe(ConfidenceLevel.Official);
+        budget.Compare(Household(), SourcesSamples.Today.AddDays(1)).Lines.Single(IsTaxes).Confidence.Level.ShouldBe(ConfidenceLevel.ToConfirm);
     }
 
     [Fact]
@@ -293,6 +316,8 @@ public sealed class HouseholdBudgetTests
             Couple(), new[] { OntarioCoupleValue }, new[] { QuebecCoupleValue },
             Dependants(), new[] { OntarioSingleParentValue }, new[] { QuebecSingleParentValue }, new[] { OntarioChildrenValue },
             ChildcareSamples.Parameters(), new[] { FederalChildcareValue }, new[] { OttawaChildcareValue }, new[] { GatineauChildcareValue },
+            BenefitsSamples.Parameters(), new[] { OttawaBenefitsValue }, new[] { OttawaChildrenBenefitsValue }, new[] { OttawaRentBenefitsValue },
+            new[] { GatineauBenefitsValue }, new[] { GatineauChildrenBenefitsValue },
             Edition,
         ];
         string?[] messages =
@@ -300,7 +325,8 @@ public sealed class HouseholdBudgetTests
             null, null, null, null, null, null, null, "commuter", null, "reverse case", null, "cash flow of the commuter", null,
             "cash flow of the reverse case", null, "couple", null, null, "dependants", "parent without spouse in Ottawa",
             "parent without spouse in Gatineau", "children in Ottawa", "parameters of the childcare", "federal deduction for child care expenses",
-            "childcare in Ottawa", "childcare in Gatineau", "edition",
+            "childcare in Ottawa", "childcare in Gatineau", "parameters of the benefits", "benefits in Ottawa", "benefits of the children in Ottawa",
+            "benefits of a rent in Ottawa", "benefits in Gatineau", "benefits of the children in Gatineau", "edition",
         ];
 
         Construct(valid).Year.ShouldBe(2026);
@@ -314,14 +340,15 @@ public sealed class HouseholdBudgetTests
         }
     }
 
-    // The constructor of the budget on its 27 parameters, in their order.
+    // The constructor of the budget on its 33 parameters, in their order.
     private static HouseholdBudget Construct(object?[] a) => new(
         (FederalPayrollParameters)a[0]!, (FederalIncomeTaxParameters)a[1]!, (OntarioIncomeTaxParameters)a[2]!, (CitedValue[])a[3]!,
         (QuebecPayrollParameters)a[4]!, (QuebecIncomeTaxParameters)a[5]!, (CitedValue[])a[6]!, (QuebecCommuterPayrollParameters)a[7]!,
         (CitedValue[])a[8]!, (OntarioCommuterPayrollParameters)a[9]!, (CitedValue[])a[10]!, (QuebecCommuterCashFlowParameters)a[11]!,
         (CitedValue[])a[12]!, (OntarioCommuterCashFlowParameters)a[13]!, (CitedValue[])a[14]!, (CoupleParameters)a[15]!, (CitedValue[])a[16]!,
         (CitedValue[])a[17]!, (DependantParameters)a[18]!, (CitedValue[])a[19]!, (CitedValue[])a[20]!, (CitedValue[])a[21]!,
-        (ChildcareParameters)a[22]!, (CitedValue[])a[23]!, (CitedValue[])a[24]!, (CitedValue[])a[25]!, (ReferenceEdition)a[26]!);
+        (ChildcareParameters)a[22]!, (CitedValue[])a[23]!, (CitedValue[])a[24]!, (CitedValue[])a[25]!, (BenefitsParameters)a[26]!,
+        (CitedValue[])a[27]!, (CitedValue[])a[28]!, (CitedValue[])a[29]!, (CitedValue[])a[30]!, (CitedValue[])a[31]!, (ReferenceEdition)a[32]!);
 
     [Fact]
     public void Refuses_a_cash_flow_without_cited_values()
@@ -336,7 +363,7 @@ public sealed class HouseholdBudgetTests
         var budget = Budget();
         var household = CoupleOf(100000m, null, 0m, null);
 
-        var line = budget.Compare(household, SourcesSamples.Today).Lines.ShouldHaveSingleItem();
+        var line = budget.Compare(household, SourcesSamples.Today).Lines.Single(IsTaxes);
 
         var ottawa = line.OttawaTrace;
         ottawa.Steps[0].LineId.ShouldStartWith("adult-1.");
@@ -350,7 +377,7 @@ public sealed class HouseholdBudgetTests
     [Fact]
     public void The_adult_of_the_highest_net_income_claims_the_amounts_for_a_spouse()
     {
-        var line = Budget().Compare(CoupleOf(0m, null, 100000m, null), SourcesSamples.Today).Lines.Single();
+        var line = Budget().Compare(CoupleOf(0m, null, 100000m, null), SourcesSamples.Today).Lines.Single(IsTaxes);
 
         // Adult 1 earns nothing: adult 2 claims the whole federal amount (15 000 $) and the Ontario maximum (11 000 $).
         line.OttawaTrace.Step("adult-1.federal.spouse-amount").Amount.ShouldBe(Money.Zero);
@@ -365,7 +392,7 @@ public sealed class HouseholdBudgetTests
     [Fact]
     public void Reduces_the_low_income_tax_credit_of_each_adult_of_Ottawa_on_the_family_income()
     {
-        var line = Budget().Compare(CoupleOf(40000m, null, 40000m, null), SourcesSamples.Today).Lines.Single();
+        var line = Budget().Compare(CoupleOf(40000m, null, 40000m, null), SourcesSamples.Today).Lines.Single(IsTaxes);
 
         var family = line.OttawaTrace.Step("adult-1.federal.net-income").Amount + line.OttawaTrace.Step("adult-2.federal.net-income").Amount;
         line.OttawaTrace.Step("adult-1.ontario.lift.family-adjusted-net-income").Amount.ShouldBe(family);
@@ -377,7 +404,7 @@ public sealed class HouseholdBudgetTests
     [Fact]
     public void Transfers_the_unused_Quebec_credits_of_one_spouse_to_the_other()
     {
-        var line = Budget().Compare(CoupleOf(100000m, null, 0m, null), SourcesSamples.Today).Lines.Single();
+        var line = Budget().Compare(CoupleOf(100000m, null, 0m, null), SourcesSamples.Today).Lines.Single(IsTaxes);
 
         var unused = line.GatineauTrace.Step("adult-2.quebec.tax-before-transfer").Amount;
         unused.ShouldBeLessThan(Money.Zero);
@@ -393,7 +420,7 @@ public sealed class HouseholdBudgetTests
     [Fact]
     public void The_confidence_of_a_couple_reads_the_values_of_each_situation_and_of_the_couple()
     {
-        var line = Budget().Compare(CoupleOf(100000m, Workplace.Ottawa, 50000m, null), SourcesSamples.Today).Lines.Single();
+        var line = Budget().Compare(CoupleOf(100000m, Workplace.Ottawa, 50000m, null), SourcesSamples.Today).Lines.Single(IsTaxes);
 
         line.Confidence.ShouldBe(new LineConfidence(
             [OntarioValue, OntarioCoupleValue, QuebecCommuterValue, QuebecValue, QuebecCoupleValue], SourcesSamples.Today));
@@ -410,8 +437,8 @@ public sealed class HouseholdBudgetTests
         result.CashFlows[0].Trace.Steps.ShouldAllBe(step => step.LineId.StartsWith("adult-1.", StringComparison.Ordinal));
         result.CashFlows[1].Trace.Steps.ShouldAllBe(step => step.LineId.StartsWith("adult-2.", StringComparison.Ordinal));
         result.CashFlows[0].Confidence.ShouldBe(new LineConfidence([QuebecCommuterCashFlowValue], SourcesSamples.Today));
-        result.Lines.Single().GatineauTrace.Step("adult-1.cpp.base").ShouldNotBeNull();
-        result.Lines.Single().OttawaTrace.Step("adult-2.qpp.base").ShouldNotBeNull();
+        TaxesOf(result).GatineauTrace.Step("adult-1.cpp.base").ShouldNotBeNull();
+        TaxesOf(result).OttawaTrace.Step("adult-2.qpp.base").ShouldNotBeNull();
         budget.Compare(CoupleOf(100000m, Workplace.Gatineau, 50000m, null), SourcesSamples.Today).CashFlows
             .ShouldHaveSingleItem().Residence.ShouldBe(Province.Ontario);
         budget.Compare(CoupleOf(100000m, null, 50000m, null), SourcesSamples.Today).CashFlows.ShouldBeEmpty();
@@ -423,11 +450,11 @@ public sealed class HouseholdBudgetTests
         var budget = Budget();
 
         budget.Compare(CoupleOf(100000m, null, 0m, null), SourcesSamples.Today).Assumptions.Select(assumption => assumption.Id)
-            .ShouldBe(["adult-1.workplace.employer-on-each-side", "couple.spouse-amount-and-transfer"]);
+            .ShouldBe(["adult-1.workplace.employer-on-each-side", "couple.spouse-amount-and-transfer", .. BenefitsAssumptions]);
         budget.Compare(CoupleOf(100000m, Workplace.Ottawa, 50000m, null), SourcesSamples.Today).Assumptions.Select(assumption => assumption.Id)
-            .ShouldBe(["adult-2.workplace.employer-on-each-side", "couple.spouse-amount-and-transfer"]);
+            .ShouldBe(["adult-2.workplace.employer-on-each-side", "couple.spouse-amount-and-transfer", .. BenefitsAssumptions]);
         budget.Compare(CoupleOf(100000m, Workplace.Ottawa, 50000m, Workplace.Ottawa), SourcesSamples.Today).Assumptions.Select(assumption => assumption.Id)
-            .ShouldBe(["couple.spouse-amount-and-transfer"]);
+            .ShouldBe(["couple.spouse-amount-and-transfer", .. BenefitsAssumptions]);
     }
 
     [Fact]
@@ -443,6 +470,90 @@ public sealed class HouseholdBudgetTests
         Should.Throw<DomainException>(() => Build(ontarioCoupleValues: [])).Message.ShouldContain("couple in Ottawa");
         Should.Throw<DomainException>(() => Build(quebecCoupleValues: [])).Message.ShouldContain("couple in Gatineau");
     }
+
+    [Fact]
+    public void Every_household_receives_its_benefits_on_the_net_income_of_its_returns_on_each_side()
+    {
+        var result = Budget().Compare(Household(30000m), SourcesSamples.Today);
+
+        var taxes = TaxesOf(result);
+        var line = BenefitsOf(result);
+        line.Label.ShouldBe("Allocations et crédits remboursables");
+        line.Direction.ShouldBe(LineDirection.Received);
+        var ottawa = BenefitsSamples.Parameters().InOttawa(
+            [(taxes.OttawaTrace.Step("federal.net-income").Amount, Dollars(30000m))], [], null);
+        var gatineau = BenefitsSamples.Parameters().InGatineau(
+            [(taxes.GatineauTrace.Step("federal.net-income").Amount, taxes.GatineauTrace.Step("quebec.net-income").Amount, Dollars(30000m))], []);
+        line.Ottawa.ShouldBe(ottawa.Total);
+        line.OttawaTrace.ShouldBe(ottawa.Trace);
+        line.Gatineau.ShouldBe(gatineau.Total);
+        line.GatineauTrace.ShouldBe(gatineau.Trace);
+        line.Confidence.ShouldBe(new LineConfidence([OttawaBenefitsValue, GatineauBenefitsValue], SourcesSamples.Today));
+        result.OttawaRemaining.ShouldBe(Dollars(30000m) - taxes.Ottawa + line.Ottawa);
+        result.GatineauRemaining.ShouldBe(Dollars(30000m) - taxes.Gatineau + line.Gatineau);
+    }
+
+    [Fact]
+    public void A_household_with_a_rent_has_the_Ontario_energy_and_property_tax_credit_and_no_assumption_about_it()
+    {
+        var household = new Household(2026, [new Adult(Dollars(30000m))], [], Dollars(18000m));
+
+        var result = Budget().Compare(household, SourcesSamples.Today);
+
+        var line = BenefitsOf(result);
+        line.OttawaTrace.Step("benefits.ontario-energy-property.occupancy-cost").Amount.ShouldBe(Dollars(3600m));
+        line.GatineauTrace.FindStep("benefits.ontario-energy-property.credit").ShouldBeNull();
+        line.Confidence.ShouldBe(new LineConfidence([OttawaBenefitsValue, OttawaRentBenefitsValue, GatineauBenefitsValue], SourcesSamples.Today));
+        result.Assumptions.Select(assumption => assumption.Id).ShouldNotContain("benefits.ontario-energy-property-rent");
+        line.Ottawa.ShouldBe(BenefitsOf(Budget().Compare(Household(30000m), SourcesSamples.Today)).Ottawa
+            + line.OttawaTrace.Step("benefits.ontario-energy-property.credit").Amount);
+    }
+
+    [Fact]
+    public void The_children_add_their_benefits_their_values_and_their_assumptions()
+    {
+        var household = new Household(2026, [new Adult(Dollars(30000m))], [new Child(3, null), new Child(10, null)]);
+
+        var result = Budget().Compare(household, SourcesSamples.Today);
+
+        var line = BenefitsOf(result);
+        line.OttawaTrace.Step("benefits.canada-child.base-amount").Amount.ShouldBe(Dollars(13000m));
+        line.OttawaTrace.Step("benefits.ontario-child.base-amount").Amount.ShouldBe(Dollars(3400m));
+        line.GatineauTrace.Step("benefits.school-supplies").Amount.ShouldBe(Dollars(120m));
+        line.Confidence.ShouldBe(new LineConfidence(
+            [OttawaBenefitsValue, OttawaChildrenBenefitsValue, GatineauBenefitsValue, GatineauChildrenBenefitsValue], SourcesSamples.Today));
+        result.Assumptions.Select(assumption => assumption.Id).TakeLast(2).ShouldBe(["benefits.child-ages", "benefits.family-allowance"]);
+        result.Assumptions.Single(assumption => assumption.Id == "benefits.child-ages").Text.ShouldContain("au 30 septembre 2026");
+    }
+
+    [Fact]
+    public void A_couple_receives_its_benefits_on_the_net_incomes_of_both_adults()
+    {
+        var result = Budget().Compare(CoupleOf(30000m, null, 10000m, null), SourcesSamples.Today);
+
+        var taxes = TaxesOf(result);
+        var line = BenefitsOf(result);
+        var family = taxes.OttawaTrace.Step("adult-1.federal.net-income").Amount + taxes.OttawaTrace.Step("adult-2.federal.net-income").Amount;
+        line.OttawaTrace.Step("benefits.adjusted-family-net-income").Amount.ShouldBe(family);
+        line.OttawaTrace.Step("benefits.groceries.base-amount").Amount.ShouldBe(Dollars(800m));
+        line.OttawaTrace.Step("benefits.workers.working-income").Amount.ShouldBe(Dollars(40000m));
+        line.GatineauTrace.Step("benefits.quebec-family-income").Amount.ShouldBe(
+            taxes.GatineauTrace.Step("adult-1.quebec.net-income").Amount + taxes.GatineauTrace.Step("adult-2.quebec.net-income").Amount);
+        line.GatineauTrace.Step("benefits.solidarity.qst-component").FormLine.ShouldBe("partie B, ligne 40");
+    }
+
+    [Fact]
+    public void Refuses_benefits_of_another_year_and_benefits_without_cited_values()
+    {
+        Should.Throw<DomainException>(() => Build(benefits: BenefitsSamples.Parameters(2027))).Message.ShouldContain("not all of the year 2026");
+        Should.Throw<DomainException>(() => Build(ottawaBenefitsValues: [])).Message.ShouldContain("benefits in Ottawa");
+    }
+
+    private static bool IsTaxes(LineItem line) => line.Id == LineItem.TaxesAndContributions;
+
+    private static LineItem TaxesOf(ComparisonResult result) => result.Lines.Single(IsTaxes);
+
+    private static LineItem BenefitsOf(ComparisonResult result) => result.Lines.Single(line => line.Id == LineItem.Benefits);
 
     private static Household CoupleOf(decimal first, Workplace? firstWorkplace, decimal second, Workplace? secondWorkplace) =>
         new(2026, [new Adult(Dollars(first), firstWorkplace), new Adult(Dollars(second), secondWorkplace)]);
@@ -466,6 +577,8 @@ public sealed class HouseholdBudgetTests
         CoupleParameters? couple = null,
         CitedValue[]? ontarioCoupleValues = null,
         CitedValue[]? quebecCoupleValues = null,
+        BenefitsParameters? benefits = null,
+        CitedValue[]? ottawaBenefitsValues = null,
         ReferenceEdition? edition = null) =>
         new(
             FederalPayroll(),
@@ -494,5 +607,11 @@ public sealed class HouseholdBudgetTests
             [FederalChildcareValue],
             [OttawaChildcareValue],
             [GatineauChildcareValue],
+            benefits ?? BenefitsSamples.Parameters(),
+            ottawaBenefitsValues ?? [OttawaBenefitsValue],
+            [OttawaChildrenBenefitsValue],
+            [OttawaRentBenefitsValue],
+            [GatineauBenefitsValue],
+            [GatineauChildrenBenefitsValue],
             edition ?? Edition);
 }

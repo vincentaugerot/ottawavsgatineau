@@ -30,7 +30,7 @@ internal sealed partial record ReferenceCase(
     public static readonly string[] CashFlowPrefixes = ["withholding.", "settlement.", "instalments."];
 
     // The prefix of the benefits of the household (benefits.*, task 2.12), without the prefix of an adult in a couple, which task 2.15
-    // computes: the taxes and contributions never read them.
+    // computes on the line "Allocations et crédits remboursables": the taxes and contributions never read them.
     public const string BenefitsPrefix = "benefits.";
 
     public static ReferenceCase Read(string id, params string[] prefixes)
@@ -105,6 +105,14 @@ internal sealed partial record ReferenceCase(
         ];
     }
 
+    // The annual rent of the household of the case, in its written assumption (task 2.10), which the Ontario energy and property tax
+    // credit reads; null when the case gives none.
+    public static Money? AnnualRentOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return json.RootElement.GetProperty("household").TryGetProperty("annualRent", out var rent) ? new Money(rent.GetDecimal()) : null;
+    }
+
     // The same case without its lines whose identifier starts with one of the prefixes.
     public ReferenceCase Except(params string[] prefixes) =>
         this with { Lines = [.. Lines.Where(line => !prefixes.Any(prefix => line.Id.StartsWith(prefix, StringComparison.Ordinal)))] };
@@ -149,7 +157,7 @@ internal sealed partial record ReferenceCase(
         public bool ReadsTheCashFlow =>
             Add.Concat(Subtract).Any(line => CashFlowPrefixes.Any(prefix => line.StartsWith(prefix, StringComparison.Ordinal)));
 
-        // Whether the comparison reads a benefit of the household, which task 2.15 computes.
+        // Whether the comparison reads a benefit of the household, which task 2.15 computes: BenefitsCasesTests compares those readings.
         public bool ReadsTheBenefits =>
             Add.Concat(Subtract).Any(line => line.StartsWith(BenefitsPrefix, StringComparison.Ordinal));
 

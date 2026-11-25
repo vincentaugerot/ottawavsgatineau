@@ -1,4 +1,5 @@
 using FluentValidation.TestHelper;
+using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
@@ -12,7 +13,7 @@ public sealed class CompareHouseholdsValidatorTests
 {
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
 
-    private readonly CompareHouseholdsValidator _validator = new(ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), Catalog.Edition));
+    private readonly CompareHouseholdsValidator _validator = new(ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), Catalog.Edition));
 
     [Theory]
     [InlineData(0)]

@@ -129,4 +129,26 @@ public sealed class HouseholdTests
         Should.Throw<DomainException>(() => new Household(2026, [adult], [null!])).Message.ShouldContain("missing");
         Should.Throw<DomainException>(() => new Household(2026, [adult], null!)).Message.ShouldContain("even none");
     }
+
+    [Fact]
+    public void Holds_its_annual_rent_when_it_is_known_and_equals_only_a_household_with_the_same()
+    {
+        var adult = new Adult(new Money(30000m));
+
+        var household = new Household(2026, [adult], [], new Money(18000m));
+
+        household.AnnualRent.ShouldBe(new Money(18000m));
+        new Household(2026, [adult]).AnnualRent.ShouldBeNull();
+        household.ShouldBe(new Household(2026, [adult], [], new Money(18000m)));
+        household.GetHashCode().ShouldBe(new Household(2026, [adult], [], new Money(18000m)).GetHashCode());
+        household.ShouldNotBe(new Household(2026, [adult]));
+        household.ShouldNotBe(new Household(2026, [adult], [], new Money(18000.01m)));
+        new Household(2026, [adult], [], Money.Zero).AnnualRent.ShouldBe(Money.Zero);
+    }
+
+    [Fact]
+    public void Refuses_a_negative_annual_rent()
+    {
+        Should.Throw<DomainException>(() => new Household(2026, [new Adult(new Money(30000m))], [], new Money(-0.01m))).Message.ShouldContain("rent");
+    }
 }

@@ -33,6 +33,18 @@ public sealed class ComparisonResultTests
     }
 
     [Fact]
+    public void What_is_left_on_each_side_adds_every_line_received_and_the_gap_of_a_line_keeps_its_sign()
+    {
+        var benefits = Line(3052.27m, 1960m, LineItem.Benefits, LineDirection.Received);
+        var result = new ComparisonResult(Household(30000m), [Line(3763.12m, 4343.50m), benefits], [], Edition);
+
+        result.OttawaRemaining.ShouldBe(new Money(30000m - 3763.12m + 3052.27m));
+        result.GatineauRemaining.ShouldBe(new Money(30000m - 4343.50m + 1960m));
+        result.RemainingGap.ShouldBe(result.GatineauRemaining - result.OttawaRemaining);
+        benefits.Gap.ShouldBe(new Money(1960m - 3052.27m));
+    }
+
+    [Fact]
     public void What_is_left_per_month_is_the_year_divided_by_twelve_rounded_to_the_cent_its_half_up()
     {
         // 12,06 $ a year is 1,005 $ a month, rounded up to 1,01 $; 12,18 $ is 1,015 $, rounded up to 1,02 $.

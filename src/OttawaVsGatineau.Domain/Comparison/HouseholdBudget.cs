@@ -1,3 +1,4 @@
+using OttawaVsGatineau.Domain.Benefits;
 using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
@@ -17,13 +18,17 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // and each adult who works on the other side has its own cash flow. The children of a household (task 2.14) add to the returns of its
 // adults the federal deduction for child care expenses of the adult of the lowest net income, the amounts for an eligible dependant of a
 // parent without spouse and the Ontario tax reduction for the dependent children of the adult of the highest net income, and, when a
-// child is in care, a line "Garde des enfants": the fees of each side less its refundable credit for childcare expenses. Pure: it reads no clock, the day of the confidence comes as a
-// parameter (HS010).
+// child is in care, a line "Garde des enfants": the fees of each side less its refundable credit for childcare expenses. Every household
+// has a line "Allocations et crédits remboursables" (task 2.15), the first line it receives instead of paying: the benefits of each side,
+// computed once its income taxes give the net income of each adult, after the deduction for child care expenses. Pure: it reads no
+// clock, the day of the confidence comes as a parameter (HS010).
 public sealed class HouseholdBudget
 {
     public const string TaxesAndContributionsLabel = "Impôts et cotisations";
 
     public const string ChildcareLabel = "Garde des enfants";
+
+    public const string BenefitsLabel = "Allocations et crédits remboursables";
 
     // The pays of the year of the cash flow, those of the reference cases (data/reference-cases/README.md, commuter).
     public const int PayPeriods = 10;
@@ -80,6 +85,18 @@ public sealed class HouseholdBudget
 
     private readonly CitedValue[] _gatineauChildcareValues;
 
+    private readonly BenefitsParameters _benefits;
+
+    private readonly CitedValue[] _ottawaBenefitsValues;
+
+    private readonly CitedValue[] _ottawaChildrenBenefitsValues;
+
+    private readonly CitedValue[] _ottawaRentBenefitsValues;
+
+    private readonly CitedValue[] _gatineauBenefitsValues;
+
+    private readonly CitedValue[] _gatineauChildrenBenefitsValues;
+
     // The parameters of one year, and the cited values that the taxes and contributions read in Ottawa (ontarioValues) and in Gatineau
     // (quebecValues) for an employer of the same side, and for an employer of the other side, in Gatineau for the commuter
     // (quebecCommuterValues) and in Ottawa for the reverse case (ontarioCommuterValues), then what the cash flow of the commuter and of the
@@ -88,7 +105,10 @@ public sealed class HouseholdBudget
     // spouse adds in Ottawa (ontarioSingleParentValues) and in Gatineau (quebecSingleParentValues) and that the children add in Ottawa
     // (ontarioChildrenValues), then the childcare, with the cited values that its federal deduction adds to the income taxes
     // (federalChildcareValues) and that the line "Garde des enfants" reads in Ottawa (ottawaChildcareValues) and in Gatineau
-    // (gatineauChildcareValues), from the same reference data as the edition.
+    // (gatineauChildcareValues), then the benefits, with the cited values that their line reads in Ottawa for every household
+    // (ottawaBenefitsValues), for a household with children (ottawaChildrenBenefitsValues) and with a rent (ottawaRentBenefitsValues), and
+    // in Gatineau for every household (gatineauBenefitsValues) and for a household with children (gatineauChildrenBenefitsValues), from
+    // the same reference data as the edition.
     public HouseholdBudget(
         FederalPayrollParameters federalPayroll,
         FederalIncomeTaxParameters federalIncomeTax,
@@ -116,6 +136,12 @@ public sealed class HouseholdBudget
         IEnumerable<CitedValue> federalChildcareValues,
         IEnumerable<CitedValue> ottawaChildcareValues,
         IEnumerable<CitedValue> gatineauChildcareValues,
+        BenefitsParameters benefits,
+        IEnumerable<CitedValue> ottawaBenefitsValues,
+        IEnumerable<CitedValue> ottawaChildrenBenefitsValues,
+        IEnumerable<CitedValue> ottawaRentBenefitsValues,
+        IEnumerable<CitedValue> gatineauBenefitsValues,
+        IEnumerable<CitedValue> gatineauChildrenBenefitsValues,
         ReferenceEdition edition)
     {
         _federalPayroll = federalPayroll ?? throw new DomainException("A household budget needs the federal payroll parameters.");
@@ -134,11 +160,12 @@ public sealed class HouseholdBudget
         _couple = couple ?? throw new DomainException("A household budget needs the parameters of a couple.");
         _dependants = dependants ?? throw new DomainException("A household budget needs the parameters of the dependants.");
         _childcare = childcare ?? throw new DomainException("A household budget needs the parameters of the childcare.");
+        _benefits = benefits ?? throw new DomainException("A household budget needs the parameters of the benefits.");
         Edition = edition ?? throw new DomainException("A household budget needs the edition of its reference data.");
 
         Year = federalPayroll.Year;
         if (new[] { federalIncomeTax.Year, ontarioIncomeTax.Year, quebecPayroll.Year, quebecIncomeTax.Year, quebecCommuterPayroll.Year, ontarioCommuterPayroll.Year,
-                quebecCommuterCashFlow.Year, ontarioCommuterCashFlow.Year, couple.Year, dependants.Year, childcare.Year }
+                quebecCommuterCashFlow.Year, ontarioCommuterCashFlow.Year, couple.Year, dependants.Year, childcare.Year, benefits.Year }
             .Any(year => year != Year))
             throw new DomainException($"The parameters of a household budget are not all of the year {Year}.");
         if (!edition.Years.Contains(Year))
@@ -158,6 +185,11 @@ public sealed class HouseholdBudget
         _federalChildcareValues = Values(federalChildcareValues, "for the federal deduction for child care expenses");
         _ottawaChildcareValues = Values(ottawaChildcareValues, "for the childcare in Ottawa");
         _gatineauChildcareValues = Values(gatineauChildcareValues, "for the childcare in Gatineau");
+        _ottawaBenefitsValues = Values(ottawaBenefitsValues, "for the benefits in Ottawa");
+        _ottawaChildrenBenefitsValues = Values(ottawaChildrenBenefitsValues, "for the benefits of the children in Ottawa");
+        _ottawaRentBenefitsValues = Values(ottawaRentBenefitsValues, "for the benefits of a rent in Ottawa");
+        _gatineauBenefitsValues = Values(gatineauBenefitsValues, "for the benefits in Gatineau");
+        _gatineauChildrenBenefitsValues = Values(gatineauChildrenBenefitsValues, "for the benefits of the children in Gatineau");
     }
 
     public int Year { get; }
@@ -205,6 +237,11 @@ public sealed class HouseholdBudget
         var gatineauQuebec = _quebecIncomeTax.TaxOn(adult.EmploymentIncome, gatineauContributions.Quebec);
         var gatineau = gatineauContributions.Build(
             _federalIncomeTax.TaxOnQuebecResident(adult.EmploymentIncome, gatineauContributions.Federal, gatineauFederal), gatineauQuebec);
+        var benefits = BenefitsLine(
+            household,
+            _benefits.InOttawa([(ottawa.NetIncome, adult.EmploymentIncome)], ChildAges(household), household.AnnualRent),
+            _benefits.InGatineau([(gatineau.FederalNetIncome, gatineau.QuebecNetIncome, adult.EmploymentIncome)], ChildAges(household)),
+            today);
 
         CitedValue[] ottawaValues =
         [
@@ -221,6 +258,7 @@ public sealed class HouseholdBudget
         var taxesAndContributions = new LineItem(
             LineItem.TaxesAndContributions,
             TaxesAndContributionsLabel,
+            LineDirection.Paid,
             ottawa.Total,
             gatineau.Total,
             new LineConfidence([.. ottawaValues.Concat(gatineauValues).Distinct()], today),
@@ -235,6 +273,7 @@ public sealed class HouseholdBudget
                 ottawaFees is { } fees ? _childcare.OttawaCost(fees, ottawa.NetIncome + ottawaDeduction!, ottawaDeduction!) : null,
                 gatineauFees is not null ? _childcare.GatineauCost(household.Childcare, gatineauQuebec.NetIncome) : null,
                 today),
+            benefits,
         ];
         CashFlow? cashFlow = adult.Workplace switch
         {
@@ -247,6 +286,7 @@ public sealed class HouseholdBudget
             .. adult.Workplace is null ? [Assumption.EmployerOnEachSide] : Array.Empty<Assumption>(),
             .. household.HasChildren ? [Assumption.SingleParentClaims] : Array.Empty<Assumption>(),
             .. ChildcareAssumptions(household),
+            .. BenefitsAssumptions(household),
         ];
         return new ComparisonResult(household, lines, assumptions, Edition, cashFlow is null ? [] : [cashFlow]);
     }
@@ -263,6 +303,7 @@ public sealed class HouseholdBudget
         var taxesAndContributions = new LineItem(
             LineItem.TaxesAndContributions,
             TaxesAndContributionsLabel,
+            LineDirection.Paid,
             ottawa.Couple.Total,
             gatineau.Couple.Total,
             new LineConfidence([.. ottawa.Values.Concat(gatineau.Values).Distinct()], today),
@@ -285,8 +326,20 @@ public sealed class HouseholdBudget
             Assumption.CoupleClaims,
             .. household.HasChildren ? [Assumption.CoupleChildrenClaims] : Array.Empty<Assumption>(),
             .. ChildcareAssumptions(household),
+            .. BenefitsAssumptions(household),
         ];
-        LineItem[] lines = [taxesAndContributions, .. ChildcareLines(household, ottawa.Childcare, gatineau.Childcare, today)];
+        var benefits = BenefitsLine(
+            household,
+            _benefits.InOttawa(
+                [(ottawa.First.NetIncome, first.EmploymentIncome), (ottawa.Second.NetIncome, second.EmploymentIncome)], ChildAges(household), household.AnnualRent),
+            _benefits.InGatineau(
+                [
+                    (gatineau.First.FederalNetIncome, gatineau.First.QuebecNetIncome, first.EmploymentIncome),
+                    (gatineau.Second.FederalNetIncome, gatineau.Second.QuebecNetIncome, second.EmploymentIncome),
+                ],
+                ChildAges(household)),
+            today);
+        LineItem[] lines = [taxesAndContributions, .. ChildcareLines(household, ottawa.Childcare, gatineau.Childcare, today), benefits];
         return new ComparisonResult(household, lines, assumptions, Edition, cashFlows.OfType<CashFlow>());
     }
 
@@ -301,6 +354,7 @@ public sealed class HouseholdBudget
             new LineItem(
                 LineItem.Childcare,
                 ChildcareLabel,
+                LineDirection.Paid,
                 ottawa!.Total,
                 gatineau!.Total,
                 new LineConfidence([.. _ottawaChildcareValues.Concat(_gatineauChildcareValues).Distinct()], today),
@@ -320,6 +374,47 @@ public sealed class HouseholdBudget
                 Assumption.OttawaCappedFee(_childcare.OntarioFee.DailyMaximum),
                 .. household.Childcare.Any(need => !need.Subsidized) ? [Assumption.GatineauDailyRate] : Array.Empty<Assumption>(),
             ];
+
+    // The line "Allocations et crédits remboursables" of a household, received: its benefits on each side, and their confidence on the
+    // cited values that each side reads for its situation, those of the children with children, those of the rent with a rent.
+    private LineItem BenefitsLine(Household household, OttawaBenefits ottawa, GatineauBenefits gatineau, DateOnly today)
+    {
+        CitedValue[] values =
+        [
+            .. _ottawaBenefitsValues,
+            .. household.HasChildren ? _ottawaChildrenBenefitsValues : [],
+            .. ottawa.OntarioEnergyProperty is null ? [] : _ottawaRentBenefitsValues,
+            .. _gatineauBenefitsValues,
+            .. household.HasChildren ? _gatineauChildrenBenefitsValues : [],
+        ];
+        return new LineItem(
+            LineItem.Benefits,
+            BenefitsLabel,
+            LineDirection.Received,
+            ottawa.Total,
+            gatineau.Total,
+            new LineConfidence([.. values.Distinct()], today),
+            ottawa.Trace,
+            gatineau.Trace);
+    }
+
+    // What the comparison assumes of the benefits of a household: their payment period, the Ontario credit that the rent needs when the
+    // household gives none, the housing component of the solidarity tax credit, the Canada workers benefit of Gatineau, the supplement
+    // of 2027 of the groceries and essentials benefit, and, with children, their ages and the family allowance of Quebec.
+    private IEnumerable<Assumption> BenefitsAssumptions(Household household) =>
+    [
+        Assumption.BenefitsPaymentPeriod(Year),
+        .. household.AnnualRent is null ? [Assumption.OntarioEnergyPropertyWithoutRent] : Array.Empty<Assumption>(),
+        Assumption.SolidarityHousing(Year),
+        Assumption.NoQuebecWorkersBenefit(Year),
+        Assumption.GroceriesSupplementNotAdopted,
+        .. household.HasChildren
+            ? [Assumption.ChildAges(Year, _benefits.SchoolSupplies.AgeMonth, _benefits.SchoolSupplies.AgeDay), Assumption.FamilyAllowanceNotYet]
+            : Array.Empty<Assumption>(),
+    ];
+
+    // The ages at December 31 of the children of the household, in their order.
+    private static int[] ChildAges(Household household) => [.. household.Children.Select(child => child.Age)];
 
     // Line 21400 of an adult of that household for those fees: the deduction for child care expenses on its earned income, its
     // employment income; null without fees.
@@ -443,7 +538,7 @@ public sealed class HouseholdBudget
             return (commuter.FederalAmounts, commuter.QuebecAmounts, (federal, quebec) =>
             {
                 var taxes = new QuebecCommuterTaxesAndContributions(commuter, federal, quebec);
-                return new GatineauAdult(taxes.Trace, _quebecCommuterValues, taxes, taxes.Total);
+                return new GatineauAdult(taxes.Trace, _quebecCommuterValues, taxes, taxes.Total, federal.NetIncome, quebec.NetIncome);
             });
         }
 
@@ -451,7 +546,7 @@ public sealed class HouseholdBudget
         return (resident.FederalAmounts, resident.QuebecAmounts, (federal, quebec) =>
         {
             var taxes = new QuebecTaxesAndContributions(resident, federal, quebec);
-            return new GatineauAdult(taxes.Trace, _quebecValues, null, taxes.Total);
+            return new GatineauAdult(taxes.Trace, _quebecValues, null, taxes.Total, federal.NetIncome, quebec.NetIncome);
         });
     }
 
@@ -587,6 +682,8 @@ public sealed class HouseholdBudget
     // Its total and its net income (line 23600) too.
     private sealed record OttawaAdult(ComputationTrace Trace, CitedValue[] Values, OntarioCommuterTaxesAndContributions? Reverse, Money Total, Money NetIncome);
 
-    // An adult of a couple in Gatineau: the same, and those of the commuter when it works in Ottawa.
-    private sealed record GatineauAdult(ComputationTrace Trace, CitedValue[] Values, QuebecCommuterTaxesAndContributions? Commuter, Money Total);
+    // An adult of a couple in Gatineau: the same, and those of the commuter when it works in Ottawa, with its federal net income (line
+    // 23600 of the T1) and its Quebec net income (line 275 of the TP-1), which the benefits read.
+    private sealed record GatineauAdult(
+        ComputationTrace Trace, CitedValue[] Values, QuebecCommuterTaxesAndContributions? Commuter, Money Total, Money FederalNetIncome, Money QuebecNetIncome);
 }

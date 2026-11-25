@@ -1,5 +1,6 @@
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Sources;
+using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Taxation;
 
@@ -11,7 +12,8 @@ namespace OttawaVsGatineau.Features.Comparison;
 // each side and the settlement files of the commuter and of the reverse case (TaxationReference.TaxesAndContributionsYears), and the
 // three withholding files of their cash flow (TaxationReference.CommuterCashFlowYears, task 2.5), whose federal and Ontario income tax
 // files also give the parameters of a couple (TaxationReference.CoupleYears, task 2.8) and the amounts for the children
-// (TaxationReference.DependantYears, task 2.14), and the three childcare files (ChildcareReference.Years, task 2.14).
+// (TaxationReference.DependantYears, task 2.14), the three childcare files (ChildcareReference.Years, task 2.14) and the three benefits
+// files (BenefitsReference.Years, task 2.15).
 public sealed class ComparisonReference
 {
     private readonly IReadOnlyDictionary<int, HouseholdBudget> _budgets;
@@ -26,17 +28,19 @@ public sealed class ComparisonReference
         _budgets.GetValueOrDefault(year)
         ?? throw new KeyNotFoundException($"No comparison covers the year {year}: the reference data do not have every file of its lines.");
 
-    public static ComparisonReference From(TaxationReference taxation, ChildcareReference childcare, ReferenceEdition edition)
+    public static ComparisonReference From(TaxationReference taxation, ChildcareReference childcare, BenefitsReference benefits, ReferenceEdition edition)
     {
         ArgumentNullException.ThrowIfNull(taxation);
         ArgumentNullException.ThrowIfNull(childcare);
+        ArgumentNullException.ThrowIfNull(benefits);
         ArgumentNullException.ThrowIfNull(edition);
 
         var years = taxation.TaxesAndContributionsYears
             .Intersect(taxation.CommuterCashFlowYears)
             .Intersect(taxation.CoupleYears)
             .Intersect(taxation.DependantYears)
-            .Intersect(childcare.Years);
+            .Intersect(childcare.Years)
+            .Intersect(benefits.Years);
         return new ComparisonReference(years.ToDictionary(
             year => year,
             year => new HouseholdBudget(
@@ -66,6 +70,12 @@ public sealed class ComparisonReference
                 childcare.FederalValues(year),
                 childcare.OttawaValues(year),
                 childcare.GatineauValues(year),
+                benefits.Parameters(year),
+                benefits.OttawaValues(year),
+                benefits.OttawaChildrenValues(year),
+                benefits.OttawaRentValues(year),
+                benefits.GatineauValues(year),
+                benefits.GatineauChildrenValues(year),
                 edition)));
     }
 }

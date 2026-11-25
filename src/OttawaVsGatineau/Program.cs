@@ -1,3 +1,4 @@
+using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Sources;
@@ -23,6 +24,7 @@ builder.Services.AddPipelineBehaviors();
 builder.Services.AddSourcesModule();
 builder.Services.AddTaxationModule();
 builder.Services.AddChildcareModule();
+builder.Services.AddBenefitsModule();
 builder.Services.AddComparisonModule();
 
 var app = builder.Build();
@@ -32,6 +34,7 @@ app.UseExceptionHandler();
 app.MapSourcesModule();
 app.MapTaxationModule();
 app.MapChildcareModule();
+app.MapBenefitsModule();
 app.MapComparisonModule();
 
 app.Run();

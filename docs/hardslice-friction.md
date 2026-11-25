@@ -391,3 +391,35 @@ Template for an entry:
 - Workaround tried: none: kept as a `sealed class`, as D6 and its complements say.
 - Verdict: documentation suggestion, the third time: a form for a stateless service built once from the values it composes, such as one value object of parameters per side, before 2.15 adds the benefits to the same constructor.
 - Status: open.
+
+## 2026-11-25: hardslice-value-object, twenty-three value objects of `Benefits` generated without the `using` of `Taxation`, then rewritten
+
+- Task: roadmap 2.15, the benefits of each side: for each benefit, the parameters of a year and the result with its trace, then what a household receives on each side and the parameters of a year, twenty-three value objects, all generated with `--fields`, the largest set of a module since `Taxation`.
+- What happened: as in 2.8 and 2.14, every generated file that names `Money`, `Rate` or `ComputationTrace` started at its `namespace`, without `using OttawaVsGatineau.Domain.Taxation;`, in the domain and in its tests. The generated tests, on one sample value per field, could not check any rule of a benefit (a phase-in, a reduction by family income, the four reductions of the Canada child benefit): they were rewritten on shared samples of round values (`BenefitsSamples`), so that each figure can be checked by hand, with the rules of each type. Two result types (`SolidarityCreditAmount`, `WorkPremiumAmount`) needed one more field (`Couple:bool`, for the form line of their trace) after they were generated: no template changes the fields of an existing value object, so both were deleted and generated again, before any edit.
+- Workaround tried: the `using` added by hand to each file, the tests rewritten, the two types generated again.
+- Verdict: template defect, the third module that hits it: `--fields` knows the namespace of each type it accepts and can write its `using`. Improvement suggestion: an option to add a field to an existing value object, with its parameter, its property and its tests.
+- Status: open.
+
+## 2026-11-25: hardslice-value-object refuses a list field: the four reductions of the Canada child benefit as four named fields, the sixth time
+
+- Task: roadmap 2.15, the Canada child benefit, whose reduction depends on the number of children: one reduction for one, two, three, then four children or more, a list of four elements in `$.canadaChildBenefit.reductions` of `data/2026/federal/benefits.json`.
+- What happened: `--fields` takes no list (entries of 2.H, 2.4, 2.5, 2.8 and 2.14). Rather than rewrite the generated record by hand around a list, as `CreditRateSchedule` in 2.14, the list became four named fields (`OneChild`, `TwoChildren`, `ThreeChildren`, `FourOrMoreChildren`, each a `CanadaChildBenefitReduction`) that `--fields` accepts, with `ReductionFor(int children)`; the translation of the contract (`BenefitsReference`) refuses a list of another length with its file and JSON path. It works because the list has a fixed length; it would not for the tiers of a credit.
+- Workaround tried: the fixed list flattened into four fields, its length checked by the translation.
+- Verdict: missing template option, the sixth time it is asked: a list type in `--fields` (`Reductions:CanadaChildBenefitReduction[]`), with the copy, the sequence equality and its tests.
+- Status: open.
+
+## 2026-11-25: add-aggregate, the domain service `HouseholdBudget` grows to thirty-three parameters
+
+- Task: roadmap 2.15, the line of the benefits in the comparison of an adult and of a couple, with and without children.
+- What happened: the entries of 2.H, 2.8 and 2.14 foresaw it. The constructor of `HouseholdBudget` takes six more parameters (the parameters of the benefits of a year, and the cited values that the benefits read in Ottawa, for children and for a rent there, in Gatineau, and for children there): thirty-three, which `ComparisonReference` passes in order and the test of the missing parameters nulls one by one. The benefits read what the two paths of `Compare` already computed (the net income of each adult after the deduction for child care expenses, the Quebec net income, the work income), so the private record of an adult of Gatineau gained two fields. The parameters of a year of the benefits are one value object (`BenefitsParameters`, ten parts), which keeps the constructor from taking ten more.
+- Workaround tried: none: kept as a `sealed class`, as D6 and its complements say.
+- Verdict: documentation suggestion, the fourth time: a form for a stateless service built once from the values it composes. `BenefitsParameters` shows the shape one value object of parameters per module would give: `HouseholdBudget` would take one per module and side instead of thirty-three loose values.
+- Status: open.
+
+## 2026-11-25: add-module, a module that the roadmap saw depending on two others depends on none at start
+
+- Task: roadmap 2.15, module `Benefits`, which its task saw depending on `Taxation` (for the net income) and on `Childcare`, read from the provider at start.
+- What happened: nothing blocked. The benefits need the net income of each adult after the deduction for child care expenses, which only the composition of a household computes. So `Benefits` translates its three files from the catalog of `Sources` alone (`AddSingletonBuiltAtStart`), its domain takes the incomes as parameters (`BenefitsParameters.InOttawa`, `InGatineau`), and `HouseholdBudget`, in `Comparison`, passes them the results of `Taxation` and `Childcare`. The only link to `Taxation` is in the domain (`Money`, `Rate`, `ComputationTrace`, D6). HS012 kept the dependency where it belongs, but neither `add-module` nor `add-aggregate` says that a calculation that needs the results of two modules takes them as parameters and lets the composing service chain them, rather than reading the other contracts at start.
+- Workaround tried: none needed.
+- Verdict: rule working as intended; documentation suggestion: a word in `add-module` on a module whose calculation needs the results of others.
+- Status: open.

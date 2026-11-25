@@ -1,6 +1,7 @@
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Sources;
@@ -14,7 +15,8 @@ namespace OttawaVsGatineau.Tests.Features.Comparison;
 // of 2026 built from the real data of data/2026/ as the web project embeds them: every line of each adult, under its prefix, and the
 // totals of the couple, exact to the cent on the side of the case; the cash flow of each adult who works on the other side of its
 // residence, exact to the cent too; and the oracle readings of each case, within one dollar, with the explanations of task 2.7 for the
-// gaps above it. The expected amounts are read from the cases, never written here.
+// gaps above it, but those of the benefits, which BenefitsCasesTests compares with the line of the benefits. The expected amounts are read
+// from the cases, never written here.
 public sealed class CoupleCasesTests
 {
     private const string PayrollCalculator = "cra-cdrp";
@@ -27,7 +29,7 @@ public sealed class CoupleCasesTests
 
     private static readonly TaxationReference Taxation = TaxationReference.From(Catalog);
 
-    private static readonly HouseholdBudget Budget = ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), Catalog.Edition).Budget(2026);
+    private static readonly HouseholdBudget Budget = ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), Catalog.Edition).Budget(2026);
 
     private static readonly string[] Adults = ["adult-1.", "adult-2."];
 
@@ -97,7 +99,7 @@ public sealed class CoupleCasesTests
     [Fact]
     public void Gives_the_line_of_a_couple_the_confidence_of_the_values_of_the_situation_of_each_adult_and_of_the_couple()
     {
-        var line = Compare("ottawa-commuter-couple-85000-55000").Lines.Single();
+        var line = TaxesOf(Compare("ottawa-commuter-couple-85000-55000"));
 
         line.Confidence.ShouldBe(new LineConfidence(
             [
@@ -115,9 +117,9 @@ public sealed class CoupleCasesTests
     {
         var single = Budget.Compare(new Household(2026, ReferenceCase.AdultsOf(caseId)[0].EmploymentIncome, Workplace.Ottawa), SourcesSamples.Today);
 
-        single.Lines.Single().OttawaTrace.FindStep(FederalIncomeTax.SpouseAmountLine).ShouldBeNull();
-        single.Lines.Single().GatineauTrace.FindStep(QuebecIncomeTax.SpouseTransferLine).ShouldBeNull();
-        single.Assumptions.ShouldBeEmpty();
+        TaxesOf(single).OttawaTrace.FindStep(FederalIncomeTax.SpouseAmountLine).ShouldBeNull();
+        TaxesOf(single).GatineauTrace.FindStep(QuebecIncomeTax.SpouseTransferLine).ShouldBeNull();
+        single.Assumptions.ShouldNotContain(assumption => !assumption.Id.StartsWith(ReferenceCase.BenefitsPrefix, StringComparison.Ordinal));
     }
 
     // The explanations of task 2.7 for the gaps above one dollar (data/reference-cases/2026/*-couple-*.json, oracles).
@@ -129,7 +131,7 @@ public sealed class CoupleCasesTests
             // The payroll calculator withholds on the basic personal amount alone, as for the adult alone of the same income: the
             // reading is within one dollar of the same line of the adult alone, whose employer is on its side.
             line.Source.ShouldBe(PayrollCalculator, where);
-            var alone = Budget.Compare(new Household(2026, ReferenceCase.AdultsOf(caseId)[0].EmploymentIncome), SourcesSamples.Today).Lines.Single();
+            var alone = TaxesOf(Budget.Compare(new Household(2026, ReferenceCase.AdultsOf(caseId)[0].EmploymentIncome), SourcesSamples.Today));
             var asTheOracleComputesIt = line.On(WithoutPrefix).In(IsOttawa(caseId) ? alone.OttawaTrace : alone.GatineauTrace);
             Math.Abs(line.Amount - asTheOracleComputesIt.Amount).ShouldBeLessThanOrEqualTo(1m, where);
         }
@@ -160,7 +162,7 @@ public sealed class CoupleCasesTests
             line.Source.ShouldBe(IsOttawa(caseId) ? TaxTipsCalculator : DisposableIncomeCalculator, where);
             var onItsSide = Budget.Compare(
                 new Household(2026, [.. ReferenceCase.AdultsOf(caseId).Select(adult => new Adult(adult.EmploymentIncome, IsOttawa(caseId) ? Workplace.Ottawa : Workplace.Gatineau))]),
-                SourcesSamples.Today).Lines.Single();
+                SourcesSamples.Today).Lines.Single(line => line.Id == LineItem.TaxesAndContributions);
             var asTheOracleComputesIt = IsOttawa(caseId)
                 ? line.On(OntarioEmployeeLine).In(onItsSide.OttawaTrace)
                 : line.On(QuebecEmployeeLine).In(onItsSide.GatineauTrace);
@@ -204,11 +206,14 @@ public sealed class CoupleCasesTests
 
     private static string City(string caseId) => IsOttawa(caseId) ? ComparisonNames.Ottawa : ComparisonNames.Gatineau;
 
+    // The trace of the taxes and contributions on the side of the case.
     private static ComputationTrace SideTrace(string caseId)
     {
-        var line = Compare(caseId).Lines.Single();
+        var line = TaxesOf(Compare(caseId));
         return IsOttawa(caseId) ? line.OttawaTrace : line.GatineauTrace;
     }
+
+    private static LineItem TaxesOf(ComparisonResult result) => result.Lines.Single(line => line.Id == LineItem.TaxesAndContributions);
 
     // The cash flows of the side of the case: those of the adults who live there and work across the river.
     private static IReadOnlyList<CashFlow> CashFlowsOnTheSideOf(string caseId) =>

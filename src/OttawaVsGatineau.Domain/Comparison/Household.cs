@@ -8,7 +8,9 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // employer, Ottawa or Gatineau, or none known yet (task 2.4). One adult lives alone; two adults are a couple, married or common-law
 // partners who live together the whole year, each filing its own return. Each child has its age and, from 0 to 5 years, the childcare it
 // needs for the year (Child); a household of one adult with children is a single-parent family, whose parent lives only with its
-// children. The other fields of the spec (the housing, the cars) come with the lines that need them.
+// children. Its annual rent is optional (task 2.15): the Ontario energy and property tax credit reads it, and the comparison of GET
+// /comparisons gives none until the line of the housing of phase 3 (decision of the maintainer, task 2.10); the reference cases give
+// theirs. The other fields of the spec (the housing, the cars) come with the lines that need them.
 public sealed record Household
 {
     // The most adults of a household: a couple.
@@ -29,8 +31,9 @@ public sealed record Household
     {
     }
 
-    // A household of one adult, or of two adults who are a couple, adult 1 first, and its children, in the order given.
-    public Household(int year, IEnumerable<Adult> adults, IEnumerable<Child> children)
+    // A household of one adult, or of two adults who are a couple, adult 1 first, and its children, in the order given, and its annual
+    // rent, null when it is not known.
+    public Household(int year, IEnumerable<Adult> adults, IEnumerable<Child> children, Money? annualRent = null)
     {
         if (year is < ReferenceEdition.FirstYear or > ReferenceEdition.LastYear)
             throw new DomainException($"The year {year} of a household is not between {ReferenceEdition.FirstYear} and {ReferenceEdition.LastYear}.");
@@ -46,9 +49,13 @@ public sealed record Household
         if (allChildren.Any(child => child is null))
             throw new DomainException("A child of a household is missing.");
 
+        if (annualRent is not null && annualRent < Money.Zero)
+            throw new DomainException($"The annual rent of a household, {annualRent}, is negative.");
+
         Year = year;
         Adults = Array.AsReadOnly(all);
         Children = Array.AsReadOnly(allChildren);
+        AnnualRent = annualRent;
     }
 
     // The tax year of the comparison: a whole year of residence (docs/architecture.md, D6).
@@ -59,6 +66,10 @@ public sealed record Household
 
     // The children of the household, in the order given; none for a household without children.
     public IReadOnlyList<Child> Children { get; }
+
+    // The rent the household pays in a year, the same the year before, which the Ontario energy and property tax credit reads; null when
+    // it is not known.
+    public Money? AnnualRent { get; }
 
     // Whether the household is a couple, two adults.
     public bool IsCouple => Adults.Count == MaximumAdults;
@@ -76,12 +87,14 @@ public sealed record Household
     public Money EmploymentIncome => Adults.Aggregate(Money.Zero, (total, adult) => total + adult.EmploymentIncome);
 
     public bool Equals(Household? other) =>
-        other is not null && Year == other.Year && Adults.SequenceEqual(other.Adults) && Children.SequenceEqual(other.Children);
+        other is not null && Year == other.Year && Adults.SequenceEqual(other.Adults) && Children.SequenceEqual(other.Children)
+        && AnnualRent == other.AnnualRent;
 
     public override int GetHashCode()
     {
         var hash = new HashCode();
         hash.Add(Year);
+        hash.Add(AnnualRent);
         foreach (var adult in Adults)
             hash.Add(adult);
         foreach (var child in Children)

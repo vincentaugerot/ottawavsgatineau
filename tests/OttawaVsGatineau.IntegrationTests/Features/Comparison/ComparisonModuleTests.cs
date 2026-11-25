@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
@@ -17,12 +18,12 @@ using OttawaVsGatineau.Shared.Persistence;
 namespace OttawaVsGatineau.IntegrationTests.Features.Comparison;
 
 // The order of the modules in Program.cs does not matter: each builds its services when the application starts, from the provider
-// (AddSingletonBuiltAtStart). Here, an application built as Program.cs builds it, but with Comparison, Childcare, Taxation then
-// Sources, the reverse of Program.cs, and a connection string that points to no server: it starts and computes a comparison.
+// (AddSingletonBuiltAtStart). Here, an application built as Program.cs builds it, but with Comparison, Benefits, Childcare, Taxation
+// then Sources, the reverse of Program.cs, and a connection string that points to no server: it starts and computes a comparison.
 public sealed class ComparisonModuleTests
 {
     [Fact]
-    public async Task Starts_and_compares_with_the_four_modules_registered_in_the_reverse_order()
+    public async Task Starts_and_compares_with_the_five_modules_registered_in_the_reverse_order()
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = AppFactory.TestEnvironment });
         builder.WebHost.UseTestServer();
@@ -35,11 +36,13 @@ public sealed class ComparisonModuleTests
         builder.Services.AddMediator();
         builder.Services.AddPipelineBehaviors();
         builder.Services.AddComparisonModule();
+        builder.Services.AddBenefitsModule();
         builder.Services.AddChildcareModule();
         builder.Services.AddTaxationModule();
         builder.Services.AddSourcesModule();
         await using var app = builder.Build();
         app.MapComparisonModule();
+        app.MapBenefitsModule();
         app.MapChildcareModule();
         app.MapTaxationModule();
         app.MapSourcesModule();
@@ -49,10 +52,11 @@ public sealed class ComparisonModuleTests
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         var comparison = await response.Content.ReadFromJsonAsync<ComparisonDto>(TestContext.Current.CancellationToken);
-        comparison.ShouldNotBeNull().Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "childcare"]);
+        comparison.ShouldNotBeNull().Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "childcare", "benefits"]);
         comparison.Edition.Fingerprint.ShouldBe(app.Services.GetRequiredService<ReferenceCatalog>().Edition.Fingerprint);
         app.Services.GetRequiredService<TaxationReference>().TaxesAndContributionsYears.ShouldBe([2026]);
         app.Services.GetRequiredService<ChildcareReference>().Years.ShouldBe([2026]);
+        app.Services.GetRequiredService<BenefitsReference>().Years.ShouldBe([2026]);
         await app.StopAsync(TestContext.Current.CancellationToken);
     }
 }

@@ -59,6 +59,45 @@ public sealed partial record Assumption
         "childcare.gatineau-daily-rate",
         "À Gatineau, une place non subventionnée coûte le tarif journalier que le foyer donne, aucune source publique n'en publiant le prix ; elle donne droit au crédit d'impôt remboursable pour frais de garde d'enfants du Québec, et une place subventionnée paie la contribution réduite, qui n'y donne pas droit.");
 
+    // What the line of the benefits assumes (task 2.15), in the order the site shows them.
+
+    // The payment period on the income of the year (D6): the benefits paid from July of the year to June of the next, on a stable income.
+    public static Assumption BenefitsPaymentPeriod(int year) => new(
+        "benefits.payment-period",
+        $"Les allocations et crédits remboursables sont ceux de la période de versement de juillet {year} à juin {year + 1}, calculés sur le revenu de l'année {year}, supposé stable d'une année à l'autre ; l'Allocation canadienne pour les travailleurs et la prime au travail sont celles de l'année {year}. Le foyer produit ses déclarations à temps, et aucun des adultes n'a 65 ans ou plus.");
+
+    // The Ontario energy and property tax credit without a rent (decision of the maintainer, task 2.10).
+    public static readonly Assumption OntarioEnergyPropertyWithoutRent = new(
+        "benefits.ontario-energy-property-rent",
+        "Le crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers, une part de la Prestation Trillium de l'Ontario, dépend du loyer : il n'est pas compté tant que le poste du logement ne donne pas le loyer du foyer. Un locataire d'Ottawa y a droit selon son revenu et son loyer.");
+
+    // The housing component of the solidarity tax credit (decision of the maintainer of 2026-11-25, task 2.11).
+    public static Assumption SolidarityHousing(int year) => new(
+        "benefits.solidarity-housing",
+        $"À Gatineau, le foyer est locataire d'un logement admissible, sa résidence principale au 31 décembre {year - 1} et au 31 décembre {year}, ce qui lui donne la composante relative au logement du crédit d'impôt pour solidarité, quel que soit son loyer.");
+
+    // No Canada workers benefit in Gatineau (decision of the maintainer of 2026-11-25, task 2.10).
+    public static Assumption NoQuebecWorkersBenefit(int year) => new(
+        "benefits.gatineau-no-workers-benefit",
+        $"À Gatineau, l'Allocation canadienne pour les travailleurs n'est pas comptée : celle d'un résident du Québec a ses propres paramètres, que l'annexe 6 du Québec de {year} ne publiera qu'au début de {year + 1}. Un foyer à revenu modeste peut y avoir droit.");
+
+    // The one-time supplement of 2027 of the groceries and essentials benefit, served once adopted (decision of the maintainer of
+    // 2026-11-25, task 2.10).
+    public static readonly Assumption GroceriesSupplementNotAdopted = new(
+        "benefits.groceries-2027-supplement",
+        "Le supplément unique de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027, proposé par le Budget fédéral de 2026, n'est pas compté tant qu'il n'est pas adopté.");
+
+    // The ages of the children for the whole payment period (data/reference-cases/README.md, families).
+    public static Assumption ChildAges(int year, int schoolMonth, int schoolDay) => new(
+        "benefits.child-ages",
+        $"L'âge de chaque enfant au 31 décembre {year} vaut pour toute la période de versement : un enfant qui change de tranche d'âge en cours de période, ou qui a 18 ans avant juin {year + 1}, recevrait un peu plus ou un peu moins. Le supplément pour l'achat de fournitures scolaires du Québec lit le même âge, qui tient lieu de l'âge au {schoolDay} {MonthName(schoolMonth)} {year}.");
+
+    // The family allowance of Quebec, whose amounts of January to June 2027 are not published (decision of the maintainer of
+    // 2026-11-25, task 2.13).
+    public static readonly Assumption FamilyAllowanceNotYet = new(
+        "benefits.family-allowance",
+        "À Gatineau, l'Allocation famille de Retraite Québec n'est pas encore comptée : ses montants de janvier à juin 2027 ne sont pas publiés. Une famille de Gatineau la reçoit en plus, selon son revenu familial et le nombre de ses enfants.");
+
     // The notes of the cash flow of an adult who works on the other side (task 2.5), in the order the site shows them.
 
     // The ten equal pays of the reference cases (data/reference-cases/README.md, commuter).
@@ -91,6 +130,12 @@ public sealed partial record Assumption
     public static readonly Assumption InterprovincialIndicator = new(
         "cash-flow.interprovincial-indicator",
         "L'employeur du Québec retient l'impôt du Québec, que la déclaration fédérale de ce résident de l'Ontario lui rend. Un fonctionnaire fédéral peut demander l'activation de l'indicateur interprovincial dans Phénix : sa paye retient alors l'impôt de l'Ontario au lieu de celui du Québec.");
+
+    private static readonly string[] MonthNames =
+        ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+    private static string MonthName(int month) =>
+        month is >= 1 and <= 12 ? MonthNames[month - 1] : throw new DomainException($"The month {month} is not a month of the year.");
 
     public Assumption(string id, string text)
     {

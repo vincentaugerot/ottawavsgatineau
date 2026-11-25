@@ -4,7 +4,7 @@ using OttawaVsGatineau.Domain.Taxation;
 namespace OttawaVsGatineau.Domain.Comparison;
 
 // The result of a comparison (docs/product/spec.md, section 3): the gross income of the household, each line on both sides, what
-// is left once every line is paid, per year and per month on each side and the gap between them, and the edition of the reference
+// is left once every line paid is taken off and every line received is added (task 2.15), per year and per month on each side and the gap between them, and the edition of the reference
 // data it was computed on (docs/architecture.md, D7), with the assumptions it makes about the household, such as the employer of
 // each side when the household gives no workplace, and the cash flow of each adult who works on the other side of the river from one of
 // its two residences, apart from the lines (task 2.5): one for each adult who gives a workplace (task 2.8), on the side where it would
@@ -72,11 +72,11 @@ public sealed record ComparisonResult
     // reads them.
     public IReadOnlyList<CashFlow> CashFlows { get; }
 
-    // What is left in a year in Ottawa: the gross income less every line.
-    public Money OttawaRemaining => Lines.Aggregate(GrossIncome, (remaining, line) => remaining - line.Ottawa);
+    // What is left in a year in Ottawa: the gross income less every line paid, plus every line received.
+    public Money OttawaRemaining => Lines.Aggregate(GrossIncome, (remaining, line) => remaining + line.OttawaEffect);
 
-    // What is left in a year in Gatineau: the gross income less every line.
-    public Money GatineauRemaining => Lines.Aggregate(GrossIncome, (remaining, line) => remaining - line.Gatineau);
+    // What is left in a year in Gatineau: the gross income less every line paid, plus every line received.
+    public Money GatineauRemaining => Lines.Aggregate(GrossIncome, (remaining, line) => remaining + line.GatineauEffect);
 
     // What is left in Gatineau less what is left in Ottawa: positive when more is left in Gatineau.
     public Money RemainingGap => GatineauRemaining - OttawaRemaining;

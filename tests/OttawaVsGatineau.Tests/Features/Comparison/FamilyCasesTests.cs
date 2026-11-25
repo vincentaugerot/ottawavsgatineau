@@ -2,6 +2,7 @@ using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Sources;
@@ -14,8 +15,9 @@ namespace OttawaVsGatineau.Tests.Features.Comparison;
 // The eight reference cases of a family (docs/architecture.md, D5; tasks 2.13 and 2.14), compared by the household budget of 2026 built
 // from the real data of data/2026/ as the web project embeds them: every tax line of each adult, under its prefix in a couple, and the
 // totals, exact to the cent on the side of the case; the lines of the childcare, exact to the cent, or none when no child is in care;
-// and the oracle readings of each case but those of the benefits (task 2.15), within one dollar, with the explanations of task 2.13
-// for the gaps above it. The expected amounts are read from the cases, never written here.
+// what is left once the benefits are added (task 2.15); and the oracle readings of each case but those of the benefits, which
+// BenefitsCasesTests compares, within one dollar, with the explanations of task 2.13 for the gaps above it. Each household pays the rent
+// of its case. The expected amounts are read from the cases, never written here.
 public sealed class FamilyCasesTests
 {
     private const string TaxTipsCalculator = "taxtips-calculateur-impot-canada";
@@ -33,7 +35,7 @@ public sealed class FamilyCasesTests
 
     private static readonly ChildcareReference Childcare = ChildcareReference.From(Catalog);
 
-    private static readonly HouseholdBudget Budget = ComparisonReference.From(Taxation, Childcare, Catalog.Edition).Budget(2026);
+    private static readonly HouseholdBudget Budget = ComparisonReference.From(Taxation, Childcare, BenefitsReference.From(Catalog), Catalog.Edition).Budget(2026);
 
     private static readonly string[] Adults = ["adult-1.", "adult-2."];
 
@@ -68,11 +70,12 @@ public sealed class FamilyCasesTests
 
     [Theory]
     [MemberData(nameof(Cases))]
-    public void What_is_left_is_the_employment_income_less_the_taxes_and_the_childcare(string caseId)
+    public void What_is_left_is_the_employment_income_less_the_taxes_and_the_childcare_plus_the_benefits(string caseId)
     {
         var result = Compare(caseId);
-        var reference = ReferenceCase.Read(caseId, "total.taxes-and-contributions", "childcare.total");
-        var left = reference.Lines.Aggregate(result.GrossIncome.Amount, (remaining, line) => remaining - line.Amount);
+        var reference = ReferenceCase.Read(caseId, "total.taxes-and-contributions", "childcare.total", "benefits.total");
+        var left = reference.Lines.Aggregate(
+            result.GrossIncome.Amount, (remaining, line) => line.Id == OttawaBenefitsTotal ? remaining + line.Amount : remaining - line.Amount);
 
         (IsOttawa(caseId) ? result.OttawaRemaining : result.GatineauRemaining).ShouldBe(new Money(left), caseId);
     }
@@ -134,11 +137,14 @@ public sealed class FamilyCasesTests
     public void Says_what_the_childcare_and_the_claims_of_the_children_assume()
     {
         Compare("gatineau-family-unsubsidized-85000-55000").Assumptions.Select(assumption => assumption.Id).ShouldBe(
-            [Assumption.CoupleClaims.Id, Assumption.CoupleChildrenClaims.Id, "childcare.days", "childcare.ottawa-capped-fee", Assumption.GatineauDailyRate.Id]);
+            [
+                Assumption.CoupleClaims.Id, Assumption.CoupleChildrenClaims.Id, "childcare.days", "childcare.ottawa-capped-fee", Assumption.GatineauDailyRate.Id,
+                .. ChildrenBenefitsAssumptions,
+            ]);
         Compare("ottawa-single-parent-55000").Assumptions.Select(assumption => assumption.Id).ShouldBe(
-            [Assumption.SingleParentClaims.Id, "childcare.days", "childcare.ottawa-capped-fee"]);
+            [Assumption.SingleParentClaims.Id, "childcare.days", "childcare.ottawa-capped-fee", .. ChildrenBenefitsAssumptions]);
         Compare("ottawa-family-school-age-125000-0").Assumptions.Select(assumption => assumption.Id).ShouldBe(
-            [Assumption.CoupleClaims.Id, Assumption.CoupleChildrenClaims.Id]);
+            [Assumption.CoupleClaims.Id, Assumption.CoupleChildrenClaims.Id, .. ChildrenBenefitsAssumptions]);
     }
 
     [Fact]
@@ -149,9 +155,11 @@ public sealed class FamilyCasesTests
             .ToArray();
         var without = Budget.Compare(new Household(2026, adults), SourcesSamples.Today);
 
-        without.Lines.Select(line => line.Id).ShouldBe([LineItem.TaxesAndContributions]);
-        without.Lines.Single().OttawaTrace.FindStep("adult-2." + FederalIncomeTax.ChildcareExpenseDeductionLine).ShouldBeNull();
-        without.Assumptions.Select(assumption => assumption.Id).ShouldBe([Assumption.CoupleClaims.Id]);
+        without.Lines.Select(line => line.Id).ShouldBe([LineItem.TaxesAndContributions, LineItem.Benefits]);
+        without.Lines[0].OttawaTrace.FindStep("adult-2." + FederalIncomeTax.ChildcareExpenseDeductionLine).ShouldBeNull();
+        without.Lines[1].OttawaTrace.Steps.ShouldNotContain(step => step.LineId.StartsWith("benefits.canada-child.", StringComparison.Ordinal));
+        without.Assumptions.Select(assumption => assumption.Id).ShouldNotContain("benefits.child-ages");
+        without.Assumptions[0].Id.ShouldBe(Assumption.CoupleClaims.Id);
     }
 
     // The explanations of task 2.13 for the gaps above one dollar (data/reference-cases/2026/*-family-* and *-single-parent-*, oracles).
@@ -220,6 +228,15 @@ public sealed class FamilyCasesTests
     private static string[] AdultLines(string caseId, string line) =>
         ReferenceCase.AdultsOf(caseId).Count == 1 ? [line] : [.. Adults.Select(prefix => prefix + line)];
 
+    private const string OttawaBenefitsTotal = "benefits.total";
+
+    // What the benefits of a family with the rent of its case assume (task 2.15).
+    private static readonly string[] ChildrenBenefitsAssumptions =
+    [
+        "benefits.payment-period", "benefits.solidarity-housing", "benefits.gatineau-no-workers-benefit", "benefits.groceries-2027-supplement",
+        "benefits.child-ages", "benefits.family-allowance",
+    ];
+
     // The label of the README without the qualifier that says which households have the line.
     private static string WithoutQualifier(string label) =>
         label.Split(" (familles", 2)[0].Replace(" (couples)", "", StringComparison.Ordinal);
@@ -239,7 +256,7 @@ public sealed class FamilyCasesTests
         return IsOttawa(caseId) ? line.OttawaTrace : line.GatineauTrace;
     }
 
-    // Every line of the side of the case, the taxes then the childcare.
+    // Every line of the side of the case, the taxes, the childcare, then the benefits.
     private static ComputationTrace SideTrace(string caseId) =>
         Compare(caseId).Lines.Aggregate(ComputationTrace.Empty, (all, line) => all.Then(IsOttawa(caseId) ? line.OttawaTrace : line.GatineauTrace));
 
@@ -253,6 +270,7 @@ public sealed class FamilyCasesTests
                     child.Childcare is { } childcare
                         ? new ChildcareNeed(childcare.DaysPerWeek, childcare.Subsidized, childcare.DailyRate is { } rate ? new Money(rate) : null)
                         : null)),
-            ]),
+            ],
+            ReferenceCase.AnnualRentOf(caseId)),
         SourcesSamples.Today);
 }
