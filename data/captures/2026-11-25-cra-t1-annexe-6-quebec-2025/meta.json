@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-t1-annexe-6-quebec-2025",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25f.pdf",
+  "capturedAt": "2026-11-25T14:40:55.192Z",
+  "httpStatus": 200,
+  "title": "Allocation canadienne pour les travailleurs",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 6,
+  "fileSha256": "a1d29950ee21b4039b286602882de1e547fd227e49bb5fecdefcae0d360b628b",
+  "textSha256": "91d360d78c9f00094c2d8686b92afdd268ea116a4be3bae31396e65252203711",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

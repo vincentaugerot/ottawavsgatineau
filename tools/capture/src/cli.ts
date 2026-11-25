@@ -1,13 +1,13 @@
-import { relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { capture, DEFAULT_FLOW_TIMEOUT_MS, DEFAULT_TIMEOUT_MS } from './capture.ts';
 import { CaptureError, exitCodeOf } from './errors.ts';
 import { readCase } from './flow.ts';
 import { FLOWS, flowNamed } from './flows.ts';
+import { casePathOf, DEFAULT_CAPTURES_DIR } from './repository.ts';
 
 const USAGE = `Usage: pnpm --dir tools/capture capture --url <url> --id <captureId> [options]
-       pnpm --dir tools/capture capture --flow <name> --case <case.json> --id <captureId> [--url <url>]
+       pnpm --dir tools/capture capture --flow <name> --case <case.json> [--adult <n>] --id <captureId> [--url <url>]
 
 Captures a source into data/captures/<captureId>/: screenshot.png (none for a PDF), text.txt and meta.json.
 With --flow, fills the form of a calculator with the data of a reference case first, keeps the text of each result
@@ -21,7 +21,11 @@ Options:
   --flow <name>           A scripted run of a calculator of tools/capture/flows/: ${FLOWS.map((flow) => flow.name).join(', ')}.
                           --url then defaults to the official URL of the calculator.
   --case <path>           With --flow, the reference case of data/reference-cases/ whose data the flow enters.
+  --adult <n>             With --flow, for a calculator that computes one adult (cra-pdoc), the adult of a couple whose
+                          data it enters, 1 or 2; refused for a single person or a flow that enters the whole household.
   --selector <css>        Screenshot this zone of the page instead of the whole page.
+  --open-details          Open every <details> element of the page before the screenshot and the text (HTML only),
+                          for a value shown in a section the reader expands.
   --pdf-page <n>          Keep the text of page n of a PDF (from 1) instead of the whole document.
   --timeout <seconds>     Budget of the loading of the source (default ${DEFAULT_TIMEOUT_MS / 1000}, ${DEFAULT_FLOW_TIMEOUT_MS / 1000} for a flow).
   --locale <locale>       Locale of the browser and its Accept-Language (default fr-CA).
@@ -29,9 +33,6 @@ Options:
   --help                  Print this help.
 
 Exit codes: 0 captured, 1 capture failed, 2 wrong argument.`;
-
-const REPOSITORY = fileURLToPath(new URL('../../../', import.meta.url));
-const DEFAULT_CAPTURES_DIR = fileURLToPath(new URL('../../../data/captures', import.meta.url));
 
 async function main(argv: readonly string[]): Promise<number> {
   let values;
@@ -45,11 +46,13 @@ async function main(argv: readonly string[]): Promise<number> {
         id: { type: 'string' },
         selector: { type: 'string' },
         'pdf-page': { type: 'string' },
+        'open-details': { type: 'boolean' },
         timeout: { type: 'string' },
         locale: { type: 'string' },
         file: { type: 'string' },
         flow: { type: 'string' },
         case: { type: 'string' },
+        adult: { type: 'string' },
         'captures-dir': { type: 'string' },
         help: { type: 'boolean' },
       },
@@ -67,6 +70,13 @@ async function main(argv: readonly string[]): Promise<number> {
   if ((values.url === undefined && values.flow === undefined) || values.id === undefined) {
     return usageError('--url (or --flow) and --id are required.');
   }
+  if (values.adult !== undefined && values.flow === undefined) {
+    return usageError('--adult goes with --flow: it chooses the adult of a couple whose data the flow enters.');
+  }
+  const adult = values.adult === undefined ? undefined : parsePositiveInteger('--adult', values.adult);
+  if (adult === null) {
+    return 2;
+  }
   const pdfPage = values['pdf-page'] === undefined ? undefined : parsePositiveInteger('--pdf-page', values['pdf-page']);
   const timeout = values.timeout === undefined ? undefined : parsePositiveInteger('--timeout', values.timeout);
   if (pdfPage === null || timeout === null) {
@@ -80,12 +90,18 @@ async function main(argv: readonly string[]): Promise<number> {
     const flow =
       values.flow === undefined || values.case === undefined
         ? undefined
-        : { flow: flowNamed(values.flow), referenceCase: readCase(resolve(base, values.case)), casePath: casePathOf(resolve(base, values.case)) };
+        : {
+            flow: flowNamed(values.flow),
+            referenceCase: readCase(resolve(base, values.case)),
+            casePath: casePathOf(resolve(base, values.case)),
+            adult,
+          };
     const { directory, meta } = await capture({
       url: values.url ?? flow?.flow.url ?? '',
       id: values.id,
       capturesDir,
       selector: values.selector,
+      openDetails: values['open-details'] === true ? true : undefined,
       pdfPage,
       timeoutMs: timeout === undefined ? undefined : timeout * 1000,
       locale: values.locale,
@@ -104,7 +120,8 @@ async function main(argv: readonly string[]): Promise<number> {
     console.log(`  captured at   ${meta.capturedAt}`);
     console.log(`  text SHA-256  ${meta.textSha256}`);
     if (meta.flow !== undefined && meta.flow !== null) {
-      console.log(`  flow          ${meta.flow.name}, case ${meta.flow.case}, ${meta.flow.pages} result page(s), amounts in amounts.json`);
+      const of = meta.flow.adult === undefined ? '' : `, adult ${meta.flow.adult}`;
+      console.log(`  flow          ${meta.flow.name}, case ${meta.flow.case}${of}, ${meta.flow.pages} result page(s), amounts in amounts.json`);
     }
     if (meta.fileSha256 !== null) {
       console.log(`  file SHA-256  ${meta.fileSha256} (${meta.pdfPageCount} pages, text of ${meta.pdfPage === null ? 'every page' : `page ${meta.pdfPage}`})`);
@@ -121,12 +138,6 @@ async function main(argv: readonly string[]): Promise<number> {
     }
     return exitCodeOf(error);
   }
-}
-
-/** A case of the repository by its path from the root of the repository, as the case files name each other; any other by its full path. */
-function casePathOf(path: string): string {
-  const fromRoot = relative(REPOSITORY, path);
-  return fromRoot.startsWith('..') ? path : fromRoot.split(sep).join('/');
 }
 
 function parsePositiveInteger(name: string, value: string): number | null {

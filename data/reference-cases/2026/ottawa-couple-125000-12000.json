@@ -1,0 +1,2093 @@
+{
+  "id": "ottawa-couple-125000-12000",
+  "year": 2026,
+  "side": "ottawa",
+  "household": {
+    "description": "Couple d'Ottawa, mariés ou conjoints de fait qui vivent ensemble toute l'année (ni l'un ni l'autre ne vit seul), deux adultes de moins de 65 ans, sans enfant, locataires ; adulte 1 : un revenu d'emploi de 125 000,00 $ d'un employeur de l'Ontario, lieu de travail à Ottawa toute l'année ; adulte 2 : un revenu d'emploi de 12 000,00 $ d'un employeur de l'Ontario, lieu de travail à Ottawa toute l'année ; aucune autre déduction ni aucun autre crédit.",
+    "adults": [
+      {
+        "age": "under-65",
+        "employmentIncome": 125000.00,
+        "workplace": "ottawa"
+      },
+      {
+        "age": "under-65",
+        "employmentIncome": 12000.00,
+        "workplace": "ottawa"
+      }
+    ],
+    "children": [],
+    "livesAlone": false,
+    "annualRent": 18000.00,
+    "housing": "tenant"
+  },
+  "worksheet": "docs/reference-cases/2026/ottawa-couple-125000-12000.md",
+  "forms": [
+    {
+      "id": "t1",
+      "source": "cra-t1-ontario-2025",
+      "capture": "2026-11-24-cra-t1-ontario-2025"
+    },
+    {
+      "id": "t1-schedule-8",
+      "source": "cra-t1-annexe-8-2025",
+      "capture": "2026-11-24-cra-t1-annexe-8-2025"
+    },
+    {
+      "id": "t1-federal-worksheet",
+      "source": "cra-t1-feuille-travail-federale-2025",
+      "capture": "2026-11-24-cra-t1-feuille-travail-federale-2025"
+    },
+    {
+      "id": "on428",
+      "source": "cra-on428-2025",
+      "capture": "2026-11-24-cra-on428-2025"
+    },
+    {
+      "id": "on428-a",
+      "source": "cra-on428-a-2025",
+      "capture": "2026-11-24-cra-on428-a-2025"
+    },
+    {
+      "id": "t1-schedule-5",
+      "source": "cra-t1-annexe-5-2025",
+      "capture": "2026-11-25-cra-t1-annexe-5-2025"
+    },
+    {
+      "id": "t1-schedule-2",
+      "source": "cra-t1-annexe-2-2025",
+      "capture": "2026-11-25-cra-t1-annexe-2-2025"
+    },
+    {
+      "id": "on-s2",
+      "source": "cra-on-s2-2025",
+      "capture": "2026-11-25-cra-on-s2-2025"
+    },
+    {
+      "id": "t1-schedule-6",
+      "source": "cra-t1-annexe-6-2025",
+      "capture": "2026-11-25-cra-t1-annexe-6-2025"
+    },
+    {
+      "id": "oeptc-worksheet",
+      "source": "cra-cioceif-feuille-couples-2026",
+      "capture": "2026-11-25-cra-cioceif-feuille-couples-2026"
+    }
+  ],
+  "lines": [
+    {
+      "id": "adult-1.cpp.contributory-earnings",
+      "amount": 71100.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 7",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.maximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.basicExemption"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.cpp.second-contributory-earnings",
+      "amount": 10400.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 4",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.additionalMaximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.maximumPensionableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.cpp.base",
+      "amount": 3519.45,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 11",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.baseRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.cpp.first-enhancement",
+      "amount": 711.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 12",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.firstEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.cpp.second-enhancement",
+      "amount": 416.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 22",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.secondEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ei.insurable-earnings",
+      "amount": 68900.00,
+      "form": "t1",
+      "formLine": "31200 (case 24 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ei.premium",
+      "amount": 1123.07,
+      "form": "t1",
+      "formLine": "31200 (case 18 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.employeeRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.employment-income",
+      "amount": 125000.00,
+      "form": "t1",
+      "formLine": "10100",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.cpp-enhanced-deduction",
+      "amount": 1127.00,
+      "form": "t1",
+      "formLine": "22215",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.deductionRate"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.secondEnhancementDeductedShare"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.net-income",
+      "amount": 123873.00,
+      "form": "t1",
+      "formLine": "23600",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.taxable-income",
+      "amount": 123873.00,
+      "form": "t1",
+      "formLine": "26000",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.tax-on-taxable-income",
+      "amount": 21965.51,
+      "form": "t1",
+      "formLine": "étape 5, partie A, ligne 76 (puis 40400)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[1].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[1].upTo"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[2].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[2].upTo"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.basic-personal-amount",
+      "amount": 16452.00,
+      "form": "t1",
+      "formLine": "30000",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.spouse-amount",
+      "amount": 4537.00,
+      "form": "t1-schedule-5",
+      "formLine": "lignes 1 à 5 (puis T1, 30300)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.spouseAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.spouseAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.cpp-base-amount",
+      "amount": 3519.45,
+      "form": "t1",
+      "formLine": "30800",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.ei-premium-amount",
+      "amount": 1123.07,
+      "form": "t1",
+      "formLine": "31200",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.canada-employment-amount",
+      "amount": 1501.00,
+      "form": "t1",
+      "formLine": "31260",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.canadaEmploymentAmount"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.spouse-transfer",
+      "amount": 0.00,
+      "form": "t1-schedule-2",
+      "formLine": "lignes 1 à 13 (puis T1, 32600)",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.credit-amounts",
+      "amount": 27132.52,
+      "form": "t1",
+      "formLine": "33500",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.non-refundable-credits",
+      "amount": 3798.55,
+      "form": "t1",
+      "formLine": "33800 (puis 35000)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.basic-tax",
+      "amount": 18166.96,
+      "form": "t1",
+      "formLine": "42900",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.net-tax",
+      "amount": 18166.96,
+      "form": "t1",
+      "formLine": "42000",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.tax-on-taxable-income",
+      "amount": 9448.22,
+      "form": "on428",
+      "formLine": "partie A, ligne 8 (puis 51)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[1].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[1].upTo"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[2].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[2].upTo"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.basic-personal-amount",
+      "amount": 12989.00,
+      "form": "on428",
+      "formLine": "58040 (ligne 9)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.basicPersonalAmount"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.spouse-amount",
+      "amount": 217.00,
+      "form": "on428",
+      "formLine": "58120 (lignes 11 à 13)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.spouseAmount.baseAmount"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.spouseAmount.maximum"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.cpp-base-amount",
+      "amount": 3519.45,
+      "form": "on428",
+      "formLine": "58240 (ligne 19)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.ei-premium-amount",
+      "amount": 1123.07,
+      "form": "on428",
+      "formLine": "58300 (ligne 21)",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.spouse-transfer",
+      "amount": 0.00,
+      "form": "on-s2",
+      "formLine": "lignes 1 à 11 (puis ON428, 58640, ligne 34)",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.credit-amounts",
+      "amount": 17848.52,
+      "form": "on428",
+      "formLine": "58800 (ligne 44)",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.non-refundable-credits",
+      "amount": 901.35,
+      "form": "on428",
+      "formLine": "58840 (ligne 46), puis 61500 (ligne 50)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.basic-tax",
+      "amount": 8546.87,
+      "form": "on428",
+      "formLine": "partie C, ligne 53 (puis 61, 62 et 65)",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.surtax",
+      "amount": 942.08,
+      "form": "on428",
+      "formLine": "partie C, lignes 66 à 68",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].rate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.tax-before-reduction",
+      "amount": 9488.95,
+      "form": "on428",
+      "formLine": "partie C, ligne 69 (puis 71 et 73)",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.tax-reduction",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, lignes 74 à 80",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.taxReduction.basicAmount"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.taxReduction.multiplier"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.tax-after-reduction",
+      "amount": 9488.95,
+      "form": "on428",
+      "formLine": "partie C, ligne 81 (puis 83 et 84)",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.lift.maximum",
+      "amount": 875.00,
+      "form": "on428-a",
+      "formLine": "ligne 5 (puis 29)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.maximum"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.employmentIncomeRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.lift.adjusted-net-income",
+      "amount": 123873.00,
+      "form": "on428-a",
+      "formLine": "ligne 13 (puis 30 et 33)",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.lift.family-adjusted-net-income",
+      "amount": 135788.00,
+      "form": "on428-a",
+      "formLine": "partie B, ligne 35",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.lift.reduction",
+      "amount": 4568.65,
+      "form": "on428-a",
+      "formLine": "partie B, ligne 40",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.individualThreshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.familyThreshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.lift.credit",
+      "amount": 0.00,
+      "form": "on428-a",
+      "formLine": "partie B, ligne 41 (puis ON428, 62140, ligne 85)",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.tax-after-lift",
+      "amount": 9488.95,
+      "form": "on428",
+      "formLine": "partie C, ligne 86 (puis 88)",
+      "data": []
+    },
+    {
+      "id": "adult-1.ontario.health-premium",
+      "amount": 750.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 89 et sa grille",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[3].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[3].base"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[3].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[3].maximum"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ontario.tax",
+      "amount": 10238.95,
+      "form": "on428",
+      "formLine": "partie C, ligne 90 (puis T1, 42800)",
+      "data": []
+    },
+    {
+      "id": "adult-1.total.contributions",
+      "amount": 5769.52,
+      "data": []
+    },
+    {
+      "id": "adult-1.total.income-tax",
+      "amount": 28405.91,
+      "form": "t1",
+      "formLine": "43500",
+      "data": []
+    },
+    {
+      "id": "adult-1.total.taxes-and-contributions",
+      "amount": 34175.43,
+      "data": []
+    },
+    {
+      "id": "adult-2.cpp.contributory-earnings",
+      "amount": 8500.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 7",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.maximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.basicExemption"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.cpp.second-contributory-earnings",
+      "amount": 0.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 4",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.additionalMaximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.maximumPensionableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.cpp.base",
+      "amount": 420.75,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 11",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.baseRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.cpp.first-enhancement",
+      "amount": 85.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 12",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.firstEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.cpp.second-enhancement",
+      "amount": 0.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 22",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.secondEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ei.insurable-earnings",
+      "amount": 12000.00,
+      "form": "t1",
+      "formLine": "31200 (case 24 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ei.premium",
+      "amount": 195.60,
+      "form": "t1",
+      "formLine": "31200 (case 18 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.employeeRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.employment-income",
+      "amount": 12000.00,
+      "form": "t1",
+      "formLine": "10100",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.cpp-enhanced-deduction",
+      "amount": 85.00,
+      "form": "t1",
+      "formLine": "22215",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.deductionRate"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.secondEnhancementDeductedShare"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.net-income",
+      "amount": 11915.00,
+      "form": "t1",
+      "formLine": "23600",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.taxable-income",
+      "amount": 11915.00,
+      "form": "t1",
+      "formLine": "26000",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.tax-on-taxable-income",
+      "amount": 1668.10,
+      "form": "t1",
+      "formLine": "étape 5, partie A, ligne 76 (puis 40400)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.basic-personal-amount",
+      "amount": 16452.00,
+      "form": "t1",
+      "formLine": "30000",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.spouse-amount",
+      "amount": 0.00,
+      "form": "t1-schedule-5",
+      "formLine": "lignes 1 à 5 (puis T1, 30300)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.spouseAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.spouseAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.cpp-base-amount",
+      "amount": 420.75,
+      "form": "t1",
+      "formLine": "30800",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.ei-premium-amount",
+      "amount": 195.60,
+      "form": "t1",
+      "formLine": "31200",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.canada-employment-amount",
+      "amount": 1501.00,
+      "form": "t1",
+      "formLine": "31260",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.canadaEmploymentAmount"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.spouse-transfer",
+      "amount": 0.00,
+      "form": "t1-schedule-2",
+      "formLine": "lignes 1 à 13 (puis T1, 32600)",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.credit-amounts",
+      "amount": 18569.35,
+      "form": "t1",
+      "formLine": "33500",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.non-refundable-credits",
+      "amount": 2599.71,
+      "form": "t1",
+      "formLine": "33800 (puis 35000)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.basic-tax",
+      "amount": 0.00,
+      "form": "t1",
+      "formLine": "42900",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.net-tax",
+      "amount": 0.00,
+      "form": "t1",
+      "formLine": "42000",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.tax-on-taxable-income",
+      "amount": 601.71,
+      "form": "on428",
+      "formLine": "partie A, ligne 8 (puis 51)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ontario.basic-personal-amount",
+      "amount": 12989.00,
+      "form": "on428",
+      "formLine": "58040 (ligne 9)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.basicPersonalAmount"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ontario.spouse-amount",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "58120 (lignes 11 à 13)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.spouseAmount.baseAmount"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.spouseAmount.maximum"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ontario.cpp-base-amount",
+      "amount": 420.75,
+      "form": "on428",
+      "formLine": "58240 (ligne 19)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ontario.ei-premium-amount",
+      "amount": 195.60,
+      "form": "on428",
+      "formLine": "58300 (ligne 21)",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.spouse-transfer",
+      "amount": 0.00,
+      "form": "on-s2",
+      "formLine": "lignes 1 à 11 (puis ON428, 58640, ligne 34)",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.credit-amounts",
+      "amount": 13605.35,
+      "form": "on428",
+      "formLine": "58800 (ligne 44)",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.non-refundable-credits",
+      "amount": 687.07,
+      "form": "on428",
+      "formLine": "58840 (ligne 46), puis 61500 (ligne 50)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ontario.basic-tax",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 53 (puis 61, 62 et 65)",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.surtax",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, lignes 66 à 68",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].rate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ontario.tax-before-reduction",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 69 (puis 71 et 73)",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.tax-reduction",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, lignes 74 à 80",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.tax-after-reduction",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 81 (puis 83 et 84)",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.lift.maximum",
+      "amount": 606.00,
+      "form": "on428-a",
+      "formLine": "ligne 5 (puis 29)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.maximum"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.employmentIncomeRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ontario.lift.adjusted-net-income",
+      "amount": 11915.00,
+      "form": "on428-a",
+      "formLine": "ligne 13 (puis 30 et 33)",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.lift.family-adjusted-net-income",
+      "amount": 135788.00,
+      "form": "on428-a",
+      "formLine": "partie B, ligne 35",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.lift.reduction",
+      "amount": 3539.40,
+      "form": "on428-a",
+      "formLine": "partie B, ligne 40",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.individualThreshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.familyThreshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ontario.lift.credit",
+      "amount": 0.00,
+      "form": "on428-a",
+      "formLine": "partie B, ligne 41 (puis ON428, 62140, ligne 85)",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.tax-after-lift",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 86 (puis 88)",
+      "data": []
+    },
+    {
+      "id": "adult-2.ontario.health-premium",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 89 et sa grille",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[0].threshold"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ontario.tax",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 90 (puis T1, 42800)",
+      "data": []
+    },
+    {
+      "id": "adult-2.total.contributions",
+      "amount": 701.35,
+      "data": []
+    },
+    {
+      "id": "adult-2.total.income-tax",
+      "amount": 0.00,
+      "form": "t1",
+      "formLine": "43500",
+      "data": []
+    },
+    {
+      "id": "adult-2.total.taxes-and-contributions",
+      "amount": 701.35,
+      "data": []
+    },
+    {
+      "id": "total.contributions",
+      "amount": 6470.87,
+      "data": []
+    },
+    {
+      "id": "total.income-tax",
+      "amount": 28405.91,
+      "data": []
+    },
+    {
+      "id": "total.taxes-and-contributions",
+      "amount": 34876.78,
+      "data": []
+    },
+    {
+      "id": "benefits.adjusted-family-net-income",
+      "amount": 135788.00,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.base-amount",
+      "amount": 890.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.adultAmount"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.spouseAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.single-supplement",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.reduction",
+      "amount": 4467.80,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.benefit",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "benefits.workers.working-income",
+      "amount": 137000.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 1, partie A, ligne 6 (puis ligne 16)",
+      "data": []
+    },
+    {
+      "id": "benefits.workers.adjusted-net-income",
+      "amount": 123873.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 1, partie B, ligne 15 (puis ligne 23)",
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.secondEarnerExemption"
+        }
+      ]
+    },
+    {
+      "id": "benefits.workers.phase-in",
+      "amount": 2869.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, lignes 16 à 22",
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.workingIncomeThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.phaseInRate"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.family.maximum"
+        }
+      ]
+    },
+    {
+      "id": "benefits.workers.reduction",
+      "amount": 13893.30,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, lignes 23 à 27",
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.family.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.workers.benefit",
+      "amount": 0.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, ligne 28 (puis T1, ligne 45300)",
+      "data": []
+    },
+    {
+      "id": "benefits.ontario-sales-tax.base-amount",
+      "amount": 756.00,
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.amountPerPerson"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-sales-tax.reduction",
+      "amount": 3979.16,
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.familyReductionThreshold"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-sales-tax.credit",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "benefits.ontario-energy-property.occupancy-cost",
+      "amount": 3600.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 1",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.rentOccupancyCostRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.energy-component",
+      "amount": 290.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 2",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.energyComponentMaximum"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.property-tax-component",
+      "amount": 433.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 3",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.occupancyCostRate"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.occupancyCostRateMaximum"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.baseAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.reduction",
+      "amount": 1989.58,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 4, lignes B et C",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.familyReductionThreshold"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.credit",
+      "amount": 0.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 4, ligne D",
+      "data": []
+    },
+    {
+      "id": "benefits.total",
+      "amount": 0.00,
+      "data": []
+    }
+  ],
+  "oracles": [
+    {
+      "source": "cra-cdrp",
+      "capture": "2026-11-25-cra-cdrp-ottawa-couple-125000-12000-adult-1",
+      "flow": "cra-pdoc",
+      "adult": 1,
+      "lines": [
+        {
+          "label": "Retenue d'impôt fédéral, somme des 10 paies",
+          "amount": 18802.58,
+          "from": ["federal-tax"],
+          "add": ["adult-1.federal.net-tax"],
+          "expected": 18166.96,
+          "gap": 635.62,
+          "explanation": "Le CDRP retient selon le code de demande 1, le montant personnel de base seul : il ne connaît pas le montant pour époux ou conjoint de fait que l'adulte 1 demande dans sa déclaration. Il retient comme pour `ottawa-single-125000`, la même paie, qui attend 18 802,14 $, quand l'adulte 1 attend 18 166,96 $, soit +635,18 $ : le montant pour conjoint de la ligne 30300 (4 537,00 $), × 0,14 = 635,18 $ de crédit fédéral. Le reste de l'écart, +0,44 $, est l'arrondi des dix paies, l'écart du relevé de `ottawa-single-125000`."
+        },
+        {
+          "label": "Retenue d'impôt provincial, somme des 10 paies",
+          "amount": 10256.10,
+          "from": ["provincial-tax"],
+          "add": ["adult-1.ontario.tax"],
+          "expected": 10238.95,
+          "gap": 17.15,
+          "explanation": "Le CDRP retient selon le code de demande 1, le montant personnel de base seul : il ne connaît pas le montant pour époux ou conjoint de fait que l'adulte 1 demande dans sa déclaration. Il retient comme pour `ottawa-single-125000`, la même paie, qui attend 10 256,06 $, quand l'adulte 1 attend 10 238,95 $, soit +17,11 $ : le montant pour conjoint de l'Ontario de la ligne 58120 (217,00 $) ajoute 10,96 $ aux crédits non remboursables de l'Ontario (ligne 50 : 901,35 $ au lieu de 890,39 $, 5,05 % du total des montants, arrondi au cent), et la surtaxe de l'Ontario (lignes 66 à 68), calculée sur l'impôt que ces crédits réduisent, baisse de 6,15 $ (942,08 $ au lieu de 948,23 $), la contribution-santé, la réduction d'impôt et le CIPFR restant les mêmes. Le reste de l'écart, +0,04 $, est l'arrondi des dix paies, l'écart du relevé de `ottawa-single-125000`."
+        },
+        {
+          "label": "Retenues d'impôt fédéral et provincial, somme des 10 paies",
+          "amount": 29058.68,
+          "from": ["federal-tax", "provincial-tax"],
+          "add": ["adult-1.total.income-tax"],
+          "expected": 28405.91,
+          "gap": 652.77,
+          "explanation": "Le CDRP retient selon le code de demande 1, le montant personnel de base seul : il ne connaît pas le montant pour époux ou conjoint de fait que l'adulte 1 demande dans sa déclaration. Il retient comme pour `ottawa-single-125000`, la même paie, qui attend 29 058,20 $, quand l'adulte 1 attend 28 405,91 $, soit +652,29 $ : le montant pour conjoint de la ligne 30300 (4 537,00 $), × 0,14 = 635,18 $ de crédit fédéral, puis le montant pour conjoint de l'Ontario de la ligne 58120 (217,00 $) ajoute 10,96 $ aux crédits non remboursables de l'Ontario (ligne 50 : 901,35 $ au lieu de 890,39 $, 5,05 % du total des montants, arrondi au cent), et la surtaxe de l'Ontario (lignes 66 à 68), calculée sur l'impôt que ces crédits réduisent, baisse de 6,15 $ (942,08 $ au lieu de 948,23 $), la contribution-santé, la réduction d'impôt et le CIPFR restant les mêmes. Le reste de l'écart, +0,48 $, est l'arrondi des dix paies, l'écart du relevé de `ottawa-single-125000`."
+        },
+        {
+          "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 4230.45,
+          "from": ["pension"],
+          "add": ["adult-1.cpp.base", "adult-1.cpp.first-enhancement"],
+          "expected": 4230.45,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 416.00,
+          "from": ["second-pension"],
+          "add": ["adult-1.cpp.second-enhancement"],
+          "expected": 416.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies",
+          "amount": 1127.00,
+          "from": ["additional-pension"],
+          "add": ["adult-1.cpp.first-enhancement", "adult-1.cpp.second-enhancement"],
+          "expected": 1127.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Gains assurables, « Total pour ce dossier » de la paie 10",
+          "amount": 68900.00,
+          "from": ["insurable-earnings"],
+          "add": ["adult-1.ei.insurable-earnings"],
+          "expected": 68900.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10",
+          "amount": 1123.07,
+          "from": ["ei"],
+          "add": ["adult-1.ei.premium"],
+          "expected": 1123.07,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC, au RPC2 et à l'AE, « Total pour ce dossier » de la paie 10",
+          "amount": 5769.52,
+          "from": ["pension", "second-pension", "ei"],
+          "add": ["adult-1.total.contributions"],
+          "expected": 5769.52,
+          "gap": 0.00
+        }
+      ]
+    },
+    {
+      "source": "cra-cdrp",
+      "capture": "2026-11-25-cra-cdrp-ottawa-couple-125000-12000-adult-2",
+      "flow": "cra-pdoc",
+      "adult": 2,
+      "lines": [
+        {
+          "label": "Retenue d'impôt fédéral, somme des 10 paies",
+          "amount": 0.00,
+          "from": ["federal-tax"],
+          "add": ["adult-2.federal.net-tax"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Retenue d'impôt provincial, somme des 10 paies",
+          "amount": 0.00,
+          "from": ["provincial-tax"],
+          "add": ["adult-2.ontario.tax"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Retenues d'impôt fédéral et provincial, somme des 10 paies",
+          "amount": 0.00,
+          "from": ["federal-tax", "provincial-tax"],
+          "add": ["adult-2.total.income-tax"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 505.70,
+          "from": ["pension"],
+          "add": ["adult-2.cpp.base", "adult-2.cpp.first-enhancement"],
+          "expected": 505.75,
+          "gap": -0.05
+        },
+        {
+          "label": "Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 0.00,
+          "from": ["second-pension"],
+          "add": ["adult-2.cpp.second-enhancement"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies",
+          "amount": 85.00,
+          "from": ["additional-pension"],
+          "add": ["adult-2.cpp.first-enhancement", "adult-2.cpp.second-enhancement"],
+          "expected": 85.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Gains assurables, « Total pour ce dossier » de la paie 10",
+          "amount": 12000.00,
+          "from": ["insurable-earnings"],
+          "add": ["adult-2.ei.insurable-earnings"],
+          "expected": 12000.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10",
+          "amount": 195.60,
+          "from": ["ei"],
+          "add": ["adult-2.ei.premium"],
+          "expected": 195.60,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC, au RPC2 et à l'AE, « Total pour ce dossier » de la paie 10",
+          "amount": 701.30,
+          "from": ["pension", "second-pension", "ei"],
+          "add": ["adult-2.total.contributions"],
+          "expected": 701.35,
+          "gap": -0.05
+        }
+      ]
+    },
+    {
+      "source": "taxtips-calculateur-impot-canada",
+      "capture": "2026-11-25-taxtips-impot-ottawa-couple-125000-12000",
+      "flow": "taxtips-ontario",
+      "lines": [
+        {
+          "label": "Deduction for enhanced CPP contributions on employment income, 22215",
+          "amount": 1127.00,
+          "from": ["cpp-enhanced-deduction"],
+          "add": ["adult-1.federal.cpp-enhanced-deduction"],
+          "expected": 1127.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Federal tax before non-refundable tax credits (A), Line 40400",
+          "amount": 21966.00,
+          "from": ["federal-tax-before-credits"],
+          "add": ["adult-1.federal.tax-on-taxable-income"],
+          "expected": 21965.51,
+          "gap": 0.49
+        },
+        {
+          "label": "Basic personal amount, federal, Line 30000",
+          "amount": 16452.00,
+          "from": ["federal-basic-personal-amount"],
+          "add": ["adult-1.federal.basic-personal-amount"],
+          "expected": 16452.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Spouse/equivalent amount, federal, Line 30300",
+          "amount": 4537.00,
+          "from": ["federal-spouse-amount"],
+          "add": ["adult-1.federal.spouse-amount"],
+          "expected": 4537.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Amounts transferred from spouse, federal, Schedule 2 Line 32600",
+          "amount": 0.00,
+          "from": ["federal-spouse-transfer"],
+          "add": ["adult-1.federal.spouse-transfer"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), federal, Line 30800",
+          "amount": 3519.00,
+          "from": ["federal-cpp-amount"],
+          "add": ["adult-1.federal.cpp-base-amount"],
+          "expected": 3519.45,
+          "gap": -0.45
+        },
+        {
+          "label": "Employment insurance, federal, Lines 31200",
+          "amount": 1123.00,
+          "from": ["federal-ei-amount"],
+          "add": ["adult-1.federal.ei-premium-amount"],
+          "expected": 1123.07,
+          "gap": -0.07
+        },
+        {
+          "label": "Canada employment credit amount, Line 31260",
+          "amount": 1501.00,
+          "from": ["federal-canada-employment-amount"],
+          "add": ["adult-1.federal.canada-employment-amount"],
+          "expected": 1501.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), federal, Line 33500",
+          "amount": 27133.00,
+          "from": ["federal-credit-amounts"],
+          "add": ["adult-1.federal.credit-amounts"],
+          "expected": 27132.52,
+          "gap": 0.48
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, federal",
+          "amount": 3799.00,
+          "from": ["federal-non-refundable-credits"],
+          "add": ["adult-1.federal.non-refundable-credits"],
+          "expected": 3798.55,
+          "gap": 0.45
+        },
+        {
+          "label": "Subtotal basic federal tax (zero if negative), Line 42900",
+          "amount": 18167.00,
+          "from": ["federal-basic-tax"],
+          "add": ["adult-1.federal.basic-tax"],
+          "expected": 18166.96,
+          "gap": 0.04
+        },
+        {
+          "label": "Fed Line 42000 Net federal tax",
+          "amount": 18167.00,
+          "from": ["federal-net-tax"],
+          "add": ["adult-1.federal.net-tax"],
+          "expected": 18166.96,
+          "gap": 0.04
+        },
+        {
+          "label": "ON tax before non-refundable tax credits (A), Line 40400",
+          "amount": 9448.00,
+          "from": ["ontario-tax-before-credits"],
+          "add": ["adult-1.ontario.tax-on-taxable-income"],
+          "expected": 9448.22,
+          "gap": -0.22
+        },
+        {
+          "label": "Basic personal amount, ON, Line 30000",
+          "amount": 12989.00,
+          "from": ["ontario-basic-personal-amount"],
+          "add": ["adult-1.ontario.basic-personal-amount"],
+          "expected": 12989.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Spouse/equivalent amount, ON, Line 30300",
+          "amount": 217.00,
+          "from": ["ontario-spouse-amount"],
+          "add": ["adult-1.ontario.spouse-amount"],
+          "expected": 217.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Amounts transferred from spouse, ON, Schedule 2 Line 32600",
+          "amount": 0.00,
+          "from": ["ontario-spouse-transfer"],
+          "add": ["adult-1.ontario.spouse-transfer"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), ON, Line 30800",
+          "amount": 3519.00,
+          "from": ["ontario-cpp-amount"],
+          "add": ["adult-1.ontario.cpp-base-amount"],
+          "expected": 3519.45,
+          "gap": -0.45
+        },
+        {
+          "label": "Employment insurance, ON, Lines 31200",
+          "amount": 1123.00,
+          "from": ["ontario-ei-amount"],
+          "add": ["adult-1.ontario.ei-premium-amount"],
+          "expected": 1123.07,
+          "gap": -0.07
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), ON, Line 33500",
+          "amount": 17849.00,
+          "from": ["ontario-credit-amounts"],
+          "add": ["adult-1.ontario.credit-amounts"],
+          "expected": 17848.52,
+          "gap": 0.48
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, ON",
+          "amount": 901.00,
+          "from": ["ontario-non-refundable-credits"],
+          "add": ["adult-1.ontario.non-refundable-credits"],
+          "expected": 901.35,
+          "gap": -0.35
+        },
+        {
+          "label": "Tax subtotal before dividend tax credits (A) - (C), ON",
+          "amount": 8547.00,
+          "from": ["ontario-tax-after-credits"],
+          "add": ["adult-1.ontario.basic-tax"],
+          "expected": 8546.87,
+          "gap": 0.13
+        },
+        {
+          "label": "Ontario provincial surtax",
+          "amount": 942.00,
+          "from": ["ontario-surtax"],
+          "add": ["adult-1.ontario.surtax"],
+          "expected": 942.08,
+          "gap": -0.08
+        },
+        {
+          "label": "Subtotal basic ON tax (zero if negative), Line 42900",
+          "amount": 9489.00,
+          "from": ["ontario-basic-tax"],
+          "add": ["adult-1.ontario.tax-before-reduction"],
+          "expected": 9488.95,
+          "gap": 0.05
+        },
+        {
+          "label": "Tax reduction - non-refundable, can’t exceed tax prior to reduction",
+          "amount": 0.00,
+          "from": ["ontario-tax-reduction"],
+          "add": ["adult-1.ontario.tax-reduction"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "ON low income individuals and families tax (LIFT) credit - non-refundable",
+          "amount": 0.00,
+          "from": ["ontario-lift-credit"],
+          "add": ["adult-1.ontario.lift.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Ontario health premium",
+          "amount": 750.00,
+          "from": ["ontario-health-premium"],
+          "add": ["adult-1.ontario.health-premium"],
+          "expected": 750.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Provincial or territorial tax (zero if negative), Line 42800",
+          "amount": 10239.00,
+          "from": ["ontario-tax"],
+          "add": ["adult-1.ontario.tax"],
+          "expected": 10238.95,
+          "gap": 0.05
+        },
+        {
+          "label": "Total federal and ON income taxes",
+          "amount": 28406.00,
+          "from": ["total-income-tax"],
+          "add": ["adult-1.total.income-tax"],
+          "expected": 28405.91,
+          "gap": 0.09
+        },
+        {
+          "label": "CPP & enhanced CPP paid on employment income",
+          "amount": 4646.00,
+          "from": ["cpp-paid"],
+          "add": ["adult-1.cpp.base", "adult-1.cpp.first-enhancement", "adult-1.cpp.second-enhancement"],
+          "expected": 4646.45,
+          "gap": -0.45
+        },
+        {
+          "label": "EI paid on employment income",
+          "amount": 1123.00,
+          "from": ["ei-paid"],
+          "add": ["adult-1.ei.premium"],
+          "expected": 1123.07,
+          "gap": -0.07
+        },
+        {
+          "label": "Total taxes, clawbacks, CPP/EI premiums",
+          "amount": 34175.00,
+          "from": ["total"],
+          "add": ["adult-1.total.taxes-and-contributions"],
+          "expected": 34175.43,
+          "gap": -0.43
+        },
+        {
+          "label": "Deduction for enhanced CPP contributions on employment income, 22215, spouse",
+          "amount": 85.00,
+          "from": ["spouse-cpp-enhanced-deduction"],
+          "add": ["adult-2.federal.cpp-enhanced-deduction"],
+          "expected": 85.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Federal tax before non-refundable tax credits (A), Line 40400, spouse",
+          "amount": 1668.00,
+          "from": ["spouse-federal-tax-before-credits"],
+          "add": ["adult-2.federal.tax-on-taxable-income"],
+          "expected": 1668.10,
+          "gap": -0.10
+        },
+        {
+          "label": "Basic personal amount, federal, Line 30000, spouse",
+          "amount": 16452.00,
+          "from": ["spouse-federal-basic-personal-amount"],
+          "add": ["adult-2.federal.basic-personal-amount"],
+          "expected": 16452.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Spouse/equivalent amount, federal, Line 30300, spouse",
+          "amount": 0.00,
+          "from": ["spouse-federal-spouse-amount"],
+          "add": ["adult-2.federal.spouse-amount"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Amounts transferred from spouse, federal, Schedule 2 Line 32600, spouse",
+          "amount": 0.00,
+          "from": ["spouse-federal-spouse-transfer"],
+          "add": ["adult-2.federal.spouse-transfer"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), federal, Line 30800, spouse",
+          "amount": 421.00,
+          "from": ["spouse-federal-cpp-amount"],
+          "add": ["adult-2.federal.cpp-base-amount"],
+          "expected": 420.75,
+          "gap": 0.25
+        },
+        {
+          "label": "Employment insurance, federal, Lines 31200, spouse",
+          "amount": 196.00,
+          "from": ["spouse-federal-ei-amount"],
+          "add": ["adult-2.federal.ei-premium-amount"],
+          "expected": 195.60,
+          "gap": 0.40
+        },
+        {
+          "label": "Canada employment credit amount, Line 31260, spouse",
+          "amount": 1501.00,
+          "from": ["spouse-federal-canada-employment-amount"],
+          "add": ["adult-2.federal.canada-employment-amount"],
+          "expected": 1501.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), federal, Line 33500, spouse",
+          "amount": 18569.00,
+          "from": ["spouse-federal-credit-amounts"],
+          "add": ["adult-2.federal.credit-amounts"],
+          "expected": 18569.35,
+          "gap": -0.35
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, federal, spouse",
+          "amount": 2600.00,
+          "from": ["spouse-federal-non-refundable-credits"],
+          "add": ["adult-2.federal.non-refundable-credits"],
+          "expected": 2599.71,
+          "gap": 0.29
+        },
+        {
+          "label": "Subtotal basic federal tax (zero if negative), Line 42900, spouse",
+          "amount": 0.00,
+          "from": ["spouse-federal-basic-tax"],
+          "add": ["adult-2.federal.basic-tax"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Fed Line 42000 Net federal tax, spouse",
+          "amount": 0.00,
+          "from": ["spouse-federal-net-tax"],
+          "add": ["adult-2.federal.net-tax"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "ON tax before non-refundable tax credits (A), Line 40400, spouse",
+          "amount": 602.00,
+          "from": ["spouse-ontario-tax-before-credits"],
+          "add": ["adult-2.ontario.tax-on-taxable-income"],
+          "expected": 601.71,
+          "gap": 0.29
+        },
+        {
+          "label": "Basic personal amount, ON, Line 30000, spouse",
+          "amount": 12989.00,
+          "from": ["spouse-ontario-basic-personal-amount"],
+          "add": ["adult-2.ontario.basic-personal-amount"],
+          "expected": 12989.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Spouse/equivalent amount, ON, Line 30300, spouse",
+          "amount": 0.00,
+          "from": ["spouse-ontario-spouse-amount"],
+          "add": ["adult-2.ontario.spouse-amount"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Amounts transferred from spouse, ON, Schedule 2 Line 32600, spouse",
+          "amount": 0.00,
+          "from": ["spouse-ontario-spouse-transfer"],
+          "add": ["adult-2.ontario.spouse-transfer"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), ON, Line 30800, spouse",
+          "amount": 421.00,
+          "from": ["spouse-ontario-cpp-amount"],
+          "add": ["adult-2.ontario.cpp-base-amount"],
+          "expected": 420.75,
+          "gap": 0.25
+        },
+        {
+          "label": "Employment insurance, ON, Lines 31200, spouse",
+          "amount": 196.00,
+          "from": ["spouse-ontario-ei-amount"],
+          "add": ["adult-2.ontario.ei-premium-amount"],
+          "expected": 195.60,
+          "gap": 0.40
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), ON, Line 33500, spouse",
+          "amount": 13605.00,
+          "from": ["spouse-ontario-credit-amounts"],
+          "add": ["adult-2.ontario.credit-amounts"],
+          "expected": 13605.35,
+          "gap": -0.35
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, ON, spouse",
+          "amount": 687.00,
+          "from": ["spouse-ontario-non-refundable-credits"],
+          "add": ["adult-2.ontario.non-refundable-credits"],
+          "expected": 687.07,
+          "gap": -0.07
+        },
+        {
+          "label": "Tax subtotal before dividend tax credits (A) - (C), ON, spouse",
+          "amount": 85.00,
+          "from": ["spouse-ontario-tax-after-credits"],
+          "add": ["adult-2.ontario.basic-tax"],
+          "expected": 0.00,
+          "gap": 85.00,
+          "explanation": "Le calculateur affiche le sous-total négatif, entre parenthèses (85,00 $ sans son signe) : l'impôt de l'Ontario de l'adulte 2 sur son revenu imposable (601,71 $) moins ses crédits non remboursables de l'Ontario (687,07 $). L'ON428 ne garde pas de négatif (ligne 53, « Ligne 51 moins ligne 52 (si négatif, inscrivez « 0 ») ») : la feuille inscrit 0,00 $, que la ligne suivante du calculateur, « Subtotal basic ON tax (zero if negative) », donne aussi."
+        },
+        {
+          "label": "Ontario provincial surtax, spouse",
+          "amount": 0.00,
+          "from": ["spouse-ontario-surtax"],
+          "add": ["adult-2.ontario.surtax"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Subtotal basic ON tax (zero if negative), Line 42900, spouse",
+          "amount": 0.00,
+          "from": ["spouse-ontario-basic-tax"],
+          "add": ["adult-2.ontario.tax-before-reduction"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Tax reduction - non-refundable, can’t exceed tax prior to reduction, spouse",
+          "amount": 0.00,
+          "from": ["spouse-ontario-tax-reduction"],
+          "add": ["adult-2.ontario.tax-reduction"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "ON low income individuals and families tax (LIFT) credit - non-refundable, spouse",
+          "amount": 0.00,
+          "from": ["spouse-ontario-lift-credit"],
+          "add": ["adult-2.ontario.lift.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Ontario health premium, spouse",
+          "amount": 0.00,
+          "from": ["spouse-ontario-health-premium"],
+          "add": ["adult-2.ontario.health-premium"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Provincial or territorial tax (zero if negative), Line 42800, spouse",
+          "amount": 0.00,
+          "from": ["spouse-ontario-tax"],
+          "add": ["adult-2.ontario.tax"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Total federal and ON income taxes, spouse",
+          "amount": 0.00,
+          "from": ["spouse-total-income-tax"],
+          "add": ["adult-2.total.income-tax"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "CPP & enhanced CPP paid on employment income, spouse",
+          "amount": 506.00,
+          "from": ["spouse-cpp-paid"],
+          "add": ["adult-2.cpp.base", "adult-2.cpp.first-enhancement", "adult-2.cpp.second-enhancement"],
+          "expected": 505.75,
+          "gap": 0.25
+        },
+        {
+          "label": "EI paid on employment income, spouse",
+          "amount": 196.00,
+          "from": ["spouse-ei-paid"],
+          "add": ["adult-2.ei.premium"],
+          "expected": 195.60,
+          "gap": 0.40
+        },
+        {
+          "label": "Total taxes, clawbacks, CPP/EI premiums, spouse",
+          "amount": 701.00,
+          "from": ["spouse-total"],
+          "add": ["adult-2.total.taxes-and-contributions"],
+          "expected": 701.35,
+          "gap": -0.35
+        },
+        {
+          "label": "Total taxes, clawbacks, CPP/EI premiums, taxpayer and spouse",
+          "amount": 34876.00,
+          "from": ["total", "spouse-total"],
+          "add": ["total.taxes-and-contributions"],
+          "expected": 34876.78,
+          "gap": -0.78
+        }
+      ]
+    },
+    {
+      "source": "cra-calculateur-prestations-enfants-familles",
+      "capture": "2026-11-25-cra-cfbc-ottawa-couple-125000-12000",
+      "flow": "cra-cfbc",
+      "lines": [
+        {
+          "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, montant trimestriel × 4",
+          "amount": 0.00,
+          "from": ["groceries"],
+          "add": ["benefits.groceries.benefit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Crédit de taxe de vente de l’Ontario, montant mensuel × 12",
+          "amount": 0.00,
+          "from": ["sales-tax"],
+          "add": ["benefits.ontario-sales-tax.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et l’impôt foncier, montant mensuel × 12",
+          "amount": 0.00,
+          "from": ["energy-property"],
+          "add": ["benefits.ontario-energy-property.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Prestation Trillium de l’Ontario, montant mensuel × 12",
+          "amount": 0.00,
+          "from": ["trillium"],
+          "add": ["benefits.ontario-sales-tax.credit", "benefits.ontario-energy-property.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Montant annuel de l’AACT (avance de l’Allocation canadienne pour les travailleurs)",
+          "amount": 0.00,
+          "from": ["workers-advance"],
+          "add": ["benefits.workers.benefit"],
+          "expected": 0.00,
+          "gap": 0.00
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "captured",
+    "by": "agent",
+    "on": "2026-11-25",
+    "note": "Lignes des allocations et crédits remboursables ajoutées le 2026-11-25 (tâche 2.12) : benefits.adjusted-family-net-income, benefits.groceries.*, benefits.workers.*, benefits.ontario-sales-tax.*, benefits.ontario-energy-property.* et benefits.total, avec leurs relevés d'oracle ; les lignes précédentes et leurs relevés ne changent pas."
+  }
+}

@@ -1,0 +1,21 @@
+32 canada.ca/impots
+Utilisez le même PM tout au long de l’année, sauf si un choix de cesser de cotiser au Régime de pensions du Canada ou la
+révocation d’un choix antérieur est fait.
+Exemption de base du RPC de l’employé pour diverses périodes de paie
+Tableau 6.1 Exemption de base
+Période de paie Exemption de base
+($)
+Annuelle (1) 3 500,00
+Semestrielle (2) 1 750,00
+Trimestrielle (4) 875,00
+Mensuelle (12) 291,66
+Bimensuelle (24) 145,83
+Aux deux semaines (26) 134,61
+Aux deux semaines (27) 129,62
+Hebdomadaire (52) 67,30
+Hebdomadaire (53) 66,03
+22 périodes de paie 159,09
+13 périodes de paie 269,23
+10 périodes de paie 350,00
+Quotidienne (240) 14,58
+Horaire (2000) 1,75

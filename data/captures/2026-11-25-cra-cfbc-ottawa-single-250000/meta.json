@@ -1,0 +1,47 @@
+{
+  "id": "2026-11-25-cra-cfbc-ottawa-single-250000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/calculateur-prestations-enfants-familles.html",
+  "finalUrl": "https://apps.cra-arc.gc.ca/ebci/icbc/prot/proc_ontario",
+  "capturedAt": "2026-11-25T16:52:45.732Z",
+  "httpStatus": 200,
+  "title": "Calculateur de prestations pour enfants et familles - Estimé des prestations",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "83385241c32c8d47dc61624c6ce2e9a3be3a7cc229c234ceca512d3fe386d88b",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "cra-cfbc",
+    "case": "data/reference-cases/2026/ottawa-single-250000.json",
+    "inputs": {
+      "taxYear": "2025",
+      "province": "ON",
+      "maritalStatus": "SINGLE",
+      "children": "0",
+      "birthDate": "1986-01-01",
+      "netIncome": "248873",
+      "workingIncome": "250000",
+      "rent": "18000",
+      "propertyTaxes": "0",
+      "northernOntario": "false",
+      "studentResidence": "false"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.7.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

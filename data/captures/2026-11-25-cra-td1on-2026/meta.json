@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-td1on-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26f.pdf",
+  "capturedAt": "2026-11-25T11:36:13.171Z",
+  "httpStatus": 200,
+  "title": "Déclaration des crédits d'impôt personnels de l'Ontario pour 2026",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "413138e5ca1c696562efe46c47ff500dba9b9f807abdb867e40e955e1d03994c",
+  "textSha256": "f6565b75afe82617321348eef697d121205a52efffbb606e978ee936907fcb7f",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

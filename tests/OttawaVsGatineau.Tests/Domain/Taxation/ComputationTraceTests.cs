@@ -58,4 +58,24 @@ public sealed class ComputationTraceTests
 
         Should.Throw<DomainException>(() => trace.Then(trace));
     }
+
+    [Fact]
+    public void Puts_each_step_of_an_adult_of_a_couple_under_its_prefix()
+    {
+        var trace = new ComputationTrace([Step("cpp.base", 1311.75m), Step("ei.premium", 489m)]);
+
+        var adult = trace.OfAdult(2);
+
+        adult.Steps.Select(step => step.LineId).ShouldBe(["adult-2.cpp.base", "adult-2.ei.premium"]);
+        adult.Step("adult-2.cpp.base").ShouldBe(new ComputationStep("adult-2.cpp.base", "Libellé de cpp.base", "t1", "ligne 1", Dollars(1311.75m)));
+        ComputationTrace.AdultPrefix(1).ShouldBe("adult-1.");
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(3)]
+    public void Refuses_an_adult_other_than_1_or_2(int adult)
+    {
+        Should.Throw<DomainException>(() => new ComputationTrace([Step("cpp.base", 1m)]).OfAdult(adult)).Message.ShouldContain("neither 1 nor 2");
+    }
 }

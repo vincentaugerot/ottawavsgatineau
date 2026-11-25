@@ -6,7 +6,8 @@ namespace OttawaVsGatineau.Features.Sources.GetSources;
 
 // Lists the sources of the registry with their citations, so that the maintainer knows what waits for a cross-check
 // (docs/architecture.md, D3; docs/sources/contre-verification.md). Written by hand on the form of hardslice-query --result filtered,
-// which requires a stored aggregate: this query reads the reference catalog, never the database (D6).
+// which requires a stored aggregate: this query reads the reference catalog, never the database, and returns a list, which
+// --result computed (one DTO) does not cover (D6, complement of 2026-11-24, task 2.H).
 // Year, from the query string: optional, the tax year of the reference files whose citations it keeps.
 // Status, from the query string: optional, the verification status of the citations it keeps, as the files write it (captured,
 // counter-checked, reviewed, disputed). With a filter, a source that keeps no citation is left out.

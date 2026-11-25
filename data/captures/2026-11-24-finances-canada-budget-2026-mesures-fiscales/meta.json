@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-24-finances-canada-budget-2026-mesures-fiscales",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://budget.canada.ca/2026/report-rapport/tm-mf-fr.html",
+  "finalUrl": "https://budget.canada.ca/2026/report-rapport/tm-mf-fr.html",
+  "capturedAt": "2026-11-24T22:48:55.672Z",
+  "httpStatus": 200,
+  "title": "Mesures fiscales : Renseignements supplémentaires | Budget 2026",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "5dc0b73eb241af140142dd4261affb21ed133b8126d76eb31e950a6d076f71fa",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

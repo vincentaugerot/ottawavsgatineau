@@ -1,6 +1,6 @@
 import type { Page } from 'playwright';
 import { CaptureError } from '../src/errors.ts';
-import { parseFrenchAmount, singleAdult, sum, type Flow, type FlowAmount, type FlowInputs } from '../src/flow.ts';
+import { oneAdult, parseFrenchAmount, sum, type Flow, type FlowAmount, type FlowInputs } from '../src/flow.ts';
 
 /**
  * The online payroll deductions calculator of the CRA (PDOC, « Calculateur en direct de retenues sur la paie », CDRP), in French.
@@ -12,6 +12,10 @@ import { parseFrenchAmount, singleAdult, sum, type Flow, type FlowAmount, type F
  * The personal credits are those of claim code 1 on the federal and provincial TD1 forms, the basic personal amount alone, which the
  * calculator reduces itself for a high income, from the pay of the period (T4127, formula of the BPAF).
  * The calculator computes the federal tax, and the provincial tax of every province but Quebec, whose tax Revenu Québec withholds.
+ * The province of employment is that of the workplace of the adult, the city of the employer, and not the side of the case: a commuter of
+ * Gatineau who works in Ottawa is paid in Ontario, a resident of Ottawa who works in Gatineau in Quebec.
+ * It computes the pay of one employee: for a couple, `--adult` chooses the adult whose salary it enters, one reading per adult with
+ * employment income, claim code 1 for each (an employer withholds without the spouse amount, which the T1 claims).
  */
 export const PERIODS = 10;
 
@@ -49,8 +53,11 @@ export const flow: Flow = {
   url: 'https://apps.cra-arc.gc.ca/ebci/rhpd/beta/entry',
   description: 'CRA payroll deductions online calculator: the annual salary in 10 pays of 2026, year to date replayed from pay to pay.',
 
-  inputsOf(referenceCase) {
-    const adult = singleAdult(referenceCase, 'cra-pdoc');
+  inputsOf(referenceCase, number) {
+    const adult = oneAdult(referenceCase, 'cra-pdoc', number);
+    if (adult.workplace === null) {
+      throw new CaptureError('invalid-argument', `The flow cra-pdoc computes a pay, and adult ${number ?? 1} of ${referenceCase.id} has no employment income.`);
+    }
     const province = PROVINCES[adult.workplace];
     if (province === undefined) {
       throw new CaptureError('invalid-argument', `The flow cra-pdoc needs a province of employment, and ${referenceCase.id} works at ${adult.workplace}.`);

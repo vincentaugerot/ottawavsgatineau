@@ -18,6 +18,16 @@ internal static class TaxationFiles
 
     public const string QuebecIncomeTaxFile = "data/2026/quebec/income-tax.json";
 
+    public const string FederalSettlementFile = "data/2026/federal/settlement.json";
+
+    public const string QuebecSettlementFile = "data/2026/quebec/settlement.json";
+
+    public const string FederalWithholdingFile = "data/2026/federal/withholding.json";
+
+    public const string OntarioWithholdingFile = "data/2026/ontario/withholding.json";
+
+    public const string QuebecWithholdingFile = "data/2026/quebec/withholding.json";
+
     public static readonly IReadOnlyDictionary<string, decimal> PayrollValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
     {
         ["cpp.maximumPensionableEarnings"] = 74600m,
@@ -32,6 +42,8 @@ internal static class TaxationFiles
         ["ei.maximumInsurableEarnings"] = 68900m,
         ["ei.employeeRate"] = 0.0163m,
         ["ei.quebecEmployeeRate"] = 0.013m,
+        ["cpp.quebecTaxTreatment.deductionRate"] = 0.01m,
+        ["cpp.quebecTaxTreatment.secondEnhancementDeductedShare"] = 1m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> QuebecPayrollValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -66,6 +78,10 @@ internal static class TaxationFiles
         ["basicPersonalAmount.reductionEndsAt"] = 258482m,
         ["canadaEmploymentAmount"] = 1501m,
         ["quebecAbatementRate"] = 0.165m,
+        ["spouseAmount.maximum"] = 16452m,
+        ["spouseAmount.minimum"] = 14829m,
+        ["eligibleDependantAmount.maximum"] = 16452m,
+        ["eligibleDependantAmount.minimum"] = 14829m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> OntarioIncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -95,6 +111,11 @@ internal static class TaxationFiles
         ["lowIncomeTaxCredit.reductionRate"] = 0.05m,
         ["lowIncomeTaxCredit.individualThreshold"] = 32500m,
         ["lowIncomeTaxCredit.familyThreshold"] = 65000m,
+        ["spouseAmount.baseAmount"] = 12132m,
+        ["spouseAmount.maximum"] = 11029m,
+        ["eligibleDependantAmount.baseAmount"] = 12132m,
+        ["eligibleDependantAmount.maximum"] = 11029m,
+        ["taxReduction.dependantChildAmount"] = 554m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> QuebecIncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -114,6 +135,99 @@ internal static class TaxationFiles
         ["livingAloneAmount.reductionThreshold"] = 42955m,
         ["livingAloneAmount.reductionRate"] = 0.1875m,
     };
+
+    // The values of the settlement files: the thresholds of the payroll of the commuter and of the reverse case (task 2.4), the transfer
+    // to Quebec, the instalments and the date of the Quebec balance of their cash flow (task 2.5).
+    public static readonly IReadOnlyDictionary<string, decimal> FederalSettlementValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["eiOverpayment.minimumInsurableEarnings"] = 2000m,
+        ["quebecTaxTransfer.maximumShare"] = 0.45m,
+        ["instalments.quebecResidentThreshold"] = 1800m,
+        ["instalments.otherResidentThreshold"] = 3000m,
+        ["instalments.dueDates[0].month"] = 3m,
+        ["instalments.dueDates[0].day"] = 15m,
+        ["instalments.dueDates[1].month"] = 6m,
+        ["instalments.dueDates[1].day"] = 15m,
+        ["instalments.dueDates[2].month"] = 9m,
+        ["instalments.dueDates[2].day"] = 15m,
+        ["instalments.dueDates[3].month"] = 12m,
+        ["instalments.dueDates[3].day"] = 15m,
+    };
+
+    public static readonly IReadOnlyDictionary<string, decimal> QuebecSettlementValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["qpipOutsideQuebec.minimumWorkIncome"] = 2000m,
+        ["instalments.threshold"] = 1800m,
+        ["instalments.dueDates[0].month"] = 3m,
+        ["instalments.dueDates[0].day"] = 15m,
+        ["instalments.dueDates[1].month"] = 6m,
+        ["instalments.dueDates[1].day"] = 15m,
+        ["instalments.dueDates[2].month"] = 9m,
+        ["instalments.dueDates[2].day"] = 15m,
+        ["instalments.dueDates[3].month"] = 12m,
+        ["instalments.dueDates[3].day"] = 15m,
+        ["balanceDueDate.month"] = 4m,
+        ["balanceDueDate.day"] = 30m,
+    };
+
+    // The constants of the withholding formulas, one per bracket of the income tax files above: the tax of the brackets below at the
+    // rate of each one, rounded to the dollar.
+    public static readonly IReadOnlyDictionary<string, decimal> FederalWithholdingValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["taxConstants[0]"] = 0m,
+        ["taxConstants[1]"] = 3804m,
+        ["taxConstants[2]"] = 10241m,
+    };
+
+    public static readonly IReadOnlyDictionary<string, decimal> OntarioWithholdingValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["taxConstants[0]"] = 0m,
+        ["taxConstants[1]"] = 2210m,
+        ["taxConstants[2]"] = 4376m,
+    };
+
+    public static readonly IReadOnlyDictionary<string, decimal> QuebecWithholdingValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["taxConstants[0]"] = 0m,
+        ["taxConstants[1]"] = 2717m,
+        ["taxConstants[2]"] = 8151m,
+        ["taxConstants[3]"] = 10465m,
+    };
+
+    public static string FederalWithholding(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("withholding", Values(FederalWithholdingValues, without, changed));
+
+    public static string OntarioWithholding(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("withholding", Values(OntarioWithholdingValues, without, changed), "ontario");
+
+    public static string QuebecWithholding(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("withholding", Values(QuebecWithholdingValues, without, changed), "quebec");
+
+    public static string FederalSettlement(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("settlement", Values(FederalSettlementValues, without, changed));
+
+    public static string QuebecSettlement(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("settlement", Values(QuebecSettlementValues, without, changed), "quebec");
+
+    // The seven files of the taxes and contributions and the three withholding files of the cash flow, each valid, one of them replaced
+    // when given.
+    public static ReferenceCatalog AllFiles(params (string Path, string Content)[] replaced)
+    {
+        (string Path, string Content)[] valid =
+        [
+            (PayrollFile, Payroll()),
+            (QuebecPayrollFile, QuebecPayroll()),
+            (IncomeTaxFile, IncomeTax()),
+            (OntarioIncomeTaxFile, OntarioIncomeTax()),
+            (QuebecIncomeTaxFile, QuebecIncomeTax()),
+            (FederalSettlementFile, FederalSettlement()),
+            (QuebecSettlementFile, QuebecSettlement()),
+            (FederalWithholdingFile, FederalWithholding()),
+            (OntarioWithholdingFile, OntarioWithholding()),
+            (QuebecWithholdingFile, QuebecWithholding()),
+        ];
+        return Catalog([.. valid.Select(file => replaced.FirstOrDefault(other => other.Path == file.Path) is { Path: not null } other ? other : file)]);
+    }
 
     public static string Payroll(string? without = null, (string Path, decimal Value)? changed = null) =>
         File("payroll", Values(PayrollValues, without, changed));
@@ -162,8 +276,9 @@ internal static class TaxationFiles
         return values;
     }
 
-    // The document, its values nested by their dotted paths, a path "name[n].field" in the item n of the list "name".
-    private static string File(string subject, Dictionary<string, decimal> values, string jurisdiction = "federal")
+    // The document, its values nested by their dotted paths, a path "name[n].field" in the item n of the list "name", and a last part
+    // "name[n]" the value n of the list "name".
+    public static string File(string subject, IReadOnlyDictionary<string, decimal> values, string jurisdiction = "federal")
     {
         var root = new SortedDictionary<string, object>(StringComparer.Ordinal);
         foreach (var (path, value) in values)
@@ -188,7 +303,17 @@ internal static class TaxationFiles
                 }
             }
 
-            node[parts[^1]] = value;
+            if (parts[^1].IndexOf('[', StringComparison.Ordinal) is var at and > 0)
+            {
+                var items = (SortedDictionary<int, decimal>)(node.TryGetValue(parts[^1][..at], out var list)
+                    ? list
+                    : node[parts[^1][..at]] = new SortedDictionary<int, decimal>());
+                items[int.Parse(parts[^1][(at + 1)..^1], System.Globalization.CultureInfo.InvariantCulture)] = value;
+            }
+            else
+            {
+                node[parts[^1]] = value;
+            }
         }
 
         return $$"""{ "year": 2026, "jurisdiction": "{{jurisdiction}}", "subject": "{{subject}}", {{Members(root)}} }""";
@@ -202,6 +327,7 @@ internal static class TaxationFiles
         decimal number => ReferenceFiles.Cited(number),
         SortedDictionary<string, object> child => $"{{ {Members(child)} }}",
         SortedDictionary<int, SortedDictionary<string, object>> list => $"[ {string.Join(", ", list.Values.Select(item => $"{{ {Members(item)} }}"))} ]",
+        SortedDictionary<int, decimal> values => $"[ {string.Join(", ", values.Values.Select(value => ReferenceFiles.Cited(value)))} ]",
         _ => throw new ArgumentException($"Unexpected value {value}.", nameof(value)),
     };
 }

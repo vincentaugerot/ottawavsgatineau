@@ -1,0 +1,38 @@
+24 canada.ca/impots
+Saskatchewan
+LCP = Le moins élevé des deux montants suivants :
+i) 875 $;
+ii) 17,5 % du montant déduit ou retenu pour la période de paie pour acquérir votre bien, par l’employé, d’actions
+approuvées du capital-actions d’une société à capital de risque de travailleurs visés par règlement
+Remarque :
+Le crédit maximal du LCP pour toute l’année ne peut pas dépasser 875 $.
+Yukon
+K4P = Le moins élevé des deux montants :
+i) 0,064 × A*;
+ii) 0,064 × CCE
+CCE est une valeur indexée. Voir le Tableau 8.2 Autres taux et montants dans le chapitre 8.
+* Aux fins du calcul de crédit pour emploi, le facteur A représente le revenu annuel brut d’une charge ou d’un emploi avant les
+déductions. Inclure seulement les montants d’une charge ou d’un emploi, les montants que vous trouvez normalement dans la
+boîte 14 de votre/vos feuillet(s) T4.
+Extérieur du Canada et au Canada au-delà des limites d’une province ou d’un territoire
+V, V1, V2, S et LCP = 0 $
+Étape 6 – Formules pour calculer une estimation des retenues d’impôt fédéral et
+provincial ou territorial (T) pour la période de paie
+T = [(T1 + T2) / P] + L
+Vous pouvez arrondir le résultat au plus proche multiple de 0,05 $ ou au centième près 0,01 $.
+Employés du Québec, de l’extérieur du Canada ou au Canada au-delà des limites d’une province ou d’un
+territoire seulement :
+T = (T1 / P) + L
+Vous pouvez arrondir le résultat au plus proche multiple de 0,05 $ ou au centième près 0,01 $.
+Employés à commission ayant rempli le formulaire TD1X :
+T = Retenues d’impôt à effectuer sur les commissions courantes (facteur G)
+= [(T1 + T2) / (I1 / G)] + L
+Vous pouvez arrondir le résultat au plus proche multiple de 0,05 $ ou au centième près 0,01 $.
+Chapitre 5 – Option 2 – Formules de calcul d’impôt basé sur
+l’étalement cumulatif
+Les formules de l’option 2 sont destinées aux employés dont la rémunération varie considérablement d’une période de paie à
+l’autre. Avec les formules de l’option 2, le montant d’impôt à déduire est basé sur la comparaison entre le revenu imposable
+annuel projeté (y compris les primes) et le montant d’impôt déjà déduit durant l’année. L’option 2 fonctionne bien pour les
+employés qui occupent un emploi pendant toute une année civile. Si le revenu de l’employé est relativement stable d’une période
+de paie à l’autre, il n’y aura pas de différence significative entre l’impôt déduit avec l’option 2 et celui déduit avec l’option 1.
+Les sections qui suivent expliquent comment l’option 2 fonctionne.

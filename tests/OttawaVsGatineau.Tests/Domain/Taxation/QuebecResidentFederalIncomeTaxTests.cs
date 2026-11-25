@@ -6,33 +6,34 @@ namespace OttawaVsGatineau.Tests.Domain.Taxation;
 
 public sealed class QuebecResidentFederalIncomeTaxTests
 {
-    private static readonly decimal[] SampleAmounts = [75000m, 865m, 9827m, 15000m, 3524.50m, 845m, 375m, 1500m, 2124.45m, 1155.38m];
+    private static FederalIncomeTax Federal(bool reduced = false, Province residence = Province.Quebec) => new(
+        residence,
+        Dollars(75000m),
+        QppAmounts(865m, 3524.50m, 845m, 375m),
+        Dollars(9827m),
+        Dollars(15000m),
+        reduced,
+        Dollars(1500m),
+        Dollars(2124.45m));
 
-    private static QuebecResidentFederalIncomeTax Sample(bool reduced = false) => Build([.. SampleAmounts.Select(amount => (Money?)Dollars(amount))], reduced);
+    private static QuebecResidentFederalIncomeTax Sample(bool reduced = false) => new(Federal(reduced), Dollars(1155.38m));
 
     [Fact]
-    public void Holds_its_amounts_and_computes_the_lines_that_follow_from_them()
+    public void Holds_the_federal_income_tax_of_its_t1_and_the_abatement_and_computes_the_tax_after_it()
     {
         var tax = Sample();
 
+        tax.Federal.ShouldBe(Federal());
         tax.EmploymentIncome.ShouldBe(Dollars(75000m));
-        tax.QppEnhancedDeduction.ShouldBe(Dollars(865m));
+        tax.Contributions.ShouldBe(QppAmounts(865m, 3524.50m, 845m, 375m));
         tax.NetIncome.ShouldBe(Dollars(74135m));
-        tax.TaxableIncome.ShouldBe(Dollars(74135m));
-        tax.TaxOnTaxableIncome.ShouldBe(Dollars(9827m));
-        tax.BasicPersonalAmount.ShouldBe(Dollars(15000m));
-        tax.BasicPersonalAmountReduced.ShouldBeFalse();
-        tax.QppBaseAmount.ShouldBe(Dollars(3524.50m));
-        tax.EiPremiumAmount.ShouldBe(Dollars(845m));
-        tax.QpipPremiumAmount.ShouldBe(Dollars(375m));
-        tax.CanadaEmploymentAmount.ShouldBe(Dollars(1500m));
-        tax.CreditAmounts.ShouldBe(Dollars(21244.50m));
-        tax.NonRefundableCredits.ShouldBe(Dollars(2124.45m));
+        tax.Federal.CreditAmounts.ShouldBe(Dollars(21244.50m));
         tax.BasicTax.ShouldBe(Dollars(7702.55m));
         tax.NetTax.ShouldBe(Dollars(7702.55m));
         tax.QuebecAbatement.ShouldBe(Dollars(1155.38m));
         tax.TaxAfterAbatement.ShouldBe(Dollars(6547.17m));
         tax.ShouldBe(Sample());
+        tax.ShouldNotBe(Sample(reduced: true));
     }
 
     [Fact]
@@ -59,49 +60,18 @@ public sealed class QuebecResidentFederalIncomeTaxTests
     }
 
     [Fact]
-    public void Traces_a_reduced_basic_personal_amount_on_the_federal_worksheet()
+    public void Refuses_a_missing_federal_income_tax_or_one_of_a_resident_of_ontario()
     {
-        var step = Sample(reduced: true).Trace.Step("federal.basic-personal-amount");
-
-        step.Form.ShouldBe("t1-federal-worksheet");
-        step.FormLine.ShouldBe("ligne 30000, lignes 1 à 11 (puis T1, 30000)");
-    }
-
-    [Theory]
-    [InlineData(0)]
-    [InlineData(1)]
-    [InlineData(2)]
-    [InlineData(3)]
-    [InlineData(4)]
-    [InlineData(5)]
-    [InlineData(6)]
-    [InlineData(7)]
-    [InlineData(8)]
-    [InlineData(9)]
-    public void Refuses_a_missing_or_negative_amount(int index)
-    {
-        Money?[] amounts = [.. SampleAmounts.Select(amount => (Money?)Dollars(amount))];
-
-        amounts[index] = null;
-        Should.Throw<DomainException>(() => Build(amounts));
-        amounts[index] = Dollars(-0.01m);
-        Should.Throw<DomainException>(() => Build(amounts)).Message.ShouldContain("negative");
+        Should.Throw<DomainException>(() => new QuebecResidentFederalIncomeTax(null!, Money.Zero)).Message.ShouldContain("needs the tax of its T1");
+        Should.Throw<DomainException>(() => new QuebecResidentFederalIncomeTax(Federal(residence: Province.Ontario), Money.Zero))
+            .Message.ShouldContain("resident of Ontario");
     }
 
     [Fact]
-    public void Refuses_a_deduction_or_a_canada_employment_amount_above_the_employment_income_and_an_abatement_above_the_basic_tax()
+    public void Refuses_a_missing_or_negative_abatement_and_an_abatement_above_the_basic_tax()
     {
-        Money?[] deduction = [Dollars(1000m), Dollars(1000.01m), Money.Zero, Dollars(15000m), Money.Zero, Money.Zero, Money.Zero, Dollars(1000m), Money.Zero, Money.Zero];
-        Should.Throw<DomainException>(() => Build(deduction)).Message.ShouldContain("above the employment income");
-
-        Money?[] employmentAmount = [Dollars(1000m), Money.Zero, Money.Zero, Dollars(15000m), Money.Zero, Money.Zero, Money.Zero, Dollars(1000.01m), Money.Zero, Money.Zero];
-        Should.Throw<DomainException>(() => Build(employmentAmount)).Message.ShouldContain("above the employment income");
-
-        Money?[] abatement = [.. SampleAmounts.Select(amount => (Money?)Dollars(amount))];
-        abatement[9] = Dollars(7702.56m);
-        Should.Throw<DomainException>(() => Build(abatement)).Message.ShouldContain("above the basic federal tax");
+        Should.Throw<DomainException>(() => new QuebecResidentFederalIncomeTax(Federal(), null!)).Message.ShouldContain("missing or negative");
+        Should.Throw<DomainException>(() => new QuebecResidentFederalIncomeTax(Federal(), Dollars(-0.01m))).Message.ShouldContain("negative");
+        Should.Throw<DomainException>(() => new QuebecResidentFederalIncomeTax(Federal(), Dollars(7702.56m))).Message.ShouldContain("above the basic federal tax");
     }
-
-    private static QuebecResidentFederalIncomeTax Build(Money?[] amounts, bool reduced = false) =>
-        new(amounts[0]!, amounts[1]!, amounts[2]!, amounts[3]!, reduced, amounts[4]!, amounts[5]!, amounts[6]!, amounts[7]!, amounts[8]!, amounts[9]!);
 }

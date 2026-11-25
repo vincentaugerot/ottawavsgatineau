@@ -1,0 +1,74 @@
+{
+  "flow": "cra-cfbc",
+  "case": "data/reference-cases/2026/ottawa-single-250000.json",
+  "inputs": {
+    "taxYear": "2025",
+    "province": "ON",
+    "maritalStatus": "SINGLE",
+    "children": "0",
+    "birthDate": "1986-01-01",
+    "netIncome": "248873",
+    "workingIncome": "250000",
+    "rent": "18000",
+    "propertyTaxes": "0",
+    "northernOntario": "false",
+    "studentResidence": "false"
+  },
+  "amounts": [
+    {
+      "key": "total",
+      "label": "Le montant total estimé de prestation",
+      "amount": 0
+    },
+    {
+      "key": "groceries-quarterly",
+      "label": "Le montant trimestriel de l’Allocation canadienne pour l’épicerie et les besoins essentiels",
+      "amount": null
+    },
+    {
+      "key": "groceries",
+      "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, montant trimestriel × 4",
+      "amount": null
+    },
+    {
+      "key": "trillium-monthly",
+      "label": "Montant mensuel de la prestation trillium de l’Ontario",
+      "amount": null
+    },
+    {
+      "key": "trillium",
+      "label": "Prestation Trillium de l’Ontario, montant mensuel × 12",
+      "amount": null
+    },
+    {
+      "key": "energy-property-monthly",
+      "label": "Montant mensuel du crédit d’impôt de l’Ontario pour les coûts d’énergie et l’impôt foncier",
+      "amount": null
+    },
+    {
+      "key": "energy-property",
+      "label": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et l’impôt foncier, montant mensuel × 12",
+      "amount": null
+    },
+    {
+      "key": "sales-tax-monthly",
+      "label": "Montant mensuel du crédit de taxe de vente de l’Ontario",
+      "amount": null
+    },
+    {
+      "key": "sales-tax",
+      "label": "Crédit de taxe de vente de l’Ontario, montant mensuel × 12",
+      "amount": null
+    },
+    {
+      "key": "workers-advance",
+      "label": "Montant annuel de l’AACT (avance de l’Allocation canadienne pour les travailleurs)",
+      "amount": null
+    },
+    {
+      "key": "workers-advance-total",
+      "label": "Montant total annuel de l’AACT",
+      "amount": null
+    }
+  ]
+}

@@ -1,8 +1,11 @@
 using FluentValidation;
+using OttawaVsGatineau.Features.Benefits;
+using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
 using OttawaVsGatineau.Shared.Messaging;
+using OttawaVsGatineau.Shared.Persistence;
 
 namespace OttawaVsGatineau.Features.Comparison;
 
@@ -13,11 +16,15 @@ public static class ComparisonModule
     public const string Route = "/comparisons";
 
     // Handlers are registered by their contract only: endpoints reach them through IMediator, never directly.
-    // The household budget of each year is built here from the parameters that AddTaxationModule translated and the edition of the
-    // catalog that AddSourcesModule loaded, both of which must come first in Program.cs.
+    // The household budget of each year is built once, when the application starts (AddSingletonBuiltAtStart), from the parameters of
+    // Taxation, those of Childcare, those of Benefits and the edition of the catalog of Sources, read from the provider: the order of the modules in Program.cs does not matter.
     public static IServiceCollection AddComparisonModule(this IServiceCollection services) =>
         services
-            .AddSingleton(ComparisonReference.From(Registered<TaxationReference>(services, "AddTaxationModule"), Registered<ReferenceCatalog>(services, "AddSourcesModule").Edition))
+            .AddSingletonBuiltAtStart(provider => ComparisonReference.From(
+                provider.GetRequiredService<TaxationReference>(),
+                provider.GetRequiredService<ChildcareReference>(),
+                provider.GetRequiredService<BenefitsReference>(),
+                provider.GetRequiredService<ReferenceCatalog>().Edition))
             .AddScoped<IRequestHandler<CompareHouseholdsQuery, ComparisonDto>, CompareHouseholdsHandler>()
             .AddScoped<IValidator<CompareHouseholdsQuery>, CompareHouseholdsValidator>();
 
@@ -28,10 +35,4 @@ public static class ComparisonModule
         CompareHouseholdsEndpoint.Map(group);
         return endpoints;
     }
-
-    // The instance that another module registered, which must come first in Program.cs.
-    private static T Registered<T>(IServiceCollection services, string registration) where T : class =>
-        services.LastOrDefault(service => service.ServiceType == typeof(T))?.ImplementationInstance as T
-        ?? throw new InvalidOperationException(
-            $"{nameof(AddComparisonModule)} composes the {typeof(T).Name} that {registration} registers: call {registration} first.");
 }

@@ -1,6 +1,7 @@
 using FluentValidation;
 using OttawaVsGatineau.Features.Sources.GetSources;
 using OttawaVsGatineau.Shared.Messaging;
+using OttawaVsGatineau.Shared.Persistence;
 
 namespace OttawaVsGatineau.Features.Sources;
 
@@ -11,11 +12,12 @@ public static class SourcesModule
     public const string Route = "/sources";
 
     // Handlers are registered by their contract only: endpoints reach them through IMediator, never directly.
-    // The reference catalog is read here, while the application registers its services: invalid reference data throw a
-    // ReferenceDataException that lists every error, and the application never starts on them.
+    // The reference catalog is read once, when the application starts and before its first request (AddSingletonBuiltAtStart):
+    // invalid reference data throw a ReferenceDataException that lists every error with its file and JSON path, and the application
+    // never starts on them.
     public static IServiceCollection AddSourcesModule(this IServiceCollection services) =>
         services
-            .AddSingleton(ReferenceCatalog.LoadEmbedded())
+            .AddSingletonBuiltAtStart(_ => ReferenceCatalog.LoadEmbedded())
             .AddScoped<IRequestHandler<GetSourcesQuery, IReadOnlyList<SourceDto>>, GetSourcesHandler>()
             .AddScoped<IValidator<GetSourcesQuery>, GetSourcesValidator>();
 

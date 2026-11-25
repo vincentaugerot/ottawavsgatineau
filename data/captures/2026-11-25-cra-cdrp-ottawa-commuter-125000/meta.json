@@ -1,0 +1,41 @@
+{
+  "id": "2026-11-25-cra-cdrp-ottawa-commuter-125000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/entry",
+  "finalUrl": "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/results",
+  "capturedAt": "2026-11-25T09:25:36.065Z",
+  "httpStatus": 200,
+  "title": "Calcul du salaire : résultats",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "82372d70f66a36fa368e219dc1d3df2b9121cdc3ae8111864f2bd6c5a6f75796",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "cra-pdoc",
+    "case": "data/reference-cases/2026/ottawa-commuter-125000.json",
+    "inputs": {
+      "year": "2026",
+      "province": "QUEBEC",
+      "periods": "10",
+      "salaryPerPeriod": "12500.00",
+      "claimCode": "CLAIM_CODE_1"
+    },
+    "pages": 10
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

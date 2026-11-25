@@ -30,6 +30,15 @@ public sealed partial class ReferenceDataTests
     }
 
     [Fact]
+    public void Every_period_of_effect_of_the_reference_data_is_well_formed()
+    {
+        var catalog = ReferenceCatalog.LoadEmbedded();
+
+        EffectivePeriods.ErrorsOf(catalog).ShouldBeEmpty();
+        catalog.Document(2026, Jurisdiction.Quebec, "benefits").Count("$.familyAllowance.periods").ShouldBeGreaterThan(0);
+    }
+
+    [Fact]
     public void The_examples_of_the_README_of_data_are_valid_and_quoted_in_their_capture()
     {
         var readme = File.ReadAllText(Path.Combine(Repository.Data, "README.md"));

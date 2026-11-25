@@ -1,0 +1,159 @@
+{
+  "flow": "finances-quebec-revenu-disponible",
+  "case": "data/reference-cases/2026/gatineau-couple-85000-0.json",
+  "inputs": {
+    "situation": "Couple",
+    "income": "85000",
+    "age": "40",
+    "income2": "0",
+    "age2": "40",
+    "children": "Aucun enfant"
+  },
+  "amounts": [
+    {
+      "key": "disposable-income",
+      "label": "Revenu disponible, 2026",
+      "amount": 63104
+    },
+    {
+      "key": "quebec-total",
+      "label": "Régime fiscal du Québec, 2026",
+      "amount": -7637
+    },
+    {
+      "key": "quebec-income-tax",
+      "label": "Régime fiscal du Québec : Impôt sur le revenu des particuliers, 2026",
+      "amount": -7637
+    },
+    {
+      "key": "quebec-social-assistance",
+      "label": "Aide sociale, 2026",
+      "amount": null
+    },
+    {
+      "key": "quebec-family-allowance",
+      "label": "Allocation famille, 2026",
+      "amount": null
+    },
+    {
+      "key": "quebec-school-supplies",
+      "label": "Supplément pour l’achat de fournitures scolaires, 2026",
+      "amount": null
+    },
+    {
+      "key": "quebec-work-premium",
+      "label": "Prime au travail, 2026",
+      "amount": null
+    },
+    {
+      "key": "quebec-solidarity",
+      "label": "Crédit pour la solidarité, 2026",
+      "amount": null
+    },
+    {
+      "key": "quebec-grocery-payment",
+      "label": "Versement spécial pour l’épicerie et l’énergie, 2026",
+      "amount": null
+    },
+    {
+      "key": "quebec-childcare",
+      "label": "Crédit d’impôt pour frais de garde d’enfants, 2026",
+      "amount": null
+    },
+    {
+      "key": "quebec-housing-allowance",
+      "label": "Allocation-logement, 2026",
+      "amount": null
+    },
+    {
+      "key": "quebec-medical-expenses",
+      "label": "Crédit d’impôt remboursable pour frais médicaux, 2026",
+      "amount": null
+    },
+    {
+      "key": "quebec-seniors",
+      "label": "Montant pour le soutien des aînés, 2026",
+      "amount": null
+    },
+    {
+      "key": "federal-total",
+      "label": "Régime fiscal fédéral, 2026",
+      "amount": -6571
+    },
+    {
+      "key": "federal-income-tax",
+      "label": "Régime fiscal fédéral : Impôt sur le revenu des particuliers, 2026",
+      "amount": -6571
+    },
+    {
+      "key": "federal-child-benefit",
+      "label": "Allocation canadienne pour enfants, 2026",
+      "amount": null
+    },
+    {
+      "key": "federal-groceries-benefit",
+      "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, 2026",
+      "amount": null
+    },
+    {
+      "key": "federal-workers-benefit",
+      "label": "Allocation canadienne pour les travailleurs, 2026",
+      "amount": null
+    },
+    {
+      "key": "federal-old-age-security",
+      "label": "Programme de la Sécurité de la vieillesse, 2026",
+      "amount": null
+    },
+    {
+      "key": "federal-medical-expenses",
+      "label": "Supplément remboursable pour frais médicaux, 2026",
+      "amount": null
+    },
+    {
+      "key": "contributions",
+      "label": "Cotisations, 2026",
+      "amount": -7688
+    },
+    {
+      "key": "ei",
+      "label": "Assurance-emploi, 2026",
+      "amount": -896
+    },
+    {
+      "key": "qpip",
+      "label": "Régime québécois d’assurance parentale (RQAP), 2026",
+      "amount": -366
+    },
+    {
+      "key": "qpip-rate-reduction",
+      "label": "Réduction du taux de cotisation au RQAP, 2026",
+      "amount": 54
+    },
+    {
+      "key": "qpp",
+      "label": "Régime de rentes du Québec (RRQ), 2026",
+      "amount": -4895
+    },
+    {
+      "key": "qpp-rate-reduction",
+      "label": "Réduction du taux de cotisation au RRQ, 2026",
+      "amount": 71
+    },
+    {
+      "key": "health-services-fund",
+      "label": "Fonds des services de santé, 2026",
+      "amount": null
+    },
+    {
+      "key": "drug-insurance",
+      "label": "Régime d’assurance médicaments du Québec, 2026",
+      "amount": -1532
+    },
+    {
+      "key": "childcare-fees",
+      "label": "Frais de garde, 2026",
+      "amount": null
+    }
+  ]
+}

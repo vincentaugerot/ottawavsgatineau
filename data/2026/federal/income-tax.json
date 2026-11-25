@@ -282,6 +282,86 @@
       }
     }
   },
+  "spouseAmount": {
+    "maximum": {
+      "value": 16452,
+      "citation": {
+        "source": "cra-indexation-montants-2026",
+        "quote": "Montant pour époux ou conjoint de fait (maximum) pour les particuliers dont le revenu net pour l’année est inférieur ou égal au montant à partir duquel le taux d’impôt de 29 % s’applique Note de bas de page 1 16 452 $",
+        "location": "Tableau « Montants relatifs aux crédits d'impôt non remboursables », ligne « Montant pour époux ou conjoint de fait (maximum) [...] inférieur ou égal [...] 29 % », colonne 2026",
+        "capture": "2026-11-24-cra-indexation-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier jusqu’au seuil de la tranche à 29 % ; il s’élimine progressivement selon le revenu du particulier, non celui du conjoint (note de bas de page 1), entre les seuils du montant personnel de base."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "minimum": {
+      "value": 14829,
+      "citation": {
+        "source": "cra-indexation-montants-2026",
+        "quote": "Montant pour époux ou conjoint de fait (maximum) pour les particuliers dont le revenu net pour l’année est supérieur au montant à partir duquel le taux d’impôt de 33 % s’applique Note de bas de page 1 14 829 $",
+        "location": "Tableau « Montants relatifs aux crédits d'impôt non remboursables », ligne « Montant pour époux ou conjoint de fait (maximum) [...] supérieur [...] 33 % », colonne 2026",
+        "capture": "2026-11-24-cra-indexation-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier au-delà du seuil de la tranche à 33 %, où l’élimination progressive est complète."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
+  "eligibleDependantAmount": {
+    "maximum": {
+      "value": 16452,
+      "citation": {
+        "source": "cra-indexation-montants-2026",
+        "quote": "Montant pour une personne à charge admissible (maximum) pour les particuliers dont le revenu net pour l’année est inférieur ou égal au montant à partir duquel le taux d’impôt de 29 % s’applique Note de bas de page 1 16 452 $",
+        "location": "Tableau « Montants relatifs aux crédits d'impôt non remboursables », ligne « Montant pour une personne à charge admissible (maximum) [...] inférieur ou égal [...] 29 % », colonne 2026",
+        "capture": "2026-11-24-cra-indexation-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier jusqu’au seuil de la tranche à 29 % ; comme le montant pour conjoint, il s’élimine progressivement selon le revenu du particulier, non celui de la personne à charge (note de bas de page 1), entre les seuils du montant personnel de base, et se réduit du revenu net de la personne à charge (TD1 de 2026, ligne 8)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "minimum": {
+      "value": 14829,
+      "citation": {
+        "source": "cra-indexation-montants-2026",
+        "quote": "Montant pour une personne à charge admissible (maximum) pour les particuliers dont le revenu net pour l’année est supérieur ou égal au montant à partir duquel le taux d’impôt de 33 % s’applique Note de bas de page 1 14 829 $",
+        "location": "Tableau « Montants relatifs aux crédits d'impôt non remboursables », ligne « Montant pour une personne à charge admissible (maximum) [...] supérieur ou égal [...] 33 % », colonne 2026",
+        "capture": "2026-11-24-cra-indexation-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier au-delà du seuil de la tranche à 33 %, où l’élimination progressive est complète."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
   "canadaEmploymentAmount": {
     "value": 1501,
     "citation": {

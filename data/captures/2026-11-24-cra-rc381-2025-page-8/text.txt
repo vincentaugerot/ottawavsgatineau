@@ -1,0 +1,42 @@
+Protégé B une fois rempli
+Partie 3 – Cotisations au RPC/RRQ pour le revenu d'emploi (suite)
+Partie 3a – Montant de la ligne 69 est positif
+70
+Cotisations de base pour les revenus d'emploi :
+Inscrivez le montant de la ligne 52.
+Inscrivez ce montant (en dollars et en cents) à la ligne 30800 de votre déclaration. (2)
+71Montant de la ligne 59
+72Montant de la ligne 67 (s'il y en a) +
+73
+Déduction pour les cotisations bonifiées sur un revenu d'emploi :
+Ligne 71 plus ligne 72
+Inscrivez ce montant (en dollars et en cents) à la ligne 22215 de votre déclaration. =
+74
+Paiement en trop :
+Inscrivez le montant de la ligne 69.
+Inscrivez ce montant (en dollars et en cents) à la ligne 44800 de votre déclaration. (3)
+Partie 3b – Montant de la ligne 69 est « 0 » ou négatif
+75
+Si le montant de la ligne 53 est positif ou « 0 », inscrivez le montant de la ligne 52 à la ligne 75
+et à la ligne 81, et continuez à la ligne 82. Sinon, inscrivez le montant de la ligne 49 et continuez
+à la ligne 76.
+Si le montant de la ligne 53 est négatif :
+76Inscrivez le montant de la ligne 53 comme montant positif.
+77
+Si le montant de la ligne 53 est négatif et celui de la ligne 60 est
+positif, inscrivez le montant le moins élevé : ligne 60 ou ligne 76.
+Sinon, inscrivez « 0 ». –Ż +
+78Ligne 76 moins ligne 77 =
+79Ligne 75 plus ligne 77 =
+80
+Si le montant de la ligne 68 et celui de la ligne 78 sont tous deux positifs, inscrivez le montant
+le moins élevé. Sinon, inscrivez « 0 ». +
+81
+Cotisations de base pour les revenus d'emploi :
+Ligne 79 plus ligne 80
+Inscrivez ce montant (en dollars et en cents) à la ligne 30800 de votre déclaration. (2) =
+(2) Si vous êtes un résident d'une province ou d'un territoire autre que le Québec, inscrivez aussi ce montant (en dollars et en
+cents) à la ligne 58240 de votre formulaire 428 provincial ou territorial.
+(3) Si vous êtes un résident de la province de Québec, consultez la ligne 452 du Guide de la déclaration de revenus
+de Revenu Québec;
+RC381 F (25) Page 8 de 21

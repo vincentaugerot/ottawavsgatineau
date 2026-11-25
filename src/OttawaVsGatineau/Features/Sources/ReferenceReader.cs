@@ -1,14 +1,15 @@
 using OttawaVsGatineau.Domain;
 using OttawaVsGatineau.Domain.Taxation;
-using OttawaVsGatineau.Features.Sources;
 
-namespace OttawaVsGatineau.Features.Taxation;
+namespace OttawaVsGatineau.Features.Sources;
 
 // Reads the cited values of one reference document into the value objects of the domain and gathers its errors, each naming the file
 // and the path at fault: a value missing, a value the domain refuses, or a rule between values reported at the path of their group.
 // A group is built only when every value it needs was read, so that one error is never reported twice. Each cited value found is
-// added to read, when given: the values the parameters are translated from, whose citations give the confidence of a result.
-internal sealed class ReferenceReader(ReferenceDocument document, ICollection<ReferenceValue>? read = null)
+// added to read, when given: the values the parameters are translated from, whose citations give the confidence of a result. It is a
+// type of the contract of Sources, beside ReferenceDocument, so that each module translates its own files with it (Taxation, then
+// Childcare in task 2.14).
+public sealed class ReferenceReader(ReferenceDocument document, ICollection<ReferenceValue>? read = null)
 {
     private readonly List<string> _errors = [];
 
@@ -23,6 +24,10 @@ internal sealed class ReferenceReader(ReferenceDocument document, ICollection<Re
         document.FindValue(path) is null ? null : Money(path);
 
     public Rate? Rate(string path) => Read(path, value => new Rate(value));
+
+    // The rate at that path, or null without error when the file has none there, such as the reduction of a tier of one rate.
+    public Rate? OptionalRate(string path) =>
+        document.FindValue(path) is null ? null : Rate(path);
 
     // The number at that path as the file writes it, such as a multiplier; null, with an error, when the file has none there.
     public decimal? Number(string path)

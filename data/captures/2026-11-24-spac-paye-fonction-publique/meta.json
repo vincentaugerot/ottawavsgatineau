@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-24-spac-paye-fonction-publique",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/administration-paye/acces-mise-a-jour-renseignements-paye/comment-fonctionne-paye-fonction-publique.html",
+  "finalUrl": "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/administration-paye/acces-mise-a-jour-renseignements-paye/comment-fonctionne-paye-fonction-publique.html",
+  "capturedAt": "2026-11-24T22:49:03.489Z",
+  "httpStatus": 200,
+  "title": "Comment fonctionne la paye de la fonction publique - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "4ef03dc8265a63a2392e0f6669d3085a9b8a3dd2e4dbc0a9cd2b9922198cb5a6",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

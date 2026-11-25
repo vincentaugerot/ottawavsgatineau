@@ -1,0 +1,298 @@
+{
+  "year": 2026,
+  "jurisdiction": "ontario",
+  "subject": "benefits",
+  "ontarioChildBenefit": {
+    "maximumPerChild": {
+      "value": 1760,
+      "citation": {
+        "source": "ontario-prestation-ontarienne-enfants",
+        "quote": "La Prestation ontarienne pour enfants peut atteindre 1 760 $ par enfant et par année selon :",
+        "location": "Section « Obtenir votre versement mensuel », premier paragraphe (page mise à jour le 30 juin 2026)",
+        "capture": "2026-11-25-ontario-prestation-ontarienne-enfants",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant annuel maximal par enfant de moins de 18 ans, lu tel quel sur la page mise à jour pour juillet 2026 ; il recoupe le montant mensuel de l’ARC pour juillet 2026 à juin 2027 (146,66 $, soit 1 760 $ divisé par 12 et tronqué au cent)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "reductionThreshold": {
+      "value": 26865,
+      "citation": {
+        "source": "cra-programmes-ontario",
+        "quote": "Si votre revenu net familial rajusté est supérieur à 26 865 $ vous pourriez recevoir une partie de la prestation.",
+        "location": "Section « Prestation ontarienne pour enfants (POE) », mois de juillet 2026 à juin 2027",
+        "capture": "2026-11-25-cra-programmes-ontario",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Revenu familial net rajusté au-delà duquel la prestation des versements de juillet 2026 à juin 2027 diminue, lu tel quel (le seuil de base de 20 000 $ de la loi, indexé)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "reductionRate": {
+      "value": 0.08,
+      "citation": {
+        "source": "ontario-loi-2007-impots",
+        "quote": "«C» représente 8 pour cent de l’excédent éventuel, sur 20 000 $, du revenu modifié du particulier pour l’année de base à l’égard du mois.",
+        "location": "Loi de 2007 sur les impôts, article 104, paragraphe (5), élément « C » de la formule",
+        "capture": "2026-11-25-ontario-loi-2007-impots",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de réduction de la prestation sur le revenu familial au-delà du seuil, le même quel que soit le nombre d’enfants, lu tel quel dans la loi codifiée au 20 novembre 2026 et écrit en fraction ; le seuil de 20 000 $ est celui de base, indexé."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
+  "salesTaxCredit": {
+    "amountPerPerson": {
+      "value": 378,
+      "citation": {
+        "source": "cra-programmes-ontario",
+        "quote": "le programme prévoit un crédit annuel maximum de 378 $ pour chaque adulte et chaque enfant d’une famille.",
+        "location": "Section « Crédit de taxe de vente de l'Ontario (CTVO) », versements calculés d’après la déclaration de 2025 (juillet 2026 à juin 2027)",
+        "capture": "2026-11-25-cra-programmes-ontario",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Crédit annuel maximal par adulte et par enfant de la famille, lu tel quel ; la page de l’Ontario donne le même montant (378 $ pour soi, le conjoint et chaque enfant de moins de 19 ans)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "singleReductionThreshold": {
+      "value": 29047,
+      "citation": {
+        "source": "cra-programmes-ontario",
+        "quote": "Si vous êtes un particulier célibataire sans enfants, le crédit sera réduit d'un montant équivalant à 4 % de votre revenu net rajusté qui dépasse 29 047 $.",
+        "location": "Section « Crédit de taxe de vente de l'Ontario (CTVO) », versements calculés d’après la déclaration de 2025 (juillet 2026 à juin 2027)",
+        "capture": "2026-11-25-cra-programmes-ontario",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Revenu net rajusté au-delà duquel le crédit d’une personne seule sans enfants diminue, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "familyReductionThreshold": {
+      "value": 36309,
+      "citation": {
+        "source": "cra-programmes-ontario",
+        "quote": "Si vous êtes un parent célibataire ou que vous êtes marié ou que vous vivez avec un conjoint de fait, le crédit sera réduit d'un montant équivalant à 4 % du revenu net familial rajusté qui dépasse 36 309 $.",
+        "location": "Section « Crédit de taxe de vente de l'Ontario (CTVO) », versements calculés d’après la déclaration de 2025 (juillet 2026 à juin 2027)",
+        "capture": "2026-11-25-cra-programmes-ontario",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Revenu familial net rajusté au-delà duquel le crédit d’un parent seul ou d’un couple diminue, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "reductionRate": {
+      "value": 0.04,
+      "citation": {
+        "source": "cra-programmes-ontario",
+        "quote": "Si vous êtes un particulier célibataire sans enfants, le crédit sera réduit d'un montant équivalant à 4 % de votre revenu net rajusté qui dépasse 29 047 $.",
+        "location": "Section « Crédit de taxe de vente de l'Ontario (CTVO) », versements calculés d’après la déclaration de 2025 (juillet 2026 à juin 2027)",
+        "capture": "2026-11-25-cra-programmes-ontario",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de réduction, le même pour une personne seule et une famille, lu tel quel et écrit en fraction."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
+  "energyAndPropertyTaxCredit": {
+    "rentOccupancyCostRate": {
+      "value": 0.2,
+      "citation": {
+        "source": "cra-cioceif-feuille-seules-2026",
+        "quote": "Multipliez votre loyer payé en Ontario pour 2025 par 20 %.",
+        "location": "Étape 1, « Coût d'habitation », première ligne",
+        "capture": "2026-11-25-cra-cioceif-feuille-seules-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Part du loyer payé qui compte comme coût d’habitation, lue telle quelle et écrite en fraction ; les feuilles des couples et des familles monoparentales ont la même étape."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "energyComponentMaximum": {
+      "value": 290,
+      "citation": {
+        "source": "cra-cioceif-feuille-seules-2026",
+        "quote": "Votre composante pour les coûts d'énergie est D ou 290,00 $, si ce dernier montant est le moins élevé.",
+        "location": "Étape 2, « Composante coûts d'énergie »",
+        "capture": "2026-11-25-cra-cioceif-feuille-seules-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Plafond de la composante énergie, le moins élevé du coût d’habitation et de ce montant, lu tel quel ; le même pour un couple et une famille monoparentale."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "propertyTaxComponent": {
+      "occupancyCostRate": {
+        "value": 0.1,
+        "citation": {
+          "source": "cra-cioceif-feuille-seules-2026",
+          "quote": "Multipliez le résultat calculé à l'Étape 1 par 10 %.",
+          "location": "Étape 3, « Composante impôts fonciers », ligne A",
+          "capture": "2026-11-25-cra-cioceif-feuille-seules-2026",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Part du coût d’habitation qui forme la composante impôts fonciers, lue telle quelle et écrite en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "occupancyCostRateMaximum": {
+        "value": 944,
+        "citation": {
+          "source": "cra-cioceif-feuille-seules-2026",
+          "quote": "Inscrivez le montant A ou 944,00 $, si ce dernier montant est le moins élevé.",
+          "location": "Étape 3, « Composante impôts fonciers », ligne B",
+          "capture": "2026-11-25-cra-cioceif-feuille-seules-2026",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Plafond de la part de 10 % du coût d’habitation, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "baseAmount": {
+        "value": 73,
+        "citation": {
+          "source": "cra-cioceif-feuille-seules-2026",
+          "quote": "Ajoutez 73,00 $ à B.",
+          "location": "Étape 3, « Composante impôts fonciers », ligne C",
+          "capture": "2026-11-25-cra-cioceif-feuille-seules-2026",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant ajouté à la part plafonnée ; la composante est le moins élevé de cette somme et du coût d’habitation (dernière ligne de l’étape 3), lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    },
+    "singleReductionThreshold": {
+      "value": 29047,
+      "citation": {
+        "source": "cra-cioceif-feuille-seules-2026",
+        "quote": "Soustrayez 29 047 $ de votre revenu net familial rajusté pour 2025",
+        "location": "Étape 4, ligne B, feuille des personnes seules sans enfants de moins de 64 ans",
+        "capture": "2026-11-25-cra-cioceif-feuille-seules-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Revenu net rajusté au-delà duquel le crédit d’une personne seule sans enfants diminue, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "familyReductionThreshold": {
+      "value": 36309,
+      "citation": {
+        "source": "cra-cioceif-feuille-couples-2026",
+        "quote": "Soustrayez 36 309,00 $ de votre revenu net familial rajusté pour 2025",
+        "location": "Étape 4, ligne B, feuille des personnes mariées ou conjoints de fait de moins de 64 ans",
+        "capture": "2026-11-25-cra-cioceif-feuille-couples-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Revenu familial net rajusté au-delà duquel le crédit d’un couple diminue, lu tel quel ; la feuille des personnes seules ayant la garde exclusive d’un enfant donne le même seuil (36 309 $)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "reductionRate": {
+      "value": 0.02,
+      "citation": {
+        "source": "cra-cioceif-feuille-seules-2026",
+        "quote": "Multipliez B par 2 %.",
+        "location": "Étape 4, ligne C",
+        "capture": "2026-11-25-cra-cioceif-feuille-seules-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de réduction sur le revenu au-delà du seuil, le même dans les trois feuilles, lu tel quel et écrit en fraction."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  }
+}

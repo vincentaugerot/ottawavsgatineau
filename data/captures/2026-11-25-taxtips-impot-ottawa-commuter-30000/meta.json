@@ -1,0 +1,41 @@
+{
+  "id": "2026-11-25-taxtips-impot-ottawa-commuter-30000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "finalUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "capturedAt": "2026-11-25T09:19:26.916Z",
+  "httpStatus": 200,
+  "title": "Tax Calculator 2025 and 2026 Canada",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "cb982102e1b9371995075af4e2c2a7b323f2e534de89d109f2e11fcc2cea3913",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "taxtips-ontario",
+    "case": "data/reference-cases/2026/ottawa-commuter-30000.json",
+    "inputs": {
+      "province": "ON",
+      "year": "2026",
+      "birthYear": "1986",
+      "workersBenefit": "N",
+      "employmentIncome": "30000"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

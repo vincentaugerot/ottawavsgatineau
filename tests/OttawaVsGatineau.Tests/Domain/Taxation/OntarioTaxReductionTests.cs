@@ -50,4 +50,24 @@ public sealed class OntarioTaxReductionTests
     {
         Should.Throw<DomainException>(() => TaxReduction().For(Dollars(-1m)));
     }
+
+    // ON428, lines 75 to 78: the part for the dependent children added to the basic amount before the multiplier.
+    [Theory]
+    [InlineData(0, 0, 0)]
+    [InlineData(0, 400, 200)]
+    [InlineData(554, 1000, 708)]
+    [InlineData(1108, 1000, 1000)]
+    [InlineData(554, 1708, 0)]
+    public void Adds_the_part_for_the_dependent_children_to_the_basic_amount(decimal children, decimal tax, decimal expected)
+    {
+        // (300 $ + part) × 2: 600 $ without children, 1 708 $ with 554 $, 2 816 $ with 1 108 $.
+        TaxReduction().For(Dollars(tax), Dollars(children)).ShouldBe(Dollars(expected));
+    }
+
+    [Fact]
+    public void Refuses_a_negative_tax_or_part_for_the_children()
+    {
+        Should.Throw<DomainException>(() => TaxReduction().For(Dollars(-1m), Money.Zero));
+        Should.Throw<DomainException>(() => TaxReduction().For(Money.Zero, Dollars(-1m)));
+    }
 }

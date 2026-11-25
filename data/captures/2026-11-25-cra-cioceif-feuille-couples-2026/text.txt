@@ -1,0 +1,109 @@
+Passer au contenu principal
+Passer à « Au sujet du gouvernement »
+Passer à la version HTML simplifiée
+Sélection de la langue
+English
+Government of Canada
+Recherche
+Rechercher ARC
+Recherche
+Menu
+MENU
+PRINCIPAL
+ 
+Se connecter
+Se connecter à l'ARC
+Vous êtes ici :
+Canada.ca Impôts Crédits d’impôt et prestations pour les particuliers Aperçu des prestations pour enfants et familles Programmes provinciaux et territoriaux Feuilles de calcul pour le crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers (CIOCEIF) Feuilles de calcul pour le crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers (CIOCEIF) pour 2026
+Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers (CIOCEIF) pour 2026 – Feuille de calcul pour personnes mariées ou conjoints de fait qui ont ou n'ont pas d'enfants
+
+Télécharger une feuille de calcul en format pdf.
+
+Faites les calculs ci-dessous si, le 31 décembre 2025, vous aviez un époux ou un conjoint de fait et vous étiez tous les deux âgé de moins de 64 ans. Utilisez cette feuille de calcul, que vous ayez ou non des enfants.
+
+Remarque :
+
+Si l'un des deux est âgé de 64 ans ou plus au 31 décembre 2025, vous devriez alors utiliser la feuille de calcul intitulée, Feuille de calcul pour personnes âgées, mariées ou conjoints de fait qui ont ou n'ont pas d'enfants.
+
+Étape 1 - Coût d'habitation
+Multipliez votre Loyer payé en Ontario pour 2025 par 20 %.
+Ajoutez votre Impôt foncier payé en Ontario pour 2025.
+Ajoutez 25,00 $ si vous habitiez dans une résidence étudiante.
+
+Ceci est votre coût d'habitation.
+
+Étape 2 - Composante coûts d'énergie
+Multipliez le montant payé pour l'hébergement dans une résidence publique ou à but non lucratif pour des soins de longue durée en Ontario pour 2025 par 20 %.
+Ajoutez le total des coûts d'énergie payés pour votre résidence principale située sur une réserve en Ontario pour 2025.
+Ajoutez le résultat de l'Étape 1.
+Soustrayez 25,00 $ si vous habitiez dans une résidence étudiante.
+
+Votre composante pour les coûts d'énergie est D ou 290,00 $, si ce dernier montant est le moins élevé.
+
+Étape 3 - Composante impôts fonciers
+Multipliez le résultat calculé à l'Étape 1 par 10 %.
+Inscrivez le montant A ou 944,00 $, si ce dernier montant est le moins élevé.
+Ajoutez 73,00 $ à B.
+
+Votre composante pour les impôts fonciers est C ou le résultat de l'Étape 1, si ce dernier montant est le moins élevé.
+
+Étape 4 - Crédit d'impôt pour les coûts d'énergie et les impôts fonciers
+Additionnez le résultat de l'Étape 2 et le résultat de l'Étape 3.
+Soustrayez 36 309,00 $ de votre revenu net familial rajusté pour 2025 (si le résultat est négatif, inscrivez « 0 »).
+Multipliez B par 2 %.
+Soustrayez C de A.
+Divisez D par 12.
+
+D est votre versement annuel du CIOCEIF.
+
+E est votre versement mensuel du CIOCEIF.
+
+Si le montant annuel du CIOCEIF additionné, s'il y a lieu, à celui du crédit annuel de la taxe de vente de l'Ontario et du crédit pour les coûts d'énergie dans le Nord de l'Ontario est :
+
+de 2,00 $ ou moins, vous ne recevrez aucun versement;
+entre 2,01 $ et 10,00 $, vous recevrez un versement de 10,00 $;
+de 500,00 $ ou moins, le contribuable recevra un montant forfaitaire au lieu d'un versement mensuel.
+
+Le premier versement mensuel de 2026 pour la prestation trillium de l'Ontario, incluant la partie CIOCEIF sera émis le 10 juillet 2026.
+
+Cependant, si vous avez fait un choix dans votre déclaration pour 2025 d'attendre de recevoir la PTO 2026 auquel vous avez droit, ce paiement sera versé le 10 juin 2027.
+
+Feuilles de calcul pour le CIOCEIF pour 2026
+
+Détails de la page
+Donnez votre rétroaction sur cette page
+Avez-vous trouvé ce que vous cherchiez?
+Oui Non
+ 2026-07-30
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l’ARC
+Mettre à jour vos renseignements
+À propos de l'ARC
+Gouvernement du Canada
+Toutes les coordonnées
+Ministères et organismes
+À propos du gouvernement
+Thèmes et sujets
+Emplois
+Immigration et citoyenneté
+Voyage et tourisme
+Entreprises
+Prestations
+Santé
+Impôts
+Environnement et ressources naturelles
+Sécurité nationale et défense
+Culture, histoire et sport
+Services de police, justice et urgences
+Transport et infrastructure
+Le Canada et le monde
+Argent et finances
+Science et innovation
+Autochtones
+Vétérans et militaires
+Jeunesse
+Gérer les événements de la vie
+Organisation du gouvernement du Canada
+Médias sociaux Applications mobiles À propos de Canada.ca Avis Confidentialité
+ 

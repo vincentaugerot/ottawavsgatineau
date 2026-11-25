@@ -6,7 +6,7 @@ using OttawaVsGatineau.Tests.Features.Sources;
 namespace OttawaVsGatineau.Tests.Features.Taxation;
 
 // A reference case of data/reference-cases/2026/ (docs/architecture.md, D5), as the tests of the calculations read it: the employment
-// income of its single adult, its lines whose identifier starts with one of the prefixes, in the order of the file, and the
+// income of its adult, adult 1 for a couple (task 2.8), whose adults AdultsOf reads, its lines whose identifier starts with one of the prefixes, in the order of the file, and the
 // comparisons of its oracle readings. The expected amounts are read from the case, never written in a test.
 internal sealed partial record ReferenceCase(
     string Id, Money EmploymentIncome, IReadOnlyList<ReferenceCase.Line> Lines, IReadOnlyList<ReferenceCase.OracleLine> OracleLines)
@@ -17,11 +17,27 @@ internal sealed partial record ReferenceCase(
     public static TheoryData<string> Gatineau() =>
         ["gatineau-single-30000", "gatineau-single-55000", "gatineau-single-85000", "gatineau-single-125000", "gatineau-single-250000"];
 
+    // The commuter of Gatineau, a resident of Quebec whose employer is in Ottawa (workplace ottawa), task 2.3.
+    public static TheoryData<string> GatineauCommuter() =>
+        ["gatineau-commuter-30000", "gatineau-commuter-55000", "gatineau-commuter-85000", "gatineau-commuter-125000", "gatineau-commuter-250000"];
+
+    // The reverse case, a resident of Ottawa whose employer is in Gatineau (workplace gatineau), task 2.3.
+    public static TheoryData<string> OttawaCommuter() =>
+        ["ottawa-commuter-30000", "ottawa-commuter-55000", "ottawa-commuter-85000", "ottawa-commuter-125000", "ottawa-commuter-250000"];
+
+    // The prefixes of the lines of the cash flow of a commuter (withholding.*, settlement.*, instalments.*), which task 2.5 computes:
+    // the annual taxes and contributions never read them.
+    public static readonly string[] CashFlowPrefixes = ["withholding.", "settlement.", "instalments."];
+
+    // The prefix of the benefits of the household (benefits.*, task 2.12), without the prefix of an adult in a couple, which task 2.15
+    // computes on the line "Allocations et crédits remboursables": the taxes and contributions never read them.
+    public const string BenefitsPrefix = "benefits.";
+
     public static ReferenceCase Read(string id, params string[] prefixes)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
         var root = json.RootElement;
-        var adult = root.GetProperty("household").GetProperty("adults").EnumerateArray().Single();
+        var adult = root.GetProperty("household").GetProperty("adults").EnumerateArray().First();
         var lines = root.GetProperty("lines").EnumerateArray()
             .Select(line => new Line(
                 line.GetProperty("id").GetString()!,
@@ -44,6 +60,62 @@ internal sealed partial record ReferenceCase(
 
         return new ReferenceCase(id, new Money(adult.GetProperty("employmentIncome").GetDecimal()), lines, oracleLines);
     }
+
+    // The couples of task 2.7, each compared to itself on the other side of the river (data/reference-cases/README.md, pairs).
+    public static TheoryData<string> Couples() =>
+    [
+        "ottawa-couple-55000-55000", "ottawa-couple-85000-0", "ottawa-couple-125000-12000", "ottawa-commuter-couple-85000-55000",
+        "gatineau-couple-55000-55000", "gatineau-couple-85000-0", "gatineau-couple-125000-12000", "gatineau-commuter-couple-85000-55000",
+    ];
+
+    // The families of task 2.13, each compared to itself on the other side of the river (data/reference-cases/README.md, pairs): a parent
+    // alone and couples with children in care, subsidized or not, or of school age.
+    public static TheoryData<string> Families() =>
+    [
+        "ottawa-single-parent-55000", "ottawa-family-subsidized-85000-55000", "ottawa-family-unsubsidized-85000-55000", "ottawa-family-school-age-125000-0",
+        "gatineau-single-parent-55000", "gatineau-family-subsidized-85000-55000", "gatineau-family-unsubsidized-85000-55000", "gatineau-family-school-age-125000-0",
+    ];
+
+    // The children of the household of the case, in its order: the age of each and its childcare, null when it is not in care.
+    public static IReadOnlyList<(int Age, (int DaysPerWeek, bool Subsidized, decimal? DailyRate)? Childcare)> ChildrenOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return
+        [
+            .. json.RootElement.GetProperty("household").GetProperty("children").EnumerateArray().Select(child => (
+                child.GetProperty("age").GetInt32(),
+                child.TryGetProperty("childcare", out var childcare)
+                    ? ((int, bool, decimal?)?)(
+                        childcare.GetProperty("daysPerWeek").GetInt32(),
+                        childcare.GetProperty("subsidized").GetBoolean(),
+                        childcare.TryGetProperty("dailyRate", out var rate) ? rate.GetDecimal() : null)
+                    : null)),
+        ];
+    }
+
+    // The employment income and the workplace (ottawa, gatineau or none) of each adult of the household of the case, adult 1 first.
+    public static IReadOnlyList<(Money EmploymentIncome, string? Workplace)> AdultsOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return
+        [
+            .. json.RootElement.GetProperty("household").GetProperty("adults").EnumerateArray().Select(adult => (
+                new Money(adult.GetProperty("employmentIncome").GetDecimal()),
+                adult.TryGetProperty("workplace", out var workplace) ? workplace.GetString() : null)),
+        ];
+    }
+
+    // The annual rent of the household of the case, in its written assumption (task 2.10), which the Ontario energy and property tax
+    // credit reads; null when the case gives none.
+    public static Money? AnnualRentOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return json.RootElement.GetProperty("household").TryGetProperty("annualRent", out var rent) ? new Money(rent.GetDecimal()) : null;
+    }
+
+    // The same case without its lines whose identifier starts with one of the prefixes.
+    public ReferenceCase Except(params string[] prefixes) =>
+        this with { Lines = [.. Lines.Where(line => !prefixes.Any(prefix => line.Id.StartsWith(prefix, StringComparison.Ordinal)))] };
 
     // The label of each line identifier, from the table of data/reference-cases/README.md.
     public static IReadOnlyDictionary<string, string> Labels()
@@ -81,6 +153,17 @@ internal sealed partial record ReferenceCase(
     public sealed record OracleLine(
         string Source, string Label, decimal Amount, IReadOnlyList<string> Add, IReadOnlyList<string> Subtract, decimal Expected, string? Explanation)
     {
+        // Whether the comparison reads a line of the cash flow of a commuter, which task 2.5 computes.
+        public bool ReadsTheCashFlow =>
+            Add.Concat(Subtract).Any(line => CashFlowPrefixes.Any(prefix => line.StartsWith(prefix, StringComparison.Ordinal)));
+
+        // Whether the comparison reads a benefit of the household, which task 2.15 computes: BenefitsCasesTests compares those readings.
+        public bool ReadsTheBenefits =>
+            Add.Concat(Subtract).Any(line => line.StartsWith(BenefitsPrefix, StringComparison.Ordinal));
+
+        // The same comparison on other lines, such as those of the case of the same household whose employer is on its side.
+        public OracleLine On(Func<string, string> line) => this with { Add = [.. Add.Select(line)], Subtract = [.. Subtract.Select(line)] };
+
         // The sum that this comparison covers, read from a trace.
         public Money In(ComputationTrace trace) =>
             Add.Aggregate(Money.Zero, (sum, line) => sum + trace.Step(line).Amount)

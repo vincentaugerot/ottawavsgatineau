@@ -1,0 +1,48 @@
+30 canada.ca/impots
+Pour déterminer les cotisations au RRQ pour les employés qui ont été transférés au Québec
+par leur employeur à partir d’un autre emplacement hors Québec au cours de l’année – pour
+les employés à commission seulement
+C = Le moins élevé des montants suivants :
+(i) 4 479,30 $ × (PM/12) – [(D × (0,0630/0,0595)*) + DQ];
+(ii) 0,0630 × [G – (3 500,00 $ × N / 365, minimum 67,30 $)]
+Si le résultat est négatif, C = 0 $.
+* Ce facteur n’a pas besoin d’être arrondi.
+Pour déterminer les cotisations au RPC2 pour les employés recevant un traitement ou un
+salaire
+C2 = Le moins élevé des montants suivants :
+(i) 416,00 $ × (PM/12) – D2*;
+(ii) (PITCA + PI – W) × 0,04
+Si le résultat est négatif, C2 = 0 $.
+* Pour les employés employés au Québec, utilisez D2Q au lieu de D2.
+W = Le plus élevé des montants suivants :
+(i) PITCA;
+(ii) MGAP × (PM/12)
+Pour déterminer les cotisations au RPC2 – pour les employés à commission seulement
+C2 = Le moins élevé des montants suivants :
+(i) 416,00 $ × (PM/12) – D2*;
+(ii) (GTCA + G – W) × 0,04
+Si le résultat est négatif, C2 = 0 $.
+* Pour les employés employés au Québec, utilisez D2Q au lieu de D2.
+W = Le plus élevé des montants suivants :
+(i) GTCA;
+(ii) MGAP × (PM/12)
+Pour déterminer les cotisations au RPC2 des employés qui ont été transférés par leur
+employeur du Québec à un endroit à l’extérieur du Québec au cours de l’année recevant un
+traitement ou un salaire
+C2 = Le moins élevé des montants suivants :
+(i) 416,00 $ × (PM/12) – [(D2Q × (0,04/0,04)) + D2];
+(ii) (PITCA + PI – W ) × 0,04
+Si le résultat est négatif, C2 = 0 $.
+W = Le plus élevé des montants suivants :
+(i) PITCA;
+(ii) MGAP × (PM/12)
+Pour déterminer les cotisations au RPC2 pour les employés qui ont été transférés par leur
+employeur du Québec à un endroit à l’extérieur du Québec au cours de l’année – pour les
+employés à commission seulement
+C2 = Le moins élevé des montants suivants :
+(i) 416,00 $ × (PM/12) – [(D2Q × (0,04/0,04)) + D2];
+(ii) (GTCA + G – W) × 0,04
+Si le résultat est négatif, C2 = 0 $.
+W = Le plus élevé des montants suivants :
+(i) GTCA;
+(ii) MGAP × (PM/12)

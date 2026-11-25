@@ -1,0 +1,518 @@
+Passer au contenu principal
+Passer à « À propos de ce site
+Passer à la version HTML simplifiée
+Language selection
+English
+Recherche
+Rechercher dans Canada.ca
+Recherche
+Menu
+MENU 
+PRINCIPAL
+You are here:
+Canada.caMinistère de la JusticeSite Web de la législationLégislationLois codifiéesL.R.C. (1985), ch. 1 (5e suppl.) -  Table des matières
+Loi de l’impôt sur le revenu (L.R.C. (1985), ch. 1 (5e suppl.))
+
+Texte complet :  
+
+HTML
+Texte complet : Loi de l’impôt sur le revenu
+ (Boutons d’accessibilité disponibles) | XML
+Texte complet : Loi de l’impôt sur le revenu
+ [14529 KB] |  PDF
+Texte complet : Loi de l’impôt sur le revenu
+ [22873 KB]
+
+Loi à jour 2026-10-29; dernière modification 2026-06-18 Versions antérieures
+
+Aller à la page complète	Table des matières
+
+Note marginale :
+Frais de garde d’enfants.
+
+63 (1) Sous réserve du paragraphe (2), lorsque le formulaire prescrit contenant les renseignements prescrits accompagne la déclaration de revenu d’un contribuable produite en vertu de la présente partie pour une année d’imposition (à l’exclusion de celle produite ou déposée en application des paragraphes 70(2) ou 104(23), de l’alinéa 128(2)e) ou du paragraphe 150(4)), est déductible dans le calcul du revenu du contribuable pour l’année le montant qu’il demande, ne dépassant pas le total des montants représentant chacun un montant, au titre des frais de garde d’enfants engagés pour des services rendus au cours de l’année relativement à un enfant admissible du contribuable, payé :
+
+a) par le contribuable, lorsqu’il est un contribuable visé au paragraphe (2) et que la personne assumant les frais d’entretien de l’enfant pour l’année est une personne visée à la division (i)(D) de l’élément C de la formule figurant à l’alinéa (2)b);
+
+b) par le contribuable ou la personne assumant les frais d’entretien de l’enfant pour l’année, dans les autres cas,
+
+dans la mesure où le montant :
+
+c) n’est pas inclus par un autre particulier dans le calcul du montant déductible en vertu du présent paragraphe;
+
+d) n’est pas un montant (sauf un montant qui est inclus dans le calcul du revenu d’un particulier et qui n’est pas déductible dans le calcul de son revenu imposable) à l’égard duquel un particulier a droit, ou avait droit, à un remboursement ou à une autre forme d’aide,
+
+et dont le paiement est établi par la présentation au ministre d’un ou de plusieurs reçus délivrés par le bénéficiaire du paiement et portant, lorsque celui-ci est un particulier, le numéro d’assurance sociale de ce particulier; le total ne peut toutefois être supérieur à l’excédent éventuel du montant visé à l’alinéa e) sur le total visé à l’alinéa f):
+
+e) le moins élevé des montants suivants :
+
+(i) les 2/3 du revenu gagné du contribuable pour l’année,
+
+(ii) le total des montants représentant chacun le montant annuel de frais de garde d’enfants pour un enfant admissible du contribuable pour l’année,
+
+f) le total des montants représentant chacun un montant déduit en vertu du présent article, à l’égard des enfants admissibles du contribuable pour l’année, dans le calcul du revenu pour l’année d’un particulier, autre que le contribuable, à qui le paragraphe (2) s’applique pour l’année.
+
+Note marginale :
+Revenu supérieur à celui de la personne assumant les frais d’entretien
+
+(2) Dans le cas où le revenu, pour une année d’imposition, d’un contribuable qui a un enfant admissible pour l’année dépasse le revenu, pour cette année, d’une personne assumant les frais d’entretien de l’enfant (les deux revenus étant censément calculés sans le présent article et les alinéas 60v.1) et w)), le montant que le contribuable peut déduire en application du paragraphe (1) pour l’année au titre des frais de garde d’enfants ne peut dépasser le moins élevé des montants suivants :
+
+a) le montant qu’il pourrait, sans le présent paragraphe, déduire pour l’année en vertu du paragraphe (1);
+
+b) le montant obtenu par la formule suivante :
+
+A × C
+
+où :
+
+A
+représente le total des montants représentant chacun le montant périodique de frais de garde d’enfants pour un enfant admissible du contribuable pour l’année,
+B
+[Abrogé, 2001, ch. 17, art. 42]
+C
+la somme des nombres suivants :
+
+(i) le nombre de semaines de l’année au cours desquelles les frais de garde d’enfants ont été engagés et tout au long desquelles la personne assumant les frais d’entretien était :
+
+(A) soit un étudiant qui fréquente un établissement d’enseignement agréé ou une école secondaire et y est inscrit à un programme d’une durée d’au moins trois semaines consécutives, aux cours ou aux travaux duquel chaque étudiant doit consacrer au moins dix heures par semaine,
+
+(B) soit une personne qu’un médecin en titre ou un infirmier praticien atteste par écrit être quelqu’un qui, selon le cas :
+
+(I) a été dans l’incapacité de s’occuper de ses enfants en raison de l’infirmité mentale ou physique qu’elle a et de l’obligation, tout au long d’une période d’au moins deux semaines de l’année, de garder le lit, de demeurer dans un fauteuil roulant ou d’effectuer un séjour dans un hôpital, un asile ou tout autre établissement semblable,
+
+(II) a été au cours de l’année et sera vraisemblablement, pendant une longue période indéfinie, dans l’incapacité de s’occuper de ses enfants en raison de l’infirmité mentale ou physique qu’elle a,
+
+(C) soit une personne qui a été détenue dans une prison ou dans un établissement semblable tout au long d’une période d’au moins deux semaines de l’année,
+
+(D) soit une personne qui, pour cause d’échec de son mariage ou union de fait, vit séparée du contribuable à la fin de l’année et pendant une période d’au moins 90 jours ayant commencé au cours de l’année,
+
+(ii) le nombre de mois de l’année (sauf un mois qui comprend tout ou partie d’une semaine comprise dans le nombre de semaines visé au sous-alinéa (i)), dont chacun est un mois au cours duquel les frais de garde d’enfants ont été engagés et la personne assumant les frais d’entretien était un étudiant qui fréquente un établissement d’enseignement agréé ou une école secondaire et y est inscrit à un programme d’une durée d’au moins trois semaines consécutives, aux cours duquel chaque étudiant doit consacrer au moins douze heures par mois.
+
+Note marginale :
+Revenu égal à celui de la personne assumant les frais d’entretien
+
+(2.1) Pour l’application du présent article, dans le cas où, au cours d’une année d’imposition, le revenu d’un contribuable qui a un enfant admissible pour l’année est égal au revenu de la personne assumant les frais d’entretien de l’enfant (les deux revenus étant censément calculés sans le présent article et les alinéas 60v.1) et w)), ni le contribuable ni la personne n’ont droit à la déduction prévue au présent article, sauf s’ils choisissent conjointement de traiter le revenu de l’un d’eux comme étant plus élevé que celui de l’autre pour l’année.
+
+Note marginale :
+Dépenses d’étudiant
+
+(2.2) Un montant ne dépassant pas le montant déterminé selon le paragraphe (2.3) est déductible dans le calcul du revenu d’un contribuable pour une année d’imposition si les conditions suivantes sont réunies :
+
+a) le contribuable est, au cours de l’année, un étudiant qui fréquente un établissement d’enseignement agréé ou une école secondaire et y est inscrit à un programme d’une durée d’au moins trois semaines consécutives, selon le cas :
+
+(i) aux cours ou aux travaux duquel chaque étudiant doit consacrer au moins dix heures par semaine,
+
+(ii) aux cours duquel chaque étudiant doit consacrer au moins douze heures par mois;
+
+b) il n’existe pas de personne assumant les frais d’entretien d’un enfant admissible du contribuable pour l’année ou le revenu du contribuable pour l’année dépasse celui de la personne assumant les frais d’entretien de l’enfant pour l’année, à supposer que les deux revenus sont calculés compte non tenu du présent article et des alinéas 60v.1) et w);
+
+c) le formulaire prescrit contenant les renseignements prescrits accompagne la déclaration de revenu du contribuable pour l’année, à l’exclusion de celle produite ou déposée en application des paragraphes 70(2) ou 104(23), de l’alinéa 128(2)e) ou du paragraphe 150(4).
+
+Note marginale :
+Montant déductible
+
+(2.3) Pour l’application du paragraphe (2.2), le montant déterminé quant à un contribuable pour une année d’imposition correspond au moins élevé des montants suivants :
+
+a) l’excédent du total des montants représentant chacun un montant payé au titre des frais de garde d’enfants engagés pour des services rendus au cours de l’année à l’égard d’un enfant admissible du contribuable sur le montant qui est déductible en application du paragraphe (1) dans le calcul du revenu du contribuable pour l’année;
+
+b) les deux tiers du revenu du contribuable pour l’année calculé compte non tenu du présent article et des alinéas 60v.1) et w);
+
+c) le résultat du calcul suivant :
+
+A × C
+
+où :
+
+A
+représente le total des montants représentant chacun le montant périodique de frais de garde d’enfants pour un enfant admissible du contribuable pour l’année,
+B
+[Abrogé, 2001, ch. 17, art. 42]
+C
+:
+
+(i) s’il existe une personne assumant les frais d’entretien d’un enfant admissible du contribuable pour l’année, la somme des nombres suivants :
+
+(A) le nombre de semaines de l’année au cours desquelles le contribuable et cette personne étaient des étudiants qui seraient visés à l’alinéa (2.2)a) en l’absence de son sous-alinéa (ii),
+
+(B) le nombre de mois de l’année (sauf celui qui comprend tout ou partie d’une semaine comprise dans le nombre de semaines visé à la division (A)), au cours desquels le contribuable et cette personne étaient des étudiants visés à l’alinéa (2.2)a),
+
+(ii) dans les autres cas, la somme des nombres suivants :
+
+(A) le nombre de semaines de l’année au cours desquelles le contribuable était un étudiant qui serait visé à l’alinéa (2.2)a) en l’absence de son sous-alinéa (ii),
+
+(B) le nombre de mois de l’année (sauf celui qui comprend tout ou partie d’une semaine comprise dans le nombre de semaines visé à la division (A)), au cours desquels le contribuable était un étudiant visé à l’alinéa (2.2)a);
+
+d) l’excédent du total calculé selon le sous-alinéa (1)e)(ii) à l’égard d’enfants admissibles du contribuable pour l’année sur le montant qui est déductible en application du paragraphe (1) dans le calcul de son revenu pour l’année;
+
+e) s’il existe une personne assumant les frais d’entretien d’un enfant admissible du contribuable pour l’année, l’excédent du montant calculé selon l’alinéa (2)b) pour l’année à l’égard du contribuable sur les deux tiers de son revenu gagné pour l’année.
+
+Note marginale :
+Définitions
+
+(3) Les définitions qui suivent s’appliquent au présent article.
+
+enfant admissible Quant à une année d’imposition, enfant d’un contribuable ou de l’époux ou conjoint de fait de celui-ci ou enfant à la charge d’un contribuable ou de cet époux ou conjoint de fait et dont le revenu pour l’année ne dépasse pas le montant applicable pour l’année représenté par l’élément F de la formule figurant au paragraphe 118(1.1), si, à un moment quelconque de l’année, l’enfant est soit âgé de moins de 16 ans, soit à la charge du contribuable ou de l’époux ou conjoint de fait de celui-ci et a une infirmité mentale ou physique. (eligible child)
+
+frais de garde d’enfants Frais engagés au cours d’une année d’imposition dans le but de faire assurer au Canada la garde de tout enfant admissible du contribuable, en le confiant à des services de garde d’enfants, y compris des services de gardienne d’enfants ou de garderie ou des services assurés dans un pensionnat ou dans une colonie de vacances, si les services étaient assurés :
+
+a) d’une part, pour permettre au contribuable, ou à la personne assumant les frais d’entretien de l’enfant pour l’année, qui résidait avec l’enfant au moment où les frais ont été engagés d’exercer l’une des activités suivantes :
+
+(i) remplir les fonctions d’une charge ou d’un emploi,
+
+(ii) exploiter une entreprise, soit seul, soit comme associé participant activement à l’exploitation de l’entreprise,
+
+(iii) [Abrogé, 1996, ch. 23, art. 173]
+
+(iv) mener des recherches ou des travaux similaires relativement auxquels il a reçu une subvention;
+
+(v) fréquenter un établissement d’enseignement agréé ou une école secondaire où il est inscrit à un programme d’une durée d’au moins trois semaines consécutives, selon le cas :
+
+(A) aux cours ou aux travaux duquel chaque étudiant doit consacrer au moins dix heures par semaine,
+
+(B) aux cours duquel chaque étudiant doit consacrer au moins douze heures par mois;
+
+b) d’autre part, par une personne résidant au Canada autre qu’une personne :
+
+(i) soit qui est le père ou la mère de l’enfant,
+
+(ii) soit qui est la personne assumant les frais d’entretien de l’enfant ou était âgée de moins de 18 ans et liée au contribuable,
+
+(iii) soit pour laquelle un montant est déduit en application de l’article 118 dans le calcul de l’impôt payable en vertu de la présente partie pour l’année par le contribuable ou par la personne assumant les frais d’entretien de l’enfant;
+
+toutefois ne constituent pas des frais de garde d’enfants :
+
+c) tous frais de cette nature payés au cours de l’année pour un enfant qui fréquente un pensionnat ou une colonie de vacances, dans la mesure où leur total dépasse le produit de la multiplication du montant périodique de frais de garde d’enfants pour l’enfant pour l’année par le nombre de semaines de l’année pendant lesquelles l’enfant a fréquenté le pensionnat ou la colonie de vacances :
+
+d) pour plus de précision, les frais médicaux visés au paragraphe 118.2(2) et les autres frais payés au titre des soins médicaux ou hospitaliers, de l’habillement, du transport, de l’éducation et de la pension et du logement, sauf dispositions contraires à la présente définition. (child care expense)
+
+montant annuel de frais de garde d’enfants En ce qui concerne un enfant admissible d’un contribuable pour une année d’imposition, le montant applicable suivant :
+
+a) si l’enfant est une personne à l’égard de laquelle un montant est déductible, en application de l’article 118.3, dans le calcul de l’impôt payable par un contribuable pour l’année en vertu de la présente partie, 11 000 $;
+
+b) sinon :
+
+(i) 8 000 $, si l’enfant est âgé de moins de 7 ans à la fin de l’année,
+
+(ii) 5 000 $, dans les autres cas. (annual child care expense amount)
+
+montant périodique de frais de garde d’enfants En ce qui concerne un enfant admissible d’un contribuable pour une année d’imposition, 1/40 du montant annuel de frais de garde d’enfants pour l’enfant pour l’année. (periodic child care expense amount)
+
+personne assumant les frais d’entretien Quant à l’enfant admissible d’un contribuable pour une année d’imposition, personne, autre que le contribuable, qui est, selon le cas :
+
+a) le père ou la mère de l’enfant;
+
+b) l’époux ou conjoint de fait du contribuable;
+
+c) un particulier qui, pour l’année, a déduit un montant pour l’enfant en application de l’article 118,
+
+si le père, la mère, l’époux ou conjoint de fait ou le particulier, selon le cas, a résidé avec le contribuable à un moment donné au cours de l’année et à un moment donné dans les 60 jours suivant la fin de l’année. (supporting person)
+
+revenu gagné S’agissant du revenu gagné d’un contribuable, le total des montants suivants :
+
+a) les traitements, salaires et autre rémunération, y compris les gratifications, reçus par lui dans le cadre de charges ou d’emplois;
+
+b) les montants qui sont inclus dans le calcul du revenu du contribuable par l’effet des articles 6 ou 7 ou des alinéas 56(1)n), n.1), o) ou r), ou qui seraient ainsi inclus si ce n’était l’alinéa 81(1)a) ou le paragraphe 81(4);
+
+c) les revenus qu’il tire des entreprises qu’il exploite soit seul, soit comme associé participant activement à l’exploitation de l’entreprise, ou des montants qui représenteraient ces revenus sans l’alinéa 81(1)a);
+
+d) les montants qu’il reçoit au cours de l’année au titre ou en paiement intégral ou partiel d’une prestation d’invalidité aux termes du régime institué par le Régime de pensions du Canada ou d’un régime provincial de pensions au sens de l’article 3 de cette loi. (earned income)
+
+Note marginale :
+COVID-19 – frais de garde d’enfants
+
+(3.1) Pour l’application du présent article relativement à un contribuable pour l’année d’imposition 2020 ou 2021 :
+
+a) la définition de frais de garde d’enfants au paragraphe (3) s’applique compte non tenu de son alinéa a) si à un moment donné de l’année le contribuable avait droit à un montant visé au sous-alinéa 56(1)a)(iv) ou (vii) ou à l’alinéa 56(1)r), relativement à l’année;
+
+b) l’alinéa b) de la définition de revenu gagné au paragraphe (3) est réputé avoir le libellé suivant :
+
+b) les montants qui sont inclus dans le calcul du revenu du contribuable par l’effet des articles 6 ou 7, des sous-alinéas 56(1)a)(iv) ou (vii) ou des alinéas 56(1)n), n.1), o) ou r), ou qui seraient ainsi inclus si l’alinéa 81(1)a) ou le paragraphe 81(4) ne s’appliquait pas;
+
+Note marginale :
+Frais de garde d’enfants d’un frontalier
+
+(4) Les frais qu’une personne qui réside au Canada, près de la frontière canado-américaine, engage au cours d’une année d’imposition pour des services de garde d’enfants qui seraient des frais de garde d’enfants s’il était fait abstraction des passages « au Canada » à la définition de frais de garde d’enfants au paragraphe (3) et résidant au Canada à l’alinéa b) de cette définition, sont réputés (sauf s’il s’agit de frais payés pour permettre à un enfant de fréquenter un pensionnat ou une colonie de vacances à l’étranger) constituer des frais de garde d’enfants pour l’application du présent article si les services de garde sont assurés à un endroit situé plus près du lieu principal de résidence de la personne par une route suffisamment accessible, compte tenu des circonstances, que tout autre endroit au Canada où de tels services sont offerts. Pour ce qui est des frais en question, il n’est pas tenu compte, au paragraphe (1), du passage « et portant, lorsque celui-ci est un particulier, le numéro d’assurance sociale de ce particulier ».
+
+[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codificationvoir les lois et règlements modificatifs appropriés.] L.R. (1985), ch. 1 (5e suppl.), art. 631994, ch. 7, ann. II, art. 36, ann. VII, art. 3, ann. VIII, art. 23, ch. 21, art. 271996, ch. 23, art. 1731997, ch. 25, art. 121998, ch. 19, art. 10 et 1031999, ch. 22, art. 182000, ch. 12, art. 142, ch. 19, art. 92001, ch. 17, art. 422007, ch. 2, art. 82013, ch. 34, art. 1982015, ch. 36, art. 292017, ch. 33, art. 182021, ch. 23, art. 102023, ch. 26, art. 13(F)
+Version précédente
+Choisissez la page
+Table des matières
+1 ... 6
+7
+8
+9 ... 11
+12
+12.1 ... 12.5
+12.6 ... 13
+14 ... 15
+15.1 ... 16.1
+17
+17.1 ... 18
+18.1 ... 18.2
+18.21
+18.3 ... 18.4
+19 ... 20
+20.01 ... 20.2
+20.3 ... 22
+23 ... 27.1
+28 ... 31
+32 ... 34.2
+34.3 ... 37
+37.1 ... 39
+39.1 ... 40
+41 ... 44
+44.1
+45 ... 47.1
+48 ... 50
+51 ... 53
+54
+54.1 ... 55
+56
+56.1 ... 56.4
+57 ... 59
+59.1 ... 60
+60.001 ... 60.021
+60.022 ... 60.1
+60.11 ... 61.3
+61.4 ... 63
+64 ... 66
+66.1
+66.2
+66.21
+66.3 ... 66.4
+66.5 ... 66.7
+66.8 ... 67.2
+67.3 ... 69
+70
+72 ... 73
+74.1 ... 74.4
+74.5 ... 75.1
+75.2 ... 79
+79.1 ... 80
+80.01 ... 80.02
+80.03 ... 80.04
+80.1 ... 80.2
+80.3 ... 80.4
+80.5 ... 81
+82 ... 84
+84.1
+84.2 ... 85
+85.1
+86 ... 87
+88
+88.1 ... 89
+90
+91
+92 ... 93
+93.1 ... 93.3
+93.4
+94
+94.1 ... 95
+96
+97 ... 98
+98.1 ... 100
+101 ... 104
+105 ... 107
+107.1 ... 107.4
+108
+110
+110.1
+110.2 ... 110.6
+110.61
+110.62
+110.7 ... 111
+111.1 ... 112
+113 ... 115
+115.1 ... 116
+117 ... 118
+118.01 ... 118.041
+118.05 ... 118.1
+118.2
+118.3 ... 118.5
+118.6 ... 118.8
+118.81 ... 120.1
+120.2 ... 120.4
+121 ... 122.1
+122.2 ... 122.5
+122.51 ... 122.61
+122.62 ... 122.7
+122.71 ... 122.9
+122.91 ... 122.92
+122.93 ... 123.6
+124 ... 125
+125.1 ... 125.21
+125.3 ... 125.4
+125.5 ... 125.6
+125.7
+126
+126.1 ... 127
+127.1 ... 127.2
+127.3 ... 127.4
+127.41 ... 127.421
+127.43 ... 127.44
+127.45
+127.46
+127.47 ... 127.48
+127.49
+127.491
+127.5 ... 127.52
+127.53 ... 128
+128.1
+128.2 ... 129
+130 ... 130.1
+131
+132
+132.1 ... 132.2
+133
+134 ... 135.1
+135.2
+136 ... 137
+137.1 ... 137.2
+138
+138.1 ... 138.2
+139 ... 139.1
+139.2 ... 142.2
+142.3 ... 142.5
+142.51 ... 142.6
+142.7
+143 ... 143.1
+143.2 ... 143.3
+143.4 ... 144
+144.1
+145 ... 146
+146.01
+146.02
+146.1
+146.2 ... 146.3
+146.4
+146.5 ... 146.6
+147
+147.1
+147.2 ... 147.3
+147.4 ... 147.5
+148
+148.1 ... 149
+149.01 ... 149.1
+149.2 ... 150
+150.1 ... 152
+153
+154 ... 157
+157.1 ... 160
+160.01 ... 160.2
+160.21 ... 161
+161.1 ... 162
+163
+163.1 ... 163.3
+164
+164.1 ... 167
+168 ... 172
+173 ... 180.2
+181 ... 181.1
+181.2 ... 181.3
+181.4 ... 183.3
+183.4 ... 185.2
+186 ... 187.3
+187.4 ... 188.1
+188.2 ... 190
+190.1 ... 190.13
+190.14 ... 191
+191.1 ... 191.4
+191.5 ... 193
+194 ... 195
+196 ... 199
+200 ... 204.1
+204.2
+204.3 ... 204.7
+204.8 ... 204.81
+204.82 ... 204.85
+204.86 ... 204.94
+205 ... 207.01
+207.02 ... 207.07
+207.1 ... 207.5
+207.6 ... 207.7
+207.71 ... 209
+210 ... 211
+211.1 ... 211.6
+211.7 ... 211.92
+211.93 ... 212
+212.1 ... 212.2
+212.3
+213 ... 214
+215 ... 217
+218 ... 219
+219.1 ... 220
+221 ... 223
+223.1 ... 225.1
+225.2 ... 227
+227.1 ... 231.1
+231.2 ... 231.6
+231.7 ... 233.1
+233.2 ... 233.4
+233.5 ... 235
+236 ... 237.1
+237.2 ... 237.3
+237.4 ... 237.5
+238 ... 241
+242 ... 244.1
+244.2 ... 245
+246 ... 247
+248
+249 ... 249.1
+250 ... 251
+251.1 ... 251.2
+252 ... 256
+256.1 ... 259
+260
+261
+262 ... 265
+266 ... 270
+271 ... 273
+274 ... 280
+281 ... 285
+286 ... 295
+ANNEXE : Sociétés visées
+Dispositions connexes
+Modifications non en vigueur
+Modifications précédentes
+Détails de la page
+Date de modification : ﻿2026-11-16
+ 
+﻿
+Site Web de la législation
+Textes constitutionnels
+Ressources connexes
+Lois et règlements codifiés
+Recherche
+Aide
+Contactez-nous
+Ministère de la Justice Canada
+Droit de la famille
+Justice pénale
+Financement
+Le système de justice du Canada
+Lois
+Gouvernement du Canada
+Toutes les coordonnées
+Ministères et organismes
+À propos du gouvernement
+Thèmes et sujets
+Emplois
+Immigration et citoyenneté
+Voyage et tourisme
+Entreprises
+Prestations
+Santé
+Impôts
+Environnement et ressources naturelles
+Sécurité nationale et défense
+Culture, histoire et sport
+Services de police, justice et urgences
+Transport et infrastructure
+Le Canada et le monde
+Argent et finances
+Science et innovation
+Autochtones
+Vétérans et militaires
+Jeunesse
+Gérer les événements de la vie
+Médias sociaux Applications mobiles À propos de Canada.ca Avis Confidentialité

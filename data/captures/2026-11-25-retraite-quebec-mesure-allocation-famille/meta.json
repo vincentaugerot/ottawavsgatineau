@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-retraite-quebec-mesure-allocation-famille",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.retraitequebec.gouv.qc.ca/fr/programmes/mesure-allocation-famille",
+  "finalUrl": "https://www.retraitequebec.gouv.qc.ca/fr/programmes/mesure-allocation-famille",
+  "capturedAt": "2026-11-25T14:57:51.031Z",
+  "httpStatus": 200,
+  "title": "La mesure de l'Allocation famille - Retraite Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "9cc2f0447c3db2e4ba72f2fa2a8e92349b08be2a83b7c0a1350f672e8eefc28e",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

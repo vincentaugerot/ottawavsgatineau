@@ -29,9 +29,12 @@ public sealed record EiPremium
     // The premium of the employee (box 18 of the T4).
     public Money Premium { get; }
 
-    public ComputationTrace Trace => new(
+    public ComputationTrace Trace => TraceOn(Form, "31200 (case 24 du T4)", "31200 (case 18 du T4)");
+
+    // The trace on another form that reconciles the premium, such as schedule 10 of the T1 or the T2204.
+    public ComputationTrace TraceOn(string form, string insurableEarningsLine, string premiumLine) => new(
     [
-        new(InsurableEarningsLine, "Rémunération assurable", Form, "31200 (case 24 du T4)", InsurableEarnings),
-        new(PremiumLine, "Cotisation de l'employé à l'assurance-emploi", Form, "31200 (case 18 du T4)", Premium),
+        new(InsurableEarningsLine, "Rémunération assurable", form, insurableEarningsLine, InsurableEarnings),
+        new(PremiumLine, "Cotisation de l'employé à l'assurance-emploi", form, premiumLine, Premium),
     ]);
 }

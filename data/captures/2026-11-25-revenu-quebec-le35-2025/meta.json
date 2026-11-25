@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-25-revenu-quebec-le35-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/le/LE-35%282026-10%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-25T08:51:32.179Z",
+  "httpStatus": null,
+  "title": "Cotisation et déduction relatives au RRQ ou au RPC",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 10,
+  "fileSha256": "b438c50a28ebe7008ca477878d04bc12260cf01d82acc4ebed98802948943bfe",
+  "textSha256": "b0ad64fa76f9105ffb93799f6653d7019ccf84413185f96f0ff062b1d72ef5df",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "LE-35.pdf",
+    "modifiedAt": "2026-11-25T08:21:56.490Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": null
+  }
+}

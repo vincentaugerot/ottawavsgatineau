@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-24-cra-acomptes-qui-paie",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/qui-paie-acomptes-provisionnels.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/qui-paie-acomptes-provisionnels.html",
+  "capturedAt": "2026-11-24T22:48:40.960Z",
+  "httpStatus": 200,
+  "title": "Qui doit en payer - Devoir payer ses impôts par acomptes provisionnels - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "c660d4dda40cbc199fcaea873816729fd3f2c206bc18924c471f46c34f2c8feb",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

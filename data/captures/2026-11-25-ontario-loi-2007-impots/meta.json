@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-ontario-loi-2007-impots",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/lois/loi/07t11",
+  "finalUrl": "https://www.ontario.ca/lois/loi/07t11",
+  "capturedAt": "2026-11-25T14:40:52.942Z",
+  "httpStatus": 200,
+  "title": "impôts (Loi de 2007 sur les), L.O. 2007, chap. 11, annexe A | ontario.ca",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": "h1",
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "ada5adbaa0648950133b154b6c6a4e0de603c16530c7a8a75a650bb2464ba767",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -57,6 +57,26 @@ internal static class TaxationSamples
     // 15 000 $ up to 150 000 $ of net income, 13 000 $ from 250 000 $, in a straight line between both.
     public static BasicPersonalAmount BasicPersonalAmount() => new(Dollars(15000m), Dollars(13000m), Dollars(150000m), Dollars(250000m));
 
+    // The federal amount for a spouse: the basic personal amount of the tests, 15 000 $ up to 150 000 $ of net income of the claimant,
+    // 13 000 $ from 250 000 $.
+    public static FederalSpouseAmount FederalSpouseAmount() => new(BasicPersonalAmount());
+
+    // The Ontario amount for a spouse: 12 000 $ less the net income of the spouse, 11 000 $ at most.
+    public static OntarioSpouseAmount OntarioSpouseAmount() => new(Dollars(12000m), Dollars(11000m));
+
+    public static CoupleParameters Couple() => new(2026, FederalSpouseAmount(), OntarioSpouseAmount());
+
+    // The amounts for the children (task 2.14): the federal amount for an eligible dependant on the thresholds of the basic personal
+    // amount, the Ontario one, and the part of the Ontario tax reduction for each dependent child.
+    public static FederalEligibleDependantAmount FederalEligibleDependantAmount() => new(BasicPersonalAmount());
+
+    public static OntarioEligibleDependantAmount OntarioEligibleDependantAmount() => new(Dollars(12000m), Dollars(11000m));
+
+    public static OntarioDependantChildReduction OntarioDependantChildReduction() => new(Dollars(500m));
+
+    public static DependantParameters Dependants() =>
+        new(2026, FederalEligibleDependantAmount(), OntarioEligibleDependantAmount(), OntarioDependantChildReduction());
+
     // An abatement of 15 % for a resident of Quebec.
     public static FederalIncomeTaxParameters FederalIncomeTax() =>
         new(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m), new Rate(0.15m));
@@ -103,6 +123,77 @@ internal static class TaxationSamples
 
     public static QuebecIncomeTaxParameters QuebecIncomeTax() =>
         new(2026, QuebecBrackets(), new Rate(0.15m), Dollars(18000m), WorkerDeduction(), LivingAloneAmount());
+
+    // The amounts that the T1 of a resident outside Quebec takes from the contributions of an employee outside Quebec (schedule 8).
+    public static FederalContributionAmounts CppAmounts(decimal enhancedDeduction, decimal baseAmount, decimal eiPremium) => new(
+        PensionPlan.Cpp,
+        FederalContributionAmounts.EnhancedDeductionStep(PensionPlan.Cpp, "t1", "22215", Dollars(enhancedDeduction)),
+        FederalContributionAmounts.BaseAmountStep(PensionPlan.Cpp, "t1", "30800", Dollars(baseAmount)),
+        FederalContributionAmounts.EiPremiumStep("t1", "31200", Dollars(eiPremium)),
+        null);
+
+    // The amounts that the T1 of a resident of Quebec takes from the contributions of an employee in Quebec (schedule 8 of Quebec).
+    public static FederalContributionAmounts QppAmounts(decimal enhancedDeduction, decimal baseAmount, decimal eiPremium, decimal qpipPremium) => new(
+        PensionPlan.Qpp,
+        FederalContributionAmounts.EnhancedDeductionStep(PensionPlan.Qpp, "t1-schedule-8", "partie 2b, ligne 47 (puis T1, 22215)", Dollars(enhancedDeduction)),
+        FederalContributionAmounts.BaseAmountStep(PensionPlan.Qpp, "t1-schedule-8", "partie 2b, ligne 35 (puis T1, 30800)", Dollars(baseAmount)),
+        FederalContributionAmounts.EiPremiumStep("t1", "31200", Dollars(eiPremium)),
+        FederalContributionAmounts.QpipPremiumStep("t1", "31205", Dollars(qpipPremium)));
+
+    // The amount that the TP-1 takes from the contributions of an employee in Quebec: the deduction of schedule U.
+    public static QuebecContributionAmounts QppDeduction(decimal deduction) => new(
+        PensionPlan.Qpp,
+        QuebecContributionAmounts.PensionDeductionStep(PensionPlan.Qpp, "tp1-schedule-u", "partie B, ligne 23 (puis TP-1, 248)", Dollars(deduction)),
+        null);
+
+    // The amounts that the TP-1 takes from the contributions of a commuter: the deduction of the LE-35 and the QPIP of schedule R.
+    public static QuebecContributionAmounts CppDeduction(decimal deduction, decimal outsideQuebecQpipPremium) => new(
+        PensionPlan.Cpp,
+        QuebecContributionAmounts.PensionDeductionStep(PensionPlan.Cpp, "le35", "partie 1.4, ligne 79 (puis TP-1, 248)", Dollars(deduction)),
+        QuebecContributionAmounts.OutsideQuebecQpipPremiumStep("tp1-schedule-r", "partie B, ligne 44 (puis TP-1, 439)", Dollars(outsideQuebecQpipPremium)));
+
+    // The payroll of a commuter of Gatineau: EI refunded at or under 2 000 $ of insurable earnings, no QPIP under 2 000 $ of income.
+    public static QuebecCommuterPayrollParameters QuebecCommuterPayroll() =>
+        new(2026, Cpp(), Ei(), QuebecEi(), Qpip(), QppQuebecTaxTreatment(), Dollars(2000m), Dollars(2000m));
+
+    // The payroll of the reverse case: the T2204 subtracts 2 000 $ of insurable earnings.
+    public static OntarioCommuterPayrollParameters OntarioCommuterPayroll() =>
+        new(2026, Qpp(), QuebecEi(), Qpip(), Ei(), Dollars(2000m));
+
+    // The federal brackets of the withholdings: those of Brackets() with their constants, 0 $, 5 000 $ and 15 000 $, the tax of the
+    // brackets below at the rate of each one.
+    public static WithholdingBrackets BracketsWithConstants() => new(Brackets(), [Money.Zero, Dollars(5000m), Dollars(15000m)]);
+
+    // The Ontario brackets of the withholdings: those of OntarioBrackets() with 0 $ and 2 500 $.
+    public static WithholdingBrackets OntarioBracketsWithConstants() => new(OntarioBrackets(), [Money.Zero, Dollars(2500m)]);
+
+    // The Quebec brackets of the withholdings: those of QuebecBrackets() with 0 $ and 2 500 $.
+    public static WithholdingBrackets QuebecBracketsWithConstants() => new(QuebecBrackets(), [Money.Zero, Dollars(2500m)]);
+
+    // The 15th of March, June, September and December 2026.
+    public static DateOnly[] DueDates() =>
+        [new DateOnly(2026, 3, 15), new DateOnly(2026, 6, 15), new DateOnly(2026, 9, 15), new DateOnly(2026, 12, 15)];
+
+    // Four instalments in 2026 above a net tax of 1 800 $.
+    public static InstalmentSchedule Instalments(decimal threshold = 1800m) => new(Dollars(threshold), DueDates());
+
+    // An employer in Ontario: the CPP and EI of the tests, the federal and the Ontario income taxes with their constants.
+    public static OntarioEmployerWithholdingParameters OntarioEmployerWithholding() =>
+        new(2026, Cpp(), Ei(), FederalIncomeTax(), BracketsWithConstants(), OntarioIncomeTax(), OntarioBracketsWithConstants());
+
+    // An employer in Quebec: the QPP, EI at the rate in Quebec and the QPIP of the tests, the federal and the Quebec income taxes with
+    // their constants.
+    public static QuebecEmployerWithholdingParameters QuebecEmployerWithholding() =>
+        new(2026, Qpp(), QuebecEi(), Qpip(), FederalIncomeTax(), BracketsWithConstants(), QuebecIncomeTax(), QuebecBracketsWithConstants());
+
+    // The cash flow of the commuter of Gatineau: an employer in Ontario, 45 % of the tax withheld transferable to Quebec, instalments above
+    // 1 800 $ on each side, the Quebec balance due on April 30, 2027.
+    public static QuebecCommuterCashFlowParameters QuebecCommuterCashFlow() =>
+        new(2026, OntarioEmployerWithholding(), new Rate(0.45m), Instalments(), Instalments(), new DateOnly(2027, 4, 30));
+
+    // The cash flow of the reverse case: an employer in Quebec, federal instalments above 3 000 $.
+    public static OntarioCommuterCashFlowParameters OntarioCommuterCashFlow() =>
+        new(2026, QuebecEmployerWithholding(), Instalments(3000m));
 
     public static ComputationStep Step(string lineId, decimal amount) =>
         new(lineId, $"Libellé de {lineId}", "t1", "ligne 1", Dollars(amount));

@@ -1,0 +1,489 @@
+Passer au contenu principal
+Passer à « À propos de ce site
+Passer à la version HTML simplifiée
+Language selection
+English
+Recherche
+Rechercher dans Canada.ca
+Recherche
+Menu
+MENU 
+PRINCIPAL
+You are here:
+Canada.caMinistère de la JusticeSite Web de la législationLégislationLois codifiéesL.R.C. (1985), ch. 1 (5e suppl.) -  Table des matières
+Loi de l’impôt sur le revenu (L.R.C. (1985), ch. 1 (5e suppl.))
+
+Texte complet :  
+
+HTML
+Texte complet : Loi de l’impôt sur le revenu
+ (Boutons d’accessibilité disponibles) | XML
+Texte complet : Loi de l’impôt sur le revenu
+ [14529 KB] |  PDF
+Texte complet : Loi de l’impôt sur le revenu
+ [22873 KB]
+
+Loi à jour 2026-10-29; dernière modification 2026-06-18 Versions antérieures
+
+Aller à la page complète	Table des matières
+
+Note marginale :
+Définitions
+
+122.7 (1) Les définitions qui suivent s’appliquent à la présente sous-section.
+
+conjoint admissible Est le conjoint admissible d’un particulier admissible pour une année d’imposition le particulier (sauf un particulier non admissible) qui a résidé au Canada tout au long de l’année et qui était, à la fin de l’année, le conjoint visé du particulier admissible. (eligible spouse)
+
+conjoint visé S’entend au sens de l’article 122.6. (cohabiting spouse or common-law partner)
+
+déclaration de revenu Déclaration de revenu, sauf celle qui est à produire aux termes des paragraphes 70(2) ou 104(23), de l’alinéa 128(2)e) ou du paragraphe 150(4), qu’un particulier est tenu de produire pour une année d’imposition ou qu’il serait tenu de produire s’il avait un impôt à payer en vertu de la présente partie pour l’année. (return of income)
+
+établissement d’enseignement agréé S’entend au sens du paragraphe 118.6(1). (designated educational institution)
+
+particulier admissible Est un particulier admissible pour une année d’imposition le particulier (sauf un particulier non admissible) qui a résidé au Canada tout au long de l’année et qui était, à la fin de l’année :
+
+a) soit âgé de 19 ans ou plus;
+
+b) soit le conjoint visé d’un autre particulier;
+
+c) soit le parent d’un enfant avec lequel le particulier réside. (eligible individual)
+
+particulier non admissible Est un particulier non admissible pour une année d’imposition le particulier qui, selon le cas :
+
+a) est visé aux alinéas 149(1)a) ou b) à un moment de l’année;
+
+b) sauf s’il a une personne à charge admissible pour l’année, est inscrit comme étudiant à temps plein à un établissement d’enseignement agréé pendant une période de plus de treize semaines comprise dans l’année;
+
+c) est détenu dans une prison ou dans un établissement semblable pendant une période d’au moins 90 jours comprise dans l’année. (ineligible individual)
+
+personne à charge admissible Est une personne à charge admissible d’un particulier pour une année d’imposition l’enfant du particulier qui, à la fin de l’année, à la fois :
+
+a) réside avec le particulier;
+
+b) est âgé de moins de 19 ans;
+
+c) n’est pas un particulier admissible. (eligible dependant)
+
+revenu de travail Le revenu de travail d’un particulier pour une année d’imposition correspond au total des sommes suivantes :
+
+a) le total des sommes dont chacune représenterait le revenu du particulier pour l’année tiré d’une charge ou d’un emploi si la présente loi s’appliquait compte non tenu de l’article 8;
+
+b) les sommes qui sont incluses, par l’effet des alinéas 56(1)n) ou o) ou du sous-alinéa 56(1)r)(v), dans le calcul du revenu du particulier pour une période de l’année;
+
+c) le total des sommes dont chacune représente le revenu du particulier pour l’année tiré d’une entreprise qu’il exploite autrement qu’à titre d’associé déterminé d’une société de personnes. (working income)
+
+revenu net rajusté Le revenu net rajusté d’un particulier pour une année d’imposition correspond à la somme qui représenterait son revenu pour l’année si, à la fois :
+
+a) [Abrogé, 2018, ch. 27, art. 12]
+
+b) dans le calcul de ce revenu, aucune somme n’était incluse en application de l’alinéa 56(1)q.1) ou du paragraphe 56(6), au titre d’un gain provenant d’une disposition de bien à laquelle s’applique l’article 79 ou au titre d’un gain visé au paragraphe 40(3.21);
+
+c) dans le calcul de ce revenu, aucune somme n’était déductible en application des alinéas 20(1)ww) ou 60y) ou z). (adjusted net income)
+
+Note marginale :
+Choix — sommes
+
+(1.1) Un particulier peut établir la somme totale pour la définition de revenu de travail pour lui-même, et pour son conjoint admissible s’il en a un, pour une année d’imposition comme si la présente loi s’appliquait compte non tenu de l’alinéa 81(1)a) et du paragraphe 81(4). Le cas échéant, le particulier doit établir la somme totale pour la définition de revenu net rajusté pour lui-même, et pour son conjoint admissible s’il en a un, pour l’année comme si la présente loi s’appliquait compte non tenu de ces mêmes dispositions.
+
+Note marginale :
+Réception de prestations d’assistance sociale
+
+(1.2) Pour l’application des définitions de personne à charge admissible et particulier admissible au paragraphe (1) pour une année d’imposition, un particulier demeure le père ou la mère (au sens de l’article 252) d’un autre particulier même si une prestation d’assistance sociale est versée dans le cadre d’un programme fédéral, provincial ou d’un corps dirigeant autochtone, au sens de l’article 2 de la Loi sur les allocations spéciales pour enfants au profit de l’autre particulier, sauf s’il s’agit d’une allocation spéciale en vertu de la Loi sur les allocations spéciales pour enfants relativement à l’autre particulier au cours de l’année d’imposition.
+
+Note marginale :
+Exemption pour le second titulaire de revenu de travail
+
+(1.3) Pour l’application des paragraphes (2) et (3) :
+
+a) si un particulier admissible avait un conjoint admissible pour une année d’imposition et si le revenu de travail pour l’année du particulier admissible était inférieur à celui de son conjoint admissible, le revenu net rajusté du particulier admissible pour l’année est réputé être l’excédent éventuel de ce revenu pour l’année (déterminé compte non tenu du présent paragraphe) sur le moins élevé des montants suivants :
+
+(i) le revenu de travail du particulier admissible pour l’année,
+
+(ii) 14 000 $;
+
+b) si un particulier admissible avait un conjoint admissible pour une année d’imposition et si le revenu de travail pour l’année du particulier admissible était égal ou supérieur à celui de son conjoint admissible, le revenu net rajusté du conjoint admissible pour l’année est réputé être l’excédent éventuel de ce revenu pour l’année (déterminé compte non tenu du présent paragraphe) sur le moins élevé des montants suivants :
+
+(i) le revenu de travail du conjoint admissible pour l’année,
+
+(ii) 14 000 $.
+
+Note marginale :
+Paiement réputé au titre de l’impôt
+
+(2) Sous réserve du paragraphe (5), le particulier admissible pour une année d’imposition qui produit une déclaration de revenu pour l’année est réputé avoir payé, à la fin de l’année, au titre de son impôt à payer en vertu de la présente partie pour l’année, une somme égale à la somme positive obtenue par la formule suivante :
+
+A - B
+
+où :
+
+A
+représente :
+
+a) si le particulier n’avait pas de conjoint admissible ni de personne à charge admissible pour l’année, 27 % de l’excédent, sur 3 000 $, de son revenu de travail pour l’année, jusqu’à concurrence de 1 395 $,
+
+b) si le particulier avait un conjoint admissible ou une personne à charge admissible pour l’année, 27 % de l’excédent, sur 3 000 $, du total des revenus de travail pour l’année du particulier et, le cas échéant, de son conjoint admissible, jusqu’à concurrence de 2 403 $;
+
+B
+ :
+
+a) si le particulier n’avait pas de conjoint admissible ni de personne à charge admissible pour l’année, 15 % de l’excédent, sur 22 944 $, de son revenu net rajusté pour l’année,
+
+b) si le particulier avait un conjoint admissible ou une personne à charge admissible pour l’année, 15 % de l’excédent, sur 26 177 $, du total des revenus nets rajustés pour l’année du particulier et, le cas échéant, de son conjoint admissible.
+
+Note marginale :
+Paiement réputé au titre de l’impôt — supplément pour les personnes handicapées
+
+(3) Le particulier admissible pour une année d’imposition qui produit une déclaration de revenu pour l’année et qui peut déduire une somme en application du paragraphe 118.3(1) dans le calcul de son impôt à payer en vertu de la présente partie pour l’année est réputé avoir payé, à la fin de l’année, au titre de son impôt à payer en vertu de la présente partie pour l’année, une somme égale à la somme positive obtenue par la formule suivante :
+
+C - D
+
+où :
+
+C
+représente 27 % de l’excédent, sur 1 150 $, de son revenu de travail pour l’année, jusqu’à concurrence de 720 $;
+D
+ :
+
+a) si le particulier n’avait pas de conjoint admissible ni de personne à charge admissible pour l’année, 15 % de l’excédent, sur 32 244 $, de son revenu net rajusté pour l’année,
+
+b) si le particulier avait un conjoint admissible pour l’année qui n’avait pas droit à la déduction prévue au paragraphe 118.3(1) pour l’année, ou s’il avait une personne à charge admissible pour l’année, 15 % de l’excédent, sur 42 197 $, du total des revenus nets rajustés pour l’année du particulier et, le cas échéant, de son conjoint admissible,
+
+c) si le particulier avait un conjoint admissible pour l’année qui avait droit à la déduction prévue au paragraphe 118.3(1) pour l’année, 7,5 % de l’excédent, sur 42 197 $, du total des revenus nets rajustés pour l’année du particulier et, le cas échéant, de son conjoint admissible.
+
+(4) [Abrogé, 2023, ch. 26, art. 30]
+
+Note marginale :
+Un seul particulier admissible
+
+(5) Dans le cas où un particulier admissible a un conjoint admissible pour une année d’imposition et où ils seraient tous deux, en l’absence du présent paragraphe, des particuliers admissibles pour l’application du paragraphe (2) pour l’année :
+
+a) si les particuliers s’entendent sur celui d’entre eux qui est le particulier admissible pour l’année, seul celui convenu est le particulier admissible pour l’application du paragraphe (2) pour l’année;
+
+b) sinon, seul celui que le ministre désigne est un particulier admissible pour l’application du paragraphe (2) pour l’année.
+
+(6) [Abrogé, 2023, ch. 26, art. 30]
+
+(7) [Abrogé, 2023, ch. 26, art. 30]
+
+(8) [Abrogé, 2023, ch. 26, art. 30]
+
+(9) [Abrogé, 2023, ch. 26, art. 30]
+
+Note marginale :
+Règle spéciale — personne à charge admissible
+
+(10) Pour l’application des paragraphes (2) et (3), dans le cas où un particulier (appelé « enfant » au présent paragraphe) serait, en l’absence du présent paragraphe, une personne à charge admissible de plus d’un particulier admissible pour une année d’imposition, l’enfant est réputé n’être une personne admissible que du particulier suivant :
+
+a) si les particuliers s’entendent à cet égard, le particulier convenu;
+
+b) sinon, le particulier que le ministre désigne.
+
+Note marginale :
+Faillite
+
+(11) Pour l’application de la présente sous-section, les règles ci-après s’appliquent à l’égard du particulier qui fait faillite au cours d’une année civile :
+
+a) malgré le paragraphe 128(2), toute mention (sauf au présent paragraphe) de l’année d’imposition du particulier vaut mention de l’année civile en cause;
+
+b) le revenu de travail et le revenu net rajusté du particulier pour l’année d’imposition se terminant le 31 décembre de l’année civile en cause sont réputés comprendre ses revenu de travail et revenu net rajusté pour l’année d’imposition qui commence le 1er janvier de l’année civile en cause.
+
+Note marginale :
+Règles spéciales — décès
+
+(12) Pour l’application de la présente sous-section, les règles ci-après s’appliquent à l’égard du particulier qui décède après le 30 juin d’une année civile :
+
+a) le particulier est réputé résider au Canada depuis le moment de son décès jusqu’à la fin de l’année et avoir le même lieu de résidence au Canada que celui qu’il avait immédiatement avant son décès;
+
+b) le particulier est réputé avoir le même âge à la fin de l’année que celui qu’il aurait eu s’il avait survécu jusqu’à la fin de l’année;
+
+c) le particulier est réputé être le conjoint visé d’un autre particulier (appelé « conjoint survivant » au présent alinéa) à la fin de l’année si, à la fois :
+
+(i) immédiatement avant son décès, il était le conjoint visé du conjoint survivant,
+
+(ii) le conjoint survivant n’est pas le conjoint visé d’un autre particulier à la fin de l’année;
+
+d) toute déclaration de revenu produite par le représentant légal du particulier est réputée être une déclaration de revenu produite par le particulier.
+
+[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codificationvoir les lois et règlements modificatifs appropriés.] 2007, ch. 35, art. 422009, ch. 2, art. 38, ch. 31, art. 132010, ch. 25, art. 262018, ch. 12, art. 19, ch. 27, art. 122019, ch. 29, art. 202021, ch. 23, art. 222022, ch. 10, art. 102023, ch. 26, art. 30
+Version précédente
+Choisissez la page
+Table des matières
+1 ... 6
+7
+8
+9 ... 11
+12
+12.1 ... 12.5
+12.6 ... 13
+14 ... 15
+15.1 ... 16.1
+17
+17.1 ... 18
+18.1 ... 18.2
+18.21
+18.3 ... 18.4
+19 ... 20
+20.01 ... 20.2
+20.3 ... 22
+23 ... 27.1
+28 ... 31
+32 ... 34.2
+34.3 ... 37
+37.1 ... 39
+39.1 ... 40
+41 ... 44
+44.1
+45 ... 47.1
+48 ... 50
+51 ... 53
+54
+54.1 ... 55
+56
+56.1 ... 56.4
+57 ... 59
+59.1 ... 60
+60.001 ... 60.021
+60.022 ... 60.1
+60.11 ... 61.3
+61.4 ... 63
+64 ... 66
+66.1
+66.2
+66.21
+66.3 ... 66.4
+66.5 ... 66.7
+66.8 ... 67.2
+67.3 ... 69
+70
+72 ... 73
+74.1 ... 74.4
+74.5 ... 75.1
+75.2 ... 79
+79.1 ... 80
+80.01 ... 80.02
+80.03 ... 80.04
+80.1 ... 80.2
+80.3 ... 80.4
+80.5 ... 81
+82 ... 84
+84.1
+84.2 ... 85
+85.1
+86 ... 87
+88
+88.1 ... 89
+90
+91
+92 ... 93
+93.1 ... 93.3
+93.4
+94
+94.1 ... 95
+96
+97 ... 98
+98.1 ... 100
+101 ... 104
+105 ... 107
+107.1 ... 107.4
+108
+110
+110.1
+110.2 ... 110.6
+110.61
+110.62
+110.7 ... 111
+111.1 ... 112
+113 ... 115
+115.1 ... 116
+117 ... 118
+118.01 ... 118.041
+118.05 ... 118.1
+118.2
+118.3 ... 118.5
+118.6 ... 118.8
+118.81 ... 120.1
+120.2 ... 120.4
+121 ... 122.1
+122.2 ... 122.5
+122.51 ... 122.61
+122.62 ... 122.7
+122.71 ... 122.9
+122.91 ... 122.92
+122.93 ... 123.6
+124 ... 125
+125.1 ... 125.21
+125.3 ... 125.4
+125.5 ... 125.6
+125.7
+126
+126.1 ... 127
+127.1 ... 127.2
+127.3 ... 127.4
+127.41 ... 127.421
+127.43 ... 127.44
+127.45
+127.46
+127.47 ... 127.48
+127.49
+127.491
+127.5 ... 127.52
+127.53 ... 128
+128.1
+128.2 ... 129
+130 ... 130.1
+131
+132
+132.1 ... 132.2
+133
+134 ... 135.1
+135.2
+136 ... 137
+137.1 ... 137.2
+138
+138.1 ... 138.2
+139 ... 139.1
+139.2 ... 142.2
+142.3 ... 142.5
+142.51 ... 142.6
+142.7
+143 ... 143.1
+143.2 ... 143.3
+143.4 ... 144
+144.1
+145 ... 146
+146.01
+146.02
+146.1
+146.2 ... 146.3
+146.4
+146.5 ... 146.6
+147
+147.1
+147.2 ... 147.3
+147.4 ... 147.5
+148
+148.1 ... 149
+149.01 ... 149.1
+149.2 ... 150
+150.1 ... 152
+153
+154 ... 157
+157.1 ... 160
+160.01 ... 160.2
+160.21 ... 161
+161.1 ... 162
+163
+163.1 ... 163.3
+164
+164.1 ... 167
+168 ... 172
+173 ... 180.2
+181 ... 181.1
+181.2 ... 181.3
+181.4 ... 183.3
+183.4 ... 185.2
+186 ... 187.3
+187.4 ... 188.1
+188.2 ... 190
+190.1 ... 190.13
+190.14 ... 191
+191.1 ... 191.4
+191.5 ... 193
+194 ... 195
+196 ... 199
+200 ... 204.1
+204.2
+204.3 ... 204.7
+204.8 ... 204.81
+204.82 ... 204.85
+204.86 ... 204.94
+205 ... 207.01
+207.02 ... 207.07
+207.1 ... 207.5
+207.6 ... 207.7
+207.71 ... 209
+210 ... 211
+211.1 ... 211.6
+211.7 ... 211.92
+211.93 ... 212
+212.1 ... 212.2
+212.3
+213 ... 214
+215 ... 217
+218 ... 219
+219.1 ... 220
+221 ... 223
+223.1 ... 225.1
+225.2 ... 227
+227.1 ... 231.1
+231.2 ... 231.6
+231.7 ... 233.1
+233.2 ... 233.4
+233.5 ... 235
+236 ... 237.1
+237.2 ... 237.3
+237.4 ... 237.5
+238 ... 241
+242 ... 244.1
+244.2 ... 245
+246 ... 247
+248
+249 ... 249.1
+250 ... 251
+251.1 ... 251.2
+252 ... 256
+256.1 ... 259
+260
+261
+262 ... 265
+266 ... 270
+271 ... 273
+274 ... 280
+281 ... 285
+286 ... 295
+ANNEXE : Sociétés visées
+Dispositions connexes
+Modifications non en vigueur
+Modifications précédentes
+Détails de la page
+Date de modification : ﻿2026-11-16
+ 
+﻿
+Site Web de la législation
+Textes constitutionnels
+Ressources connexes
+Lois et règlements codifiés
+Recherche
+Aide
+Contactez-nous
+Ministère de la Justice Canada
+Droit de la famille
+Justice pénale
+Financement
+Le système de justice du Canada
+Lois
+Gouvernement du Canada
+Toutes les coordonnées
+Ministères et organismes
+À propos du gouvernement
+Thèmes et sujets
+Emplois
+Immigration et citoyenneté
+Voyage et tourisme
+Entreprises
+Prestations
+Santé
+Impôts
+Environnement et ressources naturelles
+Sécurité nationale et défense
+Culture, histoire et sport
+Services de police, justice et urgences
+Transport et infrastructure
+Le Canada et le monde
+Argent et finances
+Science et innovation
+Autochtones
+Vétérans et militaires
+Jeunesse
+Gérer les événements de la vie
+Médias sociaux Applications mobiles À propos de Canada.ca Avis Confidentialité

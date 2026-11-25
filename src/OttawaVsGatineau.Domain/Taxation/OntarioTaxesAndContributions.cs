@@ -14,10 +14,9 @@ public sealed record OntarioTaxesAndContributions
         Federal = federal ?? throw new DomainException("The taxes and contributions need the federal income tax.");
         Ontario = ontario ?? throw new DomainException("The taxes and contributions need the Ontario income tax.");
 
-        if (federal.CppBaseAmount != contributions.Cpp.BaseAmount || federal.EiPremiumAmount != contributions.Ei.Premium)
+        if (federal.Contributions != contributions.FederalAmounts)
             throw new DomainException("The federal income tax was not computed on these payroll contributions.");
-        if (ontario.CppBaseAmount != federal.CppBaseAmount || ontario.EiPremiumAmount != federal.EiPremiumAmount
-            || ontario.AdjustedNetIncome != federal.NetIncome)
+        if (!ontario.WasComputedOn(federal))
             throw new DomainException("The Ontario income tax was not computed on this federal income tax.");
     }
 

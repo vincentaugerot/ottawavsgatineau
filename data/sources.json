@@ -251,6 +251,492 @@
       "authority": "C",
       "authorityJustification": "Calculateur privé et reconnu de l’impôt des particuliers, qui calcule ligne à ligne l’impôt fédéral, l’impôt de l’Ontario, le RPC et l’AE de 2026 d’un revenu d’emploi ; il n’existe pas d’oracle officiel complet de l’impôt de l’Ontario, et ce calculateur en est le second contrôle pour les cas d’Ottawa (D5), sans qu’aucune valeur n’en soit citée.",
       "language": "en"
+    },
+    {
+      "id": "cra-guide-5000-g-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Renseignements sur l’impôt fédéral et les prestations 2025 (5000-G)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "L’Agence du revenu du Canada administre l’impôt fédéral, le RPC et l’AE dans la déclaration, et ce guide officiel de 2025 dit ligne par ligne comment les remplir, selon la province de résidence au 31 décembre.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-10-quebec-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe 10 (5005-S10), Cotisations à l'assurance-emploi (AE) et au Régime provincial d'assurance parentale (RPAP), 2025",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire officiel de l’Agence du revenu du Canada qui calcule, pour un résident du Québec, le RQAP à payer sur un revenu d’emploi hors du Québec et le paiement en trop d’AE ; il fixe ce calcul.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-rc381-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "RC381, Calcul interprovincial pour les cotisations et les paiements en trop au RPC et au RRQ, 2025",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc381/rc381-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire officiel de l’Agence du revenu du Canada pour une personne qui a cotisé au RPC et au RRQ ou qui a travaillé hors de sa province de résidence ; il fixe le calcul des crédits, de la déduction et du paiement en trop.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t2204-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "T2204, Paiement en trop de cotisations d'employé à l'assurance-emploi, 2025",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2204/t2204-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire officiel de l’Agence du revenu du Canada qui calcule le paiement en trop d’AE d’un résident hors du Québec, cotisations au RPAP comprises ; il fixe ce calcul.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t4001-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Guide de l’employeur, Les retenues sur la paie et les versements, T4001(F) Rév. 25",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4001/t4001-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "L’Agence du revenu du Canada administre les retenues sur la paie fédérales et fixe dans ce guide officiel les règles que l’employeur applique, dont la province d’emploi, le RPC ou le RRQ, l’AE et le RQAP.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-province-emploi",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Déterminer la province d'emploi",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/obtenir-renseignements-nouvel-employe/determiner-province-emploi.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe, pour l’employeur, la province d’emploi selon l’établissement où l’employé se présente, télétravail compris.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-retenue-rpc",
+      "publisher": "Agence du revenu du Canada",
+      "title": "À propos des cotisations et des retenues au Régime de pensions du Canada (RPC)",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/regime-pensions-canada-rpc.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada, qui administre les retenues au RPC, sur le choix entre le RPC et le RRQ selon la province d’emploi.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-ligne-43800",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Ligne 43800 – Transfert d'impôt pour les résidents du Québec",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-43800-transfert-impot-residents-quebec.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe la limite du transfert à Revenu Québec de l’impôt retenu hors du Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-acomptes-qui-paie",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Qui doit en payer, Devoir payer ses impôts par acomptes provisionnels",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/qui-paie-acomptes-provisionnels.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe les seuils des acomptes provisionnels fédéraux, dont celui des résidents du Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-acomptes-dates-limites",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Dates limites de paiement, Devoir payer ses impôts par acomptes provisionnels",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/dates-limites.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe les dates des acomptes provisionnels fédéraux.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-acomptes-interets-penalites",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Frais d'intérêts et pénalités, Devoir payer ses impôts par acomptes provisionnels",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/frais-interets-penalites.html",
+      "authority": "A",
+      "authorityJustification": "Page officielle de l’Agence du revenu du Canada qui fixe les intérêts et pénalités des acomptes provisionnels fédéraux insuffisants ou en retard.",
+      "language": "fr"
+    },
+    {
+      "id": "finances-canada-budget-2026-mesures-fiscales",
+      "publisher": "Ministère des Finances Canada",
+      "title": "Budget 2026, Mesures fiscales : Renseignements supplémentaires",
+      "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-fr.html",
+      "authority": "A",
+      "authorityJustification": "Le ministère des Finances du Canada propose les mesures fiscales fédérales ; ce document officiel du budget 2026 en donne les seuils et les dates d’entrée en vigueur proposés.",
+      "language": "fr"
+    },
+    {
+      "id": "spac-paye-fonction-publique",
+      "publisher": "Services publics et Approvisionnement Canada",
+      "title": "Comment fonctionne la paye de la fonction publique",
+      "url": "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/administration-paye/acces-mise-a-jour-renseignements-paye/comment-fonctionne-paye-fonction-publique.html",
+      "authority": "A",
+      "authorityJustification": "Services publics et Approvisionnement Canada administre la paye de la fonction publique fédérale, le plus grand employeur de la région, et fixe dans cette page officielle ce que sa paye retient et ce qu’un employé peut y demander.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-interpretation-16-033642-001",
+      "publisher": "Revenu Québec",
+      "title": "Lettre d’interprétation 16-033642-001, Retenues à la source d’impôt, 8 juin 2016",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/16_033642_001.pdf",
+      "authority": "A",
+      "authorityJustification": "Revenu Québec administre l’impôt du Québec et publie, par les Publications du Québec, cette interprétation officielle de la retenue d’impôt du Québec d’un résident du Québec payé d’un établissement en Ontario ; elle ne lie pas comme la loi, ce que dit son niveau d’interprétation.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-interpretation-07-010276-001",
+      "publisher": "Revenu Québec",
+      "title": "Lettre d’interprétation 07-010276-001, Régime québécois d’assurance parentale, 12 juillet 2010",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/07_010276_001.pdf",
+      "authority": "A",
+      "authorityJustification": "Revenu Québec administre le RQAP et publie, par les Publications du Québec, cette interprétation officielle de la Loi sur l’assurance parentale selon la résidence au 31 décembre ; elle ne lie pas comme la loi, ce que dit son niveau d’interprétation.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-interpretation-22-061558-001",
+      "publisher": "Revenu Québec",
+      "title": "Lettre d’interprétation 22-061558-001, Télétravail, Province d’emploi, Retenues, 1er novembre 2022",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/22_061558_001.pdf",
+      "authority": "A",
+      "authorityJustification": "Revenu Québec administre les retenues à la source du Québec et publie, par les Publications du Québec, cette interprétation officielle de la province d’emploi d’un employé en télétravail ; elle ne lie pas comme la loi, ce que dit son niveau d’interprétation.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-r-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe R, Cotisation au Régime québécois d’assurance parentale (RQAP), 2025 (TP-1.D.R)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.R%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers et la cotisation au Régime québécois d’assurance parentale du travailleur hors du Québec ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le calcul de la ligne 439 que suivent le navetteur et ses feuilles de calcul (2.2 et 2.3).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-a-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe A, Montant pour personnes à charge et montant transféré par un enfant aux études, 2025 (TP-1.D.A)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.A%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne les montants pour personnes à charge des familles (2.9).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-c-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe C, Crédit d’impôt pour frais de garde d’enfants, 2025 (TP-1.D.C)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.C%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers et ses crédits ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le crédit d’impôt pour frais de garde des familles (2.9).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-d-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe D, Crédit d’impôt pour solidarité, 2025 (TP-1.D.D)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.D%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers et le crédit d’impôt pour solidarité ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le calcul du crédit d’impôt pour solidarité des allocations (2.11).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-p-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe P, Crédits d’impôt relatifs à la prime au travail, 2025 (TP-1.D.P)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.P%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers et la prime au travail ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le calcul de la prime au travail des couples et des allocations (2.6 et 2.11).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-le35-2026",
+      "publisher": "Revenu Québec",
+      "title": "Cotisation et déduction relatives au RRQ ou au RPC, 2026 (LE-35)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/le/LE-35%282026-10%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers ; l’édition d’octobre 2026, pour l’année 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne la déduction des cotisations au RPC d’un résident du Québec (ligne 248), que suit le navetteur.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1015f-2026",
+      "publisher": "Revenu Québec",
+      "title": "Formules pour le calcul des retenues à la source et des cotisations, 2026 (TP-1015.F)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.F%282026-01%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Guide de Revenu Québec, qui administre les retenues à la source du Québec et en publie les formules ; l’édition de janvier 2026, en vigueur le 1er janvier 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne la retenue de l’impôt du Québec du cas inverse.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1015g-2026",
+      "publisher": "Revenu Québec",
+      "title": "Guide de l’employeur, retenues à la source et cotisations, 2026 (TP-1015.G)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.G%282026-01%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Guide de Revenu Québec, qui administre les retenues à la source et les cotisations de l’employeur du Québec ; l’édition de janvier 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne la règle d’établissement de l’employeur et la retenue sur demande.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp10153-2026",
+      "publisher": "Revenu Québec",
+      "title": "Déclaration pour la retenue d’impôt, 2026 (TP-1015.3)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.3%282026-01%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire prescrit de Revenu Québec, qui administre les retenues à la source du Québec ; l’édition de janvier 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne la retenue d’impôt supplémentaire que le salarié demande à son employeur.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-in105",
+      "publisher": "Revenu Québec",
+      "title": "Les paiements d’impôt par acomptes provisionnels (IN-105)",
+      "url": "https://www.revenuquebec.ca/documents/fr/publications/in/IN-105%282025-05%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Publication de Revenu Québec, qui administre l’impôt du Québec et ses acomptes provisionnels ; l’édition de mai 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne les règles des acomptes du navetteur.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1026-2026",
+      "publisher": "Revenu Québec",
+      "title": "Calcul des acomptes provisionnels des particuliers, 2026 (TP-1026)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1026%282026-02%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de Revenu Québec, qui administre l’impôt du Québec et ses acomptes provisionnels ; l’édition de février 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le calcul du montant de chaque acompte de 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-td1on-ws-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Feuille de calcul pour la déclaration des crédits d'impôt personnels de l'Ontario pour 2026 (TD1ON-WS)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on-ws/td1on-ws-26f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario sur le revenu des particuliers pour le compte de la province ; la feuille de calcul de 2026 fixe le montant de base et le plafond du montant pour époux ou conjoint de fait de l’année, que l’ON428 de 2026, pas encore publié, reprendra.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-td1on-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Déclaration des crédits d'impôt personnels de l'Ontario pour 2026 (TD1ON)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario pour le compte de la province ; celui de 2026 dit quels montants un époux ou conjoint de fait peut transférer en Ontario cette année (ligne 8), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-td1-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Déclaration des crédits d'impôt personnels pour 2026 (TD1)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1/td1-26f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu ; celui de 2026 donne la règle de l’année du montant pour époux ou conjoint de fait (ligne 7 : le montant personnel de base moins le revenu net du conjoint), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-5-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe 5, Montants pour époux ou conjoint de fait et les personnes à charge, T1-2025 (5000-S5)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu des particuliers ; la version de 2025, la plus récente publiée, donne le calcul de la ligne 30300 que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-2-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe 2, Montants fédéraux transférés de votre époux ou conjoint de fait, T1-2025 (5000-S2)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu des particuliers ; la version de 2025, la plus récente publiée, dit quels montants un époux ou conjoint de fait peut transférer (ligne 32600), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-on-s2-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe ON(S2), Montants provinciaux transférés de votre époux ou conjoint de fait, 2025 (5006-S2)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario pour le compte de la province ; la version de 2025, la plus récente publiée, dit quels montants de l’Ontario un époux ou conjoint de fait peut transférer (ligne 58640), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "justice-loi-impot-revenu-article-63",
+      "publisher": "Ministère de la Justice du Canada",
+      "title": "Loi de l’impôt sur le revenu (L.R.C. (1985), ch. 1 (5e suppl.)), article 63, Frais de garde d’enfants",
+      "url": "https://laws-lois.justice.gc.ca/fra/lois/I-3.3/section-63.html",
+      "authority": "A",
+      "authorityJustification": "Texte codifié de la Loi de l’impôt sur le revenu, publié par le ministère de la Justice : la loi fixe elle-même le montant annuel de frais de garde d’enfants par enfant et la limite des deux tiers du revenu gagné de la déduction pour frais de garde, sans indexation.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t778-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "T778, Déduction pour frais de garde d'enfants pour 2025",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu ; la version de 2025, la plus récente publiée, dit qui demande la déduction dans un couple (la personne ayant le revenu net le moins élevé), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-reglement-137-15",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Règl. de l'Ont. 137/15 DISPOSITIONS GÉNÉRALES (Loi de 2014 sur la garde d’enfants et la petite enfance)",
+      "url": "https://www.ontario.ca/fr/lois/reglement/150137",
+      "authority": "A",
+      "authorityJustification": "Règlement de l’Ontario pris en vertu de la Loi de 2014 sur la garde d’enfants et la petite enfance, publié sur Lois-en-ligne : son article 77.2 fixe le plafond des frais de base qu’un titulaire de permis inscrit au système pancanadien d’apprentissage et de garde des jeunes enfants peut facturer.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-credit-impot-garde-enfants",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Crédit d’impôt de l’Ontario pour la garde d’enfants",
+      "url": "https://www.ontario.ca/fr/page/credit-dimpot-de-lontario-pour-la-garde-denfants",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe le crédit d’impôt de l’Ontario pour l’accès aux services de garde d’enfants et l’allègement des dépenses (ASGE) : elle donne le calcul du taux selon le revenu familial, mise à jour le 27 janvier 2026 et sans année d’imposition qui la borne.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-on479-a-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe ON479-A, Crédit d'impôt de l'Ontario pour l'accès aux services de garde d'enfants et l'allègement des dépenses (ASGE), 2025 (5006-TCA)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre le crédit de l’Ontario pour le compte de la province ; la version de 2025, la plus récente publiée, donne le revenu familial rajusté du crédit et le barème de ses taux tranche par tranche, qui recoupe le calcul de la page de l’Ontario, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-tarifs-services-garde",
+      "publisher": "Gouvernement du Québec (ministère de la Famille)",
+      "title": "Tarifs des services de garde éducatifs à l’enfance",
+      "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/tarifs",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement du Québec, dont le ministère de la Famille administre les services de garde subventionnés : elle donne le tarif de la contribution réduite que le gouvernement fixe pour 2026 et le nombre de journées de garde subventionnées par année.",
+      "language": "fr"
+    },
+    {
+      "id": "garderie-ami-calin-tarifs",
+      "publisher": "Garderie Ami Câlin",
+      "title": "Tarifs et crédit d’impôt",
+      "url": "https://www.amicalin.ca/tarif",
+      "authority": "A",
+      "authorityJustification": "Page de la garderie privée non subventionnée qui fixe elle-même son tarif journalier à Gatineau (Aylmer et Plateau) : elle donne le tarif d’une place de poupon et d’une place de 23 mois à 5 ans, et le nombre de jours de garde de l’année ; les cas de référence d’une famille sans place subventionnée prennent ces tarifs comme hypothèse écrite du foyer (décision du mainteneur du 2026-11-25, tâche 2.9), sans qu’aucune valeur n’en soit citée dans data/.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-ace-combien-recevoir",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Allocation canadienne pour enfants (ACE) : Combien vous pourriez recevoir",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/allocation-canadienne-enfants/combien-recevoir.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre l’Allocation canadienne pour enfants et publie les montants, les seuils et les taux de réduction des versements de juillet 2026 à juin 2027 (année de base 2025).",
+      "language": "fr"
+    },
+    {
+      "id": "cra-acebe-montants-versements",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Allocation canadienne pour l’épicerie et les besoins essentiels (ACEBE) : Montants des versements",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/allocation-canadienne-epicerie-besoins-essentiels/combien-recevoir/montants-versements.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre l’Allocation canadienne pour l’épicerie et les besoins essentiels (anciennement le crédit pour la TPS/TVH) et publie ses montants et ses seuils par année de base, dont 2025 (versements de juillet 2026 à juin 2027).",
+      "language": "fr"
+    },
+    {
+      "id": "justice-loi-impot-revenu-article-122-7",
+      "publisher": "Ministère de la Justice du Canada",
+      "title": "Loi de l’impôt sur le revenu (L.R.C. (1985), ch. 1 (5e suppl.)), article 122.7, Allocation canadienne pour les travailleurs",
+      "url": "https://laws-lois.justice.gc.ca/fra/lois/I-3.3/section-122.7.html",
+      "authority": "A",
+      "authorityJustification": "Texte codifié de la Loi de l’impôt sur le revenu, publié par le ministère de la Justice : la loi fixe elle-même les taux de mise en œuvre et de réduction de l’Allocation canadienne pour les travailleurs, dont les montants de base s’indexent chaque année.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-programmes-ontario",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Province de l’Ontario (programmes de prestations administrés par l’ARC)",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/province-ontario.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre au nom de l’Ontario la Prestation Trillium et la Prestation ontarienne pour enfants, et publie les montants, les seuils et les taux des versements de juillet 2026 à juin 2027.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-prestation-ontarienne-enfants",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Prestation ontarienne pour enfants",
+      "url": "https://www.ontario.ca/fr/page/prestation-ontarienne-pour-enfants",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui finance et fixe la Prestation ontarienne pour enfants : elle donne son montant annuel maximal par enfant, mise à jour le 30 juin 2026 pour les versements qui commencent en juillet 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-loi-2007-impots",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Loi de 2007 sur les impôts, L.O. 2007, chap. 11, annexe A",
+      "url": "https://www.ontario.ca/fr/lois/loi/07t11",
+      "authority": "A",
+      "authorityJustification": "Texte codifié de la Loi de 2007 sur les impôts de l’Ontario, publié sur Lois-en-ligne et à jour au 20 novembre 2026 : son article 104 fixe la formule de la Prestation ontarienne pour enfants, dont son taux de réduction.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-cioceif-feuille-seules-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers (CIOCEIF) pour 2026 : Feuille de calcul pour personnes seules sans enfants",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-cout-energie-impot-fonciers-feuille-calcul-personnes-seules-sans-enfants-2026.html",
+      "authority": "A",
+      "authorityJustification": "Feuille de calcul de l’Agence du revenu du Canada, qui administre le crédit au nom de l’Ontario : elle donne les montants, la part du loyer, le seuil et le taux du crédit de 2026 (versé de juillet 2026 à juin 2027) d’une personne seule sans enfants de moins de 64 ans.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-cioceif-feuille-couples-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers (CIOCEIF) pour 2026 : Feuille de calcul pour personnes mariées ou conjoints de fait qui ont ou n’ont pas d’enfants",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-cout-energie-impot-foncier-feuille-calcul-personne-marriees-conjoint-aucun-enfant-2026.html",
+      "authority": "A",
+      "authorityJustification": "Feuille de calcul de l’Agence du revenu du Canada, qui administre le crédit au nom de l’Ontario : elle donne le seuil familial du crédit de 2026 d’un couple de moins de 64 ans, avec ou sans enfants.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-cioceif-feuille-monoparentale-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers (CIOCEIF) pour 2026 : Feuille de calcul pour personnes seules ayant la garde exclusive d’au moins un enfant",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-couts-energies-impot-foncier-feuille-calcul-personne-seules-garde-exclusive-enfant-2026.html",
+      "authority": "A",
+      "authorityJustification": "Feuille de calcul de l’Agence du revenu du Canada, qui administre le crédit au nom de l’Ontario : elle montre qu’un parent seul de moins de 64 ans suit les mêmes étapes avec le seuil familial du crédit de 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-prestation-trillium",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Prestation Trillium de l’Ontario",
+      "url": "https://www.ontario.ca/fr/page/prestation-trillium-de-lontario",
+      "authority": "A",
+      "authorityJustification": "Page du ministère des Finances de l’Ontario, qui fixe les trois crédits de la Prestation Trillium : elle donne leurs maximums et leurs conditions pour l’année de prestations 2026 (juillet 2026 à juin 2027), dont la liste des districts du Nord de l’Ontario.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-6-quebec-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "T1-2025 Annexe 6, Allocation canadienne pour les travailleurs (5005-S6, résidents du Québec)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration de 2025 de l’Agence du revenu du Canada pour les résidents du Québec : elle donne les montants, les seuils et les taux propres au Québec de l’Allocation canadienne pour les travailleurs de 2025, fixés par l’accord de reconfiguration.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-6-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "T1-2025 Annexe 6, Allocation canadienne pour les travailleurs (5000-S6)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration de 2025 de l’Agence du revenu du Canada pour les résidents des provinces autres que le Québec, l’Alberta et le Nunavut : elle donne le calcul de l’Allocation canadienne pour les travailleurs de base, que les cas d’Ottawa suivent ligne à ligne avec les valeurs de 2026, et les montants de 2025 qu’elle imprime.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-calculateur-prestations-enfants-familles",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Calculateur de prestations pour enfants et familles",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/calculateur-prestations-enfants-familles.html",
+      "authority": "A",
+      "authorityJustification": "Calculateur officiel de l’Agence du revenu du Canada, qui verse l’Allocation canadienne pour l’épicerie et les besoins essentiels et, au nom de l’Ontario, la Prestation Trillium : pour l’année de base 2025 (versements de juillet 2026 à juin 2027, version du 2026-10-17 affichée sur ses pages), il estime ces prestations et l’avance de l’Allocation canadienne pour les travailleurs, et sert d’oracle des cas de référence d’Ottawa (D5), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "retraite-quebec-mesure-allocation-famille",
+      "publisher": "Retraite Québec",
+      "title": "La mesure de l'Allocation famille",
+      "url": "https://www.retraitequebec.gouv.qc.ca/fr/programmes/mesure-allocation-famille",
+      "authority": "A",
+      "authorityJustification": "Page de Retraite Québec, qui administre et verse l’Allocation famille et ses suppléments : elle donne le supplément pour l’achat de fournitures scolaires de l’année scolaire 2026-2027 et dit quand les montants sont rajustés (en janvier) et recalculés selon le revenu familial (en juillet).",
+      "language": "fr"
     }
   ]
 }

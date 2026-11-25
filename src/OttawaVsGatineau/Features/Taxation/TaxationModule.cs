@@ -1,4 +1,5 @@
 using OttawaVsGatineau.Features.Sources;
+using OttawaVsGatineau.Shared.Persistence;
 
 namespace OttawaVsGatineau.Features.Taxation;
 
@@ -9,10 +10,11 @@ public static class TaxationModule
     public const string Route = "/taxation";
 
     // Handlers are registered by their contract only: endpoints reach them through IMediator, never directly.
-    // The parameters of the domain are translated here from the reference catalog that AddSourcesModule loaded, while the application
-    // registers its services: reference data that the domain refuses throw a ReferenceDataException, and the application never starts.
+    // The parameters of the domain are translated once, when the application starts (AddSingletonBuiltAtStart), from the reference
+    // catalog of Sources, read from the provider: the order of the modules in Program.cs does not matter. Reference data that the domain
+    // refuses throw a ReferenceDataException with their file and JSON path, and the application never starts.
     public static IServiceCollection AddTaxationModule(this IServiceCollection services) =>
-        services.AddSingleton(TaxationReference.From(RegisteredCatalog(services)));
+        services.AddSingletonBuiltAtStart(provider => TaxationReference.From(provider.GetRequiredService<ReferenceCatalog>()));
 
     // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
     public static IEndpointRouteBuilder MapTaxationModule(this IEndpointRouteBuilder endpoints)
@@ -20,10 +22,4 @@ public static class TaxationModule
         var group = endpoints.MapGroup(Route);
         return endpoints;
     }
-
-    // The catalog instance that AddSourcesModule registered, which must come first in Program.cs.
-    private static ReferenceCatalog RegisteredCatalog(IServiceCollection services) =>
-        services.LastOrDefault(service => service.ServiceType == typeof(ReferenceCatalog))?.ImplementationInstance as ReferenceCatalog
-        ?? throw new InvalidOperationException(
-            $"{nameof(AddTaxationModule)} translates the reference catalog that AddSourcesModule registers: call AddSourcesModule first.");
 }

@@ -223,6 +223,86 @@
       }
     }
   },
+  "spouseAmount": {
+    "baseAmount": {
+      "value": 12132,
+      "citation": {
+        "source": "cra-td1on-ws-2026",
+        "quote": "Ligne 5 du formulaire TD1ON – Montant pour époux ou conjoint de fait Si vous prévoyez que, pour l'année, le revenu net estimé de votre époux ou conjoint de fait (gagné avant et pendant le mariage ou l'union de fait) se situera entre 1 103 $ et 12 132 $",
+        "location": "TD1ON-WS 2026, page 1, section « Ligne 5 du formulaire TD1ON – Montant pour époux ou conjoint de fait », ligne 1 « Montant de base »",
+        "capture": "2026-11-25-cra-td1on-ws-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 2,
+          "justification": "Le montant partiel est la ligne 1 (montant de base) moins le revenu net du conjoint, plafonné à 11 029 $ et nul quand ce revenu atteint 12 132 $ : le montant de base est 12 132 $ (12 132 − 1 103 = 11 029), la valeur que le formulaire préremplit à la ligne 1 (« 12 132,00 »), comme la ligne 11 de l’ON428 de 2025 (11 905 $)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "maximum": {
+      "value": 11029,
+      "citation": {
+        "source": "cra-td1on-ws-2026",
+        "quote": "Ligne 1 moins ligne 2 (maximum 11 029 $, si négatif, inscrivez « 0 ») Inscrivez ce montant à la ligne 5 du formulaire TD1ON.",
+        "location": "TD1ON-WS 2026, page 1, section « Ligne 5 du formulaire TD1ON – Montant pour époux ou conjoint de fait », ligne 3",
+        "capture": "2026-11-25-cra-td1on-ws-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Plafond lu tel quel dans le calcul du montant pour conjoint de 2026, le même que la ligne 13 de l’ON428 de 2025 (« maximum 10 823 $ ») indexé ; le formulaire de paie de l’année est la source qui fixe déjà la valeur tant que l’ON428 de 2026 n’est pas publié."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
+  "eligibleDependantAmount": {
+    "baseAmount": {
+      "value": 12132,
+      "citation": {
+        "source": "cra-td1on-ws-2026",
+        "quote": "Ligne 6 du formulaire TD1ON – Montant pour une personne à charge admissible Si vous prévoyez que, pour l'année, le revenu net estimé de la personne à votre charge se situera entre 1 103 $ et 12 132 $",
+        "location": "TD1ON-WS 2026, page 1, section « Ligne 6 du formulaire TD1ON – Montant pour une personne à charge admissible », ligne 1 « Montant de base »",
+        "capture": "2026-11-25-cra-td1on-ws-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 2,
+          "justification": "Le montant partiel est la ligne 1 (montant de base) moins le revenu net de la personne à charge, plafonné à 11 029 $ et nul quand ce revenu atteint 12 132 $ : le montant de base est 12 132 $ (12 132 − 1 103 = 11 029), le même que celui du montant pour conjoint de la ligne 5, comme les lignes 14 et 16 de l’ON428 de 2025 reprennent les lignes 11 et 13."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "maximum": {
+      "value": 11029,
+      "citation": {
+        "source": "cra-td1on-ws-2026",
+        "quote": "Ligne 1 moins ligne 2 (maximum 11 029 $, si négatif, inscrivez « 0 ») Inscrivez ce montant à la ligne 6 du formulaire TD1ON.",
+        "location": "TD1ON-WS 2026, page 1, section « Ligne 6 du formulaire TD1ON – Montant pour une personne à charge admissible », ligne 3",
+        "capture": "2026-11-25-cra-td1on-ws-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Plafond lu tel quel dans le calcul du montant pour une personne à charge admissible de 2026 ; le formulaire de paie de l’année fixe déjà la valeur tant que l’ON428 de 2026 n’est pas publié."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
   "surtax": [
     {
       "threshold": {
@@ -714,6 +794,25 @@
           "status": "captured",
           "by": "agent",
           "on": "2026-11-24"
+        }
+      }
+    },
+    "dependantChildAmount": {
+      "value": 554,
+      "citation": {
+        "source": "cra-t4127-122e-edition",
+        "quote": "554 $ multiplié par le nombre de personnes à charge âgées de moins de 19 ans",
+        "location": "Chapitre 5, section « Ontario », formule S (réduction d’impôt de l’Ontario), page 23, facteur Y, second point",
+        "capture": "2026-11-24-cra-t4127-2026-page-23",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant par personne à charge de moins de 19 ans lu tel quel dans le facteur Y, ajouté au montant de base de 300 $ avant le facteur 2 ; l’ON428 de 2025 le demande à la ligne 75 pour les enfants nés en 2007 ou après (544 $ en 2025), par le seul conjoint au revenu net le plus élevé."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
         }
       }
     }

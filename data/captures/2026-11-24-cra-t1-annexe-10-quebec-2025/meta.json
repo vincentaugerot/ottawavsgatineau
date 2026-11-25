@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-24-cra-t1-annexe-10-quebec-2025",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-25f.pdf",
+  "capturedAt": "2026-11-24T22:48:37.797Z",
+  "httpStatus": 200,
+  "title": "Cotisations à l'assurance-emploi (AE) et au Régime provincial d'assurance parentale (RPAP)",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "9046cb607e021a2642ba9aa70b5c9b257fc2ddc7b66733a3bd26b687161a1753",
+  "textSha256": "7511b678377a50001eb2297d8d23894f07ef8fab5814670951fe7a56c85a9875",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

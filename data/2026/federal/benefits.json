@@ -1,0 +1,751 @@
+{
+  "year": 2026,
+  "jurisdiction": "federal",
+  "subject": "benefits",
+  "canadaChildBenefit": {
+    "maximumPerChildUnder6": {
+      "value": 8157,
+      "citation": {
+        "source": "cra-ace-combien-recevoir",
+        "quote": "de moins de 6 ans : 8 157 $ par année (679,75 $ par mois)",
+        "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, « Allocation canadienne pour enfants maximale »",
+        "capture": "2026-11-25-cra-ace-combien-recevoir",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant annuel maximal par enfant de moins de 6 ans des versements de juillet 2026 à juin 2027, lu tel quel ; il recoupe la ligne de 2026 de la page d’indexation."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "maximumPerChild6To17": {
+      "value": 6883,
+      "citation": {
+        "source": "cra-ace-combien-recevoir",
+        "quote": "de 6 à 17 ans : 6 883 $ par année (573,58 $ par mois)",
+        "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, « Allocation canadienne pour enfants maximale »",
+        "capture": "2026-11-25-cra-ace-combien-recevoir",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant annuel maximal par enfant de 6 à 17 ans des versements de juillet 2026 à juin 2027, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "firstReductionThreshold": {
+      "value": 38237,
+      "citation": {
+        "source": "cra-ace-combien-recevoir",
+        "quote": "Si votre RFNR est inférieur à 38 237 $, vous recevrez le montant maximal pour chaque enfant, sans réduction.",
+        "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, « Allocation canadienne pour enfants maximale »",
+        "capture": "2026-11-25-cra-ace-combien-recevoir",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Revenu familial net rajusté au-delà duquel le montant maximal diminue, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "secondReductionThreshold": {
+      "value": 82847,
+      "citation": {
+        "source": "cra-ace-combien-recevoir",
+        "quote": "Le montant de votre allocation est réduit. La réduction correspond à un montant fixe ajouté à un pourcentage de la partie de votre revenu qui dépasse 82 847 $.",
+        "location": "Section « Les montants de l’ACE sont calculés en fonction du revenu familial net rajusté », tranche « Plus de 82 847 $ »",
+        "capture": "2026-11-25-cra-ace-combien-recevoir",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Second seuil de réduction du revenu familial net rajusté, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "reductions": [
+      {
+        "firstRate": {
+          "value": 0.07,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement total correspond à 7 % de la partie de votre revenu supérieur à 38 237 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez un enfant à charge », RFNR de 38 237 $ à 82 847 $",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de réduction pour 1 enfant, sur la partie du revenu familial net rajusté qui dépasse le premier seuil, lu tel quel et écrit en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "secondBaseAmount": {
+          "value": 3123,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement total correspond à 3 123 $ + 3,2 % de la partie de votre revenu supérieur à 82 847 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez un enfant à charge », RFNR supérieur à 82 847 $, montant fixe",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Montant fixe de la réduction pour 1 enfant au-delà du second seuil, lu tel quel ; il recoupe la réduction entière de la première tranche (taux × 44 610 $) et la ligne de l’indexation de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "secondRate": {
+          "value": 0.032,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement total correspond à 3 123 $ + 3,2 % de la partie de votre revenu supérieur à 82 847 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez un enfant à charge », RFNR supérieur à 82 847 $, pourcentage",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de réduction pour 1 enfant, sur la partie du revenu familial net rajusté qui dépasse le second seuil, lu tel quel et écrit en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "firstRate": {
+          "value": 0.135,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction totale de votre versement correspond à 13,5 % de la partie de votre revenu supérieur à 38 237 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez deux enfants à charge », RFNR de 38 237 $ à 82 847 $",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de réduction pour 2 enfants, sur la partie du revenu familial net rajusté qui dépasse le premier seuil, lu tel quel et écrit en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "secondBaseAmount": {
+          "value": 6022,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement correspond à 6 022 $ + 5,7 % de la partie de votre revenu supérieur à 82 847 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez deux enfants à charge », RFNR supérieur à 82 847 $, montant fixe",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Montant fixe de la réduction pour 2 enfants au-delà du second seuil, lu tel quel ; il recoupe la réduction entière de la première tranche (taux × 44 610 $) et la ligne de l’indexation de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "secondRate": {
+          "value": 0.057,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement correspond à 6 022 $ + 5,7 % de la partie de votre revenu supérieur à 82 847 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez deux enfants à charge », RFNR supérieur à 82 847 $, pourcentage",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de réduction pour 2 enfants, sur la partie du revenu familial net rajusté qui dépasse le second seuil, lu tel quel et écrit en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "firstRate": {
+          "value": 0.19,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction totale de votre versement correspond à 19 % de la partie de votre revenu supérieur à 38 237 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez trois enfants à charge », RFNR de 38 237 $ à 82 847 $",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de réduction pour 3 enfants, sur la partie du revenu familial net rajusté qui dépasse le premier seuil, lu tel quel et écrit en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "secondBaseAmount": {
+          "value": 8476,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement total correspond à 8 476 $ + 8 % de la partie de votre revenu supérieur à 82 847 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez trois enfants à charge », RFNR supérieur à 82 847 $, montant fixe",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Montant fixe de la réduction pour 3 enfants au-delà du second seuil, lu tel quel ; il recoupe la réduction entière de la première tranche (taux × 44 610 $) et la ligne de l’indexation de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "secondRate": {
+          "value": 0.08,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement total correspond à 8 476 $ + 8 % de la partie de votre revenu supérieur à 82 847 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez trois enfants à charge », RFNR supérieur à 82 847 $, pourcentage",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de réduction pour 3 enfants, sur la partie du revenu familial net rajusté qui dépasse le second seuil, lu tel quel et écrit en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "firstRate": {
+          "value": 0.23,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement total correspond à 23 % de la partie de votre revenu supérieur à 38 237 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez quatre enfants ou plus à charge », RFNR de 38 237 $ à 82 847 $",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de réduction pour 4 enfants ou plus, sur la partie du revenu familial net rajusté qui dépasse le premier seuil, lu tel quel et écrit en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "secondBaseAmount": {
+          "value": 10260,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement total correspond à 10 260 $ + 9,5 % de la partie de votre revenu supérieur à 82 847 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez quatre enfants ou plus à charge », RFNR supérieur à 82 847 $, montant fixe",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Montant fixe de la réduction pour 4 enfants ou plus au-delà du second seuil, lu tel quel ; il recoupe la réduction entière de la première tranche (taux × 44 610 $) et la ligne de l’indexation de 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "secondRate": {
+          "value": 0.095,
+          "citation": {
+            "source": "cra-ace-combien-recevoir",
+            "quote": "La réduction de votre versement total correspond à 10 260 $ + 9,5 % de la partie de votre revenu supérieur à 82 847 $.",
+            "location": "Section « Année courante », période de versement de juillet 2026 à juin 2027, sous-section « Vous avez quatre enfants ou plus à charge », RFNR supérieur à 82 847 $, pourcentage",
+            "capture": "2026-11-25-cra-ace-combien-recevoir",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Taux de réduction pour 4 enfants ou plus, sur la partie du revenu familial net rajusté qui dépasse le second seuil, lu tel quel et écrit en fraction."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "groceriesAndEssentialsBenefit": {
+    "adultAmount": {
+      "value": 445,
+      "citation": {
+        "source": "cra-acebe-montants-versements",
+        "quote": "2025 (juillet 2026 à juin 2027) 445 $ 445 $ 234 $ 445 $ 234 $ 11 564 $ 46 432 $",
+        "location": "Tableau « Montants des versements », ligne « 2025 (juillet 2026 à juin 2027) », colonne « Montant pour personne admissible »",
+        "capture": "2026-11-25-cra-acebe-montants-versements",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant pour la personne admissible de l’année de base 2025, versée de juillet 2026 à juin 2027, lu tel quel : il comprend la hausse de 25 % de juillet 2026 (note 4 de la page d’indexation)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "spouseAmount": {
+      "value": 445,
+      "citation": {
+        "source": "cra-acebe-montants-versements",
+        "quote": "2025 (juillet 2026 à juin 2027) 445 $ 445 $ 234 $ 445 $ 234 $ 11 564 $ 46 432 $",
+        "location": "Tableau « Montants des versements », ligne « 2025 (juillet 2026 à juin 2027) », colonne « Montant pour conjoint admissible »",
+        "capture": "2026-11-25-cra-acebe-montants-versements",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant pour le conjoint admissible, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "childAmount": {
+      "value": 234,
+      "citation": {
+        "source": "cra-acebe-montants-versements",
+        "quote": "2025 (juillet 2026 à juin 2027) 445 $ 445 $ 234 $ 445 $ 234 $ 11 564 $ 46 432 $",
+        "location": "Tableau « Montants des versements », ligne « 2025 (juillet 2026 à juin 2027) », colonne « Montant pour enfant admissible âgé de moins de 19 ans »",
+        "capture": "2026-11-25-cra-acebe-montants-versements",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant par enfant admissible de moins de 19 ans, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "singleParentFirstChildAmount": {
+      "value": 445,
+      "citation": {
+        "source": "cra-acebe-montants-versements",
+        "quote": "2025 (juillet 2026 à juin 2027) 445 $ 445 $ 234 $ 445 $ 234 $ 11 564 $ 46 432 $",
+        "location": "Tableau « Montants des versements », ligne « 2025 (juillet 2026 à juin 2027) », colonne « Montant pour le premier enfant admissible d'une famille monoparentale »",
+        "capture": "2026-11-25-cra-acebe-montants-versements",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant pour le premier enfant d’une famille monoparentale, à la place du montant pour enfant, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "singleSupplement": {
+      "maximum": {
+        "value": 234,
+        "citation": {
+          "source": "cra-acebe-montants-versements",
+          "quote": "2025 (juillet 2026 à juin 2027) 445 $ 445 $ 234 $ 445 $ 234 $ 11 564 $ 46 432 $",
+          "location": "Tableau « Montants des versements », ligne « 2025 (juillet 2026 à juin 2027) », colonne « Montant supplémentaire pour personne seule »",
+          "capture": "2026-11-25-cra-acebe-montants-versements",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Maximum du supplément pour personne seule, lu tel quel ; un parent seul le reçoit entier, sans mise en œuvre progressive (Budget de 2026, règles actuelles)."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "phaseInThreshold": {
+        "value": 11564,
+        "citation": {
+          "source": "cra-acebe-montants-versements",
+          "quote": "2025 (juillet 2026 à juin 2027) 445 $ 445 $ 234 $ 445 $ 234 $ 11 564 $ 46 432 $",
+          "location": "Tableau « Montants des versements », ligne « 2025 (juillet 2026 à juin 2027) », colonne « Seuil du revenu pour obtenir le montant supplémentaire pour personne seule sans enfants »",
+          "capture": "2026-11-25-cra-acebe-montants-versements",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Revenu net au-delà duquel le supplément d’une personne seule sans enfants se met en œuvre, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "phaseInRate": {
+        "value": 0.02,
+        "citation": {
+          "source": "finances-canada-budget-2026-mesures-fiscales",
+          "quote": "pour les adultes célibataires sans enfants, le supplément pour célibataire est assujetti à un taux de mise en œuvre progressive de 2 % en fonction de la part du revenu net de 2025 dépassant 11 564 $;",
+          "location": "Section « Supplément de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027 », règles actuelles de l’année de prestations 2026-2027, deuxième point",
+          "capture": "2026-11-24-finances-canada-budget-2026-mesures-fiscales",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux de mise en œuvre progressive du supplément pour personne seule sans enfants, lu tel quel dans la description des règles en vigueur pour 2026-2027 et écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    },
+    "reductionThreshold": {
+      "value": 46432,
+      "citation": {
+        "source": "cra-acebe-montants-versements",
+        "quote": "2025 (juillet 2026 à juin 2027) 445 $ 445 $ 234 $ 445 $ 234 $ 11 564 $ 46 432 $",
+        "location": "Tableau « Montants des versements », ligne « 2025 (juillet 2026 à juin 2027) », colonne « Seuil de réduction »",
+        "capture": "2026-11-25-cra-acebe-montants-versements",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Revenu familial net rajusté au-delà duquel l’allocation diminue, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "reductionRate": {
+      "value": 0.05,
+      "citation": {
+        "source": "finances-canada-budget-2026-mesures-fiscales",
+        "quote": "l'ACEBE est assujettie à un taux d'élimination progressive de 5 % en fonction de la part du revenu familial net rajusté de 2025 dépassant 46 432 $;",
+        "location": "Section « Supplément de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027 », règles actuelles de l’année de prestations 2026-2027, premier point",
+        "capture": "2026-11-24-finances-canada-budget-2026-mesures-fiscales",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux d’élimination progressive de l’allocation de 2026-2027, lu tel quel dans la description des règles en vigueur et écrit en fraction."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "oneTimeSupplement2027": {
+      "adultAmount": {
+        "value": 223,
+        "citation": {
+          "source": "finances-canada-budget-2026-mesures-fiscales",
+          "quote": "Les montants maximaux de ce supplément seraient de 223 $ par adulte, de 117 $ par enfant et de 117 $ pour le supplément pour célibataire.",
+          "location": "Section « Supplément de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027 », montants maximaux du supplément",
+          "capture": "2026-11-24-finances-canada-budget-2026-mesures-fiscales",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 3,
+            "justification": "Supplément unique proposé par le Budget de 2026 (5 novembre 2026), versé au début de 2027 dans l’année de prestations 2026-2027 : le montant est lu tel quel, mais la mesure n’est pas encore adoptée, et la règle de son calcul (seuils déduits de « aux mêmes niveaux de revenu ») reste à interpréter."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "childAmount": {
+        "value": 117,
+        "citation": {
+          "source": "finances-canada-budget-2026-mesures-fiscales",
+          "quote": "Les montants maximaux de ce supplément seraient de 223 $ par adulte, de 117 $ par enfant et de 117 $ pour le supplément pour célibataire.",
+          "location": "Section « Supplément de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027 », montants maximaux du supplément",
+          "capture": "2026-11-24-finances-canada-budget-2026-mesures-fiscales",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 3,
+            "justification": "Montant par enfant du supplément unique proposé, lu tel quel ; mesure proposée, pas encore adoptée, et le montant du premier enfant d’une famille monoparentale n’y est pas dit."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "singleSupplementMaximum": {
+        "value": 117,
+        "citation": {
+          "source": "finances-canada-budget-2026-mesures-fiscales",
+          "quote": "Les montants maximaux de ce supplément seraient de 223 $ par adulte, de 117 $ par enfant et de 117 $ pour le supplément pour célibataire.",
+          "location": "Section « Supplément de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027 », montants maximaux du supplément",
+          "capture": "2026-11-24-finances-canada-budget-2026-mesures-fiscales",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 3,
+            "justification": "Maximum du supplément pour célibataire du supplément unique proposé, lu tel quel ; mesure proposée, pas encore adoptée."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "phaseInRate": {
+        "value": 0.06,
+        "citation": {
+          "source": "finances-canada-budget-2026-mesures-fiscales",
+          "quote": "Pour ce supplément seulement, les taux de mise en œuvre et d'élimination progressives seraient rajustés à 6 % et 15 %, respectivement, afin que ce supplément soit entièrement mis en œuvre et éliminé aux mêmes niveaux de revenu que selon les règles actuelles.",
+          "location": "Section « Supplément de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027 », taux du supplément",
+          "capture": "2026-11-24-finances-canada-budget-2026-mesures-fiscales",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 3,
+            "justification": "Taux de mise en œuvre progressive du supplément unique proposé, lu tel quel ; le seuil où il commence n’est pas publié et se déduit de la règle « entièrement mis en œuvre [...] aux mêmes niveaux de revenu », une interprétation."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "reductionRate": {
+        "value": 0.15,
+        "citation": {
+          "source": "finances-canada-budget-2026-mesures-fiscales",
+          "quote": "Pour ce supplément seulement, les taux de mise en œuvre et d'élimination progressives seraient rajustés à 6 % et 15 %, respectivement, afin que ce supplément soit entièrement mis en œuvre et éliminé aux mêmes niveaux de revenu que selon les règles actuelles.",
+          "location": "Section « Supplément de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027 », taux du supplément",
+          "capture": "2026-11-24-finances-canada-budget-2026-mesures-fiscales",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 3,
+            "justification": "Taux d’élimination progressive du supplément unique proposé, lu tel quel ; le seuil où il commence n’est pas publié et se déduit de la règle « éliminé aux mêmes niveaux de revenu », une interprétation."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    }
+  },
+  "canadaWorkersBenefit": {
+    "workingIncomeThreshold": {
+      "value": 3000,
+      "citation": {
+        "source": "cra-indexation-montants-2026",
+        "quote": "Seuil minimum du revenu de travail 3 000 $ 3 000 $ 3 000 $ 3 000 $",
+        "location": "Tableau « Allocation canadienne pour les travailleurs (ACT) - Fédéral », ligne « Seuil minimum du revenu de travail », colonne 2026",
+        "capture": "2026-11-24-cra-indexation-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Revenu de travail au-delà duquel l’allocation de base de 2026 se met en œuvre, lu tel quel ; non indexé, comme le dit le paragraphe 122.7(2) de la loi (« sur 3 000 $ »)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "phaseInRate": {
+      "value": 0.27,
+      "citation": {
+        "source": "justice-loi-impot-revenu-article-122-7",
+        "quote": "27 % de l’excédent, sur 3 000 $, de son revenu de travail pour l’année",
+        "location": "Paragraphe 122.7(2), élément A, alinéa a)",
+        "capture": "2026-11-25-justice-lir-article-122-7",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de mise en œuvre progressive de l’allocation de base, le même pour une personne seule et une famille (alinéa b)), lu tel quel dans la loi à jour au 29 octobre 2026 et écrit en fraction ; les montants de la loi sont ceux de base, indexés chaque année."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "single": {
+      "maximum": {
+        "value": 1665,
+        "citation": {
+          "source": "cra-indexation-montants-2026",
+          "quote": "Montant maximum pour personne célibataire sans enfants 1 665 $",
+          "location": "Tableau « Allocation canadienne pour les travailleurs (ACT) - Fédéral », ligne « Montant maximum pour personne célibataire sans enfants », colonne 2026",
+          "capture": "2026-11-24-cra-indexation-2026",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Allocation de base maximale de 2026 d’une personne seule sans enfants, hors Québec, Alberta et Nunavut (note 8), lue telle quelle."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "reductionThreshold": {
+        "value": 27392,
+        "citation": {
+          "source": "cra-indexation-montants-2026",
+          "quote": "Seuil de revenu net rajusté au-delà duquel la prestation diminue pour personnes célibataires sans enfants 27 392 $",
+          "location": "Tableau « Allocation canadienne pour les travailleurs (ACT) - Fédéral », ligne du seuil de réduction des personnes célibataires sans enfants, colonne 2026",
+          "capture": "2026-11-24-cra-indexation-2026",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Revenu net rajusté au-delà duquel l’allocation de base de 2026 d’une personne seule diminue, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    },
+    "family": {
+      "maximum": {
+        "value": 2869,
+        "citation": {
+          "source": "cra-indexation-montants-2026",
+          "quote": "Montant maximum pour famille 2 869 $",
+          "location": "Tableau « Allocation canadienne pour les travailleurs (ACT) - Fédéral », ligne « Montant maximum pour famille », colonne 2026",
+          "capture": "2026-11-24-cra-indexation-2026",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Allocation de base maximale de 2026 d’une famille (un couple, ou un parent seul avec une personne à charge admissible, paragraphe 122.7(2), alinéa b)), lue telle quelle."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "reductionThreshold": {
+        "value": 31251,
+        "citation": {
+          "source": "cra-indexation-montants-2026",
+          "quote": "Seuil de revenu familial net rajusté au-delà duquel la prestation diminue pour les familles 31 251 $",
+          "location": "Tableau « Allocation canadienne pour les travailleurs (ACT) - Fédéral », ligne du seuil de réduction des familles, colonne 2026",
+          "capture": "2026-11-24-cra-indexation-2026",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Revenu familial net rajusté au-delà duquel l’allocation de base de 2026 d’une famille diminue, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    },
+    "reductionRate": {
+      "value": 0.15,
+      "citation": {
+        "source": "justice-loi-impot-revenu-article-122-7",
+        "quote": "15 % de l’excédent, sur 22 944 $, de son revenu net rajusté pour l’année",
+        "location": "Paragraphe 122.7(2), élément B, alinéa a)",
+        "capture": "2026-11-25-justice-lir-article-122-7",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de réduction de l’allocation de base, le même pour une personne seule et une famille (alinéa b)), lu tel quel dans la loi et écrit en fraction ; les seuils de la loi sont ceux de base, indexés."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "secondEarnerExemption": {
+      "value": 16714,
+      "citation": {
+        "source": "cra-indexation-montants-2026",
+        "quote": "Exemption pour le second titulaire de revenu de travail 16 714 $",
+        "location": "Tableau « Allocation canadienne pour les travailleurs (ACT) - Fédéral », ligne « Exemption pour le second titulaire de revenu de travail », colonne 2026",
+        "capture": "2026-11-24-cra-indexation-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Plafond de 2026 de l’exemption que le conjoint au revenu de travail le moins élevé retranche de son revenu net rajusté (paragraphe 122.7(1.3)), lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  }
+}

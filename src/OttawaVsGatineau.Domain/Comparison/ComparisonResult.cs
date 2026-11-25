@@ -4,13 +4,21 @@ using OttawaVsGatineau.Domain.Taxation;
 namespace OttawaVsGatineau.Domain.Comparison;
 
 // The result of a comparison (docs/product/spec.md, section 3): the gross income of the household, each line on both sides, what
-// is left once every line is paid, per year and per month on each side and the gap between them, and the edition of the reference
-// data it was computed on (docs/architecture.md, D7).
+// is left once every line paid is taken off and every line received is added (task 2.15), per year and per month on each side and the gap between them, and the edition of the reference
+// data it was computed on (docs/architecture.md, D7), with the assumptions it makes about the household, such as the employer of
+// each side when the household gives no workplace, and the cash flow of each adult who works on the other side of the river from one of
+// its two residences, apart from the lines (task 2.5): one for each adult who gives a workplace (task 2.8), on the side where it would
+// live across the river from it, none when no adult gives one.
 public sealed record ComparisonResult
 {
     public const int MonthsPerYear = 12;
 
-    public ComparisonResult(Household household, IEnumerable<LineItem> lines, ReferenceEdition edition)
+    public ComparisonResult(
+        Household household,
+        IEnumerable<LineItem> lines,
+        IEnumerable<Assumption> assumptions,
+        ReferenceEdition edition,
+        IEnumerable<CashFlow>? cashFlows = null)
     {
         Household = household ?? throw new DomainException("A comparison result needs its household.");
         var all = lines?.ToArray() ?? throw new DomainException("A comparison result needs its lines.");
@@ -20,11 +28,31 @@ public sealed record ComparisonResult
             throw new DomainException("A line of a comparison result is missing.");
         if (all.GroupBy(line => line.Id, StringComparer.Ordinal).FirstOrDefault(group => group.Count() > 1) is { } repeated)
             throw new DomainException($"The line {repeated.Key} appears twice in a comparison result.");
+        var made = assumptions?.ToArray() ?? throw new DomainException("A comparison result needs its assumptions, none when it makes none.");
+        if (made.Any(assumption => assumption is null))
+            throw new DomainException("An assumption of a comparison result is missing.");
+        if (made.GroupBy(assumption => assumption.Id, StringComparer.Ordinal).FirstOrDefault(group => group.Count() > 1) is { } twice)
+            throw new DomainException($"The assumption {twice.Key} appears twice in a comparison result.");
         Edition = edition ?? throw new DomainException("A comparison result needs the edition of the reference data it was computed on.");
         if (!edition.Years.Contains(household.Year))
             throw new DomainException($"The edition of the reference data has no year {household.Year}, the year of the household.");
 
+        var flows = cashFlows?.ToArray() ?? [];
+        if (flows.Any(flow => flow is null))
+            throw new DomainException("A cash flow of a comparison result is missing.");
+        foreach (var flow in flows)
+        {
+            if (flow.Adult > household.Adults.Count)
+                throw new DomainException($"The cash flow of the adult {flow.Adult} belongs to no adult of a household of {household.Adults.Count}.");
+            if (household.Adults[flow.Adult - 1].Workplace is null)
+                throw new DomainException($"The adult {flow.Adult} gives no workplace: it has no cash flow, it works on the other side of none of its residences.");
+        }
+
+        if (flows.GroupBy(flow => flow.Adult).FirstOrDefault(group => group.Count() > 1) is { } repeatedAdult)
+            throw new DomainException($"The adult {repeatedAdult.Key} has two cash flows in a comparison result.");
         Lines = Array.AsReadOnly(all);
+        Assumptions = Array.AsReadOnly(made);
+        CashFlows = Array.AsReadOnly([.. flows.OrderBy(flow => flow.Adult)]);
     }
 
     public Household Household { get; }
@@ -35,13 +63,20 @@ public sealed record ComparisonResult
     // The lines in the order the site shows them.
     public IReadOnlyList<LineItem> Lines { get; }
 
+    // The assumptions about the household that the comparison makes, in the order the site shows them.
+    public IReadOnlyList<Assumption> Assumptions { get; }
+
     public ReferenceEdition Edition { get; }
 
-    // What is left in a year in Ottawa: the gross income less every line.
-    public Money OttawaRemaining => Lines.Aggregate(GrossIncome, (remaining, line) => remaining - line.Ottawa);
+    // The cash flow of each adult who works on the other side of one of its residences, by adult, none otherwise. What is left never
+    // reads them.
+    public IReadOnlyList<CashFlow> CashFlows { get; }
 
-    // What is left in a year in Gatineau: the gross income less every line.
-    public Money GatineauRemaining => Lines.Aggregate(GrossIncome, (remaining, line) => remaining - line.Gatineau);
+    // What is left in a year in Ottawa: the gross income less every line paid, plus every line received.
+    public Money OttawaRemaining => Lines.Aggregate(GrossIncome, (remaining, line) => remaining + line.OttawaEffect);
+
+    // What is left in a year in Gatineau: the gross income less every line paid, plus every line received.
+    public Money GatineauRemaining => Lines.Aggregate(GrossIncome, (remaining, line) => remaining + line.GatineauEffect);
 
     // What is left in Gatineau less what is left in Ottawa: positive when more is left in Gatineau.
     public Money RemainingGap => GatineauRemaining - OttawaRemaining;
@@ -55,7 +90,8 @@ public sealed record ComparisonResult
     public Money MonthlyRemainingGap => GatineauMonthlyRemaining - OttawaMonthlyRemaining;
 
     public bool Equals(ComparisonResult? other) =>
-        other is not null && Household == other.Household && Edition == other.Edition && Lines.SequenceEqual(other.Lines);
+        other is not null && Household == other.Household && Edition == other.Edition && Lines.SequenceEqual(other.Lines)
+        && Assumptions.SequenceEqual(other.Assumptions) && CashFlows.SequenceEqual(other.CashFlows);
 
     public override int GetHashCode()
     {
@@ -64,6 +100,10 @@ public sealed record ComparisonResult
         hash.Add(Edition);
         foreach (var line in Lines)
             hash.Add(line);
+        foreach (var assumption in Assumptions)
+            hash.Add(assumption);
+        foreach (var cashFlow in CashFlows)
+            hash.Add(cashFlow);
         return hash.ToHashCode();
     }
 

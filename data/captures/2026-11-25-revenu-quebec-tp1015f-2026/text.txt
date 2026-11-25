@@ -1,0 +1,1847 @@
+1
+FORMULES POUR LE CALCUL
+revenuquebec.ca
+2026
+DES RETENUES À L A SOURCE
+ET DES COTISATIONS
+
+En calculant adéquatement les retenues à la source
+de vos employées et employés ainsi que vos cotisations d’employeur,
+vous vous assurez de contribuer à l’avenir de la société.
+VOTRE CONTRIBUTION
+EST ESSENTIELLE
+À L A RÉALISATION
+DE NOTRE MISSION.
+
+Principaux changements 5
+Indexation � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 5
+Seuils de revenu imposable et taux d’imposition � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 5
+Montants des crédits d’impôt personnels � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 5
+Gratifications et paiements rétroactifs � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 6
+Déduction pour travailleur � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 6
+Volontaire des services d’urgence � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 6
+Paiement d’aide à l’invalidité provenant d’un REEI � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 6
+Abolition des déductions pour certains particuliers étrangers
+et pour une ou un marin affecté au transport international de marchandises � � � � � � � � � � � � � � � � � � � � � � � � 6
+Modification apportée à la déduction relative au RIC � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 7
+Cotisations au RRQ � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 7
+Cotisations au RQAP � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 7
+Cotisation au FSS � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 8
+1 Introduction 9
+1�1 Contenu � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 9
+1�2 Liste des sigles � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 9
+1�3 Définitions � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 9
+2 Formules pour le calcul de la retenue d’impôt du Québec 12
+2�1 Calcul de la retenue d’impôt sur la base de paiements réguliers � � � � � � � � � � � � � � � � � � � � � � � � � � � � 12
+2�1�1 Paiements réguliers � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 12
+2�1�2 Gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables � � � � � � 17
+2�2 Calcul de la retenue d’impôt sur une base moyenne cumulative � � � � � � � � � � � � � � � � � � � � � � � � � � � � 27
+3 FormuleS pour le calcul des cotisations au RRQ 38
+3�1 Cotisations de l’employée ou de l’employé � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 38
+3�2 Cotisations de l’employeur � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 40
+4 Formules pour le calcul des cotisations au RQAP 41
+4.1 Cotisation de l’employée ou de l’employé � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 41
+4.2 Cotisation de l’employeur (pour une employée ou un employé) � � � � � � � � � � � � � � � � � � � � � � � � � � � � � 42
+5 Formule pour le calcul de la cotisation au FSS 43
+Annexe 1 – Exemple de calcul de la retenue d’impôt sur la base de paiements réguliers 46
+Annexe 2 – Exemple de calcul de la retenue d’impôt sur un paiement rétroactif 50
+Annexe 3 – Exemple de calcul des cotisations au RRQ 51
+TABLE DES MATIÈRES
+
+Important
+Les renseignements contenus dans ce guide ne constituent pas une interprétation juridique des lois et des règle-
+ments québécois ou canadiens. Ce guide doit être utilisé pour l’année 2026. Il ne contient pas les modifications
+fiscales pour l’année 2026 annoncées après le 25 novembre 2025. Vous devez donc vous assurer que les textes
+que vous lisez sont conformes à la législation fiscale en vigueur.
+Pour connaître les changements apportés en matière de retenues à la source et de cotisations, y compris
+ceux annoncés après la parution de ce document, consultez notre site Internet.
+Vous trouverez également dans notre site les services en ligne et les documents destinés aux employeurs.
+Si vous désirez obtenir des renseignements supplémentaires, communiquez avec nous. Vous trouverez nos coor-
+données à la fin de ce guide�
+NOTE
+Dans un souci d’inclusion, nous privilégions l’emploi d’un vocabulaire neutre ou épicène chaque fois que le contexte le
+permet�
+
+5
+PRINCIPAUX CHANGEMENTS
+Indexation
+Pour 2026, le taux d’indexation du régime d’imposition des particuliers est de 2,05 %.
+Seuils de revenu imposable et taux d’imposition
+Pour 2026, les seuils de revenu imposable sont indexés, et les taux d’imposition demeurent les mêmes. De plus,
+les constantes permettant de rajuster les taux d’imposition sont indexées�
+Vous trouverez ci-dessous les seuils de revenu imposable, les taux d’imposition et les constantes pour 2026.
+Seuils de revenu imposable, taux d’imposition et constantes pour 2026
+Revenu imposable Taux d’imposition Constante
+Inférieur ou égal à 54 345 $ 14 % 0 $
+Supérieur à 54 345 $, mais inférieur ou égal à 108 680 $ 19 % 2 717 $
+Supérieur à 108 680 $, mais inférieur ou égal à 132 245 $ 24 % 8 151 $
+Supérieur à 132 245 $ 25,75 % 10 465 $
+Montants des crédits d’impôt personnels
+Les montants des crédits d’impôt personnels qui figurent dans le formulaire
+Déclaration pour la retenue d’impôt
+(TP-1015.3) sont indexés pour 2026.
+Vous trouverez ci-dessous les montants des crédits d’impôt personnels pour 2026.
+Montants des crédits d’impôt personnels 2026
+Montant personnel de base 18 952 $
+Montant transféré d’un conjoint à l’autre 18 952 $
+Montant pour autres personnes à charge 5 684 $
+Montant pour enfant mineur aux études postsecondaires (par session) 3 901 $
+Montant additionnel pour personne vivant seule (famille monoparentale) 2 681 $
+Montant pour déficience grave et prolongée des fonctions mentales ou physiques 4 208 $
+Montant pour personne vivant seule 2 172 $
+Montant accordé en raison de l’âge 3 986 $
+Montant pour revenus de retraite 3 541 $
+Seuil de réduction du montant accordé en raison de l’âge ou pour personne vivant seule
+ou pour revenus de retraite 42 955 $
+Montant de l’exclusion des premiers dollars du revenu de travail admissible pour le calcul du montant
+pour prolongation de carrière 7 655 $
+Montant maximal du revenu de travail admissible pour le calcul du montant pour prolongation de carrière 12 755 $
+Seuil de réduction du montant pour prolongation de carrière 57 660 $
+
+6
+Montant pour prolongation de carrière
+À compter de l’année d’imposition 2026, les montants suivants qui figurent dans le formulaire TP-1015.3 relati-
+vement au montant pour prolongation de carrière seront indexés annuellement :
+•• le montant de l’exclusion des premiers dollars du revenu de travail admissible;
+•• le montant maximal du revenu de travail admissible;
+•• le seuil de réduction�
+Gratifications et paiements rétroactifs
+Pour 2026, le seuil qui permet de déterminer la méthode à utiliser pour calculer la retenue d’impôt sur les gratifi-
+cations et les paiements rétroactifs est de 18 952 $.
+Déduction pour travailleur
+Pour 2026, le montant maximal de la déduction pour travailleur est de 1 450 $.
+Volontaire des services d’urgence
+Pour 2026, le montant maximal de l’exemption accordée à un particulier à titre de volontaire participant à des
+services d’urgence est de 1 450 $.
+Paiement d’aide à l’invalidité provenant d’un REEI
+Pour 2026, vous devez effectuer une retenue d’impôt de 14 % sur la partie imposable d’un paiement d’aide à
+l’invalidité provenant d’un régime enregistré d’épargne-invalidité (REEI) qui dépasse 23 160 $.
+Abolition des déductions pour certains particuliers étrangers
+et pour une ou un marin affecté au transport international de marchandises
+Les déductions pour une chercheuse ou un chercheur étranger, une experte ou un expert étranger, une ou un
+spécialiste étranger affecté aux opérations d’un centre financier international, une ou un spécialiste étranger
+travaillant dans le domaine des services financiers et une ou un marin affecté au transport international de mar-
+chandises ont été abolies� Par conséquent, aucune nouvelle demande de certificat de chercheuse ou de chercheur,
+d’experte ou d’expert ou de spécialiste ni aucune nouvelle demande d’attestation de marin ou de navire ne sera
+acceptée par l’organisme responsable de délivrer le certificat ou l’attestation après le 25 mars 2025.
+Toutefois, cette abolition n’affecte pas l’admissibilité d’une employée ou d’un employé pour qui un certificat de
+chercheuse ou de chercheur, d’experte ou d’expert ou de spécialiste est déjà détenu par un employeur ou pour qui
+une demande de certificat de chercheuse ou de chercheur, d’experte ou d’expert ou de spécialiste a été présentée
+au plus tard le 25 mars 2025. Cette employée ou cet employé pourra bénéficier d’une déduction selon les règles
+actuelles. Pour obtenir plus de renseignements, consultez le
+Guide de l’employeur (TP-1015.G).
+Notez que la déduction pour revenu d’emploi gagné sur un navire ne peut plus être demandée pour 2026 et les
+années suivantes�
+
+7
+Modification apportée à la déduction relative au RIC
+Le taux de la déduction relative au Régime d’investissement coopératif (RIC) passe de 125 % à 100 % pour un titre
+admissible acquis après le 25 mars 2025. Toutefois, les règles relatives à la limite de 30 % du revenu total appli-
+cables à la déduction relative au RIC demeurent inchangées. Pour obtenir plus de renseignements, consultez leGuide de l’employeur (TP-1015.G).
+Cotisations au RRQ
+Vous trouverez ci-dessous les données relatives au Régime de rentes du Québec (RRQ) pour 2026.
+Données relatives au RRQ pour la partie du salaire admissible qui ne dépasse pas
+le maximum des gains admissibles au RRQ 2026
+Maximum des gains admissibles 74 600 $
+Exemption générale 3 500 $
+Maximum des gains cotisables 71 100 $
+Taux de cotisation
+(soit le taux de cotisation de base de 5,30 % et le taux de première cotisation supplémentaire de 1 %) 6,30 %
+Cotisation maximale de l’employé(e) 4 479,30 $
+Cotisation maximale de l’employeur (par employé[e]) 4 479,30 $
+Données relatives au RRQ pour la partie du salaire admissible qui dépasse le maximum
+des gains admissibles au RRQ 2026
+Maximum supplémentaire des gains admissibles 85 000 $
+Maximum des gains admissibles 74 600 $
+Maximum supplémentaire des gains cotisables 10 400 $
+Taux de deuxième cotisation supplémentaire 4 %
+Deuxième cotisation supplémentaire maximale de l’employé(e) 416 $
+Deuxième cotisation supplémentaire maximale de l’employeur (par employé[e]) 416 $
+Cotisations au RQAP
+Vous trouverez ci-dessous les données relatives au Régime québécois d’assurance parentale (RQAP) pour 2026.
+Données relatives au RQAP 2026
+Maximum de revenus assurables 103 000 $
+Taux de cotisation de l’employé(e) 0,430 %
+Cotisation maximale de l’employé(e) [103 000 $ × 0,00430] 442,90 $
+Taux de cotisation de l’employeur 0,602 %
+Cotisation maximale de l’employeur (par employé[e]) [103 000 $ × 0,00602] 620,06 $
+
+8
+Cotisation au FSS
+Vous trouverez ci-dessous les taux de cotisation au Fonds des services de santé (FSS) applicables selon la masse
+salariale totale pour 2026.
+Notez que, pour 2026 et les années suivantes, le seuil de la masse salariale totale permettant de bénéficier d’une
+réduction du taux de cotisation au FSS sera maintenu à 7,8 millions de dollars.
+Taux de cotisation au FSS (en %) pour 2026
+Masse salariale totale
+Taux applicables à tous les
+employeurs, sauf ceux des
+secteurs primaire et manufacturier
+et ceux du secteur public
+Taux applicables
+aux employeurs
+des secteurs primaire
+et manufacturier
+Taux applicables
+aux employeurs
+du secteur public
+1 000 000 $ ou moins 1,65 1,25 4,26
+Plus de 1 000 000 $
+mais moins de 7 800 000 $
+1,2662 + (0,3838 × masse
+salariale totale ÷ 1 000 000)
+0,8074 + (0,4426 × masse
+salariale totale ÷ 1 000 000) 4,26
+7 800 000 $ ou plus 4,26 4,26 4,26
+
+9
+1 INTRODUCTION
+1.1 Contenu
+Ce guide contient les formules pour le calcul de la retenue d’impôt du Québec, des cotisations au RRQ, des coti-
+sations au RQAP et de la cotisation au FSS�
+Ces formules vous permettent également de calculer les retenues à la source à effectuer et les cotisations à payer
+sur les gratifications, les paiements rétroactifs, les paiements d’heures supplémentaires accumulées et de
+vacances non utilisées et les commissions�
+Notez que vous ne pouvez pas utiliser les formules pour calculer la retenue d’impôt dans le cas d’une rémunération
+sur laquelle la retenue d’impôt doit plutôt être effectuée selon un taux fixe. Ainsi, vous ne pouvez pas utiliser ces
+formules pour calculer notamment la retenue d’impôt sur un paiement unique ou sur un paiement d’un supplément
+de revenu�
+Ce guide est complémentaire au
+Guide de l’employeur (TP-1015.G). Vous trouverez dans ce dernier tous les ren-
+seignements relatifs aux retenues à la source et aux cotisations de l’employeur�
+1.2 Liste des sigles
+CELIAPP Compte d’épargne libre d’impôt pour l’achat d’une première propriété
+CNESST Commission des normes, de l’équité, de la santé et de la sécurité du travail
+FSS Fonds des services de santé
+FTQ Fédération des travailleurs et travailleuses du Québec
+PME Petite et moyenne entreprise
+REER Régime enregistré d’épargne-retraite
+RIC Régime d’investissement coopératif
+RPA Régime de pension agréé
+RPAC Régime de pension agréé collectif
+RQAP Régime québécois d’assurance parentale
+RRQ Régime de rentes du Québec
+RVER Régime volontaire d’épargne-retraite
+1.3 Définitions
+Les termes ci-dessous sont définis dans le contexte de ce guide�
+Charge
+Poste occupé par un particulier et qui lui donne droit à une rémunération�
+NOTE
+Un particulier qui est membre du conseil d’administration d’une société occupe une charge, même s’il n’exerce aucune
+fonction administrative dans cette société� De même, un particulier qui est une représentante ou un représentant élu par
+vote populaire ou nommé à titre représentatif occupe une charge�
+
+10
+Emploi
+Travail exécuté par un particulier en vertu d’un contrat de travail (écrit ou verbal), y compris une charge.
+Employée ou employé
+Tout particulier qui occupe un emploi ou une charge.
+Lieu de résidence
+Lieu de résidence d’une personne selon la Loi sur les impôts�
+NOTE
+Pour déterminer le lieu de résidence d’un particulier qui quitte le Québec et le Canada, consultez le bulletin
+d’interprétation IMP� 22-3�
+Particulier
+Personne physique�
+NOTE
+Ce terme est généralement utilisé dans ce guide pour désigner à la fois une employée ou un employé et une ou un bénéficiaire
+d’une somme que vous versez en tant que payeur.
+Personne
+Personne physique ou morale�
+Rémunération
+Salaire et toute autre somme que vous versez comme employeur (par exemple, une allocation de retraite) ou
+comme payeur (par exemple, une prestation de retraite).
+Rémunération versée et salaire versé
+Rémunération ou salaire versés, payés, alloués, accordés, conférés ou attribués�
+NOTE
+Les pourboires que vous attribuez à une employée ou à un employé constituent un salaire qui lui est versé.
+De même, un avantage en nature (autrement qu’en argent) que vous accordez à une employée ou à un employé constitue
+un salaire qui lui est versé. Toutefois, en ce qui concerne le RQAP, seule la rémunération versée en argent est considérée
+comme un salaire versé, car, de façon générale, un avantage en nature ne constitue pas un salaire admissible au RQAP�
+Revenu d’emploi
+Revenu provenant d’un emploi ou d’une charge�
+
+11
+Salaire
+Revenu brut d’emploi, soit les sommes suivantes et tout paiement semblable effectué à une employée ou à un
+employé (actuel, ancien ou futur) :
+•• les traitements;
+•• les avantages imposables (y compris les allocations imposables);
+•• les commissions;
+•• les paiements d’heures supplémentaires;
+•• les indemnités de vacances (paies de vacances);
+•• les paiements rétroactifs de salaire, y compris ceux résultant d’une convention collective signée avant le décès
+d’une employée ou d’un employé;
+•• les pourboires (y compris les pourboires attribués);
+•• les avances sur salaire;
+•• les gratifications (y compris un boni et une prime de rendement);
+•• certaines des sommes versées pour accident du travail (CNESST);
+•• les indemnités pour retrait préventif (somme versée à une employée ou à un employé en vertu de la Loi sur la
+santé et la sécurité du travail pour les cinq premiers jours suivant l’interruption de son travail);
+•• la partie du salaire gagné dans l’année qui sera versée dans une autre année dans le cadre d’une entente
+d’échelonnement du traitement;
+•• les sommes versées à une employée ou à un employé durant un congé sabbatique à traitement différé
+(autofinancé);
+•• les indemnités pour séjour à l’extérieur du Canada;
+•• la prime d’installation versée à titre incitatif à une ou à un médecin dans le cadre de son emploi;
+•• les jetons de présence;
+•• les sommes versées après un décès (sauf une prestation au décès), si le versement de ces sommes était
+prévisible au moment du décès;
+•• les honoraires versés dans le cadre d’un emploi (par exemple, les honoraires versés aux membres d’un conseil
+ou d’un comité);
+•• les allocations pour perte de revenus, les prestations de remplacement du revenu, les prestations de retraite
+supplémentaires et les allocations pour incidence sur la carrière versées en vertu de la Loi sur le bien-être des
+vétérans (loi du Canada);
+•• une somme versée à une employée ou à un employé par une personne avec laquelle l’employeur a un lien de
+dépendance et qui aurait été incluse dans le salaire si elle avait été versée par l’employeur�
+NOTE
+Dans ce guide, contrairement à la législation fiscale, le terme
+salaire ne comprend pas les sommes suivantes :
+•• une prestation d’assurance salaire provenant d’un régime d’assurance salaire auquel un employeur a cotisé;
+•• une somme versée par un fiduciaire d’une fiducie pour employés ou d’un régime d’intéressement;
+•• une somme versée par un dépositaire d’un régime de prestations aux employés�
+
+12
+2 FORMULES POUR LE CALCUL
+DE L A RETENUE D’IMPÔT DU QUÉBEC
+Vous trouverez dans cette partie les formules que vous pouvez utiliser pour le calcul de la retenue d’impôt du
+Québec sur la base de paiements réguliers ou sur une base moyenne cumulative�
+Si vous versez une rémunération fixe, par exemple un salaire ou un revenu de retraite, vous devez utiliser les for-
+mules de la partie 2�1�
+Si vous versez une rémunération variable, par exemple une rémunération à la commission, vous devez utiliser
+les formules de la partie 2�2�
+NOTE
+Si vous utilisez les formules pour le calcul de la retenue d’impôt sur la base de paiements réguliers, le montant obtenu ne
+sera pas nécessairement identique à celui qui figure dans le document
+Table des retenues à la source d’impôt du Québec
+(TP-1015.TI). Le fait que les retenues d’impôt n’ont pas la même base de calcul explique cette différence.
+Exonération de la retenue d’impôt
+Vous ne devez pas retenir d’impôt sur la rémunération d’un particulier s’il vous a remis le formulaire
+Déclaration
+pour la retenue d’impôt (TP-1015.3) dans lequel il demande l’exonération de la retenue d’impôt.
+Cette exonération vaut uniquement pour l’année de la demande�
+2.1 Calcul de la retenue d’impôt sur la base de paiements réguliers
+2.1.1 Paiements réguliers
+Vous devez utiliser les formules ci-après pour calculer la retenue d’impôt sur une rémunération fixe, par exemple
+un salaire ou un revenu de retraite. Vous trouverez un exemple de calcul de la retenue d’impôt sur la base de
+paiements réguliers à l’annexe 1�
+NOTE
+Vous devez utiliser les formules de la partie 2.1.2 pour calculer la retenue d’impôt sur une gratification, un paiement rétroactif
+ou un autre paiement forfaitaire semblable (par exemple, un paiement d’heures supplémentaires accumulées ou de vacances
+non utilisées).
+Étape 1 – Calcul du revenu imposable annuel
+I = revenu imposable annuel
+= P × (G – F – H – CSA) – J – J1 › Si le résultat est négatif, inscrivez 0.
+où
+P = nombre de périodes de paie dans l’année
+G = rémunération brute assujettie à la retenue d’impôt pour la période de paie, excepté
+les gratifications, les paiements rétroactifs ou les autres paiements forfaitaires semblables
+
+13
+F = total des sommes suivantes pour la période de paie :
+•• la cotisation à un RPA;
+•• la cotisation à un REER;
+•• la cotisation à un RVER ou à un RPAC;
+•• la cotisation à un CELIAPP;
+•• la cotisation versée pour l’employée ou l’employé à une convention de retraite;
+•• la déduction relative au RIC, soit la somme retenue sur la rémunération de l’employée ou
+de l’employé pour lui permettre d’acquérir un titre admissible au RIC;
+•• la déduction relative aux voyages pour particulier habitant une région éloignée reconnue;
+•• la déduction pour option d’achat de titres;
+•• la partie de la rémunération qui donne droit à l’une des déductions suivantes :
+– déduction pour revenus « situés » dans une réserve,
+– déduction pour spécialiste étranger,
+– déduction pour chercheur étranger,
+– déduction pour chercheur étranger en stage postdoctoral,
+– déduction pour expert étranger,
+– déduction pour professeur étranger,
+– déduction pour producteur étranger et pour particulier étranger occupant un poste clé
+dans une production étrangère tournée au Québec,
+– déduction pour travailleur agricole étranger,
+– déduction pour le personnel des Forces canadiennes et des forces policières�
+H = déduction pour travailleur pour la période de paie
+= (0,06 × D), jusqu’à concurrence de 1 450 $ ÷ P
+où
+D = salaire brut assujetti à la retenue d’impôt pour la période de paie, excepté
+les gratifications, les paiements rétroactifs ou les autres paiements
+forfaitaires semblables
+P = nombre de périodes de paie dans l’année
+
+14
+CSA = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ relatives à
+son salaire admissible au RRQ pour la période de paie, excepté les gratifications, les
+paiements rétroactifs ou les autres paiements forfaitaires semblables
+= CS × [(S3 – B2) ÷ S3]
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+J = déductions inscrites à la ligne 19 du formulaire TP-1015.3.
+Si la valeur de J est déterminée après la première période de paie de l’année, elle est plutôt
+égale au résultat du calcul suivant :
+= (P × J3) ÷ PR
+où
+P = nombre de périodes de paie dans l’année
+J3 = déductions inscrites à la ligne 19 du formulaire TP-1015.3 après la première période
+de paie de l’année
+PR = nombre de périodes de paie qui restent dans l’année
+(y compris la période de paie courante)
+J1 = déductions annuelles que nous avons autorisées après que le particulier a rempli
+le formulaire
+Demande de réduction de la retenue d’impôt (TP-1016).
+Si la valeur de J1 est déterminée après la première période de paie de l’année, elle est plutôt
+égale au résultat du calcul suivant :
+= (P × J2) ÷ PR
+où
+P = nombre de périodes de paie dans l’année
+J2 = déductions que nous avons autorisées après la première période de paie de l’année
+PR = nombre de périodes de paie qui restent dans l’année
+(y compris la période de paie courante)
+
+15
+Étape 2 – Calcul de l’impôt pour l’année
+Y = impôt pour l’année
+= (T × I) – K – K1 – (0,14 × E) – (0,15 × P × Q) – (0,15 × P × Q1) › Si le résultat est négatif, inscrivez 0.
+où
+T = taux d’imposition applicable à la tranche de revenu imposable annuel
+Revenu imposable (I) Taux d’imposition
+(T)
+Constante
+(K)
+Inférieur ou égal à 54 345 $ 14 % 0 $
+Supérieur à 54 345 $, mais inférieur ou égal à 108 680 $ 19 % 2 717 $
+Supérieur à 108 680 $, mais inférieur ou égal à 132 245 $ 24 % 8 151 $
+Supérieur à 132 245 $ 25,75 % 10 465 $
+I = revenu imposable annuel
+K = constante permettant de rajuster le taux d’imposition en fonction du revenu imposable annuel
+K1 = crédits d’impôt non remboursables pour l’année que nous avons autorisés après
+que le particulier a rempli le formulaire TP-1016 (par exemple, le crédit d’impôt pour dons
+de bienfaisance et autres dons).
+Si la valeur de K1 est déterminée après la première période de paie de l’année, elle est plutôt
+égale au résultat du calcul suivant :
+= (P × K2) ÷ PR
+où
+P = nombre de périodes de paie dans l’année
+K2 = crédits d’impôt non remboursables que nous avons autorisés après la première
+période de paie de l’année
+PR = nombre de périodes de paie qui restent dans l’année
+(y compris la période de paie courante)
+
+16
+E = valeur des crédits d’impôt personnels inscrits dans le formulaire TP-1015.3
+= E1 + E2 › Si le résultat obtenu n’est pas un multiple de 1, arrondissez-le au plus proche multiple de 1.
+S’il est équidistant de deux multiples de 1, arrondissez-le au multiple de 1 supérieur.
+où
+E1 = valeur indexée des crédits d’impôt personnels�
+Cette valeur correspond à l’un des montants suivants :
+•• la valeur de la variable E1 pour 2025 multipliée par 1,0205;
+•• le montant de la ligne 7 du formulaire TP-1015.3, pour un particulier qui remplit
+ce formulaire pour 2026;
+•• 18 952 $ (montant personnel de base pour 2026), pour une employée ou un
+employé qui entre en fonction en 2026 et qui ne remplit pas le formulaire TP-1015.3
+ou pour une ou un bénéficiaire qui ne remplit pas ce formulaire�
+NOTE
+La valeur de la variable E1 pour 2025 correspond à la valeur de la variable E1 pour 2024
+multipliée par le résultat du calcul suivant : le taux d’indexation pour 2025 plus 1�
+E2 = valeur non indexée des crédits d’impôt personnels�
+Cette valeur correspond au montant de la ligne 9 du formulaire TP-1015.3.
+NOTE
+Les déductions et les crédits d’impôt personnels qui figurent sur le formulaire TP-1015.3
+peuvent être limités lorsqu’un particulier n’est pas résident du Canada ou s’il le devient
+durant l’année. Pour plus de renseignements, consultez le guide TP-1015.G.
+P = nombre de périodes de paie dans l’année
+Q = somme retenue pour la période de paie pour l’achat d’actions de catégorie A du Fonds
+de solidarité FTQ
+Q1 = somme retenue pour la période de paie pour l’achat d’actions de catégorie A ou B de Fondaction
+NOTE
+Le total des sommes retenues pour l’année ne doit pas dépasser 5 000 $. En effet, le crédit d’impôt
+relatif à un fonds de travailleurs est pris en compte dans la formule permettant de calculer l’impôt
+pour l’année. Toutefois, si la somme retenue pour la période de paie pour l’achat d’actions du
+Fonds de solidarité FTQ ou de Fondaction est soustraite de la rémunération brute de l’employée
+ou de l’employé, comme indiqué à la partie 3.3.3 du guide TP-1015.G, la valeur des variables Q
+et Q1 doit être égale à zéro.
+
+17
+Étape 3 – Calcul de l’impôt à retenir pour la période de paie
+A = impôt à retenir pour la période de paie
+= (Y ÷ P) + L
+› Si le résultat est négatif, inscrivez 0.
+où
+Y = impôt pour l’année
+P = nombre de périodes de paie dans l’année
+L = retenue supplémentaire d’impôt demandée par le particulier dans le formulaire
+Demande
+de retenue supplémentaire d’impôt (TP-1017) ou dans le formulaire TP-1015.3, ou retenue
+d’impôt demandée par le particulier dans le formulaire
+Choix de demander une retenue à la
+source d’impôt sur les revenus provenant de la pêche (TP-1015.N), pour la période de paie
+2.1.2 Gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+Vous pouvez utiliser l’une des méthodes suivantes pour calculer la retenue d’impôt sur une gratification, un
+paiement rétroactif ou un autre paiement forfaitaire semblable (par exemple, un paiement d’heures supplémen-
+taires accumulées ou de vacances non utilisées). La première méthode est cependant plus précise que la seconde.
+Vous trouverez un exemple de calcul de la retenue d’impôt sur un paiement rétroactif (selon la seconde méthode)
+à l’annexe 2�
+NOTE
+Si le salaire annuel et le paiement forfaitaire totalisent 18 952 $ ou moins pour l’année, vous devez faire simplement une
+retenue d’impôt de 7 % sur le paiement forfaitaire.
+Première méthode
+Étape 1 – Calcul du revenu imposable annuel
+I1 = revenu imposable annuel
+NOTE
+Le revenu imposable annuel comprend le revenu accumulé avant le début de la période de paie courante
+et le revenu estimé pour le reste de l’année (y compris pour la période de paie courante).
+= (G1 – F1 – H1 – CSA1) + [PR × (G – F – H2 – CSA)] – J – J1 › Si le résultat est négatif, inscrivez 0.
+où
+G1 = total des sommes mentionnées à la variable G et accumulées avant le début de la période
+de paie courante
+F1 = total des sommes mentionnées à la variable F et accumulées avant le début de la période
+de paie courante
+H1 = total des sommes mentionnées à la variable H et accumulées avant le début de la période
+de paie courante
+CSA1 = total des sommes mentionnées à la variable CSA et accumulées avant le début de la période
+de paie courante
+
+18
+PR = nombre de périodes de paie qui restent dans l’année (y compris la période de paie courante)
+G = rémunération brute assujettie à la retenue d’impôt pour la période de paie, excepté
+les gratifications, les paiements rétroactifs ou les autres paiements forfaitaires semblables
+F = total des sommes suivantes pour la période de paie :
+•• la cotisation à un RPA;
+•• la cotisation à un REER;
+•• la cotisation à un RVER ou à un RPAC;
+•• la cotisation à un CELIAPP;
+•• la cotisation versée pour l’employée ou l’employé à une convention de retraite;
+•• la déduction relative au RIC, soit la somme retenue sur la rémunération de l’employée ou
+de l’employé pour lui permettre d’acquérir un titre admissible au RIC;
+•• la déduction relative aux voyages pour particulier habitant une région éloignée reconnue;
+•• la déduction pour option d’achat de titres;
+•• la partie de la rémunération qui donne droit à l’une des déductions suivantes :
+– déduction pour revenus « situés » dans une réserve,
+– déduction pour spécialiste étranger,
+– déduction pour chercheur étranger,
+– déduction pour chercheur étranger en stage postdoctoral,
+– déduction pour expert étranger,
+– déduction pour professeur étranger,
+– déduction pour producteur étranger et pour particulier étranger occupant un poste clé
+dans une production étrangère tournée au Québec,
+– déduction pour travailleur agricole étranger,
+– déduction pour le personnel des Forces canadiennes et des forces policières�
+H2 = déduction pour travailleur pour la période de paie
+= [0,06 × (B1 + B2 + G1 + D)], jusqu’à concurrence de (1 450 $ – H1) ÷ PR
+où
+B1 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés depuis le début de l’année, excepté ceux versés pendant la période de paie
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+G1 = total des sommes mentionnées à la variable G et accumulées avant le début
+de la période de paie courante
+D = salaire brut assujetti à la retenue d’impôt pour la période de paie, excepté
+les gratifications, les paiements rétroactifs ou les autres paiements
+forfaitaires semblables
+H1 = total des sommes mentionnées à la variable H et accumulées avant le début
+de la période de paie courante
+PR = nombre de périodes de paie qui restent dans l’année
+(y compris la période de paie courante)
+
+19
+CSA = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+relatives à son salaire admissible au RRQ pour la période de paie, excepté les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+= CS × [(S3 – B2) ÷ S3]
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+J = déductions inscrites à la ligne 19 du formulaire TP-1015.3.
+Si la valeur de J est déterminée après la première période de paie de l’année, elle est plutôt
+égale au résultat du calcul suivant :
+= (P × J3) ÷ PR
+où
+P = nombre de périodes de paie dans l’année
+J3 = déductions inscrites à la ligne 19 du formulaire TP-1015.3 après la première période
+de paie de l’année
+PR = nombre de périodes de paie qui restent dans l’année
+(y compris la période de paie courante)
+J1 = déductions annuelles que nous avons autorisées après que le particulier a rempli
+le formulaire TP-1016.
+Si la valeur de J1 est déterminée après la première période de paie de l’année, elle est plutôt
+égale au résultat du calcul suivant :
+= (P × J2) ÷ PR
+où
+P = nombre de périodes de paie dans l’année
+J2 = déductions que nous avons autorisées après la première période de paie de l’année
+PR = nombre de périodes de paie qui restent dans l’année
+(y compris la période de paie courante)
+
+20
+Étape 2 – Calcul de l’impôt pour l’année
+Y1 = impôt pour l’année déterminé en tenant compte de la variable B1
+= [T × (I1 + B1 – CSB1)] – K – K1 – (0,14 × E) – (0,15 × P × Q) – (0,15 × P × Q1)
+› Si le résultat est négatif, inscrivez 0.
+Y2 = impôt pour l’année déterminé en tenant compte des variables B1 et B2
+= [T × (I1 + B1 + B2 – CSB1 – CSB)] – K – K1 – (0,14 × E) – (0,15 × P × Q) – (0,15 × P × Q1)
+› Si le résultat est négatif, inscrivez 0.
+NOTE
+Pour calculer la variable Y1, vous devez déterminer le taux d’imposition (T) en fonction du résultat obtenu
+après avoir additionné les variables I1 et B1 et soustrait la variable CSB1� Par exemple, si les variables I1,
+B1 et CSB1 sont respectivement égales à 90 000 $, 5 000 $ et 416 $, le taux d’imposition sera celui qui
+correspond à un revenu imposable de 94 584 $ (90 000 $ + 5 000 $ – 416 $), soit 19 %.
+De même, pour calculer la variable Y2, vous devez déterminer le taux d’imposition (T) en fonction du résultat
+obtenu après avoir additionné les variables I1, B1 et B2 et soustrait les variables CSB1 et CSB�
+où
+T = taux d’imposition applicable à la tranche de revenu imposable annuel
+Revenu imposable (I) Taux d’imposition
+(T)
+Constante
+(K)
+Inférieur ou égal à 54 345 $ 14 % 0 $
+Supérieur à 54 345 $, mais inférieur ou égal à 108 680 $ 19 % 2 717 $
+Supérieur à 108 680 $, mais inférieur ou égal à 132 245 $ 24 % 8 151 $
+Supérieur à 132 245 $ 25,75 % 10 465 $
+I1 = revenu imposable annuel
+NOTE
+Le revenu imposable annuel comprend le revenu accumulé avant le début de la période de paie
+courante et le revenu estimé pour le reste de l’année (y compris pour la période de paie courante).
+B1 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables versés
+depuis le début de l’année, excepté ceux versés pendant la période de paie
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables versés
+pendant la période de paie
+NOTE
+Si vous avez tenu compte d’une somme mentionnée à la variable F pour calculer la retenue d’impôt
+sur les gratifications, les paiements rétroactifs ou les autres paiements forfaitaires semblables
+versés depuis le début de l’année (B1), y compris ceux versés pendant la période de paie (B2),
+vous devez réduire les variables B1 et B2 en conséquence.
+CSB1 = total des sommes mentionnées à la variable CSB et accumulées avant le début de la période
+de paie courante
+
+21
+CSB = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ relatives
+aux gratifications, aux paiements rétroactifs ou aux autres paiements forfaitaires semblables
+versés pendant la période de paie
+= CS × (B2 ÷ S3)
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+K = constante permettant de rajuster le taux d’imposition en fonction du revenu imposable annuel
+K1 = crédits d’impôt non remboursables pour l’année que nous avons autorisés après que
+le particulier a rempli le formulaire TP-1016 (par exemple, le crédit d’impôt pour dons
+de bienfaisance et autres dons).
+Si la valeur de K1 est déterminée après la première période de paie de l’année, elle est plutôt
+égale au résultat du calcul suivant :
+= (P × K2) ÷ PR
+où
+P = nombre de périodes de paie dans l’année
+K2 = crédits d’impôt non remboursables que nous avons autorisés après la première
+période de paie de l’année
+PR = nombre de périodes de paie qui restent dans l’année
+(y compris la période de paie courante)
+
+22
+E = valeur des crédits d’impôt personnels inscrits dans le formulaire TP-1015.3
+= E1 + E2 ›Si le résultat obtenu n’est pas un multiple de 1, arrondissez-le au plus proche multiple de 1.
+S’il est équidistant de deux multiples de 1, arrondissez-le au multiple de 1 supérieur.
+où
+E1 = valeur indexée des crédits d’impôt personnels�
+Cette valeur correspond à l’un des montants suivants :
+•• la valeur de la variable E1 pour 2025 multipliée par 1,0205;
+•• le montant de la ligne 7 du formulaire TP-1015.3, pour un particulier qui remplit
+ce formulaire pour 2026;
+•• 18 952 $ (montant personnel de base pour 2026), pour une employée ou un
+employé qui entre en fonction en 2026 et qui ne remplit pas le formulaire TP-1015.3
+ou pour une ou un bénéficiaire qui ne remplit pas ce formulaire�
+NOTE
+La valeur de la variable E1 pour 2025 correspond à la valeur de la variable E1 pour 2024
+multipliée par le résultat du calcul suivant : le taux d’indexation pour 2025 plus 1�
+E2 = valeur non indexée des crédits d’impôt personnels�
+Cette valeur correspond au montant de la ligne 9 du formulaire TP-1015.3.
+NOTE
+Les déductions et les crédits d’impôt personnels qui figurent sur le formulaire TP-1015.3
+peuvent être limités lorsqu’un particulier n’est pas résident du Canada ou s’il le devient
+durant l’année. Pour plus de renseignements, consultez le guide TP-1015.G.
+P = nombre de périodes de paie dans l’année
+Q = somme retenue pour la période de paie pour l’achat d’actions de catégorie A du Fonds
+de solidarité FTQ
+Q1 = somme retenue pour la période de paie pour l’achat d’actions de catégorie A ou B de Fondaction
+NOTE
+Le total des sommes retenues pour l’année ne doit pas dépasser 5 000 $. En effet, le crédit d’impôt
+relatif à un fonds de travailleurs est pris en compte dans la formule permettant de calculer l’impôt
+pour l’année. Toutefois, si la somme retenue pour la période de paie pour l’achat d’actions du
+Fonds de solidarité FTQ ou de Fondaction est soustraite de la rémunération brute de l’employée
+ou de l’employé, comme indiqué à la partie 3.3.3 du guide TP-1015.G, la valeur des variables Q
+et Q1 doit être égale à zéro.
+Étape 3 – Calcul de l’impôt à retenir pour la période de paie
+A1 = impôt à retenir sur une gratification, un paiement rétroactif ou un autre paiement forfaitaire semblable
+versés pendant la période de paie
+= Y2 – Y1
+où
+Y2 = impôt pour l’année déterminé en tenant compte des variables B1 et B2
+Y1 = impôt pour l’année déterminé en tenant compte de la variable B1
+
+23
+Seconde méthode
+Étape 1 – Calcul du revenu imposable annuel
+I = revenu imposable annuel
+= [P × (G – F – H – CSA)] + B1 + B2 – CSB1 – CSB – J – J1 › Si le résultat est négatif, inscrivez 0.
+où
+P = nombre de périodes de paie dans l’année
+G = rémunération brute assujettie à la retenue d’impôt pour la période de paie, excepté
+les gratifications, les paiements rétroactifs ou les autres paiements forfaitaires semblables
+F = total des sommes suivantes pour la période de paie :
+•• la cotisation à un RPA;
+•• la cotisation à un REER;
+•• la cotisation à un RVER ou à un RPAC;
+•• la cotisation à un CELIAPP;
+•• la cotisation versée pour l’employée ou l’employé à une convention de retraite;
+•• la déduction relative au RIC, soit la somme retenue sur la rémunération de l’employée ou
+de l’employé pour lui permettre d’acquérir un titre admissible au RIC;
+•• la déduction relative aux voyages pour particulier habitant une région éloignée reconnue;
+•• la déduction pour option d’achat de titres;
+•• la partie de la rémunération qui donne droit à l’une des déductions suivantes :
+– déduction pour revenus « situés » dans une réserve,
+– déduction pour spécialiste étranger,
+– déduction pour chercheur étranger,
+– déduction pour chercheur étranger en stage postdoctoral,
+– déduction pour expert étranger,
+– déduction pour professeur étranger,
+– déduction pour producteur étranger et pour particulier étranger occupant un poste clé
+dans une production étrangère tournée au Québec,
+– déduction pour travailleur agricole étranger,
+– déduction pour le personnel des Forces canadiennes et des forces policières�
+H = déduction pour travailleur pour la période de paie
+= (0,06 × D), jusqu’à concurrence de 1 450 $ ÷ P
+où
+D = salaire brut assujetti à la retenue d’impôt pour la période de paie, excepté
+les gratifications, les paiements rétroactifs ou les autres paiements
+forfaitaires semblables
+P = nombre de périodes de paie dans l’année
+
+24
+CSA = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ relatives
+à son salaire admissible au RRQ pour la période de paie, excepté les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+= CS × [(S3 – B2) ÷ S3]
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+B1 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables versés
+depuis le début de l’année, excepté ceux versés pendant la période de paie
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables versés
+pendant la période de paie
+NOTE
+Si vous avez tenu compte d’une somme mentionnée à la variable F pour calculer la retenue d’impôt
+sur les gratifications, les paiements rétroactifs ou les autres paiements forfaitaires semblables
+que vous avez versés depuis le début de l’année (B1), y compris ceux versés pendant la période
+de paie (B2), vous devez réduire les variables B1 et B2 en conséquence.
+CSB1 = total des sommes mentionnées à la variable CSB et accumulées avant le début de la période
+de paie courante
+
+25
+CSB = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ relatives
+aux gratifications, aux paiements rétroactifs ou aux autres paiements forfaitaires semblables
+versés pendant la période de paie
+= CS × (B2 ÷ S3)
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+J = déductions inscrites à la ligne 19 du formulaire TP-1015.3.
+Si la valeur de J est déterminée après la première période de paie de l’année, elle est plutôt
+égale au résultat du calcul suivant :
+= (P × J3) ÷ PR
+où
+P = nombre de périodes de paie dans l’année
+J3 = déductions inscrites à la ligne 19 du formulaire TP-1015.3 après la première période
+de paie de l’année
+PR = nombre de périodes de paie qui restent dans l’année
+(y compris la période de paie courante)
+J1 = déductions annuelles que nous avons autorisées après que le particulier a rempli
+le formulaire TP-1016.
+Si la valeur de J1 est déterminée après la première période de paie de l’année, elle est plutôt
+égale au résultat du calcul suivant :
+= (P × J2) ÷ PR
+où
+P = nombre de périodes de paie dans l’année
+J2 = déductions que nous avons autorisées après la première période de paie de l’année
+PR = nombre de périodes de paie qui restent dans l’année
+(y compris la période de paie courante)
+
+26
+Étape 2 – Calcul de l’impôt à retenir pour la période de paie
+A = impôt à retenir sur une gratification, un paiement rétroactif ou un autre paiement forfaitaire semblable
+versés pendant la période de paie
+= T × (B2 – CSB)
+où
+T = taux d’imposition applicable à la tranche de revenu imposable annuel
+Revenu imposable (I) Taux d’imposition (T)
+Inférieur ou égal à 54 345 $ 14 %
+Supérieur à 54 345 $, mais inférieur ou égal à 108 680 $ 19 %
+Supérieur à 108 680 $, mais inférieur ou égal à 132 245 $ 24 %
+Supérieur à 132 245 $ 25,75 %
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables versés
+pendant la période de paie
+NOTE
+Si vous avez tenu compte d’une somme mentionnée à la variable F pour calculer la retenue d’impôt
+sur les gratifications, les paiements rétroactifs ou les autres paiements forfaitaires semblables
+que vous avez versés pendant la période de paie (B2), vous devez réduire la variable B2
+en conséquence�
+CSB = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ relatives
+aux gratifications, aux paiements rétroactifs ou aux autres paiements forfaitaires semblables
+versés pendant la période de paie
+= CS × (B2 ÷ S3)
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+
+27
+2.2 Calcul de la retenue d’impôt sur une base moyenne cumulative
+Vous devez utiliser les formules ci-après pour calculer la retenue d’impôt sur une rémunération variable, par
+exemple une rémunération à la commission�
+Notez que vous pouvez utiliser l’une des méthodes suivantes pour calculer la retenue d’impôt sur une gratification,
+un paiement rétroactif ou un autre paiement forfaitaire semblable (par exemple, un paiement d’heures supplé-
+mentaires accumulées ou de vacances non utilisées). La première méthode permet de répartir l’impôt du Québec
+à retenir pour l’année sur les périodes de paie qui restent dans l’année, alors que la seconde méthode permet de
+calculer l’impôt du Québec total à retenir pour la période de paie visée, y compris l’impôt à retenir sur une grati-
+fication, un paiement rétroactif ou un autre paiement forfaitaire semblable versés pendant la période de paie�
+NOTES
+•• Si le salaire annuel et le paiement forfaitaire totalisent 18 952 $ ou moins pour l’année, vous devez faire simplement
+une retenue d’impôt de 7 % sur le paiement forfaitaire.
+•• Si une employée ou un employé a rempli le formulaire
+Déclaration des commissions et dépenses pour la retenue d’impôt
+(TP-1015.R.13.1), vous devez ajouter au montant de la variable G le résultat du calcul suivant : le montant des commis-
+sions brutes payées à l’employée ou à l’employé pour la période de paie multiplié par le pourcentage des commissions
+déterminé par l’employée ou l’employé dans le formulaire TP-1015.R.13.1.
+Première méthode
+Étape 1 – Calcul du revenu imposable annuel
+I = revenu imposable annuel
+= [S1 × (G – F – H – CSA1 – CSA)] + B – CSB1 – CSB – J – J1 › Si le résultat est négatif, inscrivez 0.
+où
+S1 = facteur d’annualisation (nombre de périodes de paie dans l’année divisé par le numéro qui
+correspond à la période de paie courante)
+Exemples 52 périodes
+de paie
+26 périodes
+de paie
+24 périodes
+de paie
+Première période de paie S1 = 52 ÷ 1 26 ÷ 1 24 ÷ 1
+Deuxième période de paie S1 = 52 ÷ 2 26 ÷ 2 24 ÷ 2
+Dernière période de paie S1 = 52 ÷ 52 26 ÷ 26 24 ÷ 24
+G = rémunération brute assujettie à la retenue d’impôt pour la période de paie, plus
+la rémunération brute totale depuis le début de l’année, excepté la valeur de la variable B
+
+28
+F = total des sommes suivantes dont vous avez tenu compte depuis le début de l’année
+(y compris pour la période de paie) :
+•• la cotisation à un RPA;
+•• la cotisation à un REER;
+•• la cotisation à un RVER ou à un RPAC;
+•• la cotisation à un CELIAPP;
+•• la cotisation versée pour l’employée ou l’employé à une convention de retraite;
+•• la déduction relative au RIC, soit la somme retenue sur la rémunération de l’employée ou
+de l’employé pour lui permettre d’acquérir un titre admissible au RIC;
+•• la déduction relative aux voyages pour particulier habitant une région éloignée reconnue;
+•• la déduction pour option d’achat de titres;
+•• la partie de la rémunération qui donne droit à l’une des déductions suivantes :
+– déduction pour revenus « situés » dans une réserve,
+– déduction pour spécialiste étranger,
+– déduction pour chercheur étranger,
+– déduction pour chercheur étranger en stage postdoctoral,
+– déduction pour expert étranger,
+– déduction pour professeur étranger,
+– déduction pour producteur étranger et pour particulier étranger occupant un poste clé
+dans une production étrangère tournée au Québec,
+– déduction pour travailleur agricole étranger,
+– déduction pour le personnel des Forces canadiennes et des forces policières�
+H = déduction pour travailleur
+= (0,06 × D), jusqu’à concurrence de 1 450 $ ÷ S1
+où
+D = salaire brut assujetti à la retenue d’impôt pour la période de paie, plus le salaire brut
+total depuis le début de l’année, y compris la valeur de la variable B
+S1 = facteur d’annualisation (nombre de périodes de paie dans l’année divisé par
+le numéro qui correspond à la période de paie courante)
+Exemples 52 périodes
+de paie
+26 périodes
+de paie
+24 périodes
+de paie
+Première période de paie S1 = 52 ÷ 1 26 ÷ 1 24 ÷ 1
+Deuxième période de paie S1 = 52 ÷ 2 26 ÷ 2 24 ÷ 2
+Dernière période de paie S1 = 52 ÷ 52 26 ÷ 26 24 ÷ 24
+CSA1 = total des sommes mentionnées à la variable CSA et accumulées avant le début de la période
+de paie
+
+29
+CSA = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ relatives
+à son salaire admissible au RRQ pour la période de paie, excepté les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+= CS × [(S3 – B2) ÷ S3]
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+CSB1 = total des sommes mentionnées à la variable CSB et accumulées avant le début de la période
+de paie courante
+CSB = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ relatives
+aux gratifications, aux paiements rétroactifs ou aux autres paiements forfaitaires semblables
+versés pendant la période de paie
+= CS × (B2 ÷ S3)
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+
+30
+B = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables versés
+pendant la période de paie, plus ceux versés depuis le début de l’année
+J = déductions inscrites à la ligne 19 du formulaire TP-1015.3
+J1 = déductions annuelles que nous avons autorisées après que le particulier a rempli
+le formulaire TP-1016
+Étape 2 – Calcul de l’impôt pour l’année
+Y = impôt pour l’année
+= (T × I) – K – K1 – (0,14 × E) – (0,15 × S1 × Q) – (0,15 × S1 × Q1) › Si le résultat est négatif, inscrivez 0.
+où
+T = taux d’imposition applicable à la tranche de revenu imposable annuel
+Revenu imposable (I) Taux d’imposition
+(T)
+Constante
+(K)
+Inférieur ou égal à 54 345 $ 14 % 0 $
+Supérieur à 54 345 $, mais inférieur ou égal à 108 680 $ 19 % 2 717 $
+Supérieur à 108 680 $, mais inférieur ou égal à 132 245 $ 24 % 8 151 $
+Supérieur à 132 245 $ 25,75 % 10 465 $
+I = revenu imposable annuel
+K = constante permettant de rajuster le taux d’imposition en fonction du revenu imposable annuel
+K1 = crédits d’impôt non remboursables pour l’année que nous avons autorisés après que
+le particulier a rempli le formulaire TP-1016 (par exemple, le crédit d’impôt pour dons
+de bienfaisance et autres dons)
+E = valeur des crédits d’impôt personnels inscrits dans le formulaire TP-1015.3
+= E1 + E2 › Si le résultat obtenu n’est pas un multiple de 1, arrondissez-le au plus proche multiple de 1.
+S’il est équidistant de deux multiples de 1, arrondissez-le au multiple de 1 supérieur.
+où
+E1 = valeur indexée des crédits d’impôt personnels�
+Cette valeur correspond à l’un des montants suivants :
+•• la valeur de la variable E1 pour 2025 multipliée par 1,0205;
+•• le montant de la ligne 7 du formulaire TP-1015.3, pour un particulier qui remplit
+ce formulaire pour 2026;
+•• 18 952 $ (montant personnel de base pour 2026), pour une employée ou un
+employé qui entre en fonction en 2026 et qui ne remplit pas le formulaire TP-1015.3
+ou pour une ou un bénéficiaire qui ne remplit pas ce formulaire�
+NOTE
+La valeur de la variable E1 pour 2025 correspond à la valeur de la variable E1 pour 2024
+multipliée par le résultat du calcul suivant : le taux d’indexation pour 2025 plus 1�
+
+31
+E2 = valeur non indexée des crédits d’impôt personnels�
+Cette valeur correspond au montant de la ligne 9 du formulaire TP-1015.3.
+NOTE
+Les déductions et les crédits d’impôt personnels qui figurent sur le formulaire TP-1015.3 peuvent
+être limités lorsqu’un particulier n’est pas résident du Canada ou s’il le devient durant l’année�
+Pour plus de renseignements, consultez le guide TP-1015.G.
+S1 = facteur d’annualisation (nombre de périodes de paie dans l’année divisé par le numéro qui
+correspond à la période de paie courante)
+Q = somme retenue pour la période de paie pour l’achat d’actions de catégorie A du Fonds
+de solidarité FTQ
+Q1 = somme retenue pour la période de paie pour l’achat d’actions de catégorie A ou B de Fondaction
+NOTE
+Le total des sommes retenues pour l’année ne doit pas dépasser 5 000 $. En effet, le crédit d’impôt
+relatif à un fonds de travailleurs est pris en compte dans la formule permettant de calculer l’impôt
+pour l’année. Toutefois, si la somme retenue pour la période de paie pour l’achat d’actions du
+Fonds de solidarité FTQ ou de Fondaction est soustraite de la rémunération brute de l’employée
+ou de l’employé, comme indiqué à la partie 3.3.3 du guide TP-1015.G, la valeur des variables Q
+et Q1 doit être égale à zéro.
+Étape 3 – Calcul de l’impôt à retenir pour la période de paie
+A = impôt à retenir pour la période de paie
+= [(Y ÷ S1) – M] + L
+› Si le résultat est négatif, inscrivez 0.
+où
+Y = impôt pour l’année
+S1 = facteur d’annualisation (nombre de périodes de paie dans l’année divisé par le numéro qui
+correspond à la période de paie courante)
+M = impôt cumulatif retenu jusqu’à la dernière période de paie, déterminé sans tenir compte
+de la variable L
+L = retenue supplémentaire d’impôt demandée par le particulier dans le formulaire
+Demande
+de retenue supplémentaire d’impôt (TP-1017) ou dans le formulaire TP-1015.3, ou retenue
+d’impôt demandée par le particulier dans le formulaire
+Choix de demander une retenue à la
+source d’impôt sur les revenus provenant de la pêche (TP-1015.N), pour la période de paie
+
+32
+Seconde méthode
+Si vous utilisez cette méthode, vous devez d’abord déterminer l’impôt du Québec à retenir sur une gratification,
+un paiement rétroactif ou un autre paiement forfaitaire semblable versés pendant la période de paie (variable A3)
+avant de déterminer l’impôt du Québec à retenir sur toute autre rémunération versée pendant la période de paie
+(variable A), puisque des changements devront être apportés pour vous permettre de déterminer la valeur de
+la variable A�
+Étape 1 – Calcul du revenu imposable annuel
+I3 = revenu imposable annuel déterminé en tenant compte de la variable B3
+= [S1 × (G – F – H1 – CSA1 – CSA)] + B3 – CSB1 – CSB – J – J1 › Si le résultat est négatif, inscrivez 0.
+I4 = revenu imposable annuel déterminé en tenant compte de la variable B4
+= [S1 × (G – F – H2 – CSA1 – CSA)] + B4 – CSB1 – J – J1 › Si le résultat est négatif, inscrivez 0.
+où
+S1 = facteur d’annualisation (nombre de périodes de paie dans l’année divisé par le numéro qui
+correspond à la période de paie courante)
+Exemples 52 périodes
+de paie
+26 périodes
+de paie
+24 périodes
+de paie
+Première période de paie S1 = 52 ÷ 1 26 ÷ 1 24 ÷ 1
+Deuxième période de paie S1 = 52 ÷ 2 26 ÷ 2 24 ÷ 2
+Dernière période de paie S1 = 52 ÷ 52 26 ÷ 26 24 ÷ 24
+G = rémunération brute assujettie à la retenue d’impôt pour la période de paie, plus
+la rémunération brute totale depuis le début de l’année, excepté les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+F = total des sommes suivantes dont vous avez tenu compte depuis le début de l’année
+(y compris pour la période de paie) :
+•• la cotisation à un RPA;
+•• la cotisation à un REER;
+•• la cotisation à un RVER ou à un RPAC;
+•• la cotisation à un CELIAPP;
+•• la cotisation versée pour l’employée ou l’employé à une convention de retraite;
+•• la déduction relative au RIC, soit la somme retenue sur la rémunération de l’employée ou
+de l’employé pour lui permettre d’acquérir un titre admissible au RIC;
+•• la déduction relative aux voyages pour particulier habitant une région éloignée reconnue;
+•• la déduction pour option d’achat de titres;
+
+33
+•• la partie de la rémunération qui donne droit à l’une des déductions suivantes :
+– déduction pour revenus « situés » dans une réserve,
+– déduction pour spécialiste étranger,
+– déduction pour chercheur étranger,
+– déduction pour chercheur étranger en stage postdoctoral,
+– déduction pour expert étranger,
+– déduction pour professeur étranger,
+– déduction pour producteur étranger et pour particulier étranger occupant un poste clé
+dans une production étrangère tournée au Québec,
+– déduction pour travailleur agricole étranger,
+– déduction pour le personnel des Forces canadiennes et des forces policières�
+H1 = déduction pour travailleur déterminée en tenant compte de la variable B3
+= [0,06 × (D1 + B3)], jusqu’à concurrence de 1 450 $ ÷ S1
+où
+D1 = salaire brut assujetti à la retenue d’impôt pour la période de paie, plus le salaire brut
+total depuis le début de l’année, déterminé sans tenir compte de la variable B3
+B3 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie, plus ceux versés depuis le début de l’année
+(variable B4)
+NOTE
+Si vous avez tenu compte d’une somme mentionnée à la variable F pour calculer la
+retenue d’impôt sur les gratifications, les paiements rétroactifs ou les autres paiements
+forfaitaires semblables versés depuis le début de l’année, vous devez réduire la
+variable B3 en conséquence�
+S1 = facteur d’annualisation (nombre de périodes de paie dans l’année divisé par
+le numéro qui correspond à la période de paie courante)
+Exemples 52 périodes
+de paie
+26 périodes
+de paie
+24 périodes
+de paie
+Première période de paie S1 = 52 ÷ 1 26 ÷ 1 24 ÷ 1
+Deuxième période de paie S1 = 52 ÷ 2 26 ÷ 2 24 ÷ 2
+Dernière période de paie S1 = 52 ÷ 52 26 ÷ 26 24 ÷ 24
+
+34
+H2 = déduction pour travailleur déterminée en tenant compte de la variable B4
+= [0,06 × (D1 + B4)], jusqu’à concurrence de 1 450 $ ÷ S1
+où
+D1 = salaire brut total depuis le début de l’année, déterminé sans tenir compte
+de la variable B4
+B4 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés depuis le début de l’année, sauf ceux versés pendant la période de paie
+NOTE
+Si vous avez tenu compte d’une somme mentionnée à la variable F pour calculer la
+retenue d’impôt sur les gratifications, les paiements rétroactifs ou les autres paiements
+forfaitaires semblables versés depuis le début de l’année, vous devez réduire la
+variable B4 en conséquence.
+S1 = facteur d’annualisation (nombre de périodes de paie dans l’année divisé par
+le numéro qui correspond à la période de paie courante)
+Exemples 52 périodes
+de paie
+26 périodes
+de paie
+24 périodes
+de paie
+Première période de paie S1 = 52 ÷ 1 26 ÷ 1 24 ÷ 1
+Deuxième période de paie S1 = 52 ÷ 2 26 ÷ 2 24 ÷ 2
+Dernière période de paie S1 = 52 ÷ 52 26 ÷ 26 24 ÷ 24
+CSA1 = total des sommes mentionnées à la variable CSA et accumulées avant le début de la période
+de paie courante
+CSA = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ relatives
+à son salaire admissible au RRQ pour la période de paie, excepté les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+= CS × [(S3 – B2) ÷ S3]
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+
+35
+CSB1 = total des sommes mentionnées à la variable CSB et accumulées avant le début de la période
+de paie courante
+CSB = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ relatives
+aux gratifications, aux paiements rétroactifs ou aux autres paiements forfaitaires semblables
+versés pendant la période de paie
+= CS × (B2 ÷ S3)
+où
+CS = déduction des cotisations supplémentaires de l’employée ou de l’employé au RRQ
+pour la période de paie
+= C × (0,01 ÷ 0,0630) + C2
+où
+C = cotisation de l’employée ou de l’employé au RRQ pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ
+pour la période de paie
+B2 = gratifications, paiements rétroactifs ou autres paiements forfaitaires semblables
+versés pendant la période de paie
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications,
+les paiements rétroactifs ou les autres paiements forfaitaires semblables
+J = déductions inscrites à la ligne 19 du formulaire TP-1015.3
+J1 = déductions annuelles que nous avons autorisées après que le particulier a rempli
+le formulaire TP-1016
+Étape 2 – Calcul de l’impôt pour l’année
+Y3 = impôt pour l’année déterminé en tenant compte de la variable B3
+= (T × I3) – K – K1 – (0,14 × E) – (0,15 × S1 × Q) – (0,15 × S1 × Q1) › Si le résultat est négatif, inscrivez 0.
+Y4 = impôt pour l’année déterminé en tenant compte de la variable B4
+= (T × I4) – K – K1 – (0,14 × E) – (0,15 × S1 × Q) – (0,15 × S1 × Q1) › Si le résultat est négatif, inscrivez 0.
+où
+T = taux d’imposition applicable à la tranche de revenu imposable annuel
+Revenu imposable (I) Taux d’imposition
+(T)
+Constante
+(K)
+Inférieur ou égal à 54 345 $ 14 % 0 $
+Supérieur à 54 345 $, mais inférieur ou égal à 108 680 $ 19 % 2 717 $
+Supérieur à 108 680 $, mais inférieur ou égal à 132 245 $ 24 % 8 151 $
+Supérieur à 132 245 $ 25,75 % 10 465 $
+
+36
+I3 = revenu imposable annuel déterminé en tenant compte de la variable B3
+I4 = revenu imposable annuel déterminé en tenant compte de la variable B4
+K = constante permettant de rajuster le taux d’imposition en fonction du revenu imposable annuel
+K1 = crédits d’impôt non remboursables pour l’année que nous avons autorisés après que
+le particulier a rempli le formulaire TP-1016 (par exemple, le crédit d’impôt pour dons
+de bienfaisance et autres dons)
+E = valeur des crédits d’impôt personnels inscrits dans le formulaire TP-1015.3
+= E1 + E2 › Si le résultat obtenu n’est pas un multiple de 1, arrondissez-le au plus proche multiple de 1.
+S’il est équidistant de deux multiples de 1, arrondissez-le au multiple de 1 supérieur.
+où
+E1 = valeur indexée des crédits d’impôt personnels�
+Cette valeur correspond à l’un des montants suivants :
+•• la valeur de la variable E1 pour 2025 multipliée par 1,0205;
+•• le montant de la ligne 7 du formulaire TP-1015.3, pour un particulier qui remplit
+ce formulaire pour 2026;
+•• 18 952 $ (montant personnel de base pour 2026), pour une employée ou un
+employé qui entre en fonction en 2026 et qui ne remplit pas le formulaire TP-1015.3
+ou pour une ou un bénéficiaire qui ne remplit pas ce formulaire�
+NOTE
+La valeur de la variable E1 pour 2025 correspond à la valeur de la variable E1 pour 2024
+multipliée par le résultat du calcul suivant : le taux d’indexation pour 2025 plus 1�
+E2 = valeur non indexée des crédits d’impôt personnels�
+Cette valeur correspond au montant de la ligne 9 du formulaire TP-1015.3.
+NOTE
+Les déductions et les crédits d’impôt personnels qui figurent sur le formulaire TP-1015.3
+peuvent être limités lorsqu’un particulier n’est pas résident du Canada ou s’il le devient
+durant l’année. Pour plus de renseignements, consultez le guide TP-1015.G.
+S1 = facteur d’annualisation (nombre de périodes de paie dans l’année divisé par le numéro qui
+correspond à la période de paie courante)
+Q = somme retenue pour la période de paie pour l’achat d’actions de catégorie A du Fonds
+de solidarité FTQ
+Q1 = somme retenue pour la période de paie pour l’achat d’actions de catégorie A ou B
+de Fondaction
+NOTE
+Le total des sommes retenues pour l’année ne doit pas dépasser 5 000 $. En effet, le crédit d’impôt
+relatif à un fonds de travailleurs est pris en compte dans la formule permettant de calculer l’impôt
+pour l’année. Toutefois, si la somme retenue pour la période de paie pour l’achat d’actions du
+Fonds de solidarité FTQ ou de Fondaction est soustraite de la rémunération brute de l’employée
+ou de l’employé, comme indiqué à la partie 3.3.3 du guide TP-1015.G, la valeur des variables Q
+et Q1 doit être égale à zéro.
+
+37
+Étape 3 – Calcul de l’impôt à retenir pour la période de paie
+A4 = impôt à retenir pour la période de paie
+= A + A3
+où
+A = impôt à retenir sur la rémunération versée pendant la période de paie, excepté
+une gratification, un paiement rétroactif ou un autre paiement forfaitaire semblable versés
+pendant la période de paie
+= [(Y – M1) ÷ S1] – M + L
+› Si le résultat est négatif, inscrivez 0.
+où
+Y = impôt pour l’année correspondant à la valeur de la variable Y3
+M1 = impôt cumulatif retenu sur les gratifications, les paiements rétroactifs ou les autres
+paiements forfaitaires semblables versés depuis le début de l’année, déterminé
+en tenant compte de la variable A3
+S1 = facteur d’annualisation (nombre de périodes de paie dans l’année divisé par
+le numéro qui correspond à la période de paie courante)
+M = impôt cumulatif retenu jusqu’à la dernière période de paie, déterminé sans tenir
+compte des variables L et M1
+L = retenue supplémentaire d’impôt demandée par le particulier dans le formulaire
+Demande de retenue supplémentaire d’impôt (TP-1017) ou dans
+le formulaire TP-1015.3, ou retenue d’impôt demandée par le particulier dans
+le formulaire
+Choix de demander une retenue à la source d’impôt sur les revenus
+provenant de la pêche (TP-1015.N), pour la période de paie
+A3 = impôt à retenir sur une gratification, un paiement rétroactif ou un autre paiement forfaitaire
+semblable versés pendant la période de paie
+= Y3 – Y4
+où
+Y3 = impôt pour l’année déterminé en tenant compte de la variable B3
+Y4 = impôt pour l’année déterminé en tenant compte de la variable B4
+
+38
+3 FORMULES POUR LE CALCUL
+DES COTISATIONS AU RRQ
+3.1 Cotisations de l’employée ou de l’employé
+Vous pouvez utiliser les formules ci-après pour calculer les cotisations de l’employée ou de l’employé au RRQ seulement
+pour une employée ou un employé qui exerce un emploi continu et dont les périodes de paie sont régulières�
+Pour chaque période de paie, vous devez retenir les cotisations de l’employée ou de l’employé au RRQ sur son
+salaire admissible, jusqu’à ce que le total des sommes retenues atteigne les cotisations maximales de l’employée
+ou de l’employé au RRQ pour l’année. Vous trouverez un exemple de calcul des cotisations de l’employée ou de
+l’employé au RRQ à l’annexe 3�
+Calcul des cotisations de l’employée ou de l’employé au RRQ
+C = cotisation de l’employée ou de l’employé au RRQ à retenir pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+= le moins élevé des montants suivants :
+•• 4 479,30 $ × (PM ÷ 12) – A5
+•• 0,0630 × [S3 – (3 500 $ ÷ P)]
+où
+PM = nombre total de mois au cours desquels l’employée ou l’employé doit verser des cotisations
+au RRQ dans l’année (voyez la partie 4.5 du guide TP-1015.G)
+A5 = cotisation de l’employée ou de l’employé au RRQ retenue depuis le début de l’année,
+avant la période de paie courante
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications, les paiements
+rétroactifs ou les autres paiements forfaitaires semblables
+P = nombre de périodes de paie dans l’année
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ à retenir pour la période de paie
+= le moins élevé des montants suivants : › Si le résultat est négatif, inscrivez 0.
+•• 416 $ × (PM ÷ 12) – A8
+•• 0,04 × (S5 + S3 – W)
+où
+PM = nombre total de mois au cours desquels l’employée ou l’employé doit verser des cotisations
+au RRQ dans l’année (voyez la partie 4.5 du guide TP-1015.G)
+A8 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ retenue depuis
+le début de l’année, avant la période de paie courante
+S5 = total des sommes mentionnées à la variable S3 et accumulées avant le début de la période
+de paie courante
+
+39
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications, les paiements
+rétroactifs ou les autres paiements forfaitaires semblables
+W = le plus élevé des montants suivants :
+•• S5
+•• 74 600 $ × (PM ÷ 12)
+Employée ou employé transféré d’un établissement assujetti au RPC à un établissement assujetti au RRQ
+Si, au cours d’une année, une employée ou un employé est transféré d’un établissement assujetti au RPC à un
+établissement assujetti au RRQ, vous devez utiliser les formules ci-après pour calculer ses cotisations au RRQ
+pour la période de paie�
+C = cotisation de l’employée ou de l’employé au RRQ à retenir pour la période de paie
+= le moins élevé des montants suivants :
+•• 4 479,30 $ × (PM ÷ 12) – [R × (0,0630 ÷ 0,0595) + A5]
+•• 0,0630 × [S3 – (3 500 $ ÷ P)]
+où
+PM = nombre total de mois au cours desquels l’employée ou l’employé doit verser des cotisations
+au RRQ dans l’année (voyez la partie 4.5 du guide TP-1015.G)
+R = cotisation de l’employée ou de l’employé au RPC retenue depuis le début de l’année, avant
+la période de paie courante
+A5 = cotisation de l’employée ou de l’employé au RRQ retenue depuis le début de l’année, avant
+la période de paie courante
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications, les paiements
+rétroactifs ou les autres paiements forfaitaires semblables
+P = nombre de périodes de paie dans l’année
+C2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ à retenir pour la période de paie
+= le moins élevé des montants suivants : › Si le résultat est négatif, inscrivez 0.
+•• 416 $ × (PM ÷ 12) – [R2 × (0,04 ÷ 0,04) + A8]
+•• 0,04 × (S5 + S3 – W)
+où
+PM = nombre total de mois au cours desquels l’employée ou l’employé doit verser des cotisations
+au RRQ dans l’année (voyez la partie 4.5 du guide TP-1015.G)
+R2 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RPC retenue depuis
+le début de l’année, avant la période de paie courante
+A8 = deuxième cotisation supplémentaire de l’employée ou de l’employé au RRQ retenue depuis
+le début de l’année, avant la période de paie courante
+S5 = total des sommes mentionnées à la variable S3 et accumulées avant le début de la période
+de paie courante
+
+40
+S3 = salaire admissible au RRQ pour la période de paie, y compris les gratifications, les paiements
+rétroactifs ou les autres paiements forfaitaires semblables
+W = le plus élevé des montants suivants :
+•• S5
+•• 74 600 $ × (PM ÷ 12)
+Gratifications et paiements rétroactifs
+Si vous versez une gratification ou un paiement rétroactif à une employée ou à un employé durant une période de
+paie et que vous lui versez cette somme avec son salaire pour cette période, vous devez ajouter cette somme à
+son salaire pour calculer les cotisations de l’employée ou de l’employé au RRQ pour la période de paie�
+Par contre, si vous lui versez cette somme séparément de son salaire et que l’exemption pour la période de paie
+a déjà été accordée sur son salaire, la somme à retenir pour la période de paie correspond au moins élevé
+des montants suivants :
+•• le total des montants suivants :
+– le taux de cotisation de l’employée ou de l’employé multiplié par la partie du salaire admissible qui ne
+dépasse pas le maximum des gains admissibles (sans tenir compte de l’exemption),
+– le taux de deuxième cotisation supplémentaire de l’employée ou de l’employé multiplié par la partie du
+salaire admissible qui dépasse le maximum des gains admissibles, mais qui ne dépasse pas le maximum
+supplémentaire des gains admissibles;
+•• le total des cotisations maximales de l’employée ou de l’employé pour l’année moins les sommes déjà retenues
+sur son salaire pour l’année�
+NOTE
+Si le résultat du calcul de chaque cotisation de l’employée ou de l’employé au RRQ pour la période de paie est un montant
+avec une fraction de cent, vous n’avez pas à tenir compte de cette fraction si elle est plus petite que 0,005 $ (un demi-cent).
+Sinon, vous devez la compter comme 0,01 $ (un cent).
+Si le résultat du calcul de chaque cotisation de l’employée ou de l’employé au RRQ pour la période de paie est un montant
+supérieur à 0 $ mais inférieur à 0,01 $, vous devez retenir 0,01 $ à titre de cotisation, même si la fraction de cent est inférieure
+à 0,005 $ (un demi-cent). Par exemple, si le résultat est de 0,001 $ (un dixième de cent), vous devez retenir 0,01 $.
+Si le montant de l’exemption par période de paie comporte trois décimales ou plus, vous devez conserver uniquement deux
+décimales après la virgule, sans arrondir (exemple : 3 500 $ ÷ 52 = 67,3077 $ = 67,30 $).
+3.2 Cotisations de l’employeur
+Il n’y a pas de formule pour calculer les cotisations de l’employeur au RRQ� Celles-ci sont égales au total des
+sommes retenues sur le salaire admissible des employées et employés� Les cotisations de l’employeur au RRQ
+correspondent aux cotisations des employées et employés au RRQ calculées à l’aide des formules décrites à la
+partie 3�1� Lorsque les cotisations maximales de l’employée ou de l’employé au RRQ pour l’année sont atteintes,
+les cotisations maximales de l’employeur au RRQ pour l’année sont aussi atteintes.
+
+41
+4 FORMULES POUR LE CALCUL
+DES COTISATIONS AU RQAP
+4.1 Cotisation de l’employée ou de l’employé
+Vous pouvez utiliser la formule ci-après pour calculer la cotisation de l’employée ou de l’employé au RQAP.
+Pour chaque période de paie, vous devez retenir la cotisation de l’employée ou de l’employé au RQAP sur son
+salaire admissible brut, jusqu’à ce que le total des sommes retenues atteigne la cotisation maximale de l’employée
+ou de l’employé au RQAP pour l’année�
+Calcul de la cotisation de l’employée ou de l’employé au RQAP
+Ap = cotisation de l’employée ou de l’employé au RQAP à retenir pour la période de paie
+= le moins élevé des montants suivants :
+•• 442,90 $ – A6
+•• 0,00430 × S4
+où
+A6 = cotisation de l’employée ou de l’employé au RQAP retenue depuis le début de l’année,
+avant la période de paie courante
+S4 = salaire admissible au RQAP pour la période de paie
+NOTE
+Si le résultat du calcul de la cotisation de l’employée ou de l’employé au RQAP pour la période de paie est
+un montant avec une fraction de cent, vous n’avez pas à tenir compte de cette fraction si elle est plus petite
+que 0,005 $ (un demi-cent). Sinon, vous devez la compter comme 0,01 $ (un cent).
+Si le résultat est un montant supérieur à 0 $ mais inférieur à 0,01 $, vous devez retenir 0,01 $ à titre de
+cotisation, même si la fraction de cent est inférieure à 0,005 $ (un demi-cent). Par exemple, si le résultat
+est de 0,001 $ (un dixième de cent), vous devez retenir 0,01 $.
+
+42
+4.2 Cotisation de l’employeur (pour une employée ou un employé)
+Vous pouvez utiliser la formule ci-après pour calculer la cotisation de l’employeur au RQAP.
+Pour chaque période de paie, vous devez calculer la cotisation de l’employeur au RQAP sur le salaire admissible
+de l’employée ou de l’employé, jusqu’à ce que le total des sommes atteigne la cotisation maximale de l’employeur
+au RQAP pour l’année pour cette employée ou cet employé� Lorsque la cotisation maximale de l’employée ou de
+l’employé au RQAP pour l’année est atteinte, la cotisation maximale de l’employeur au RQAP pour l’année est
+aussi atteinte.
+Calcul de la cotisation de l’employeur au RQAP (pour une employée ou un employé)
+Ap1 = cotisation de l’employeur au RQAP pour l’employée ou l’employé pour la période de paie
+= le moins élevé des montants suivants :
+•• 620,06 $ – A7
+•• 0,00602 × S4
+où
+A7 = cotisation de l’employeur au RQAP déjà calculée pour cette employée ou cet employé
+pour les périodes de paie précédentes
+S4 = salaire admissible au RQAP pour la période de paie
+NOTE
+Si le résultat du calcul de la cotisation de l’employeur au RQAP pour l’employée ou l’employé pour la période
+de paie est un montant avec une fraction de cent, vous n’avez pas à tenir compte de cette fraction si elle
+est plus petite que 0,005 $ (un demi-cent). Sinon, vous devez la compter comme 0,01 $ (un cent).
+
+43
+5 FORMULE POUR LE CALCUL
+DE L A COTISATION AU FSS
+Vous pouvez utiliser la formule ci-après pour calculer la cotisation au FSS. Votre taux de cotisation au FSS est
+déterminé selon votre masse salariale totale pour l’année et votre secteur d’activité�
+La masse salariale totale est égale au total de la rémunération versée au cours de l’année par vous et par tout
+employeur qui vous est associé le 31 décembre de l’année, même si vous ou cet employeur exercez vos activités
+ailleurs qu’au Québec�
+Calcul de la cotisation au FSS
+D2 = cotisation au FSS pour la période de paie
+= W × S2 › Le résultat doit être arrondi à la deuxième décimale� Si la troisième décimale est égale ou
+supérieure à 5, la deuxième décimale doit être arrondie au nombre supérieur.
+où
+W = taux de cotisation au FSS (en %)
+S2 = total des salaires versés pour la période de paie et sur lesquels vous devez payer
+une cotisation au FSS
+Taux applicables à tous les employeurs, sauf ceux des secteurs primaire et manufacturier
+et ceux du secteur public
+Si vous n’êtes ni un employeur des secteurs primaire et manufacturier ni un employeur du secteur public, votre
+taux de cotisation au FSS sera déterminé comme suit :
+W = 1,2662 + (0,3838 × S)
+où
+S = 1, si la masse salariale totale est inférieure ou égale à 1 000 000 $
+S = 7,8, si la masse salariale totale est égale ou supérieure à 7 800 000 $
+S = masse salariale totale divisée par 1 000 000 $, si la masse salariale totale est
+supérieure à 1 000 000 $ et inférieure à 7 800 000 $
+
+44
+Taux applicables aux employeurs des secteurs primaire et manufacturier
+Si vous êtes un employeur des secteurs primaire et manufacturier, votre taux de cotisation au FSS sera déterminé
+comme suit :
+W = 0,8074 + (0,4426 × S)
+où
+S = 1, si la masse salariale totale est inférieure ou égale à 1 000 000 $
+S = 7,8, si la masse salariale totale est égale ou supérieure à 7 800 000 $
+S = masse salariale totale divisée par 1 000 000 $, si la masse salariale totale est
+supérieure à 1 000 000 $ et inférieure à 7 800 000 $
+Par
+employeur des secteurs primaire et manufacturier, on entend un employeur dont plus de 50 % de la masse
+salariale totale se rapporte à des activités des secteurs primaire et manufacturier� Ces activités sont regroupées
+sous les codes 11, 21 et 31 à 33 du Système de classification des industries de l’Amérique du Nord (SCIAN). Pour
+connaître la description des codes SCIAN, consultez le site Internet de Statistique Canada.
+Taux applicable aux employeurs du secteur public
+Si vous êtes un employeur du secteur public, votre taux de cotisation au FSS est de 4,26 %, peu importe votre
+masse salariale totale�
+Par
+employeur du secteur public, on entend
+•• le gouvernement du Canada ou d’une province;
+•• une municipalité canadienne;
+•• un organisme mandataire de l’État, du gouvernement du Canada, d’une province ou d’une municipalité canadienne;
+•• un organisme municipal ou public remplissant une fonction gouvernementale au Canada et qui est exonéré
+d’impôt à un moment donné de l’année civile (par exemple, une commission scolaire);
+•• une société, une commission ou une association exonérée d’impôt à un moment donné de l’année civile, en
+vertu de l’article 985 de la Loi sur les impôts, notamment une société appartenant à l’État à au moins 90 %.
+Notez qu’une organisation internationale gouvernementale qui a un établissement au Québec n’a pas à payer la
+cotisation au FSS, sauf si elle y consent�
+
+45
+Paiements périodiques de la cotisation au FSS
+Vous devez utiliser un taux de cotisation estimatif pour calculer les paiements périodiques de la cotisation au
+FSS que vous devez effectuer au cours de l’année, car le taux de cotisation réel pour l’année sera déterminé
+seulement lorsque vous produirez le sommaire 1. Le taux de cotisation estimatif est déterminé différemment
+selon que vous êtes un nouvel employeur ou non�
+Vous êtes un nouvel employeur
+Pour les deux premières années consécutives où vous devez payer la cotisation au FSS, votre taux de cotisation
+pour chaque paiement périodique correspond au taux qui serait le vôtre si la masse salariale totale pour l’année
+était égale à la partie de la masse salariale totale versée du début de cette année jusqu’à la fin de la période
+couverte par le paiement de la cotisation au FSS� Ce taux doit être rajusté, pour chaque période de paiement, en
+tenant compte de la masse salariale totale cumulative des périodes précédentes�
+Vous n’êtes pas un nouvel employeur
+Pour les années qui suivent les deux premières années consécutives où vous devez payer la cotisation au FSS,
+votre taux de cotisation correspond à celui qui serait applicable si la masse salariale totale pour l’année était
+égale à celle de l’année précédente�
+Pour plus de renseignements concernant la cotisation au FSS, consultez le guide TP-1015.G.
+
+46
+ANNEXE 1
+EXEMPLE DE CALCUL DE L A RETENUE D’IMPÔT
+SUR L A BASE DE PAIEMENTS RÉGULIERS
+Une employée reçoit un salaire brut de 4 000 $ toutes les deux semaines (26 périodes de paie). Sa cotisation à
+un RPA est de 200 $ par période de paie. Le montant inscrit à la ligne 10 du formulaire TP-1015.3 pour l’année est
+de 21 830 $. Le 3 janvier, l’employée a acheté pour 2 000 $ d’actions du Fonds de solidarité FTQ et 3 000 $ d’actions
+de Fondaction qui sont payables durant les 20 premières périodes de paie de l’année.
+Pour les 18 premières périodes de paie de l’année, la retenue d’impôt se calcule comme suit :
+Étape 1
+I = revenu imposable annuel
+= P × (G – F – H – CSA) – J – J1
+= 26 × (4 000 $ – 200 $ – 55,77 $ – 38,65 $) – 0 $ – 0 $
+= (26 × 3 705,58 $) – 0 $ – 0 $
+= 96 345,08 $ – 0 $ – 0 $
+= 96 345,08 $
+Étape 2
+Y = impôt pour l’année
+= (T × I) – K – K1 – (0,14 × E) – (0,15 × P × Q) – (0,15 × P × Q1)
+= (0,19 × 96 345,08 $) – 2 717 $ – 0 $ – (0,14 × 21 830 $) – (0,15 × 26 × 100 $) – (0,15 × 26 × 150 $)
+= 18 305,57 $ – 2 717 $ – 0 $ – 3 056,20 $ – 390 $ – 585 $
+= 11 557,37 $
+Étape 3
+A = impôt à retenir pour la période de paie
+= (Y ÷ P) + L
+= (11 557,37 $ ÷ 26) + 0 $
+= 444,51 $
+
+47
+Pour la 19e période de paie, la retenue d’impôt se calcule comme suit :
+Étape 1
+I = revenu imposable annuel
+= P × (G – F – H – CSA) – J – J1
+= 26 × (4 000 $ – 200 $ – 55,77 $ – 71,24 $) – 0 $ – 0 $
+= (26 × 3 672,99 $) – 0 $ – 0 $
+= 95 497,74 $ – 0 $ – 0 $
+= 95 497,74 $
+Étape 2
+Y = impôt pour l’année
+= (T × I) – K – K1 – (0,14 × E) – (0,15 × P × Q) – (0,15 × P × Q1)
+= (0,19 × 95 497,74 $) – 2 717 $ – 0 $ – (0,14 × 21 830 $) – (0,15 × 26 × 100 $) – (0,15 × 26 × 150 $)
+= 18 144,57 $ – 2 717 $ – 0 $ – 3 056,20 $ – 390 $ – 585 $
+= 11 396,37 $
+Étape 3
+A = impôt à retenir pour la période de paie
+= (Y ÷ P) + L
+= (11 396,37 $ ÷ 26) + 0 $
+= 438,32 $
+Pour les 20e et 21e périodes de paie, la retenue d’impôt se calcule comme suit :
+Étape 1
+I = revenu imposable annuel
+= P × (G – F – H – CSA) – J – J1
+= 26 × (4 000 $ – 200 $ – 55,77 $ – 160 $) – 0 $ – 0 $
+= (26 × 3 584,23 $) – 0 $ – 0 $
+= 93 189,98 $ – 0 $ – 0 $
+= 93 189,98 $
+
+48
+Étape 2
+Y = impôt pour l’année
+= (T × I) – K – K1 – (0,14 × E) – (0,15 × P × Q) – (0,15 × P × Q1)
+= (0,19 × 93 189,98 $) – 2 717 $ – 0 $ – (0,14 × 21 830 $) – (0,15 × 26 × 100 $) – (0,15 × 26 × 150 $)
+= 17 706,10 $ – 2 717 $ – 0 $ – 3 056,20 $ – 390 $ – 585 $
+= 10 957,90 $
+Étape 3
+A = impôt à retenir pour la période de paie
+= (Y ÷ P) + L
+= (10 957,90 $ ÷ 26) + 0 $
+= 421,46 $
+Pour la 22e période de paie, la retenue d’impôt se calcule comme suit :
+Étape 1
+I = revenu imposable annuel
+= P × (G – F – H – CSA) – J – J1
+= 26 × (4 000 $ – 200 $ – 55,77 $ – 40 $) – 0 $ – 0 $
+= (26 × 3 704,23 $) – 0 $ – 0 $
+= 96 309,98 $ – 0 $ – 0 $
+= 96 309,98 $
+Étape 2
+Y = impôt pour l’année
+= (T × I) – K – K1 – (0,14 × E) – (0,15 × P × Q) – (0,15 × P × Q1)
+= (0,19 × 96 309,98 $) – 2 717 $ – 0 $ – (0,14 × 21 830 $) – (0,15 × 26 × 0 $) – (0,15 × 26 × 0 $)
+= 18 298,90 $ – 2 717 $ – 0 $ – 3 056,20 $ – 0 $ – 0 $
+= 12 525,70 $
+Étape 3
+A = impôt à retenir pour la période de paie
+= (Y ÷ P) + L
+= (12 525,70 $ ÷ 26) + 0 $
+= 481,76 $
+
+49
+Pour les 4 dernières périodes de paie, la retenue d’impôt se calcule comme suit :
+Étape 1
+I = revenu imposable annuel
+= P × (G – F – H – CSA) – J – J1
+= 26 × (4 000 $ – 200 $ – 55,77 $ – 0 $) – 0 $ – 0 $
+= (26 × 3 744,23 $) – 0 $ – 0 $
+= 97 349,98 $ – 0 $ – 0 $
+= 97 349,98 $
+Étape 2
+Y = impôt pour l’année
+= (T × I) – K – K1 – (0,14 × E) – (0,15 × P × Q) – (0,15 × P × Q1)
+= (0,19 × 97 349,98 $) – 2 717 $ – 0 $ – (0,14 × 21 830 $) – (0,15 × 26 × 0 $) – (0,15 × 26 × 0 $)
+= 18 496,50 $ – 2 717 $ – 0 $ – 3 056,20 $ – 0 $ – 0 $
+= 12 723,30 $
+Étape 3
+A = impôt à retenir pour la période de paie
+= (Y ÷ P) + L
+= (12 723,30 $ ÷ 26) + 0 $
+= 489,36 $
+
+50
+ANNEXE 2
+EXEMPLE DE CALCUL DE L A RETENUE D’IMPÔT
+SUR UN PAIEMENT RÉTROACTIF
+Un employé reçoit un salaire brut de 1 500 $ par semaine. Sa cotisation à un RPA est de 100 $ par semaine.
+Son employeur effectue, pour chaque période de paie, une retenue d’impôt de 154,89 $ sur le salaire versé.
+Au cours de la 20e période de paie, cet employé reçoit un paiement rétroactif de 4 000 $ en plus de son salaire.
+Durant cette période de paie, la cotisation de l’employé au RPA passe à 500 $, dont 400 $ se rapportent au
+paiement rétroactif�
+Étape 1
+I = revenu imposable annuel
+= [P × (G – F – H – CSA)] + B1 + B2 – CSB1 – CSB – J – J1
+= [52 × (1 500 $ – 100 $ – 27,88 $ – 14,82 $)] + 0 $ + (4 000 $ – 400 $) – 0 $ – 39,51 $ – 0 $ – 0 $
+= (52 × 1 357,30 $) + 0 $ + 3 600 $ – 39,51 $ – 0 $ – 0 $
+= 70 579,60 $ + 0 $ + 3 600 $ – 39,51 $ – 0 $ – 0 $
+= 74 140,09 $
+Étape 2
+A = impôt à retenir sur un paiement rétroactif versé pendant la période de paie
+= T × (B2 – CSB)
+= 0,19 × (3 600 $ – 39,51 $)
+= 676,49 $
+L’impôt total à retenir pour la période de paie est de 831,38 $, soit l’impôt à retenir sur le paiement rétroactif
+(676,49 $) plus l’impôt à retenir sur le salaire (154,89 $).
+
+51
+ANNEXE 3
+EXEMPLE DE CALCUL DES COTISATIONS AU RRQ
+Exemple
+Un employé reçoit un salaire de 4 000 $ toutes les deux semaines (26 périodes de paie), ce qui représente un
+salaire annuel de 104 000 $. Ce montant dépasse le maximum des gains admissibles au RRQ (74 600 $) et le
+maximum supplémentaire des gains admissibles au RRQ (85 000 $) pour l’année.
+Pour les 18 premières périodes de paie, le total des sommes retenues à titre de cotisation de l’employé au RRQ (soit la
+cotisation de base et la première cotisation supplémentaire au RRQ) est de 4 383,36 $ [(4 000 $ – 134,61 $) ×
+6,30 % × 18 périodes de paie], et le salaire admissible cumulé de l’employé est de 72 000 $ (4 000 $ × 18 périodes de paie).
+Pour la 19e période de paie de l’année, les cotisations de l’employé se calculent comme suit :
+Calcul des cotisations de l’employé au RRQ
+C = cotisation de l’employé au RRQ à retenir pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+= le moins élevé des montants suivants :
+•• 4 479,30 $ × (PM ÷ 12) – A5
+= 4 479,30 $ × (12 ÷ 12) – 4 383,36 $
+= 95,94 $
+•• 0,0630 × [S3 – (3 500 $ ÷ P)]
+= 0,0630 × (4 000 $ – 134,61 $)
+= 243,52 $
+= 95,94 $
+C2 = deuxième cotisation supplémentaire de l’employé au RRQ à retenir pour la période de paie
+= le moins élevé des montants suivants :
+•• 416 $ × (PM ÷ 12) – A8
+= 416 $ × (12 ÷ 12) – 0 $
+= 416 $
+•• 0,04 × (S5 + S3 – W)
+= 0,04 × (72 000 $ + 4 000 $ – 74 600 $)
+= 56 $
+= 56 $
+où
+W = le plus élevé des montants suivants :
+•• S5
+= 72 000 $
+•• 74 600 $ × (PM ÷ 12)
+= 74 600 $ × (12 ÷ 12)
+= 74 600 $
+= 74 600 $
+
+52
+Pour la 20e période de paie de l’année, les cotisations de l’employé se calculent comme suit :
+Calcul des cotisations de l’employé au RRQ
+C = cotisation de l’employé au RRQ à retenir pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+= le moins élevé des montants suivants :
+•• 4 479,30 $ × (PM ÷ 12) – A5
+= 4 479,30 $ × (12 ÷ 12) – 4 479,30 $
+= 0 $
+•• 0,0630 × [S3 – (3 500 $ ÷ P)]
+= 0,0630 × (4 000 $ – 134,61 $)
+= 243,52 $
+= 0 $
+C2 = deuxième cotisation supplémentaire de l’employé au RRQ à retenir pour la période de paie
+= le moins élevé des montants suivants :
+•• 416 $ × (PM ÷ 12) – A8
+= 416 $ × (12 ÷ 12) – 56 $
+= 360 $
+•• 0,04 × (S5 + S3 – W)
+= 0,04 × (76 000 $ + 4 000 $ – 76 000 $)
+= 160 $
+= 160 $
+où
+W = le plus élevé des montants suivants :
+•• S5
+= 76 000 $
+•• 74 600 $ × (PM ÷ 12)
+= 74 600 $ × (12 ÷ 12)
+= 74 600 $
+= 76 000 $
+
+53
+Pour la 21e période de paie de l’année, les cotisations de l’employé se calculent comme suit :
+Calcul des cotisations de l’employé au RRQ
+C = cotisation de l’employé au RRQ à retenir pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+= le moins élevé des montants suivants :
+•• 4 479,30 $ × (PM ÷ 12) – A5
+= 4 479,30 $ × (12 ÷ 12) – 4 479,30 $
+= 0 $
+•• 0,0630 × [S3 – (3 500 $ ÷ P)]
+= 0,0630 × (4 000 $ – 134,61 $)
+= 243,52 $
+= 0 $
+C2 = deuxième cotisation supplémentaire de l’employé au RRQ à retenir pour la période de paie
+= le moins élevé des montants suivants :
+•• 416 $ × (PM ÷ 12) – A8
+= 416 $ × (12 ÷ 12) – 216 $
+= 200 $
+•• 0,04 × (S5 + S3 – W)
+= 0,04 × (80 000 $ + 4 000 $ – 80 000 $)
+= 160 $
+= 160 $
+où
+W = le plus élevé des montants suivants :
+•• S5
+== 80 000 $
+•• 74 600 $ × (PM ÷ 12)
+== 74 600 $ × (12 ÷ 12)
+== 74 600 $
+= 80 000 $
+
+54
+Pour la 22e période de paie de l’année, les cotisations de l’employé se calculent comme suit :
+Calcul des cotisations de l’employé au RRQ
+C = cotisation de l’employé au RRQ à retenir pour la période de paie
+(soit la cotisation de base et la première cotisation supplémentaire au RRQ)
+= le moins élevé des montants suivants :
+•• 4 479,30 $ × (PM ÷ 12) – A5
+= 4 479,30 $ × (12 ÷ 12) – 4 479,30 $
+= 0 $
+•• 0,0630 × [S3 – (3 500 $ ÷ P)]
+= 0,0630 × (4 000 $ – 134,61 $)
+= 243,52 $
+= 0 $
+C2 = deuxième cotisation supplémentaire de l’employé au RRQ à retenir pour la période de paie
+= le moins élevé des montants suivants :
+•• 416 $ × (PM ÷ 12) – A8
+= 416 $ × (12 ÷ 12) – 376 $
+= 40 $
+•• 0,04 × (S5 + S3 – W)
+= 0,04 × (84 000 $ + 4 000 $ – 84 000 $)
+= 160 $
+= 40 $
+où
+W = le plus élevé des montants suivants :
+•• S5
+= 84 000 $
+•• 74 600 $ × (PM ÷ 12)
+= 74 600 $ × (12 ÷ 12)
+= 74 600 $
+= 84 000 $
+Pour les 4 dernières périodes de paie de l’année, les cotisations de l’employé sont de 0 $.
+
+POUR NOUS JOINDRE
+PAR INTERNET
+revenuquebec.ca
+PAR TÉLÉPHONE
+Renseignements fournis aux particuliers et aux particuliers en affaires
+Lundi au vendredi : 8 h 30 – 16 h 30
+Québec
+418 659-6299
+Montréal
+514 864-6299
+Ailleurs
+1 800 267-6299 (sans frais)
+Renseignements fournis aux entreprises, aux employeurs et aux mandataires
+Lundi, mardi, jeudi et vendredi : 8 h 30 – 16 h 30 Mercredi : 10 h – 16 h 30
+Québec
+418 659-4692
+Montréal
+514 873-4692
+Ailleurs
+1 800 567-4692 (sans frais)
+Bureau de la protection des droits de la clientèle
+Lundi au vendredi : 8 h 30 – 12 h et 13 h – 16 h 30
+Québec
+418 652-6159
+Ailleurs
+1 800 827-6159 (sans frais)
+Service offert aux personnes sourdes
+Montréal
+514 873-4455
+Ailleurs
+1 800 361-3795 (sans frais)
+PAR LA POSTE
+Particuliers et particuliers en affaires
+Montréal, Laval, Laurentides, Lanaudière
+et Montérégie
+Direction principale des relations
+avec la clientèle des particuliers
+Revenu Québec
+C. P. 3000, succursale Place-Desjardins
+Montréal (Québec) H5B 1A4
+Québec et autres régions
+Direction principale des relations
+avec la clientèle des particuliers
+Revenu Québec
+3800, rue de Marly
+Québec (Québec) G1X 4A5
+Entreprises, employeurs et mandataires
+Montréal, Laval, Laurentides, Lanaudière,
+Montérégie, Estrie et Outaouais
+Direction principale des relations
+avec la clientèle des entreprises
+Revenu Québec
+C. P. 3000, succursale Place-Desjardins
+Montréal (Québec) H5B 1A4
+Québec et autres régions
+Direction principale des relations
+avec la clientèle des entreprises
+Revenu Québec
+3800, rue de Marly
+Québec (Québec) G1X 4A5
+Bureau de la protection des droits de la clientèle
+Revenu Québec
+3800, rue de Marly
+Québec (Québec) G1X 4A5
+This publication is also available in English under the title
+Formulas to calculate source deductions and
+contributions (TP-1015.F-V).
+2023-10
+TP-1015.F (2026-01)

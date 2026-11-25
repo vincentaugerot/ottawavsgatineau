@@ -1,0 +1,35 @@
+Protégé B une fois rempli
+Partie 3 – Cotisations au RPC/RRQ pour le revenu d'emploi (suite)
+82
+Si le montant de la ligne 60 est positif ou « 0 », inscrivez le montant de la ligne 59 à la ligne 82
+et à la ligne 88, et continuez à la ligne 89. Sinon, inscrivez le montant de la ligne 56 et continuez
+à la ligne 83.
+Si le montant de la ligne 60 est négatif :
+83Inscrivez le montant de la ligne 60 comme montant positif.
+84
+Si le montant de la ligne 53 est positif, inscrivez le montant le moins
+élevé : ligne 53 ou ligne 83. Sinon, inscrivez « 0 ». –Ż +
+85Ligne 83 moins ligne 84 =
+86Ligne 82 plus ligne 84 =
+87
+Si le montant de la ligne 68 et celui de la ligne 85 sont tous deux positifs, inscrivez le montant
+le moins élevé : ligne 85 ou le résultat de la ligne 68 moins ligne 80. Sinon, inscrivez « 0 ». +
+88Ligne 86 plus ligne 87 =
+89
+Si le montant de la ligne 68 est positif ou « 0 », inscrivez le montant
+de la ligne 67 à la ligne 89 et à la ligne 92, et continuez à la ligne 93.
+Sinon, inscrivez le montant de la ligne 64 et continuez à la ligne 90.
+Si le montant de la ligne 68 est négatif :
+90
+Inscrivez le montant de la ligne 68 comme
+montant positif.
+91
+Si le montant de la ligne 61 est positif, inscrivez le montant
+le moins élevé : ligne 61 ou ligne 90. Sinon, inscrivez « 0 ». +
+92Ligne 89 plus ligne 91 =
+Ż +
+93
+Déduction pour les cotisations bonifiées sur un revenu d'emploi :
+Ligne 88 plus ligne 92
+Inscrivez ce montant (en dollars et en cents) à la ligne 22215 de votre déclaration. =
+RC381 F (25) Page 9 de 21

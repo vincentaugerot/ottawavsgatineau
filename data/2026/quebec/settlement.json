@@ -1,0 +1,249 @@
+{
+  "year": 2026,
+  "jurisdiction": "quebec",
+  "subject": "settlement",
+  "instalments": {
+    "threshold": {
+      "value": 1800,
+      "citation": {
+        "source": "revenu-quebec-tp1026-2026",
+        "quote": "Vous devez verser des acomptes provisionnels si l’impôt net que vous estimez devoir payer pour 2026 dépasse 1 800 $ et que l’une des conditions suivantes s’applique à vous : •• votre impôt net à payer pour 2025 dépassait 1 800 $; •• votre impôt net à payer pour 2024 dépassait 1 800 $.",
+        "location": "Formulaire TP-1026 de 2026, « Renseignements généraux », « Modalités », « Votre principale source de revenu n’est ni l’agriculture ni la pêche », page 3",
+        "capture": "2026-11-25-revenu-quebec-tp1026-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Seuil de l'impôt net du Québec à payer pour 2026, et pour 2025 ou 2024, lu tel quel dans le formulaire de 2026 ; la publication IN-105 et le guide de la TP-1 de 2025 (page 10) disent de même."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "dueDates": [
+      {
+        "month": {
+          "value": 3,
+          "citation": {
+            "source": "revenu-quebec-tp1026-2026",
+            "quote": "Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026.",
+            "location": "Formulaire TP-1026 de 2026, partie 3.1 « Versements à effectuer si votre principale source de revenu n’est ni l’agriculture ni la pêche », ligne 52, première échéance (« mars, de juin, de septembre et de décembre »), page 2",
+            "capture": "2026-11-25-revenu-quebec-tp1026-2026",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Mois de la première échéance de 2026 lu tel quel (« mars »), écrit en nombre (1 à 12) ; la ligne 52 divise le total des lignes 35 et 50 par 4, un versement égal par échéance."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "day": {
+          "value": 15,
+          "citation": {
+            "source": "revenu-quebec-tp1026-2026",
+            "quote": "Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026.",
+            "location": "Formulaire TP-1026 de 2026, partie 3.1 « Versements à effectuer si votre principale source de revenu n’est ni l’agriculture ni la pêche », ligne 52, première échéance (« mars, de juin, de septembre et de décembre »), page 2",
+            "capture": "2026-11-25-revenu-quebec-tp1026-2026",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Jour de la première échéance de 2026 lu tel quel (« le 15e jour » du mois de mars)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "month": {
+          "value": 6,
+          "citation": {
+            "source": "revenu-quebec-tp1026-2026",
+            "quote": "Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026.",
+            "location": "Formulaire TP-1026 de 2026, partie 3.1 « Versements à effectuer si votre principale source de revenu n’est ni l’agriculture ni la pêche », ligne 52, deuxième échéance (« mars, de juin, de septembre et de décembre »), page 2",
+            "capture": "2026-11-25-revenu-quebec-tp1026-2026",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Mois de la deuxième échéance de 2026 lu tel quel (« juin »), écrit en nombre (1 à 12) ; la ligne 52 divise le total des lignes 35 et 50 par 4, un versement égal par échéance."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "day": {
+          "value": 15,
+          "citation": {
+            "source": "revenu-quebec-tp1026-2026",
+            "quote": "Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026.",
+            "location": "Formulaire TP-1026 de 2026, partie 3.1 « Versements à effectuer si votre principale source de revenu n’est ni l’agriculture ni la pêche », ligne 52, deuxième échéance (« mars, de juin, de septembre et de décembre »), page 2",
+            "capture": "2026-11-25-revenu-quebec-tp1026-2026",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Jour de la deuxième échéance de 2026 lu tel quel (« le 15e jour » du mois de juin)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "month": {
+          "value": 9,
+          "citation": {
+            "source": "revenu-quebec-tp1026-2026",
+            "quote": "Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026.",
+            "location": "Formulaire TP-1026 de 2026, partie 3.1 « Versements à effectuer si votre principale source de revenu n’est ni l’agriculture ni la pêche », ligne 52, troisième échéance (« mars, de juin, de septembre et de décembre »), page 2",
+            "capture": "2026-11-25-revenu-quebec-tp1026-2026",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Mois de la troisième échéance de 2026 lu tel quel (« septembre »), écrit en nombre (1 à 12) ; la ligne 52 divise le total des lignes 35 et 50 par 4, un versement égal par échéance."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "day": {
+          "value": 15,
+          "citation": {
+            "source": "revenu-quebec-tp1026-2026",
+            "quote": "Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026.",
+            "location": "Formulaire TP-1026 de 2026, partie 3.1 « Versements à effectuer si votre principale source de revenu n’est ni l’agriculture ni la pêche », ligne 52, troisième échéance (« mars, de juin, de septembre et de décembre »), page 2",
+            "capture": "2026-11-25-revenu-quebec-tp1026-2026",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Jour de la troisième échéance de 2026 lu tel quel (« le 15e jour » du mois de septembre)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      },
+      {
+        "month": {
+          "value": 12,
+          "citation": {
+            "source": "revenu-quebec-tp1026-2026",
+            "quote": "Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026.",
+            "location": "Formulaire TP-1026 de 2026, partie 3.1 « Versements à effectuer si votre principale source de revenu n’est ni l’agriculture ni la pêche », ligne 52, quatrième échéance (« mars, de juin, de septembre et de décembre »), page 2",
+            "capture": "2026-11-25-revenu-quebec-tp1026-2026",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Mois de la quatrième échéance de 2026 lu tel quel (« décembre »), écrit en nombre (1 à 12) ; la ligne 52 divise le total des lignes 35 et 50 par 4, un versement égal par échéance."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "day": {
+          "value": 15,
+          "citation": {
+            "source": "revenu-quebec-tp1026-2026",
+            "quote": "Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026.",
+            "location": "Formulaire TP-1026 de 2026, partie 3.1 « Versements à effectuer si votre principale source de revenu n’est ni l’agriculture ni la pêche », ligne 52, quatrième échéance (« mars, de juin, de septembre et de décembre »), page 2",
+            "capture": "2026-11-25-revenu-quebec-tp1026-2026",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Jour de la quatrième échéance de 2026 lu tel quel (« le 15e jour » du mois de décembre)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "balanceDueDate": {
+    "month": {
+      "value": 4,
+      "citation": {
+        "source": "revenu-quebec-tp1-guide-2025",
+        "quote": "Tout solde à payer pour l’année 2025 doit être payé au plus tard le 30 avril 2026.",
+        "location": "Guide de la déclaration de revenus (TP-1.G) de 2025, « Date limite », page 8",
+        "capture": "2026-11-24-revenu-quebec-tp1-guide-2025",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 3,
+          "justification": "Mois de la date limite du solde (« avril »), écrit en nombre : la règle est écrite pour le solde de 2025, payable le 30 avril 2026, et appliquée au solde de 2026, payable le 30 avril 2027, le guide de 2026 n'étant pas publié."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "day": {
+      "value": 30,
+      "citation": {
+        "source": "revenu-quebec-tp1-guide-2025",
+        "quote": "Tout solde à payer pour l’année 2025 doit être payé au plus tard le 30 avril 2026.",
+        "location": "Guide de la déclaration de revenus (TP-1.G) de 2025, « Date limite », page 8",
+        "capture": "2026-11-24-revenu-quebec-tp1-guide-2025",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 3,
+          "justification": "Jour de la date limite du solde (« le 30 avril »), lu pour le solde de 2025 et appliqué à celui de 2026, payable en 2027, le guide de 2026 n'étant pas publié."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
+  "qpipOutsideQuebec": {
+    "minimumWorkIncome": {
+      "value": 2000,
+      "citation": {
+        "source": "revenu-quebec-tp1-annexe-r-2025",
+        "quote": "Si le total de vos revenus nets d’entreprise, de vos revenus d’emploi assujettis au RQAP et de votre rétribution cotisable comme responsable d’une ressource de type familial ou d’une ressource intermédiaire est inférieur à 2 000 $, vous n’avez pas de cotisation à payer.",
+        "location": "Annexe R de la TP-1 de 2025 (TP-1.D.R), première phrase, qui vaut pour toute l’annexe, partie B comprise, page 1",
+        "capture": "2026-11-25-revenu-quebec-tp1-annexe-r-2025",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 3,
+          "justification": "Revenu de travail sous lequel aucune cotisation au RQAP n'est due, partie B (travail hors du Québec) comprise ; écrit dans l'annexe de 2025 et appliqué à 2026, et la lettre d'interprétation 07-010276-001 dit le même seuil « d’au moins 2 000 $ » (articles 50, 54 et 55 de la Loi sur l'assurance parentale)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  }
+}

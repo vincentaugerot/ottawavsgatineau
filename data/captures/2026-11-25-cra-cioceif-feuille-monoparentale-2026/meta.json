@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-cioceif-feuille-monoparentale-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-couts-energies-impot-foncier-feuille-calcul-personne-seules-garde-exclusive-enfant-2026.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-couts-energies-impot-foncier-feuille-calcul-personne-seules-garde-exclusive-enfant-2026.html",
+  "capturedAt": "2026-11-25T14:40:35.033Z",
+  "httpStatus": 200,
+  "title": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers (CIOCEIF) pour 2026 – Feuille de calcul pour personnes seules ayant la garde exclusive d'au moins un enfant - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "5ef1c2a571908f994a33d92ebfae71df004c6f5be617b28924a02deceed3d102",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,94 @@
+T1-2025 Annexe 10
+Protégé B
+une fois rempli
+Cotisations à l'assurance-emploi (AE) et
+au Régime provincial d'assurance parentale (RPAP)
+Remplissez cette annexe pour calculer le montant de vos cotisations à l'AE et au RPAP si l'une des conditions suivantes s'applique :
+• Vous avez déclaré seulement un revenu net d'un travail indépendant de 2 000 $ ou plus aux lignes 13500, 13700, 13900,
+14100 et 14300 de votre déclaration.
+• Vous avez déclaré un revenu net d'un travail indépendant et un revenu d'emploi (y compris un revenu d'emploi gagné à
+l'extérieur du Canada) et le total de ces revenus est de 2 000 $ ou plus.
+• La case 10 de l'un de vos feuillets T4 indique une province ou un territoire d'emploi autre que le Québec et vous avez
+déclaré un revenu d'emploi (y compris un revenu d'emploi gagné à l'extérieur du Canada) de 2 000 $ ou plus.
+Joignez une copie de cette annexe à votre déclaration papier.
+Pour en savoir plus sur les lignes 31200 et 45000, allez à canada.ca/renseignements-impot-fed.
+Partie A – Cotisations au RPAP à payer sur le revenu d'un travail indépendant
+54375 1
+Revenus nets d'entreprise :
+Inscrivez le montant de la ligne 27 de l'annexe L de votre déclaration de revenus de Revenu Québec.
+2Revenu maximal assurable au RPAP
+3
+Revenus d'emploi :
+Inscrivez le montant de la case 14 de tous vos feuillets T4, y compris le revenu
+d'emploi gagné à l'extérieur du Canada et tout revenu d'emploi pour lequel
+vous n'avez pas reçu de feuillet T4, ou le montant de la case 56, s'il y a lieu. –
+4Ligne 2 moins ligne 3 (si négatif, inscrivez « 0 ») =
+5Inscrivez le montant le moins élevé : ligne 1 ou ligne 4.
+6Taux de cotisations au RPAP pour le revenu d'un travail indépendant ×
+7Ligne 5 multipliée par le pourcentage de la ligne 6 (maximum 860,44 $) =
+Ż
+8Taux applicable ×
+9
+Déduction pour cotisations au RPAP sur le revenu d'un travail
+indépendant : Ligne 7 multipliée par le pourcentage de la ligne 8
+Inscrivez ce montant à la ligne 22300 de votre
+déclaration fédérale. (maximum 376,32 $) =Ż –
+10
+Crédit d'impôt non remboursable pour les cotisations au RPAP à payer sur le revenu
+d'un travail indépendant : ligne 7 moins ligne 9
+Inscrivez ce montant à la ligne 31215 de votre déclaration fédérale. (maximum 484,12 $) =
+Ne remplissez ni la partie B ni la partie C si le Québec est la province d'emploi sur tous vos feuillets T4. L'Agence du revenu
+du Canada (ARC) calculera le paiement en trop pour vous. Si vous voulez calculer votre paiement en trop, remplissez le
+formulaire T2204, Paiement en trop de cotisations d'employé à l'assurance-emploi.
+Partie B – Cotisations au RPAP à payer sur le revenu d'emploi
+54377 11
+Revenus d'emploi :
+Inscrivez le montant de la case 14 de tous vos feuillets T4 dont la province ou le territoire d'emploi est
+autre que le Québec, y compris le revenu d'emploi gagné à l'extérieur du Canada, tout revenu exonéré
+gagné à l'extérieur du Québec et tout revenu d'emploi pour lequel vous n'avez pas reçu de feuillet T4.
+12Revenu maximal assurable au RPAP
+54388 13
+Total des gains assurables du RPAP :
+Inscrivez le montant de la case 56 de tous vos feuillets T4 dont le
+Québec est la province d'emploi (si la case 56 est vide, inscrivez le
+montant de la case 14 du feuillet T4) (incluez un revenu d'emploi pour
+lequel vous n'avez pas reçu de feuillet T4). –
+14Ligne 12 moins ligne 13 (si négatif, inscrivez « 0 ») =
+15Inscrivez le montant le moins élevé : ligne 11 ou ligne 14.
+16Taux de cotisations au RPAP pour le revenu d'emploi ×
+17
+Crédit d'impôt non remboursable pour les cotisations au RPAP à payer sur le revenu d'emploi :
+Ligne 15 multipliée par le pourcentage de la ligne 16
+Inscrivez ce montant à la ligne 31210 de votre déclaration fédérale. (maximum 484,12 $) =
+5005-S10 F (25) (This form is available in English.) Page 1 de 2
+98 000,00
+0,878 %
+43,736 %
+98 000,00
+0,494 %
+
+Protégé B une fois rempli
+Partie C – Paiement en trop d'assurance-emploi
+18
+Total des gains assurables d'AE :
+Inscrivez le montant de la case 24 de tous vos feuillets T4 (si la case 24 est vide, inscrivez le
+montant de la case 14 sauf si la case 28 indique que les revenus T4 sont exonérés d'AE)
+(incluez un revenu d'emploi pour lequel vous n'avez pas reçu de feuillet T4).
+Si le montant total est de 2 000 $ ou moins, inscrivez « 0 ». (maximum 65 700 $)
+19Taux de cotisations à l'AE pour le revenu d'un travail indépendant et pour d'autres revenus ×
+20Ligne 18 multipliée par le pourcentage de la ligne 19 (maximum 860,67 $) =
+21Total des cotisations à l'AE (case 18 de tous vos feuillets T4) (1)
+22Montant de la ligne 20 –
+23
+Paiement en trop d'assurance-emploi :
+Ligne 21 moins ligne 22 (si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 45000 de votre déclaration fédérale. =
+24
+Crédit d'impôt non remboursable pour les cotisations d'employé à l'assurance-emploi :
+Inscrivez le montant le moins élevé : ligne 20 ou ligne 21.
+Inscrivez ce montant à la ligne 31200 de votre déclaration fédérale.
+(1) Incluez les cotisations à l'AE indiquées sur votre talon de paie si vous avez un revenu d'emploi pour lequel vous n'avez pas
+reçu de feuillet T4.
+Consultez l'avis de confidentialité dans votre déclaration.
+5005-S10 F (25) Page 2 de 2
+1,31 %

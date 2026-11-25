@@ -1,0 +1,753 @@
+{
+  "year": 2026,
+  "jurisdiction": "quebec",
+  "subject": "benefits",
+  "familyAllowance": {
+    "reductionRate": {
+      "value": 0.04,
+      "citation": {
+        "source": "finances-quebec-depenses-fiscales-2025",
+        "quote": "Cette réduction s’effectue selon un taux de 4 % pour chaque dollar de revenu familial du particulier qui excède le seuil de réduction qui lui est applicable pour l’année.",
+        "location": "Section 1.1.6.1, « Allocation famille », page C.91",
+        "capture": "2026-11-25-finances-quebec-depenses-fiscales-2025-page-171",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de réduction de l’Allocation famille sur le revenu familial au-delà du seuil, lu tel quel et écrit en fraction ; il n’est pas indexé."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "periods": [
+      {
+        "effectiveFrom": {
+          "year": {
+            "value": 2026,
+            "citation": {
+              "source": "finances-quebec-parametres-imposition-2026",
+              "quote": "2025 2026",
+              "location": "Tableau 3 (suite), en-tête des colonnes, page 11",
+              "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+              "recordedOn": "2026-11-25",
+              "interpretation": {
+                "level": 1,
+                "justification": "Année de la colonne des montants de l’Allocation famille de ce groupe, lue telle quelle dans l’en-tête du tableau."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-25"
+              }
+            }
+          },
+          "month": {
+            "value": 1,
+            "citation": {
+              "source": "retraite-quebec-mesure-allocation-famille",
+              "quote": "Les montants de ces aides financières sont rajustés au coût de la vie chaque année en janvier.",
+              "location": "Section « Calcul de ces aides financières »",
+              "capture": "2026-11-25-retraite-quebec-mesure-allocation-famille",
+              "recordedOn": "2026-11-25",
+              "interpretation": {
+                "level": 1,
+                "justification": "Mois du rajustement annuel des montants, lu tel quel : les montants d’une année valent à partir de janvier."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-25"
+              }
+            }
+          }
+        },
+        "effectiveUntil": {
+          "year": {
+            "value": 2026,
+            "citation": {
+              "source": "retraite-quebec-mesure-allocation-famille",
+              "quote": "Les montants de ces aides financières sont rajustés au coût de la vie chaque année en janvier.",
+              "location": "Section « Calcul de ces aides financières »",
+              "capture": "2026-11-25-retraite-quebec-mesure-allocation-famille",
+              "recordedOn": "2026-11-25",
+              "interpretation": {
+                "level": 2,
+                "justification": "Les montants de 2026 valent jusqu’au rajustement suivant, en janvier 2027 : leur dernier mois est en 2026."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-25"
+              }
+            }
+          },
+          "month": {
+            "value": 12,
+            "citation": {
+              "source": "retraite-quebec-mesure-allocation-famille",
+              "quote": "Les montants de ces aides financières sont rajustés au coût de la vie chaque année en janvier.",
+              "location": "Section « Calcul de ces aides financières »",
+              "capture": "2026-11-25-retraite-quebec-mesure-allocation-famille",
+              "recordedOn": "2026-11-25",
+              "interpretation": {
+                "level": 2,
+                "justification": "Les montants de 2026 valent jusqu’au rajustement suivant, en janvier 2027 : leur dernier mois est décembre."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-25"
+              }
+            }
+          }
+        },
+        "maximumPerChild": {
+          "value": 3068,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "○ Par enfant 3 006 3 068",
+            "location": "Tableau 3 (suite), section « Crédit d’impôt remboursable accordant une allocation aux familles », « Allocation famille », « Montants maximaux », ligne « Par enfant », colonne 2026, page 11",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Montant maximal par enfant de moins de 18 ans lu tel quel dans la colonne 2026 (le même que le tableau C.16 des dépenses fiscales)."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "minimumPerChild": {
+          "value": 1221,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "○ Par enfant 1 196 1 221",
+            "location": "Tableau 3 (suite), section « Crédit d’impôt remboursable accordant une allocation aux familles », « Allocation famille », « Montants minimaux », ligne « Par enfant », colonne 2026, page 11",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Montant minimal par enfant, que la réduction selon le revenu ne fait jamais baisser, lu tel quel dans la colonne 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "singleParentMaximum": {
+          "value": 1077,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "○ Famille monoparentale 1 055 1 077",
+            "location": "Tableau 3 (suite), section « Crédit d’impôt remboursable accordant une allocation aux familles », « Allocation famille », « Montants maximaux », ligne « Famille monoparentale », colonne 2026, page 11",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Montant maximal ajouté pour une famille monoparentale lu tel quel dans la colonne 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "singleParentMinimum": {
+          "value": 430,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "○ Famille monoparentale 421 430",
+            "location": "Tableau 3 (suite), section « Crédit d’impôt remboursable accordant une allocation aux familles », « Allocation famille », « Montants minimaux », ligne « Famille monoparentale », colonne 2026, page 11",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Montant minimal ajouté pour une famille monoparentale lu tel quel dans la colonne 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "singleParentReductionThreshold": {
+          "value": 44032,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "○ Famille monoparentale 43 280 44 032",
+            "location": "Tableau 3 (suite), section « Crédit d’impôt remboursable accordant une allocation aux familles », « Allocation famille », « Seuils de réduction », ligne « Famille monoparentale », colonne 2026, page 11",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Seuil de revenu familial au-delà duquel l’Allocation famille d’une famille monoparentale diminue, lu tel quel dans la colonne 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        },
+        "coupleReductionThreshold": {
+          "value": 60398,
+          "citation": {
+            "source": "finances-quebec-parametres-imposition-2026",
+            "quote": "○ Couple 59 369 60 398",
+            "location": "Tableau 3 (suite), section « Crédit d’impôt remboursable accordant une allocation aux familles », « Allocation famille », « Seuils de réduction », ligne « Couple », colonne 2026, page 11",
+            "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+            "recordedOn": "2026-11-25",
+            "interpretation": {
+              "level": 1,
+              "justification": "Seuil de revenu familial au-delà duquel l’Allocation famille d’un couple diminue, lu tel quel dans la colonne 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-25"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "schoolSuppliesSupplement": {
+    "amount": {
+      "value": 127,
+      "citation": {
+        "source": "retraite-quebec-mesure-allocation-famille",
+        "quote": "Cette aide financière annuelle est de 127 $ par enfant pour l'année scolaire 2026-2027.",
+        "location": "Section « Le supplément pour l’achat de fournitures scolaires »",
+        "capture": "2026-11-25-retraite-quebec-mesure-allocation-famille",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Montant du supplément versé en juillet 2026 pour l’année scolaire 2026-2027, lu tel quel (le même que la colonne 2026 du tableau 3 des paramètres de 2026)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "minimumAge": {
+      "value": 4,
+      "citation": {
+        "source": "retraite-quebec-mesure-allocation-famille",
+        "quote": "Elle s'adresse aux bénéficiaires de l'Allocation famille qui ont un enfant âgé de 4 à 16 ans au 30 septembre, peu importe leur revenu familial.",
+        "location": "Section « Le supplément pour l’achat de fournitures scolaires »",
+        "capture": "2026-11-25-retraite-quebec-mesure-allocation-famille",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Âge minimal de l’enfant au 30 septembre, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "maximumAge": {
+      "value": 16,
+      "citation": {
+        "source": "retraite-quebec-mesure-allocation-famille",
+        "quote": "Elle s'adresse aux bénéficiaires de l'Allocation famille qui ont un enfant âgé de 4 à 16 ans au 30 septembre, peu importe leur revenu familial.",
+        "location": "Section « Le supplément pour l’achat de fournitures scolaires »",
+        "capture": "2026-11-25-retraite-quebec-mesure-allocation-famille",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Âge maximal de l’enfant au 30 septembre, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "ageDate": {
+      "month": {
+        "value": 9,
+        "citation": {
+          "source": "retraite-quebec-mesure-allocation-famille",
+          "quote": "Elle s'adresse aux bénéficiaires de l'Allocation famille qui ont un enfant âgé de 4 à 16 ans au 30 septembre, peu importe leur revenu familial.",
+          "location": "Section « Le supplément pour l’achat de fournitures scolaires »",
+          "capture": "2026-11-25-retraite-quebec-mesure-allocation-famille",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Mois de la date où l’âge de l’enfant est apprécié (le 30 septembre de 2026), lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "day": {
+        "value": 30,
+        "citation": {
+          "source": "retraite-quebec-mesure-allocation-famille",
+          "quote": "Elle s'adresse aux bénéficiaires de l'Allocation famille qui ont un enfant âgé de 4 à 16 ans au 30 septembre, peu importe leur revenu familial.",
+          "location": "Section « Le supplément pour l’achat de fournitures scolaires »",
+          "capture": "2026-11-25-retraite-quebec-mesure-allocation-famille",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Jour de la date où l’âge de l’enfant est apprécié (le 30 septembre de 2026), lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    }
+  },
+  "solidarityCredit": {
+    "qstComponent": {
+      "baseAmount": {
+        "value": 363,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "– Montant de base 356 363",
+          "location": "Tableau 4, « Montants pour la TVQ », ligne « Montant de base », colonne « De juillet 2026 à juin 2027 », page 12",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-16",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant de base de la composante TVQ pour les versements de juillet 2026 à juin 2027, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "spouseAmount": {
+        "value": 363,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "– Montant pour conjoint 356 363",
+          "location": "Tableau 4, « Montants pour la TVQ », ligne « Montant pour conjoint », colonne « De juillet 2026 à juin 2027 », page 12",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-16",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant pour conjoint de la composante TVQ pour les versements de juillet 2026 à juin 2027, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "livingAloneAmount": {
+        "value": 172,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "– Montant additionnel pour personne vivant seule 169 172",
+          "location": "Tableau 4, « Montants pour la TVQ », ligne « Montant additionnel pour personne vivant seule », colonne « De juillet 2026 à juin 2027 », page 12",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-16",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant additionnel pour une personne qui a vécu seule toute l’année 2025 (ou seulement avec des personnes de moins de 18 ans), lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    },
+    "housingComponent": {
+      "coupleAmount": {
+        "value": 906,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "– Montant pour un couple 888 906",
+          "location": "Tableau 4, « Montants pour le logement », ligne « Montant pour un couple », colonne « De juillet 2026 à juin 2027 », page 12",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-16",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant de base pour frais de logement d’un couple propriétaire, locataire ou sous-locataire d’un logement admissible, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "singleOrSingleParentAmount": {
+        "value": 746,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "– Montant pour une personne vivant seule ou une famille monoparentale 731 746",
+          "location": "Tableau 4, « Montants pour le logement », ligne « Montant pour une personne vivant seule ou une famille monoparentale », colonne « De juillet 2026 à juin 2027 », page 12",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-16",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Montant de base pour frais de logement d’une personne seule ou d’une famille monoparentale propriétaire, locataire ou sous-locataire d’un logement admissible, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "amountPerChild": {
+        "value": 158,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "– Montant pour chaque enfant à charge 155 158",
+          "location": "Tableau 4, « Montants pour le logement », ligne « Montant pour chaque enfant à charge », colonne « De juillet 2026 à juin 2027 », page 12",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-16",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Supplément de la composante logement par enfant mineur pour qui le foyer reçoit l’Allocation famille en décembre 2025, lu tel quel (la ligne des villages nordiques, 461 $, est une autre composante)."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    },
+    "reductionThreshold": {
+      "value": 43195,
+      "citation": {
+        "source": "finances-quebec-parametres-imposition-2026",
+        "quote": "Seuil de réduction du crédit d’impôt pour la solidarité 42 325 43 195",
+        "location": "Tableau 4, ligne « Seuil de réduction du crédit d’impôt pour la solidarité », colonne « De juillet 2026 à juin 2027 », page 12",
+        "capture": "2026-11-25-finances-quebec-parametres-2026-page-16",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Seuil de revenu familial de 2025 au-delà duquel le crédit diminue, pour les versements de juillet 2026 à juin 2027, lu tel quel."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "reductionRate": {
+      "value": 0.06,
+      "citation": {
+        "source": "finances-quebec-depenses-fiscales-2025",
+        "quote": "Cette réduction s’effectue selon un taux de 6 % (3 % si le particulier ne bénéficie que d’une seule des trois composantes du crédit d’impôt)",
+        "location": "Section 1.1.2.1, « Crédit d’impôt remboursable pour la solidarité », page C.30",
+        "capture": "2026-11-25-finances-quebec-depenses-fiscales-2025-page-110",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de réduction sur le revenu familial au-delà du seuil quand le particulier a droit à plus d’une composante, lu tel quel et écrit en fraction ; il n’est pas indexé."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "singleComponentReductionRate": {
+      "value": 0.03,
+      "citation": {
+        "source": "finances-quebec-depenses-fiscales-2025",
+        "quote": "Cette réduction s’effectue selon un taux de 6 % (3 % si le particulier ne bénéficie que d’une seule des trois composantes du crédit d’impôt)",
+        "location": "Section 1.1.2.1, « Crédit d’impôt remboursable pour la solidarité », page C.30",
+        "capture": "2026-11-25-finances-quebec-depenses-fiscales-2025-page-110",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Taux de réduction quand le particulier n’a droit qu’à une seule composante (la TVQ seule, sans logement admissible), lu tel quel et écrit en fraction."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
+  "workPremium": {
+    "oneAdult": {
+      "workIncomeExclusion": {
+        "value": 2400,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "les premiers dollars de revenu de travail, jusqu’à concurrence de 2 400 $ pour un ménage composé d’un seul adulte et de 3 600 $ pour un ménage composé de deux adultes, sont exclus du calcul de la prime au travail générale.",
+          "location": "Section 3, « Valorisation de la prime au travail et de l’Allocation famille », « Prime au travail », page 5",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-9",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Revenu de travail exclu du calcul pour un ménage d’un seul adulte (personne seule ou famille monoparentale), lu tel quel dans les paramètres de 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "reductionThreshold": {
+        "value": 12808,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "▪ Un adulte 12 620 12 808",
+          "location": "Tableau 3 (suite), section « Prime au travail générale », « Seuils de réduction », ligne « Un adulte », colonne 2026, page 11",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil de réduction d’un ménage d’un seul adulte, qui est aussi le revenu de travail au-delà duquel la prime n’augmente plus, lu tel quel dans la colonne 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "rateWithoutChild": {
+        "value": 0.116,
+        "citation": {
+          "source": "revenu-quebec-tp1-annexe-p-2025",
+          "quote": "Si vous avez désigné un enfant à la ligne 50, inscrivez 30 % ; sinon inscrivez 11,6 %.",
+          "location": "Partie E, section 2 « Sans conjoint(e) au 31 décembre 2025 », colonne 1 « Prime au travail », ligne 74",
+          "capture": "2026-11-25-revenu-quebec-tp1-annexe-p-2025",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 2,
+            "justification": "Taux de l’annexe P de 2025, que les paramètres de 2026 gardent : 11,6 % × (12 808 − 2 400) = 1 207,33 $, le maximum de 2026 d’une personne seule."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "rateWithChild": {
+        "value": 0.3,
+        "citation": {
+          "source": "revenu-quebec-tp1-annexe-p-2025",
+          "quote": "Si vous avez désigné un enfant à la ligne 50, inscrivez 30 % ; sinon inscrivez 11,6 %.",
+          "location": "Partie E, section 2 « Sans conjoint(e) au 31 décembre 2025 », colonne 1 « Prime au travail », ligne 74",
+          "capture": "2026-11-25-revenu-quebec-tp1-annexe-p-2025",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 2,
+            "justification": "Taux de l’annexe P de 2025 pour un adulte qui a désigné un enfant, que les paramètres de 2026 gardent : 30 % × (12 808 − 2 400) = 3 122,40 $, le maximum de 2026 d’une famille monoparentale."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "maximumWithoutChild": {
+        "value": 1207.33,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "▪ Personne seule 1 185,52 1 207,33",
+          "location": "Tableau 3 (suite), section « Prime au travail générale », « Montants maximaux », ligne « Personne seule », colonne 2026, page 11",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prime maximale d’une personne seule en 2026 lue telle quelle (la ligne de la prime adaptée, 2 294,59 $, est une autre mesure)."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "maximumWithChild": {
+        "value": 3122.4,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "▪ Famille monoparentale 3 066,00 3 122,40",
+          "location": "Tableau 3 (suite), section « Prime au travail générale », « Montants maximaux », ligne « Famille monoparentale », colonne 2026, page 11",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prime maximale d’une famille monoparentale en 2026 lue telle quelle."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    },
+    "couple": {
+      "workIncomeExclusion": {
+        "value": 3600,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "les premiers dollars de revenu de travail, jusqu’à concurrence de 2 400 $ pour un ménage composé d’un seul adulte et de 3 600 $ pour un ménage composé de deux adultes, sont exclus du calcul de la prime au travail générale.",
+          "location": "Section 3, « Valorisation de la prime au travail et de l’Allocation famille », « Prime au travail », page 5",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-9",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Revenu de travail du couple exclu du calcul pour un ménage de deux adultes, lu tel quel dans les paramètres de 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "reductionThreshold": {
+        "value": 19828,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "▪ Couple 19 534 19 828",
+          "location": "Tableau 3 (suite), section « Prime au travail générale », « Seuils de réduction », ligne « Couple », colonne 2026, page 11",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil de réduction d’un couple, qui est aussi le revenu de travail du couple au-delà duquel la prime n’augmente plus, lu tel quel dans la colonne 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "rateWithoutChild": {
+        "value": 0.116,
+        "citation": {
+          "source": "revenu-quebec-tp1-annexe-p-2025",
+          "quote": "Si vous avez désigné un enfant à la ligne 50, inscrivez 25 % ; sinon inscrivez 11,6 %.",
+          "location": "Partie E, section 1 « Avec conjoint(e) au 31 décembre 2025 », colonne 1 « Prime au travail », ligne 74",
+          "capture": "2026-11-25-revenu-quebec-tp1-annexe-p-2025",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 2,
+            "justification": "Taux de l’annexe P de 2025, que les paramètres de 2026 gardent : 11,6 % × (19 828 − 3 600) = 1 882,45 $, le maximum de 2026 d’un couple sans enfants."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "rateWithChild": {
+        "value": 0.25,
+        "citation": {
+          "source": "revenu-quebec-tp1-annexe-p-2025",
+          "quote": "Si vous avez désigné un enfant à la ligne 50, inscrivez 25 % ; sinon inscrivez 11,6 %.",
+          "location": "Partie E, section 1 « Avec conjoint(e) au 31 décembre 2025 », colonne 1 « Prime au travail », ligne 74",
+          "capture": "2026-11-25-revenu-quebec-tp1-annexe-p-2025",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 2,
+            "justification": "Taux de l’annexe P de 2025 pour un couple qui a désigné un enfant, que les paramètres de 2026 gardent : 25 % × (19 828 − 3 600) = 4 057,00 $, le maximum de 2026 d’un couple ayant des enfants."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "maximumWithoutChild": {
+        "value": 1882.45,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "▪ Couple sans enfants 1 848,34 1 882,45",
+          "location": "Tableau 3 (suite), section « Prime au travail générale », « Montants maximaux », ligne « Couple sans enfants », colonne 2026, page 11",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prime maximale d’un couple sans enfants en 2026 lue telle quelle."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      },
+      "maximumWithChild": {
+        "value": 4057,
+        "citation": {
+          "source": "finances-quebec-parametres-imposition-2026",
+          "quote": "▪ Couple ayant des enfants 3 983,50 4 057,00",
+          "location": "Tableau 3 (suite), section « Prime au travail générale », « Montants maximaux », ligne « Couple ayant des enfants », colonne 2026, page 11",
+          "capture": "2026-11-25-finances-quebec-parametres-2026-page-15",
+          "recordedOn": "2026-11-25",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prime maximale d’un couple ayant des enfants en 2026 lue telle quelle."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-25"
+          }
+        }
+      }
+    },
+    "reductionRate": {
+      "value": 0.1,
+      "citation": {
+        "source": "revenu-quebec-tp1-annexe-p-2025",
+        "quote": "Montant de la ligne 82 multiplié par 10 %",
+        "location": "Partie E, sections 1 et 2, colonne 1 « Prime au travail », ligne 83",
+        "capture": "2026-11-25-revenu-quebec-tp1-annexe-p-2025",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 2,
+          "justification": "Taux de réduction de l’annexe P de 2025, que les paramètres de 2026 gardent : la prime d’une famille monoparentale s’annule à 12 808 + 3 122,40 / 10 % = 44 032 $, le seuil de réduction de l’Allocation famille de 2026, comme la page 5 des paramètres l’exige."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  }
+}

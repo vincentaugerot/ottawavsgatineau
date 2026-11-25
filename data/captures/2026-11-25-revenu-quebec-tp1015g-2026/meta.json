@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-25-revenu-quebec-tp1015g-2026",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.G%282026-01%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-25T08:52:36.328Z",
+  "httpStatus": null,
+  "title": "Guide de l’employeur retenues à la source et cotisations",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 130,
+  "fileSha256": "b0c848cf67f26e269939c0032c69b577673dcd994966c0ed152b5627f86c313b",
+  "textSha256": "0101d9a3f423d46d6fbd22157b3d454c9c38dda6d960798fc85eff3771737d90",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1015.G.pdf",
+    "modifiedAt": "2026-11-25T08:23:08.329Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": null
+  }
+}

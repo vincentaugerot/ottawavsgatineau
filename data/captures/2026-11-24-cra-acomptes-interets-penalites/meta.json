@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-24-cra-acomptes-interets-penalites",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/frais-interets-penalites.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/frais-interets-penalites.html",
+  "capturedAt": "2026-11-24T22:48:42.658Z",
+  "httpStatus": 200,
+  "title": "Frais d'intérêts et pénalités - Devoir payer ses impôts par acomptes provisionnels - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "c4bd28c93f4fab32aed1d23647abbffb2498e4546090b9a1a544a8ac202f4eeb",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

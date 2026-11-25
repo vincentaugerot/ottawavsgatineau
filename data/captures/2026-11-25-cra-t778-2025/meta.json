@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-t778-2025",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-25f.pdf",
+  "capturedAt": "2026-11-25T13:14:55.027Z",
+  "httpStatus": 200,
+  "title": "Déduction des frais de garde d'enfants",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 5,
+  "fileSha256": "4fdeae94122fa3213d2969213f49353d45c817ba9f8cccf93fec874e4b8ce8c7",
+  "textSha256": "4ecc5ce90d5b76b23a56c06afd731821df787c1c86c08c8606ca1686dc52668a",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

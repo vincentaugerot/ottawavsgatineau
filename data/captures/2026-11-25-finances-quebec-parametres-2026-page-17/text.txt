@@ -1,0 +1,16 @@
+13
+TABLEAU 5
+Paramètres du crédit d’impôt remboursable pour frais de garde d’enfants
+Année d’imposition 2025 Année d’imposition 2026
+Revenu familial (en $) Taux du crédit
+d’impôt (en %)
+Revenu familial (en $) Taux du crédit
+d’impôt (en %)Supérieur à Sans excéder Supérieur à Sans excéder
+― 24 795 78 ― 25 305 78
+24 795 43 725 75 25 305 44 620 75
+43 725 45 340 74 44 620 46 270 74
+45 340 46 970 73 46 270 47 935 73
+46 970 48 570 72 47 935 49 565 72
+48 570 50 195 71 49 565 51 225 71
+50 195 119 835 70 51 225 122 290 70
+119 835 ou plus 67 122 290 ou plus 67

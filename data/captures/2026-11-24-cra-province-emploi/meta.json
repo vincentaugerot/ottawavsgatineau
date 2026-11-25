@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-24-cra-province-emploi",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/obtenir-renseignements-nouvel-employe/determiner-province-emploi.html#tab2",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/obtenir-renseignements-nouvel-employe/determiner-province-emploi.html#tab2",
+  "capturedAt": "2026-11-24T22:51:08.319Z",
+  "httpStatus": 200,
+  "title": "Déterminer la province d'emploi - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "cbdb65c587c0aa9a7135311d03b8be90c0f41cc0f5bce2b512bea324383b5f97",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

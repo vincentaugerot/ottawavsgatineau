@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-rc381-2025-page-4",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc381/rc381-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc381/rc381-25f.pdf",
+  "capturedAt": "2026-11-25T09:16:35.034Z",
+  "httpStatus": 200,
+  "title": "Calcul interprovincial pour les cotisations et les paiements en trop au RPC et au RRQ",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 4,
+  "pdfPageCount": 21,
+  "fileSha256": "ad925b0d8b80eacaed10716c095aeb657ffe56be8f430dc4ed4c35ff1de2e369",
+  "textSha256": "53163c745d752d3ecce6389ce3b9ec111ebcd665e498a47303cd7d685d038e45",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

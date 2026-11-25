@@ -1,0 +1,26 @@
+using OttawaVsGatineau.Features.Sources;
+using OttawaVsGatineau.Shared.Persistence;
+
+namespace OttawaVsGatineau.Features.Benefits;
+
+// The public contract of the module: Program.cs registers and maps it, other modules use only the types of this namespace (HS012).
+public static class BenefitsModule
+{
+    // The route of the group that maps the endpoints of the module: the integration tests of its slices call theirs under it.
+    public const string Route = "/benefits";
+
+    // Handlers are registered by their contract only: endpoints reach them through IMediator, never directly.
+    // The parameters of the benefits are translated once, when the application starts (AddSingletonBuiltAtStart), from the reference
+    // catalog of Sources, read from the provider: the order of the modules in Program.cs does not matter. Reference data that the domain
+    // refuses throw a ReferenceDataException with their file and JSON path, and the application never starts. The module has no slice
+    // yet: the comparison reads its contract (task 2.15).
+    public static IServiceCollection AddBenefitsModule(this IServiceCollection services) =>
+        services.AddSingletonBuiltAtStart(provider => BenefitsReference.From(provider.GetRequiredService<ReferenceCatalog>()));
+
+    // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
+    public static IEndpointRouteBuilder MapBenefitsModule(this IEndpointRouteBuilder endpoints)
+    {
+        var group = endpoints.MapGroup(Route);
+        return endpoints;
+    }
+}

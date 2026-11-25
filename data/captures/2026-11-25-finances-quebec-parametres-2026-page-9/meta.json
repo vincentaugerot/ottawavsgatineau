@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-finances-quebec-parametres-2026-page-9",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTFR_RegimeImpot2026.pdf",
+  "finalUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTFR_RegimeImpot2026.pdf",
+  "capturedAt": "2026-11-25T14:57:20.633Z",
+  "httpStatus": 200,
+  "title": "Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 9,
+  "pdfPageCount": 18,
+  "fileSha256": "41f1c394eb8709078dd5860b44da48461527cf9a6548ec76cb1deb293cfa90ca",
+  "textSha256": "6a20fab976148332c74fe5f1809445dec138a51c32d2765731adec7bf0ea0896",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -56,7 +56,7 @@ public sealed class QuebecIncomeTaxParametersTests
         var tax = TaxOn(75000m);
 
         tax.ShouldBe(new QuebecIncomeTax(
-            Dollars(75000m), Dollars(1000m), Dollars(865m), Dollars(12127m), Dollars(18000m), Dollars(6627m), Money.Zero, Dollars(2700m)));
+            Dollars(75000m), Dollars(1000m), QppDeduction(865m), Dollars(12127m), Dollars(18000m), Dollars(6627m), Money.Zero, Dollars(2700m)));
         tax.NetIncome.ShouldBe(Dollars(73135m));
         tax.TaxAfterCredits.ShouldBe(Dollars(9427m));
         tax.Tax.ShouldBe(Dollars(9427m));
@@ -72,7 +72,7 @@ public sealed class QuebecIncomeTaxParametersTests
         var tax = TaxOn(income);
 
         tax.WorkerDeduction.ShouldBe(Dollars(worker));
-        tax.QppDeduction.ShouldBe(Dollars(qpp));
+        tax.PensionDeduction.ShouldBe(Dollars(qpp));
         tax.NetIncome.ShouldBe(Dollars(net));
         tax.TaxOnTaxableIncome.ShouldBe(Dollars(taxOn));
         tax.LivingAloneReduction.ShouldBe(Dollars(reduction));
@@ -86,7 +86,8 @@ public sealed class QuebecIncomeTaxParametersTests
     {
         Should.Throw<DomainException>(() => QuebecIncomeTax().TaxOn(null!, Contributions(1000m)));
         Should.Throw<DomainException>(() => QuebecIncomeTax().TaxOn(Dollars(-1m), Contributions(1000m))).Message.ShouldContain("negative");
-        Should.Throw<DomainException>(() => QuebecIncomeTax().TaxOn(Dollars(1000m), null!)).Message.ShouldContain("payroll contributions");
+        Should.Throw<DomainException>(() => QuebecIncomeTax().TaxOn(Dollars(1000m), (QuebecPayrollContributions)null!)).Message.ShouldContain("payroll contributions");
+        Should.Throw<DomainException>(() => QuebecIncomeTax().TaxOn(Dollars(1000m), (QuebecContributionAmounts)null!)).Message.ShouldContain("payroll contributions");
     }
 
     [Fact]

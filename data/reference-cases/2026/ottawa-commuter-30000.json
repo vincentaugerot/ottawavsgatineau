@@ -1,0 +1,1526 @@
+{
+  "id": "ottawa-commuter-30000",
+  "year": 2026,
+  "side": "ottawa",
+  "household": {
+    "description": "Résident d'Ottawa, moins de 65 ans, seul (célibataire au 31 décembre, vit seul), sans enfant, locataire, un seul revenu d'emploi de 30 000,00 $ d'un employeur du Québec pour lequel il travaille à Gatineau toute l'année (province d'emploi : le Québec), payé en dix paies égales de 3 000,00 $, aucune autre déduction ni aucun autre crédit, dans la même situation depuis plusieurs années.",
+    "adults": [
+      {
+        "age": "under-65",
+        "employmentIncome": 30000.00,
+        "workplace": "gatineau"
+      }
+    ],
+    "children": [],
+    "livesAlone": true,
+    "annualRent": 18000.00,
+    "housing": "tenant"
+  },
+  "worksheet": "docs/reference-cases/2026/ottawa-commuter-30000.md",
+  "forms": [
+    {
+      "id": "t1",
+      "source": "cra-t1-ontario-2025",
+      "capture": "2026-11-24-cra-t1-ontario-2025"
+    },
+    {
+      "id": "t2204",
+      "source": "cra-t2204-2025",
+      "capture": "2026-11-24-cra-t2204-2025"
+    },
+    {
+      "id": "rc381-page-6",
+      "source": "cra-rc381-2025",
+      "capture": "2026-11-24-cra-rc381-2025-page-6"
+    },
+    {
+      "id": "rc381-page-8",
+      "source": "cra-rc381-2025",
+      "capture": "2026-11-24-cra-rc381-2025-page-8"
+    },
+    {
+      "id": "rc381-page-9",
+      "source": "cra-rc381-2025",
+      "capture": "2026-11-25-cra-rc381-2025-page-9"
+    },
+    {
+      "id": "t1-federal-worksheet",
+      "source": "cra-t1-feuille-travail-federale-2025",
+      "capture": "2026-11-24-cra-t1-feuille-travail-federale-2025"
+    },
+    {
+      "id": "on428",
+      "source": "cra-on428-2025",
+      "capture": "2026-11-24-cra-on428-2025"
+    },
+    {
+      "id": "on428-a",
+      "source": "cra-on428-a-2025",
+      "capture": "2026-11-24-cra-on428-a-2025"
+    },
+    {
+      "id": "t4127-page-24",
+      "source": "cra-t4127-122e-edition",
+      "capture": "2026-11-24-cra-t4127-2026-page-24"
+    },
+    {
+      "id": "tp1015f",
+      "source": "revenu-quebec-tp1015f-2026",
+      "capture": "2026-11-25-revenu-quebec-tp1015f-2026"
+    },
+    {
+      "id": "cra-instalments",
+      "source": "cra-acomptes-qui-paie",
+      "capture": "2026-11-24-cra-acomptes-qui-paie"
+    },
+    {
+      "id": "t1-schedule-6",
+      "source": "cra-t1-annexe-6-2025",
+      "capture": "2026-11-25-cra-t1-annexe-6-2025"
+    },
+    {
+      "id": "oeptc-worksheet",
+      "source": "cra-cioceif-feuille-seules-2026",
+      "capture": "2026-11-25-cra-cioceif-feuille-seules-2026"
+    }
+  ],
+  "lines": [
+    {
+      "id": "qpp.contributory-earnings",
+      "amount": 26500.00,
+      "form": "rc381-page-6",
+      "formLine": "partie 3, ligne 38",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.maximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.basicExemption"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.additionalMaximumPensionableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "qpp.second-contributory-earnings",
+      "amount": 0.00,
+      "form": "rc381-page-6",
+      "formLine": "partie 3, ligne 35",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.additionalMaximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.maximumPensionableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "qpp.base",
+      "amount": 1404.50,
+      "form": "rc381-page-6",
+      "formLine": "partie 3, ligne 42",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.baseRate"
+        }
+      ]
+    },
+    {
+      "id": "qpp.first-enhancement",
+      "amount": 265.00,
+      "form": "rc381-page-6",
+      "formLine": "partie 3, ligne 43",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.firstEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "qpp.second-enhancement",
+      "amount": 0.00,
+      "form": "rc381-page-6",
+      "formLine": "partie 3, ligne 46",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.secondEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "ei.insurable-earnings",
+      "amount": 30000.00,
+      "form": "t2204",
+      "formLine": "ligne 1 (case 24 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "ei.premium",
+      "amount": 390.00,
+      "form": "t2204",
+      "formLine": "ligne 4 (case 18 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.quebecEmployeeRate"
+        }
+      ]
+    },
+    {
+      "id": "qpip.insurable-earnings",
+      "amount": 30000.00,
+      "form": "t2204",
+      "formLine": "ligne 4 (case 56 du T4)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpip.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "qpip.premium",
+      "amount": 129.00,
+      "form": "t2204",
+      "formLine": "ligne 4 (case 55 du T4)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpip.employeeRate"
+        }
+      ]
+    },
+    {
+      "id": "ei.overpayment",
+      "amount": 30.00,
+      "form": "t2204",
+      "formLine": "ligne 15 (puis T1, 45000)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.employeeRate"
+        },
+        {
+          "file": "data/2026/federal/settlement.json",
+          "path": "$.eiOverpayment.minimumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "federal.employment-income",
+      "amount": 30000.00,
+      "form": "t1",
+      "formLine": "10100",
+      "data": []
+    },
+    {
+      "id": "federal.qpp-enhanced-deduction",
+      "amount": 265.00,
+      "form": "rc381-page-9",
+      "formLine": "partie 3b, ligne 93 (puis T1, 22215)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.deductionRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.secondEnhancementDeductedShare"
+        }
+      ]
+    },
+    {
+      "id": "federal.net-income",
+      "amount": 29735.00,
+      "form": "t1",
+      "formLine": "23600",
+      "data": []
+    },
+    {
+      "id": "federal.taxable-income",
+      "amount": 29735.00,
+      "form": "t1",
+      "formLine": "26000",
+      "data": []
+    },
+    {
+      "id": "federal.tax-on-taxable-income",
+      "amount": 4162.90,
+      "form": "t1",
+      "formLine": "étape 5, partie A, ligne 76 (puis 40400)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "federal.basic-personal-amount",
+      "amount": 16452.00,
+      "form": "t1",
+      "formLine": "30000",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "federal.qpp-base-amount",
+      "amount": 1404.50,
+      "form": "rc381-page-8",
+      "formLine": "partie 3b, ligne 81 (puis T1, 30800)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "federal.ei-premium-amount",
+      "amount": 489.00,
+      "form": "t2204",
+      "formLine": "ligne 16 (puis T1, 31200)",
+      "data": []
+    },
+    {
+      "id": "federal.canada-employment-amount",
+      "amount": 1501.00,
+      "form": "t1",
+      "formLine": "31260",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.canadaEmploymentAmount"
+        }
+      ]
+    },
+    {
+      "id": "federal.credit-amounts",
+      "amount": 19846.50,
+      "form": "t1",
+      "formLine": "33500",
+      "data": []
+    },
+    {
+      "id": "federal.non-refundable-credits",
+      "amount": 2778.51,
+      "form": "t1",
+      "formLine": "33800 (puis 35000)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "federal.basic-tax",
+      "amount": 1384.39,
+      "form": "t1",
+      "formLine": "42900",
+      "data": []
+    },
+    {
+      "id": "federal.net-tax",
+      "amount": 1384.39,
+      "form": "t1",
+      "formLine": "42000",
+      "data": []
+    },
+    {
+      "id": "ontario.tax-on-taxable-income",
+      "amount": 1501.62,
+      "form": "on428",
+      "formLine": "partie A, ligne 8 (puis 51)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "ontario.basic-personal-amount",
+      "amount": 12989.00,
+      "form": "on428",
+      "formLine": "58040 (ligne 9)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.basicPersonalAmount"
+        }
+      ]
+    },
+    {
+      "id": "ontario.qpp-base-amount",
+      "amount": 1404.50,
+      "form": "on428",
+      "formLine": "58240 (ligne 19)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.ei-premium-amount",
+      "amount": 489.00,
+      "form": "on428",
+      "formLine": "58300 (ligne 21)",
+      "data": []
+    },
+    {
+      "id": "ontario.credit-amounts",
+      "amount": 14882.50,
+      "form": "on428",
+      "formLine": "58800 (ligne 44)",
+      "data": []
+    },
+    {
+      "id": "ontario.non-refundable-credits",
+      "amount": 751.57,
+      "form": "on428",
+      "formLine": "58840 (ligne 46), puis 61500 (ligne 50)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.basic-tax",
+      "amount": 750.05,
+      "form": "on428",
+      "formLine": "partie C, ligne 53 (puis 61, 62 et 65)",
+      "data": []
+    },
+    {
+      "id": "ontario.surtax",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, lignes 66 à 68",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].rate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.tax-before-reduction",
+      "amount": 750.05,
+      "form": "on428",
+      "formLine": "partie C, ligne 69 (puis 71 et 73)",
+      "data": []
+    },
+    {
+      "id": "ontario.tax-reduction",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, lignes 74 à 80",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.taxReduction.basicAmount"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.taxReduction.multiplier"
+        }
+      ]
+    },
+    {
+      "id": "ontario.tax-after-reduction",
+      "amount": 750.05,
+      "form": "on428",
+      "formLine": "partie C, ligne 81 (puis 83 et 84)",
+      "data": []
+    },
+    {
+      "id": "ontario.lift.maximum",
+      "amount": 875.00,
+      "form": "on428-a",
+      "formLine": "ligne 5 (puis 14)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.maximum"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.employmentIncomeRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.lift.adjusted-net-income",
+      "amount": 29735.00,
+      "form": "on428-a",
+      "formLine": "ligne 13 (puis 15)",
+      "data": []
+    },
+    {
+      "id": "ontario.lift.reduction",
+      "amount": 0.00,
+      "form": "on428-a",
+      "formLine": "partie A, ligne 19",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.individualThreshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.lift.credit",
+      "amount": 875.00,
+      "form": "on428-a",
+      "formLine": "partie A, ligne 20 (puis ON428, 62140, ligne 85)",
+      "data": []
+    },
+    {
+      "id": "ontario.tax-after-lift",
+      "amount": 0.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 86 (puis 88)",
+      "data": []
+    },
+    {
+      "id": "ontario.health-premium",
+      "amount": 300.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 89 et sa grille",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[0].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[0].maximum"
+        }
+      ]
+    },
+    {
+      "id": "ontario.tax",
+      "amount": 300.00,
+      "form": "on428",
+      "formLine": "partie C, ligne 90 (puis T1, 42800)",
+      "data": []
+    },
+    {
+      "id": "total.contributions",
+      "amount": 2158.50,
+      "data": []
+    },
+    {
+      "id": "total.income-tax",
+      "amount": 1684.39,
+      "form": "t1",
+      "formLine": "43500",
+      "data": []
+    },
+    {
+      "id": "total.taxes-and-contributions",
+      "amount": 3842.89,
+      "data": []
+    },
+    {
+      "id": "withholding.federal-tax",
+      "amount": 1152.50,
+      "form": "t4127-page-24",
+      "formLine": "étape 6, T = (T1 / P) + L des employés du Québec, 10 paies",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[1].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[2].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[3].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[4].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[1].upTo"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[2].upTo"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[3].upTo"
+        },
+        {
+          "file": "data/2026/federal/withholding.json",
+          "path": "$.taxConstants[0]"
+        },
+        {
+          "file": "data/2026/federal/withholding.json",
+          "path": "$.taxConstants[1]"
+        },
+        {
+          "file": "data/2026/federal/withholding.json",
+          "path": "$.taxConstants[2]"
+        },
+        {
+          "file": "data/2026/federal/withholding.json",
+          "path": "$.taxConstants[3]"
+        },
+        {
+          "file": "data/2026/federal/withholding.json",
+          "path": "$.taxConstants[4]"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.canadaEmploymentAmount"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.baseRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.firstEnhancementRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.secondEnhancementRate"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.quebecEmployeeRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpip.employeeRate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.quebecAbatementRate"
+        }
+      ]
+    },
+    {
+      "id": "withholding.quebec-tax",
+      "amount": 1306.60,
+      "form": "tp1015f",
+      "formLine": "partie 2.1.1, étapes 1 à 3, A = (Y ÷ P) + L, 10 paies",
+      "data": [
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[1].rate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[2].rate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[3].rate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[1].upTo"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[2].upTo"
+        },
+        {
+          "file": "data/2026/quebec/withholding.json",
+          "path": "$.taxConstants[0]"
+        },
+        {
+          "file": "data/2026/quebec/withholding.json",
+          "path": "$.taxConstants[1]"
+        },
+        {
+          "file": "data/2026/quebec/withholding.json",
+          "path": "$.taxConstants[2]"
+        },
+        {
+          "file": "data/2026/quebec/withholding.json",
+          "path": "$.taxConstants[3]"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.basicPersonalAmount"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.workerDeduction.rate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.workerDeduction.maximum"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.baseRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.firstEnhancementRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.secondEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "settlement.federal.tax-withheld",
+      "amount": 2459.10,
+      "form": "t1",
+      "formLine": "43700 (case 22 du T4 et case E du relevé 1)",
+      "data": []
+    },
+    {
+      "id": "instalments.federal.quarterly",
+      "amount": 0.00,
+      "form": "cra-instalments",
+      "formLine": "« Impôt net à payer en 2026 »",
+      "data": [
+        {
+          "file": "data/2026/federal/settlement.json",
+          "path": "$.instalments.otherResidentThreshold"
+        }
+      ]
+    },
+    {
+      "id": "settlement.federal.balance",
+      "amount": -804.71,
+      "form": "t1",
+      "formLine": "167 (puis 48400 ou 48500)",
+      "data": []
+    },
+    {
+      "id": "benefits.adjusted-family-net-income",
+      "amount": 29735.00,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.base-amount",
+      "amount": 445.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.adultAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.single-supplement",
+      "amount": 234.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.maximum"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.phaseInThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.phaseInRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.reduction",
+      "amount": 0.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.benefit",
+      "amount": 679.00,
+      "data": []
+    },
+    {
+      "id": "benefits.workers.working-income",
+      "amount": 30000.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 1, partie A, ligne 6 (puis ligne 16)",
+      "data": []
+    },
+    {
+      "id": "benefits.workers.adjusted-net-income",
+      "amount": 29735.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 1, partie B, ligne 15 (puis ligne 23)",
+      "data": []
+    },
+    {
+      "id": "benefits.workers.phase-in",
+      "amount": 1665.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, lignes 16 à 22",
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.workingIncomeThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.phaseInRate"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.single.maximum"
+        }
+      ]
+    },
+    {
+      "id": "benefits.workers.reduction",
+      "amount": 351.45,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, lignes 23 à 27",
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.single.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.workers.benefit",
+      "amount": 1313.55,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, ligne 28 (puis T1, ligne 45300)",
+      "data": []
+    },
+    {
+      "id": "benefits.ontario-sales-tax.base-amount",
+      "amount": 378.00,
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.amountPerPerson"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-sales-tax.reduction",
+      "amount": 27.52,
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.singleReductionThreshold"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-sales-tax.credit",
+      "amount": 350.48,
+      "data": []
+    },
+    {
+      "id": "benefits.ontario-energy-property.occupancy-cost",
+      "amount": 3600.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 1",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.rentOccupancyCostRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.energy-component",
+      "amount": 290.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 2",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.energyComponentMaximum"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.property-tax-component",
+      "amount": 433.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 3",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.occupancyCostRate"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.occupancyCostRateMaximum"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.baseAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.reduction",
+      "amount": 13.76,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 4, lignes B et C",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.singleReductionThreshold"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.credit",
+      "amount": 709.24,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 4, ligne D",
+      "data": []
+    },
+    {
+      "id": "benefits.total",
+      "amount": 3052.27,
+      "data": []
+    }
+  ],
+  "oracles": [
+    {
+      "source": "cra-cdrp",
+      "capture": "2026-11-25-cra-cdrp-ottawa-commuter-30000",
+      "flow": "cra-pdoc",
+      "lines": [
+        {
+          "label": "Retenue d'impôt fédéral, somme des 10 paies",
+          "amount": 1152.50,
+          "from": [
+            "federal-tax"
+          ],
+          "add": [
+            "withholding.federal-tax"
+          ],
+          "expected": 1152.50,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 1669.50,
+          "from": [
+            "pension"
+          ],
+          "add": [
+            "qpp.base",
+            "qpp.first-enhancement"
+          ],
+          "expected": 1669.50,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 0.00,
+          "from": [
+            "second-pension"
+          ],
+          "add": [
+            "qpp.second-enhancement"
+          ],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies",
+          "amount": 265.00,
+          "from": [
+            "additional-pension"
+          ],
+          "add": [
+            "qpp.first-enhancement",
+            "qpp.second-enhancement"
+          ],
+          "expected": 265.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Gains assurables, « Total pour ce dossier » de la paie 10",
+          "amount": 30000.00,
+          "from": [
+            "insurable-earnings"
+          ],
+          "add": [
+            "ei.insurable-earnings"
+          ],
+          "expected": 30000.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10",
+          "amount": 390.00,
+          "from": [
+            "ei"
+          ],
+          "add": [
+            "ei.premium"
+          ],
+          "expected": 390.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 2059.50,
+          "from": [
+            "pension",
+            "second-pension",
+            "ei"
+          ],
+          "add": [
+            "qpp.base",
+            "qpp.first-enhancement",
+            "qpp.second-enhancement",
+            "ei.premium"
+          ],
+          "expected": 2059.50,
+          "gap": 0.00
+        }
+      ]
+    },
+    {
+      "source": "taxtips-calculateur-impot-canada",
+      "capture": "2026-11-25-taxtips-impot-ottawa-commuter-30000",
+      "flow": "taxtips-ontario",
+      "lines": [
+        {
+          "label": "Deduction for enhanced CPP contributions on employment income, 22215",
+          "amount": 265.00,
+          "from": [
+            "cpp-enhanced-deduction"
+          ],
+          "add": [
+            "federal.qpp-enhanced-deduction"
+          ],
+          "expected": 265.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Federal tax before non-refundable tax credits (A), Line 40400",
+          "amount": 4163.00,
+          "from": [
+            "federal-tax-before-credits"
+          ],
+          "add": [
+            "federal.tax-on-taxable-income"
+          ],
+          "expected": 4162.90,
+          "gap": 0.10
+        },
+        {
+          "label": "Basic personal amount, federal, Line 30000",
+          "amount": 16452.00,
+          "from": [
+            "federal-basic-personal-amount"
+          ],
+          "add": [
+            "federal.basic-personal-amount"
+          ],
+          "expected": 16452.00,
+          "gap": 0.00
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), federal, Line 30800",
+          "amount": 1312.00,
+          "from": [
+            "federal-cpp-amount"
+          ],
+          "add": [
+            "federal.qpp-base-amount"
+          ],
+          "expected": 1404.50,
+          "gap": -92.50,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 1 311,75 $, celui-ci 1 404,50 $, soit −92,75 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus. Le reste de l'écart, +0,25 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "Employment insurance, federal, Lines 31200",
+          "amount": 489.00,
+          "from": [
+            "federal-ei-amount"
+          ],
+          "add": [
+            "federal.ei-premium-amount"
+          ],
+          "expected": 489.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Canada employment credit amount, Line 31260",
+          "amount": 1501.00,
+          "from": [
+            "federal-canada-employment-amount"
+          ],
+          "add": [
+            "federal.canada-employment-amount"
+          ],
+          "expected": 1501.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), federal, Line 33500",
+          "amount": 19754.00,
+          "from": [
+            "federal-credit-amounts"
+          ],
+          "add": [
+            "federal.credit-amounts"
+          ],
+          "expected": 19846.50,
+          "gap": -92.50,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 19 753,75 $, celui-ci 19 846,50 $, soit −92,75 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus. Le reste de l'écart, +0,25 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, federal",
+          "amount": 2766.00,
+          "from": [
+            "federal-non-refundable-credits"
+          ],
+          "add": [
+            "federal.non-refundable-credits"
+          ],
+          "expected": 2778.51,
+          "gap": -12.51,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 2 765,53 $, celui-ci 2 778,51 $, soit −12,98 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus, donc 92,75 $ × 0,14 = 12,985 $ de crédit fédéral de plus. Le reste de l'écart, +0,47 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "Subtotal basic federal tax (zero if negative), Line 42900",
+          "amount": 1397.00,
+          "from": [
+            "federal-basic-tax"
+          ],
+          "add": [
+            "federal.basic-tax"
+          ],
+          "expected": 1384.39,
+          "gap": 12.61,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 1 397,37 $, celui-ci 1 384,39 $, soit +12,98 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus, donc 92,75 $ × 0,14 = 12,985 $ de crédit fédéral de plus. Le reste de l'écart, −0,37 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "Fed Line 42000 Net federal tax",
+          "amount": 1397.00,
+          "from": [
+            "federal-net-tax"
+          ],
+          "add": [
+            "federal.net-tax"
+          ],
+          "expected": 1384.39,
+          "gap": 12.61,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 1 397,37 $, celui-ci 1 384,39 $, soit +12,98 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus, donc 92,75 $ × 0,14 = 12,985 $ de crédit fédéral de plus. Le reste de l'écart, −0,37 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "ON tax before non-refundable tax credits (A), Line 40400",
+          "amount": 1502.00,
+          "from": [
+            "ontario-tax-before-credits"
+          ],
+          "add": [
+            "ontario.tax-on-taxable-income"
+          ],
+          "expected": 1501.62,
+          "gap": 0.38
+        },
+        {
+          "label": "Basic personal amount, ON, Line 30000",
+          "amount": 12989.00,
+          "from": [
+            "ontario-basic-personal-amount"
+          ],
+          "add": [
+            "ontario.basic-personal-amount"
+          ],
+          "expected": 12989.00,
+          "gap": 0.00
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), ON, Line 30800",
+          "amount": 1312.00,
+          "from": [
+            "ontario-cpp-amount"
+          ],
+          "add": [
+            "ontario.qpp-base-amount"
+          ],
+          "expected": 1404.50,
+          "gap": -92.50,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 1 311,75 $, celui-ci 1 404,50 $, soit −92,75 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus. Le reste de l'écart, +0,25 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "Employment insurance, ON, Lines 31200",
+          "amount": 489.00,
+          "from": [
+            "ontario-ei-amount"
+          ],
+          "add": [
+            "ontario.ei-premium-amount"
+          ],
+          "expected": 489.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), ON, Line 33500",
+          "amount": 14790.00,
+          "from": [
+            "ontario-credit-amounts"
+          ],
+          "add": [
+            "ontario.credit-amounts"
+          ],
+          "expected": 14882.50,
+          "gap": -92.50,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 14 789,75 $, celui-ci 14 882,50 $, soit −92,75 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus. Le reste de l'écart, +0,25 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, ON",
+          "amount": 747.00,
+          "from": [
+            "ontario-non-refundable-credits"
+          ],
+          "add": [
+            "ontario.non-refundable-credits"
+          ],
+          "expected": 751.57,
+          "gap": -4.57,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 746,88 $, celui-ci 751,57 $, soit −4,69 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus, donc 92,75 $ × 0,0505 = 4,683875 $ de crédit de l'Ontario de plus. Le reste de l'écart, +0,12 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "Tax subtotal before dividend tax credits (A) - (C), ON",
+          "amount": 755.00,
+          "from": [
+            "ontario-tax-after-credits"
+          ],
+          "add": [
+            "ontario.basic-tax"
+          ],
+          "expected": 750.05,
+          "gap": 4.95,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 754,74 $, celui-ci 750,05 $, soit +4,69 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus, donc 92,75 $ × 0,0505 = 4,683875 $ de crédit de l'Ontario de plus. Le reste de l'écart, +0,26 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "Ontario provincial surtax",
+          "amount": 0.00,
+          "from": [
+            "ontario-surtax"
+          ],
+          "add": [
+            "ontario.surtax"
+          ],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Subtotal basic ON tax (zero if negative), Line 42900",
+          "amount": 755.00,
+          "from": [
+            "ontario-basic-tax"
+          ],
+          "add": [
+            "ontario.tax-before-reduction"
+          ],
+          "expected": 750.05,
+          "gap": 4.95,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 754,74 $, celui-ci 750,05 $, soit +4,69 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus, donc 92,75 $ × 0,0505 = 4,683875 $ de crédit de l'Ontario de plus, avec la surtaxe qui en dépend. Le reste de l'écart, +0,26 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "Tax reduction - non-refundable, can’t exceed tax prior to reduction",
+          "amount": 0.00,
+          "from": [
+            "ontario-tax-reduction"
+          ],
+          "add": [
+            "ontario.tax-reduction"
+          ],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "ON low income individuals and families tax (LIFT) credit - non-refundable",
+          "amount": 755.00,
+          "from": [
+            "ontario-lift-credit"
+          ],
+          "add": [
+            "ontario.lift.credit"
+          ],
+          "expected": 875.00,
+          "gap": -120.00,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce montant ne dépend pas du lieu de travail : la ligne vaut ici 875,00 $, comme au cas `ottawa-single-30000`, et l'écart est celui de ce cas : TaxTips.ca affiche le CIPFR utilisé, limité à l'impôt de l'Ontario après la réduction (`ontario.tax-after-reduction`, 754,74 $, arrondi à 755 $), alors que la ligne `ontario.lift.credit` de la feuille est le crédit calculé de la ligne 20 de l'ON428-A (875,00 $), que la ligne 86 de l'ON428 ramène au même résultat : un impôt après le CIPFR nul et un impôt de l'Ontario de 300 $ des deux côtés (`ontario.tax`, écart nul). Une différence de présentation, pas une erreur de la feuille."
+        },
+        {
+          "label": "Ontario health premium",
+          "amount": 300.00,
+          "from": [
+            "ontario-health-premium"
+          ],
+          "add": [
+            "ontario.health-premium"
+          ],
+          "expected": 300.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Provincial or territorial tax (zero if negative), Line 42800",
+          "amount": 300.00,
+          "from": [
+            "ontario-tax"
+          ],
+          "add": [
+            "ontario.tax"
+          ],
+          "expected": 300.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Total federal and ON income taxes",
+          "amount": 1697.00,
+          "from": [
+            "total-income-tax"
+          ],
+          "add": [
+            "total.income-tax"
+          ],
+          "expected": 1684.39,
+          "gap": 12.61,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 1 697,37 $, celui-ci 1 684,39 $, soit +12,98 $ : le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus, donc 92,75 $ × 0,14 de crédit fédéral et 92,75 $ × 0,0505 de crédit de l'Ontario de plus. Le reste de l'écart, −0,37 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "CPP & enhanced CPP paid on employment income",
+          "amount": 1577.00,
+          "from": [
+            "cpp-paid"
+          ],
+          "add": [
+            "qpp.base",
+            "qpp.first-enhancement",
+            "qpp.second-enhancement"
+          ],
+          "expected": 1669.50,
+          "gap": -92.50,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 1 576,75 $, celui-ci 1 669,50 $, soit −92,75 $ : le cas inverse cotise au RRQ, 6,30 % au lieu de 5,95 % des gains de base (26 500,00 $), la deuxième cotisation supplémentaire étant la même. Le reste de l'écart, +0,25 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        },
+        {
+          "label": "EI paid on employment income",
+          "amount": 489.00,
+          "from": [
+            "ei-paid"
+          ],
+          "add": [
+            "ei.premium",
+            "qpip.premium"
+          ],
+          "subtract": [
+            "ei.overpayment"
+          ],
+          "expected": 489.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Total taxes, clawbacks, CPP/EI premiums",
+          "amount": 3763.00,
+          "from": [
+            "total"
+          ],
+          "add": [
+            "total.taxes-and-contributions"
+          ],
+          "expected": 3842.89,
+          "gap": -79.89,
+          "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-30000`. Ce cas attend 3 763,12 $, celui-ci 3 842,89 $, soit −79,77 $ : le cas inverse cotise au RRQ, 6,30 % au lieu de 5,95 % des gains de base (26 500,00 $), la deuxième cotisation supplémentaire étant la même, moins les crédits plus élevés (le cas `ottawa-single-30000` cotise au RPC, dont la cotisation de base (1 311,75 $, 4,95 %) donne les crédits, celui-ci au RRQ (1 404,50 $, 5,3 % des mêmes gains), soit 92,75 $ de montant de plus, donc 92,75 $ × 0,14 de crédit fédéral et 92,75 $ × 0,0505 de crédit de l'Ontario de plus). Le reste de l'écart, −0,12 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-30000`."
+        }
+      ]
+    },
+    {
+      "source": "cra-calculateur-prestations-enfants-familles",
+      "capture": "2026-11-25-cra-cfbc-ottawa-commuter-30000",
+      "flow": "cra-cfbc",
+      "lines": [
+        {
+          "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, montant trimestriel × 4",
+          "amount": 679.00,
+          "from": ["groceries"],
+          "add": ["benefits.groceries.benefit"],
+          "expected": 679.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Crédit de taxe de vente de l’Ontario, montant mensuel × 12",
+          "amount": 350.40,
+          "from": ["sales-tax"],
+          "add": ["benefits.ontario-sales-tax.credit"],
+          "expected": 350.48,
+          "gap": -0.08,
+          "explanation": "L'ARC verse le CTVO en douze versements mensuels tronqués au cent (350,48 $ ÷ 12 = 29,2066 $) : douze versements font 350,40 $."
+        },
+        {
+          "label": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et l’impôt foncier, montant mensuel × 12",
+          "amount": 709.20,
+          "from": ["energy-property"],
+          "add": ["benefits.ontario-energy-property.credit"],
+          "expected": 709.24,
+          "gap": -0.04,
+          "explanation": "L'ARC verse le CIOCEIF en douze versements mensuels tronqués au cent (709,24 $ ÷ 12 = 59,1033 $) : douze versements font 709,20 $."
+        },
+        {
+          "label": "Prestation Trillium de l’Ontario, montant mensuel × 12",
+          "amount": 1059.60,
+          "from": ["trillium"],
+          "add": ["benefits.ontario-sales-tax.credit", "benefits.ontario-energy-property.credit"],
+          "expected": 1059.72,
+          "gap": -0.12,
+          "explanation": "L'ARC verse la Prestation Trillium en douze versements mensuels tronqués au cent (1 059,72 $ ÷ 12 = 88,3100 $) : douze versements font 1 059,60 $."
+        },
+        {
+          "label": "Montant annuel de l’AACT (avance de l’Allocation canadienne pour les travailleurs)",
+          "amount": 600.50,
+          "from": ["workers-advance"],
+          "add": ["benefits.workers.benefit"],
+          "expected": 1313.55,
+          "gap": -713.05,
+          "explanation": "Le calculateur donne l'avance de l'ACT (AACT), versée de juillet 2026 à janvier 2027 sur la déclaration de 2025 : la moitié de l'ACT qu'il estime avec les montants de 2025 de l'annexe 6 (prestation maximale de 1 633 $ et montant de base de 26 855 $ des lignes 21 et 24, aussi dans la colonne 2025 de la page d'indexation de l'ARC, capture 2026-11-24-cra-indexation-2026), au lieu de l'ACT de l'année 2026 que le cas suit (1 665 $, 27 392 $) : (1 633,00 $ − (29 735,00 $ − 26 855,00 $) × 15 %) ÷ 2 = (1 633,00 $ − 432,00 $) ÷ 2 = 600,50 $, l'oracle au cent. Une hypothèse différente de l'oracle (une avance sur les montants de l'année précédente), pas une erreur de la feuille."
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "captured",
+    "by": "agent",
+    "on": "2026-11-25",
+    "note": "Lignes des allocations et crédits remboursables ajoutées le 2026-11-25 (tâche 2.12) : benefits.adjusted-family-net-income, benefits.groceries.*, benefits.workers.*, benefits.ontario-sales-tax.*, benefits.ontario-energy-property.* et benefits.total, avec leurs relevés d'oracle ; les lignes précédentes et leurs relevés ne changent pas."
+  }
+}

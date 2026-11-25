@@ -48,7 +48,21 @@ public sealed record QuebecIncomeTaxParameters
     // then 430 and 432), never negative. The contribution to the health services fund (446) is nil without income other than
     // employment income, and the premium of the prescription drug insurance plan (447) nil for an employee covered by the group plan
     // of the employer for the whole year (data/reference-cases/README.md and the worksheets of the cases).
-    public QuebecIncomeTax TaxOn(Money employmentIncome, QuebecPayrollContributions contributions)
+    public QuebecIncomeTax TaxOn(Money employmentIncome, QuebecPayrollContributions contributions) =>
+        TaxOn(employmentIncome, contributions?.QuebecAmounts!);
+
+    // The same Quebec income tax on the amounts that the TP-1 takes from the payroll contributions, whatever the province of
+    // employment (task 2.4): the deduction of line 248, of the QPP or of the CPP, and the QPIP premium of line 439 that an employment
+    // outside Quebec adds to line 450.
+    public QuebecIncomeTax TaxOn(Money employmentIncome, QuebecContributionAmounts contributions) => Compute(employmentIncome, contributions, livesAlone: true);
+
+    // The same Quebec income tax of an adult of a couple (task 2.8), who does not live alone: no amount for a person living alone
+    // (schedule B, line 20), and no transfer of credits yet, which QuebecIncomeTax.WithSpouseTransfers settles with the tax of the
+    // other adult.
+    public QuebecIncomeTax TaxOnAdultOfACouple(Money employmentIncome, QuebecContributionAmounts contributions) =>
+        Compute(employmentIncome, contributions, livesAlone: false);
+
+    private QuebecIncomeTax Compute(Money employmentIncome, QuebecContributionAmounts contributions, bool livesAlone)
     {
         if (employmentIncome is null || employmentIncome < Money.Zero)
             throw new DomainException($"The employment income, {employmentIncome}, is missing or negative.");
@@ -56,21 +70,22 @@ public sealed record QuebecIncomeTaxParameters
             throw new DomainException("The Quebec income tax needs the payroll contributions of the employment income.");
 
         var workerDeduction = WorkerDeduction.For(employmentIncome);
-        var qppDeduction = contributions.Qpp.QuebecDeduction;
-        if (workerDeduction + qppDeduction > employmentIncome)
-            throw new DomainException($"The deductions for workers, {workerDeduction}, and of the QPP contributions, {qppDeduction}, are above the employment income, {employmentIncome}.");
+        var pensionDeduction = contributions.PensionDeduction.Amount;
+        if (workerDeduction + pensionDeduction > employmentIncome)
+            throw new DomainException($"The deductions for workers, {workerDeduction}, and of the pension contributions, {pensionDeduction}, are above the employment income, {employmentIncome}.");
 
-        var netIncome = employmentIncome - workerDeduction - qppDeduction;
-        var livingAloneAmount = LivingAloneAmount.For(netIncome);
+        var netIncome = employmentIncome - workerDeduction - pensionDeduction;
+        var livingAloneAmount = livesAlone ? LivingAloneAmount.For(netIncome) : Money.Zero;
 
         return new QuebecIncomeTax(
             employmentIncome,
             workerDeduction,
-            qppDeduction,
+            contributions,
             Brackets.TaxOn(netIncome),
             BasicPersonalAmount,
-            LivingAloneAmount.ReductionFor(netIncome),
+            livesAlone ? LivingAloneAmount.ReductionFor(netIncome) : Money.Zero,
             livingAloneAmount,
-            NonRefundableCreditRate.Of(BasicPersonalAmount + livingAloneAmount));
+            NonRefundableCreditRate.Of(BasicPersonalAmount + livingAloneAmount),
+            livesAlone ? null : Money.Zero);
     }
 }

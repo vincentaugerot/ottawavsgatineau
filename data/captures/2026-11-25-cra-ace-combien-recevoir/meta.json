@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-ace-combien-recevoir",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/allocation-canadienne-enfants/combien-recevoir.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/allocation-canadienne-enfants/combien-recevoir.html",
+  "capturedAt": "2026-11-25T14:40:32.024Z",
+  "httpStatus": 200,
+  "title": "Combien vous pourriez recevoir – Allocation canadienne pour enfants (ACE) - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "93c7c081cc298999543162c2e744d28aae70cc692144f2f404eab3d0570e98d1",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

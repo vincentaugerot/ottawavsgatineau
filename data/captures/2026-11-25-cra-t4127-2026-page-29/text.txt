@@ -1,0 +1,47 @@
+canada.ca/impots 29
+Chapitre 6 – Régime de pensions du Canada
+Pour toutes les formules suivantes, arrondissez le montant au centième près 0,01 $.
+Remarque:
+Le présent chapitre décrit également les formules pour le RRQ, car elles sont nécessaires au calcul de l’impôt fédéral.
+Pour déterminer les cotisations au RPC pour les employés recevant un traitement ou un salaire
+C = Le moins élevé des montants suivants :
+(i) 4 230,45 $* × (PM/12) – D*;
+(ii) 0,0595* × [PI – (3 500 $ / P)]
+Si le résultat est négatif, C = 0 $.
+* Seulement pour les employés du Québec :
+utilisez le montant maximal du RRQ de 4 479,30 $ au lieu de 4 230,45 $;
+utilisez le montant de cotisation DQ au lieu de D;
+utilisez le taux de cotisation au RRQ de 0,0630 au lieu de 0,0595.
+Pour déterminer les cotisations au RPC – pour les employés à commission seulement
+C = Le moins élevé des montants suivants :
+(i) 4 230,45 $* × (PM/12) – D*;
+(ii) 0,0595* × [G – (3 500 $ × N / 365, minimum 67,30 $)]
+Si le résultat est négatif, C = 0 $.
+* Seulement pour les employés du Québec :
+utilisez le montant maximal du RRQ de 4 479,30 $ au lieu de 4 230,45 $;
+utilisez le montant de cotisation DQ au lieu de D;
+utilisez le taux de cotisation au RRQ de 0,0630 au lieu de 0,0595.
+Pour déterminer les cotisations au RPC des employés qui ont été transférés par leur
+employeur du Québec à un endroit à l’extérieur du Québec au cours de l’année recevant un
+traitement ou un salaire
+C = Le moins élevé des montants suivants :
+(i) 4 230,45 $ × (PM/12) – [(DQ × (0,0595/0,0630)*) + D];
+(ii) 0,0595 × [PI – (3 500 $ / P)]
+Si le résultat est négatif, C = 0 $.
+* Ce facteur n’a pas besoin d’être arrondi.
+Pour déterminer les cotisations au RPC pour les employés qui ont été transférés par leur
+employeur du Québec à un endroit à l’extérieur du Québec au cours de l’année – pour les
+employés à commission seulement
+C = Le moins élevé des montants suivants :
+(i) 4 230,45 $ × (PM/12) – [(DQ × (0,0595/0,0630)*) + D];
+(ii) 0,0595 × [G – (3 500 $ × N / 365, minimum 67,30 $)]
+Si le résultat est négatif, C = 0 $.
+* Ce facteur n’a pas besoin d’être arrondi.
+Pour déterminer les cotisations au RRQ pour les employés qui ont été transférés au Québec
+par leur employeur à partir d’un autre emplacement hors Québec au cours de l’année recevant
+un traitement ou un salaire
+C = Le moins élevé des montants suivants :
+(i) 4 479,30 $ × (PM/12) – [(D × (0,0630/0,0595)*) + DQ];
+(ii) 0,0630 × [PI – (3 500,00 $ / P)]
+Si le résultat est négatif, C = 0 $.
+* Ce facteur n’a pas besoin d’être arrondi.

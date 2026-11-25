@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-25-revenu-quebec-in105",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/publications/in/IN-105%282025-05%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-25T08:53:34.704Z",
+  "httpStatus": null,
+  "title": null,
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 8,
+  "fileSha256": "f4e06ea32dc96552e5e82a06380240e433520b1d0d13c5c4df634b58b9907399",
+  "textSha256": "90136da39a3bad16ce325a7c830175176b0d013c6d5e1e7aea3ca3049fbf125e",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "IN-105.pdf",
+    "modifiedAt": "2026-11-25T08:23:45.027Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": null
+  }
+}

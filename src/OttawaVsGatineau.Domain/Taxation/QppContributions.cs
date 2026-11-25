@@ -18,6 +18,9 @@ public sealed record QppContributions
 
     public const string Form = "t1-schedule-8";
 
+    // Page 6 of the form RC381, part 3 for the QPP.
+    public const string Rc381Form = "rc381-page-6";
+
     public QppContributions(
         Money contributoryEarnings,
         Money secondContributoryEarnings,
@@ -77,12 +80,19 @@ public sealed record QppContributions
     // The base contribution and both enhancements: what the employer withholds, boxes B.A and B.B of the relevé 1.
     public Money Total => Base + FirstEnhancement + SecondEnhancement;
 
-    public ComputationTrace Trace => new(
+    // The trace on part 2 of schedule 8 of the T1 of a resident of Quebec.
+    public ComputationTrace Trace => TraceOn(Form, "partie 2, ligne 7", "partie 2, ligne 4", "partie 2, ligne 11", "partie 2, ligne 12", "partie 2, ligne 22");
+
+    // The trace on part 3 of the form RC381, which a resident outside Quebec who contributed to the QPP fills in place of schedule 8.
+    public ComputationTrace Rc381Trace =>
+        TraceOn(Rc381Form, "partie 3, ligne 38", "partie 3, ligne 35", "partie 3, ligne 42", "partie 3, ligne 43", "partie 3, ligne 46");
+
+    private ComputationTrace TraceOn(string form, string contributoryEarnings, string secondContributoryEarnings, string @base, string firstEnhancement, string secondEnhancement) => new(
     [
-        new(ContributoryEarningsLine, "Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RRQ", Form, "partie 2, ligne 7", ContributoryEarnings),
-        new(SecondContributoryEarningsLine, "Gains soumis aux deuxièmes cotisations supplémentaires au RRQ", Form, "partie 2, ligne 4", SecondContributoryEarnings),
-        new(BaseLine, "Cotisation de base au RRQ", Form, "partie 2, ligne 11", Base),
-        new(FirstEnhancementLine, "Première cotisation supplémentaire au RRQ", Form, "partie 2, ligne 12", FirstEnhancement),
-        new(SecondEnhancementLine, "Deuxième cotisation supplémentaire au RRQ", Form, "partie 2, ligne 22", SecondEnhancement),
+        new(ContributoryEarningsLine, "Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RRQ", form, contributoryEarnings, ContributoryEarnings),
+        new(SecondContributoryEarningsLine, "Gains soumis aux deuxièmes cotisations supplémentaires au RRQ", form, secondContributoryEarnings, SecondContributoryEarnings),
+        new(BaseLine, "Cotisation de base au RRQ", form, @base, Base),
+        new(FirstEnhancementLine, "Première cotisation supplémentaire au RRQ", form, firstEnhancement, FirstEnhancement),
+        new(SecondEnhancementLine, "Deuxième cotisation supplémentaire au RRQ", form, secondEnhancement, SecondEnhancement),
     ]);
 }

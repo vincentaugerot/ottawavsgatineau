@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-guide-5000-g-2025-page-36",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25f.pdf",
+  "capturedAt": "2026-11-25T11:36:49.353Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 36,
+  "pdfPageCount": 66,
+  "fileSha256": "1fb4ac9c4f8d7fdbea22ce93604eace887d22932a71c058283e4cd62fd3b0dbe",
+  "textSha256": "3509760961d3f3cfa025789b91d7ee7b19df960817c11057bfbb69fb641c725a",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

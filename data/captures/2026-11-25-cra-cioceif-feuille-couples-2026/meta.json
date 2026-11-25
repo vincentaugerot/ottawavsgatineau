@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-cioceif-feuille-couples-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-cout-energie-impot-foncier-feuille-calcul-personne-marriees-conjoint-aucun-enfant-2026.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-cout-energie-impot-foncier-feuille-calcul-personne-marriees-conjoint-aucun-enfant-2026.html",
+  "capturedAt": "2026-11-25T14:40:36.065Z",
+  "httpStatus": 200,
+  "title": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers (CIOCEIF) pour 2026 – Feuille de calcul pour personnes mariées ou conjoints de fait qui ont ou n'ont pas d'enfants - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "4a7761331b3de38a35a35f4f1f5494252ca9ccd52b10a0206ef0e633132bf464",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -7,8 +7,8 @@ namespace OttawaVsGatineau.Features.Sources;
 // data/<year>/<jurisdiction>/<subject>.json, embedded in this assembly, read and validated once at startup, then kept in memory as
 // value objects of the domain. Every module reads its figures here, through its own public contract, and never from the database.
 // The format is that of data/README.md. Load refuses data that break it with a ReferenceDataException that lists every error with
-// its file and JSON path: AddSourcesModule loads it while the application registers its services, so that it never starts with
-// invalid data.
+// its file and JSON path: AddSourcesModule loads it when the application starts (AddSingletonBuiltAtStart), so that it never starts
+// with invalid data.
 public sealed class ReferenceCatalog
 {
     // The registry of the sources, which every citation names by its id.

@@ -1,0 +1,49 @@
+{
+  "id": "2026-11-25-taxtips-impot-ottawa-single-parent-55000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "finalUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "capturedAt": "2026-11-25T17:38:45.434Z",
+  "httpStatus": 200,
+  "title": "Tax Calculator 2025 and 2026 Canada",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "2d0108038a77c20f091f0617f4f416afe1c3534e80a86c0fc8453a1350e3ab77",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "taxtips-ontario",
+    "case": "data/reference-cases/2026/ottawa-single-parent-55000.json",
+    "inputs": {
+      "province": "ON",
+      "year": "2026",
+      "birthYear": "1986",
+      "workersBenefit": "N",
+      "employmentIncome": "55000",
+      "dependants": "Y",
+      "childrenAged6OrLess": "1",
+      "childrenAged7To16": "0",
+      "childrenAged17": "0",
+      "eligibleDependant": "Y",
+      "eligibleDependantAge": "3",
+      "eligibleDependantNetIncome": "0",
+      "childcareDeduction": "5742"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

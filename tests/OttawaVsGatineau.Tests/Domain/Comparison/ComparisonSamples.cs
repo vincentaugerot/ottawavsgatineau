@@ -19,6 +19,7 @@ internal static class ComparisonSamples
     public static ComputationTrace Trace(decimal amount) =>
         new([TaxationSamples.Step("total.taxes-and-contributions", amount)]);
 
-    public static LineItem Line(decimal ottawa = 20000m, decimal gatineau = 25000m, string id = LineItem.TaxesAndContributions) =>
-        new(id, "Impôts et cotisations", new Money(ottawa), new Money(gatineau), Confidence(), Trace(ottawa), Trace(gatineau));
+    public static LineItem Line(
+        decimal ottawa = 20000m, decimal gatineau = 25000m, string id = LineItem.TaxesAndContributions, LineDirection direction = LineDirection.Paid) =>
+        new(id, "Impôts et cotisations", direction, new Money(ottawa), new Money(gatineau), Confidence(), Trace(ottawa), Trace(gatineau));
 }

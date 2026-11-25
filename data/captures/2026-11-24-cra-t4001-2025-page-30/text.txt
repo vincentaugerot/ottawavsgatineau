@@ -1,0 +1,111 @@
+30 canada.ca/impots
+comptes RP (programme de retenues sur la paie), nous ne
+vous enverrons pas de rapport de la RGAP si nous décelons
+des erreurs lors du traitement de votre déclaration. Plus
+tard, nous comparerons toutes les déclarations T4 de votre
+NE pour vérifier l’information relative à la RGAP et nous
+communiquerons avec vous si nous confirmons qu’il y a
+des erreurs. Si nous ne trouvons pas d’erreurs, nous
+annulerons la RGAP. Si vous avez des questions,
+communiquez avec l’unité de la RGAP à votre CNVR.
+Chapitre 5 – Comment retenir
+l’impôt sur le revenu
+En tant qu’employeur ou payeur, vous avez la
+responsabilité de retenir l’impôt sur la rémunération ou
+autre revenu que vous payez. Il n’y a pas de limite d’âge
+pour retenir l’impôt sur le revenu et aucune cotisation
+d’employeur n’est nécessaire pour l’impôt sur le revenu.
+Voici les formulaires qui vous aideront à calculer le
+montant d’impôt sur le revenu que vous devez retenir :
+■ La plupart des employés et des bénéficiaires remplissent
+le formulaire TD1, Déclaration des crédits d’impôt
+personnels.
+■ Les employés rémunérés à commission qui déduisent des
+dépenses peuvent choisir de remplir le formulaire TD1X,
+État du revenu et des dépenses de commissions aux fins des
+retenues sur la paie, en plus du formulaire TD1.
+■ Les pêcheurs remplissent le formulaire TD3F, Choix des
+pêcheurs concernant la retenue d’impôt à la source.
+Formulaires TD1, Déclaration des
+crédits d’impôt personnels
+Il y a deux types de formulaire TD1, Déclaration des crédits
+d’impôt personnels – fédéral et provincial ou territorial. Ces
+formulaires, une fois remplis, servent à établir le montant
+d’impôt fédéral et provincial ou territorial à retenir sur le
+revenu d’emploi qu’un employé reçoit durant l’année.
+Les particuliers qui reçoivent un traitement, un salaire, des
+commissions, des prestations d’assurance-emploi, une
+pension ou toute autre rémunération doivent remplir un
+formulaire TD1 fédéral et, s’ils demandent plus que le
+montant personnel de base, un formulaire TD1 provincial
+ou territorial. Pour le Québec, lisez « Emploi au Québec »
+sur cette page.
+Un employé doit remplir le formulaire TD1 et le remettre à
+son employeur lorsqu’il commence à travailler. L’employé
+devrait remplir un nouveau formulaire TD1 dans un délai
+de sept jours à la suite de tout changement de situation qui
+pourrait toucher ses crédits d’impôt personnels pour
+l’année.
+Remarque
+Si votre employé a plus d’un employeur ou d’un payeur
+en même temps et a déjà demandé des crédits d’impôt
+personnels sur un autre formulaire TD1, il ne peut pas
+les demander à nouveau. Si son revenu total provenant
+de toutes sources sera plus que les crédits d’impôt
+personnels demandés sur un autre formulaire TD1, il
+doit cocher la case « Plus d’un employeur ou d’un
+payeur en même temps » à la page 2 du formulaire TD1,
+inscrire « 0 » à la ligne 13 sur la première page et ne doit
+pas remplir les lignes 2 à 12.
+Les employés qui ne remplissent pas de nouveaux
+formulaires pourraient devoir payer une pénalité de 25 $
+par jour de retard. La pénalité minimale est de 100 $ et
+augmente de 25 $ par jour jusqu’à concurrence de 2 500 $.
+Les employés n’ont pas à remplir un nouveau
+formulaire TD1 chaque année, si le montant de leurs crédits
+d’impôt personnels ne change pas.
+Le formulaire TD1 provincial ou territorial que l’employé
+remplit doit correspondre à la province ou au territoire
+d’emploi de ce dernier. La section « Quelles tables
+devez-vous utiliser » à la page 10 explique comment
+déterminer la province ou le territoire d’emploi. De même,
+cette section explique quoi faire si l’employé vit dans une
+province ou un territoire mais n’y travaille pas. Si le revenu
+du bénéficiaire n’est pas un revenu d’emploi (par exemple,
+un revenu de pension, d’une allocation de retraite, ou d’un
+REER), utilisez le formulaire TD1 provincial ou territorial
+correspondant à sa province ou à son territoire de
+résidence.
+Vous commettez une infraction grave si vous acceptez en
+connaissance de cause un formulaire TD1 qui contient des
+déclarations fausses ou trompeuses. Si vous pensez qu’un
+formulaire TD1 contient des renseignements incorrects,
+allez à canada.ca/arc-coordonnees.
+Gardez dans vos dossiers les formulaires TD1 remplis de
+tous vos employés ou bénéficiaires. Nos agents pourraient
+vouloir les consulter.
+Remarque
+Vous pouvez créer un formulaire TD1 fédéral et
+provincial ou territorial et demander à votre employé de
+vous l’envoyer par voie électronique. Pour en savoir
+plus, allez à canada.ca/arc-formulaire-td1.
+Emploi au Québec
+Les particuliers qui travaillent au Québec ou qui reçoivent
+d’autres revenus (comme un revenu de pension) de cette
+province doivent remplir, s’il y a lieu, un formulaire
+fédéral TD1, Déclaration des crédits d’impôt personnels, et un
+formulaire provincial TP-1015.3, Déclaration pour la retenue
+d’impôt.
+Les particuliers qui ont des dépenses liées aux commissions
+doivent remplir un formulaire fédéral TD1X, État du revenu
+et des dépenses de commissions aux fins des retenues sur la paie,
+et un formulaire provincial TP-1015.R.13.1, Déclaration des
+commissions et dépenses pour la retenue d’impôt.
+Vous pouvez obtenir ces formulaires de Revenu Québec
+à revenuquebec.ca.
+Codes de demande
+Le montant total des crédits d’impôt personnels qu’un
+employé déclare sur le formulaire TD1 déterminera le code
+de demande à utiliser. Une explication des codes de
+demande se trouve dans chaque version des Tables de
+retenues sur la paie (T4032).

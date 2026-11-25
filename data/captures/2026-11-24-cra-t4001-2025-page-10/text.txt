@@ -1,0 +1,113 @@
+10 canada.ca/impots
+Quelles tables devez-vous utiliser
+Revenus d’emploi
+Lorsque vous versez une rémunération ou un revenu
+d’emploi, comme des traitements, des salaires ou des
+commissions, la province ou le territoire d’emploi de
+l’employé doit être déterminé de manière à ce que les
+retenues appropriées soient prélevées. Cela dépend si votre
+employé « se présente au travail » dans l’un de vos
+établissements.
+La province d’emploi est déterminée par :
+■ Le type de revenus;
+■ Le statut de résidence de l’employé;
+■ L’établissement de l’employeur où l’employé se présente
+au travail.
+Pour les retenues de l’impôt, du RPC et de l’AE,
+l’établissement d’un employeur peut être tout
+emplacement au Canada qui est possédé ou loué par cet
+employeur, où les employés se présentent au travail ou
+d’où ils reçoivent leur paie. Pour déterminer la province
+d’emploi, il n’est pas obligatoire que l’emplacement soit
+un lieu physique permanent.
+Par exemple, le lieu d’affaires d’une entreprise de
+construction peut inclure un ou plusieurs chantiers, ou
+celui d’une entreprise foraine peut inclure le stationnement
+d’un centre commercial. Dans ces exemples, la province ou
+le territoire d’emploi correspond à la province ou au
+territoire où est situé le bureau de chantier ou le centre
+commercial.
+Pour en savoir plus sur quelle table de retenues sur la paie
+vous devez utiliser, lisez l’annexe 1 à la page 61.
+L’employé se présente à votre établissement
+Si l’employé se présente à votre établissement en personne,
+la province ou le territoire d’emploi de l’employé est celui
+où cet établissement se trouve. Il n’existe aucun minimum
+de temps où l’employé doit se présenter à cet endroit.
+Lorsqu’une entente de travail à distance à temps plein a été
+conclue, un employé sera également considéré comme
+relevant de votre établissement s’il peut raisonnablement
+être considéré comme « ayant un lieu de travail désigné de
+l’employeur ».
+Pour en savoir plus, sur la province ou le territoire
+d’emploi de l’employé, allez à canada.ca/retenues-paie
+-compte et sélectionnez, « Déterminer la province
+d’emploi ».
+Lorsque l’employé quitte
+Lorsque l’employé arrête de travailler pour vous, nous
+vous suggérons de calculer les revenus que vous lui avez
+versés pendant l’année jusqu’au jour de son départ et de lui
+remettre un feuillet T4. Incluez les renseignements de ce
+feuillet T4 dans votre déclaration T4 lorsque vous la
+produirez au plus tard le dernier jour de février de l’année
+suivante.
+Vous devez également produire un Relevé d’emploi (RE)
+pour chaque ancien employé. Généralement, si vous
+produisez un RE électroniquement, vous devez le produire
+dans les cinq jours civils après la fin de la période de paie
+au cours de laquelle l’interruption de la rémunération d’un
+employé a lieu. Toutefois, des règles spéciales peuvent
+s’appliquer. Si vous produisez un RE papier, vous devez le
+produire dans les cinq jours civils qui suivent soit
+l’interruption de la rémunération de l’employé, soit la date
+où vous constatez l’interruption de la rémunération.
+Pour en savoir plus ou pour obtenir la publication Marche à
+suivre pour remplir le Relevé d’emploi, allez à Service
+Canada à canada.ca/fr/emploi-developpement-social
+/programmes/assurance-emploi/ae-liste/assurance-emploi
+-re. Vous pouvez aussi communiquer avec leur Centre de
+services aux employeurs en composant le 1-800-367-5693
+(ATS : 1-855-881-9874).
+Si vous n’avez aucun employé durant une
+période
+Pour nous en aviser, vous pouvez utiliser le service « Faire
+un versement nul » en accédant à Mon dossier d’entreprise
+ou Représenter un client à canada.ca/arc-services
+-ouverture-session, téléphoner à notre service TéléAvis ou
+envoyer votre formulaire de versement rempli en indiquant
+quand vous pensez avoir des employés pour lesquels vous
+devrez faire des retenues. Pour savoir comment utiliser le
+service TéléAvis, lisez la page 58.
+Changements d’entité de l’entreprise
+Si votre entreprise cesse ses activités ou si
+votre partenaire ou le propriétaire unique
+décède
+Si votre entreprise cesse ses activités ou si votre partenaire
+ou le propriétaire unique décède, suivez les instructions
+suivantes :
+■ Versez à votre centre fiscal toutes les retenues de
+cotisations au RPC et à l’AE et les retenues d’impôt sur le
+revenu de vos anciens employés dans les sept jours
+suivant la date de la fin de vos activités.
+■ Calculez le facteur d’équivalence (FE) qui s’applique à
+vos anciens employés qui ont accumulé des prestations
+pour l’année dans le cadre de votre régime de pension
+agréé (RPA) ou de votre régime de participation différée
+aux bénéfices (RPDB). Pour en savoir plus sur la façon de
+calculer le facteur d’équivalence, consultez le
+guide T4084, Guide du facteur d’équivalence.
+■ Remplissez et soumettez tous les feuillets T4 ou T4A et
+les sommaires à l’aide des méthodes de production
+électronique ou sur papier et envoyez-les au Centre fiscal
+de Jonquière (à l’adresse indiquée à la fin de ce guide)
+dans les 30 jours suivant la date de la fin des activités de
+votre entreprise (ou 90 jours à partir de la date de décès
+du partenaire ou propriétaire unique). Si vous devez
+produire plus de 5 feuillets de renseignements durant
+une année civile, vous devez produire la déclaration par
+voie électronique en format de langage de balisage
+eXtensible (XML) par Internet ou par Formulaires Web.
+Pour en savoir plus, allez à canada.ca/déclarations
+-renseignements.
+■ Remettez à vos anciens employés leurs copies des
+feuillets T4 ou T4A.

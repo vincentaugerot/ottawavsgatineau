@@ -8,7 +8,9 @@ namespace OttawaVsGatineau.Features.Taxation;
 // (format in data/README.md) into the income tax parameters of the domain, in the same form as PayrollReference: every error at once
 // in a ReferenceDataException, each naming the file and the path at fault, a rule between values at the path of their group
 // ($.brackets, $.basicPersonalAmount, $.surtax, $.healthPremium, $.taxReduction, $.lowIncomeTaxCredit, $.workerDeduction,
-// $.livingAloneAmount). Each method adds the cited values it reads to read, when given.
+// $.livingAloneAmount, $.spouseAmount). Each method adds the cited values it reads to read, when given. The parameters of a couple
+// (task 2.8) read $.spouseAmount of the federal and of the Ontario files, with the thresholds of $.basicPersonalAmount of the federal
+// file, between which the federal amount for a spouse is reduced on the net income of the claimant.
 public static class IncomeTaxReference
 {
     public const string Subject = "income-tax";
@@ -23,6 +25,21 @@ public static class IncomeTaxReference
     public const string BasicPersonalAmountReductionEndsAt = "$.basicPersonalAmount.reductionEndsAt";
     public const string CanadaEmploymentAmount = "$.canadaEmploymentAmount";
     public const string QuebecAbatementRate = "$.quebecAbatementRate";
+
+    // The paths of the amount for a spouse, $.spouseAmount.maximum and $.spouseAmount.minimum in the federal file,
+    // $.spouseAmount.baseAmount and $.spouseAmount.maximum in the Ontario file.
+    public const string SpouseAmount = "$.spouseAmount";
+    public const string SpouseAmountMaximum = "$.spouseAmount.maximum";
+    public const string SpouseAmountMinimum = "$.spouseAmount.minimum";
+    public const string SpouseAmountBaseAmount = "$.spouseAmount.baseAmount";
+
+    // The paths of the amounts for the children (task 2.14): $.eligibleDependantAmount.maximum and .minimum in the federal file,
+    // $.eligibleDependantAmount.baseAmount and .maximum and $.taxReduction.dependantChildAmount in the Ontario file.
+    public const string EligibleDependantAmount = "$.eligibleDependantAmount";
+    public const string EligibleDependantAmountMaximum = "$.eligibleDependantAmount.maximum";
+    public const string EligibleDependantAmountMinimum = "$.eligibleDependantAmount.minimum";
+    public const string EligibleDependantAmountBaseAmount = "$.eligibleDependantAmount.baseAmount";
+    public const string TaxReductionDependantChildAmount = "$.taxReduction.dependantChildAmount";
 
     // The paths that the Ontario income tax of a person without spouse nor dependant reads, besides $.brackets,
     // $.nonRefundableCreditRate and $.basicPersonalAmount, a single amount in the Ontario file.
@@ -150,6 +167,87 @@ public static class IncomeTaxReference
         var parameters = reader.Build("$", () => new QuebecIncomeTaxParameters(
             document.Year, schedule!, nonRefundableCreditRate!, basicPersonalAmount!, workerDeduction!, livingAlone!));
 
+        return reader.Result(parameters);
+    }
+
+    // The parameters of a couple of the year of both files: the federal amount for a spouse, whose maximum and minimum are reduced
+    // between the thresholds of the basic personal amount, and the Ontario amount for a spouse. Only the values of $.spouseAmount are
+    // added to federalRead and ontarioRead, those of each file: the thresholds are those of the federal income tax, which reads them
+    // already.
+    public static CoupleParameters Couple(
+        ReferenceDocument federal,
+        ReferenceDocument ontario,
+        ICollection<ReferenceValue>? federalRead = null,
+        ICollection<ReferenceValue>? ontarioRead = null)
+    {
+        Check(federal, Jurisdiction.Federal, "federal");
+        Check(ontario, Jurisdiction.Ontario, "ontario");
+        if (ontario.Year != federal.Year)
+            throw new ArgumentException($"{ontario.File} is not of the year of {federal.File}: read {ReferenceCatalog.PathOf(federal.Year, Jurisdiction.Ontario, Subject)}.", nameof(ontario));
+
+        var thresholds = new ReferenceReader(federal);
+        var reductionStartsAbove = thresholds.Money(BasicPersonalAmountReductionStartsAbove);
+        var reductionEndsAt = thresholds.Money(BasicPersonalAmountReductionEndsAt);
+
+        var reader = new ReferenceReader(federal, federalRead);
+        var maximum = reader.Money(SpouseAmountMaximum);
+        var minimum = reader.Money(SpouseAmountMinimum);
+
+        var ontarioReader = new ReferenceReader(ontario, ontarioRead);
+        var ontarioBaseAmount = ontarioReader.Money(SpouseAmountBaseAmount);
+        var ontarioMaximum = ontarioReader.Money(SpouseAmountMaximum);
+
+        var federalSpouseAmount = reader.Build(SpouseAmount, () => new FederalSpouseAmount(
+            new Domain.Taxation.BasicPersonalAmount(maximum!, minimum!, reductionStartsAbove!, reductionEndsAt!)));
+        var ontarioSpouseAmount = ontarioReader.Build(SpouseAmount, () => new OntarioSpouseAmount(ontarioBaseAmount!, ontarioMaximum!));
+        if (thresholds.Errors.Count > 0 || ontarioReader.Errors.Count > 0)
+            throw new ReferenceDataException([.. thresholds.Errors, .. reader.Errors, .. ontarioReader.Errors]);
+
+        var parameters = reader.Build("$", () => new CoupleParameters(federal.Year, federalSpouseAmount!, ontarioSpouseAmount!));
+        return reader.Result(parameters);
+    }
+
+    // The amounts for the children of the year of both files (task 2.14): the federal amount for an eligible dependant, whose maximum
+    // and minimum are reduced between the thresholds of the basic personal amount, as the amount for a spouse, the Ontario amount for an
+    // eligible dependant and the part of the Ontario tax reduction for each dependent child. Only the values of $.eligibleDependantAmount
+    // are added to federalRead, and those of $.eligibleDependantAmount to ontarioEligibleDependantRead and of
+    // $.taxReduction.dependantChildAmount to ontarioChildRead: a parent without spouse reads the first two, every household with children
+    // of Ontario the third.
+    public static DependantParameters Dependants(
+        ReferenceDocument federal,
+        ReferenceDocument ontario,
+        ICollection<ReferenceValue>? federalRead = null,
+        ICollection<ReferenceValue>? ontarioEligibleDependantRead = null,
+        ICollection<ReferenceValue>? ontarioChildRead = null)
+    {
+        Check(federal, Jurisdiction.Federal, "federal");
+        Check(ontario, Jurisdiction.Ontario, "ontario");
+        if (ontario.Year != federal.Year)
+            throw new ArgumentException($"{ontario.File} is not of the year of {federal.File}: read {ReferenceCatalog.PathOf(federal.Year, Jurisdiction.Ontario, Subject)}.", nameof(ontario));
+
+        var thresholds = new ReferenceReader(federal);
+        var reductionStartsAbove = thresholds.Money(BasicPersonalAmountReductionStartsAbove);
+        var reductionEndsAt = thresholds.Money(BasicPersonalAmountReductionEndsAt);
+
+        var reader = new ReferenceReader(federal, federalRead);
+        var maximum = reader.Money(EligibleDependantAmountMaximum);
+        var minimum = reader.Money(EligibleDependantAmountMinimum);
+
+        var ontarioReader = new ReferenceReader(ontario, ontarioEligibleDependantRead);
+        var ontarioBaseAmount = ontarioReader.Money(EligibleDependantAmountBaseAmount);
+        var ontarioMaximum = ontarioReader.Money(EligibleDependantAmountMaximum);
+
+        var childReader = new ReferenceReader(ontario, ontarioChildRead);
+        var amountPerChild = childReader.Money(TaxReductionDependantChildAmount);
+
+        var federalEligibleDependant = reader.Build(EligibleDependantAmount, () => new FederalEligibleDependantAmount(
+            new Domain.Taxation.BasicPersonalAmount(maximum!, minimum!, reductionStartsAbove!, reductionEndsAt!)));
+        var ontarioEligibleDependant = ontarioReader.Build(EligibleDependantAmount, () => new OntarioEligibleDependantAmount(ontarioBaseAmount!, ontarioMaximum!));
+        var ontarioDependantChild = childReader.Build(TaxReduction, () => new OntarioDependantChildReduction(amountPerChild!));
+        if (thresholds.Errors.Count > 0 || ontarioReader.Errors.Count > 0 || childReader.Errors.Count > 0)
+            throw new ReferenceDataException([.. thresholds.Errors, .. reader.Errors, .. ontarioReader.Errors, .. childReader.Errors]);
+
+        var parameters = reader.Build("$", () => new DependantParameters(federal.Year, federalEligibleDependant!, ontarioEligibleDependant!, ontarioDependantChild!));
         return reader.Result(parameters);
     }
 

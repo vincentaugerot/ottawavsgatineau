@@ -1,0 +1,199 @@
+TP-1026 (2026-02)
+1 de 3
+Ce formulaire s’adresse à vous si vous êtes un particulier et que vous désirez calculer le montant de vos acomptes provisionnels. Avant de le remplir,
+voyez la partie « Renseignements généraux » à la page 3. Notez que les lignes auxquelles nous faisons référence dans ce formulaire sont celles de la
+déclaration de revenus et du guide qui l’accompagne.
+1 Impôt à payer
+Impôt à payer pour 2025 ou impôt estimatif à payer pour 2026 (ligne 432). Ne tenez pas compte du montant inclus ou déduit
+dans le calcul du revenu pour les revenus de retraite transférés entre conjoints (ligne 123 ou 245). Si vous avez payé pour 2025 ou
+prévoyez devoir payer pour 2026 un impôt spécial sur le revenu accumulé provenant d’un régime enregistré d’épargne-études
+ou un impôt spécial relatif à un excédent d’un régime d’intéressement, communiquez avec nous. 1
+Impôt à payer pour 2025 ou impôt estimatif à payer pour 2026 sur le revenu fractionné, calculé au taux marginal d’imposition
+de 25,75 %. Consultez le guide à la ligne 443. + 2
+Impôt à payer pour 2025 ou impôt estimatif à payer pour 2026 sur le revenu provenant d’une rente d’étalement pour artiste + 3
+Additionnez les montants des lignes 1 à 3. = 4
+Total de l’impôt du Québec retenu à la source (ligne 451) et de la partie transférable de l’impôt retenu
+pour une autre province (ligne 454) pour 2025, ou total estimatif de ces montants pour 2026 5
+Montant estimatif pour 2026 du crédit d’impôt pour frais de garde d’enfants.
+Consultez le guide à la ligne 455. Si vous demandez les versements anticipés de ce crédit, inscrivez 0. + 6
+Montant estimatif pour 2026 du crédit d’impôt pour maintien à domicile des aînés (ligne 458),
+sauf la partie qui fait l’objet de versements anticipés + 7
+Montant estimatif pour 2026 des crédits d’impôt suivants (consultez le guide à la ligne 462) :
+•• crédit d’impôt remboursable pour frais médicaux + 9
+•• crédit d’impôt pour personne aidante, sauf la partie qui fait l’objet de versements anticipés + 10
+•• crédit d’impôt pour frais d’adoption + 11
+•• crédit d’impôt pour remboursement de prestations + 12
+•• crédit d’impôt pour traitement de l’infertilité, sauf la partie qui fait l’objet de versements anticipés + 13
+•• crédit d’impôt pour athlète de haut niveau + 14
+•• crédit d’impôt pour frais engagés par un aîné pour maintenir son autonomie + 17
+•• crédit d’impôt pour activités des enfants + 18
+•• crédit d’impôt pour mise aux normes d’installations d’assainissement des eaux usées résidentielles + 18.2
+Montant estimatif pour 2026 du crédit d’impôt pour soutien aux aînés.
+Consultez le guide à la ligne 463. + 18.9
+Additionnez les montants des lignes 5 à 18.9. = 19
+Montant de la ligne 4 moins celui de la ligne 19. Si le résultat est négatif, inscrivez 0. = 20
+Montant estimatif pour 2026 des crédits d’impôt relatifs à la prime au travail (ligne 456),
+sauf la partie qui fait l’objet de versements anticipés 21
+Montant estimatif pour 2026 des crédits d’impôt suivants (consultez le guide à la ligne 462) :
+•• crédit d’impôt pour stage en milieu de travail + 23
+•• crédit d’impôt relatif à l’impôt payé par une fiducie pour l’environnement + 24
+•• crédit d’impôt relatif à la déclaration des pourboires + 25
+•• crédit d’impôt pour recherche scientifique et développement expérimental + 26
+•• crédit d’impôt relatif au revenu provenant d’une rente d’étalement pour artiste + 27
+•• crédit d’impôt pour intérêts sur un prêt consenti par un vendeur-prêteur et garanti
+par La Financière agricole du Québec + 28
+Additionnez les montants des lignes 21 à 28. = 34
+Montant de la ligne 20 moins celui de la ligne 34. Si le résultat est négatif, inscrivez 0. Impôt à payer = 35
+Calcul des acomptes provisionnels des particuliers – 2026
+À conserver dans vos dossiers.
+revenuquebec.ca
+
+TP-1026 (2026-02)
+2 de 32 Cotisations à payer
+Cotisation estimative au Régime québécois d’assurance parentale (RQAP), pour 2025 ou 2026. Si vous avez choisi la méthode
+de calcul basée sur 2026, faites une estimation de vos revenus d’emploi ou de vos revenus nets d’entreprise et remplissez
+les lignes 36 à 44 en utilisant les données de 2026 qui y paraissent.
+Revenus nets d’entreprise (ligne 27 de l’annexe L de votre déclaration). Si le montant est négatif, inscrivez 0. 36
+Rétribution cotisable d’un responsable d’une ressource de type familial ou d’une ressource intermédiaire (ligne 40 de l’annexe L) + 36.1
+Additionnez les montants des lignes 36 et 36.1. = 36.2
+Revenu maximal assurable 37 103 000 00
+Total des montants des cases I de vos relevés 1 ou, si aucun montant n’y figure, total des montants
+des cases A de vos relevés 1 38
+Revenu d’emploi pour un travail hors du Québec + 39
+Additionnez les montants des lignes 38 et 39. = 40
+Montant de la ligne 37 moins celui de la ligne 40. Si le résultat est négatif, inscrivez 0. = 41
+Inscrivez le moins élevé des montants des lignes 36.2 et 41. 42
+× 43 0,764 %
+Montant de la ligne 42 multiplié par le taux de la ligne 43 (maximum : 786,92 $) = 44
+Cotisation au Régime de rentes du Québec (RRQ) pour un travail autonome, pour 2025 ou 2026. Si vous avez choisi la méthode
+de calcul basée sur 2026, remplissez la partie C de l’annexe U de la déclaration de revenus, mais utilisez les données de 2026 :
+ligne sous la ligne 36 : 6,3 %; ligne sous la ligne 47.2 : 12,6 %; ligne 68 : 74 600 $; ligne sous la ligne 70 : 6,3 %; et ligne 71 : 4 479,30 $.
+De plus, le maximum des gains admissibles et le maximum supplémentaire des gains admissibles mentionnés à la partie C des
+renseignements de l’annexe U que vous devez utiliser pour 2026 sont respectivement de 74 600 $ et de 85 000 $. + 45
+Cotisation au Fonds des services de santé (FSS), pour 2025 ou 2026. Consultez le guide à la ligne 4461. Ne tenez pas compte
+du montant inclus ou déduit dans le calcul du revenu pour les revenus de retraite transférés entre conjoints (ligne 123 ou 245). + 46
+Cotisation estimative au régime d’assurance médicaments du Québec, pour 2025 ou 2026. Consultez le guide à la ligne 447.
+Si vous avez choisi la méthode de calcul basée sur 2026, la cotisation maximale que vous devez verser en 2026 est de 766 $. + 47
+Additionnez les montants des lignes 44 à 47. Cotisations à payer = 50
+3 Versements à effectuer
+3.1 Versements à effectuer si votre principale source de revenu n’est ni l’agriculture ni la pêche
+Si vous n’avez inscrit aucun montant aux lignes 21 à 28, remplissez uniquement les lignes 51 et 52 pour calculer vos versements.
+Si vous avez inscrit un ou plusieurs montants aux lignes 21 à 28, remplissez uniquement les lignes 53 à 59 pour calculer vos versements. Les montants
+inscrits aux lignes 21 à 28 servent d’abord à réduire les premiers acomptes provisionnels.
+Total des montants inscrits aux lignes 35 et 50 51
+Montant de la ligne 51 divisé par 4. Le résultat obtenu correspond à chacun des versements à effectuer
+au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026. Versements à effectuer 52
+Mars 2026 Juin 2026 Septembre 2026 Décembre 2026
+Montant de la ligne 20 divisé par 4 53 A B C D
+Montant de la ligne 34 54
+Total des montants inscrits à la ligne 53 dans
+les colonnes précédentes – 55
+(montant A) (A + B) (A + B + C)
+Montant de la ligne 54 moins celui de la ligne 55, colonne
+par colonne. Si le résultat est négatif, inscrivez 0. = 56
+Montant de la ligne 53 moins celui de la ligne 56, colonne
+par colonne. Si le résultat est négatif, inscrivez 0. 57
+Montant de la ligne 50 divisé par 4 + 58
+Additionnez les montants des lignes 57 et 58. Le résultat
+obtenu dans chaque colonne correspond au versement
+à effectuer au plus tard le 15e jour du mois.
+Versements à effectuer = 59
+3.2 Versement à effectuer si votre principale source de revenu est l’agriculture ou la pêche
+Total des montants inscrits aux lignes 35 et 50 60
+Montant de la ligne 60 multiplié par 2/3. Le résultat obtenu correspond au versement à effectuer
+au plus tard le 31 décembre 2026. Versement à effectuer 61
+1. Si vous avez choisi la méthode de calcul basée sur 2026, vous pouvez déduire, dans le calcul de votre revenu total utilisé pour établir votre cotisation au FSS, votre revenu net d’entreprise tiré
+des secteurs de l’agriculture, de la foresterie ou de la pêche associés aux codes 111, 112, 113, 1141, 321111 et 32211 du Système de classification des industries de l’Amérique du Nord (SCIAN).
+
+TP-1026 (2026-02)
+3 de 3
+Renseignements généraux
+Les acomptes provisionnels sont des versements partiels que vous devez
+faire périodiquement et qui correspondent à une partie de votre impôt de
+l’année courante et de vos cotisations au Régime québécois d’assurance
+parentale (RQAP), au Régime de rentes du Québec (RRQ), au Fonds des
+services de santé (FSS) et au régime d’assurance médicaments du Québec.
+Nous faisons normalement connaître par écrit aux personnes visées
+le montant de ces versements en leur transmettant le formulaire
+Acomptes
+provisionnels d’un particulier (TPZ-1026.A). Si vous ne recevez pas ce
+formulaire, vous avez la responsabilité de déterminer vous-même si vous
+devez effectuer des versements. Pour ce faire, vous pouvez soit effectuer
+le calcul à l’aide de ce formulaire, soit communiquer avec nous.
+Vous pouvez décider de réduire, sous votre propre responsabilité, le montant
+de vos versements si nous avons utilisé, pour calculer vos acomptes
+provisionnels, un montant plus élevé que celui de votre impôt à payer pour 2025
+(une fois recalculé avec le montant estimatif de vos crédits d’impôt
+remboursables pour 2026) ou que celui de votre impôt estimatif à payer
+pour 2026.
+IMPORTANT
+Si vous calculez vous-même le montant de vos acomptes provisionnels
+et que vos versements s’avèrent insuffisants, vous pourriez devoir payer
+des intérêts.
+Méthodes de calcul
+Pour calculer vous-même vos versements, remplissez ce formulaire en
+utilisant l’une des méthodes suivantes.
+Méthode de calcul basée sur l’année 2025
+Cette méthode vous permet de calculer vos versements pour 2026 selon
+les données de 2025. Pour les crédits d’impôt remboursables, vous devez
+utiliser les données estimatives pour 2026.
+Méthode de calcul basée sur l’année 2026
+Cette méthode vous permet de calculer vos versements en vous basant
+sur une estimation, pour 2026, de vos revenus, de vos déductions, de vos
+crédits d’impôt non remboursables, de votre impôt, de vos retenues à la
+source ainsi que de vos crédits d’impôt remboursables. Pour ce faire,
+utilisez un exemplaire de la déclaration de revenus de 2025.
+Modalités
+Votre principale source de revenu n’est ni l’agriculture ni la pêche
+Vous devez verser des acomptes provisionnels si l’impôt net que vous
+estimez devoir payer pour 2026 dépasse 1 800 $ et que l’une des conditions
+suivantes s’applique à vous :
+•• votre impôt net à payer pour 2025 dépassait 1 800 $;
+•• votre impôt net à payer pour 2024 dépassait 1 800 $.
+Votre principale source de revenu est l’agriculture ou la pêche
+Vous devez verser des acomptes provisionnels si l’impôt net que vous
+estimez devoir payer pour 2026 dépasse 1 800 $ et que les deux conditions
+suivantes s’appliquent à vous :
+•• votre impôt net à payer pour 2025 dépassait 1 800 $;
+•• votre impôt net à payer pour 2024 dépassait 1 800 $.
+L’impôt net à payer correspond à l’impôt à payer pour l’année moins le total
+de l’impôt retenu à la source et des crédits d’impôt remboursables pour
+la même année. Cependant, dans le calcul de l’impôt net à payer, ne tenez
+pas compte des montants suivants :
+•• le montant inclus ou déduit dans le calcul du revenu pour les revenus
+de retraite transférés entre conjoints;
+•• le transfert de l’impôt retenu à la source sur les revenus de retraite
+transférés entre conjoints;
+•• le remboursement de TVQ à un salarié ou à un membre d’une société
+de personnes;
+•• le remboursement de taxes foncières accordé aux producteurs forestiers;
+•• la subvention pour aînés relative à une hausse de taxes municipales.
+Échéances
+Votre principale source de revenu n’est ni l’agriculture ni la pêche
+Vous devez payer les acomptes provisionnels en quatre versements.
+La date limite de paiement est le 15e jour des mois de mars, de juin,
+de septembre et de décembre de l’année visée. En février et en août,
+nous vous informerons du montant de vos versements au moyen du
+formulaire TPZ-1026.A. Nous calculerons pour vous vos deux premiers
+versements pour 2026 en tenant compte de votre déclaration de revenus
+de 2024, et vos deux derniers versements pour 2026 en tenant compte de
+votre déclaration de revenus de 2025.
+Votre principale source de revenu est l’agriculture ou la pêche
+Vous devez payer les acomptes provisionnels en un seul versement.
+La date limite de paiement est le 31 décembre 2026. En novembre, nous
+vous informerons du montant du versement à effectuer au moyen du
+formulaire TPZ-1026.A. Nous déterminerons le montant de ce versement
+en tenant compte de votre déclaration de revenus de 2025.
+Intérêts sur acompte
+Vous devrez payer des intérêts capitalisés quotidiennement sur tout
+versement ou toute partie de versement que vous n’avez pas effectué à
+la date prévue. De plus, des intérêts supplémentaires de 10 % par année,
+capitalisés quotidiennement, seront ajoutés sur tout versement que vous
+n’avez pas effectué à la date prévue, ou sur toute partie de versement que
+vous n’avez pas effectuée à la date prévue si la somme que vous avez
+versée correspond à moins de 75 % du versement que vous deviez faire.
+IMPORTANT
+Si vous versez vos acomptes provisionnels dans les délais prévus et qu’ils
+sont conformes à l’estimation que nous avons faite, vous n’aurez pas
+d’intérêts à payer, même si le total de vos versements est moins élevé
+que votre impôt à payer pour l’année.

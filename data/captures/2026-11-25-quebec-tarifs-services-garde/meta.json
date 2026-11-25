@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-quebec-tarifs-services-garde",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/tarifs",
+  "finalUrl": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/tarifs",
+  "capturedAt": "2026-11-25T13:14:52.100Z",
+  "httpStatus": 200,
+  "title": "Tarifs des services de garde | Gouvernement du Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "a83189d6db283734ffd1fc61e80dd331f4ddf198295456ecdc8429ae76179e5f",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

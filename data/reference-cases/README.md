@@ -14,6 +14,39 @@ docs/reference-cases/
 
 Les cas ne sont pas embarqués dans l'API (`data/README.md`) : ils servent aux tests. `<cas>` est l'identifiant du cas, `<côté>-<foyer>-<revenu>` en minuscules, chiffres et tirets : `ottawa-single-30000` pour une personne seule à Ottawa dont le revenu d'emploi brut est de 30 000 $. Il est unique dans son année.
 
+Les foyers de 2026 :
+
+- `single` : une personne seule dont l'employeur est du même côté qu'elle (`ottawa-single-<revenu>`, `gatineau-single-<revenu>`, tâches 1.10 et 1.11) ;
+- `commuter` : une personne seule dont l'employeur est de l'autre côté de la rivière (tâche 2.3), le navetteur de Gatineau qui travaille à Ottawa (`gatineau-commuter-<revenu>`, `workplace` `ottawa`) et le cas inverse, le résident d'Ottawa qui travaille à Gatineau (`ottawa-commuter-<revenu>`, `workplace` `gatineau`). Payé en dix paies, dans la même situation depuis plusieurs années, il a en plus les retenues de l'employeur (`withholding.*`), le solde de chaque déclaration (`settlement.*`) et les acomptes provisionnels (`instalments.*`).
+
+Chacun aux revenus 30 000, 55 000, 85 000, 125 000 et 250 000 $. Puis les couples sans enfant (tâche 2.7), deux adultes mariés ou conjoints de fait qui vivent ensemble toute l'année, dont l'identifiant porte les deux revenus, celui de l'adulte 1 puis celui de l'adulte 2, `<côté>-<foyer>-<revenu1>-<revenu2>` :
+
+- `couple` : chaque adulte qui a un revenu d'emploi a un employeur du côté où le couple habite (`ottawa-couple-<revenu1>-<revenu2>`, `gatineau-couple-<revenu1>-<revenu2>`), aux revenus 55 000 et 55 000 $ (deux revenus égaux), 85 000 et 0 $ (un seul revenu) et 125 000 et 12 000 $ (un second revenu assez bas pour que le montant pour époux ou conjoint de fait ne se réduise qu'en partie et que des crédits non remboursables du Québec restent à transférer) ;
+- `commuter-couple` : l'adulte 1 travaille à Ottawa et l'adulte 2 à Gatineau, des deux côtés (`ottawa-commuter-couple-85000-55000`, `gatineau-commuter-couple-85000-55000`). Côté Gatineau, l'adulte 1 est le navetteur (les lignes de `gatineau-commuter-85000`) ; côté Ottawa, l'adulte 2 est le cas inverse (celles de `ottawa-commuter-55000`).
+
+Puis les familles (tâche 2.13), des deux côtés, chaque adulte qui travaille ayant un employeur du côté où la famille habite, dont l'identifiant porte le ou les revenus, `<côté>-<foyer>-<revenu1>[-<revenu2>]` :
+
+- `single-parent` : un parent seul et son enfant de 3 ans, gardé cinq jours par semaine dans une place subventionnée, au revenu de 55 000 $ (`ottawa-single-parent-55000`, `gatineau-single-parent-55000`) ;
+- `family-subsidized` : un couple et ses enfants de 1 et 3 ans, gardés cinq jours par semaine dans des places subventionnées, aux revenus 85 000 et 55 000 $ (`ottawa-family-subsidized-85000-55000`, `gatineau-family-subsidized-85000-55000`) ;
+- `family-unsubsidized` : le même couple, ses enfants gardés dans des places non subventionnées (`ottawa-family-unsubsidized-85000-55000`, `gatineau-family-unsubsidized-85000-55000`) : à Gatineau, au tarif journalier d'une garderie privée non subventionnée de Gatineau (64 $ pour la pouponnière, 54 $ ensuite, `garderie-ami-calin-tarifs`) ; à Ottawa, une place en garderie agréée est au tarif plafonné de 22 $ par jour (décision du mainteneur du 2026-11-25, tâche 2.9), et le cas suit la même place que la garde subventionnée ;
+- `family-school-age` : un couple à un seul revenu et ses enfants de 10 et 14 ans, sans garde, aux revenus 125 000 et 0 $ (`ottawa-family-school-age-125000-0`, `gatineau-family-school-age-125000-0`).
+
+Les cas de Gatineau des familles n'ont pas encore de lignes de l'Allocation famille : ses montants de janvier à juin 2027 (`$.familyAllowance.periods[1]` de `data/2026/quebec/benefits.json`) ne sont pas publiés le 2026-11-25. Décision du mainteneur du 2026-11-25 (tâche 2.13) : ces cas gagneront leurs lignes quand Finances Québec publiera les paramètres de 2027, et repasseront alors à `captured`.
+
+L'adulte 1 est celui dont le revenu d'emploi est le plus élevé ; c'est lui qui demande le montant pour époux ou conjoint de fait (« Seul l'un des époux ou conjoints de fait peut demander le montant indiqué à la ligne 30300 pour l'autre », annexe 5 de la T1).
+
+### Paires comparées
+
+Une comparaison met en face deux cas de la même année et du même revenu, un de chaque côté, selon le lieu de travail du foyer :
+
+| Lieu de travail | Ottawa | Gatineau |
+|---|---|---|
+| `ottawa` | `ottawa-single-<revenu>` | `gatineau-commuter-<revenu>` |
+| `gatineau` | `ottawa-commuter-<revenu>` | `gatineau-single-<revenu>` |
+| aucun | `ottawa-single-<revenu>` | `gatineau-single-<revenu>` |
+
+Sans lieu de travail, la comparaison suppose un employeur du côté où le foyer habite, les deux cas `single`. Un couple se compare à lui-même de l'autre côté : `ottawa-couple-<revenu1>-<revenu2>` et `gatineau-couple-<revenu1>-<revenu2>` sans lieu de travail (chaque adulte a un employeur de son côté), `ottawa-commuter-couple-85000-55000` et `gatineau-commuter-couple-85000-55000` quand l'adulte 1 travaille à Ottawa et l'adulte 2 à Gatineau. Une famille se compare de même à elle-même de l'autre côté (`ottawa-family-subsidized-85000-55000` et `gatineau-family-subsidized-85000-55000`), sans lieu de travail. L'effet du lieu de travail se lit à l'intérieur d'un côté : `gatineau-commuter-<revenu>` contre `gatineau-single-<revenu>`, `ottawa-commuter-<revenu>` contre `ottawa-single-<revenu>`.
+
 ## Fichier de cas : `data/reference-cases/<année>/<cas>.json`
 
 Un objet qui a exactement ces champs. Un champ inconnu ou absent est refusé, sauf ceux que le tableau dit facultatifs.
@@ -35,12 +68,23 @@ Un objet qui a exactement ces champs. Un champ inconnu ou absent est refusé, sa
 | Champ | Contenu |
 |---|---|
 | `description` | le foyer en une phrase, celle de la feuille de calcul |
-| `adults` | la liste des adultes, un ou deux : `age` (`under-65` pour moins de 65 ans), `employmentIncome` (revenu d'emploi annuel brut, en dollars) et `workplace` (`ottawa`, `gatineau` ou `remote`) |
-| `children` | la liste des enfants, chacun avec son `age` (0 à 17) ; vide pour un foyer sans enfant |
-| `livesAlone` | `true` si l'adulte vit seul (le montant pour personne vivant seule du Québec en dépend) |
+| `adults` | la liste des adultes, un ou deux, l'adulte 1 puis l'adulte 2 : `age` (`under-65` pour moins de 65 ans), `employmentIncome` (revenu d'emploi annuel brut, en dollars) et `workplace`, la ville de l'employeur où l'adulte se présente au travail : `ottawa` ou `gatineau` (sa province d'emploi, celle des retenues). Un adulte sans revenu d'emploi (`employmentIncome` à 0) n'a pas de lieu de travail : `workplace` est absent, et seulement alors |
+| `children` | la liste des enfants, chacun avec son `age` au 31 décembre de l'année du cas (0 à 17) et, facultatif, sa garde `childcare` (ci-dessous), absente pour un enfant qui n'est pas gardé ; vide pour un foyer sans enfant |
+| `livesAlone` | `true` si l'adulte vit seul (le montant pour personne vivant seule du Québec en dépend) : un parent seul qui n'habite qu'avec ses enfants mineurs y a droit (annexe B de la TP-1, ligne 20), et son cas a `true` ; toujours `false` pour un couple |
 | `housing` | `tenant` (locataire) |
+| `annualRent` | le loyer annuel du foyer, en dollars, au cent près, le même l'année de base des prestations (tâche 2.12) : une hypothèse écrite du foyer, comme son revenu, et non un loyer du marché ; le crédit de l'Ontario pour les coûts d'énergie et les impôts fonciers le lit (`benefits.ontario-energy-property.occupancy-cost`), le côté Gatineau ne le lit pas. 18 000,00 $ (1 500 $ par mois) dans les cas de 2026 |
 
-Les champs du foyer s'ajoutent avec les postes qui en ont besoin (garde, logement, autos), dans ce fichier d'abord.
+La garde d'un enfant, `childcare` (tâche 2.13), un objet qui a exactement ces champs :
+
+| Champ | Contenu |
+|---|---|
+| `daysPerWeek` | les jours de garde par semaine, de 1 à 5, toute l'année : 261 jours de semaine en 2026 pour cinq jours (`spec.md`, section 3) |
+| `subsidized` | `true` pour une place subventionnée : au Québec, une place à contribution réduite (CPE, garderie subventionnée ou milieu familial reconnu) ; en Ontario, une place d'un service agréé du système pancanadien, au tarif plafonné |
+| `dailyRate` | le tarif journalier d'une place non subventionnée, en dollars, au cent près, positif ; présent si et seulement si `subsidized` est `false` (le tarif d'une place subventionnée est celui de son programme, une valeur citée de `data/`) |
+
+Seul un enfant de 0 à 5 ans est gardé, l'âge d'une place en service de garde avant l'école ; un foyer dont un enfant est gardé a la ligne `childcare.total`, et un foyer dont aucun enfant ne l'est n'a aucune ligne `childcare.*`.
+
+Les champs du foyer s'ajoutent avec les postes qui en ont besoin (logement, autos), dans ce fichier d'abord.
 
 ### Formulaires : `forms`
 
@@ -54,11 +98,29 @@ Chaque ligne :
 |---|---|
 | `id` | son identifiant, un de ceux du tableau ci-dessous, une seule fois par cas |
 | `amount` | le montant attendu, en dollars, au cent près (deux décimales au plus) |
-| `form` | facultatif : l'`id` du formulaire qu'elle suit ; absent pour une somme propre au simulateur (`total.contributions`) |
+| `form` | facultatif : l'`id` du formulaire qu'elle suit ; absent pour une somme propre au simulateur (`total.contributions`) ou un calcul qu'aucun formulaire du contribuable n'écrit, comme l'Allocation canadienne pour l'épicerie et les besoins essentiels que l'ARC calcule elle-même (`benefits.groceries.benefit`) : la feuille dit alors d'où vient le calcul |
 | `formLine` | la ligne de ce formulaire, en texte (`30800`, `partie 3, ligne 11`) ; présent si et seulement si `form` l'est |
 | `data` | les valeurs de `data/` que la ligne utilise, chacune `{ "file": "data/2026/federal/payroll.json", "path": "$.cpp.baseRate" }` (le fichier et le chemin JSON de la valeur citée, comme les écrit `GET /sources`) ; une liste vide pour une ligne qui ne fait que reprendre ou additionner des lignes précédentes |
 
-Chaque cas a la ligne `total.taxes-and-contributions`.
+Chaque cas a la ligne `total.taxes-and-contributions` et, depuis la tâche 2.12, la ligne `benefits.total`.
+
+#### Lignes des prestations : `benefits.*`
+
+Les lignes `benefits.*` donnent les allocations et les crédits remboursables que le foyer reçoit pour la période de versement qui commence en juillet de l'année du cas (de juillet 2026 à juin 2027 pour 2026), calculés sur le revenu de l'année de base, pris égal à celui du cas (D6). Leur signe est l'inverse de celui des autres lignes : une prestation est un montant reçu, qui s'ajoute à ce qu'il reste, au lieu d'en être retranché. Chaque ligne `benefits.*` est positive ou nulle, une réduction comprise, que la prestation retranche dans son propre calcul, et ce qu'il reste au foyer est son revenu d'emploi moins `total.taxes-and-contributions`, plus `benefits.total`. Une prestation que le cas n'a pas n'a pas de ligne, et sa feuille dit pourquoi (l'ACT du Québec de 2026 au côté Gatineau, par exemple).
+
+#### Lignes de la garde : `childcare.*`
+
+Les lignes `childcare.*` (tâche 2.13) donnent ce que la garde des enfants coûte au foyer dans l'année : les frais payés (`childcare.fees`), le crédit remboursable de la province qui les réduit (`childcare.ontario-credit.*`, `childcare.quebec-credit.*`) et le coût net, `childcare.total`, les frais moins ce crédit. Elles sont du signe des autres lignes : un montant que le foyer paie, qui se retranche de ce qu'il reste (son revenu d'emploi moins `total.taxes-and-contributions` et `childcare.total`, plus `benefits.total`). Le crédit de la province est hors des impôts (`total.income-tax` ne le compte pas), comme les prestations : il réduit la garde dont il dépend. La déduction fédérale pour frais de garde (`federal.childcare-expense-deduction`, ligne 21400) est une ligne de l'adulte qui la demande, puisqu'elle réduit son revenu net.
+
+#### Lignes d'un couple
+
+Un cas de deux adultes a les lignes de chaque adulte, chacune préfixée par son adulte, `adult-1.` ou `adult-2.`, devant un identifiant du tableau ci-dessous (`adult-1.federal.net-tax`, `adult-2.quebec.tax`), puis les lignes du couple, sans préfixe : `total.contributions`, `total.income-tax` et `total.taxes-and-contributions`, chacune la somme de la même ligne des deux adultes. Seules les lignes `total.*`, `benefits.*` et `childcare.*` sont sans préfixe dans un cas de deux adultes, et aucune ligne n'en a dans un cas d'un adulte. Chaque adulte a ses propres totaux (`adult-1.total.taxes-and-contributions`, `adult-2.total.taxes-and-contributions`). Les prestations sont celles du foyer, calculées sur le revenu des deux conjoints et versées à l'un d'eux : leurs lignes `benefits.*` sont sans préfixe, une seule fois par cas, sans ligne d'adulte (jamais `adult-1.benefits.total`). La garde aussi est celle du foyer : ses lignes `childcare.*` sont sans préfixe, une seule fois par cas.
+
+Chaque adulte suit les lignes du cas d'une personne seule de son côté et de son lieu de travail (`single` ou `commuter`), un adulte sans revenu d'emploi celles d'un salarié de son côté, toutes nulles jusqu'aux crédits, sauf ce que le couple change :
+
+- au fédéral, des deux côtés, `federal.spouse-amount` (ligne 30300, annexe 5) après le montant personnel de base et `federal.spouse-transfer` (ligne 32600, annexe 2) après le montant canadien pour emploi, chez les deux adultes ; l'adulte 2 a un montant pour conjoint nul, puisque l'adulte 1 le demande ;
+- en Ontario, `ontario.spouse-amount` (ligne 58120) après le montant personnel de base de l'Ontario et `ontario.spouse-transfer` (ligne 58640, annexe ON(S2)) après les cotisations à l'assurance-emploi ; le CIPFR suit la partie B de l'ON428-A : `ontario.lift.family-adjusted-net-income` (ligne 35) après le revenu net rajusté, et `ontario.lift.reduction` et `ontario.lift.credit` suivent les lignes 40 et 41 de la partie B au lieu des lignes 19 et 20 de la partie A ;
+- au Québec, le couple ne vit pas seul : `quebec.living-alone-amount` est nulle (annexe B, ligne 20) et `quebec.living-alone-reduction` absente ; `quebec.tax-before-transfer` (ligne 430, négative quand les crédits non remboursables dépassent l'impôt) et `quebec.spouse-transfer` (ligne 431) précèdent `quebec.tax-after-credits`, qui suit alors la ligne 432 (la ligne 430 moins la ligne 431, jamais négative). L'adulte qui transfère la partie inutilisée de ses crédits inscrit à la ligne 431 le négatif de sa ligne 430 ; l'adulte qui la reçoit l'inscrit en positif, pour la retrancher de son impôt.
 
 ### Relevés d'oracle : `oracles`
 
@@ -69,7 +131,9 @@ Un relevé au moins par cas (tâche 1.11). Un relevé est pris par un parcours s
 | `source` | le calculateur, dans `data/sources.json` |
 | `capture` | la capture que le parcours a prise sur ce cas : son `meta.json` nomme le parcours et le fichier du cas |
 | `flow` | le nom du parcours, celui de son fichier dans `tools/capture/flows/` |
+| `adult` | facultatif : pour un calculateur qui calcule un seul adulte (le CDRP), le numéro de l'adulte du cas dont le relevé saisit le revenu, 1 ou 2, celui que le parcours a reçu (`--adult`) et qu'écrit le `meta.json` de sa capture ; absent pour un relevé d'un cas d'un adulte ou d'un calculateur qui saisit tout le foyer |
 | `lines` | les comparaisons, une par montant comparé (ci-dessous) |
+| `counterCheck` | facultatif : le relevé refait par le mainteneur pour contre-vérifier le cas (ci-dessous) ; jamais écrit par un agent |
 
 Chaque comparaison :
 
@@ -85,9 +149,29 @@ Chaque comparaison :
 
 Un écart d'au plus un dollar est l'arrondi d'un oracle qui arrondit au dollar ou des paies d'un calcul de retenues ; un écart de plus d'un dollar sans explication fait échouer le test des cas. La feuille de calcul reprend chaque relevé dans un tableau d'écarts.
 
+#### Relevé refait : `counterCheck`
+
+Le mainteneur refait chaque relevé sans partir de la capture de l'agent, puis compare ses montants à ceux du cas ([`docs/sources/contre-verification.md`](../../docs/sources/contre-verification.md), « Contre-vérifier un cas de référence »). Il écrit ce relevé dans le relevé de l'agent qu'il refait, à côté de `flow` :
+
+| Champ | Contenu |
+|---|---|
+| `on` | la date du relevé refait, `aaaa-mm-jj` |
+| `capture` | facultatif : la capture du relevé refait, prise par le même parcours sur le même cas, sous un identifiant du jour qui n'est jamais celle de l'agent (`capture` du relevé) ; son `amounts.json` a chaque clé des `from` du relevé |
+| `note` | facultative avec `capture`, obligatoire sans : pour un calculateur que le parcours ne rejoue plus, rempli à la main dans un navigateur, ce qui a été saisi et lu |
+
+```json
+"counterCheck": { "on": "2026-11-25", "capture": "2026-11-25-cra-cdrp-ottawa-single-85000" }
+```
+
+```json
+"counterCheck": { "on": "2026-11-25", "note": "Le parcours échoue (page changée). Rempli à la main le 2026-11-25 : Ontario, 2026, 85 000 $ ; lu : impôt fédéral 10 227 $, impôt de l'Ontario 5 324 $, total 21 321 $." }
+```
+
+Ses montants ne s'écrivent pas dans le cas : `amount`, `expected` et `gap` restent ceux du relevé de l'agent, et la capture du relevé refait garde les siens. Un cas `counter-checked` ou `reviewed` a un `counterCheck` à chacun de ses relevés. Un cas qui gagne des lignes repasse à `captured` et garde les `counterCheck` de ses anciens relevés ; ses nouveaux relevés n'en ont pas jusqu'à la contre-vérification suivante.
+
 ### Vérification : `verification`
 
-La même grille que les citations (`data/README.md`, `docs/architecture.md`, D3) : `status` (`captured`, `counter-checked`, `reviewed`, `disputed`), `by` (`agent` ou `maintainer`), `on` (la date, `aaaa-mm-jj`) et `note` (facultative, obligatoire pour `disputed`). Un agent n'écrit jamais que `captured` par `agent` ; le mainteneur contre-vérifie les cas avec leurs relevés d'oracle avant le lancement.
+La même grille que les citations (`data/README.md`, `docs/architecture.md`, D3) : `status` (`captured`, `counter-checked`, `reviewed`, `disputed`), `by` (`agent` ou `maintainer`), `on` (la date, `aaaa-mm-jj`) et `note` (facultative, obligatoire pour `disputed`). Un agent n'écrit jamais que `captured` par `agent`, ni aucun `counterCheck` ; le mainteneur contre-vérifie les cas avec leurs relevés d'oracle avant le lancement, selon la procédure de [`docs/sources/contre-verification.md`](../../docs/sources/contre-verification.md), et un cas `counter-checked` ou `reviewed` a refait chacun de ses relevés (`counterCheck`). Un cas qui gagne des lignes, comme les lignes `benefits.*` de la tâche 2.12, repasse à `captured` par `agent`, à la date de l'ajout, avec une `note` qui nomme les lignes ajoutées ; ses lignes précédentes et leurs relevés ne changent pas, et ses anciens relevés gardent leur `counterCheck` (« Relevé refait »). Un cas `disputed` arrête toute tâche qui le lit (`sidehub-cli task blocker`) jusqu'à ce qu'une tâche le corrige, en le disant dans sa feuille, et le remette à `captured`.
 
 ## Feuille de calcul : `docs/reference-cases/<année>/<cas>.md`
 
@@ -98,7 +182,7 @@ En français. Elle donne le foyer, les formulaires et leurs captures, la règle 
 | `cpp.base` | Cotisation de base au RPC | Annexe 8, partie 3, ligne 11 | 26 500,00 $ × 0,0495 = 1 311,75 $ | `payroll $.cpp.baseRate` | 1 311,75 $ |
 ```
 
-La rangée commence par l'identifiant de la ligne entre accents graves et finit par son montant au format canadien (`1 311,75 $`), le même que dans le fichier de cas. Chaque ligne du fichier a sa rangée, et chaque rangée sa ligne dans le fichier. La feuille finit par le total « impôts et cotisations » et les relevés d'oracle.
+La rangée commence par l'identifiant de la ligne entre accents graves et finit par son montant au format canadien (`1 311,75 $`), le même que dans le fichier de cas. Chaque ligne du fichier a sa rangée, et chaque rangée sa ligne dans le fichier. La feuille donne le total « impôts et cotisations » et les relevés d'oracle, puis la partie « Allocations et crédits remboursables » : ses formulaires, ses hypothèses (le loyer de `household.annualRent`, la période de versement), le tableau des lignes `benefits.*` et leurs relevés d'oracle, chaque montant d'un oracle qu'aucune ligne ne reprend nommé avec sa raison.
 
 ## Règles d'arrondi
 
@@ -112,80 +196,151 @@ D5 demande la précision au cent sur les feuilles, au dollar face à un oracle q
 
 ## Identifiants de ligne
 
-Les identifiants sont stables : le code les reprend dans sa trace (`docs/architecture.md`, D5), les tests comparent ligne par ligne. Un identifiant nouveau s'ajoute à ce tableau avant d'entrer dans un cas ; on ne renomme jamais un identifiant qu'un cas utilise. Les deux dernières colonnes donnent la ligne suivie par les cas de 2026 de chaque côté (T1 5006-R et ON428 pour Ottawa, T1 5005-R et TP-1 pour Gatineau), « sans objet » pour une ligne que ce côté n'a pas.
+Les identifiants sont stables : le code les reprend dans sa trace (`docs/architecture.md`, D5), les tests comparent ligne par ligne. Un identifiant nouveau s'ajoute à ce tableau avant d'entrer dans un cas ; on ne renomme jamais un identifiant qu'un cas utilise. Les colonnes « Formulaire (Ottawa) » et « Formulaire (Gatineau) » donnent la ligne suivie par les cas `single` de 2026 de chaque côté (T1 5006-R et ON428 pour Ottawa, T1 5005-R et TP-1 pour Gatineau), les deux suivantes celle des cas `commuter`, « sans objet » pour une ligne que le cas n'a pas.
 
-| Identifiant | Libellé | Formulaire (Ottawa) | Formulaire (Gatineau) |
-|---|---|---|---|
-| `cpp.contributory-earnings` | Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 7 | sans objet |
-| `cpp.second-contributory-earnings` | Gains soumis aux deuxièmes cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 4 | sans objet |
-| `cpp.base` | Cotisation de base au RPC | annexe 8, partie 3, ligne 11 | sans objet |
-| `cpp.first-enhancement` | Première cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 12 | sans objet |
-| `cpp.second-enhancement` | Deuxième cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 22 | sans objet |
-| `qpp.contributory-earnings` | Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 7 |
-| `qpp.second-contributory-earnings` | Gains soumis aux deuxièmes cotisations supplémentaires au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 4 |
-| `qpp.base` | Cotisation de base au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 11 |
-| `qpp.first-enhancement` | Première cotisation supplémentaire au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 12 |
-| `qpp.second-enhancement` | Deuxième cotisation supplémentaire au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 22 |
-| `ei.insurable-earnings` | Rémunération assurable | T1, ligne 31200 (case 24 du T4) | T1, ligne 31200 (case 24 du T4) |
-| `ei.premium` | Cotisation de l'employé à l'assurance-emploi | T1, ligne 31200 (case 18 du T4) | T1, ligne 31200 (case 18 du T4), au taux du Québec |
-| `qpip.insurable-earnings` | Gains assurables du RQAP | sans objet | T1, ligne 31205 (case 56 du T4) |
-| `qpip.premium` | Cotisation de l'employé au RQAP | sans objet | T1, ligne 31205 (case 55 du T4 ; TP-1, ligne 97) |
-| `federal.employment-income` | Revenus d'emploi | T1, ligne 10100 | T1, ligne 10100 |
-| `federal.cpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RPC | T1, ligne 22215 | sans objet |
-| `federal.qpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RRQ | sans objet | annexe 8 du Québec, partie 2b, ligne 47 (puis T1, ligne 22215) |
-| `federal.net-income` | Revenu net | T1, ligne 23600 | T1, ligne 23600 |
-| `federal.taxable-income` | Revenu imposable | T1, ligne 26000 | T1, ligne 26000 |
-| `federal.tax-on-taxable-income` | Impôt fédéral sur le revenu imposable | T1, étape 5, partie A, ligne 76 (puis 40400) | T1, étape 5, partie A, ligne 77 (puis 40400) |
-| `federal.basic-personal-amount` | Montant personnel de base | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) |
-| `federal.cpp-base-amount` | Cotisations de base au RPC pour les revenus d'emploi | T1, ligne 30800 | sans objet |
-| `federal.qpp-base-amount` | Cotisations de base au RRQ pour les revenus d'emploi | sans objet | annexe 8 du Québec, partie 2b, ligne 35 (puis T1, ligne 30800) |
-| `federal.ei-premium-amount` | Cotisations à l'assurance-emploi | T1, ligne 31200 | T1, ligne 31200 |
-| `federal.qpip-premium-amount` | Cotisations au régime provincial d'assurance parentale (RPAP) | sans objet | T1, ligne 31205 |
-| `federal.canada-employment-amount` | Montant canadien pour emploi | T1, ligne 31260 | T1, ligne 31260 |
-| `federal.credit-amounts` | Total des montants des crédits non remboursables | T1, ligne 33500 | T1, ligne 33500 |
-| `federal.non-refundable-credits` | Crédits d'impôt non remboursables fédéraux | T1, ligne 33800 (puis 35000) | T1, ligne 33800 (puis 35000) |
-| `federal.basic-tax` | Impôt fédéral de base | T1, ligne 42900 | T1, ligne 42900 |
-| `federal.net-tax` | Impôt fédéral net | T1, ligne 42000 | T1, ligne 42000 |
-| `federal.quebec-abatement` | Abattement du Québec remboursable | sans objet | T1, ligne 44000 |
-| `ontario.tax-on-taxable-income` | Impôt de l'Ontario sur le revenu imposable | ON428, partie A, ligne 8 | sans objet |
-| `ontario.basic-personal-amount` | Montant personnel de base de l'Ontario | ON428, ligne 58040 | sans objet |
-| `ontario.cpp-base-amount` | Cotisations de base au RPC | ON428, ligne 58240 | sans objet |
-| `ontario.ei-premium-amount` | Cotisations à l'assurance-emploi | ON428, ligne 58300 | sans objet |
-| `ontario.credit-amounts` | Total des montants des crédits non remboursables de l'Ontario | ON428, ligne 58800 | sans objet |
-| `ontario.non-refundable-credits` | Crédits d'impôt non remboursables de l'Ontario | ON428, ligne 58840 (puis 61500) | sans objet |
-| `ontario.basic-tax` | Impôt de l'Ontario après les crédits non remboursables | ON428, partie C, ligne 53 | sans objet |
-| `ontario.surtax` | Surtaxe de l'Ontario | ON428, partie C, lignes 66 à 68 | sans objet |
-| `ontario.tax-before-reduction` | Impôt de l'Ontario avant la réduction | ON428, partie C, ligne 73 | sans objet |
-| `ontario.tax-reduction` | Réduction de l'impôt de l'Ontario | ON428, partie C, ligne 80 | sans objet |
-| `ontario.tax-after-reduction` | Impôt de l'Ontario après la réduction | ON428, partie C, ligne 84 | sans objet |
-| `ontario.lift.maximum` | Crédit maximal admissible du CIPFR | ON428-A, ligne 5 | sans objet |
-| `ontario.lift.adjusted-net-income` | Revenu net rajusté du CIPFR | ON428-A, ligne 13 | sans objet |
-| `ontario.lift.reduction` | Réduction du CIPFR selon le revenu | ON428-A, partie A, ligne 19 | sans objet |
-| `ontario.lift.credit` | Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR) | ON428-A, partie A, ligne 20 (puis ON428, ligne 62140) | sans objet |
-| `ontario.tax-after-lift` | Impôt de l'Ontario après le CIPFR | ON428, partie C, ligne 88 | sans objet |
-| `ontario.health-premium` | Contribution-santé de l'Ontario | ON428, partie C, ligne 89 | sans objet |
-| `ontario.tax` | Impôt de l'Ontario | ON428, partie C, ligne 90 (puis T1, ligne 42800) | sans objet |
-| `quebec.employment-income` | Revenus d'emploi du Québec | sans objet | TP-1, ligne 101 (case A du relevé 1) |
-| `quebec.worker-deduction` | Déduction pour travailleur | sans objet | grille de calcul 201, ligne 9 (puis TP-1, ligne 201) |
-| `quebec.qpp-deduction` | Déduction pour cotisation au RRQ | sans objet | annexe U, partie B, ligne 23 (puis TP-1, ligne 248) |
-| `quebec.net-income` | Revenu net du Québec | sans objet | TP-1, ligne 275 |
-| `quebec.taxable-income` | Revenu imposable du Québec | sans objet | TP-1, ligne 299 |
-| `quebec.tax-on-taxable-income` | Impôt du Québec sur le revenu imposable | sans objet | grille de calcul 401, ligne 8 (puis TP-1, ligne 401) |
-| `quebec.basic-personal-amount` | Montant personnel de base du Québec | sans objet | TP-1, ligne 350 |
-| `quebec.living-alone-reduction` | Réduction du montant pour personne vivant seule selon le revenu familial | sans objet | annexe B, partie B, ligne 31 |
-| `quebec.living-alone-amount` | Montant pour personne vivant seule | sans objet | annexe B, partie B, ligne 32 (puis TP-1, ligne 361) |
-| `quebec.credit-amounts` | Total des montants des crédits non remboursables du Québec | sans objet | TP-1, ligne 377 |
-| `quebec.non-refundable-credits` | Crédits d'impôt non remboursables du Québec | sans objet | TP-1, ligne 377.1 (puis 399) |
-| `quebec.tax-after-credits` | Impôt du Québec après les crédits non remboursables | sans objet | TP-1, ligne 413 (puis 430 et 432) |
-| `quebec.health-services-fund` | Cotisation au Fonds des services de santé | sans objet | TP-1, ligne 446 |
-| `quebec.drug-insurance-premium` | Cotisation au régime d'assurance médicaments du Québec | sans objet | TP-1, ligne 447 |
-| `quebec.tax` | Impôt et cotisations du Québec | sans objet | TP-1, ligne 450 |
-| `total.contributions` | Cotisations retenues sur le salaire | aucun : somme propre au simulateur | aucun : somme propre au simulateur (RRQ, AE et RQAP) |
-| `total.income-tax` | Impôts sur le revenu | T1, ligne 43500 | aucun : T1, ligne 43500 moins ligne 44000, plus TP-1, ligne 450 |
-| `total.taxes-and-contributions` | Impôts et cotisations | aucun : somme propre au simulateur | aucun : somme propre au simulateur |
+Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et de Gatineau (`single`), du navetteur de Gatineau (`gatineau-commuter`) et du cas inverse (`ottawa-commuter`). Les cas `commuter` suivent le RC381 au lieu de l'annexe 8, l'annexe 10 (navetteur) ou le T2204 (cas inverse) pour l'AE et le RQAP, et la TP-1 avec son annexe R et le LE-35 (navetteur) : `docs/research/navetteur.md`. Les identifiants marqués « (couples) » n'entrent que dans un cas de deux adultes, préfixés par leur adulte (voir « Lignes d'un couple ») : chaque colonne y donne la ligne que suit un adulte d'un couple de ce côté (`couple`), ou l'adulte navetteur et l'adulte du cas inverse d'un `commuter-couple`. Dans un couple, `ontario.lift.reduction` et `ontario.lift.credit` suivent les lignes 40 et 41 de la partie B de l'ON428-A, `quebec.tax-after-credits` la ligne 432 de la TP-1, et `quebec.living-alone-amount` la ligne 20 de l'annexe B, nulle. Les lignes `benefits.*` suivent le côté de résidence, quel que soit le lieu de travail : celles d'Ottawa (l'annexe 6 hors du Québec, 5000-S6, et la feuille du CIOCEIF des personnes seules sans enfants) pour les cas d'Ottawa et le cas inverse, celles de Gatineau (les annexes D et P de la TP-1) pour les cas de Gatineau et le navetteur ; un couple les a une fois, sans préfixe, avec la colonne 2 et la ligne 14 de l'annexe 6, la feuille du CIOCEIF des couples, la ligne 40 de l'annexe D et les lignes 29 et 49 de l'annexe P. Leurs totaux : `total.contributions` y est la somme des cotisations de l'année, une fois réglés les paiements en trop d'AE ; `total.income-tax`, l'impôt fédéral net (moins l'abattement du Québec pour le navetteur) plus l'impôt de la province de résidence, le RQAP de la ligne 439 de la TP-1 compté dans les cotisations.
+
+| Identifiant | Libellé | Formulaire (Ottawa) | Formulaire (Gatineau) | Formulaire (navetteur de Gatineau) | Formulaire (cas inverse, résident d'Ottawa) |
+|---|---|---|---|---|---|
+| `cpp.contributory-earnings` | Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 7 | sans objet | RC381, partie 3, ligne 18 | sans objet |
+| `cpp.second-contributory-earnings` | Gains soumis aux deuxièmes cotisations supplémentaires au RPC | annexe 8, partie 3, ligne 4 | sans objet | RC381, partie 3, ligne 15 | sans objet |
+| `cpp.base` | Cotisation de base au RPC | annexe 8, partie 3, ligne 11 | sans objet | RC381, partie 3, ligne 22 | sans objet |
+| `cpp.first-enhancement` | Première cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 12 | sans objet | RC381, partie 3, ligne 23 | sans objet |
+| `cpp.second-enhancement` | Deuxième cotisation supplémentaire au RPC | annexe 8, partie 3, ligne 22 | sans objet | RC381, partie 3, ligne 26 | sans objet |
+| `qpp.contributory-earnings` | Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 7 | sans objet | RC381, partie 3, ligne 38 |
+| `qpp.second-contributory-earnings` | Gains soumis aux deuxièmes cotisations supplémentaires au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 4 | sans objet | RC381, partie 3, ligne 35 |
+| `qpp.base` | Cotisation de base au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 11 | sans objet | RC381, partie 3, ligne 42 |
+| `qpp.first-enhancement` | Première cotisation supplémentaire au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 12 | sans objet | RC381, partie 3, ligne 43 |
+| `qpp.second-enhancement` | Deuxième cotisation supplémentaire au RRQ | sans objet | annexe 8 du Québec, partie 2, ligne 22 | sans objet | RC381, partie 3, ligne 46 |
+| `ei.insurable-earnings` | Rémunération assurable | T1, ligne 31200 (case 24 du T4) | T1, ligne 31200 (case 24 du T4) | Annexe 10, partie C, ligne 18 (case 24 du T4) | T2204, ligne 1 (case 24 du T4) |
+| `ei.premium` | Cotisation de l'employé à l'assurance-emploi | T1, ligne 31200 (case 18 du T4) | T1, ligne 31200 (case 18 du T4), au taux du Québec | Annexe 10, partie C, ligne 21 (case 18 du T4) | T2204, ligne 4 (case 18 du T4) |
+| `qpip.insurable-earnings` | Gains assurables du RQAP | sans objet | T1, ligne 31205 (case 56 du T4) | sans objet | T2204, ligne 4 (case 56 du T4) |
+| `qpip.premium` | Cotisation de l'employé au RQAP | sans objet | T1, ligne 31205 (case 55 du T4 ; TP-1, ligne 97) | sans objet | T2204, ligne 4 (case 55 du T4) |
+| `ei.overpayment` | Paiement en trop d'assurance-emploi | sans objet | sans objet | Annexe 10, partie C, ligne 23 (puis T1, 45000) | T2204, ligne 15 (puis T1, 45000) |
+| `ei.net-overpayment` | Paiement net en trop d'assurance-emploi | sans objet | sans objet | T1, ligne 45100 (lignes 157 à 159) | sans objet |
+| `federal.employment-income` | Revenus d'emploi | T1, ligne 10100 | T1, ligne 10100 | T1, ligne 10100 | T1, ligne 10100 |
+| `federal.cpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RPC | T1, ligne 22215 | sans objet | RC381, partie 3b, ligne 93 (puis T1, 22215) | sans objet |
+| `federal.childcare-expense-deduction` | Déduction pour frais de garde d'enfants (familles), demandée par l'adulte au revenu net le plus bas | T778, partie B, lignes 4 à 9 (puis T1, ligne 21400) | T778, partie B, lignes 4 à 9 (puis T1, ligne 21400) | sans objet | sans objet |
+| `federal.qpp-enhanced-deduction` | Déduction pour les cotisations bonifiées au RRQ | sans objet | annexe 8 du Québec, partie 2b, ligne 47 (puis T1, ligne 22215) | sans objet | RC381, partie 3b, ligne 93 (puis T1, 22215) |
+| `federal.net-income` | Revenu net | T1, ligne 23600 | T1, ligne 23600 | T1, ligne 23600 | T1, ligne 23600 |
+| `federal.taxable-income` | Revenu imposable | T1, ligne 26000 | T1, ligne 26000 | T1, ligne 26000 | T1, ligne 26000 |
+| `federal.tax-on-taxable-income` | Impôt fédéral sur le revenu imposable | T1, étape 5, partie A, ligne 76 (puis 40400) | T1, étape 5, partie A, ligne 77 (puis 40400) | T1, étape 5, partie A, ligne 77 (puis 40400) | T1, étape 5, partie A, ligne 76 (puis 40400) |
+| `federal.basic-personal-amount` | Montant personnel de base | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) | T1, ligne 30000 | T1, ligne 30000 |
+| `federal.spouse-amount` | Montant pour époux ou conjoint de fait (couples) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) |
+| `federal.eligible-dependant-amount` | Montant pour une personne à charge admissible (familles : le parent seul, pour son premier enfant) | Annexe 5, ligne 30400, lignes 1 à 5 (puis T1, ligne 30400) | Annexe 5, ligne 30400, lignes 1 à 5 (puis T1, ligne 30400) | sans objet | sans objet |
+| `federal.cpp-base-amount` | Cotisations de base au RPC pour les revenus d'emploi | T1, ligne 30800 | sans objet | RC381, partie 3b, ligne 81 (puis T1, 30800) | sans objet |
+| `federal.qpp-base-amount` | Cotisations de base au RRQ pour les revenus d'emploi | sans objet | annexe 8 du Québec, partie 2b, ligne 35 (puis T1, ligne 30800) | sans objet | RC381, partie 3b, ligne 81 (puis T1, 30800) |
+| `federal.ei-premium-amount` | Cotisations à l'assurance-emploi | T1, ligne 31200 | T1, ligne 31200 | Annexe 10, partie C, ligne 24 (puis T1, 31200) | T2204, ligne 16 (puis T1, 31200) |
+| `federal.qpip-premium-amount` | Cotisations au régime provincial d'assurance parentale (RPAP) | sans objet | T1, ligne 31205 | sans objet | sans objet |
+| `federal.qpip-outside-quebec-amount` | Cotisations au RPAP à payer sur le revenu d'emploi | sans objet | sans objet | Annexe 10, partie B, ligne 17 (puis T1, 31210) | sans objet |
+| `federal.canada-employment-amount` | Montant canadien pour emploi | T1, ligne 31260 | T1, ligne 31260 | T1, ligne 31260 | T1, ligne 31260 |
+| `federal.spouse-transfer` | Montants transférés de l'époux ou conjoint de fait (couples) | Annexe 2, lignes 1 à 13 (puis T1, ligne 32600) | Annexe 2, lignes 1 à 13 (puis T1, ligne 32600) | Annexe 2, lignes 1 à 13 (puis T1, ligne 32600) | Annexe 2, lignes 1 à 13 (puis T1, ligne 32600) |
+| `federal.credit-amounts` | Total des montants des crédits non remboursables | T1, ligne 33500 | T1, ligne 33500 | T1, ligne 33500 | T1, ligne 33500 |
+| `federal.non-refundable-credits` | Crédits d'impôt non remboursables fédéraux | T1, ligne 33800 (puis 35000) | T1, ligne 33800 (puis 35000) | T1, ligne 33800 (puis 35000) | T1, ligne 33800 (puis 35000) |
+| `federal.basic-tax` | Impôt fédéral de base | T1, ligne 42900 | T1, ligne 42900 | T1, ligne 42900 | T1, ligne 42900 |
+| `federal.net-tax` | Impôt fédéral net | T1, ligne 42000 | T1, ligne 42000 | T1, ligne 42000 | T1, ligne 42000 |
+| `federal.quebec-abatement` | Abattement du Québec remboursable | sans objet | T1, ligne 44000 | T1, ligne 44000 | sans objet |
+| `ontario.tax-on-taxable-income` | Impôt de l'Ontario sur le revenu imposable | ON428, partie A, ligne 8 | sans objet | sans objet | ON428, partie A, ligne 8 (puis 51) |
+| `ontario.basic-personal-amount` | Montant personnel de base de l'Ontario | ON428, ligne 58040 | sans objet | sans objet | ON428, ligne 58040 (ligne 9) |
+| `ontario.spouse-amount` | Montant pour époux ou conjoint de fait de l'Ontario (couples) | ON428, ligne 58120 (lignes 11 à 13) | sans objet | sans objet | ON428, ligne 58120 (lignes 11 à 13) |
+| `ontario.eligible-dependant-amount` | Montant pour personne à charge admissible de l'Ontario (familles : le parent seul) | ON428, ligne 58160 (lignes 14 à 16) | sans objet | sans objet | sans objet |
+| `ontario.cpp-base-amount` | Cotisations de base au RPC | ON428, ligne 58240 | sans objet | sans objet | sans objet |
+| `ontario.qpp-base-amount` | Cotisations de base au RRQ | sans objet | sans objet | sans objet | ON428, ligne 58240 (ligne 19) |
+| `ontario.ei-premium-amount` | Cotisations à l'assurance-emploi | ON428, ligne 58300 | sans objet | sans objet | ON428, ligne 58300 (ligne 21) |
+| `ontario.spouse-transfer` | Montants transférés de l'époux ou conjoint de fait de l'Ontario (couples) | Annexe ON(S2), lignes 1 à 11 (puis ON428, ligne 58640, ligne 34) | sans objet | sans objet | Annexe ON(S2), lignes 1 à 11 (puis ON428, ligne 58640, ligne 34) |
+| `ontario.credit-amounts` | Total des montants des crédits non remboursables de l'Ontario | ON428, ligne 58800 | sans objet | sans objet | ON428, ligne 58800 (ligne 44) |
+| `ontario.non-refundable-credits` | Crédits d'impôt non remboursables de l'Ontario | ON428, ligne 58840 (puis 61500) | sans objet | sans objet | ON428, ligne 58840 (ligne 46), puis 61500 (ligne 50) |
+| `ontario.basic-tax` | Impôt de l'Ontario après les crédits non remboursables | ON428, partie C, ligne 53 | sans objet | sans objet | ON428, partie C, ligne 53 (puis 61, 62 et 65) |
+| `ontario.surtax` | Surtaxe de l'Ontario | ON428, partie C, lignes 66 à 68 | sans objet | sans objet | ON428, partie C, lignes 66 à 68 |
+| `ontario.tax-before-reduction` | Impôt de l'Ontario avant la réduction | ON428, partie C, ligne 73 | sans objet | sans objet | ON428, partie C, ligne 69 (puis 71 et 73) |
+| `ontario.tax-reduction` | Réduction de l'impôt de l'Ontario | ON428, partie C, ligne 80 | sans objet | sans objet | ON428, partie C, lignes 74 à 80 |
+| `ontario.tax-after-reduction` | Impôt de l'Ontario après la réduction | ON428, partie C, ligne 84 | sans objet | sans objet | ON428, partie C, ligne 81 (puis 83 et 84) |
+| `ontario.lift.maximum` | Crédit maximal admissible du CIPFR | ON428-A, ligne 5 | sans objet | sans objet | ON428-A, ligne 5 (puis 14) |
+| `ontario.lift.adjusted-net-income` | Revenu net rajusté du CIPFR | ON428-A, ligne 13 | sans objet | sans objet | ON428-A, ligne 13 (puis 15) |
+| `ontario.lift.family-adjusted-net-income` | Revenu net familial rajusté du CIPFR (couples) | ON428-A, partie B, ligne 35 | sans objet | sans objet | ON428-A, partie B, ligne 35 |
+| `ontario.lift.reduction` | Réduction du CIPFR selon le revenu | ON428-A, partie A, ligne 19 | sans objet | sans objet | ON428-A, partie A, ligne 19 |
+| `ontario.lift.credit` | Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR) | ON428-A, partie A, ligne 20 (puis ON428, ligne 62140) | sans objet | sans objet | ON428-A, partie A, ligne 20 (puis ON428, 62140, ligne 85) |
+| `ontario.tax-after-lift` | Impôt de l'Ontario après le CIPFR | ON428, partie C, ligne 88 | sans objet | sans objet | ON428, partie C, ligne 86 (puis 88) |
+| `ontario.health-premium` | Contribution-santé de l'Ontario | ON428, partie C, ligne 89 | sans objet | sans objet | ON428, partie C, ligne 89 et sa grille |
+| `ontario.tax` | Impôt de l'Ontario | ON428, partie C, ligne 90 (puis T1, ligne 42800) | sans objet | sans objet | ON428, partie C, ligne 90 (puis T1, 42800) |
+| `quebec.employment-income` | Revenus d'emploi du Québec | sans objet | TP-1, ligne 101 (case A du relevé 1) | TP-1, ligne 101 | sans objet |
+| `quebec.worker-deduction` | Déduction pour travailleur | sans objet | grille de calcul 201, ligne 9 (puis TP-1, ligne 201) | Grilles, grille 201, lignes 1 à 9 (puis TP-1, 201) | sans objet |
+| `quebec.qpp-deduction` | Déduction pour cotisation au RRQ | sans objet | annexe U, partie B, ligne 23 (puis TP-1, ligne 248) | sans objet | sans objet |
+| `quebec.cpp-deduction` | Déduction pour les cotisations supplémentaires au RPC | sans objet | sans objet | LE-35, partie 1.4, ligne 79 (puis TP-1, 248) | sans objet |
+| `quebec.net-income` | Revenu net du Québec | sans objet | TP-1, ligne 275 | TP-1, ligne 275 | sans objet |
+| `quebec.taxable-income` | Revenu imposable du Québec | sans objet | TP-1, ligne 299 | TP-1, ligne 299 | sans objet |
+| `quebec.tax-on-taxable-income` | Impôt du Québec sur le revenu imposable | sans objet | grille de calcul 401, ligne 8 (puis TP-1, ligne 401) | Grilles, grille 401, ligne 8 (puis TP-1, 401) | sans objet |
+| `quebec.basic-personal-amount` | Montant personnel de base du Québec | sans objet | TP-1, ligne 350 | TP-1, ligne 350 | sans objet |
+| `quebec.living-alone-reduction` | Réduction du montant pour personne vivant seule selon le revenu familial | sans objet | annexe B, partie B, ligne 31 | Annexe B, partie B, ligne 31 | sans objet |
+| `quebec.living-alone-amount` | Montant pour personne vivant seule | sans objet | annexe B, partie B, ligne 32 (puis TP-1, ligne 361) | Annexe B, partie B, ligne 32 (puis 34 et TP-1, 361) | sans objet |
+| `quebec.credit-amounts` | Total des montants des crédits non remboursables du Québec | sans objet | TP-1, ligne 377 | TP-1, ligne 377 | sans objet |
+| `quebec.non-refundable-credits` | Crédits d'impôt non remboursables du Québec | sans objet | TP-1, ligne 377.1 (puis 399) | TP-1, ligne 377.1 (puis 399) | sans objet |
+| `quebec.tax-before-transfer` | Impôt du Québec avant le transfert entre conjoints, négatif quand les crédits non remboursables le dépassent (couples) | sans objet | TP-1, ligne 430 (lignes 413 et 425) | TP-1, ligne 430 (lignes 413 et 425) | sans objet |
+| `quebec.spouse-transfer` | Crédits transférés d'un conjoint à l'autre : le négatif de la ligne 430 chez l'adulte qui transfère, le montant reçu chez l'autre (couples) | sans objet | TP-1, ligne 431 | TP-1, ligne 431 | sans objet |
+| `quebec.tax-after-credits` | Impôt du Québec après les crédits non remboursables | sans objet | TP-1, ligne 413 (puis 430 et 432) | TP-1, ligne 413 (puis 430 et 432) | sans objet |
+| `qpip.outside-quebec-premium` | Cotisation au RQAP pour un emploi hors du Québec | sans objet | sans objet | Annexe R, partie B, ligne 44 (puis TP-1, 439) | sans objet |
+| `quebec.health-services-fund` | Cotisation au Fonds des services de santé | sans objet | TP-1, ligne 446 | TP-1, ligne 446 | sans objet |
+| `quebec.drug-insurance-premium` | Cotisation au régime d'assurance médicaments du Québec | sans objet | TP-1, ligne 447 | TP-1, ligne 447 | sans objet |
+| `quebec.tax` | Impôt et cotisations du Québec | sans objet | TP-1, ligne 450 | TP-1, ligne 450 | sans objet |
+| `total.contributions` | Cotisations retenues sur le salaire | aucun : somme propre au simulateur | aucun : somme propre au simulateur (RRQ, AE et RQAP) | aucun : somme propre au simulateur (RPC, AE retenue moins la ligne 45100, RQAP de la ligne 439 de la TP-1) | aucun : somme propre au simulateur (RRQ, AE et RQAP retenus, moins la ligne 45000) |
+| `total.income-tax` | Impôts sur le revenu | T1, ligne 43500 | aucun : T1, ligne 43500 moins ligne 44000, plus TP-1, ligne 450 | aucun : T1, ligne 42000 moins ligne 44000, plus TP-1, ligne 450 moins ligne 439 | T1, ligne 43500 |
+| `total.taxes-and-contributions` | Impôts et cotisations | aucun : somme propre au simulateur | aucun : somme propre au simulateur | aucun : somme propre au simulateur | aucun : somme propre au simulateur |
+| `childcare.fees` | Frais de garde d'enfants payés dans l'année (familles) | T778, partie A, ligne 67950 (puis partie B, ligne 5) | T778, partie A, ligne 67950 (puis partie B, ligne 5) | sans objet | sans objet |
+| `childcare.ontario-credit.family-income` | Revenu familial rajusté du crédit de l'Ontario pour l'accès aux services de garde d'enfants (CARE) | ON479-A, lignes 1 à 5 | sans objet | sans objet | sans objet |
+| `childcare.ontario-credit.credit` | Crédit d'impôt de l'Ontario pour l'accès aux services de garde d'enfants et l'allègement des dépenses (CARE) | ON479-A, lignes 6 à 8 (puis ON479, ligne 63050) | sans objet | sans objet | sans objet |
+| `childcare.quebec-credit.eligible-expenses` | Frais de garde admissibles au crédit d'impôt du Québec | sans objet | Annexe C, ligne 85 (lignes 39 à 50) | sans objet | sans objet |
+| `childcare.quebec-credit.family-income` | Revenu familial du crédit d'impôt pour frais de garde d'enfants du Québec | sans objet | Annexe C, ligne 80 (lignes 76 et 78) | sans objet | sans objet |
+| `childcare.quebec-credit.credit` | Crédit d'impôt remboursable pour frais de garde d'enfants du Québec | sans objet | Annexe C, lignes 92 à 98 (puis TP-1, ligne 455) | sans objet | sans objet |
+| `childcare.total` | Coût net de la garde : les frais moins le crédit remboursable de la province | aucun : somme propre au simulateur | aucun : somme propre au simulateur | sans objet | sans objet |
+| `benefits.adjusted-family-net-income` | Revenu familial net rajusté des prestations de l'ARC | aucun : T1, ligne 23600 | aucun : T1, ligne 23600 | aucun : T1, ligne 23600 | aucun : T1, ligne 23600 |
+| `benefits.canada-child.base-amount` | Montant maximal de l'Allocation canadienne pour enfants (ACE), selon l'âge des enfants (familles) | aucun : calcul de l'ARC | aucun : calcul de l'ARC | sans objet | sans objet |
+| `benefits.canada-child.reduction` | Réduction de l'ACE selon le revenu familial net rajusté et le nombre d'enfants | aucun : calcul de l'ARC | aucun : calcul de l'ARC | sans objet | sans objet |
+| `benefits.canada-child.benefit` | Allocation canadienne pour enfants | aucun : calcul de l'ARC | aucun : calcul de l'ARC | sans objet | sans objet |
+| `benefits.groceries.base-amount` | Montants de base de l'Allocation canadienne pour l'épicerie et les besoins essentiels (ACEBE) | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC |
+| `benefits.groceries.child-amount` | Montants pour enfants de l'ACEBE (familles ; le premier enfant d'un parent seul au montant d'un conjoint) | aucun : calcul de l'ARC | aucun : calcul de l'ARC | sans objet | sans objet |
+| `benefits.groceries.single-supplement` | Supplément pour personne seule de l'ACEBE | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC |
+| `benefits.groceries.reduction` | Réduction de l'ACEBE selon le revenu familial net rajusté | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC |
+| `benefits.groceries.benefit` | Allocation canadienne pour l'épicerie et les besoins essentiels | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC | aucun : calcul de l'ARC |
+| `benefits.workers.working-income` | Revenu de travail familial de l'ACT | Annexe 6, étape 1, partie A, ligne 6 | sans objet | sans objet | Annexe 6, étape 1, partie A, ligne 6 |
+| `benefits.workers.adjusted-net-income` | Revenu familial net rajusté de l'ACT | Annexe 6, étape 1, partie B, ligne 15 | sans objet | sans objet | Annexe 6, étape 1, partie B, ligne 15 |
+| `benefits.workers.phase-in` | ACT de base avant la réduction | Annexe 6, étape 2, ligne 22 | sans objet | sans objet | Annexe 6, étape 2, ligne 22 |
+| `benefits.workers.reduction` | Réduction de l'ACT selon le revenu familial net rajusté | Annexe 6, étape 2, ligne 27 | sans objet | sans objet | Annexe 6, étape 2, ligne 27 |
+| `benefits.workers.benefit` | Allocation canadienne pour les travailleurs de base | Annexe 6, étape 2, ligne 28 (puis T1, ligne 45300) | sans objet | sans objet | Annexe 6, étape 2, ligne 28 (puis T1, ligne 45300) |
+| `benefits.ontario-child.base-amount` | Montant maximal de la Prestation ontarienne pour enfants (POE) (familles) | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | sans objet |
+| `benefits.ontario-child.reduction` | Réduction de la POE selon le revenu familial net rajusté | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | sans objet |
+| `benefits.ontario-child.benefit` | Prestation ontarienne pour enfants | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | sans objet |
+| `benefits.ontario-sales-tax.base-amount` | Crédit de taxe de vente de l'Ontario avant la réduction | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | aucun : calcul de l'ARC pour l'Ontario |
+| `benefits.ontario-sales-tax.reduction` | Réduction du crédit de taxe de vente de l'Ontario | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | aucun : calcul de l'ARC pour l'Ontario |
+| `benefits.ontario-sales-tax.credit` | Crédit de taxe de vente de l'Ontario | aucun : calcul de l'ARC pour l'Ontario | sans objet | sans objet | aucun : calcul de l'ARC pour l'Ontario |
+| `benefits.ontario-energy-property.occupancy-cost` | Coût d'habitation du crédit de l'Ontario pour les coûts d'énergie et les impôts fonciers (CIOCEIF) | Feuille du CIOCEIF, étape 1 | sans objet | sans objet | Feuille du CIOCEIF, étape 1 |
+| `benefits.ontario-energy-property.energy-component` | Composante coûts d'énergie du CIOCEIF | Feuille du CIOCEIF, étape 2 | sans objet | sans objet | Feuille du CIOCEIF, étape 2 |
+| `benefits.ontario-energy-property.property-tax-component` | Composante impôts fonciers du CIOCEIF | Feuille du CIOCEIF, étape 3 | sans objet | sans objet | Feuille du CIOCEIF, étape 3 |
+| `benefits.ontario-energy-property.reduction` | Réduction du CIOCEIF selon le revenu | Feuille du CIOCEIF, étape 4, lignes B et C | sans objet | sans objet | Feuille du CIOCEIF, étape 4, lignes B et C |
+| `benefits.ontario-energy-property.credit` | Crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers | Feuille du CIOCEIF, étape 4, ligne D | sans objet | sans objet | Feuille du CIOCEIF, étape 4, ligne D |
+| `benefits.quebec-family-income` | Revenu familial du Québec | sans objet | Annexe P, partie C, ligne 54 | Annexe P, partie C, ligne 54 | sans objet |
+| `benefits.solidarity.qst-component` | Composante relative à la TVQ du crédit d'impôt pour solidarité | sans objet | Annexe D, partie A, ligne 12 | Annexe D, partie A, ligne 12 | sans objet |
+| `benefits.solidarity.housing-component` | Composante relative au logement du crédit d'impôt pour solidarité | sans objet | Annexe D, partie A, lignes 32 et 33 | Annexe D, partie A, lignes 32 et 33 | sans objet |
+| `benefits.solidarity.reduction` | Réduction du crédit d'impôt pour solidarité selon le revenu familial | sans objet | aucun : calcul de Revenu Québec | aucun : calcul de Revenu Québec | sans objet |
+| `benefits.solidarity.credit` | Crédit d'impôt pour solidarité | sans objet | aucun : calcul de Revenu Québec | aucun : calcul de Revenu Québec | sans objet |
+| `benefits.work-premium.work-income` | Revenu de travail de la prime au travail | sans objet | Annexe P, partie A, ligne 29 (puis partie E, ligne 64) | Annexe P, partie A, ligne 29 (puis partie E, ligne 64) | sans objet |
+| `benefits.work-premium.before-reduction` | Prime au travail avant la réduction | sans objet | Annexe P, partie E, ligne 76 | Annexe P, partie E, ligne 76 | sans objet |
+| `benefits.work-premium.reduction` | Réduction de la prime au travail selon le revenu familial | sans objet | Annexe P, partie E, ligne 83 | Annexe P, partie E, ligne 83 | sans objet |
+| `benefits.work-premium.credit` | Crédit d'impôt relatif à la prime au travail | sans objet | Annexe P, partie E, ligne 84 (puis TP-1, ligne 456) | Annexe P, partie E, ligne 84 (puis TP-1, ligne 456) | sans objet |
+| `benefits.school-supplies` | Supplément pour l'achat de fournitures scolaires (familles, enfants de 4 à 16 ans) | sans objet | aucun : calcul de Retraite Québec | sans objet | sans objet |
+| `benefits.total` | Allocations et crédits remboursables reçus | aucun : somme propre au simulateur | aucun : somme propre au simulateur | aucun : somme propre au simulateur | aucun : somme propre au simulateur |
+| `withholding.federal-tax` | Impôt fédéral retenu sur la paie | sans objet | sans objet | T4127, étape 6, T = [(T1 + T2) / P] + L, formule générale de T1, 10 paies | T4127, étape 6, T = (T1 / P) + L des employés du Québec, 10 paies |
+| `withholding.ontario-tax` | Impôt de l'Ontario retenu sur la paie | sans objet | sans objet | T4127, étape 6, T = [(T1 + T2) / P] + L, facteur T2 de l'Ontario, 10 paies | sans objet |
+| `withholding.quebec-tax` | Impôt du Québec retenu sur la paie | sans objet | sans objet | sans objet | TP-1015.F, partie 2.1.1, étapes 1 à 3, A = (Y ÷ P) + L, 10 paies |
+| `settlement.federal.tax-withheld` | Impôt total retenu | sans objet | sans objet | T1, ligne 43700 (case 22 du T4) | T1, ligne 43700 (case 22 du T4 et case E du relevé 1) |
+| `settlement.federal.quebec-transfer` | Transfert d'impôt pour les résidents du Québec | sans objet | sans objet | T1, ligne 43800 | sans objet |
+| `instalments.federal.quarterly` | Acompte provisionnel fédéral de chaque trimestre | sans objet | sans objet | Page de l'ARC sur les acomptes, « Impôt net à payer en 2026 » | Page de l'ARC sur les acomptes, « Impôt net à payer en 2026 » |
+| `settlement.federal.balance` | Solde dû (positif) ou remboursement (négatif) de la déclaration fédérale | sans objet | sans objet | T1, ligne 172 (puis 48400 ou 48500) | T1, ligne 167 (puis 48400 ou 48500) |
+| `settlement.quebec.transfer` | Partie transférable de l'impôt retenu pour une autre province | sans objet | sans objet | TP-1, ligne 454 | sans objet |
+| `instalments.quebec.quarterly` | Acompte provisionnel du Québec de chaque trimestre | sans objet | sans objet | TP-1026, partie 3.1, ligne 52 | sans objet |
+| `settlement.quebec.balance` | Solde à payer (positif) ou remboursement (négatif) de la déclaration du Québec | sans objet | sans objet | TP-1, ligne 470 (puis 474 ou 475) | sans objet |
 
 ## Vérification par les tests
 
-`ReferenceCasesTests` (`tests/OttawaVsGatineau.Tests/Features/Sources/`) vérifie la forme de chaque cas, sans aucun calcul : le chemin du fichier, l'identifiant et l'année, les champs et leurs valeurs permises, les identifiants de ligne de ce tableau, des montants au cent, la feuille de calcul présente et ses rangées qui reprennent chaque ligne et son montant, chaque formulaire dont la source est au registre et la capture dans `data/captures/`, chaque valeur de `data/` qui existe, et la vérification sur la grille des citations. Il rassemble tous les écarts, chacun avec son fichier et son champ, et le check échoue tant qu'il en reste un.
+`ReferenceCasesTests` (`tests/OttawaVsGatineau.Tests/Features/Sources/`) vérifie la forme de chaque cas, sans aucun calcul : le chemin du fichier, l'identifiant et l'année, les champs et leurs valeurs permises, les identifiants de ligne de ce tableau, des montants au cent, la feuille de calcul présente et ses rangées qui reprennent chaque ligne et son montant, chaque formulaire dont la source est au registre et la capture dans `data/captures/`, chaque valeur de `data/` qui existe, la vérification sur la grille des citations, et chaque relevé refait (`counterCheck`) : sa capture, prise par le même parcours sur le même cas et autre que celle de l'agent, ou sa note, et un relevé refait à chaque relevé d'un cas contre-vérifié. Il rassemble tous les écarts, chacun avec son fichier et son champ, et le check échoue tant qu'il en reste un.
 
 Les tests du calcul (`tests/OttawaVsGatineau.Tests/Features/Taxation/`) lisent les lignes des cas et les comparent au cent, jamais aux oracles. `OttawaOntarioIncomeTaxCasesTests` compare en plus chaque relevé d'oracle des cas d'Ottawa au calcul, à un dollar près ; un écart expliqué (`explanation`) s'y compare au montant que l'oracle calcule selon son explication (sans le CIPFR pour le CDRP, le CIPFR utilisé pour TaxTips.ca), et un écart de plus d'un dollar qu'il ne sait pas expliquer le fait échouer.

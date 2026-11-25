@@ -1,4 +1,5 @@
 using OttawaVsGatineau.Domain;
+using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Taxation;
 
@@ -16,6 +17,27 @@ public sealed class HouseholdTests
         household.ShouldBe(new Household(2026, new Money(85000m)));
         household.ShouldNotBe(new Household(2027, new Money(85000m)));
         household.ShouldNotBe(new Household(2026, new Money(85000.01m)));
+        household.Adults.ShouldBe([new Adult(new Money(85000m))]);
+        household.IsCouple.ShouldBeFalse();
+    }
+
+    [Theory]
+    [InlineData(Workplace.Ottawa)]
+    [InlineData(Workplace.Gatineau)]
+    public void Holds_the_workplace_of_its_adult_and_equals_only_a_household_with_the_same(Workplace workplace)
+    {
+        var household = new Household(2026, new Money(85000m), workplace);
+
+        household.Adults.ShouldHaveSingleItem().Workplace.ShouldBe(workplace);
+        household.ShouldBe(new Household(2026, new Money(85000m), workplace));
+        household.ShouldNotBe(new Household(2026, new Money(85000m)));
+    }
+
+    [Fact]
+    public void Refuses_a_workplace_that_is_neither_ottawa_nor_gatineau()
+    {
+        Should.Throw<DomainException>(() => new Household(2026, new Money(85000m), (Workplace)3))
+            .Message.ShouldContain("neither Ottawa nor Gatineau");
     }
 
     [Theory]
@@ -48,5 +70,85 @@ public sealed class HouseholdTests
     public void Refuses_a_year_outside_the_years_of_the_reference_data(int year)
     {
         Should.Throw<DomainException>(() => new Household(year, new Money(85000m)));
+    }
+
+    [Fact]
+    public void A_couple_holds_its_two_adults_in_order_and_the_income_of_both()
+    {
+        var first = new Adult(new Money(85000m), Workplace.Ottawa);
+        var second = new Adult(new Money(55000m), Workplace.Gatineau);
+
+        var household = new Household(2026, [first, second]);
+
+        household.Adults.ShouldBe([first, second]);
+        household.IsCouple.ShouldBeTrue();
+        household.EmploymentIncome.ShouldBe(new Money(140000m));
+        household.ShouldBe(new Household(2026, [first, second]));
+        household.ShouldNotBe(new Household(2026, [second, first]));
+        household.GetHashCode().ShouldBe(new Household(2026, [first, second]).GetHashCode());
+    }
+
+    [Fact]
+    public void Refuses_no_adult_more_than_two_or_a_missing_one()
+    {
+        var adult = new Adult(new Money(85000m));
+
+        Should.Throw<DomainException>(() => new Household(2026, [])).Message.ShouldContain("one or two adults, not 0");
+        Should.Throw<DomainException>(() => new Household(2026, [adult, adult, adult])).Message.ShouldContain("one or two adults, not 3");
+        Should.Throw<DomainException>(() => new Household(2026, [adult, null!])).Message.ShouldContain("missing");
+        Should.Throw<DomainException>(() => new Household(2026, (IEnumerable<Adult>)null!)).Message.ShouldContain("needs its adults");
+    }
+
+    [Fact]
+    public void Holds_its_children_in_order_and_their_childcare()
+    {
+        var adult = new Adult(new Money(55000m));
+        Child[] children = [new(3, new ChildcareNeed(5, true, null)), new(8, null), new(1, new ChildcareNeed(3, false, new Money(54m)))];
+
+        var household = new Household(2026, [adult], children);
+
+        household.Children.ShouldBe(children);
+        household.HasChildren.ShouldBeTrue();
+        household.Childcare.ShouldBe([children[0].Childcare!, children[2].Childcare!]);
+        household.ChildrenUnder(7).ShouldBe(2);
+        household.ChildrenUnder(19).ShouldBe(3);
+        household.ShouldBe(new Household(2026, [adult], children));
+        household.ShouldNotBe(new Household(2026, [adult], [children[1], children[0], children[2]]));
+        household.ShouldNotBe(new Household(2026, [adult]));
+        household.GetHashCode().ShouldBe(new Household(2026, [adult], children).GetHashCode());
+        new Household(2026, [adult]).HasChildren.ShouldBeFalse();
+        new Household(2026, [adult]).Childcare.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Refuses_more_than_ten_children_or_a_missing_one()
+    {
+        var adult = new Adult(new Money(55000m));
+
+        Should.Throw<DomainException>(() => new Household(2026, [adult], Enumerable.Repeat(new Child(3, null), 11))).Message.ShouldContain("at most 10 children");
+        Should.Throw<DomainException>(() => new Household(2026, [adult], [null!])).Message.ShouldContain("missing");
+        Should.Throw<DomainException>(() => new Household(2026, [adult], null!)).Message.ShouldContain("even none");
+    }
+
+    [Fact]
+    public void Holds_its_annual_rent_when_it_is_known_and_equals_only_a_household_with_the_same()
+    {
+        var adult = new Adult(new Money(30000m));
+
+        var household = new Household(2026, [adult], [], new Money(18000m));
+
+        household.AnnualRent.ShouldBe(new Money(18000m));
+        new Household(2026, [adult]).AnnualRent.ShouldBeNull();
+        household.ShouldBe(new Household(2026, [adult], [], new Money(18000m)));
+        household.GetHashCode().ShouldBe(new Household(2026, [adult], [], new Money(18000m)).GetHashCode());
+        household.ShouldNotBe(new Household(2026, [adult]));
+        household.ShouldNotBe(new Household(2026, [adult], [], new Money(18000.01m)));
+        new Household(2026, [adult], [], Money.Zero).AnnualRent.ShouldBe(Money.Zero);
+    }
+
+    [Fact]
+    public void Refuses_a_negative_annual_rent()
+    {
+        Should.Throw<DomainException>(() => new Household(2026, [new Adult(new Money(30000m))], [], new Money(-0.01m))).Message.ShouldContain("rent");
     }
 }

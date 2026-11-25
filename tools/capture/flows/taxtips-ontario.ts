@@ -1,6 +1,6 @@
 import type { Page } from 'playwright';
 import { CaptureError } from '../src/errors.ts';
-import { parseEnglishAmount, singleAdult, type Flow, type FlowAmount } from '../src/flow.ts';
+import { householdAdults, parseEnglishAmount, wholeHousehold, type Flow, type FlowAmount, type FlowInputs, type ReferenceCase } from '../src/flow.ts';
 
 /**
  * The Canadian income tax calculator of TaxTips.ca, 2025 and 2026, in English: a spreadsheet published as a page, which computes in the
@@ -11,6 +11,15 @@ import { parseEnglishAmount, singleAdult, type Flow, type FlowAmount } from '../
  * eligible to the Canada workers benefit (a refundable benefit, outside the cases), and enters the employment income of the case, all of
  * it pensionable and insurable (the default of the calculator). It reads each line by the label of its row and its column: 6 for the
  * federal amount, 8 for the provincial one, 10 for the total of a line of income.
+ * For a couple (task 2.7), it answers « N » to « Are you single? », gives the spouse the same birth year and no Canada workers benefit,
+ * and enters adult 1 as the taxpayer and adult 2 as the spouse. The calculator computes each of them, the spouse in its own columns: 10
+ * for a federal amount, 12 for a provincial one or the total of a line of income. The flow reads the lines of the taxpayer, then the
+ * spouse amount and the amounts transferred from the spouse, then the same lines of the spouse, under keys that start with `spouse-`.
+ * For a family (task 2.13), it answers « Y » to the dependants, and on the tab « Dependants » gives the number of children by the age
+ * groups of the calculator (6 or less, 7 to 16, 17, at December 31); a parent alone claims its first child as an eligible dependant
+ * (equivalent to spouse), of its age and without net income. It enters the childcare deduction of line 21400 of the case (the line
+ * `federal.childcare-expense-deduction` of the adult who claims it), which the calculator does not check against its limits, and reads it
+ * with the refundable Ontario childcare access credit (CARE) it computes, and the eligible dependant amounts of a parent alone.
  */
 export const AGE = 40;
 
@@ -18,8 +27,16 @@ const FEDERAL = 6;
 const PROVINCIAL = 8;
 const TOTAL = 10;
 
-/** The lines read on the page: the label of their row, matched on the text of its cells, and the column of the amount. */
-export const LINES: readonly { readonly key: string; readonly label: string; readonly row: RegExp; readonly column: number }[] = [
+/** A line read on the page: the label of its row, matched on the text of its cells, and the column of the amount of the taxpayer. */
+export interface TaxTipsLine {
+  readonly key: string;
+  readonly label: string;
+  readonly row: RegExp;
+  readonly column: number;
+}
+
+/** The lines read on the page for a single person, and for each adult of a couple. */
+export const LINES: readonly TaxTipsLine[] = [
   { key: 'cpp-enhanced-deduction', label: 'Deduction for enhanced CPP contributions on employment income, 22215', row: /Deduction for enhanced CPP contributions on employment income/, column: TOTAL },
   { key: 'federal-tax-before-credits', label: 'Federal tax before non-refundable tax credits (A), Line 40400', row: /tax before non-refundable tax credits \(A\) Line 40400/, column: FEDERAL },
   { key: 'ontario-tax-before-credits', label: 'ON tax before non-refundable tax credits (A), Line 40400', row: /tax before non-refundable tax credits \(A\) Line 40400/, column: PROVINCIAL },
@@ -50,23 +67,94 @@ export const LINES: readonly { readonly key: string; readonly label: string; rea
   { key: 'total', label: 'Total taxes, clawbacks, CPP/EI premiums', row: /^Total taxes, clawbacks, CPP\/EI premiums/, column: FEDERAL },
 ];
 
+/** The lines that only a couple has, read for each adult. */
+export const COUPLE_LINES: readonly TaxTipsLine[] = [
+  { key: 'federal-spouse-amount', label: 'Spouse/equivalent amount, federal, Line 30300', row: /^Spouse\/equivalent, plus family caregiver amt .* Line 30300/, column: FEDERAL },
+  { key: 'ontario-spouse-amount', label: 'Spouse/equivalent amount, ON, Line 30300', row: /^Spouse\/equivalent, plus family caregiver amt .* Line 30300/, column: PROVINCIAL },
+  { key: 'federal-spouse-transfer', label: 'Amounts transferred from spouse, federal, Schedule 2 Line 32600', row: /^Amounts transferred from spouse Schedule 2 Line 32600/, column: FEDERAL },
+  { key: 'ontario-spouse-transfer', label: 'Amounts transferred from spouse, ON, Schedule 2 Line 32600', row: /^Amounts transferred from spouse Schedule 2 Line 32600/, column: PROVINCIAL },
+];
+
+/** The lines that a family has, read for each adult. */
+export const FAMILY_LINES: readonly TaxTipsLine[] = [
+  { key: 'childcare-deduction', label: 'Child care costs, Line 21400', row: /^Child care costs - not checked to see if exceeding limits/, column: TOTAL },
+  { key: 'ontario-care-credit', label: 'ON refundable CARE childcare credit', row: /^ON refundable CARE childcare credit/, column: PROVINCIAL },
+];
+
+/** The lines of the eligible dependant of a parent alone, in the row of the spouse amount. */
+export const ELIGIBLE_DEPENDANT_LINES: readonly TaxTipsLine[] = [
+  { key: 'federal-eligible-dependant-amount', label: 'Spouse/equivalent amount (eligible dependant), federal, Line 30400', row: /^Spouse\/equivalent, plus family caregiver amt .* Line 30300/, column: FEDERAL },
+  { key: 'ontario-eligible-dependant-amount', label: 'Spouse/equivalent amount (eligible dependant), ON, Line 30400', row: /^Spouse\/equivalent, plus family caregiver amt .* Line 30300/, column: PROVINCIAL },
+];
+
+/** The childcare deduction of an adult of a case, in dollars, or none. */
+function childcareDeductionOf(referenceCase: ReferenceCase, adult: number | null): string | undefined {
+  const line = adult === null ? 'federal.childcare-expense-deduction' : `adult-${adult}.federal.childcare-expense-deduction`;
+  const amount = referenceCase.lines[line];
+  if (amount === undefined) {
+    return undefined;
+  }
+  if (!Number.isInteger(amount)) {
+    throw new CaptureError('invalid-argument', `The calculator takes dollars, and the line ${line} of ${referenceCase.id} is ${amount}.`);
+  }
+  return String(amount);
+}
+
+/** What the flow enters on the tab « Dependants » for the children of a case, none without children. */
+function dependantsOf(referenceCase: ReferenceCase): FlowInputs {
+  const children = referenceCase.children;
+  if (children.length === 0) {
+    return {};
+  }
+  const count = (from: number, to: number) => String(children.filter((child) => child.age >= from && child.age <= to).length);
+  const inputs: Record<string, string> = { dependants: 'Y', childrenAged6OrLess: count(0, 6), childrenAged7To16: count(7, 16), childrenAged17: count(17, 17) };
+  if (referenceCase.adults.length === 1) {
+    Object.assign(inputs, { eligibleDependant: 'Y', eligibleDependantAge: String(children[0]!.age), eligibleDependantNetIncome: '0' });
+  }
+  return inputs;
+}
+
+/** The column of the spouse for a column of the taxpayer: 10 for a federal amount, 12 for a provincial one or a total of income. */
+export function spouseColumn(column: number): number {
+  return column === FEDERAL ? 10 : 12;
+}
+
 export const flow: Flow = {
   name: 'taxtips-ontario',
   url: 'https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm',
-  description: 'Canadian income tax calculator of TaxTips.ca: a single person of Ontario, 2026, with an employment income.',
+  description: 'Canadian income tax calculator of TaxTips.ca: a single person, a parent alone or a couple of Ontario, 2026, with employment income, children and childcare deduction.',
 
-  inputsOf(referenceCase) {
-    const adult = singleAdult(referenceCase, 'taxtips-ontario');
+  inputsOf(referenceCase, adult) {
+    wholeHousehold(referenceCase, 'taxtips-ontario', adult);
     if (referenceCase.side !== 'ottawa') {
       throw new CaptureError('invalid-argument', `The flow taxtips-ontario covers a resident of Ontario, and ${referenceCase.id} is not one.`);
     }
-    return {
+    const single = {
       province: 'ON',
       year: String(referenceCase.year),
       birthYear: String(referenceCase.year - AGE),
       workersBenefit: 'N',
-      employmentIncome: String(adult.employmentIncome),
     };
+    const adults = householdAdults(referenceCase, 'taxtips-ontario');
+    const dependants = dependantsOf(referenceCase);
+    const [first, second] = adults;
+    if (second === undefined) {
+      const deduction = childcareDeductionOf(referenceCase, null);
+      return { ...single, employmentIncome: String(first!.employmentIncome), ...dependants, ...(deduction === undefined ? {} : { childcareDeduction: deduction }) };
+    }
+    const deductions = [childcareDeductionOf(referenceCase, 1), childcareDeductionOf(referenceCase, 2)];
+    const inputs: FlowInputs = {
+      ...single,
+      employmentIncome: String(first!.employmentIncome),
+      single: 'N',
+      spouseBirthYear: String(referenceCase.year - AGE),
+      spouseWorkersBenefit: 'N',
+      spouseEmploymentIncome: String(second.employmentIncome),
+      ...dependants,
+      ...(deductions[0] === undefined ? {} : { childcareDeduction: deductions[0] }),
+      ...(deductions[1] === undefined ? {} : { spouseChildcareDeduction: deductions[1] }),
+    };
+    return inputs;
   },
 
   async run(page, inputs, record) {
@@ -75,19 +163,60 @@ export const flow: Flow = {
     await page.fill('#byear', inputs['birthYear'] ?? '');
     await page.press('#byear', 'Tab');
     await page.selectOption('#witb', inputs['workersBenefit'] ?? '');
+    const couple = inputs['spouseEmploymentIncome'] !== undefined;
+    if (couple) {
+      await page.selectOption('#single', inputs['single'] ?? '');
+      await page.fill('#sbyear', inputs['spouseBirthYear'] ?? '');
+      await page.press('#sbyear', 'Tab');
+      await page.selectOption('#witbspouse', inputs['spouseWorkersBenefit'] ?? '');
+    }
+    const family = inputs['dependants'] !== undefined;
+    if (family) {
+      await page.selectOption('#Dependants', inputs['dependants'] ?? '');
+      await tab(page, 'sheet-2');
+      await page.selectOption('#ChildrenList', 'Y');
+      for (const [field, key] of [['children6andless', 'childrenAged6OrLess'], ['kidsfit', 'childrenAged7To16'], ['XLEW_2_9_5', 'childrenAged17']] as const) {
+        await page.fill(`[id="${field}"]`, inputs[key] ?? '0');
+        await page.press(`[id="${field}"]`, 'Tab');
+      }
+      if (inputs['eligibleDependant'] !== undefined) {
+        await page.selectOption('#equivtospouse', inputs['eligibleDependant']);
+        await page.selectOption('#spouseequiv', inputs['eligibleDependant']);
+        await page.selectOption('#agechild', inputs['eligibleDependantAge'] ?? '');
+        await page.fill('#equivnetinc', inputs['eligibleDependantNetIncome'] ?? '');
+        await page.press('#equivnetinc', 'Tab');
+      }
+      await tab(page, 'sheet-1');
+    }
     const income = await fieldOf(page, /^Employment \(T4 box 14\)/, FEDERAL);
-    await page.fill(`[id="${income}"]`, inputs['employmentIncome'] ?? '');
-    // The spreadsheet computes when a field loses the focus.
-    await page.press(`[id="${income}"]`, 'Tab');
-    await page.waitForFunction(
-      ([id, expected]) => (document.getElementById(id!) as HTMLInputElement | null)?.value.replace(/[^\d]/g, '') === expected,
-      [lineField(income, TOTAL), inputs['employmentIncome'] ?? ''],
-    );
+    await enter(page, income, inputs['employmentIncome'] ?? '', lineField(income, TOTAL));
+    if (couple) {
+      // The spouse enters its income in column 8 of the section of income, and its total shows in column 12.
+      const spouseIncome = await fieldOf(page, /^Employment \(T4 box 14\)/, PROVINCIAL);
+      await enter(page, spouseIncome, inputs['spouseEmploymentIncome'] ?? '', lineField(income, spouseColumn(TOTAL)));
+    }
+    if (inputs['childcareDeduction'] !== undefined) {
+      const deduction = await fieldOf(page, FAMILY_LINES[0]!.row, FEDERAL);
+      await enter(page, deduction, inputs['childcareDeduction'], lineField(deduction, TOTAL));
+    }
+    if (inputs['spouseChildcareDeduction'] !== undefined) {
+      const deduction = await fieldOf(page, FAMILY_LINES[0]!.row, PROVINCIAL);
+      await enter(page, deduction, inputs['spouseChildcareDeduction'], lineField(deduction, spouseColumn(TOTAL)));
+    }
     await record(page);
     const amounts: FlowAmount[] = [];
-    for (const line of LINES) {
-      const value = await page.locator(`[id="${await fieldOf(page, line.row, line.column)}"]`).inputValue();
-      amounts.push({ key: line.key, label: line.label, amount: parseEnglishAmount(value) });
+    const read = async (line: TaxTipsLine, column: number, key: string, label: string): Promise<void> => {
+      const value = await page.locator(`[id="${await fieldOf(page, line.row, column)}"]`).inputValue();
+      amounts.push({ key, label, amount: parseEnglishAmount(value) });
+    };
+    const own = [...LINES, ...(couple ? COUPLE_LINES : []), ...(family ? FAMILY_LINES : []), ...(inputs['eligibleDependant'] !== undefined ? ELIGIBLE_DEPENDANT_LINES : [])];
+    for (const line of own) {
+      await read(line, line.column, line.key, line.label);
+    }
+    if (couple) {
+      for (const line of [...LINES, ...COUPLE_LINES, ...(family ? FAMILY_LINES : [])]) {
+        await read(line, spouseColumn(line.column), `spouse-${line.key}`, `${line.label}, spouse`);
+      }
     }
     return amounts;
   },
@@ -128,6 +257,28 @@ async function fieldOf(page: Page, row: RegExp, column: number): Promise<string>
     throw new CaptureError('navigation-failed', `No field in column ${column} of a row ${row} on the page of the calculator.`);
   }
   return id;
+}
+
+/** Enters an income in its field and waits until the spreadsheet shows it in the total of its line, which it computes on the blur. */
+async function enter(page: Page, field: string, income: string, total: string): Promise<void> {
+  await page.fill(`[id="${field}"]`, income);
+  await page.press(`[id="${field}"]`, 'Tab');
+  await page.waitForFunction(
+    ([id, expected]) => {
+      const shown = (document.getElementById(id!) as HTMLInputElement | null)?.value ?? '';
+      return expected === '0' ? /^\s*-?\s*$|^\s*\$?0\s*$/.test(shown) : shown.replace(/[^\d]/g, '') === expected;
+    },
+    [total, income],
+  );
+}
+
+/**
+ * Shows a tab of the spreadsheet, « Tax » (`sheet-1`) or « Dependants » (`sheet-2`): its link is clicked in the page, since the banner of
+ * consent of the site covers it for a click of the mouse.
+ */
+async function tab(page: Page, sheet: string): Promise<void> {
+  await page.evaluate((href) => document.querySelector<HTMLAnchorElement>(`a[href="#${href}"]`)?.click(), sheet);
+  await page.locator(`#${sheet}`).waitFor({ state: 'visible' });
 }
 
 function lineField(id: string, column: number): string {
