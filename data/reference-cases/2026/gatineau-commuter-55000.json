@@ -13,6 +13,7 @@
     ],
     "children": [],
     "livesAlone": true,
+    "annualRent": 18000.00,
     "housing": "tenant"
   },
   "worksheet": "docs/reference-cases/2026/gatineau-commuter-55000.md",
@@ -91,6 +92,16 @@
       "id": "cra-instalments",
       "source": "cra-acomptes-qui-paie",
       "capture": "2026-11-24-cra-acomptes-qui-paie"
+    },
+    {
+      "id": "tp1-schedule-d",
+      "source": "revenu-quebec-tp1-annexe-d-2025",
+      "capture": "2026-11-25-revenu-quebec-tp1-annexe-d-2025"
+    },
+    {
+      "id": "tp1-schedule-p",
+      "source": "revenu-quebec-tp1-annexe-p-2025",
+      "capture": "2026-11-25-revenu-quebec-tp1-annexe-p-2025"
     }
   ],
   "lines": [
@@ -925,6 +936,172 @@
           "path": "$.balanceDueDate.day"
         }
       ]
+    },
+    {
+      "id": "benefits.adjusted-family-net-income",
+      "amount": 54485.00,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.base-amount",
+      "amount": 445.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.adultAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.single-supplement",
+      "amount": 234.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.maximum"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.phaseInThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.phaseInRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.reduction",
+      "amount": 402.65,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.benefit",
+      "amount": 276.35,
+      "data": []
+    },
+    {
+      "id": "benefits.quebec-family-income",
+      "amount": 53035.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie C, ligne 54 (ligne 52)",
+      "data": []
+    },
+    {
+      "id": "benefits.solidarity.qst-component",
+      "amount": 535.00,
+      "form": "tp1-schedule-d",
+      "formLine": "partie A, ligne 12",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.qstComponent.baseAmount"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.qstComponent.livingAloneAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.solidarity.housing-component",
+      "amount": 746.00,
+      "form": "tp1-schedule-d",
+      "formLine": "partie A, lignes 32 et 33",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.housingComponent.singleOrSingleParentAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.solidarity.reduction",
+      "amount": 590.40,
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.solidarity.credit",
+      "amount": 690.60,
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.singleComponentReductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.work-premium.work-income",
+      "amount": 55000.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie A, ligne 29 (puis partie E, ligne 64)",
+      "data": []
+    },
+    {
+      "id": "benefits.work-premium.before-reduction",
+      "amount": 1207.33,
+      "form": "tp1-schedule-p",
+      "formLine": "partie E, lignes 64 à 76",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.oneAdult.reductionThreshold"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.oneAdult.workIncomeExclusion"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.oneAdult.rateWithoutChild"
+        }
+      ]
+    },
+    {
+      "id": "benefits.work-premium.reduction",
+      "amount": 4022.70,
+      "form": "tp1-schedule-p",
+      "formLine": "partie E, lignes 78 à 83",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.oneAdult.reductionThreshold"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.work-premium.credit",
+      "amount": 0.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie E, ligne 84 (puis 87, 89 et 90 ; TP-1, ligne 456)",
+      "data": []
+    },
+    {
+      "id": "benefits.total",
+      "amount": 966.95,
+      "data": []
     }
   ],
   "oracles": [
@@ -1179,6 +1356,31 @@
           "expected": 4015.75,
           "gap": 181.25,
           "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur du Québec, le cas `gatineau-single-55000`. Ce cas attend 4 196,00 $, celui-ci 4 015,75 $, soit +180,25 $ : le navetteur cotise au RPC, à 5,95 % au lieu de 6,30 % sur les gains de base (51 500,00 $), la deuxième cotisation supplémentaire étant la même (3 244,50 $ au RRQ, 3 064,25 $ au RPC), l'AE et le RQAP de l'année étant ceux d'un salarié de Gatineau. Le reste de l'écart, +1,00 $, est l'arrondi au dollar du calculateur, l'écart du cas `gatineau-single-55000`."
+        },
+        {
+          "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, 2026",
+          "amount": 319.00,
+          "from": ["federal-groceries-benefit"],
+          "add": ["benefits.groceries.benefit"],
+          "expected": 276.35,
+          "gap": 42.65,
+          "explanation": "Le calculateur compte dans son année 2026, en plus de l'ACEBE de juillet 2026 à juin 2027 que le cas suit, le versement unique de juin 2026, la moitié du crédit pour la TPS/TVH de juillet 2025 à juin 2026 (85,00 $ dans sa colonne 2025, soit 42,50 $), qui tombe avant la période du cas (D6, tâche 2.10) : 276,35 $ + 42,50 $ = 318,85 $, arrondi par le calculateur à 319,00 $. Une période différente de celle du cas, pas une erreur de la feuille."
+        },
+        {
+          "label": "Crédit pour la solidarité, 2026",
+          "amount": 691.00,
+          "from": ["quebec-solidarity"],
+          "add": ["benefits.solidarity.credit"],
+          "expected": 690.60,
+          "gap": 0.40
+        },
+        {
+          "label": "Prime au travail, 2026",
+          "amount": 0.00,
+          "from": ["quebec-work-premium"],
+          "add": ["benefits.work-premium.credit"],
+          "expected": 0.00,
+          "gap": 0.00
         }
       ]
     }
@@ -1186,6 +1388,7 @@
   "verification": {
     "status": "captured",
     "by": "agent",
-    "on": "2026-11-25"
+    "on": "2026-11-25",
+    "note": "Lignes des allocations et crédits remboursables ajoutées le 2026-11-25 (tâche 2.12) : benefits.adjusted-family-net-income, benefits.groceries.*, benefits.quebec-family-income, benefits.solidarity.*, benefits.work-premium.* et benefits.total, avec leurs relevés d'oracle ; les lignes précédentes et leurs relevés ne changent pas."
   }
 }

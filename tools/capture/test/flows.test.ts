@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { after, before, describe, test } from 'node:test';
 import type { CaptureMeta, FlowAmounts } from '../src/capture.ts';
 import { parseEnglishAmount, parseFrenchAmount, readCase, sum } from '../src/flow.ts';
+import { amountsOf as cfbcAmountsOf, flow as cfbc } from '../flows/cra-cfbc.ts';
 import { amountsOf, parsePdocResult, PERIODS, type PdocResult } from '../flows/cra-pdoc.ts';
 import { flow as quebec } from '../flows/finances-quebec-revenu-disponible.ts';
 import { flow as taxtips } from '../flows/taxtips-ontario.ts';
@@ -121,6 +122,29 @@ describe('the result page of the payroll calculator', () => {
     });
     assert.equal(amountsOf([pay(10, 10), pay(10, 20)]).find((amount) => amount.key === 'pension')?.amount, 20);
     assert.throws(() => amountsOf([pay(10, 10), pay(10, 10)]), /the year was not replayed/);
+  });
+});
+
+describe('the summary of the benefits calculator', () => {
+  test('gives each row as shown and the amount of the period beside it, a row not shown read as none', () => {
+    const amounts = cfbcAmountsOf('2 038,85 $', [
+      ['Le montant trimestriel de l’Allocation canadienne pour l’épicerie et les besoins essentiels', '169,75 $'],
+      ["Montant mensuel du crédit d'impôt de l'Ontario pour les coûts d'énergie et l'impôt foncier", '59,10 $'],
+      ["Montant trimestriel de l'AACT (3 versements au total)", '200,16 $'],
+    ]);
+    const of = (key: string) => amounts.find((amount) => amount.key === key)?.amount;
+    assert.equal(of('total'), 2038.85);
+    assert.equal(of('groceries-quarterly'), 169.75);
+    assert.equal(of('groceries'), 679);
+    assert.equal(of('energy-property'), 709.2);
+    assert.equal(of('sales-tax-monthly'), null);
+    assert.equal(of('sales-tax'), null);
+    assert.equal(of('workers-advance'), null);
+    assert.equal(amounts.length, 11);
+  });
+
+  test('refuses a row it does not know, a benefit the reading would leave out', () => {
+    assert.throws(() => cfbcAmountsOf('10,00 $', [['Montant mensuel du crédit pour les coûts d’énergie dans le Nord de l’Ontario', '10,00 $']]), /a row the flow does not read/);
   });
 });
 
@@ -305,6 +329,52 @@ describe('a flow', { concurrency: 3 }, () => {
     assert.match(await readFile(join(dir, 'text.txt'), 'utf8'), /Fed Line 42000 Net federal tax\s+8,500/);
   });
 
+  test('cra-cfbc enters a resident of Ontario, its net income, its working income and its rent, and reads the summary', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'cra-cfbc', '--case', ottawa(30000), '--url', `${baseUrl}/cfbc.html`, '--id', '2026-11-25-test-cfbc', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const dir = join(capturesDir, '2026-11-25-test-cfbc');
+    const amounts = await readJson<FlowAmounts>(join(dir, 'amounts.json'));
+    assert.deepEqual(amounts.inputs, {
+      taxYear: '2025', province: 'ON', maritalStatus: 'SINGLE', children: '0', birthDate: '1986-01-01', netIncome: '29735', workingIncome: '30000',
+      rent: '18000', propertyTaxes: '0', northernOntario: 'false', studentResidence: 'false',
+    });
+    assert.equal(amountOf(amounts, 'groceries-quarterly'), 297.35);
+    assert.equal(amountOf(amounts, 'groceries'), 1189.4);
+    assert.equal(amountOf(amounts, 'energy-property-monthly'), 18);
+    assert.equal(amountOf(amounts, 'energy-property'), 216);
+    assert.equal(amountOf(amounts, 'sales-tax'), 120);
+    assert.equal(amountOf(amounts, 'trillium'), 336);
+    assert.equal(amountOf(amounts, 'workers-advance'), 300);
+    assert.equal(amountOf(amounts, 'total'), 1189.4 + 336 + 300);
+    assert.equal(amounts.amounts.length, 11);
+    const text = await readFile(join(dir, 'text.txt'), 'utf8');
+    assert.match(text, /Estimé des prestations/);
+    assert.match(text, /Date de naissance\s+1986-01-01/);
+  });
+
+  test('cra-cfbc enters a couple, the net income and the working income of each adult, and reads a summary without rows as none', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'cra-cfbc', '--case', couple('ottawa', 55000, 55000), '--url', `${baseUrl}/cfbc.html`, '--id', '2026-11-25-test-cfbc-couple', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-cfbc-couple', 'amounts.json'));
+    assert.deepEqual(amounts.inputs, {
+      taxYear: '2025', province: 'ON', maritalStatus: 'MARRIED', children: '0', birthDate: '1986-01-01', spouseBirthDate: '1986-01-01',
+      netIncome: '54485', spouseNetIncome: '54485', workingIncome: '55000', spouseWorkingIncome: '55000', rent: '18000', propertyTaxes: '0',
+      northernOntario: 'false', studentResidence: 'false',
+    });
+    assert.equal(amountOf(amounts, 'total'), 0);
+    for (const key of ['groceries', 'trillium', 'energy-property', 'sales-tax', 'workers-advance']) {
+      assert.equal(amountOf(amounts, key), null);
+    }
+  });
+
   test('that the page does not support fails, and writes nothing', async () => {
     const capturesDir = await newCapturesDir();
     const run = await runCapture([
@@ -327,6 +397,8 @@ describe('the arguments of a flow', { concurrency: 3 }, () => {
     ['a case of Ottawa for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawa(30000), '--id', '2026-11-24-test-x'], /covers a person living alone or a couple in Quebec/],
     ['a commuter of Gatineau for the calculator of Ontario', ['--flow', 'taxtips-ontario', '--case', gatineauCommuter(30000), '--id', '2026-11-25-test-x'], /covers a resident of Ontario/],
     ['a resident of Ottawa who works in Gatineau for the calculator of Quebec', ['--flow', 'finances-quebec-revenu-disponible', '--case', ottawaCommuter(30000), '--id', '2026-11-25-test-x'], /covers a person living alone or a couple in Quebec/],
+    ['a case of Gatineau for the benefits calculator of Ontario', ['--flow', 'cra-cfbc', '--case', gatineau(30000), '--id', '2026-11-25-test-x'], /covers a resident of Ontario/],
+    ['--adult for the benefits calculator, which enters the whole household', ['--flow', 'cra-cfbc', '--case', couple('ottawa', 85000, 0), '--adult', '1', '--id', '2026-11-25-test-x'], /--adult does not apply/],
     ['--adult without --flow', ['--adult', '1', '--url', 'https://example.org/', '--id', '2026-11-25-test-x'], /--adult goes with --flow/],
     ['--adult that is not a number', ['--flow', 'cra-pdoc', '--case', couple('ottawa', 85000, 0), '--adult', 'first', '--id', '2026-11-25-test-x'], /--adult must be a positive integer/],
     ['a couple without --adult for the payroll calculator', ['--flow', 'cra-pdoc', '--case', couple('ottawa', 85000, 0), '--id', '2026-11-25-test-x'], /give --adult 1 or --adult 2/],
@@ -352,6 +424,7 @@ describe('the arguments of a flow', { concurrency: 3 }, () => {
   test('a flow knows the official URL of its calculator, and the inputs of each case', () => {
     assert.equal(quebec.url, 'https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp');
     assert.equal(taxtips.url, 'https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm');
+    assert.equal(cfbc.url, 'https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/calculateur-prestations-enfants-familles.html');
     assert.deepEqual(taxtips.inputsOf(readCase(ottawa(125000))), { province: 'ON', year: '2026', birthYear: '1986', workersBenefit: 'N', employmentIncome: '125000' });
   });
 
@@ -359,14 +432,16 @@ describe('the arguments of a flow', { concurrency: 3 }, () => {
     for (const income of [30000, 55000, 85000, 125000, 250000]) {
       assert.deepEqual(quebec.inputsOf(readCase(gatineauCommuter(income))), quebec.inputsOf(readCase(gatineau(income))));
       assert.deepEqual(taxtips.inputsOf(readCase(ottawaCommuter(income))), taxtips.inputsOf(readCase(ottawa(income))));
+      assert.deepEqual(cfbc.inputsOf(readCase(ottawaCommuter(income))), cfbc.inputsOf(readCase(ottawa(income))));
     }
   });
 
   test('a calculator that asks no workplace enters the couple who works on both sides as the couple of the same side and incomes', () => {
     for (const side of ['ottawa', 'gatineau']) {
-      const flow = side === 'ottawa' ? taxtips : quebec;
-      const commuters = readCase(join(CASES, `${side}-commuter-couple-85000-55000.json`));
-      assert.deepEqual(flow.inputsOf(commuters), flow.inputsOf({ ...commuters, adults: commuters.adults.map((adult) => ({ ...adult, workplace: side })) }));
+      for (const flow of side === 'ottawa' ? [taxtips, cfbc] : [quebec]) {
+        const commuters = readCase(join(CASES, `${side}-commuter-couple-85000-55000.json`));
+        assert.deepEqual(flow.inputsOf(commuters), flow.inputsOf({ ...commuters, adults: commuters.adults.map((adult) => ({ ...adult, workplace: side })) }));
+      }
     }
   });
 

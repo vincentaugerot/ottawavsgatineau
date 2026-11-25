@@ -18,6 +18,7 @@
     ],
     "children": [],
     "livesAlone": false,
+    "annualRent": 18000.00,
     "housing": "tenant"
   },
   "worksheet": "docs/reference-cases/2026/gatineau-couple-125000-12000.md",
@@ -71,6 +72,16 @@
       "id": "t1-schedule-2",
       "source": "cra-t1-annexe-2-2025",
       "capture": "2026-11-25-cra-t1-annexe-2-2025"
+    },
+    {
+      "id": "tp1-schedule-d",
+      "source": "revenu-quebec-tp1-annexe-d-2025",
+      "capture": "2026-11-25-revenu-quebec-tp1-annexe-d-2025"
+    },
+    {
+      "id": "tp1-schedule-p",
+      "source": "revenu-quebec-tp1-annexe-p-2025",
+      "capture": "2026-11-25-revenu-quebec-tp1-annexe-p-2025"
     }
   ],
   "lines": [
@@ -1072,6 +1083,163 @@
       "id": "total.taxes-and-contributions",
       "amount": 39583.13,
       "data": []
+    },
+    {
+      "id": "benefits.adjusted-family-net-income",
+      "amount": 135788.00,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.base-amount",
+      "amount": 890.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.adultAmount"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.spouseAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.single-supplement",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.reduction",
+      "amount": 4467.80,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.benefit",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "benefits.quebec-family-income",
+      "amount": 133618.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie C, ligne 54",
+      "data": []
+    },
+    {
+      "id": "benefits.solidarity.qst-component",
+      "amount": 726.00,
+      "form": "tp1-schedule-d",
+      "formLine": "partie B, ligne 40",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.qstComponent.baseAmount"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.qstComponent.spouseAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.solidarity.housing-component",
+      "amount": 906.00,
+      "form": "tp1-schedule-d",
+      "formLine": "partie A, lignes 32 et 33",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.housingComponent.coupleAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.solidarity.reduction",
+      "amount": 5425.38,
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.solidarity.credit",
+      "amount": 0.00,
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.singleComponentReductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.work-premium.work-income",
+      "amount": 137000.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie A, lignes 29 et 49 (puis partie E, ligne 64)",
+      "data": []
+    },
+    {
+      "id": "benefits.work-premium.before-reduction",
+      "amount": 1882.45,
+      "form": "tp1-schedule-p",
+      "formLine": "partie E, lignes 64 à 76",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.couple.reductionThreshold"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.couple.workIncomeExclusion"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.couple.rateWithoutChild"
+        }
+      ]
+    },
+    {
+      "id": "benefits.work-premium.reduction",
+      "amount": 11379.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie E, lignes 78 à 83",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.couple.reductionThreshold"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.work-premium.credit",
+      "amount": 0.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie E, ligne 84 (puis 87, 89 et 90 ; TP-1, ligne 456)",
+      "data": []
+    },
+    {
+      "id": "benefits.total",
+      "amount": 0.00,
+      "data": []
     }
   ],
   "oracles": [
@@ -1268,6 +1436,30 @@
           "add": ["total.contributions"],
           "expected": 6977.00,
           "gap": 1.00
+        },
+        {
+          "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, 2026",
+          "amount": 0.00,
+          "from": ["federal-groceries-benefit"],
+          "add": ["benefits.groceries.benefit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Crédit pour la solidarité, 2026",
+          "amount": 0.00,
+          "from": ["quebec-solidarity"],
+          "add": ["benefits.solidarity.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Prime au travail, 2026",
+          "amount": 0.00,
+          "from": ["quebec-work-premium"],
+          "add": ["benefits.work-premium.credit"],
+          "expected": 0.00,
+          "gap": 0.00
         }
       ]
     }
@@ -1275,6 +1467,7 @@
   "verification": {
     "status": "captured",
     "by": "agent",
-    "on": "2026-11-25"
+    "on": "2026-11-25",
+    "note": "Lignes des allocations et crédits remboursables ajoutées le 2026-11-25 (tâche 2.12) : benefits.adjusted-family-net-income, benefits.groceries.*, benefits.quebec-family-income, benefits.solidarity.*, benefits.work-premium.* et benefits.total, avec leurs relevés d'oracle ; les lignes précédentes et leurs relevés ne changent pas."
   }
 }

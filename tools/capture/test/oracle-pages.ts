@@ -264,3 +264,83 @@ export const PDOC_PAGE = `<!doctype html>
   </script>
 </body>
 </html>`;
+
+/**
+ * The child and family benefits calculator of the CRA: the page of canada.ca whose link opens the application, then its steps, each a
+ * new form whose « Suivant » (#nxt) shows the next one, and the summary. Simple formulas of the family net income (the two net incomes
+ * of a couple added), of the rent and of the working income; a family net income over 100 000 $ gets the total alone, without any row,
+ * as the calculator does when every benefit is zero. The panel « Information du calcul » repeats the inputs in rows of its own, and the
+ * summary ends with a note in an item of a list without columns, « Renseignements supplémentaires », which is not a row.
+ */
+export const CFBC_PAGE = `<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Calculateur de prestations pour enfants et familles (test)</title></head>
+<body>
+  <main>
+    <h1>Calculateur de prestations pour enfants et familles</h1>
+    <p><a href="#" id="start">Démarrez votre calcul</a></p>
+  </main>
+  <script>
+    const main = document.querySelector('main');
+    const entered = {};
+    const value = (id) => document.getElementById(id)?.value ?? '';
+    const checked = (name) => document.querySelector('input[name="' + name + '"]:checked')?.value ?? '';
+    const money = (amount) => amount.toFixed(2).replace('.', ',').replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0') + '\\u00a0$';
+    const radio = (name, id, label) => '<label><input type="radio" name="' + name + '" id="' + id + '" value="' + id.replace(/^.*?(true|false|CANADIAN|\\d{4})$/, '$1') + '">' + label + '</label>';
+    const step = (title, body, save, then) => {
+      main.innerHTML = '<h1>' + title + '</h1>' + body + '<input type="submit" id="nxt" value="Suivant">';
+      document.getElementById('nxt').addEventListener('click', () => { save(); setTimeout(then, 50); });
+    };
+    const year = () => step("Année d'imposition", radio('taxYear', 'proc_taxyear_taxYear2025', '2025') + radio('taxYear', 'proc_taxyear_taxYear2024', '2024'),
+      () => (entered.taxYear = checked('taxYear')), personal);
+    const personal = () => step('Information personnelle',
+      radio('residencyStatus', 'proc_personal_residencyStatusCANADIAN', 'Je demeure au Canada') +
+      '<select id="province"><option value="">Sélectionnez</option><option value="ON">Ontario</option><option value="QC">Québec</option></select>' +
+      '<select id="maritalStatus"><option value="">Sélectionnez</option><option value="MARRIED">Marié(e)</option><option value="SINGLE">Célibataire</option></select>',
+      () => Object.assign(entered, { residency: checked('residencyStatus'), province: value('province'), maritalStatus: value('maritalStatus') }), family);
+    const couple = () => entered.maritalStatus === 'MARRIED';
+    const family = () => step('Renseignements familiales',
+      '<select id="numOfChildren"><option>0</option><option>1</option></select><input type="date" id="dateOfBirth">' +
+      radio('eligibleForDisabilitySupplement', 'proc_family_eligibleForDisabilitySupplementtrue', 'Oui') +
+      radio('eligibleForDisabilitySupplement', 'proc_family_eligibleForDisabilitySupplementfalse', 'Non') +
+      (couple() ? '<input type="date" id="spouse_dateOfBirth">' +
+        radio('spouse.eligibleForDisabilitySupplement', 'proc_family_spouse_eligibleForDisabilitySupplementtrue', 'Oui') +
+        radio('spouse.eligibleForDisabilitySupplement', 'proc_family_spouse_eligibleForDisabilitySupplementfalse', 'Non') : ''),
+      () => Object.assign(entered, { children: value('numOfChildren'), birthDate: value('dateOfBirth'), spouseBirthDate: value('spouse_dateOfBirth') }), financial);
+    const financial = () => step('Information financière',
+      '<input type="text" id="netIncome"><input type="text" id="workingIncome">' +
+      (couple() ? '<input type="text" id="spouse.netIncome"><input type="text" id="spouse.workingIncome">' : ''),
+      () => Object.assign(entered, { netIncome: Number(value('netIncome')), workingIncome: Number(value('workingIncome')), spouseNetIncome: Number(value('spouse.netIncome')) }), ontario);
+    const ontario = () => step("Renseignements sur la résidence en Ontario",
+      '<input type="text" id="rent"><input type="text" id="propertyTaxes">' +
+      radio('northernOntarioResident', 'proc_ontario_northernOntarioResidenttrue', 'Oui') + radio('northernOntarioResident', 'proc_ontario_northernOntarioResidentfalse', 'Non') +
+      radio('livingInStudentResidence', 'proc_ontario_livingInStudentResidencetrue', 'Oui') + radio('livingInStudentResidence', 'proc_ontario_livingInStudentResidencefalse', 'Non'),
+      () => Object.assign(entered, { rent: Number(value('rent')), northern: checked('northernOntarioResident') }), result);
+    const row = (label, amount) => '<li class="list-group-item"><div class="row"><div class="col-xs-7">' + label + '</div><div class="col-xs-5 text-right">' + money(amount) + '</div></div></li>';
+    const result = () => {
+      const family = entered.netIncome + entered.spouseNetIncome;
+      const groceries = Math.round(family) / 100;
+      const energy = entered.rent / 1000;
+      const salesTax = entered.northern === 'false' ? 10 : 0;
+      const advance = entered.workingIncome / 100;
+      const rows = family > 100000 ? '' :
+        '<ul>' + row('Le montant trimestriel de l’Allocation canadienne pour l’épicerie et les besoins essentiels', groceries) + '</ul>' +
+        '<ul>' + row("Montant mensuel de la prestation trillium de l'Ontario", energy + salesTax) +
+        row("Montant mensuel du crédit d'impôt de l'Ontario pour les coûts d'énergie et l'impôt foncier", energy) +
+        row("Montant mensuel du crédit de taxe de vente de l'Ontario", salesTax) + '</ul>' +
+        '<ul>' + row("Montant annuel de l'AACT ", advance) + row('Montant total annuel ', advance) + row("Montant trimestriel de l'AACT (3 versements au total)", advance / 3) + '</ul>';
+      const total = family > 100000 ? 0 : groceries * 4 + (energy + salesTax) * 12 + advance;
+      main.innerHTML = '<h1 id="wb-cont">Estimé des prestations</h1>' +
+        '<details id="results-panel" open><summary>Sommaire des prestations</summary>' +
+        '<div class="jumbotron"><h3>' + money(total) + '</h3></div>' + rows +
+        '<footer><details open><summary>Renseignements supplémentaires</summary><ul><li class="list-group-item mrgn-tp-md">Vous devriez présenter une demande de prestation même si vous n’y avez pas droit.</li></ul></details></footer></details>' +
+        '<details id="client-panel" open><summary>Information du calcul</summary><ul>' +
+        '<li class="list-group-item"><div class="row"><div>Année</div><div>' + entered.taxYear + '</div></div></li>' +
+        '<li class="list-group-item"><div class="row"><div>Province et territoire de résidence</div><div>' + entered.province + '</div></div></li>' +
+        '<li class="list-group-item"><div class="row"><div>Date de naissance</div><div>' + entered.birthDate + '</div></div></li>' +
+        '</ul></details><input type="submit" id="results_ntr" value="Recommencer">';
+    };
+    document.getElementById('start').addEventListener('click', (event) => { event.preventDefault(); year(); });
+  </script>
+</body>
+</html>`;

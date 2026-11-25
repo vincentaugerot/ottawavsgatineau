@@ -32,6 +32,9 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
 
     private static readonly string[] CashFlowPrefixes = ["withholding.", "settlement.", "instalments."];
 
+    // The benefits of the household (benefits.*, task 2.12), which the comparison does not compute yet (task 2.15).
+    private const string BenefitsPrefix = "benefits.";
+
     // TestInstants.Start, 2100-01-04 at 09:00 UTC, is 04:00 on the same day in Ottawa.
     private static readonly DateOnly Today = new(2100, 1, 4);
 
@@ -426,7 +429,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
 
     // The employment income of the adult of a reference case, and of its second adult for a couple (null otherwise), and the amount of
     // each of its annual lines, in the order of the file, without the lines of the cash flow of a commuter (withholding.*, settlement.*,
-    // instalments.*, under the prefix of its adult in a couple), which CashFlowOf reads.
+    // instalments.*, under the prefix of its adult in a couple), which CashFlowOf reads, and without its benefits (benefits.*), which
+    // task 2.15 computes.
     private static (decimal EmploymentIncome, decimal? SecondEmploymentIncome, IReadOnlyDictionary<string, decimal> Amounts) Case(string id)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "data", "reference-cases", "2026", $"{id}.json")));
@@ -438,7 +442,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         foreach (var line in root.GetProperty("lines").EnumerateArray())
         {
             var lineId = line.GetProperty("id").GetString()!;
-            if (!IsCashFlowLine(lineId))
+            if (!IsCashFlowLine(lineId) && !lineId.StartsWith(BenefitsPrefix, StringComparison.Ordinal))
                 amounts.Add(lineId, line.GetProperty("amount").GetDecimal());
         }
         return (incomes[0], incomes.Length > 1 ? incomes[1] : null, amounts);

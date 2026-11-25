@@ -29,6 +29,12 @@ internal static partial class ReferenceCases
 
     private const string TotalPrefix = "total.";
 
+    // The benefits of the household, paid on the income of both spouses: a couple has them once, without the prefix of an adult.
+    private const string BenefitsPrefix = "benefits.";
+
+    // The lines of the Ontario energy and property tax credit, computed on the rent of the household.
+    private const string RentPrefix = "benefits.ontario-energy-property.";
+
     private static readonly JsonSerializerOptions Options = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -136,7 +142,7 @@ internal static partial class ReferenceCases
             if (@case.Worksheet != worksheet)
                 Error("worksheet", $"'{@case.Worksheet}' is not '{worksheet}'.");
 
-            Lines(@case.Lines, forms, year, @case.Household.Adults.Count);
+            Lines(@case.Lines, forms, year, @case.Household);
             Worksheet(worksheet, @case.Lines);
             Oracles(@case.Oracles, @case.Lines, $"data/reference-cases/{year}/{id}.json", @case.Household.Adults.Count);
             var status = Verification(@case.Verification);
@@ -185,6 +191,8 @@ internal static partial class ReferenceCases
 
             if (!Housings.Contains(household.Housing))
                 Error("household.housing", $"'{household.Housing}' is none of {string.Join(", ", Housings)}.");
+            if (household.AnnualRent is { } rent && (rent < 0 || !IsInCents(rent)))
+                Error("household.annualRent", $"{rent} is not an amount in dollars and cents, zero or more.");
         }
 
         private HashSet<string> Forms(IReadOnlyList<FormEntry> forms)
@@ -204,9 +212,11 @@ internal static partial class ReferenceCases
         }
 
         // A case of one adult has the identifiers of the table; a case of two adults has those of each adult, prefixed by adult-1. or
-        // adult-2., and the totals of the couple, total.* without prefix, each the sum of the same total of the two adults.
-        private void Lines(IReadOnlyList<LineEntry> lines, HashSet<string> forms, int year, int adults)
+        // adult-2., the totals of the couple, total.* without prefix, each the sum of the same total of the two adults, and the benefits
+        // of the household, benefits.* without prefix, once.
+        private void Lines(IReadOnlyList<LineEntry> lines, HashSet<string> forms, int year, HouseholdEntry household)
         {
+            var adults = household.Adults.Count;
             var ids = new HashSet<string>(StringComparer.Ordinal);
             for (var index = 0; index < lines.Count; index++)
             {
@@ -216,8 +226,10 @@ internal static partial class ReferenceCases
                 var tableId = prefix.Success ? line.Id[prefix.Length..] : line.Id;
                 if (!lineIds.Contains(tableId))
                     Error($"{field}.id", $"'{tableId}' is not a line identifier of {Readme}: add it to its table first.");
-                else if (adults == 2 && !prefix.Success && !tableId.StartsWith(TotalPrefix, StringComparison.Ordinal))
-                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*) starts with adult-1. or adult-2.");
+                else if (adults == 2 && !prefix.Success && !tableId.StartsWith(TotalPrefix, StringComparison.Ordinal) && !tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal))
+                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*) and its benefits ({BenefitsPrefix}*) starts with adult-1. or adult-2.");
+                else if (prefix.Success && tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal))
+                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*) are those of the household, without prefix.");
                 else if (adults == 2 && prefix.Success && int.Parse(prefix.Groups["adult"].Value, CultureInfo.InvariantCulture) is not (1 or 2))
                     Error($"{field}.id", $"'{line.Id}' names an adult the household does not have: a couple has adult-1. and adult-2.");
                 else if (adults != 2 && prefix.Success)
@@ -237,6 +249,8 @@ internal static partial class ReferenceCases
 
             if (!ids.Contains(Total))
                 Error("lines", $"no line '{Total}': every case gives its total of taxes and contributions.");
+            if (household.AnnualRent is null && ids.Any(id => id.StartsWith(RentPrefix, StringComparison.Ordinal)))
+                Error("household.annualRent", $"missing: the lines {RentPrefix}* are computed on the rent of the household.");
             if (adults == 2)
                 CoupleTotals(lines);
         }
@@ -502,7 +516,8 @@ internal static partial class ReferenceCases
         IReadOnlyList<AdultEntry> Adults,
         IReadOnlyList<ChildEntry> Children,
         bool LivesAlone,
-        string Housing);
+        string Housing,
+        decimal? AnnualRent = null);
 
     private sealed record AdultEntry(string Age, decimal EmploymentIncome, string? Workplace = null);
 

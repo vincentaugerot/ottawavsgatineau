@@ -45,6 +45,10 @@ export interface ReferenceCase {
   readonly adults: readonly { readonly age: string; readonly employmentIncome: number; readonly workplace: string | null }[];
   readonly childrenCount: number;
   readonly livesAlone: boolean;
+  /** The annual rent of the household (task 2.12), null for a case without it. */
+  readonly annualRent: number | null;
+  /** The amount of each line of the case, by its identifier (`federal.net-income`, `adult-2.federal.net-income`). */
+  readonly lines: Readonly<Record<string, number>>;
 }
 
 /** Reads a case file of `data/reference-cases/`. */
@@ -59,7 +63,13 @@ export function readCase(path: string): ReferenceCase {
     id?: unknown;
     year?: unknown;
     side?: unknown;
-    household?: { adults?: { age?: unknown; employmentIncome?: unknown; workplace?: unknown }[]; children?: unknown[]; livesAlone?: unknown };
+    household?: {
+      adults?: { age?: unknown; employmentIncome?: unknown; workplace?: unknown }[];
+      children?: unknown[];
+      livesAlone?: unknown;
+      annualRent?: unknown;
+    };
+    lines?: { id?: unknown; amount?: unknown }[];
   };
   const adults = value.household?.adults;
   if (
@@ -69,6 +79,8 @@ export function readCase(path: string): ReferenceCase {
     !Array.isArray(adults) ||
     !Array.isArray(value.household?.children) ||
     typeof value.household?.livesAlone !== 'boolean' ||
+    (value.household.annualRent !== undefined && typeof value.household.annualRent !== 'number') ||
+    (value.lines !== undefined && (!Array.isArray(value.lines) || !value.lines.every((line) => typeof line.id === 'string' && typeof line.amount === 'number'))) ||
     !adults.every(
       (adult) =>
         typeof adult.age === 'string' &&
@@ -89,6 +101,8 @@ export function readCase(path: string): ReferenceCase {
     })),
     childrenCount: value.household.children.length,
     livesAlone: value.household.livesAlone,
+    annualRent: typeof value.household.annualRent === 'number' ? value.household.annualRent : null,
+    lines: Object.fromEntries((value.lines ?? []).map((line) => [line.id as string, line.amount as number])),
   };
 }
 

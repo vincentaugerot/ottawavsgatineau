@@ -64,8 +64,8 @@ public sealed class CoupleCasesTests
         var reference = ReferenceCase.Read(caseId);
         var trace = CashFlowsOnTheSideOf(caseId).Aggregate(SideTrace(caseId), (all, cashFlow) => all.Then(cashFlow.Trace));
 
-        reference.OracleLines.ShouldNotBeEmpty();
-        foreach (var line in reference.OracleLines)
+        reference.OracleLines.Where(line => !line.ReadsTheBenefits).ShouldNotBeEmpty();
+        foreach (var line in reference.OracleLines.Where(line => !line.ReadsTheBenefits))
         {
             var where = $"{caseId}: {line.Source}: {line.Label}";
             var computed = line.In(trace);

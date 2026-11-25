@@ -29,6 +29,10 @@ internal sealed partial record ReferenceCase(
     // the annual taxes and contributions never read them.
     public static readonly string[] CashFlowPrefixes = ["withholding.", "settlement.", "instalments."];
 
+    // The prefix of the benefits of the household (benefits.*, task 2.12), without the prefix of an adult in a couple, which task 2.15
+    // computes: the taxes and contributions never read them.
+    public const string BenefitsPrefix = "benefits.";
+
     public static ReferenceCase Read(string id, params string[] prefixes)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
@@ -119,6 +123,10 @@ internal sealed partial record ReferenceCase(
         // Whether the comparison reads a line of the cash flow of a commuter, which task 2.5 computes.
         public bool ReadsTheCashFlow =>
             Add.Concat(Subtract).Any(line => CashFlowPrefixes.Any(prefix => line.StartsWith(prefix, StringComparison.Ordinal)));
+
+        // Whether the comparison reads a benefit of the household, which task 2.15 computes.
+        public bool ReadsTheBenefits =>
+            Add.Concat(Subtract).Any(line => line.StartsWith(BenefitsPrefix, StringComparison.Ordinal));
 
         // The same comparison on other lines, such as those of the case of the same household whose employer is on its side.
         public OracleLine On(Func<string, string> line) => this with { Add = [.. Add.Select(line)], Subtract = [.. Subtract.Select(line)] };

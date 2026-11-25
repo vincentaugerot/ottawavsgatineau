@@ -13,6 +13,7 @@
     ],
     "children": [],
     "livesAlone": true,
+    "annualRent": 18000.00,
     "housing": "tenant"
   },
   "worksheet": "docs/reference-cases/2026/ottawa-commuter-85000.md",
@@ -71,6 +72,16 @@
       "id": "cra-instalments",
       "source": "cra-acomptes-qui-paie",
       "capture": "2026-11-24-cra-acomptes-qui-paie"
+    },
+    {
+      "id": "t1-schedule-6",
+      "source": "cra-t1-annexe-6-2025",
+      "capture": "2026-11-25-cra-t1-annexe-6-2025"
+    },
+    {
+      "id": "oeptc-worksheet",
+      "source": "cra-cioceif-feuille-seules-2026",
+      "capture": "2026-11-25-cra-cioceif-feuille-seules-2026"
     }
   ],
   "lines": [
@@ -812,6 +823,216 @@
       "form": "t1",
       "formLine": "167 (puis 48400 ou 48500)",
       "data": []
+    },
+    {
+      "id": "benefits.adjusted-family-net-income",
+      "amount": 83873.00,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.base-amount",
+      "amount": 445.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.adultAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.single-supplement",
+      "amount": 234.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.maximum"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.phaseInThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.phaseInRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.reduction",
+      "amount": 1872.05,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.benefit",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "benefits.workers.working-income",
+      "amount": 85000.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 1, partie A, ligne 6 (puis ligne 16)",
+      "data": []
+    },
+    {
+      "id": "benefits.workers.adjusted-net-income",
+      "amount": 83873.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 1, partie B, ligne 15 (puis ligne 23)",
+      "data": []
+    },
+    {
+      "id": "benefits.workers.phase-in",
+      "amount": 1665.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, lignes 16 à 22",
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.workingIncomeThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.phaseInRate"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.single.maximum"
+        }
+      ]
+    },
+    {
+      "id": "benefits.workers.reduction",
+      "amount": 8472.15,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, lignes 23 à 27",
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.single.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.workers.benefit",
+      "amount": 0.00,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, ligne 28 (puis T1, ligne 45300)",
+      "data": []
+    },
+    {
+      "id": "benefits.ontario-sales-tax.base-amount",
+      "amount": 378.00,
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.amountPerPerson"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-sales-tax.reduction",
+      "amount": 2193.04,
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.singleReductionThreshold"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-sales-tax.credit",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "benefits.ontario-energy-property.occupancy-cost",
+      "amount": 3600.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 1",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.rentOccupancyCostRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.energy-component",
+      "amount": 290.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 2",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.energyComponentMaximum"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.property-tax-component",
+      "amount": 433.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 3",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.occupancyCostRate"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.occupancyCostRateMaximum"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.baseAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.reduction",
+      "amount": 1096.52,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 4, lignes B et C",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.singleReductionThreshold"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.credit",
+      "amount": 0.00,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 4, ligne D",
+      "data": []
+    },
+    {
+      "id": "benefits.total",
+      "amount": 0.00,
+      "data": []
     }
   ],
   "oracles": [
@@ -1263,11 +1484,59 @@
           "explanation": "Le calculateur ne demande pas le lieu de travail : il calcule un salarié d'un employeur de l'Ontario, le cas `ottawa-single-85000`. Ce cas attend 21 320,58 $, celui-ci 21 522,02 $, soit −201,44 $ : le cas inverse cotise au RRQ, 6,30 % au lieu de 5,95 % des gains de base (71 100,00 $), la deuxième cotisation supplémentaire étant la même, moins les crédits plus élevés (le cas `ottawa-single-85000` cotise au RPC, dont la cotisation de base (3 519,45 $, 4,95 %) donne les crédits, celui-ci au RRQ (3 768,30 $, 5,3 % des mêmes gains), soit 248,85 $ de montant de plus, donc 248,85 $ × 0,14 de crédit fédéral et 248,85 $ × 0,0505 de crédit de l'Ontario de plus). Le reste de l'écart, +0,42 $, est l'arrondi au dollar du calculateur, l'écart du cas `ottawa-single-85000`."
         }
       ]
+    },
+    {
+      "source": "cra-calculateur-prestations-enfants-familles",
+      "capture": "2026-11-25-cra-cfbc-ottawa-commuter-85000",
+      "flow": "cra-cfbc",
+      "lines": [
+        {
+          "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, montant trimestriel × 4",
+          "amount": 0.00,
+          "from": ["groceries"],
+          "add": ["benefits.groceries.benefit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Crédit de taxe de vente de l’Ontario, montant mensuel × 12",
+          "amount": 0.00,
+          "from": ["sales-tax"],
+          "add": ["benefits.ontario-sales-tax.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et l’impôt foncier, montant mensuel × 12",
+          "amount": 0.00,
+          "from": ["energy-property"],
+          "add": ["benefits.ontario-energy-property.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Prestation Trillium de l’Ontario, montant mensuel × 12",
+          "amount": 0.00,
+          "from": ["trillium"],
+          "add": ["benefits.ontario-sales-tax.credit", "benefits.ontario-energy-property.credit"],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Montant annuel de l’AACT (avance de l’Allocation canadienne pour les travailleurs)",
+          "amount": 0.00,
+          "from": ["workers-advance"],
+          "add": ["benefits.workers.benefit"],
+          "expected": 0.00,
+          "gap": 0.00
+        }
+      ]
     }
   ],
   "verification": {
     "status": "captured",
     "by": "agent",
-    "on": "2026-11-25"
+    "on": "2026-11-25",
+    "note": "Lignes des allocations et crédits remboursables ajoutées le 2026-11-25 (tâche 2.12) : benefits.adjusted-family-net-income, benefits.groceries.*, benefits.workers.*, benefits.ontario-sales-tax.*, benefits.ontario-energy-property.* et benefits.total, avec leurs relevés d'oracle ; les lignes précédentes et leurs relevés ne changent pas."
   }
 }

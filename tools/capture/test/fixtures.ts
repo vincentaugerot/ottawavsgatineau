@@ -6,7 +6,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PDOC_PAGE, QUEBEC_PAGE, TAXTIPS_PAGE } from './oracle-pages.ts';
+import { CFBC_PAGE, PDOC_PAGE, QUEBEC_PAGE, TAXTIPS_PAGE } from './oracle-pages.ts';
 
 export const RATES_PAGE = `<!doctype html>
 <html lang="fr">
@@ -43,8 +43,9 @@ export async function startServer(): Promise<{ server: Server; baseUrl: string }
     switch (request.url) {
       case '/quebec.html':
       case '/taxtips.html':
+      case '/cfbc.html':
         response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-        response.end(request.url === '/quebec.html' ? QUEBEC_PAGE : TAXTIPS_PAGE);
+        response.end(request.url === '/quebec.html' ? QUEBEC_PAGE : request.url === '/taxtips.html' ? TAXTIPS_PAGE : CFBC_PAGE);
         return;
       case '/rates.html':
         response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });

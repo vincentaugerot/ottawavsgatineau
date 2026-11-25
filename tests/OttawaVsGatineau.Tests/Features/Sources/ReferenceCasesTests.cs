@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using OttawaVsGatineau.Features.Sources;
 
@@ -25,6 +26,14 @@ public sealed partial class ReferenceCasesTests : IDisposable
     private const string PdocReading = "2026-11-24-cra-cdrp-ottawa-single-30000";
 
     private const string TaxTipsReading = "2026-11-24-taxtips-impot-ottawa-single-30000";
+
+    // The reading of the benefits calculator of the CRA (task 2.12), and the counter-check by hand of a case counter-checked in the tests.
+    private const string CfbcReading = "2026-11-25-cra-cfbc-ottawa-single-30000";
+
+    private const string CfbcFlow = "\"flow\": \"cra-cfbc\",";
+
+    private const string CfbcCounterCheck =
+        $"{CfbcFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"note\": \"Rempli à la main : les 11 montants lus sont ceux du relevé de l'agent.\" }},";
 
     // A reading of the CDRP redone by the maintainer, in the tests a copy of the capture of the agent under another id.
     private const string MyPdocReading = "2026-11-25-cra-cdrp-ottawa-single-30000";
@@ -324,8 +333,31 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*) starts with adult-1. or adult-2.");
+            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*) and its benefits (benefits.*) starts with adult-1. or adult-2.");
         errors.ShouldContain($"{Couple}: lines[48].id: 'adult-3.cpp.base' names an adult the household does not have: a couple has adult-1. and adult-2.");
+    }
+
+    [Fact]
+    public void Reports_a_benefit_of_a_couple_given_to_one_of_its_adults()
+    {
+        CopyCouple(
+            json => json.Replace("\"id\": \"benefits.total\"", "\"id\": \"adult-1.benefits.total\""),
+            sheet => sheet.Replace("| `benefits.total` |", "| `adult-1.benefits.total` |"));
+
+        ErrorsOfCopy().ShouldContain(
+            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*) are those of the household, without prefix.");
+    }
+
+    [Fact]
+    public void Reports_the_lines_of_the_rent_without_the_rent_of_the_household_and_a_rent_that_is_not_in_cents()
+    {
+        Copy(json => json.Replace("    \"annualRent\": 18000.00,\n", ""));
+
+        ErrorsOfCopy().ShouldBe([$"{Case}: household.annualRent: missing: the lines benefits.ontario-energy-property.* are computed on the rent of the household."]);
+
+        Copy(json => json.Replace("\"annualRent\": 18000.00", "\"annualRent\": -1.005"));
+
+        ErrorsOfCopy().ShouldBe([$"{Case}: household.annualRent: -1.005 is not an amount in dollars and cents, zero or more."]);
     }
 
     [Fact]
@@ -441,7 +473,8 @@ public sealed partial class ReferenceCasesTests : IDisposable
     {
         Copy(json => CounterChecked(json
             .Replace(PdocFlow, $"{PdocFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"capture\": \"{MyPdocReading}\" }},")
-            .Replace(TaxTipsFlow, $"{TaxTipsFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"note\": \"Rempli à la main : les 27 montants lus sont ceux du relevé de l'agent.\" }},")));
+            .Replace(TaxTipsFlow, $"{TaxTipsFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"note\": \"Rempli à la main : les 27 montants lus sont ceux du relevé de l'agent.\" }},")
+            .Replace(CfbcFlow, CfbcCounterCheck)));
         var captures = CopyCaptures((MyPdocReading, PdocReading));
 
         ErrorsOfCopy(captures).ShouldBeEmpty();
@@ -450,7 +483,9 @@ public sealed partial class ReferenceCasesTests : IDisposable
     [Fact]
     public void Reports_a_counter_checked_case_with_a_reading_that_was_not_redone()
     {
-        Copy(json => CounterChecked(json.Replace(PdocFlow, $"{PdocFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"capture\": \"{MyPdocReading}\" }},")));
+        Copy(json => CounterChecked(json
+            .Replace(PdocFlow, $"{PdocFlow}\n      \"counterCheck\": {{ \"on\": \"2026-11-25\", \"capture\": \"{MyPdocReading}\" }},")
+            .Replace(CfbcFlow, CfbcCounterCheck)));
         var captures = CopyCaptures((MyPdocReading, PdocReading));
 
         ErrorsOfCopy(captures).ShouldBe(
@@ -505,7 +540,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
     private static partial Regex OracleBlock();
 
     // The capture of a form of a case file.
-    [GeneratedRegex("\"capture\": \"(?<id>2026-11-24-cra-[a-z0-9-]+-2025)\"")]
+    [GeneratedRegex("\"capture\": \"(?<id>2026-11-2[45]-cra-[a-z0-9-]+-202[56])\"")]
     private static partial Regex FormCapture();
 
     // An explanation of a gap, with the comma that precedes it.
@@ -526,7 +561,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
     private string CopyCaptures(params (string Id, string From)[] copies)
     {
         var captures = Path.Combine(_root, "data", "captures");
-        var real = new[] { PdocReading, TaxTipsReading }
+        var real = new[] { PdocReading, TaxTipsReading, CfbcReading }
             .Concat(FormCapture().Matches(File.ReadAllText(Path.Combine(Repository.Root, Case))).Select(match => match.Groups["id"].Value))
             .Select(id => (Id: id, From: id));
         foreach (var (id, from) in real.Concat(copies))
@@ -557,6 +592,13 @@ public sealed partial class ReferenceCasesTests : IDisposable
     {
         Write(Couple, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Couple)).ReplaceLineEndings("\n")));
         Write(CoupleWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, CoupleWorksheet)).ReplaceLineEndings("\n")));
+    }
+
+    // The index of a line in the lines of a real case, as an error names it.
+    private static int LineIndexOf(string path, string id)
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, path)));
+        return document.RootElement.GetProperty("lines").EnumerateArray().Select(line => line.GetProperty("id").GetString()).ToList().IndexOf(id);
     }
 
     private void Write(string path, string text)

@@ -65,8 +65,8 @@ public sealed class OttawaCommuterCasesTests
         var taxes = TaxesOn(reference.EmploymentIncome);
         var single = SingleTaxesOn(reference.EmploymentIncome);
 
-        reference.OracleLines.Where(line => !line.ReadsTheCashFlow).ShouldNotBeEmpty();
-        foreach (var line in reference.OracleLines.Where(line => !line.ReadsTheCashFlow))
+        reference.OracleLines.Where(line => !line.ReadsTheCashFlow && !line.ReadsTheBenefits).ShouldNotBeEmpty();
+        foreach (var line in reference.OracleLines.Where(line => !line.ReadsTheCashFlow && !line.ReadsTheBenefits))
         {
             var where = $"{caseId}: {line.Source}: {line.Label}";
             var computed = line.In(taxes.Trace);
