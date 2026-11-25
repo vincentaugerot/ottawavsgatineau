@@ -89,7 +89,7 @@ Revenu Québec décrit exactement la situation du navetteur, sans retenue du RQA
 > « 8. Un employé résidant au Québec travaillant pour une compagnie québécoise à l’extérieur du Québec au Canada se faisant prélever l’assurance-emploi au taux régulier : • L’employeur a un établissement au Canada à l’extérieur du Québec où l’employé se présente au travail et l’employé est payé d’un établissement de l’employeur au Québec. • La retenue à la source et la cotisation de l’employeur ne sont pas requises et l’employé doit payer lui-même sa cotisation au RQAP (article 51). »
 > (`revenu-quebec-interpretation-07-010276-001`, capture `2026-11-24-revenu-quebec-interpretation-07-010276-001`, situation 8, page 9)
 
-**Niveau.** 1 pour les taux de 2026 et pour le cas inverse ; 1 pour le navetteur (situation 8, même si son employeur y est québécois : c'est l'établissement où il se présente qui décide) ; la lettre date de 2010 et ne lie pas comme la loi : son actualité est à confirmer par le guide de l'employeur TP-1015.G de 2026 (demandé).
+**Niveau.** 1 pour les taux de 2026 et pour le cas inverse ; 1 pour le navetteur (situation 8, même si son employeur y est québécois : c'est l'établissement où il se présente qui décide) ; la lettre date de 2010 et ne lie pas comme la loi : son actualité est à confirmer par le guide de l'employeur TP-1015.G de 2026 (capturé, `2026-11-25-revenu-quebec-tp1015g-2026`, à lire par 2.2).
 
 ## 3. Ce que les déclarations rattrapent
 
@@ -126,7 +126,7 @@ Côté Québec, la TP-1 renvoie à l'annexe R :
 
 **Effet, dérivé (niveau 2 sur les formulaires de 2025, 3 pour 2026).** En 2026, à 85 000 $ : AE retenue 1 123,07 $ ; AE au taux du Québec 68 900 $ × 1,30 % = 895,70 $ ; trop-payé d'AE 227,37 $ ; RQAP à payer 85 000 $ × 0,43 % = 365,50 $ ; paiement net en trop d'AE nul, les 227,37 $ vont à Revenu Québec, et il reste 138,13 $ de RQAP à payer au Québec. AE et RQAP coûtent au total 1 261,20 $, exactement ce que paie un salarié de Gatineau (895,70 $ + 365,50 $) : **sur l'année, l'AE et le RQAP du navetteur sont ceux d'un résident du Québec** ; seule la trésorerie change.
 
-**À confirmer.** L'annexe R de la TP-1 (demandée) : comment la ligne 439 compte la part du trop-payé d'AE que l'ARC transfère, pour que les 227,37 $ ne soient pas payés deux fois. Le seuil de 2 000 $ et la forme de l'annexe 10 de 2026. Les taux de 2026 (1,30 % et 0,43 %, 103 000 $) sont déjà cités dans `data/2026/`.
+**À confirmer.** L'annexe R de la TP-1 (capturée, `2026-11-25-revenu-quebec-tp1-annexe-r-2025`, à lire par 2.2) : comment la ligne 439 compte la part du trop-payé d'AE que l'ARC transfère, pour que les 227,37 $ ne soient pas payés deux fois. Le seuil de 2 000 $ et la forme de l'annexe 10 de 2026. Les taux de 2026 (1,30 % et 0,43 %, 103 000 $) sont déjà cités dans `data/2026/`.
 
 ### Le RPC dans la T1 d'un résident du Québec
 
@@ -169,7 +169,7 @@ Le revenu d'emploi hors du Québec entre à la ligne 101 comme tout salaire (la 
 > « Vous devez inclure à la ligne 101 les revenus d’emploi que vous avez gagnés hors du Québec. »
 > (`revenu-quebec-tp1-guide-2025`, capture `2026-11-24-revenu-quebec-tp1-guide-2025`, ligne 101, page 20)
 
-**Niveau.** 3. Que la ligne 248 déduise les suppléments du RPC comme ceux du RRQ (`$.qpp.quebecTaxTreatment`, déjà cité par les dépenses fiscales) est une lecture : le LE-35 n'est pas capturé (demandé).
+**Niveau.** 3. Que la ligne 248 déduise les suppléments du RPC comme ceux du RRQ (`$.qpp.quebecTaxTreatment`, déjà cité par les dépenses fiscales) est une lecture : le LE-35 est capturé dans son édition de 2026 (`2026-11-25-revenu-quebec-le35-2025`, dont l'identifiant dit 2025 alors que le formulaire publié est celui d'octobre 2026), à lire par 2.2.
 
 ### Les trop-payés
 
@@ -318,7 +318,7 @@ Le transfert de la ligne 454 compte dans ce calcul :
 
 **La première année** (note de la réponse, hors du calcul de la v1) : si l'impôt net du Québec de 2025 et de 2024 ne dépassait pas 1 800 $, par exemple quand la personne travaillait au Québec, aucun acompte n'est dû en 2026 et tout le solde est dû le 30 avril 2027. C'est l'année des surprises : le site le dit au navetteur qui commence.
 
-**Niveau.** 1 pour le seuil, les échéances et les intérêts du Québec ; 3 pour la date du solde de 2026 (le 30 avril 2027, par la règle de 2025, le guide de 2026 n'étant pas publié) et pour le montant de chaque acompte : la publication IN-105 et le formulaire TP-1026 sont demandés.
+**Niveau.** 1 pour le seuil, les échéances et les intérêts du Québec ; 3 pour la date du solde de 2026 (le 30 avril 2027, par la règle de 2025, le guide de 2026 n'étant pas publié) et pour le montant de chaque acompte : la publication IN-105 et le formulaire TP-1026 sont capturés (`2026-11-25-revenu-quebec-in105`, `2026-11-25-revenu-quebec-tp1026-2026`), à lire par 2.2.
 
 ## 6. Ce qui décide des retenues et des cotisations
 
@@ -344,7 +344,7 @@ Revenu Québec applique la même règle à un télétravailleur qui réside en O
 
 ## 7. Le cas inverse : résident d'Ottawa, employeur à Gatineau
 
-Il se calcule. Le coût annuel n'utilise que des valeurs déjà citées ; seule la retenue de l'impôt du Québec, pour la trésorerie, attend les formules de Revenu Québec (TP-1015.F, demandée).
+Il se calcule. Le coût annuel n'utilise que des valeurs déjà citées ; seule la retenue de l'impôt du Québec, pour la trésorerie, attend les formules de Revenu Québec (TP-1015.F, capturée, `2026-11-25-revenu-quebec-tp1015f-2026`, à lire par 2.2).
 
 **Cotisations retenues.** RRQ, AE au taux du Québec et RQAP, quelle que soit la résidence (section 2, niveau 1).
 
@@ -443,7 +443,7 @@ Tous les taux, maximums et formules de cotisation et d'impôt que le navetteur e
 | `data/2026/quebec/settlement.json` `$.instalments.threshold` | 1800 | `revenu-quebec-tp1-guide-2025` | `2026-11-24-revenu-quebec-tp1-guide-2025` | 1 : écrit « Pour l’année d’imposition 2026 » |
 | `data/2026/quebec/settlement.json` `$.instalments.dueDates[0..3]` | les mêmes quatre dates | `revenu-quebec-tp1-guide-2025` | `2026-11-24-revenu-quebec-tp1-guide-2025` | 1 |
 | `data/2026/quebec/settlement.json` `$.qpipOutsideQuebec.minimumWorkIncome` | 2000 | `revenu-quebec-interpretation-07-010276-001` | `2026-11-24-revenu-quebec-interpretation-07-010276-001` | 3 : « d’au moins 2 000 $ » (articles 50, 54 et 55, 2010) ; à recouper par l'annexe R |
-| `data/2026/quebec/withholding.json` (les paramètres des formules de retenue de l'impôt du Québec de 2026) | à relever | TP-1015.F (Revenu Québec, demandée) | à prendre par le mainteneur | 1 attendu |
+| `data/2026/quebec/withholding.json` (les paramètres des formules de retenue de l'impôt du Québec de 2026) | à relever | `revenu-quebec-tp1015f-2026` | `2026-11-25-revenu-quebec-tp1015f-2026` | 1 attendu |
 
 Ne sont pas proposés, faute d'usage dans la v1 : le taux prescrit des intérêts (fédéral et Québec), les 10 % et 75 % du Québec, la pénalité fédérale : les cas supposent des acomptes payés à temps. Les règles du RC381, de l'annexe 10 et du T2204 sont des calculs sur des valeurs existantes : elles vont dans le domaine, chacune avec sa citation dans la trace (lignes ci-dessous).
 
@@ -503,6 +503,8 @@ Proposée au mainteneur, sans modifier la spec :
 
 ## Demande au mainteneur : les documents de Revenu Québec de la phase 2
 
+**Reçus le 2026-11-25.** Le mainteneur a téléchargé les onze PDF et les a enregistrés avec `--file` (`acquisition` : `manual-download`) ; chacun est au registre (sources `revenu-quebec-tp1-annexe-r-2025`, `-tp1-annexe-a-2025`, `-tp1-annexe-c-2025`, `-tp1-annexe-d-2025`, `-tp1-annexe-p-2025`, `-le35-2026`, `-tp1015f-2026`, `-tp1015g-2026`, `-tp10153-2026`, `-in105`, `-tp1026-2026`), sous l'identifiant de capture du tableau, daté du 2026-11-25. Éditions publiées : annexes de 2025 (2025-12), LE-35 d'octobre 2026, pour l'année 2026 (son identifiant de capture dit 2025, une capture ne se renomme pas), TP-1015.F, TP-1015.G et TP-1015.3 de janvier 2026, TP-1026 de février 2026, IN-105 de mai 2025. Aucune citation n'en est encore tirée : les tâches qui les lisent les citent.
+
 Revenu Québec refuse l'outil de capture (complément de D4). Voici, en une seule demande pour toute la phase (2.1, 2.2, 2.3, 2.6, 2.9 et 2.11), les PDF à télécharger dans un navigateur, depuis le site de Revenu Québec, et à enregistrer avec `--file`. Le guide de la TP-1 de 2025, la TP-1 et ses annexes B et U et les grilles de calcul sont déjà dans `data/captures/` : ils ne sont pas redemandés.
 
 Sur un Mac : `corepack` devant `pnpm`, et le PDF hors de `~/Downloads` et de `~/Documents` (macOS refuse l'accès au Terminal) ; l'identifiant prend la date du jour du téléchargement à la place de `<aaaa-mm-jj>`. Pour chaque document :
@@ -511,18 +513,18 @@ Sur un Mac : `corepack` devant `pnpm`, et le PDF hors de `~/Downloads` et de `~/
 corepack pnpm --dir tools/capture capture --url <URL officielle du PDF> --file <chemin du PDF> --id <aaaa-mm-jj>-revenu-quebec-<sujet>
 ```
 
-| Pour | Document | Identifiant proposé | URL officielle |
+| Pour | Document | Identifiant de capture | URL officielle |
 |---|---|---|---|
-| 2.1 à 2.3, navetteur | Annexe R de la TP-1 de 2025 (RQAP, travail hors du Québec) | `<aaaa-mm-jj>-revenu-quebec-tp1-annexe-r-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.R%282025-12%29.pdf`, sur le modèle de l'annexe B déjà capturée : à vérifier dans le navigateur |
-| 2.1 à 2.3, navetteur | LE-35, Cotisation et déduction relatives au RRQ ou au RPC, de 2025 | `<aaaa-mm-jj>-revenu-quebec-le35-2025` | celle de sa fiche sur revenuquebec.ca |
-| 2.2 et 2.3, cas inverse | TP-1015.F, formules de calcul des retenues à la source, en vigueur le 1er janvier 2026 | `<aaaa-mm-jj>-revenu-quebec-tp1015f-2026` | celle de sa fiche sur revenuquebec.ca |
-| 2.2, navetteur et cas inverse | TP-1015.G, Guide de l'employeur, retenues à la source et cotisations, de 2026 | `<aaaa-mm-jj>-revenu-quebec-tp1015g-2026` | celle de sa fiche sur revenuquebec.ca |
-| 2.2, navetteur | TP-1015.3, Déclaration pour la retenue d'impôt, de 2026 | `<aaaa-mm-jj>-revenu-quebec-tp10153-2026` | celle de sa fiche sur revenuquebec.ca |
-| 2.2, navetteur | IN-105, Les paiements d'impôt par acomptes provisionnels | `<aaaa-mm-jj>-revenu-quebec-in105` | celle de sa fiche sur revenuquebec.ca |
-| 2.2, navetteur | TP-1026, Calcul des acomptes provisionnels des particuliers, de 2026 | `<aaaa-mm-jj>-revenu-quebec-tp1026-2026` | celle de sa fiche sur revenuquebec.ca |
-| 2.9, familles | Annexe A de la TP-1 de 2025 (personnes à charge) | `<aaaa-mm-jj>-revenu-quebec-tp1-annexe-a-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.A%282025-12%29.pdf`, à vérifier |
-| 2.9, familles | Annexe C de la TP-1 de 2025 (crédit d'impôt pour frais de garde d'enfants) | `<aaaa-mm-jj>-revenu-quebec-tp1-annexe-c-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.C%282025-12%29.pdf`, à vérifier |
-| 2.11, allocations | Annexe D de la TP-1 de 2025 (crédit d'impôt pour solidarité) | `<aaaa-mm-jj>-revenu-quebec-tp1-annexe-d-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.D%282025-12%29.pdf`, à vérifier |
-| 2.6 et 2.11, couples et allocations | Annexe P de la TP-1 de 2025 (prime au travail) | `<aaaa-mm-jj>-revenu-quebec-tp1-annexe-p-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.P%282025-12%29.pdf`, à vérifier |
+| 2.1 à 2.3, navetteur | Annexe R de la TP-1 de 2025 (RQAP, travail hors du Québec) | `2026-11-25-revenu-quebec-tp1-annexe-r-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.R%282025-12%29.pdf` |
+| 2.1 à 2.3, navetteur | LE-35, Cotisation et déduction relatives au RRQ ou au RPC (édition publiée : 2026) | `2026-11-25-revenu-quebec-le35-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/le/LE-35%282026-10%29.pdf` |
+| 2.2 et 2.3, cas inverse | TP-1015.F, formules de calcul des retenues à la source, en vigueur le 1er janvier 2026 | `2026-11-25-revenu-quebec-tp1015f-2026` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.F%282026-01%29.pdf` |
+| 2.2, navetteur et cas inverse | TP-1015.G, Guide de l'employeur, retenues à la source et cotisations, de 2026 | `2026-11-25-revenu-quebec-tp1015g-2026` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.G%282026-01%29.pdf` |
+| 2.2, navetteur | TP-1015.3, Déclaration pour la retenue d'impôt, de 2026 | `2026-11-25-revenu-quebec-tp10153-2026` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.3%282026-01%29.pdf` |
+| 2.2, navetteur | IN-105, Les paiements d'impôt par acomptes provisionnels | `2026-11-25-revenu-quebec-in105` | `https://www.revenuquebec.ca/documents/fr/publications/in/IN-105%282025-05%29.pdf` |
+| 2.2, navetteur | TP-1026, Calcul des acomptes provisionnels des particuliers, de 2026 | `2026-11-25-revenu-quebec-tp1026-2026` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1026%282026-02%29.pdf` |
+| 2.9, familles | Annexe A de la TP-1 de 2025 (personnes à charge) | `2026-11-25-revenu-quebec-tp1-annexe-a-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.A%282025-12%29.pdf` |
+| 2.9, familles | Annexe C de la TP-1 de 2025 (crédit d'impôt pour frais de garde d'enfants) | `2026-11-25-revenu-quebec-tp1-annexe-c-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.C%282025-12%29.pdf` |
+| 2.11, allocations | Annexe D de la TP-1 de 2025 (crédit d'impôt pour solidarité) | `2026-11-25-revenu-quebec-tp1-annexe-d-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.D%282025-12%29.pdf` |
+| 2.6 et 2.11, couples et allocations | Annexe P de la TP-1 de 2025 (prime au travail) | `2026-11-25-revenu-quebec-tp1-annexe-p-2025` | `https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.P%282025-12%29.pdf` |
 
 Le supplément pour famille monoparentale est dans l'annexe B déjà capturée (`2026-11-24-revenu-quebec-tp1-annexe-b-2025`), et le transfert des crédits entre conjoints de 2.6 dans la TP-1 et ses grilles déjà capturées : 2.6 et 2.9 y vérifient d'abord leurs textes, et ne s'arrêtent que pour un document que cette liste a manqué. Les lettres d'interprétation de Revenu Québec, servies par les Publications du Québec, acceptent l'outil : elles sont déjà capturées.

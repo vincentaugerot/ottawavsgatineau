@@ -395,6 +395,105 @@
       "authority": "A",
       "authorityJustification": "Revenu Québec administre les retenues à la source du Québec et publie, par les Publications du Québec, cette interprétation officielle de la province d’emploi d’un employé en télétravail ; elle ne lie pas comme la loi, ce que dit son niveau d’interprétation.",
       "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-r-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe R, Cotisation au Régime québécois d’assurance parentale (RQAP), 2025 (TP-1.D.R)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.R%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers et la cotisation au Régime québécois d’assurance parentale du travailleur hors du Québec ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le calcul de la ligne 439 que suivent le navetteur et ses feuilles de calcul (2.2 et 2.3).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-a-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe A, Montant pour personnes à charge et montant transféré par un enfant aux études, 2025 (TP-1.D.A)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.A%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne les montants pour personnes à charge des familles (2.9).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-c-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe C, Crédit d’impôt pour frais de garde d’enfants, 2025 (TP-1.D.C)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.C%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers et ses crédits ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le crédit d’impôt pour frais de garde des familles (2.9).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-d-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe D, Crédit d’impôt pour solidarité, 2025 (TP-1.D.D)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.D%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers et le crédit d’impôt pour solidarité ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le calcul du crédit d’impôt pour solidarité des allocations (2.11).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1-annexe-p-2025",
+      "publisher": "Revenu Québec",
+      "title": "Annexe P, Crédits d’impôt relatifs à la prime au travail, 2025 (TP-1.D.P)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.P%282025-12%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Annexe de la déclaration TP-1 de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers et la prime au travail ; la version de 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le calcul de la prime au travail des couples et des allocations (2.6 et 2.11).",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-le35-2026",
+      "publisher": "Revenu Québec",
+      "title": "Cotisation et déduction relatives au RRQ ou au RPC, 2026 (LE-35)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/le/LE-35%282026-10%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de Revenu Québec, qui administre l’impôt du Québec sur le revenu des particuliers ; l’édition d’octobre 2026, pour l’année 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne la déduction des cotisations au RPC d’un résident du Québec (ligne 248), que suit le navetteur.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1015f-2026",
+      "publisher": "Revenu Québec",
+      "title": "Formules pour le calcul des retenues à la source et des cotisations, 2026 (TP-1015.F)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.F%282026-01%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Guide de Revenu Québec, qui administre les retenues à la source du Québec et en publie les formules ; l’édition de janvier 2026, en vigueur le 1er janvier 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne la retenue de l’impôt du Québec du cas inverse.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1015g-2026",
+      "publisher": "Revenu Québec",
+      "title": "Guide de l’employeur, retenues à la source et cotisations, 2026 (TP-1015.G)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.G%282026-01%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Guide de Revenu Québec, qui administre les retenues à la source et les cotisations de l’employeur du Québec ; l’édition de janvier 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne la règle d’établissement de l’employeur et la retenue sur demande.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp10153-2026",
+      "publisher": "Revenu Québec",
+      "title": "Déclaration pour la retenue d’impôt, 2026 (TP-1015.3)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.3%282026-01%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire prescrit de Revenu Québec, qui administre les retenues à la source du Québec ; l’édition de janvier 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne la retenue d’impôt supplémentaire que le salarié demande à son employeur.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-in105",
+      "publisher": "Revenu Québec",
+      "title": "Les paiements d’impôt par acomptes provisionnels (IN-105)",
+      "url": "https://www.revenuquebec.ca/documents/fr/publications/in/IN-105%282025-05%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Publication de Revenu Québec, qui administre l’impôt du Québec et ses acomptes provisionnels ; l’édition de mai 2025, la plus récente publiée, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne les règles des acomptes du navetteur.",
+      "language": "fr"
+    },
+    {
+      "id": "revenu-quebec-tp1026-2026",
+      "publisher": "Revenu Québec",
+      "title": "Calcul des acomptes provisionnels des particuliers, 2026 (TP-1026)",
+      "url": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1026%282026-02%29.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de Revenu Québec, qui administre l’impôt du Québec et ses acomptes provisionnels ; l’édition de février 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le calcul du montant de chaque acompte de 2026.",
+      "language": "fr"
     }
   ]
 }
