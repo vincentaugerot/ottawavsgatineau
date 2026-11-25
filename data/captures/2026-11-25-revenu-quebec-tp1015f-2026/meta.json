@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-25-revenu-quebec-tp1015f-2026",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1015.F%282026-01%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-25T08:52:03.337Z",
+  "httpStatus": null,
+  "title": "Formules pour le calcul des retenues à la source et des cotisations",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 55,
+  "fileSha256": "a65675dc6ad2bfc6c4fe2695d4914a57f381eccc9b8b1e1c581b7c9c8a18e72b",
+  "textSha256": "a9af99d7885948d2ad71b48337baa8655a0120a80b8fb4bab04554b072cc1027",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1015.F.pdf",
+    "modifiedAt": "2026-11-25T08:22:48.682Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": null
+  }
+}

@@ -1,0 +1,527 @@
+LE-35 (2026-10)
+1 de 10
+Ce formulaire s’adresse à vous si vous résidiez au Québec le 31 décembre 2026 et que vous avez versé des cotisations au Régime de pensions
+du Canada (RPC) ou reçu un salaire admissible au RPC.
+Il sert à calculer les montants que vous devez inscrire aux lignes 248, 445 et 452 de votre déclaration de revenus. Notez que vous ne devez pas joindre
+ce formulaire à votre déclaration, mais le conserver dans vos dossiers.
+Avant de remplir ce formulaire, prenez connaissance des renseignements importants relatifs à certaines lignes, aux pages 8 à 10.
+1 Cotisation payée en trop au RRQ ou au RPC
+Maximum des gains admissibles au RPC (voyez les renseignements à la page 8) 1
+Maximum supplémentaire des gains admissibles au RPC (voyez les renseignements à la page 8) 1.1
+Maximum des gains admissibles au RRQ (voyez les renseignements à la page 9) 2
+Maximum supplémentaire des gains admissibles au RRQ (voyez les renseignements à la page 9) 2.1
+1.1 Cotisation requise au RPC
+Salaire admissible au RPC (montant de la ligne 96.1 de votre déclaration) 3
+Montant de la ligne 3 4
+Salaire admissible au RRQ (montant de la ligne 98.1 de votre déclaration) + 5
+Additionnez les montants des lignes 4 et 5. = 6
+Montant de la ligne 3 divisé par celui de la ligne 6 (incluez six décimales après la virgule) = 7
+Exemption personnelle au RPC (voyez les renseignements à la page 8) × 8
+Taux de la ligne 7 multiplié par le montant de la ligne 8 = 9
+Taux de la ligne 7 10
+Maximum des gains admissibles au RPC (montant de la ligne 1) 11
+Exemption personnelle au RPC (montant de la ligne 8) – 12
+Montant de la ligne 11 moins celui de la ligne 12 = 13
+Taux de la ligne 10 multiplié par le montant de la ligne 13 = 14
+Salaire admissible au RPC (montant de la ligne 3) 15
+Montant de la ligne 9 – 16
+Montant de la ligne 15 moins celui de la ligne 16. Si le résultat est négatif, inscrivez 0. = 17
+Inscrivez le moins élevé des montants des lignes 14 et 17. 18
+× 4,95 %
+Montant de la ligne 18 multiplié par 4,95 % Cotisation de base requise au RPC = 20
+Montant de la ligne 18 21
+× 1,00 %
+Montant de la ligne 21 multiplié par 1,00 % Première cotisation supplémentaire requise au RPC = 22
+Maximum supplémentaire des gains admissibles au RPC (montant de la ligne 1.1) 23
+Montant de la ligne 1 – 23.1
+Montant de la ligne 23 moins celui de la ligne 23.1 = 23.2
+Taux de la ligne 7 × 23.3
+Montant de la ligne 23.2 multiplié par le taux de la ligne 23.3 = 23.4
+Montant de la ligne 3 23.5
+Montant de la ligne 1 23.6
+Taux de la ligne 7 × 23.7
+Montant de la ligne 23.6 multiplié par le taux de la ligne 23.7 = 23.8
+Montant de la ligne 23.5 moins celui de la ligne 23.8. Si le résultat est négatif, inscrivez 0. = 23.9
+Inscrivez le moins élevé des montants des lignes 23.4 et 23.9. 24
+× 4,00 %
+Montant de la ligne 24 multiplié par 4,00 % Deuxième cotisation supplémentaire requise au RPC = 25
+Cotisation et déduction relatives au RRQ ou au RPC
+
+LE-35 (2026-10)
+2 de 101.2 Cotisation requise au RRQ
+Salaire admissible au RRQ (montant de la ligne 5) 30
+Revenus nets d’entreprise (ligne 27 de l’annexe L de votre déclaration). Si ce montant est négatif,
+inscrivez 0. Pour savoir si le montant à inscrire doit être calculé au prorata du nombre de mois à
+considérer, voyez les renseignements à la page 9. 31
+Rétribution cotisable d’un responsable d’une ressource de type familial ou d’une ressource
+intermédiaire (ligne 40 de l’annexe L de votre déclaration). Pour savoir si le montant à inscrire doit
+être calculé au prorata du nombre de mois à considérer, voyez les renseignements à la page 9. + 32
+Additionnez les montants des lignes 31 et 32. = 32.1
+Revenus nets d’entreprise qui vous donnent droit à une déduction à la ligne 293 de votre déclaration
+et rétribution cotisable qui constitue un revenu « situé » dans une réserve ou un « local », qui sont
+inclus à la ligne 32.1 et pour lesquels vous ne choisissez pas de verser une cotisation au RRQ – 32.2
+Montant de la ligne 32.1 moins celui de la ligne 32.2. Si le résultat est négatif, inscrivez 0. = 32.3
+Revenus d’emploi pour lesquels vous désirez verser une cotisation facultative (voyez les renseignements à la page 10) + 33
+Additionnez les montants des lignes 30, 32.3 et 33. = 34
+Exemption personnelle au RRQ (voyez les renseignements à la page 9) 35
+Inscrivez le moins élevé des montants des lignes 3 et 9. – 36
+Montant de la ligne 35 moins celui de la ligne 36. Si le résultat est négatif, inscrivez 0. = 37
+Montant de la ligne 34 moins celui de la ligne 37. Si le résultat est négatif, inscrivez 0. = 38
+Maximum des gains admissibles au RRQ (montant de la ligne 2) 39
+Exemption personnelle au RRQ (montant de la ligne 35) – 40
+Montant de la ligne 39 moins celui de la ligne 40 = 41
+Salaires pour lesquels une cotisation au RPC est requise (montant de la ligne 18) – 42
+Montant de la ligne 41 moins celui de la ligne 42 = 43
+Inscrivez le moins élevé des montants des lignes 38 et 43. 44
+× 5,30 %
+Montant de la ligne 44 multiplié par 5,30 % Cotisation de base requise au RRQ = 46
+Montant de la ligne 44 47
+× 1,00 %
+Montant de la ligne 47 multiplié par 1,00 % Première cotisation supplémentaire requise au RRQ = 48
+Salaire admissible au RRQ (montant de la ligne 5) 48.11
+Maximum des gains admissibles au RRQ (montant de la ligne 2) 48.12
+Inscrivez le résultat du calcul suivant : 1 moins le taux de la ligne 7. × 48.13
+Montant de la ligne 48.12 multiplié par le taux de la ligne 48.13 = 48.14
+Montant de la ligne 48.11 moins celui de la ligne 48.14. Si le résultat est négatif, inscrivez 0. = 48.15
+Maximum supplémentaire des gains admissibles au RRQ (montant de la ligne 2.1) 48.16
+Maximum des gains admissibles au RRQ (montant de la ligne 2) – 48.17
+Montant de la ligne 48.16 moins celui de la ligne 48.17 = 48.18
+Taux de la ligne 48.13 × 48.19
+Montant de la ligne 48.18 multiplié par le taux de la ligne 48.19 = 48.20
+Montant de la ligne 34 48.21
+Montant de la ligne 30 – 48.22
+Montant de la ligne 48.21 moins celui de la ligne 48.22. Si le résultat est négatif, inscrivez 0. = 48.23
+
+LE-35 (2026-10)
+3 de 10
+Maximum des gains admissibles au RRQ (montant de la ligne 2) 48.25
+Montant de la ligne 3 48.26
+Montant de la ligne 1 48.27
+Taux de la ligne 7 × 48.28
+Montant de la ligne 48.27 multiplié par le taux de la ligne 48.28 = 48.29
+Inscrivez le moins élevé des montants des lignes 48.26 et 48.29. – 48.30
+Montant de la ligne 5 48.32
+Montant de la ligne 2 48.33
+Inscrivez le résultat du calcul suivant : 1 moins le taux de la ligne 7. × 48.34
+Montant de la ligne 48.33 multiplié par le taux de la ligne 48.34 = 48.35
+Inscrivez le moins élevé des montants des lignes 48.32 et 48.35. – 48.36
+Montant de la ligne 48.25 moins les montants des lignes 48.30 et 48.36. Si le résultat est négatif,
+inscrivez 0. = 48.37
+Inscrivez le moins élevé des montants des lignes 48.23 et 48.37. – 48.39
+Montant de la ligne 48.23 moins celui de la ligne 48.39. Si le résultat est négatif, inscrivez 0. = 48.40
+Montant de la ligne 2.1 48.41
+Montant de la ligne 2 – 48.42
+Montant de la ligne 48.41 moins celui de la ligne 48.42 = 48.43
+Montant de la ligne 3 48.44
+Montant de la ligne 1 48.45
+Taux de la ligne 7 × 48.46
+Montant de la ligne 48.45 multiplié par le taux de la ligne 48.46 = 48.47
+Montant de la ligne 48.44 moins celui de la ligne 48.47. Si le résultat est négatif, inscrivez 0. = 48.48
+Montant de la ligne 1.1 48.49
+Montant de la ligne 1 – 48.50
+Montant de la ligne 48.49 moins celui de la ligne 48.50 = 48.51
+Taux de la ligne 7 × 48.52
+Montant de la ligne 48.51 multiplié par le taux de la ligne 48.52 = 48.53
+Inscrivez le moins élevé des montants des lignes 48.48 et 48.53. 48.54
+Inscrivez le moins élevé des montants des lignes 48.15 et 48.20. + 48.55
+Additionnez les montants des lignes 48.54 et 48.55. = 48.56
+Montant de la ligne 48.43 moins celui de la ligne 48.56. Si le résultat est négatif, inscrivez 0. = 48.57
+Montant de la ligne 48.55 48.58
+Inscrivez le moins élevé des montants des lignes 48.40 et 48.57. + 48.59
+Additionnez les montants des lignes 48.58 et 48.59. = 48.60
+× 4,00 %
+Montant de la ligne 48.60 multiplié par 4,00 % Deuxième cotisation supplémentaire requise au RRQ = 49
+1.2 Cotisation requise au RRQ (suite)
+Montant de la ligne 48.23 48.23
+
+LE-35 (2026-10)
+4 de 10
+1.3 Cotisation payée en trop au RRQ ou au RPC
+Cotisation au RPC (ligne 96 de votre déclaration) 50
+Cotisation supplémentaire au RPC (ligne 96.2 de votre déclaration) + 50.1
+Cotisation au RRQ (ligne 98 de votre déclaration) + 51
+Cotisation supplémentaire au RRQ (ligne 98.2 de votre déclaration) + 51.1
+Additionnez les montants des lignes 50 à 51.1. Cotisations au RRQ et au RPC retenues à la source = 52
+Cotisation de base requise au RPC (montant de la ligne 20) 53
+Cotisation de base requise au RRQ (montant de la ligne 46) + 54
+Additionnez les montants des lignes 53 et 54. Cotisations de base requises au RRQ et au RPC = 55
+Première cotisation supplémentaire requise au RPC
+(montant de la ligne 22) 53.1
+Deuxième cotisation supplémentaire requise au RPC
+(montant de la ligne 25) + 53.2
+Première cotisation supplémentaire requise au RRQ
+(montant de la ligne 48) + 54.1
+Deuxième cotisation supplémentaire requise au RRQ
+(montant de la ligne 49) + 54.2
+Additionnez les montants des lignes 53.1 à 54.2.
+Cotisations supplémentaires requises au RRQ et au RPC = 56
+Additionnez les montants des lignes 55 et 56. = 57
+Montant de la ligne 52 moins celui de la ligne 57. Si le résultat est négatif, inscrivez 0.
+Reportez le résultat à la ligne 452 de votre déclaration. Cotisation payée en trop au RRQ ou au RPC = 58
+1.4 Déduction pour les cotisations supplémentaires au RRQ ou au RPC
+Montant de la ligne 50 60
+× 0,168067
+Montant de la ligne 60 multiplié par 0,168067 = 61
+Montant de la ligne 51 62
+× 0,158730
+Montant de la ligne 62 multiplié par 0,158730 = 63
+Additionnez les montants des lignes 61 et 63. = 64
+Montant de la ligne 34 65
+Montant de la ligne 37 – 66
+Montant de la ligne 65 moins celui de la ligne 66 = 67
+Inscrivez le moins élevé des montants des lignes 43 et 67. 68
+× 1,00 %
+Montant de la ligne 68 multiplié par 1,00 % = 69
+Montant de la ligne 53.1 + 70
+Additionnez les montants des lignes 69 et 70. = 71
+
+LE-35 (2026-10)
+5 de 10
+Inscrivez le moins élevé des montants des lignes 64 et 71. 72
+Montant de la ligne 53.2 73
+Montant de la ligne 54.2 + 74
+Additionnez les montants des lignes 73 et 74. = 75
+Montant de la ligne 50.1 76
+Montant de la ligne 51.1 + 77
+Additionnez les montants des lignes 76 et 77. = 78
+Montant de la ligne 50 78.11
+Montant de la ligne 51 + 78.12
+Additionnez les montants des lignes 78.11 et 78.12. = 78.13
+Montant de la ligne 55 78.14
+Montant de la ligne 53.1 + 78.15
+Montant de la ligne 54.1 + 78.16
+Additionnez les montants
+des lignes 78.14 à 78.16. = 78.17
+Montant de la ligne 78.13 moins celui de la ligne 78.17.
+Si le résultat est négatif, inscrivez 0. = 78.18
+Additionnez les montants des lignes 78 et 78.18. = 78.19
+Inscrivez le moins élevé des montants des lignes 75 et 78.19. + 78.1
+Additionnez les montants des lignes 72 et 78.1.
+Reportez le résultat à la ligne 248 de votre déclaration si vous n’avez gagné aucun revenu comme travailleur autonome.
+Sinon, continuez le calcul à la partie 2. Déduction pour les cotisations supplémentaires au RRQ ou au RPC = 79
+2 Cotisation au RRQ pour un travail autonome
+Cotisation de base requise au RPC (montant de la ligne 20) 80
+Première cotisation supplémentaire requise au RPC (montant de la ligne 22) + 81
+Additionnez les montants des lignes 80 et 81. = 82
+Inscrivez le moins élevé des montants des lignes 52 et 82. 83
+÷ 5,95 %
+Montant de la ligne 83 divisé par 5,95 % = 84
+Cotisations au RRQ et au RPC retenues à la source (montant de la ligne 52) 85
+Montant de la ligne 83 – 86
+Montant de la ligne 85 moins celui de la ligne 86 = 87
+Montant de la ligne 87 divisé par 6,30 %
+÷ 6,30 %
+= 88
+Additionnez les montants des lignes 84 et 88. = 89
+Exemption personnelle au RRQ (montant de la ligne 35) + 90
+Additionnez les montants des lignes 89 et 90. = 91
+Salaires admissibles au RRQ et au RPC (montant de la ligne 6). Si aucune cotisation au RRQ ou au RPC n’a été retenue, inscrivez 0. – 92
+Montant de la ligne 91 moins celui de la ligne 92. Si le résultat est négatif, inscrivez 0. = 93
+Montant de la ligne 32.3 94
+Montant de la ligne 33 + 96
+Additionnez les montants des lignes 94 et 96. = 97
+Réduction applicable aux revenus d’un travail autonome (montant de la ligne 93) – 98
+Montant de la ligne 97 moins celui de la ligne 98. Si le résultat est négatif, inscrivez 0. = 99
+Maximum des gains cotisables pour le RRQ (montant de la ligne 41) 100
+Salaires pour lesquels des cotisations ont été versées au RRQ et au RPC (montant de la ligne 89) – 101
+Montant de la ligne 100 moins celui de la ligne 101. Si le résultat est négatif, inscrivez 0. = 102
+1.4 Déduction pour les cotisations supplémentaires au RRQ ou au RPC (suite)
+
+LE-35 (2026-10)
+6 de 10
+Inscrivez le moins élevé des montants des lignes 99 et 102. 103
+× 10,60 %
+Montant de la ligne 103 multiplié par 10,60 % = 105
+Montant de la ligne 103 106
+× 2,00 %
+Montant de la ligne 106 multiplié par 2,00 % = 107
+Salaires admissibles au RRQ et au RPC (montant de la ligne 6).
+Si aucune cotisation au RRQ ou au RPC n’a été retenue, inscrivez 0. 107.12
+Montant de la ligne 91 107.13
+Deuxième cotisation supplémentaire requise au RPC
+(montant de la ligne 25) 107.14
+Cotisation supplémentaire au RPC (montant de la ligne 50.1) 107.16
+Cotisation supplémentaire au RRQ (montant de la ligne 51.1) + 107.17
+Additionnez les montants des lignes 107.16 et 107.17. = 107.18
+Inscrivez le moins élevé des montants des lignes 107.14 et 107.18. 107.19
+÷ 4,00 %
+Montant de la ligne 107.19 divisé par 4,00 % = 107.20
+Cotisations supplémentaires au RRQ et au RPC retenues à la
+source (montant de la ligne 107.18) 107.21
+Montant de la ligne 107.19 – 107.22
+Montant de la ligne 107.21 moins celui de la ligne 107.22 = 107.23
+÷ 4,00 %
+Montant de la ligne 107.23 divisé par 4,00 % = 107.24
+Cotisations au RRQ et au RPC retenues à la source (total des
+montants des lignes 50 et 51) 107.43
+Cotisations de base et premières cotisations requises au RRQ et
+au RPC (total des montants des lignes 55, 53.1 et 54.1) – 107.44
+Montant de la ligne 107.43 moins celui de la ligne 107.44.
+Si le résultat est négatif, inscrivez 0. = 107.45
+÷ 4,00 %
+Montant de la ligne 107.45 divisé par 4,00 % = 107.46
+Si un montant est inscrit à la ligne 107.46, additionnez les montants des lignes 107.20, 107.24
+et 107.46. Sinon, inscrivez 0. + 107.25
+Additionnez les montants des lignes 107.13 et 107.25. = 107.26
+Montant de la ligne 97 107.11
+Inscrivez le moins élevé des montants des lignes 107.12 et 107.26. + 107.27
+Additionnez les montants des lignes 107.11 et 107.27. = 107.28
+Maximum des gains admissibles au RRQ (montant de la ligne 2) – 107.29
+Montant de la ligne 107.28 moins celui de la ligne 107.29. Si le résultat est négatif, inscrivez 0. = 107.30
+Montant de la ligne 107.25 – 107.47
+Montant de la ligne 107.30 moins celui de la ligne 107.47. Si le résultat est négatif, inscrivez 0. = 107.48
+Maximum supplémentaire des gains admissibles au RRQ (montant de la ligne 2.1) 107.31
+Maximum des gains admissibles au RRQ (montant de la ligne 2) – 107.32
+Montant de la ligne 107.31 moins celui de la ligne 107.32 = 107.33
+Montant de la ligne 107.25 – 107.34
+Montant de la ligne 107.33 moins celui de la ligne 107.34. Si le résultat est négatif, inscrivez 0. = 107.35
+2 Cotisation au RRQ pour un travail autonome (suite)
+
+LE-35 (2026-10)
+7 de 10
+Montant de la ligne 48.23 107.36
+Montant de la ligne 107.25 107.37
+Salaires admissibles au RRQ et
+au RPC (montant de la ligne 6).
+Si aucune cotisation au RRQ ou
+au RPC n’a été retenue, inscrivez 0. 107.38
+Maximum des gains admissibles
+au RRQ (montant de la ligne 2) – 107.39
+Montant de la ligne 107.38 moins
+celui de la ligne 107.39. Si le
+résultat est négatif, inscrivez 0. = 107.40
+Montant de la ligne 107.37 moins celui de la ligne 107.40.
+Si le résultat est négatif, inscrivez 0. = 107.41
+Montant de la ligne 107.36 moins celui de la ligne 107.41. Si le résultat est négatif, inscrivez 0. = 107.42
+Inscrivez le moins élevé des montants des lignes 107.48, 107.35 et 107.42. 107.1
+× 8,00 %
+Montant de la ligne 107.1 multiplié par 8,00 % = 107.2
+Additionnez les montants des lignes 105, 107 et 107.2. = 107.49
+Cotisations requises au RRQ et au RPC (montant de la ligne 57) 107.50
+Cotisations au RRQ et au RPC retenues à la source (montant de la ligne 52) – 107.51
+Montant de la ligne 107.50 moins celui de la ligne 107.51. Si le résultat est négatif, inscrivez 0. = 107.52
+× 2
+Montant de la ligne 107.52 multiplié par 2 = 107.53
+Si un montant est inscrit à la ligne 88, inscrivez le moins élevé des montants des lignes 107.49 et 107.53.
+Sinon, inscrivez le montant de la ligne 107.49.
+Reportez ce montant à la ligne 445 de votre déclaration. Cotisation au RRQ pour un travail autonome 110
+Montant de la ligne 105 111
+× 50 %
+Montant de la ligne 111 multiplié par 50 %. Si vous avez inscrit un montant à la ligne 94, voyez les renseignements
+concernant cette ligne à la page 10. Déduction pour cotisation au RRQ pour un travail autonome = 112
+Montant de la ligne 107 113
+Montant de la ligne 72 + 114
+Additionnez les montants des lignes 113 et 114.
+Déduction pour la première cotisation supplémentaire au RRQ = 115
+Inscrivez le moins élevé des montants des lignes 107.2 et 110. 116
+Montant de la ligne 78.1 + 117
+Additionnez les montants des lignes 116 et 117.
+Déduction pour la deuxième cotisation supplémentaire au RRQ = 118
+Additionnez les montants des lignes 112, 115 et 118. Reportez le résultat à la ligne 248 de votre déclaration.
+Déduction pour cotisation au RRQ = 119
+2 Cotisation au RRQ pour un travail autonome (suite)
+
+LE-35 (2026-10)
+8 de 10
+Lignes 1, 1.1 et 8
+Si vous étiez dans l’une des situations suivantes, inscrivez 0 aux lignes 1, 1.1 et 8 :
+• tout au long de 2026, vous receviez une rente d’invalidité du RPC ou du Régime de rentes du Québec (RRQ) et vous ne receviez pas de rente de retraite
+du RRQ;
+• en 2026, vous étiez âgé d’au moins 65 ans, mais de moins de 70 ans, vous avez reçu une rente de retraite du RRQ ou du RPC, vous avez choisi de
+cesser de verser des cotisations au RPC au cours de 2025 et vous n’avez pas révoqué ce choix en 2026;
+• tout au long de 2026, vous étiez âgé d’au moins 70 ans.
+Si, en 2026, vous étiez dans l’une des situations décrites dans le tableau 1, calculez le nombre de mois se rapportant à cette situation afin d’établir, à
+l’aide du tableau 2, les montants à inscrire aux lignes 1, 1.1 et 8. Si vous n’étiez dans aucune de ces situations, inscrivez 74 600 $ à la ligne 1, 85 000 $
+à la ligne 1.1 et 3 500 $ à la ligne 8.
+NOTE
+Si, au cours de 2026, vous vous trouviez dans plus d’une de ces situations, communiquez avec nous.
+Tableau 1
+Situation Nombre de mois à considérer pour établir les montants à l’aide du tableau 2
+Vous avez eu 18 ans. Nombre de mois dans l’année qui suivent votre anniversaire
+Vous avez commencé à recevoir une rente d’invalidité du RPC ou du RRQ,
+ou vous avez cessé de recevoir une telle rente.
+Nombre de mois dans l’année pendant lesquels vous n’avez pas reçu de rente
+d’invalidité (incluez les mois pendant lesquels vous avez reçu une rente de retraite
+du RRQ, s’il y a lieu)
+Vous étiez bénéficiaire d’une rente d’invalidité du RRQ au 1er janvier et, au cours
+de l’année, vous avez commencé à recevoir une rente de retraite du RRQ.
+Nombre de mois dans l’année pendant lesquels vous avez reçu une rente de retraite
+du RRQ
+Vous étiez âgé d’au moins 65 ans, mais de moins de 70 ans, vous avez reçu une
+rente de retraite du RRQ ou du RPC et vous avez choisi de cesser de verser des
+cotisations au RPC.
+Nombre de mois dans l’année qui précèdent le mois où vous avez fait le choix
+(incluez ce mois)
+Vous étiez âgé d’au moins 65 ans, mais de moins de 70 ans, vous avez reçu une
+rente de retraite du RRQ ou du RPC, vous avez choisi de cesser de verser des
+cotisations au RPC au cours de 2025 et vous avez révoqué ce choix en 2026.
+Nombre de mois dans l’année qui suivent celui où la révocation a été faite
+Vous avez eu 70 ans et vous n’avez pas fait le choix de cesser de verser des
+cotisations au RPC.
+Nombre de mois dans l’année qui précèdent le mois où vous avez atteint l’âge de
+70 ans (incluez ce mois)
+Vous remplissez ce formulaire pour une personne qui est décédée. Nombre de mois dans l’année qui précèdent celui du décès (incluez le mois du décès)
+Tableau 2
+Nombre
+de mois
+Montant à inscrire
+à la ligne 1
+Montant à inscrire
+à la ligne 1.1
+Montant à inscrire
+à la ligne 8
+1 6 216,67 $ 7 083,33 $ 291,67 $
+2 12 433,33 $ 14 166,67 $ 583,33 $
+3 18 650,00 $ 21 250,00 $ 875,00 $
+4 24 866,67 $ 28 333,33 $ 1 166,67 $
+5 31 083,33 $ 35 416,67 $ 1 458,33 $
+6 37 300,00 $ 42 500,00 $ 1 750,00 $
+Nombre
+de mois
+Montant à inscrire
+à la ligne 1
+Montant à inscrire
+à la ligne 1.1
+Montant à inscrire
+à la ligne 8
+7 43 516,67 $ 49 583,33 $ 2 041,67 $
+8 49 733,33 $ 56 666,67 $ 2 333,33 $
+9 55 950,00 $ 63 750,00 $ 2 625,00 $
+10 62 166,67 $ 70 833,33 $ 2 916,67 $
+11 68 383,33 $ 77 916,67 $ 3 208,33 $
+12 74 600,00 $ 85 000,00 $ 3 500,00 $
+Renseignements
+
+LE-35 (2026-10)
+9 de 10
+Lignes 2, 2.1 et 35
+Si, durant toute l’année 2026, vous aviez le droit de recevoir une rente d’invalidité du RRQ ou du RPC et que vous n’avez pas reçu de rente de retraite du
+RRQ, inscrivez 0 aux lignes 2, 2.1 et 35.
+Si, en 2026, vous étiez dans l’une des situations décrites dans le tableau 3, calculez le nombre de mois se rapportant à cette situation afin d’établir, à l’aide
+du tableau 4, les montants à inscrire aux lignes 2, 2.1 et 35. Si vous n’étiez dans aucune de ces situations, inscrivez 74 600 $ à la ligne 2, 85 000 $ à la
+ligne 2.1 et 3 500 $ à la ligne 35.
+NOTE
+Si, au cours de 2026, vous vous trouviez dans plus d’une de ces situations, communiquez avec nous.
+Tableau 3
+Situation Nombre de mois à considérer pour établir les montants à l’aide du tableau 4
+Vous avez eu 18 ans. Nombre de mois dans l’année qui suivent votre anniversaire
+Vous avez commencé à recevoir une rente d’invalidité du RRQ ou du RPC.
+Nombre de mois dans l’année qui précèdent celui où vous avez été déclaré invalide,
+y compris ce mois (incluez les mois pendant lesquels vous avez reçu une rente de
+retraite du RRQ, s’il y a lieu)
+Vous avez cessé de recevoir une rente d’invalidité du RRQ ou du RPC. Nombre de mois dans l’année qui suivent le dernier mois pour lequel vous aviez le
+droit de recevoir cette rente
+Vous étiez bénéficiaire d’une rente d’invalidité du RRQ au 1er janvier et, au
+cours de l’année, vous avez commencé à recevoir une rente de retraite du RRQ.
+Nombre de mois dans l’année pendant lesquels vous avez reçu une rente de
+retraite du RRQ
+Vous remplissez ce formulaire pour une personne qui est décédée. Nombre de mois dans l’année qui précèdent celui du décès
+(incluez le mois du décès)
+Tableau 4
+Nombre
+de mois
+Montant à inscrire
+à la ligne 2
+Montant à inscrire
+à la ligne 2.1
+Montant à inscrire
+à la ligne 35
+1 6 216,67 $ 7 083,33 $ 291,67 $
+2 12 433,33 $ 14 166,67 $ 583,33 $
+3 18 650,00 $ 21 250,00 $ 875,00 $
+4 24 866,67 $ 28 333,33 $ 1 166,67 $
+5 31 083,33 $ 35 416,67 $ 1 458,33 $
+6 37 300,00 $ 42 500,00 $ 1 750,00 $
+Nombre
+de mois
+Montant à inscrire
+à la ligne 2
+Montant à inscrire
+à la ligne 2.1
+Montant à inscrire
+à la ligne 35
+7 43 516,67 $ 49 583,33 $ 2 041,67 $
+8 49 733,33 $ 56 666,67 $ 2 333,33 $
+9 55 950,00 $ 63 750,00 $ 2 625,00 $
+10 62 166,67 $ 70 833,33 $ 2 916,67 $
+11 68 383,33 $ 77 916,67 $ 3 208,33 $
+12 74 600,00 $ 85 000,00 $ 3 500,00 $
+Lignes 31 et 32
+Si vous vous trouviez dans l’une des quatre premières situations décrites dans le tableau 3, le montant des revenus nets d’entreprise à inscrire à la
+ligne 31, ou celui de la rétribution cotisable à inscrire à la ligne 32, doit d’abord être multiplié par la proportion suivante :
+Nombre de mois à considérer selon le tableau 3
+12
+Si vous aviez 65 ans ou plus, mais moins de 73 ans, que vous avez reçu une rente de retraite du RRQ ou du RPC et que vous avez fait le choix de cesser
+de verser des cotisations au RRQ, le montant des revenus nets d’entreprise à inscrire à la ligne 31, ou celui de la rétribution cotisable à inscrire à la
+ligne 32, doit d’abord être multiplié par la proportion suivante :
+Nombre de mois dans l’année qui précèdent
+le mois où vous avez fait le choix (incluez ce mois)
+12
+
+LE-35 (2026-10)
+10 de 10
+Ligne 33
+Si le montant de la ligne 52 est inférieur à 4 895,30 $, vous pouvez, à
+certaines conditions, choisir de verser une cotisation additionnelle pour
+une partie ou la totalité des revenus que vous déclarez à la ligne 107 de
+votre déclaration de revenus, de même que pour certains revenus que vous
+déclarez à la ligne 101 (voyez la partie « Cotisation facultative au Régime
+de rentes du Québec [RRQ] » des instructions concernant la ligne 101, dans
+le Guide de la déclaration de revenus [TP-1.G]), pour augmenter vos presta-
+tions du RRQ. Si vous choisissez de verser une cotisation additionnelle,
+cochez la case 444 de votre déclaration.
+Notez que la demande de versement d’une cotisation facultative au RRQ
+doit être effectuée au plus tard le 15 juin de la deuxième année suivant
+celle pour laquelle vous désirez verser une telle cotisation.
+Indien
+Si vous êtes un Indien, vous devez tenir compte, lorsque vous remplissez
+• la ligne 31, des revenus nets d’entreprise qui vous donnent droit à une
+déduction à la ligne 293 de votre déclaration;
+• la ligne 32, de votre rétribution cotisable comme responsable d’une
+ressource de type familial ou d’une ressource intermédiaire qui
+constitue un revenu « situé » dans une réserve ou un « local »;
+• la ligne 32.2, des revenus nets d’entreprise qui vous donnent droit à
+une déduction à la ligne 293 de votre déclaration et de votre rétribution
+cotisable comme responsable d’une ressource de type familial ou d’une
+ressource intermédiaire qui constitue un revenu « situé » dans une
+réserve ou un « local », qui sont inclus à la ligne 32.1 et pour lesquels
+vous ne choisissez pas de verser une cotisation au RRQ;
+• la ligne 33, de vos revenus d’emploi qui donnent droit à une déduction
+à la ligne 293 de votre déclaration, sur lesquels une cotisation au RRQ
+n’a pas été retenue à la source et pour lesquels vous choisissez de
+verser une cotisation facultative au RRQ.
+Si la totalité des revenus d’emploi ou des revenus d’entreprise pour lesquels
+vous choisissez de verser une cotisation facultative donne droit à une
+déduction à la ligne 293 de votre déclaration, vous ne pouvez pas demander
+de déduction pour cette cotisation facultative.
+Ligne 58
+Si le montant de la ligne 58 est négatif, vous pourriez verser, à certaines
+conditions, une cotisation facultative au RRQ.
+Si, en 2026, le total des cotisations que vous avez versées au RRQ et au
+RPC (lignes 98, 98.2, 96 et 96.2 de votre déclaration) comme salarié est
+inférieur à 4 895,30 $, vous pouvez choisir de verser une cotisation addition-
+nelle pour une partie ou la totalité des revenus que vous déclarez à la
+ligne 107 de votre déclaration, pour augmenter vos prestations du RRQ.
+Il en est de même pour certains revenus que vous déclarez à la ligne 101
+(voyez la partie « Cotisation facultative au Régime de rentes du Québec
+[RRQ] » des instructions concernant la ligne 101, dans le
+Guide de la décla-
+ration de revenus [TP-1.G]). Si vous choisissez de verser une cotisation
+additionnelle, cochez la case 444 de votre déclaration et remplissez
+cette partie.
+Notez que vous devez effectuer la demande de versement d’une cotisation
+facultative au RRQ au plus tard le 15 juin de la deuxième année suivant
+celle pour laquelle vous désirez verser une telle cotisation.
+Ligne 94
+Si vous êtes travailleur autonome et que la totalité du revenu que vous avez
+tiré de l’exploitation d’une entreprise donne droit à une déduction à la
+ligne 297 (points 7, 9 et 12) de votre déclaration, vous ne pouvez pas
+demander de déduction pour la cotisation que vous devez payer et qui se
+rapporte à cette entreprise. S’il y a lieu, nous corrigerons le montant que
+vous avez inscrit à la ligne 248 de votre déclaration.
+Si vous êtes responsable d’une ressource de type familial ou d’une res-
+source intermédiaire et que vous avez reçu un relevé 29, vous ne pouvez
+pas demander de déduction pour la cotisation que vous devez payer et qui
+se rapporte à la rétribution que vous avez inscrite à la ligne 40 de l’annexe L
+de votre déclaration. Si vous avez inscrit un montant aux lignes 94 et 96
+de ce formulaire, communiquez avec nous.

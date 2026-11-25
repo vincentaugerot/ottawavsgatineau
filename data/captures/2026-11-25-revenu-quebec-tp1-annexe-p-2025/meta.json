@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-25-revenu-quebec-tp1-annexe-p-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.P%282025-12%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-25T08:35:50.881Z",
+  "httpStatus": null,
+  "title": "Annexe P – Crédits d’impôt relatifs à la prime au travail",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "f1e8853987be65dce9ce389c4db4b03a9f7b2f6e026f8e59e7d925ffe0f48827",
+  "textSha256": "0e8e6830c19c6ddfa53dcc02ac0d63290e4889a420360251a31afafb551d05b9",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1.D.P.pdf",
+    "modifiedAt": "2026-11-25T08:20:37.777Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": null
+  }
+}

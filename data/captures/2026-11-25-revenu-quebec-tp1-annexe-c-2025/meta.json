@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-25-revenu-quebec-tp1-annexe-c-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.C%282025-12%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-25T08:35:40.005Z",
+  "httpStatus": null,
+  "title": "Annexe C – Crédit d’impôt pour frais de garde d’enfants",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "5777cddc4b33b78b7b3f14f08c4d9ff80afaccfd6f16d8ad4613097658632162",
+  "textSha256": "6badc7190a3baf37fd89025fd84494aabfc33c8dd0f4cfd9a54bc95ced9151c7",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1.D.C.pdf",
+    "modifiedAt": "2026-11-25T08:20:17.241Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": null
+  }
+}

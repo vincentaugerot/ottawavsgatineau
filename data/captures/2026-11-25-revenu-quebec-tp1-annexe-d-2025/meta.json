@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-25-revenu-quebec-tp1-annexe-d-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.D%282025-12%29.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-25T08:35:45.987Z",
+  "httpStatus": null,
+  "title": "Annexe D – Crédit d’impôt pour solidarité",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "00c75f73643cab226c6733d75ca345e4b058558fbcf94bbd1aad66363566710e",
+  "textSha256": "34ceff9651ce1d8dea119065c44cd7a8080afc6bf7c75ed8b89d0ff424352b44",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "TP-1.D.D.pdf",
+    "modifiedAt": "2026-11-25T08:20:25.076Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": null
+  }
+}
