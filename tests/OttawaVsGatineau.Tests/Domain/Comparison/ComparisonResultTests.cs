@@ -86,4 +86,27 @@ public sealed class ComparisonResultTests
     {
         Should.Throw<DomainException>(() => new ComparisonResult(Household(), [Line()], [], new ReferenceEdition([2027], new string('a', 64))));
     }
+
+    [Fact]
+    public void Holds_the_cash_flow_apart_from_the_lines_without_changing_what_is_left()
+    {
+        var household = new Household(2026, new Money(85000m), Workplace.Ottawa);
+        var cashFlow = new CashFlow(Province.Quebec, Trace(230m), Confidence(), [], null, [Assumption.FirstYear]);
+
+        var result = new ComparisonResult(household, [Line()], [], Edition, cashFlow);
+
+        result.CashFlow.ShouldBe(cashFlow);
+        result.GatineauRemaining.ShouldBe(new ComparisonResult(household, [Line()], [], Edition).GatineauRemaining);
+        result.ShouldNotBe(new ComparisonResult(household, [Line()], [], Edition));
+        new ComparisonResult(household, [Line()], [], Edition).CashFlow.ShouldBeNull();
+    }
+
+    [Fact]
+    public void Refuses_a_cash_flow_for_a_household_without_a_workplace()
+    {
+        var cashFlow = new CashFlow(Province.Quebec, Trace(230m), Confidence(), [], null, []);
+
+        Should.Throw<DomainException>(() => new ComparisonResult(Household(), [Line()], [Assumption.EmployerOnEachSide], Edition, cashFlow))
+            .Message.ShouldContain("without a workplace has no cash flow");
+    }
 }

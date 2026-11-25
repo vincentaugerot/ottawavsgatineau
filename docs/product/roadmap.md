@@ -1230,7 +1230,7 @@ HardSlice à l'épreuve : un filtre facultatif et d'énumération dans la query 
 
 ### 2.5 Taxation et Comparison : la trésorerie du navetteur
 
-- [ ] À faire.
+- [x] Fait le 2026-11-25.
 
 Contexte : la spec montre, à part de l'écart annuel, l'effet sur la trésorerie : retenues à la source, impôt dû au Québec, acomptes, transfert d'une partie de l'impôt retenu. Ce sont les lignes de trésorerie des cas de 2.3.
 
@@ -1244,6 +1244,24 @@ Travail :
 Critères d'acceptation : les lignes de trésorerie des dix cas exactes au cent ; la section servie par HTTP pour le navetteur et le cas inverse, absente pour les cas de la phase 1 ; aucune valeur attendue changée ; le check réussit.
 
 HardSlice à l'épreuve : une partie de réponse qui n'est pas un poste ; un calcul de plus qui reprend les paramètres de l'impôt (les formules de paie) sans les copier.
+
+#### Résultat
+
+- **Les tests d'abord** : `GatineauCommuterCasesTests` et `OttawaCommuterCasesTests` gagnent trois théories, écrites avant le code : les lignes `withholding.*`, `settlement.*` et `instalments.*` des dix cas de 2.3, exactes au cent, dans l'ordre des cas ; chaque relevé du CDRP qui lit la trésorerie à un dollar, sur la trace des impôts suivie de celle de la trésorerie ; et le libellé de chaque étape, celui de sa ligne dans le README des cas.
+- **Les retenues** (domaine de `Taxation`) : `PayWithholding`, service du domaine statique écrit à la main (D6), calcule paie par paie, dix paies égales comme les cas. `ByOntarioEmployer` suit l'option 1 du T4127 (C et C2 jusqu'à leur maximum cumulé, l'AE sur la rémunération assurable qui reste, F5, A, K1, K2, K4, puis le facteur T2 de l'Ontario avec la surtaxe, la contribution-santé et la réduction) ; `ByQuebecEmployer`, le T4127 des employés du Québec (T1 après l'abattement) et la partie 2.1.1 du TP-1015.F (H, I, Y). Les paramètres (`OntarioEmployerWithholdingParameters`, `QuebecEmployerWithholdingParameters`, générés) tiennent ceux de la paie et de l'impôt tels quels ; `WithholdingBrackets` tient le `BracketSchedule` de l'impôt et les constantes de `withholding.json`, sans copier les tranches, et une règle refuse des tranches autres que celles de l'impôt de l'année. Le résultat, `PayrollWithholdings`, porte sa trace (`withholding.federal-tax`, `withholding.ontario-tax` ou `withholding.quebec-tax`).
+- **Le solde** : `QuebecCommuterCashFlow` (l'impôt retenu de la ligne 43700, le transfert de la ligne 43800 et de la ligne 454 au plus petit de 45 % de l'impôt retenu, de ce qui dépasse l'impôt fédéral et de l'impôt du Québec, les acomptes et le solde de chaque déclaration, la date du solde du Québec) et `OntarioCommuterCashFlow` (la T1 qui rend l'impôt du Québec retenu et le paiement en trop du T2204, ses acomptes et son solde). `InstalmentSchedule` (le seuil et les échéances) donne chaque acompte, le quart de l'impôt net à payer quand il dépasse le seuil (1 800 $ pour un résident du Québec, 3 000 $ sinon, et 1 800 $ au Québec).
+- **Décisions du mainteneur appliquées** : une situation établie, les acomptes exigés dès que le seuil le demande ; la première année dite dans une note (`cash-flow.first-year`), jamais calculée ; aucune retenue volontaire, dite aussi (`cash-flow.no-additional-withholding`, formulaires TD1 et TP-1015.3). 2.1 n'a montré aucun employeur qui retienne d'office l'impôt de la province de résidence : la note `cash-flow.interprovincial-indicator` du cas inverse dit seulement que l'indicateur interprovincial de Phénix se demande.
+- **Le contrat de `Taxation`** : `WithholdingReference` traduit les trois fichiers `withholding.json` et les valeurs des fichiers `settlement` que la trésorerie lit (part du transfert, seuils, échéances, date du solde) en réutilisant les traductions de `IncomeTaxReference` et de `PayrollReference` ; `TaxationReference` expose `QuebecCommuterCashFlow`, `OntarioCommuterCashFlow`, leurs valeurs citées et `CommuterCashFlowYears`. `NotYetRead` a disparu : un test vérifie que chaque valeur des dix fichiers est lue par une situation ou une trésorerie au moins.
+- **La section de trésorerie** : `CashFlow` (généré dans `Comparison`) tient le côté de résidence, la trace, la confiance des valeurs citées de la trésorerie, les échéances des acomptes, la date du solde du Québec et les notes (`cash-flow.pay-periods`, `cash-flow.no-additional-withholding`, `cash-flow.established-situation`, `cash-flow.first-year`, puis `cash-flow.quebec-tax-transfer` ou `cash-flow.interprovincial-indicator`). `ComparisonResult` la porte en dernier paramètre facultatif et la refuse sans lieu de travail ; `HouseholdBudget` la construit du côté du navetteur ou du cas inverse, et ce qu'il reste par an ne la lit pas. `ComparisonReference` ne couvre que les années qui ont aussi les trois fichiers de retenues.
+- **`GET /comparisons`** : la réponse gagne `cashFlow` (`side`, `trace`, `confidence`, `sources`, `instalmentDueDates`, `balanceDueDate`, `notes`), à part des postes, servie pour `workplace=ottawa` (côté Gatineau) et `workplace=gatineau` (côté Ottawa), `null` sans `workplace`. Les dix cas par HTTP : la trésorerie au cent, ce qu'il reste inchangé ; les dix cas de la phase 1, `cashFlow` nul. La confiance est « À confirmer », comme toute valeur `captured`, et les mécanismes interprétés (interprétation 3) le restent après la contre-vérification, jusqu'à la revue du mainteneur (`Citation`). Une slice à part n'a pas été retenue : elle aurait recalculé les impôts ou les aurait partagés par le contrat pour une section que la tâche demande dans la même réponse.
+- Aucune valeur attendue changée ; `git diff` sur `data/` vide. `bash scripts/check.sh` : code 0 (1 274 tests unitaires, 91 d'architecture, 74 d'intégration).
+- HardSlice : trois entrées ajoutées au journal des frictions (la liste refusée par `--fields`, une troisième fois ; le service du domaine des retenues, `PayWithholding`, et les paramètres qui reprennent ceux de l'impôt ; la section de réponse qui n'est pas un poste).
+
+#### Ce qui change les tâches suivantes
+
+- 2.8 : chaque adulte d'un couple qui travaille de l'autre côté a sa trésorerie ; `CashFlow` est par foyer aujourd'hui (un côté, une trace) et devra dire l'adulte de chaque étape, ou devenir une liste. `HouseholdBudget` tient seize paramètres : l'entrée de 2.H sur sa forme reste ouverte.
+- Une autre fréquence de paie que les dix paies des cas est un paramètre de `PayWithholding` (`payPeriods`) : seule la constante `HouseholdBudget.PayPeriods` la fixe, et la note `cash-flow.pay-periods` la dit.
+- Les valeurs de trésorerie de 2027 demandent les trois fichiers `withholding.json` de l'année, sans quoi `ComparisonReference` ne couvre pas l'année (`CommuterCashFlowYears`).
 
 ### 2.6 Données 2026 : les couples
 

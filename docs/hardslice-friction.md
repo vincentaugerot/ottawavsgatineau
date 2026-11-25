@@ -295,3 +295,27 @@ Template for an entry:
 - Workaround tried: none.
 - Verdict: improvement suggestion: a section of `add-aggregate` on a field added to an existing value object (an optional last parameter when its callers must not change, its rule and the tests to add), and a list type in `--fields` with its equality, as the entry of 2.H already asks.
 - Status: open.
+
+## 2026-11-25: hardslice-value-object refuses a list field, and four of the value objects of the cash flow hold one
+
+- Task: roadmap 2.5, `WithholdingBrackets` (the constants of each bracket), `InstalmentSchedule` (the due dates), `CashFlow` of `Comparison` (the due dates and the notes), and the trace and the due dates of `QuebecCommuterCashFlow` and `OntarioCommuterCashFlow`.
+- What happened: `dotnet new hardslice-value-object ... --fields "Brackets:BracketSchedule,Constants:IReadOnlyList<Money>"` fails with "Refuses a field of an unknown type", and so do `Money[]` and `IEnumerable<DateOnly>`. Each one was generated with its scalar fields only, then its list added by hand: a constructor parameter `IEnumerable<T>` copied into a read-only array, its rules (none missing, the order, one per bracket), and the `Equals` and `GetHashCode` that a record needs for a list, written by hand each time (five times in this task, after `ComparisonResult` and `HouseholdBudget` in 2.4 and 2.H). The generated tests then had to be rewritten, since they build the value object with the scalar fields only.
+- Workaround tried: generated without the list, the list and its equality added by hand.
+- Verdict: missing template option, the third time it is asked (entries of 2.H and 2.4): a list type in `--fields` (`Constants:Money[]`), which generates the copy, the sequence equality and its tests.
+- Status: open.
+
+## 2026-11-25: add-aggregate, the withholdings are a domain service of three pure functions that no template writes (`PayWithholding`)
+
+- Task: roadmap 2.5, the withholdings of an employer pay by pay: the T4127 option 1 for an employer in Ontario, the T4127 for employees in Quebec and the TP-1015.F part 2.1.1 for an employer in Quebec, ten pays, each one reading the contributions withheld since the start of the year.
+- What happened: the guidance of `add-aggregate` ("A computation that composes several value objects") gave the form, a pure `static class` of the domain, `PayWithholding`, written by hand as D6 says, with two methods that take a parameters value object (`OntarioEmployerWithholdingParameters`, `QuebecEmployerWithholdingParameters`, generated) and return a value object (`PayrollWithholdings`, generated). The calculation reuses the parameters of the income tax and of the payroll as they are: the parameters value objects hold `CppParameters`, `EiParameters`, `FederalIncomeTaxParameters` and the others, and `WithholdingBrackets` holds the `BracketSchedule` of the income tax, never a copy, with a rule that refuses brackets other than those of the income tax of the year. Two points. First, the private records of the iterator over the pays (`Pay`, `Pension`) are types of the domain that HS901 never sees as a role: they stay `private` in the static class, which is what the guidance implies but does not say. Second, the generated parameters value objects have one generated rule per field, but the rule that ties two of them (the brackets of the withholdings are those of the income tax) had to be found and written by hand: no option of the template says that a field reuses another one.
+- Workaround tried: none needed.
+- Verdict: rule working as intended; documentation suggestion: say in `add-aggregate` that the private records of a static domain service stay private to it, and a template `hardslice-domain-service` (a static class, its first method and its tests) would close the gap that D6 names.
+- Status: open.
+
+## 2026-11-25: a part of a response that is not a line item, in a query generated with --result computed (`cashFlow`)
+
+- Task: roadmap 2.5, the cash-flow section of `GET /comparisons`, apart from the lines: its side, its trace, its confidence, its sources, its due dates and its notes, absent without a workplace.
+- What happened: nothing in HardSlice stood in the way: a computed query returns one DTO of values, and that DTO gained a nullable `CashFlowDto`, mapped in the handler from a value object of the domain (`CashFlow`, generated in `Comparison`), which `ComparisonResult` holds as an optional last parameter, refused without a workplace. A separate slice (`GET /comparisons/cash-flow`) would have computed the same taxes a second time, or shared them through the contract of `Comparison`, for a section that the task asks in the same response: the single query was kept. The DTO reuses `StepDto`, `LineConfidenceDto`, `LineSourceDto` and `AssumptionDto`, all public types of the slice. The only friction is that of the entry above: the value object of the section holds two lists.
+- Workaround tried: none needed.
+- Verdict: rule working as intended.
+- Status: open.

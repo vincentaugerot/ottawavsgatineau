@@ -140,6 +140,41 @@ internal static class TaxationSamples
     public static OntarioCommuterPayrollParameters OntarioCommuterPayroll() =>
         new(2026, Qpp(), QuebecEi(), Qpip(), Ei(), Dollars(2000m));
 
+    // The federal brackets of the withholdings: those of Brackets() with their constants, 0 $, 5 000 $ and 15 000 $, the tax of the
+    // brackets below at the rate of each one.
+    public static WithholdingBrackets BracketsWithConstants() => new(Brackets(), [Money.Zero, Dollars(5000m), Dollars(15000m)]);
+
+    // The Ontario brackets of the withholdings: those of OntarioBrackets() with 0 $ and 2 500 $.
+    public static WithholdingBrackets OntarioBracketsWithConstants() => new(OntarioBrackets(), [Money.Zero, Dollars(2500m)]);
+
+    // The Quebec brackets of the withholdings: those of QuebecBrackets() with 0 $ and 2 500 $.
+    public static WithholdingBrackets QuebecBracketsWithConstants() => new(QuebecBrackets(), [Money.Zero, Dollars(2500m)]);
+
+    // The 15th of March, June, September and December 2026.
+    public static DateOnly[] DueDates() =>
+        [new DateOnly(2026, 3, 15), new DateOnly(2026, 6, 15), new DateOnly(2026, 9, 15), new DateOnly(2026, 12, 15)];
+
+    // Four instalments in 2026 above a net tax of 1 800 $.
+    public static InstalmentSchedule Instalments(decimal threshold = 1800m) => new(Dollars(threshold), DueDates());
+
+    // An employer in Ontario: the CPP and EI of the tests, the federal and the Ontario income taxes with their constants.
+    public static OntarioEmployerWithholdingParameters OntarioEmployerWithholding() =>
+        new(2026, Cpp(), Ei(), FederalIncomeTax(), BracketsWithConstants(), OntarioIncomeTax(), OntarioBracketsWithConstants());
+
+    // An employer in Quebec: the QPP, EI at the rate in Quebec and the QPIP of the tests, the federal and the Quebec income taxes with
+    // their constants.
+    public static QuebecEmployerWithholdingParameters QuebecEmployerWithholding() =>
+        new(2026, Qpp(), QuebecEi(), Qpip(), FederalIncomeTax(), BracketsWithConstants(), QuebecIncomeTax(), QuebecBracketsWithConstants());
+
+    // The cash flow of the commuter of Gatineau: an employer in Ontario, 45 % of the tax withheld transferable to Quebec, instalments above
+    // 1 800 $ on each side, the Quebec balance due on April 30, 2027.
+    public static QuebecCommuterCashFlowParameters QuebecCommuterCashFlow() =>
+        new(2026, OntarioEmployerWithholding(), new Rate(0.45m), Instalments(), Instalments(), new DateOnly(2027, 4, 30));
+
+    // The cash flow of the reverse case: an employer in Quebec, federal instalments above 3 000 $.
+    public static OntarioCommuterCashFlowParameters OntarioCommuterCashFlow() =>
+        new(2026, QuebecEmployerWithholding(), Instalments(3000m));
+
     public static ComputationStep Step(string lineId, decimal amount) =>
         new(lineId, $"Libellé de {lineId}", "t1", "ligne 1", Dollars(amount));
 }

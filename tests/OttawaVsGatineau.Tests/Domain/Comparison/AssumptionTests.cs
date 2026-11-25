@@ -24,6 +24,22 @@ public sealed class AssumptionTests
         Assumption.EmployerOnEachSide.Text.ShouldContain("nouvel arrivant qui n'a pas encore d'emploi");
     }
 
+    [Fact]
+    public void Says_what_the_cash_flow_assumes_each_note_with_its_own_id()
+    {
+        Assumption.EqualPays(10).Id.ShouldBe("cash-flow.pay-periods");
+        Assumption.EqualPays(10).Text.ShouldContain("10 paies égales");
+        Assumption.NoAdditionalWithholding.Text.ShouldContain("TD1");
+        Assumption.NoAdditionalWithholding.Text.ShouldContain("TP-1015.3");
+        Assumption.EstablishedSituation.Text.ShouldContain("acomptes provisionnels sont exigés");
+        Assumption.FirstYear.Text.ShouldContain("La première année");
+        Assumption.QuebecTaxTransfer(0.45m).Text.ShouldContain("jusqu'à 45 % (ligne 43800)");
+        Assumption.QuebecTaxTransfer(0.125m).Text.ShouldContain("jusqu'à 12,5 %");
+        Assumption.InterprovincialIndicator.Text.ShouldContain("Phénix");
+        new[] { Assumption.EqualPays(10), Assumption.NoAdditionalWithholding, Assumption.EstablishedSituation, Assumption.FirstYear, Assumption.QuebecTaxTransfer(0.45m), Assumption.InterprovincialIndicator }
+            .Select(note => note.Id).Distinct().Count().ShouldBe(6);
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("")]

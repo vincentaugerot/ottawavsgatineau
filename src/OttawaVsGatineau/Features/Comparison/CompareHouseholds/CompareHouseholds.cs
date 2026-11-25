@@ -20,6 +20,7 @@ public sealed record CompareHouseholdsQuery(int? Year, decimal? Income, string? 
 
 // Values only. The gross income and the workplace of the household (null without one), each line on both sides with its gap
 // (Gatineau less Ottawa), what is left per year and per month on each side, the assumptions the comparison makes about the household,
+// the cash flow of the side where the adult would live across the river from its workplace (null without a workplace),
 // the edition of the reference data, and the day the confidence levels were computed on.
 public sealed record ComparisonDto(
     int Year,
@@ -29,6 +30,7 @@ public sealed record ComparisonDto(
     SidesDto Remaining,
     SidesDto MonthlyRemaining,
     IReadOnlyList<AssumptionDto> Assumptions,
+    CashFlowDto? CashFlow,
     EditionDto Edition,
     DateOnly ConfidenceOn);
 
@@ -57,7 +59,21 @@ public sealed record TraceDto(IReadOnlyList<StepDto> Ottawa, IReadOnlyList<StepD
 
 public sealed record StepDto(string LineId, string Label, string? Form, string? FormLine, decimal Amount);
 
-// An assumption about the household, such as the employer of each side without a workplace: its stable identifier and its sentence.
+// The cash flow of the adult who works on the other side of its residence (task 2.5), apart from the lines: the side of its residence
+// (ottawa or gatineau), the steps of its withholdings and of the settlement of its returns, under the line identifiers of the reference
+// cases (withholding.*, settlement.*, instalments.*), its confidence and its sources, the due dates of its instalments (none when no
+// instalment is required), the date its Quebec balance is due (null without one, or for the reverse case), and its notes.
+public sealed record CashFlowDto(
+    string Side,
+    IReadOnlyList<StepDto> Trace,
+    LineConfidenceDto Confidence,
+    IReadOnlyList<LineSourceDto> Sources,
+    IReadOnlyList<DateOnly> InstalmentDueDates,
+    DateOnly? BalanceDueDate,
+    IReadOnlyList<AssumptionDto> Notes);
+
+// An assumption about the household, such as the employer of each side without a workplace, or a note of the cash flow: its stable
+// identifier and its sentence.
 public sealed record AssumptionDto(string Id, string Text);
 
 // The edition of the reference data: the tax years present and the SHA-256 fingerprint of the embedded files.
@@ -106,7 +122,8 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             [.. result.Lines.Select(ToDto)],
             new SidesDto(result.OttawaRemaining.Amount, result.GatineauRemaining.Amount, result.RemainingGap.Amount),
             new SidesDto(result.OttawaMonthlyRemaining.Amount, result.GatineauMonthlyRemaining.Amount, result.MonthlyRemainingGap.Amount),
-            [.. result.Assumptions.Select(assumption => new AssumptionDto(assumption.Id, assumption.Text))],
+            [.. result.Assumptions.Select(ToDto)],
+            result.CashFlow is { } cashFlow ? ToDto(cashFlow) : null,
             new EditionDto(result.Edition.Years, result.Edition.Fingerprint),
             today));
     }
@@ -121,6 +138,18 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             new LineConfidenceDto(ReferenceNames.NameOf(line.Confidence.Level), line.Confidence.OldestRecordedOn),
             [.. line.Sources.Select(ToDto)],
             new TraceDto(ToDto(line.OttawaTrace), ToDto(line.GatineauTrace)));
+
+    private static CashFlowDto ToDto(CashFlow cashFlow) =>
+        new(
+            cashFlow.Residence == Province.Quebec ? ComparisonNames.Gatineau : ComparisonNames.Ottawa,
+            ToDto(cashFlow.Trace),
+            new LineConfidenceDto(ReferenceNames.NameOf(cashFlow.Confidence.Level), cashFlow.Confidence.OldestRecordedOn),
+            [.. cashFlow.Sources.Select(ToDto)],
+            cashFlow.InstalmentDueDates,
+            cashFlow.BalanceDueDate,
+            [.. cashFlow.Notes.Select(ToDto)]);
+
+    private static AssumptionDto ToDto(Assumption assumption) => new(assumption.Id, assumption.Text);
 
     private static LineSourceDto ToDto(Source source) =>
         new(source.Id, source.Publisher, source.Title, source.Url.OriginalString, ReferenceNames.NameOf(source.Authority));

@@ -11,8 +11,8 @@ namespace OttawaVsGatineau.Tests.Features.Comparison;
 
 // The household budgets built from the real data of data/2026/ as the web project embeds them: each pair of reference cases of a
 // single person, in Ottawa and in Gatineau, compared exact to the cent, line by line (docs/architecture.md, D5), without a workplace
-// as in phase 1 and with each workplace as the README of the cases pairs them (task 2.4). The expected amounts are read from the cases,
-// never written here.
+// as in phase 1 and with each workplace as the README of the cases pairs them (task 2.4), with the cash flow of the commuter case
+// when the adult works on the other side (task 2.5). The expected amounts are read from the cases, never written here.
 public sealed class ComparisonReferenceTests
 {
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
@@ -48,6 +48,17 @@ public sealed class ComparisonReferenceTests
 
         var all = TaxationFiles.AllFiles();
         ComparisonReference.From(TaxationReference.From(all), all.Edition).Years.ShouldBe([2026]);
+
+        // Without the withholding files of its cash flow, a year has no budget either: a comparison with a workplace needs them.
+        var withoutWithholding = TaxationFiles.Catalog(
+            (TaxationFiles.PayrollFile, TaxationFiles.Payroll()),
+            (TaxationFiles.QuebecPayrollFile, TaxationFiles.QuebecPayroll()),
+            (TaxationFiles.IncomeTaxFile, TaxationFiles.IncomeTax()),
+            (TaxationFiles.OntarioIncomeTaxFile, TaxationFiles.OntarioIncomeTax()),
+            (TaxationFiles.QuebecIncomeTaxFile, TaxationFiles.QuebecIncomeTax()),
+            (TaxationFiles.FederalSettlementFile, TaxationFiles.FederalSettlement()),
+            (TaxationFiles.QuebecSettlementFile, TaxationFiles.QuebecSettlement()));
+        ComparisonReference.From(TaxationReference.From(withoutWithholding), withoutWithholding.Edition).Years.ShouldBeEmpty();
     }
 
     [Theory]
@@ -105,6 +116,38 @@ public sealed class ComparisonReferenceTests
         line.Ottawa.ShouldBe(Total(ottawa));
         line.Gatineau.ShouldBe(Total(gatineau));
         result.Assumptions.ShouldBeEmpty();
+    }
+
+    // The cash flow of the adult who works on the other side, read from its commuter case (task 2.5): that of gatineau-commuter-<income>
+    // with workplace=ottawa, of ottawa-commuter-<income> with workplace=gatineau.
+    [Theory]
+    [MemberData(nameof(WorkplacePairs))]
+    public void Adds_with_a_workplace_the_cash_flow_of_the_commuter_case_exact_to_the_cent_without_changing_what_is_left(Workplace workplace, string ottawaCase, string gatineauCase)
+    {
+        var commuterCase = workplace == Workplace.Ottawa ? gatineauCase : ottawaCase;
+        var cashFlow = ReferenceCase.Read(commuterCase, ReferenceCase.CashFlowPrefixes);
+        var budget = Reference.Budget(2026);
+
+        var result = budget.Compare(new Household(2026, cashFlow.EmploymentIncome, workplace), SourcesSamples.Today);
+
+        var section = result.CashFlow.ShouldNotBeNull();
+        cashFlow.ShouldMatch(section.Trace);
+        section.Residence.ShouldBe(workplace == Workplace.Ottawa ? Province.Quebec : Province.Ontario);
+        section.Confidence.ShouldBe(new LineConfidence(
+            workplace == Workplace.Ottawa ? Taxation.QuebecCommuterCashFlowValues(2026) : Taxation.OntarioCommuterCashFlowValues(2026),
+            SourcesSamples.Today));
+        section.Confidence.Level.ShouldBe(ConfidenceLevel.ToConfirm);
+        result.GatineauRemaining.ShouldBe(cashFlow.EmploymentIncome - result.Lines.Single().Gatineau);
+        result.OttawaRemaining.ShouldBe(cashFlow.EmploymentIncome - result.Lines.Single().Ottawa);
+    }
+
+    [Theory]
+    [InlineData(30000)]
+    [InlineData(85000)]
+    [InlineData(250000)]
+    public void Has_no_cash_flow_without_a_workplace_as_in_phase_1(int income)
+    {
+        Reference.Budget(2026).Compare(new Household(2026, new Money(income)), SourcesSamples.Today).CashFlow.ShouldBeNull();
     }
 
     [Fact]

@@ -6,8 +6,9 @@ namespace OttawaVsGatineau.Features.Comparison;
 
 // The household budget of every year that a comparison covers, built once, when the application starts (AddComparisonModule,
 // AddSingletonBuiltAtStart), from the parameters of Taxation and the edition of the reference catalog. A year is covered when every
-// file the lines need exists: today, the seven files of the taxes and contributions, the payroll and the income tax of each side and the
-// settlement files of the commuter and of the reverse case (TaxationReference.TaxesAndContributionsYears).
+// file the lines and the cash flow need exists: today, the seven files of the taxes and contributions, the payroll and the income tax of
+// each side and the settlement files of the commuter and of the reverse case (TaxationReference.TaxesAndContributionsYears), and the
+// three withholding files of their cash flow (TaxationReference.CommuterCashFlowYears, task 2.5).
 public sealed class ComparisonReference
 {
     private readonly IReadOnlyDictionary<int, HouseholdBudget> _budgets;
@@ -27,7 +28,7 @@ public sealed class ComparisonReference
         ArgumentNullException.ThrowIfNull(taxation);
         ArgumentNullException.ThrowIfNull(edition);
 
-        return new ComparisonReference(taxation.TaxesAndContributionsYears.ToDictionary(
+        return new ComparisonReference(taxation.TaxesAndContributionsYears.Intersect(taxation.CommuterCashFlowYears).ToDictionary(
             year => year,
             year => new HouseholdBudget(
                 taxation.FederalPayroll(year),
@@ -41,6 +42,10 @@ public sealed class ComparisonReference
                 taxation.QuebecCommuterValues(year),
                 taxation.OntarioCommuterPayroll(year),
                 taxation.OntarioCommuterValues(year),
+                taxation.QuebecCommuterCashFlow(year),
+                taxation.QuebecCommuterCashFlowValues(year),
+                taxation.OntarioCommuterCashFlow(year),
+                taxation.OntarioCommuterCashFlowValues(year),
                 edition)));
     }
 }

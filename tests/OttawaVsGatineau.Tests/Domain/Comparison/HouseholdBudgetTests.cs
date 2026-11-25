@@ -20,6 +20,10 @@ public sealed class HouseholdBudgetTests
 
     private static readonly CitedValue OntarioCommuterValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-t2204", recordedOn: SourcesSamples.Today.AddDays(-60)));
 
+    private static readonly CitedValue QuebecCommuterCashFlowValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(status: VerificationStatus.Captured, sourceId: "rq-tp-1026", recordedOn: SourcesSamples.Today.AddDays(-2)));
+
+    private static readonly CitedValue OntarioCommuterCashFlowValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "rq-tp-1015-f", recordedOn: SourcesSamples.Today.AddDays(-3)));
+
     [Fact]
     public void Compares_the_taxes_and_contributions_of_the_household_on_both_sides()
     {
@@ -39,6 +43,64 @@ public sealed class HouseholdBudgetTests
         line.GatineauTrace.ShouldBe(gatineau.Trace);
         result.Household.ShouldBe(Household(85000m));
         result.Edition.ShouldBe(Edition);
+        result.CashFlow.ShouldBeNull();
+    }
+
+    [Fact]
+    public void The_commuter_of_Gatineau_has_the_cash_flow_of_its_employer_in_Ontario_and_of_both_returns_on_its_side()
+    {
+        var budget = Budget();
+        var income = new Money(85000m);
+
+        var result = budget.Compare(new Household(2026, income, Workplace.Ottawa), SourcesSamples.Today);
+
+        var expected = QuebecCommuterCashFlow().CashFlowOf(budget.GatineauCommuterTaxesAndContributions(income), 10);
+        budget.GatineauCommuterCashFlow(income).ShouldBe(expected);
+        var cashFlow = result.CashFlow.ShouldNotBeNull();
+        cashFlow.Residence.ShouldBe(Province.Quebec);
+        cashFlow.Trace.ShouldBe(expected.Trace);
+        cashFlow.Confidence.ShouldBe(new LineConfidence([QuebecCommuterCashFlowValue], SourcesSamples.Today));
+        cashFlow.Confidence.Level.ShouldBe(ConfidenceLevel.ToConfirm);
+        cashFlow.InstalmentDueDates.ShouldBe(expected.FederalInstalmentDueDates.Union(expected.QuebecInstalmentDueDates).Order());
+        cashFlow.BalanceDueDate.ShouldBe(expected.QuebecBalanceDueDate);
+        cashFlow.Notes.Select(note => note.Id).ShouldBe(
+            ["cash-flow.pay-periods", "cash-flow.no-additional-withholding", "cash-flow.established-situation", "cash-flow.first-year", "cash-flow.quebec-tax-transfer"]);
+        cashFlow.Notes[^1].Text.ShouldContain("jusqu'à 45 %");
+    }
+
+    [Fact]
+    public void The_reverse_case_has_the_cash_flow_of_its_employer_in_Quebec_and_of_its_t1_on_its_side()
+    {
+        var budget = Budget();
+        var income = new Money(85000m);
+
+        var result = budget.Compare(new Household(2026, income, Workplace.Gatineau), SourcesSamples.Today);
+
+        var expected = OntarioCommuterCashFlow().CashFlowOf(budget.OttawaCommuterTaxesAndContributions(income), 10);
+        budget.OttawaCommuterCashFlow(income).ShouldBe(expected);
+        var cashFlow = result.CashFlow.ShouldNotBeNull();
+        cashFlow.Residence.ShouldBe(Province.Ontario);
+        cashFlow.Trace.ShouldBe(expected.Trace);
+        cashFlow.Confidence.ShouldBe(new LineConfidence([OntarioCommuterCashFlowValue], SourcesSamples.Today));
+        cashFlow.InstalmentDueDates.ShouldBe(expected.FederalInstalmentDueDates);
+        cashFlow.BalanceDueDate.ShouldBeNull();
+        cashFlow.Notes.Select(note => note.Id).ShouldBe(
+            ["cash-flow.pay-periods", "cash-flow.no-additional-withholding", "cash-flow.established-situation", "cash-flow.first-year", "cash-flow.interprovincial-indicator"]);
+    }
+
+    [Fact]
+    public void The_cash_flow_never_changes_what_is_left_nor_the_lines()
+    {
+        var budget = Budget();
+        var income = new Money(85000m);
+
+        var commuter = budget.Compare(new Household(2026, income, Workplace.Ottawa), SourcesSamples.Today);
+        var reverse = budget.Compare(new Household(2026, income, Workplace.Gatineau), SourcesSamples.Today);
+
+        commuter.Lines.Single().Gatineau.ShouldBe(budget.GatineauCommuterTaxesAndContributions(income).Total);
+        commuter.GatineauRemaining.ShouldBe(income - budget.GatineauCommuterTaxesAndContributions(income).Total);
+        reverse.Lines.Single().Ottawa.ShouldBe(budget.OttawaCommuterTaxesAndContributions(income).Total);
+        reverse.OttawaRemaining.ShouldBe(income - budget.OttawaCommuterTaxesAndContributions(income).Total);
     }
 
     [Fact]
@@ -202,20 +264,33 @@ public sealed class HouseholdBudgetTests
     public void Refuses_missing_parameters()
     {
         CitedValue[] o = [OntarioValue], q = [QuebecValue], qc = [QuebecCommuterValue], oc = [OntarioCommuterValue];
+        CitedValue[] qcf = [QuebecCommuterCashFlowValue], ocf = [OntarioCommuterCashFlowValue];
         var (fp, ft, ot, qp, qt, qcp, ocp) = (FederalPayroll(), FederalIncomeTax(), OntarioIncomeTax(), QuebecPayroll(), QuebecIncomeTax(), QuebecCommuterPayroll(), OntarioCommuterPayroll());
+        var (qccf, occf) = (QuebecCommuterCashFlow(), OntarioCommuterCashFlow());
 
-        Should.Throw<DomainException>(() => new HouseholdBudget(null!, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, null!, ot, o, qp, qt, q, qcp, qc, ocp, oc, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, null!, o, qp, qt, q, qcp, qc, ocp, oc, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, null!, qp, qt, q, qcp, qc, ocp, oc, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, null!, qt, q, qcp, qc, ocp, oc, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, null!, q, qcp, qc, ocp, oc, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, null!, qcp, qc, ocp, oc, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, null!, qc, ocp, oc, Edition)).Message.ShouldContain("commuter");
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, null!, ocp, oc, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, null!, oc, Edition)).Message.ShouldContain("reverse case");
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, null!, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, null!));
+        Should.Throw<DomainException>(() => new HouseholdBudget(null!, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, null!, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, null!, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, null!, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, null!, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, null!, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, null!, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, null!, qc, ocp, oc, qccf, qcf, occf, ocf, Edition)).Message.ShouldContain("commuter");
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, null!, ocp, oc, qccf, qcf, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, null!, oc, qccf, qcf, occf, ocf, Edition)).Message.ShouldContain("reverse case");
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, null!, qccf, qcf, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, null!, qcf, occf, ocf, Edition)).Message.ShouldContain("cash flow of the commuter");
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, null!, occf, ocf, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, null!, ocf, Edition)).Message.ShouldContain("cash flow of the reverse case");
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, null!, Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, null!));
+    }
+
+    [Fact]
+    public void Refuses_a_cash_flow_without_cited_values()
+    {
+        Should.Throw<DomainException>(() => Build(quebecCommuterCashFlowValues: [])).Message.ShouldContain("cash flow of the commuter");
+        Should.Throw<DomainException>(() => Build(ontarioCommuterCashFlowValues: [])).Message.ShouldContain("cash flow of the reverse case");
     }
 
     private static FederalPayrollParameters FederalPayroll() => new(2026, Cpp(), Ei());
@@ -232,6 +307,8 @@ public sealed class HouseholdBudgetTests
         CitedValue[]? quebecCommuterValues = null,
         OntarioCommuterPayrollParameters? ontarioCommuterPayroll = null,
         CitedValue[]? ontarioCommuterValues = null,
+        CitedValue[]? quebecCommuterCashFlowValues = null,
+        CitedValue[]? ontarioCommuterCashFlowValues = null,
         ReferenceEdition? edition = null) =>
         new(
             FederalPayroll(),
@@ -245,5 +322,9 @@ public sealed class HouseholdBudgetTests
             quebecCommuterValues ?? [QuebecCommuterValue],
             ontarioCommuterPayroll ?? OntarioCommuterPayroll(),
             ontarioCommuterValues ?? [OntarioCommuterValue],
+            QuebecCommuterCashFlow(),
+            quebecCommuterCashFlowValues ?? [QuebecCommuterCashFlowValue],
+            OntarioCommuterCashFlow(),
+            ontarioCommuterCashFlowValues ?? [OntarioCommuterCashFlowValue],
             edition ?? Edition);
 }

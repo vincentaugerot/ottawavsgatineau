@@ -8,10 +8,15 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // the confidence of the cited values each line uses. The workplace of the household chooses the calculation of each side (task 2.4): on
 // the side where the adult works, that of an employee of its own province (phase 1); on the other side, that of the commuter of
 // Gatineau (an employer in Ottawa) or of the reverse case (an employer in Gatineau). Without a workplace, each side assumes an employer
-// in its own province, and the result says so. Pure: it reads no clock, the day of the confidence comes as a parameter (HS010).
+// in its own province, and the result says so. When the adult works on the other side, the result also holds its cash flow (task 2.5):
+// the withholdings of its employer and the settlement of its returns, paid in ten equal pays as the reference cases are. Pure: it reads
+// no clock, the day of the confidence comes as a parameter (HS010).
 public sealed class HouseholdBudget
 {
     public const string TaxesAndContributionsLabel = "Impôts et cotisations";
+
+    // The pays of the year of the cash flow, those of the reference cases (data/reference-cases/README.md, commuter).
+    public const int PayPeriods = 10;
 
     private readonly FederalPayrollParameters _federalPayroll;
 
@@ -35,9 +40,18 @@ public sealed class HouseholdBudget
 
     private readonly CitedValue[] _ontarioCommuterValues;
 
+    private readonly QuebecCommuterCashFlowParameters _quebecCommuterCashFlow;
+
+    private readonly OntarioCommuterCashFlowParameters _ontarioCommuterCashFlow;
+
+    private readonly CitedValue[] _quebecCommuterCashFlowValues;
+
+    private readonly CitedValue[] _ontarioCommuterCashFlowValues;
+
     // The parameters of one year, and the cited values that the taxes and contributions read in Ottawa (ontarioValues) and in Gatineau
     // (quebecValues) for an employer of the same side, and for an employer of the other side, in Gatineau for the commuter
-    // (quebecCommuterValues) and in Ottawa for the reverse case (ontarioCommuterValues), from the same reference data as the edition.
+    // (quebecCommuterValues) and in Ottawa for the reverse case (ontarioCommuterValues), then what the cash flow of the commuter and of the
+    // reverse case read, with their cited values, from the same reference data as the edition.
     public HouseholdBudget(
         FederalPayrollParameters federalPayroll,
         FederalIncomeTaxParameters federalIncomeTax,
@@ -50,6 +64,10 @@ public sealed class HouseholdBudget
         IEnumerable<CitedValue> quebecCommuterValues,
         OntarioCommuterPayrollParameters ontarioCommuterPayroll,
         IEnumerable<CitedValue> ontarioCommuterValues,
+        QuebecCommuterCashFlowParameters quebecCommuterCashFlow,
+        IEnumerable<CitedValue> quebecCommuterCashFlowValues,
+        OntarioCommuterCashFlowParameters ontarioCommuterCashFlow,
+        IEnumerable<CitedValue> ontarioCommuterCashFlowValues,
         ReferenceEdition edition)
     {
         _federalPayroll = federalPayroll ?? throw new DomainException("A household budget needs the federal payroll parameters.");
@@ -61,10 +79,15 @@ public sealed class HouseholdBudget
             ?? throw new DomainException("A household budget needs the payroll parameters of the commuter of Gatineau.");
         _ontarioCommuterPayroll = ontarioCommuterPayroll
             ?? throw new DomainException("A household budget needs the payroll parameters of the reverse case.");
+        _quebecCommuterCashFlow = quebecCommuterCashFlow
+            ?? throw new DomainException("A household budget needs the parameters of the cash flow of the commuter of Gatineau.");
+        _ontarioCommuterCashFlow = ontarioCommuterCashFlow
+            ?? throw new DomainException("A household budget needs the parameters of the cash flow of the reverse case.");
         Edition = edition ?? throw new DomainException("A household budget needs the edition of its reference data.");
 
         Year = federalPayroll.Year;
-        if (new[] { federalIncomeTax.Year, ontarioIncomeTax.Year, quebecPayroll.Year, quebecIncomeTax.Year, quebecCommuterPayroll.Year, ontarioCommuterPayroll.Year }
+        if (new[] { federalIncomeTax.Year, ontarioIncomeTax.Year, quebecPayroll.Year, quebecIncomeTax.Year, quebecCommuterPayroll.Year, ontarioCommuterPayroll.Year,
+                quebecCommuterCashFlow.Year, ontarioCommuterCashFlow.Year }
             .Any(year => year != Year))
             throw new DomainException($"The parameters of a household budget are not all of the year {Year}.");
         if (!edition.Years.Contains(Year))
@@ -74,6 +97,8 @@ public sealed class HouseholdBudget
         _quebecValues = Values(quebecValues, "in Gatineau");
         _quebecCommuterValues = Values(quebecCommuterValues, "in Gatineau for an employer in Ottawa");
         _ontarioCommuterValues = Values(ontarioCommuterValues, "in Ottawa for an employer in Gatineau");
+        _quebecCommuterCashFlowValues = Values(quebecCommuterCashFlowValues, "for the cash flow of the commuter of Gatineau");
+        _ontarioCommuterCashFlowValues = Values(ontarioCommuterCashFlowValues, "for the cash flow of the reverse case");
     }
 
     public int Year { get; }
@@ -91,12 +116,21 @@ public sealed class HouseholdBudget
             throw new DomainException($"The household of the year {household.Year} cannot be compared on the parameters of the year {Year}.");
 
         var income = household.EmploymentIncome;
-        var (ottawaTotal, ottawaTrace, ottawaValues) = household.Workplace == Workplace.Gatineau
-            ? Side(OttawaCommuterTaxesAndContributions(income), _ontarioCommuterValues)
-            : Side(OttawaTaxesAndContributions(income), _ontarioValues);
-        var (gatineauTotal, gatineauTrace, gatineauValues) = household.Workplace == Workplace.Ottawa
-            ? Side(GatineauCommuterTaxesAndContributions(income), _quebecCommuterValues)
-            : Side(GatineauTaxesAndContributions(income), _quebecValues);
+        var (ottawaTotal, ottawaTrace, ottawaValues) = Side(OttawaTaxesAndContributions(income), _ontarioValues);
+        var (gatineauTotal, gatineauTrace, gatineauValues) = Side(GatineauTaxesAndContributions(income), _quebecValues);
+        CashFlow? cashFlow = null;
+        if (household.Workplace == Workplace.Ottawa)
+        {
+            var commuter = GatineauCommuterTaxesAndContributions(income);
+            (gatineauTotal, gatineauTrace, gatineauValues) = Side(commuter, _quebecCommuterValues);
+            cashFlow = CashFlowOf(_quebecCommuterCashFlow.CashFlowOf(commuter, PayPeriods), today);
+        }
+        else if (household.Workplace == Workplace.Gatineau)
+        {
+            var reverse = OttawaCommuterTaxesAndContributions(income);
+            (ottawaTotal, ottawaTrace, ottawaValues) = Side(reverse, _ontarioCommuterValues);
+            cashFlow = CashFlowOf(_ontarioCommuterCashFlow.CashFlowOf(reverse, PayPeriods), today);
+        }
 
         var taxesAndContributions = new LineItem(
             LineItem.TaxesAndContributions,
@@ -106,10 +140,17 @@ public sealed class HouseholdBudget
             new LineConfidence([.. ottawaValues, .. gatineauValues], today),
             ottawaTrace,
             gatineauTrace);
-
         Assumption[] assumptions = household.Workplace is null ? [Assumption.EmployerOnEachSide] : [];
-        return new ComparisonResult(household, [taxesAndContributions], assumptions, Edition);
+        return new ComparisonResult(household, [taxesAndContributions], assumptions, Edition, cashFlow);
     }
+
+    // The cash flow of the commuter of Gatineau, a resident of Quebec whose employer is in Ottawa, paid in PayPeriods equal pays.
+    public QuebecCommuterCashFlow GatineauCommuterCashFlow(Money employmentIncome) =>
+        _quebecCommuterCashFlow.CashFlowOf(GatineauCommuterTaxesAndContributions(employmentIncome), PayPeriods);
+
+    // The cash flow of the reverse case, a resident of Ontario whose employer is in Gatineau, paid in PayPeriods equal pays.
+    public OntarioCommuterCashFlow OttawaCommuterCashFlow(Money employmentIncome) =>
+        _ontarioCommuterCashFlow.CashFlowOf(OttawaCommuterTaxesAndContributions(employmentIncome), PayPeriods);
 
     // A resident of Ontario, employee outside Quebec: the payroll contributions to the CPP and EI, the federal income tax on them, then
     // the Ontario income tax on that.
@@ -163,6 +204,38 @@ public sealed class HouseholdBudget
 
     private static (Money Total, ComputationTrace Trace, CitedValue[] Values) Side(QuebecCommuterTaxesAndContributions taxes, CitedValue[] values) =>
         (taxes.Total, taxes.Trace, values);
+
+    // The cash flow of the commuter on the side of Gatineau: its instalments of either return, the date of its Quebec balance, and its
+    // notes, the transfer of line 43800 among them.
+    private CashFlow CashFlowOf(QuebecCommuterCashFlow cashFlow, DateOnly today) => new(
+        Province.Quebec,
+        cashFlow.Trace,
+        new LineConfidence(_quebecCommuterCashFlowValues, today),
+        [.. cashFlow.FederalInstalmentDueDates.Union(cashFlow.QuebecInstalmentDueDates).Order()],
+        cashFlow.QuebecBalanceDueDate,
+        [
+            Assumption.EqualPays(PayPeriods),
+            Assumption.NoAdditionalWithholding,
+            Assumption.EstablishedSituation,
+            Assumption.FirstYear,
+            Assumption.QuebecTaxTransfer(cashFlow.Parameters.QuebecTaxTransferShare.Fraction),
+        ]);
+
+    // The cash flow of the reverse case on the side of Ottawa: its federal instalments, no cited date of its balance, and its notes, the
+    // interprovincial indicator of the federal pay among them.
+    private CashFlow CashFlowOf(OntarioCommuterCashFlow cashFlow, DateOnly today) => new(
+        Province.Ontario,
+        cashFlow.Trace,
+        new LineConfidence(_ontarioCommuterCashFlowValues, today),
+        cashFlow.FederalInstalmentDueDates,
+        null,
+        [
+            Assumption.EqualPays(PayPeriods),
+            Assumption.NoAdditionalWithholding,
+            Assumption.EstablishedSituation,
+            Assumption.FirstYear,
+            Assumption.InterprovincialIndicator,
+        ]);
 
     private static CitedValue[] Values(IEnumerable<CitedValue> values, string where)
     {

@@ -10,7 +10,9 @@ namespace OttawaVsGatineau.Features.Taxation;
 // files of Taxation has no parameters of that file: asking for them throws a KeyNotFoundException that names the file. It keeps the
 // cited values each file was translated from, which give the confidence of the lines that the parameters compute. The payroll of the
 // commuter of Gatineau and of the reverse case (task 2.4) are translated for each year whose settlement file of their reconciliation
-// exists: data/<year>/quebec/settlement.json for the commuter, data/<year>/federal/settlement.json for the reverse case.
+// exists: data/<year>/quebec/settlement.json for the commuter, data/<year>/federal/settlement.json for the reverse case. Their cash flow
+// (task 2.5) is translated for each year whose withholding file of their employer exists: data/<year>/ontario/withholding.json for the
+// commuter, data/<year>/quebec/withholding.json for the reverse case, each with the other files it reads.
 public sealed class TaxationReference
 {
     private readonly IReadOnlyDictionary<int, Translated<FederalPayrollParameters>> _federalPayroll;
@@ -27,6 +29,10 @@ public sealed class TaxationReference
 
     private readonly IReadOnlyDictionary<int, Translated<OntarioCommuterPayrollParameters>> _ontarioCommuterPayroll;
 
+    private readonly IReadOnlyDictionary<int, Translated<QuebecCommuterCashFlowParameters>> _quebecCommuterCashFlow;
+
+    private readonly IReadOnlyDictionary<int, Translated<OntarioCommuterCashFlowParameters>> _ontarioCommuterCashFlow;
+
     private TaxationReference(
         IReadOnlyDictionary<int, Translated<FederalPayrollParameters>> federalPayroll,
         IReadOnlyDictionary<int, Translated<QuebecPayrollParameters>> quebecPayroll,
@@ -34,7 +40,9 @@ public sealed class TaxationReference
         IReadOnlyDictionary<int, Translated<OntarioIncomeTaxParameters>> ontarioIncomeTax,
         IReadOnlyDictionary<int, Translated<QuebecIncomeTaxParameters>> quebecIncomeTax,
         IReadOnlyDictionary<int, Translated<QuebecCommuterPayrollParameters>> quebecCommuterPayroll,
-        IReadOnlyDictionary<int, Translated<OntarioCommuterPayrollParameters>> ontarioCommuterPayroll)
+        IReadOnlyDictionary<int, Translated<OntarioCommuterPayrollParameters>> ontarioCommuterPayroll,
+        IReadOnlyDictionary<int, Translated<QuebecCommuterCashFlowParameters>> quebecCommuterCashFlow,
+        IReadOnlyDictionary<int, Translated<OntarioCommuterCashFlowParameters>> ontarioCommuterCashFlow)
     {
         _federalPayroll = federalPayroll;
         _quebecPayroll = quebecPayroll;
@@ -43,6 +51,8 @@ public sealed class TaxationReference
         _quebecIncomeTax = quebecIncomeTax;
         _quebecCommuterPayroll = quebecCommuterPayroll;
         _ontarioCommuterPayroll = ontarioCommuterPayroll;
+        _quebecCommuterCashFlow = quebecCommuterCashFlow;
+        _ontarioCommuterCashFlow = ontarioCommuterCashFlow;
     }
 
     // The years whose federal payroll file exists, ascending.
@@ -72,6 +82,47 @@ public sealed class TaxationReference
     [
         .. FederalPayrollYears.Intersect(QuebecPayrollYears).Intersect(FederalIncomeTaxYears).Intersect(OntarioIncomeTaxYears)
             .Intersect(QuebecIncomeTaxYears).Intersect(QuebecCommuterPayrollYears).Intersect(OntarioCommuterPayrollYears),
+    ];
+
+    // The years whose cash flow of the commuter of Gatineau and of the reverse case were both translated (task 2.5): the three withholding
+    // files, data/<year>/federal/withholding.json, data/<year>/ontario/withholding.json and data/<year>/quebec/withholding.json, with the
+    // files of the taxes and contributions that they read, ascending.
+    public IReadOnlyList<int> CommuterCashFlowYears => [.. _quebecCommuterCashFlow.Keys.Intersect(_ontarioCommuterCashFlow.Keys).Order()];
+
+    // What the cash flow of the commuter of Gatineau reads: the withholdings of its employer in Ontario and its settlement, translated
+    // with data/<year>/ontario/withholding.json.
+    public QuebecCommuterCashFlowParameters QuebecCommuterCashFlow(int year) =>
+        Find(_quebecCommuterCashFlow, year, Jurisdiction.Ontario, WithholdingReference.Subject).Parameters;
+
+    // What the cash flow of the reverse case reads: the withholdings of its employer in Quebec and its settlement, translated with
+    // data/<year>/quebec/withholding.json.
+    public OntarioCommuterCashFlowParameters OntarioCommuterCashFlow(int year) =>
+        Find(_ontarioCommuterCashFlow, year, Jurisdiction.Quebec, WithholdingReference.Subject).Parameters;
+
+    // The cited values that the cash flow of the commuter of Gatineau reads in that year, whose citations give its confidence: those of
+    // its taxes and contributions, whose balances it settles, then those that the withholdings of its employer in Ontario and its
+    // settlement read: both withholding files, the Ontario income tax but the low-income tax credit, which no withholding reads, and the
+    // values of both settlement files. A KeyNotFoundException that names the file when one of them is missing.
+    public IReadOnlyList<CitedValue> QuebecCommuterCashFlowValues(int year) =>
+    [
+        .. QuebecCommuterValues(year),
+        .. Find(_quebecCommuterCashFlow, year, Jurisdiction.Ontario, WithholdingReference.Subject).Read
+            .Where(value => !value.Path.StartsWith(IncomeTaxReference.LowIncomeTaxCredit + ".", StringComparison.Ordinal))
+            .Select(value => value.Value),
+    ];
+
+    // The cited values that the cash flow of the reverse case reads in that year, whose citations give its confidence: those of its taxes
+    // and contributions, then those that the withholdings of its employer in Quebec and its T1 read: both withholding files, the Quebec
+    // abatement of the federal tax withheld, the Quebec income tax but the amount for a person living alone, which the employer does not
+    // know without a TP-1015.3, and the instalments of the federal settlement file. A KeyNotFoundException that names the file when one
+    // of them is missing.
+    public IReadOnlyList<CitedValue> OntarioCommuterCashFlowValues(int year) =>
+    [
+        .. OntarioCommuterValues(year),
+        .. Find(_ontarioCommuterCashFlow, year, Jurisdiction.Quebec, WithholdingReference.Subject).Read
+            .Where(value => !value.Path.StartsWith(IncomeTaxReference.LivingAloneAmount + ".", StringComparison.Ordinal)
+                && value.Path is not (PayrollReference.QppQuebecDeductionRate or PayrollReference.QppQuebecSecondEnhancementDeductedShare))
+            .Select(value => value.Value),
     ];
 
     // The payroll parameters of an employee outside Quebec, from data/<year>/federal/payroll.json.
@@ -170,10 +221,17 @@ public sealed class TaxationReference
         var ontarioCommuterPayroll = Translate(
             catalog, Jurisdiction.Federal, PayrollReference.SettlementSubject, (settlement, read) => OntarioCommuterPayroll(catalog, settlement, read), errors);
 
+        var quebecCommuterCashFlow = Translate(
+            catalog, Jurisdiction.Ontario, WithholdingReference.Subject, (withholding, read) => QuebecCommuterCashFlow(catalog, withholding, read), errors);
+        var ontarioCommuterCashFlow = Translate(
+            catalog, Jurisdiction.Quebec, WithholdingReference.Subject, (withholding, read) => OntarioCommuterCashFlow(catalog, withholding, read), errors);
+
         // The payroll of the commuters reads the payroll files too, as the Quebec payroll reads $.ei of the federal file: an error there
         // is reported once.
         return errors.Count == 0
-            ? new TaxationReference(federalPayroll, quebecPayroll, federalIncomeTax, ontarioIncomeTax, quebecIncomeTax, quebecCommuterPayroll, ontarioCommuterPayroll)
+            ? new TaxationReference(
+                federalPayroll, quebecPayroll, federalIncomeTax, ontarioIncomeTax, quebecIncomeTax, quebecCommuterPayroll, ontarioCommuterPayroll,
+                quebecCommuterCashFlow, ontarioCommuterCashFlow)
             : throw new ReferenceDataException([.. errors.Distinct(StringComparer.Ordinal)]);
     }
 
@@ -193,6 +251,38 @@ public sealed class TaxationReference
         var quebec = Required(catalog, federalSettlement, Jurisdiction.Quebec, PayrollReference.Subject, "the payroll parameters of the reverse case");
         var federal = Required(catalog, federalSettlement, Jurisdiction.Federal, PayrollReference.Subject, "the payroll parameters of the reverse case");
         return PayrollReference.OntarioCommuter(quebec, federal, federalSettlement, read);
+    }
+
+    // The cash flow of the commuter of Gatineau of the year of the Ontario withholding file, which also needs the federal withholding file,
+    // the federal and the Ontario income tax files, the federal payroll file and both settlement files of that year.
+    private static QuebecCommuterCashFlowParameters QuebecCommuterCashFlow(ReferenceCatalog catalog, ReferenceDocument ontarioWithholding, ICollection<ReferenceValue> read)
+    {
+        const string what = "the cash flow of the commuter of Gatineau";
+        return WithholdingReference.QuebecCommuter(
+            Required(catalog, ontarioWithholding, Jurisdiction.Federal, WithholdingReference.Subject, what),
+            ontarioWithholding,
+            Required(catalog, ontarioWithholding, Jurisdiction.Federal, IncomeTaxReference.Subject, what),
+            Required(catalog, ontarioWithholding, Jurisdiction.Ontario, IncomeTaxReference.Subject, what),
+            Required(catalog, ontarioWithholding, Jurisdiction.Federal, PayrollReference.Subject, what),
+            Required(catalog, ontarioWithholding, Jurisdiction.Federal, PayrollReference.SettlementSubject, what),
+            Required(catalog, ontarioWithholding, Jurisdiction.Quebec, PayrollReference.SettlementSubject, what),
+            read);
+    }
+
+    // The cash flow of the reverse case of the year of the Quebec withholding file, which also needs the federal withholding file, the
+    // federal and the Quebec income tax files, both payroll files and the federal settlement file of that year.
+    private static OntarioCommuterCashFlowParameters OntarioCommuterCashFlow(ReferenceCatalog catalog, ReferenceDocument quebecWithholding, ICollection<ReferenceValue> read)
+    {
+        const string what = "the cash flow of the reverse case";
+        return WithholdingReference.OntarioCommuter(
+            Required(catalog, quebecWithholding, Jurisdiction.Federal, WithholdingReference.Subject, what),
+            quebecWithholding,
+            Required(catalog, quebecWithholding, Jurisdiction.Federal, IncomeTaxReference.Subject, what),
+            Required(catalog, quebecWithholding, Jurisdiction.Quebec, IncomeTaxReference.Subject, what),
+            Required(catalog, quebecWithholding, Jurisdiction.Quebec, PayrollReference.Subject, what),
+            Required(catalog, quebecWithholding, Jurisdiction.Federal, PayrollReference.Subject, what),
+            Required(catalog, quebecWithholding, Jurisdiction.Federal, PayrollReference.SettlementSubject, what),
+            read);
     }
 
     // The file of the year of that document that a translation needs, or a ReferenceDataException that names it.

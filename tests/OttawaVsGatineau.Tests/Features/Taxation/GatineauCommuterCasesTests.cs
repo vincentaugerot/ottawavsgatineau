@@ -7,14 +7,18 @@ namespace OttawaVsGatineau.Tests.Features.Taxation;
 // The payroll contributions, the federal income tax of a resident of Quebec, the Quebec income tax and the total "impôts et
 // cotisations" of the five reference cases of the commuter of Gatineau, a resident of Quebec whose employer is in Ottawa
 // (docs/architecture.md, D5; task 2.3): every annual line of data/reference-cases/2026/gatineau-commuter-<income>.json, computed from
-// the real data of data/2026/ as the web project embeds them, exact to the cent; then the oracle readings of each case that do not read
-// its cash flow (task 2.5), within one dollar, with the explanations of task 2.3 for the gaps above it. The expected amounts are read
-// from the cases, never written here.
+// the real data of data/2026/ as the web project embeds them, exact to the cent; then its cash flow (task 2.5), the withholdings of its
+// employer in Ontario, the transfer to Quebec, the instalments and the balance of each return, exact to the cent too; and the oracle
+// readings of each case, within one dollar, with the explanations of task 2.3 for the gaps above it. The expected amounts are read from
+// the cases, never written here.
 public sealed class GatineauCommuterCasesTests
 {
     private const string DisposableIncomeCalculator = "finances-quebec-calculateur-revenu-disponible";
 
     private static readonly TaxationReference Reference = TaxationReference.From(ReferenceCatalog.LoadEmbedded());
+
+    // The pays of the cases: ten equal pays (data/reference-cases/README.md, commuter).
+    private const int PayPeriods = 10;
 
     public static TheoryData<string> Cases() => ReferenceCase.GatineauCommuter();
 
@@ -88,6 +92,46 @@ public sealed class GatineauCommuterCasesTests
     }
 
     [Theory]
+    [MemberData(nameof(Cases))]
+    public void The_withholdings_of_its_employer_in_Ontario_the_transfer_the_instalments_and_the_balance_of_each_return_are_exact_to_the_cent(string caseId)
+    {
+        var reference = ReferenceCase.Read(caseId, ReferenceCase.CashFlowPrefixes);
+
+        reference.ShouldMatch(CashFlowOn(reference.EmploymentIncome).Trace);
+    }
+
+    // The Payroll Deductions Online Calculator of the CRA replays the ten pays of the case: its withholdings are within one dollar, the
+    // gaps of a few cents coming from its floating-point rounding (data/reference-cases/README.md, oracles).
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void Every_oracle_reading_of_the_cash_flow_is_within_one_dollar(string caseId)
+    {
+        var reference = ReferenceCase.Read(caseId);
+        var cashFlow = CashFlowOn(reference.EmploymentIncome);
+        var trace = cashFlow.Taxes.Trace.Then(cashFlow.Trace);
+
+        reference.OracleLines.Where(line => line.ReadsTheCashFlow).ShouldNotBeEmpty();
+        foreach (var line in reference.OracleLines.Where(line => line.ReadsTheCashFlow))
+        {
+            var where = $"{caseId}: {line.Source}: {line.Label}";
+            var computed = line.In(trace);
+            computed.ShouldBe(new Money(line.Expected), where);
+            Math.Abs(line.Amount - computed.Amount).ShouldBeLessThanOrEqualTo(1m, where);
+        }
+    }
+
+    [Theory]
+    [InlineData(30000)]
+    [InlineData(250000)]
+    public void Each_step_of_the_cash_flow_has_the_label_of_its_line_in_the_README_of_the_cases(decimal income)
+    {
+        var labels = ReferenceCase.Labels();
+
+        foreach (var step in CashFlowOn(new Money(income)).Trace.Steps)
+            step.Label.ShouldBe(labels[step.LineId], step.LineId);
+    }
+
+    [Theory]
     [InlineData(30000)]
     [InlineData(250000)]
     public void Each_step_of_the_taxes_and_contributions_has_the_label_of_its_line_in_the_README_of_the_cases(decimal income)
@@ -109,6 +153,9 @@ public sealed class GatineauCommuterCasesTests
         QuebecIncomeTax.CppDeductionLine => QuebecIncomeTax.QppDeductionLine,
         _ => line,
     };
+
+    private static QuebecCommuterCashFlow CashFlowOn(Money employmentIncome) =>
+        Reference.QuebecCommuterCashFlow(2026).CashFlowOf(TaxesOn(employmentIncome), PayPeriods);
 
     private static QuebecCommuterTaxesAndContributions TaxesOn(Money employmentIncome)
     {

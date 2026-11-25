@@ -19,7 +19,8 @@ namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.CompareHousehold
 
 // GET /comparisons on the real reference data: each pair of reference cases of a single person (data/reference-cases/2026/),
 // found by HTTP exact to the cent, the total of each side, the gap and every line of their traces, without a workplace as in phase 1
-// and with each workplace as the README of the cases pairs them (task 2.4); the 400 of each invalid filter;
+// and with each workplace as the README of the cases pairs them (task 2.4); the cash flow of the commuter and of the reverse case, served
+// apart from the lines, and absent without a workplace (task 2.5); the 400 of each invalid filter;
 // and the confidence of the line, on the real data, all captured, then on the same data cross-checked by the maintainer but for one
 // value. The expected amounts are read from the cases, never written here.
 public sealed class CompareHouseholdsTests(PostgresDatabase database)
@@ -57,6 +58,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         line.Gap.ShouldBe(gatineau.Amounts[TotalLine] - ottawa.Amounts[TotalLine]);
         line.Trace.Ottawa.Select(step => (step.LineId, step.Amount)).ShouldBe(ottawa.Amounts.Select(amount => (amount.Key, amount.Value)));
         line.Trace.Gatineau.Select(step => (step.LineId, step.Amount)).ShouldBe(gatineau.Amounts.Select(amount => (amount.Key, amount.Value)));
+        comparison.CashFlow.ShouldBeNull();
         var ottawaRemaining = ottawa.EmploymentIncome - ottawa.Amounts[TotalLine];
         var gatineauRemaining = gatineau.EmploymentIncome - gatineau.Amounts[TotalLine];
         comparison.Remaining.ShouldBe(new SidesDto(ottawaRemaining, gatineauRemaining, gatineauRemaining - ottawaRemaining));
@@ -98,6 +100,48 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         line.Trace.Ottawa.Select(step => (step.LineId, step.Amount)).ShouldBe(ottawa.Amounts.Select(amount => (amount.Key, amount.Value)));
         line.Trace.Gatineau.Select(step => (step.LineId, step.Amount)).ShouldBe(gatineau.Amounts.Select(amount => (amount.Key, amount.Value)));
         comparison.Assumptions.ShouldBeEmpty();
+    }
+
+    // The cash flow of the commuter case of the pair, exact to the cent, each step under the line identifier of the case, and what is
+    // left as without it.
+    [Theory]
+    [MemberData(nameof(WorkplacePairs))]
+    public async Task Serves_with_a_workplace_the_cash_flow_of_the_commuter_case_apart_from_the_lines(string workplace, string ottawaCase, string gatineauCase)
+    {
+        var commuter = workplace == ComparisonNames.Ottawa ? gatineauCase : ottawaCase;
+        var cashFlow = CashFlowOf(commuter);
+        var lines = Case(commuter);
+        await using var app = new AppFactory(database);
+
+        var comparison = await Get(app, $"?year=2026&income={lines.EmploymentIncome}&workplace={workplace}");
+
+        var section = comparison.CashFlow.ShouldNotBeNull();
+        section.Side.ShouldBe(workplace == ComparisonNames.Ottawa ? ComparisonNames.Gatineau : ComparisonNames.Ottawa);
+        section.Trace.Select(step => (step.LineId, step.Amount)).ShouldBe(cashFlow);
+        section.Trace.ShouldAllBe(step => step.Form != null && step.FormLine != null && step.Label.Length > 0);
+        section.Confidence.Level.ShouldBe("to-confirm");
+        section.Sources.ShouldNotBeEmpty();
+        section.Notes.Select(note => note.Id).ShouldContain("cash-flow.first-year");
+        section.Notes.Select(note => note.Id).ShouldContain("cash-flow.no-additional-withholding");
+        var remaining = workplace == ComparisonNames.Ottawa ? comparison.Remaining.Gatineau : comparison.Remaining.Ottawa;
+        remaining.ShouldBe(lines.EmploymentIncome - lines.Amounts[TotalLine]);
+    }
+
+    [Fact]
+    public async Task Serves_the_due_dates_of_the_instalments_and_of_the_quebec_balance_of_the_commuter()
+    {
+        await using var app = new AppFactory(database);
+        var taxation = app.Services.GetRequiredService<TaxationReference>();
+
+        var commuter = (await Get(app, "?year=2026&income=250000&workplace=ottawa")).CashFlow.ShouldNotBeNull();
+        var reverse = (await Get(app, "?year=2026&income=250000&workplace=gatineau")).CashFlow.ShouldNotBeNull();
+
+        commuter.InstalmentDueDates.ShouldBe([new DateOnly(2026, 3, 15), new DateOnly(2026, 6, 15), new DateOnly(2026, 9, 15), new DateOnly(2026, 12, 15)]);
+        commuter.Sources.Select(source => source.Id).ShouldBe(SourceIds([.. taxation.QuebecCommuterCashFlowValues(2026)]));
+        commuter.Notes.Select(note => note.Id).ShouldContain("cash-flow.quebec-tax-transfer");
+        reverse.BalanceDueDate.ShouldBeNull();
+        reverse.Sources.Select(source => source.Id).ShouldBe(SourceIds([.. taxation.OntarioCommuterCashFlowValues(2026)]));
+        reverse.Notes.Select(note => note.Id).ShouldContain("cash-flow.interprovincial-indicator");
     }
 
     [Fact]
@@ -307,7 +351,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         [.. values.Select(value => value.Citation.Source.Id).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)];
 
     // The employment income of the single adult of a reference case, and the amount of each of its annual lines, in the order of the
-    // file: the lines of the cash flow of a commuter (withholding.*, settlement.*, instalments.*) come with task 2.5.
+    // file, without the lines of the cash flow of a commuter (withholding.*, settlement.*, instalments.*), which CashFlowOf reads.
     private static (decimal EmploymentIncome, IReadOnlyDictionary<string, decimal> Amounts) Case(string id)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "data", "reference-cases", "2026", $"{id}.json")));
@@ -321,6 +365,18 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
                 amounts.Add(lineId, line.GetProperty("amount").GetDecimal());
         }
         return (income, amounts);
+    }
+
+    // The lines of the cash flow of a commuter case, in the order of the file.
+    private static (string LineId, decimal Amount)[] CashFlowOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return
+        [
+            .. json.RootElement.GetProperty("lines").EnumerateArray()
+                .Select(line => (LineId: line.GetProperty("id").GetString()!, Amount: line.GetProperty("amount").GetDecimal()))
+                .Where(line => CashFlowPrefixes.Any(prefix => line.LineId.StartsWith(prefix, StringComparison.Ordinal))),
+        ];
     }
 
     private static string Root
