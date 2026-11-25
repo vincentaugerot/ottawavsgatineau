@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ottawa vs Gatineau : ce qu’il vous reste de chaque côté</title>
+<meta name="description" content="Impôts, cotisations et dépenses d’un foyer à Ottawa et à Gatineau, poste par poste, chaque chiffre avec sa source et son niveau de confiance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+<div class="notice"><div class="container"><p>Site indépendant, sans lien avec les gouvernements du Canada, de l’Ontario ou du Québec, ni les villes d’Ottawa et de Gatineau.</p></div></div>
+
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="#top" aria-label="Ottawa vs Gatineau, accueil">Ottawa vs Gatineau<span class="yr">2026</span></a>
+    <nav aria-label="Principale">
+      <ul class="nav">
+        <li><a href="#top" aria-current="page">Comparer</a></li>
+        <li><a href="#resultat">Foyers types</a></li>
+        <li><a href="#au-dela">Au-delà de l’argent</a></li>
+        <li><a href="#methode">Méthode et sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="titre">
+  <div class="container">
+    <div>
+      <h1 id="titre">Ce qu’il vous reste, de chaque côté</h1>
+      <p class="lead">Ottawa ou Gatineau, poste par poste, chaque chiffre avec sa source.</p>
+    </div>
+    <form class="sim" action="#resultat" aria-label="Votre foyer">
+      <fieldset class="seg">
+        <legend>Adultes</legend>
+        <input type="radio" name="adultes" id="a1" value="1" checked><label for="a1">Une personne</label>
+        <input type="radio" name="adultes" id="a2" value="2" disabled><label for="a2">Un couple</label>
+      </fieldset>
+      <fieldset>
+        <legend>Revenu d’emploi brut, par an</legend>
+        <div class="seg">
+          <input type="radio" name="revenu" id="r30" value="30000"><label class="num" for="r30">30&nbsp;000&nbsp;$</label>
+          <input type="radio" name="revenu" id="r55" value="55000"><label class="num" for="r55">55&nbsp;000&nbsp;$</label>
+          <input type="radio" name="revenu" id="r85" value="85000" checked><label class="num" for="r85">85&nbsp;000&nbsp;$</label>
+          <input type="radio" name="revenu" id="r125" value="125000"><label class="num" for="r125">125&nbsp;000&nbsp;$</label>
+          <input type="radio" name="revenu" id="r250" value="250000"><label class="num" for="r250">250&nbsp;000&nbsp;$</label>
+        </div>
+        <p class="help">Maquette&nbsp;: les cinq revenus des cas de référence.</p>
+      </fieldset>
+      <div class="go"><button class="btn btn--primary" type="submit">Comparer</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="result" id="resultat" aria-labelledby="feuille">
+  <div class="container">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="feuille">Une personne seule, <span class="js-income">85&nbsp;000&nbsp;$</span> par an</h2>
+        <p>Année 2026</p>
+      </div>
+      <div class="sides">
+        <div class="side">
+          <h3>Ottawa <small>Ontario</small></h3>
+          <p class="left">Il vous reste, par an</p>
+          <span class="figure-big js-ro">63&nbsp;679&nbsp;$</span>
+          <p class="month"><span class="num js-mo">5&nbsp;306,62&nbsp;$</span> par mois</p>
+        </div>
+        <div class="side">
+          <h3>Gatineau <small>Québec</small></h3>
+          <p class="left">Il vous reste, par an</p>
+          <span class="figure-big js-rg">60&nbsp;060&nbsp;$</span>
+          <p class="month"><span class="num js-mg">5&nbsp;004,97&nbsp;$</span> par mois</p>
+        </div>
+      </div>
+      <p class="verdict"><span class="js-verdict">À Ottawa, il vous reste</span> <span class="num js-gap">3&nbsp;619,73&nbsp;$</span> <span class="js-verdict2">de plus par an, soit 301,65&nbsp;$ par mois.</span></p>
+
+      <div class="scroll">
+      <table class="lines">
+        <thead>
+          <tr><th scope="col">Poste</th><th scope="col" class="num">Ottawa</th><th scope="col" class="num">Gatineau</th><th scope="col" class="num">Écart</th><th scope="col">Confiance</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Revenu d’emploi brut</th><td data-label="Ottawa" class="num js-inc2">85&nbsp;000,00&nbsp;$</td><td data-label="Gatineau" class="num js-inc3">85&nbsp;000,00&nbsp;$</td><td data-label="Écart" class="num">0,00&nbsp;$</td><td data-label="Confiance"></td></tr>
+          <tr><th scope="row"><a href="#detail">Impôts et cotisations</a></th><td data-label="Ottawa" class="num js-o">21&nbsp;320,58&nbsp;$</td><td data-label="Gatineau" class="num js-g">24&nbsp;940,31&nbsp;$</td><td data-label="Écart" class="num js-lgap">+3&nbsp;619,73&nbsp;$</td><td data-label="Confiance"><span class="level">À confirmer</span></td></tr>
+          <tr class="later"><th scope="row">Allocations et crédits remboursables</th><td data-label="Ottawa" class="num"></td><td data-label="Gatineau" class="num"></td><td data-label="Écart" class="num"></td><td data-label="Confiance">Phase 2</td></tr>
+          <tr class="later"><th scope="row">Garde des enfants</th><td data-label="Ottawa" class="num"></td><td data-label="Gatineau" class="num"></td><td data-label="Écart" class="num"></td><td data-label="Confiance">Phase 2</td></tr>
+          <tr class="later"><th scope="row">Loyer</th><td data-label="Ottawa" class="num"></td><td data-label="Gatineau" class="num"></td><td data-label="Écart" class="num"></td><td data-label="Confiance">Phase 3</td></tr>
+          <tr class="later"><th scope="row">Électricité et chauffage</th><td data-label="Ottawa" class="num"></td><td data-label="Gatineau" class="num"></td><td data-label="Écart" class="num"></td><td data-label="Confiance">Phase 3</td></tr>
+          <tr class="later"><th scope="row">Taxes de vente</th><td data-label="Ottawa" class="num"></td><td data-label="Gatineau" class="num"></td><td data-label="Écart" class="num"></td><td data-label="Confiance">Phase 3</td></tr>
+          <tr class="later"><th scope="row">Auto et transport en commun</th><td data-label="Ottawa" class="num"></td><td data-label="Gatineau" class="num"></td><td data-label="Écart" class="num"></td><td data-label="Confiance">Phase 3</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Il vous reste</th><td data-label="Ottawa" class="num js-ro2">63&nbsp;679,42&nbsp;$</td><td data-label="Gatineau" class="num js-rg2">60&nbsp;059,69&nbsp;$</td><td data-label="Écart" class="num js-rgap">−3&nbsp;619,73&nbsp;$</td><td data-label="Confiance"></td></tr>
+        </tfoot>
+      </table>
+      </div>
+      <p class="note">Écart&nbsp;: Gatineau moins Ottawa. Estimation, pas un avis fiscal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="split" id="detail" aria-labelledby="detail-titre">
+  <div class="container">
+    <div class="text">
+      <h2 id="detail-titre">Impôts et cotisations, ligne par ligne</h2>
+      <p class="lead">Le calcul suit vos déclarations&nbsp;: 41 lignes à Ottawa, 42 à Gatineau.</p>
+    </div>
+    <div class="sheet switch" data-switch>
+      <div role="tablist" aria-label="Côté">
+        <button type="button" role="tab" id="t-o" aria-controls="p-o" aria-selected="true">Ottawa</button>
+        <button type="button" role="tab" id="t-g" aria-controls="p-g" aria-selected="false" tabindex="-1">Gatineau</button>
+      </div>
+      <div role="tabpanel" id="p-o" aria-labelledby="t-o">
+        <table class="trace">
+          <caption class="visually-hidden">Ottawa, les lignes qui comptent</caption>
+          <thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="num">Montant</th></tr></thead>
+          <tbody class="js-to">
+            <tr><td>Cotisation de base au RPC</td><td class="form">T1 annexe 8, partie 3, ligne 11</td><td class="num">3&nbsp;519,45&nbsp;$</td></tr>
+            <tr><td>Première cotisation supplémentaire au RPC</td><td class="form">T1 annexe 8, partie 3, ligne 12</td><td class="num">711,00&nbsp;$</td></tr>
+            <tr><td>Deuxième cotisation supplémentaire au RPC</td><td class="form">T1 annexe 8, partie 3, ligne 22</td><td class="num">416,00&nbsp;$</td></tr>
+            <tr><td>Cotisation de l’employé à l’assurance-emploi</td><td class="form">T1, 31200 (case 18 du T4)</td><td class="num">1&nbsp;123,07&nbsp;$</td></tr>
+            <tr><td>Impôt fédéral net</td><td class="form">T1, 42000</td><td class="num">10&nbsp;226,60&nbsp;$</td></tr>
+            <tr><td>Impôt de l’Ontario</td><td class="form">ON428, partie C, ligne 90</td><td class="num">5&nbsp;324,46&nbsp;$</td></tr>
+            <tr class="total"><td>Impôts et cotisations</td><td class="form"></td><td class="num">21&nbsp;320,58&nbsp;$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div role="tabpanel" id="p-g" aria-labelledby="t-g">
+        <table class="trace">
+          <caption class="visually-hidden">Gatineau, les lignes qui comptent</caption>
+          <thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="num">Montant</th></tr></thead>
+          <tbody class="js-tg">
+            <tr><td>Cotisation de base au RRQ</td><td class="form">T1 annexe 8, partie 2, ligne 11</td><td class="num">3&nbsp;768,30&nbsp;$</td></tr>
+            <tr><td>Première cotisation supplémentaire au RRQ</td><td class="form">T1 annexe 8, partie 2, ligne 12</td><td class="num">711,00&nbsp;$</td></tr>
+            <tr><td>Deuxième cotisation supplémentaire au RRQ</td><td class="form">T1 annexe 8, partie 2, ligne 22</td><td class="num">416,00&nbsp;$</td></tr>
+            <tr><td>Cotisation de l’employé à l’assurance-emploi</td><td class="form">T1, 31200 (case 18 du T4)</td><td class="num">895,70&nbsp;$</td></tr>
+            <tr><td>Cotisation de l’employé au RQAP</td><td class="form">T1, 31205 (case 55 du T4)</td><td class="num">365,50&nbsp;$</td></tr>
+            <tr><td>Impôt fédéral net</td><td class="form">T1, 42000</td><td class="num">10&nbsp;172,42&nbsp;$</td></tr>
+            <tr><td>Abattement du Québec remboursable</td><td class="form">T1, 44000</td><td class="num">−1&nbsp;678,45&nbsp;$</td></tr>
+            <tr><td>Impôt et cotisations du Québec</td><td class="form">TP-1, 450</td><td class="num">10&nbsp;289,84&nbsp;$</td></tr>
+            <tr class="total"><td>Impôts et cotisations</td><td class="form"></td><td class="num">24&nbsp;940,31&nbsp;$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn trace-more js-more" aria-expanded="false" hidden>Voir toutes les lignes</button>
+    </div>
+  </div>
+</section>
+
+<section class="split" id="methode" aria-labelledby="methode-titre">
+  <div class="container">
+    <div class="text">
+      <h2 id="methode-titre">Treize sources derrière ce poste</h2>
+      <p class="lead">Un poste prend le niveau de confiance de sa valeur la plus faible.</p>
+      <dl class="facts">
+        <div><dt>Autorité</dt><dd>De A, qui fixe la valeur, à D, notre estimation</dd></div>
+        <div><dt>Interprétation</dt><dd>De 1, lue telle quelle, à 3, règle interprétée</dd></div>
+        <div><dt>Vérification</dt><dd>Capturée, puis contre-vérifiée</dd></div>
+      </dl>
+    </div>
+    <div class="sheet">
+      
+      <ul class="pubs">
+      <li><span class="pub">Agence du revenu du Canada</span><span class="count"><span class="num">6</span> documents, autorité A</span></li>
+      <li><span class="pub">Ministère des Finances de l’Ontario</span><span class="count"><span class="num">1</span> document, autorité A</span></li>
+      <li><span class="pub">Ministère des Finances du Québec</span><span class="count"><span class="num">2</span> documents, autorité A</span></li>
+      <li><span class="pub">Retraite Québec</span><span class="count"><span class="num">1</span> document, autorité A</span></li>
+      <li><span class="pub">Conseil de gestion de l’assurance parentale</span><span class="count"><span class="num">1</span> document, autorité A</span></li>
+      <li><span class="pub">Gouvernement du Québec</span><span class="count"><span class="num">1</span> document, autorité A</span></li>
+      <li><span class="pub">Éditeur officiel du Québec</span><span class="count"><span class="num">1</span> document, autorité A</span></li>
+      </ul>
+      <p class="pubs-more"><a href="#methode">Les treize documents cités</a></p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="wait" id="rapport" aria-labelledby="rapport-titre">
+  <div class="container">
+    <div>
+      <h2 id="rapport-titre">Le rapport détaillé, sur liste d’attente</h2>
+      <p class="lead">Aucun envoi avant sa sortie.</p>
+    </div>
+    <form class="form" data-endpoint="" novalidate>
+      <div class="field">
+        <label for="courriel">Courriel</label>
+        <input type="email" id="courriel" name="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <fieldset class="seg">
+        <legend>Langue</legend>
+        <input type="radio" name="langue" id="l-fr" value="fr" checked><label for="l-fr">Français</label>
+        <input type="radio" name="langue" id="l-en" value="en"><label for="l-en">English</label>
+      </fieldset>
+      <div class="consent">
+        <input type="checkbox" id="accord" name="consent">
+        <label for="accord">J’accepte qu’on garde mon courriel pour m’annoncer le rapport.<small>Consentement, version 1. LPRPDE et Loi 25.</small></label>
+      </div>
+      <div><button type="submit" class="btn">M’inscrire</button></div>
+      <p class="status" role="status">Maquette&nbsp;: rien n’est envoyé.</p>
+    </form>
+  </div>
+</section>
+
+<section class="beyond" id="au-dela" aria-labelledby="au-dela-titre">
+  <div class="container">
+    <div>
+      <h2 id="au-dela-titre">Au-delà de l’argent</h2>
+      <p class="lead">Ce qui change sans être un montant, chaque point sourcé.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>La langue de l’école</h3><p>Au Québec, en français pour la plupart des enfants d’immigrants.</p></li>
+      <li><h3>L’assurance maladie à l’arrivée</h3><p>Le délai de carence du Québec.</p></li>
+      <li><h3>Les places en garderie</h3><p>La rareté des places subventionnées.</p></li>
+      <li><h3>Le loyer et l’auto</h3><p>L’encadrement des loyers, le régime d’assurance auto.</p></li>
+      <li><h3>Les ponts et le trajet</h3><p>Traverser la rivière pour travailler.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div>
+      <p class="close">Calculé le 25 novembre 2026, données de l’édition 2026, empreinte <span class="num">d451c943</span>.</p>
+      <p>Estimation, pas un avis fiscal.</p>
+    </div>
+    <ul>
+      <li><a href="#methode">Méthode et sources</a></li>
+      <li><a href="#rapport">Confidentialité</a></li>
+      <li><a href="#methode">Construit avec HardSlice</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.OVG_DATA; if (!D) return;
+  const money = new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD' });
+  const whole = new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+  const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + money.format(Math.abs(n));
+  const set = (sel, text) => document.querySelectorAll(sel).forEach((el) => { el.textContent = text; });
+  let full = false;
+  const rows = (lines) => lines.filter((r) => full || r[3] !== 0).map((r) => {
+    const tr = document.createElement('tr'); if (r[3] === 2) tr.className = 'total';
+    const a = document.createElement('td'); a.textContent = r[0];
+    const b = document.createElement('td'); b.className = 'form'; b.textContent = r[1];
+    const c = document.createElement('td'); c.className = 'num'; c.textContent = (r[3] === -1 ? '−' : '') + money.format(r[2]);
+    tr.append(a, b, c); return tr;
+  });
+  let current = '85000';
+  const render = () => {
+    const v = D[current]; const inc = Number(current);
+    set('.js-income', whole.format(inc)); set('.js-inc2', money.format(inc)); set('.js-inc3', money.format(inc));
+    set('.js-ro', whole.format(v.ro)); set('.js-rg', whole.format(v.rg));
+    set('.js-mo', money.format(v.mo)); set('.js-mg', money.format(v.mg));
+    set('.js-o', money.format(v.o)); set('.js-g', money.format(v.g)); set('.js-lgap', signed(v.gap));
+    set('.js-ro2', money.format(v.ro)); set('.js-rg2', money.format(v.rg)); set('.js-rgap', signed(v.rgap));
+    const ott = v.rgap < 0;
+    set('.js-verdict', (ott ? 'À Ottawa' : 'À Gatineau') + ', il vous reste');
+    set('.js-gap', money.format(Math.abs(v.rgap)));
+    set('.js-verdict2', 'de plus par an, soit ' + money.format(Math.abs(v.mgap)) + ' par mois.');
+    document.querySelector('.js-to').replaceChildren(...rows(v.to));
+    document.querySelector('.js-tg').replaceChildren(...rows(v.tg));
+  };
+  document.querySelectorAll('input[name="revenu"]').forEach((i) => i.addEventListener('change', () => { current = i.value; render(); }));
+  document.querySelector('.sim').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('resultat').scrollIntoView(); });
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (t) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => select(t)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; select(n); n.focus(); } }); });
+  select(tabs[0]);
+  const more = document.querySelector('.js-more'); more.hidden = false;
+  more.addEventListener('click', () => { full = !full; more.setAttribute('aria-expanded', full); more.textContent = full ? 'Voir les lignes qui comptent' : 'Voir toutes les lignes'; document.querySelectorAll('.trace caption').forEach((c, i) => { c.textContent = (i ? 'Gatineau' : 'Ottawa') + (full ? ', toutes les lignes' : ', les lignes qui comptent'); }); render(); });
+  document.querySelector('.form').addEventListener('submit', (e) => { e.preventDefault(); document.querySelector('.form .status').textContent = 'Maquette : rien n’est envoyé, aucune adresse n’est gardée.'; });
+})();
+</script>
+</body>
+</html>
