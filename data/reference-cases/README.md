@@ -19,7 +19,12 @@ Les foyers de 2026 :
 - `single` : une personne seule dont l'employeur est du même côté qu'elle (`ottawa-single-<revenu>`, `gatineau-single-<revenu>`, tâches 1.10 et 1.11) ;
 - `commuter` : une personne seule dont l'employeur est de l'autre côté de la rivière (tâche 2.3), le navetteur de Gatineau qui travaille à Ottawa (`gatineau-commuter-<revenu>`, `workplace` `ottawa`) et le cas inverse, le résident d'Ottawa qui travaille à Gatineau (`ottawa-commuter-<revenu>`, `workplace` `gatineau`). Payé en dix paies, dans la même situation depuis plusieurs années, il a en plus les retenues de l'employeur (`withholding.*`), le solde de chaque déclaration (`settlement.*`) et les acomptes provisionnels (`instalments.*`).
 
-Chacun aux revenus 30 000, 55 000, 85 000, 125 000 et 250 000 $.
+Chacun aux revenus 30 000, 55 000, 85 000, 125 000 et 250 000 $. Puis les couples sans enfant (tâche 2.7), deux adultes mariés ou conjoints de fait qui vivent ensemble toute l'année, dont l'identifiant porte les deux revenus, celui de l'adulte 1 puis celui de l'adulte 2, `<côté>-<foyer>-<revenu1>-<revenu2>` :
+
+- `couple` : chaque adulte qui a un revenu d'emploi a un employeur du côté où le couple habite (`ottawa-couple-<revenu1>-<revenu2>`, `gatineau-couple-<revenu1>-<revenu2>`), aux revenus 55 000 et 55 000 $ (deux revenus égaux), 85 000 et 0 $ (un seul revenu) et 125 000 et 12 000 $ (un second revenu assez bas pour que le montant pour époux ou conjoint de fait ne se réduise qu'en partie et que des crédits non remboursables du Québec restent à transférer) ;
+- `commuter-couple` : l'adulte 1 travaille à Ottawa et l'adulte 2 à Gatineau, des deux côtés (`ottawa-commuter-couple-85000-55000`, `gatineau-commuter-couple-85000-55000`). Côté Gatineau, l'adulte 1 est le navetteur (les lignes de `gatineau-commuter-85000`) ; côté Ottawa, l'adulte 2 est le cas inverse (celles de `ottawa-commuter-55000`).
+
+L'adulte 1 est celui dont le revenu d'emploi est le plus élevé ; c'est lui qui demande le montant pour époux ou conjoint de fait (« Seul l'un des époux ou conjoints de fait peut demander le montant indiqué à la ligne 30300 pour l'autre », annexe 5 de la T1).
 
 ### Paires comparées
 
@@ -31,7 +36,7 @@ Une comparaison met en face deux cas de la même année et du même revenu, un d
 | `gatineau` | `ottawa-commuter-<revenu>` | `gatineau-single-<revenu>` |
 | aucun | `ottawa-single-<revenu>` | `gatineau-single-<revenu>` |
 
-Sans lieu de travail, la comparaison suppose un employeur du côté où le foyer habite, les deux cas `single`. L'effet du lieu de travail se lit à l'intérieur d'un côté : `gatineau-commuter-<revenu>` contre `gatineau-single-<revenu>`, `ottawa-commuter-<revenu>` contre `ottawa-single-<revenu>`.
+Sans lieu de travail, la comparaison suppose un employeur du côté où le foyer habite, les deux cas `single`. Un couple se compare à lui-même de l'autre côté : `ottawa-couple-<revenu1>-<revenu2>` et `gatineau-couple-<revenu1>-<revenu2>` sans lieu de travail (chaque adulte a un employeur de son côté), `ottawa-commuter-couple-85000-55000` et `gatineau-commuter-couple-85000-55000` quand l'adulte 1 travaille à Ottawa et l'adulte 2 à Gatineau. L'effet du lieu de travail se lit à l'intérieur d'un côté : `gatineau-commuter-<revenu>` contre `gatineau-single-<revenu>`, `ottawa-commuter-<revenu>` contre `ottawa-single-<revenu>`.
 
 ## Fichier de cas : `data/reference-cases/<année>/<cas>.json`
 
@@ -54,9 +59,9 @@ Un objet qui a exactement ces champs. Un champ inconnu ou absent est refusé, sa
 | Champ | Contenu |
 |---|---|
 | `description` | le foyer en une phrase, celle de la feuille de calcul |
-| `adults` | la liste des adultes, un ou deux : `age` (`under-65` pour moins de 65 ans), `employmentIncome` (revenu d'emploi annuel brut, en dollars) et `workplace`, la ville de l'employeur où l'adulte se présente au travail : `ottawa` ou `gatineau` (sa province d'emploi, celle des retenues) |
+| `adults` | la liste des adultes, un ou deux, l'adulte 1 puis l'adulte 2 : `age` (`under-65` pour moins de 65 ans), `employmentIncome` (revenu d'emploi annuel brut, en dollars) et `workplace`, la ville de l'employeur où l'adulte se présente au travail : `ottawa` ou `gatineau` (sa province d'emploi, celle des retenues). Un adulte sans revenu d'emploi (`employmentIncome` à 0) n'a pas de lieu de travail : `workplace` est absent, et seulement alors |
 | `children` | la liste des enfants, chacun avec son `age` (0 à 17) ; vide pour un foyer sans enfant |
-| `livesAlone` | `true` si l'adulte vit seul (le montant pour personne vivant seule du Québec en dépend) |
+| `livesAlone` | `true` si l'adulte vit seul (le montant pour personne vivant seule du Québec en dépend) ; toujours `false` pour un couple |
 | `housing` | `tenant` (locataire) |
 
 Les champs du foyer s'ajoutent avec les postes qui en ont besoin (garde, logement, autos), dans ce fichier d'abord.
@@ -79,6 +84,16 @@ Chaque ligne :
 
 Chaque cas a la ligne `total.taxes-and-contributions`.
 
+#### Lignes d'un couple
+
+Un cas de deux adultes a les lignes de chaque adulte, chacune préfixée par son adulte, `adult-1.` ou `adult-2.`, devant un identifiant du tableau ci-dessous (`adult-1.federal.net-tax`, `adult-2.quebec.tax`), puis les lignes du couple, sans préfixe : `total.contributions`, `total.income-tax` et `total.taxes-and-contributions`, chacune la somme de la même ligne des deux adultes. Seules les lignes `total.*` sont sans préfixe dans un cas de deux adultes, et aucune ligne n'en a dans un cas d'un adulte. Chaque adulte a ses propres totaux (`adult-1.total.taxes-and-contributions`, `adult-2.total.taxes-and-contributions`).
+
+Chaque adulte suit les lignes du cas d'une personne seule de son côté et de son lieu de travail (`single` ou `commuter`), un adulte sans revenu d'emploi celles d'un salarié de son côté, toutes nulles jusqu'aux crédits, sauf ce que le couple change :
+
+- au fédéral, des deux côtés, `federal.spouse-amount` (ligne 30300, annexe 5) après le montant personnel de base et `federal.spouse-transfer` (ligne 32600, annexe 2) après le montant canadien pour emploi, chez les deux adultes ; l'adulte 2 a un montant pour conjoint nul, puisque l'adulte 1 le demande ;
+- en Ontario, `ontario.spouse-amount` (ligne 58120) après le montant personnel de base de l'Ontario et `ontario.spouse-transfer` (ligne 58640, annexe ON(S2)) après les cotisations à l'assurance-emploi ; le CIPFR suit la partie B de l'ON428-A : `ontario.lift.family-adjusted-net-income` (ligne 35) après le revenu net rajusté, et `ontario.lift.reduction` et `ontario.lift.credit` suivent les lignes 40 et 41 de la partie B au lieu des lignes 19 et 20 de la partie A ;
+- au Québec, le couple ne vit pas seul : `quebec.living-alone-amount` est nulle (annexe B, ligne 20) et `quebec.living-alone-reduction` absente ; `quebec.tax-before-transfer` (ligne 430, négative quand les crédits non remboursables dépassent l'impôt) et `quebec.spouse-transfer` (ligne 431) précèdent `quebec.tax-after-credits`, qui suit alors la ligne 432 (la ligne 430 moins la ligne 431, jamais négative). L'adulte qui transfère la partie inutilisée de ses crédits inscrit à la ligne 431 le négatif de sa ligne 430 ; l'adulte qui la reçoit l'inscrit en positif, pour la retrancher de son impôt.
+
 ### Relevés d'oracle : `oracles`
 
 Un relevé au moins par cas (tâche 1.11). Un relevé est pris par un parcours scripté de `tools/capture/flows/` (`tools/capture/README.md`) : il remplit le calculateur avec le foyer du cas, capture ses pages de résultat dans `data/captures/<id>/` et y écrit les montants lus, dans `amounts.json`. Chaque relevé :
@@ -88,6 +103,7 @@ Un relevé au moins par cas (tâche 1.11). Un relevé est pris par un parcours s
 | `source` | le calculateur, dans `data/sources.json` |
 | `capture` | la capture que le parcours a prise sur ce cas : son `meta.json` nomme le parcours et le fichier du cas |
 | `flow` | le nom du parcours, celui de son fichier dans `tools/capture/flows/` |
+| `adult` | facultatif : pour un calculateur qui calcule un seul adulte (le CDRP), le numéro de l'adulte du cas dont le relevé saisit le revenu, 1 ou 2, celui que le parcours a reçu (`--adult`) et qu'écrit le `meta.json` de sa capture ; absent pour un relevé d'un cas d'un adulte ou d'un calculateur qui saisit tout le foyer |
 | `lines` | les comparaisons, une par montant comparé (ci-dessous) |
 | `counterCheck` | facultatif : le relevé refait par le mainteneur pour contre-vérifier le cas (ci-dessous) ; jamais écrit par un agent |
 
@@ -154,7 +170,7 @@ D5 demande la précision au cent sur les feuilles, au dollar face à un oracle q
 
 Les identifiants sont stables : le code les reprend dans sa trace (`docs/architecture.md`, D5), les tests comparent ligne par ligne. Un identifiant nouveau s'ajoute à ce tableau avant d'entrer dans un cas ; on ne renomme jamais un identifiant qu'un cas utilise. Les colonnes « Formulaire (Ottawa) » et « Formulaire (Gatineau) » donnent la ligne suivie par les cas `single` de 2026 de chaque côté (T1 5006-R et ON428 pour Ottawa, T1 5005-R et TP-1 pour Gatineau), les deux suivantes celle des cas `commuter`, « sans objet » pour une ligne que le cas n'a pas.
 
-Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et de Gatineau (`single`), du navetteur de Gatineau (`gatineau-commuter`) et du cas inverse (`ottawa-commuter`). Les cas `commuter` suivent le RC381 au lieu de l'annexe 8, l'annexe 10 (navetteur) ou le T2204 (cas inverse) pour l'AE et le RQAP, et la TP-1 avec son annexe R et le LE-35 (navetteur) : `docs/research/navetteur.md`. Leurs totaux : `total.contributions` y est la somme des cotisations de l'année, une fois réglés les paiements en trop d'AE ; `total.income-tax`, l'impôt fédéral net (moins l'abattement du Québec pour le navetteur) plus l'impôt de la province de résidence, le RQAP de la ligne 439 de la TP-1 compté dans les cotisations.
+Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et de Gatineau (`single`), du navetteur de Gatineau (`gatineau-commuter`) et du cas inverse (`ottawa-commuter`). Les cas `commuter` suivent le RC381 au lieu de l'annexe 8, l'annexe 10 (navetteur) ou le T2204 (cas inverse) pour l'AE et le RQAP, et la TP-1 avec son annexe R et le LE-35 (navetteur) : `docs/research/navetteur.md`. Les identifiants marqués « (couples) » n'entrent que dans un cas de deux adultes, préfixés par leur adulte (voir « Lignes d'un couple ») : chaque colonne y donne la ligne que suit un adulte d'un couple de ce côté (`couple`), ou l'adulte navetteur et l'adulte du cas inverse d'un `commuter-couple`. Dans un couple, `ontario.lift.reduction` et `ontario.lift.credit` suivent les lignes 40 et 41 de la partie B de l'ON428-A, `quebec.tax-after-credits` la ligne 432 de la TP-1, et `quebec.living-alone-amount` la ligne 20 de l'annexe B, nulle. Leurs totaux : `total.contributions` y est la somme des cotisations de l'année, une fois réglés les paiements en trop d'AE ; `total.income-tax`, l'impôt fédéral net (moins l'abattement du Québec pour le navetteur) plus l'impôt de la province de résidence, le RQAP de la ligne 439 de la TP-1 compté dans les cotisations.
 
 | Identifiant | Libellé | Formulaire (Ottawa) | Formulaire (Gatineau) | Formulaire (navetteur de Gatineau) | Formulaire (cas inverse, résident d'Ottawa) |
 |---|---|---|---|---|---|
@@ -181,12 +197,14 @@ Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et
 | `federal.taxable-income` | Revenu imposable | T1, ligne 26000 | T1, ligne 26000 | T1, ligne 26000 | T1, ligne 26000 |
 | `federal.tax-on-taxable-income` | Impôt fédéral sur le revenu imposable | T1, étape 5, partie A, ligne 76 (puis 40400) | T1, étape 5, partie A, ligne 77 (puis 40400) | T1, étape 5, partie A, ligne 77 (puis 40400) | T1, étape 5, partie A, ligne 76 (puis 40400) |
 | `federal.basic-personal-amount` | Montant personnel de base | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) | T1, ligne 30000 (feuille de travail fédérale quand il se réduit) | T1, ligne 30000 | T1, ligne 30000 |
+| `federal.spouse-amount` | Montant pour époux ou conjoint de fait (couples) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) | Annexe 5, lignes 1 à 5 (puis T1, ligne 30300) |
 | `federal.cpp-base-amount` | Cotisations de base au RPC pour les revenus d'emploi | T1, ligne 30800 | sans objet | RC381, partie 3b, ligne 81 (puis T1, 30800) | sans objet |
 | `federal.qpp-base-amount` | Cotisations de base au RRQ pour les revenus d'emploi | sans objet | annexe 8 du Québec, partie 2b, ligne 35 (puis T1, ligne 30800) | sans objet | RC381, partie 3b, ligne 81 (puis T1, 30800) |
 | `federal.ei-premium-amount` | Cotisations à l'assurance-emploi | T1, ligne 31200 | T1, ligne 31200 | Annexe 10, partie C, ligne 24 (puis T1, 31200) | T2204, ligne 16 (puis T1, 31200) |
 | `federal.qpip-premium-amount` | Cotisations au régime provincial d'assurance parentale (RPAP) | sans objet | T1, ligne 31205 | sans objet | sans objet |
 | `federal.qpip-outside-quebec-amount` | Cotisations au RPAP à payer sur le revenu d'emploi | sans objet | sans objet | Annexe 10, partie B, ligne 17 (puis T1, 31210) | sans objet |
 | `federal.canada-employment-amount` | Montant canadien pour emploi | T1, ligne 31260 | T1, ligne 31260 | T1, ligne 31260 | T1, ligne 31260 |
+| `federal.spouse-transfer` | Montants transférés de l'époux ou conjoint de fait (couples) | Annexe 2, lignes 1 à 13 (puis T1, ligne 32600) | Annexe 2, lignes 1 à 13 (puis T1, ligne 32600) | Annexe 2, lignes 1 à 13 (puis T1, ligne 32600) | Annexe 2, lignes 1 à 13 (puis T1, ligne 32600) |
 | `federal.credit-amounts` | Total des montants des crédits non remboursables | T1, ligne 33500 | T1, ligne 33500 | T1, ligne 33500 | T1, ligne 33500 |
 | `federal.non-refundable-credits` | Crédits d'impôt non remboursables fédéraux | T1, ligne 33800 (puis 35000) | T1, ligne 33800 (puis 35000) | T1, ligne 33800 (puis 35000) | T1, ligne 33800 (puis 35000) |
 | `federal.basic-tax` | Impôt fédéral de base | T1, ligne 42900 | T1, ligne 42900 | T1, ligne 42900 | T1, ligne 42900 |
@@ -194,9 +212,11 @@ Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et
 | `federal.quebec-abatement` | Abattement du Québec remboursable | sans objet | T1, ligne 44000 | T1, ligne 44000 | sans objet |
 | `ontario.tax-on-taxable-income` | Impôt de l'Ontario sur le revenu imposable | ON428, partie A, ligne 8 | sans objet | sans objet | ON428, partie A, ligne 8 (puis 51) |
 | `ontario.basic-personal-amount` | Montant personnel de base de l'Ontario | ON428, ligne 58040 | sans objet | sans objet | ON428, ligne 58040 (ligne 9) |
+| `ontario.spouse-amount` | Montant pour époux ou conjoint de fait de l'Ontario (couples) | ON428, ligne 58120 (lignes 11 à 13) | sans objet | sans objet | ON428, ligne 58120 (lignes 11 à 13) |
 | `ontario.cpp-base-amount` | Cotisations de base au RPC | ON428, ligne 58240 | sans objet | sans objet | sans objet |
 | `ontario.qpp-base-amount` | Cotisations de base au RRQ | sans objet | sans objet | sans objet | ON428, ligne 58240 (ligne 19) |
 | `ontario.ei-premium-amount` | Cotisations à l'assurance-emploi | ON428, ligne 58300 | sans objet | sans objet | ON428, ligne 58300 (ligne 21) |
+| `ontario.spouse-transfer` | Montants transférés de l'époux ou conjoint de fait de l'Ontario (couples) | Annexe ON(S2), lignes 1 à 11 (puis ON428, ligne 58640, ligne 34) | sans objet | sans objet | Annexe ON(S2), lignes 1 à 11 (puis ON428, ligne 58640, ligne 34) |
 | `ontario.credit-amounts` | Total des montants des crédits non remboursables de l'Ontario | ON428, ligne 58800 | sans objet | sans objet | ON428, ligne 58800 (ligne 44) |
 | `ontario.non-refundable-credits` | Crédits d'impôt non remboursables de l'Ontario | ON428, ligne 58840 (puis 61500) | sans objet | sans objet | ON428, ligne 58840 (ligne 46), puis 61500 (ligne 50) |
 | `ontario.basic-tax` | Impôt de l'Ontario après les crédits non remboursables | ON428, partie C, ligne 53 | sans objet | sans objet | ON428, partie C, ligne 53 (puis 61, 62 et 65) |
@@ -206,6 +226,7 @@ Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et
 | `ontario.tax-after-reduction` | Impôt de l'Ontario après la réduction | ON428, partie C, ligne 84 | sans objet | sans objet | ON428, partie C, ligne 81 (puis 83 et 84) |
 | `ontario.lift.maximum` | Crédit maximal admissible du CIPFR | ON428-A, ligne 5 | sans objet | sans objet | ON428-A, ligne 5 (puis 14) |
 | `ontario.lift.adjusted-net-income` | Revenu net rajusté du CIPFR | ON428-A, ligne 13 | sans objet | sans objet | ON428-A, ligne 13 (puis 15) |
+| `ontario.lift.family-adjusted-net-income` | Revenu net familial rajusté du CIPFR (couples) | ON428-A, partie B, ligne 35 | sans objet | sans objet | ON428-A, partie B, ligne 35 |
 | `ontario.lift.reduction` | Réduction du CIPFR selon le revenu | ON428-A, partie A, ligne 19 | sans objet | sans objet | ON428-A, partie A, ligne 19 |
 | `ontario.lift.credit` | Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR) | ON428-A, partie A, ligne 20 (puis ON428, ligne 62140) | sans objet | sans objet | ON428-A, partie A, ligne 20 (puis ON428, 62140, ligne 85) |
 | `ontario.tax-after-lift` | Impôt de l'Ontario après le CIPFR | ON428, partie C, ligne 88 | sans objet | sans objet | ON428, partie C, ligne 86 (puis 88) |
@@ -223,6 +244,8 @@ Les colonnes « Formulaire » donnent la ligne que suit chaque cas : d'Ottawa et
 | `quebec.living-alone-amount` | Montant pour personne vivant seule | sans objet | annexe B, partie B, ligne 32 (puis TP-1, ligne 361) | Annexe B, partie B, ligne 32 (puis 34 et TP-1, 361) | sans objet |
 | `quebec.credit-amounts` | Total des montants des crédits non remboursables du Québec | sans objet | TP-1, ligne 377 | TP-1, ligne 377 | sans objet |
 | `quebec.non-refundable-credits` | Crédits d'impôt non remboursables du Québec | sans objet | TP-1, ligne 377.1 (puis 399) | TP-1, ligne 377.1 (puis 399) | sans objet |
+| `quebec.tax-before-transfer` | Impôt du Québec avant le transfert entre conjoints, négatif quand les crédits non remboursables le dépassent (couples) | sans objet | TP-1, ligne 430 (lignes 413 et 425) | TP-1, ligne 430 (lignes 413 et 425) | sans objet |
+| `quebec.spouse-transfer` | Crédits transférés d'un conjoint à l'autre : le négatif de la ligne 430 chez l'adulte qui transfère, le montant reçu chez l'autre (couples) | sans objet | TP-1, ligne 431 | TP-1, ligne 431 | sans objet |
 | `quebec.tax-after-credits` | Impôt du Québec après les crédits non remboursables | sans objet | TP-1, ligne 413 (puis 430 et 432) | TP-1, ligne 413 (puis 430 et 432) | sans objet |
 | `qpip.outside-quebec-premium` | Cotisation au RQAP pour un emploi hors du Québec | sans objet | sans objet | Annexe R, partie B, ligne 44 (puis TP-1, 439) | sans objet |
 | `quebec.health-services-fund` | Cotisation au Fonds des services de santé | sans objet | TP-1, ligne 446 | TP-1, ligne 446 | sans objet |

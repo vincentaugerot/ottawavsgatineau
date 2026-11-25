@@ -1,5 +1,5 @@
 import { CaptureError } from '../src/errors.ts';
-import { parseFrenchAmount, singleAdult, type Flow, type FlowAmount } from '../src/flow.ts';
+import { coupleAdults, parseFrenchAmount, singleAdult, wholeHousehold, type Flow, type FlowAmount, type FlowInputs } from '../src/flow.ts';
 
 /**
  * The calculator of the disposable income of the Ministère des Finances du Québec (« Calcul de votre revenu disponible 2025 et 2026 »).
@@ -8,6 +8,9 @@ import { parseFrenchAmount, singleAdult, type Flow, type FlowAmount } from '../s
  * dollar. The flow chooses « Personne vivant seule », enters the gross work income of the case and an age of 40 (the case says under 65,
  * the calculator wants a number), opens the three blocks of detail and reads the column 2026. An amount the household pays is shown
  * negative, a dash means none.
+ * For a couple (task 2.7), it chooses « Couple » and enters the income of each adult, adult 1 in the first column and adult 2 in the
+ * second, each aged 40, with « Aucun enfant »: the calculator computes the whole couple, and every amount it shows is that of the
+ * household, the two adults added.
  */
 export const AGE = '40';
 
@@ -49,20 +52,31 @@ const BLOCKS = ['#bouton-blocQC', '#bouton-blocFED', '#bouton-blocCOT'];
 export const flow: Flow = {
   name: 'finances-quebec-revenu-disponible',
   url: 'https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp',
-  description: 'Disposable income calculator of the Ministère des Finances du Québec: a person living alone, column 2026.',
+  description: 'Disposable income calculator of the Ministère des Finances du Québec: a person living alone or a couple without children, column 2026.',
 
-  inputsOf(referenceCase) {
-    const adult = singleAdult(referenceCase, 'finances-quebec-revenu-disponible');
-    if (referenceCase.side !== 'gatineau' || !referenceCase.livesAlone) {
-      throw new CaptureError('invalid-argument', `The flow finances-quebec-revenu-disponible covers a person living alone in Quebec, and ${referenceCase.id} is not one.`);
+  inputsOf(referenceCase, adult) {
+    wholeHousehold(referenceCase, 'finances-quebec-revenu-disponible', adult);
+    if (referenceCase.side !== 'gatineau' || (referenceCase.adults.length === 1 && !referenceCase.livesAlone)) {
+      throw new CaptureError(
+        'invalid-argument',
+        `The flow finances-quebec-revenu-disponible covers a person living alone or a couple in Quebec, and ${referenceCase.id} is not one.`,
+      );
     }
     if (referenceCase.year !== 2026) {
       throw new CaptureError('invalid-argument', `The calculator gives 2025 and 2026, and the flow reads 2026 only, not ${referenceCase.year}.`);
     }
-    if (!Number.isInteger(adult.employmentIncome)) {
-      throw new CaptureError('invalid-argument', `The calculator takes an income in dollars, and ${adult.employmentIncome} has cents.`);
+    const adults = referenceCase.adults.length === 1 ? [singleAdult(referenceCase, this.name)] : coupleAdults(referenceCase, this.name);
+    for (const one of adults) {
+      if (!Number.isInteger(one.employmentIncome)) {
+        throw new CaptureError('invalid-argument', `The calculator takes an income in dollars, and ${one.employmentIncome} has cents.`);
+      }
     }
-    return { situation: 'Personne vivant seule', income: String(adult.employmentIncome), age: AGE };
+    const [first, second] = adults;
+    const inputs: FlowInputs =
+      second === undefined
+        ? { situation: 'Personne vivant seule', income: String(first!.employmentIncome), age: AGE }
+        : { situation: 'Couple', income: String(first!.employmentIncome), age: AGE, income2: String(second.employmentIncome), age2: AGE, children: 'Aucun enfant' };
+    return inputs;
   },
 
   async run(page, inputs, record) {
@@ -70,11 +84,18 @@ export const flow: Flow = {
     await page.fill('#Revenu1', inputs['income'] ?? '');
     await page.fill('#AgeAdulte1', inputs['age'] ?? '');
     await page.press('#AgeAdulte1', 'Tab');
+    if (inputs['income2'] !== undefined) {
+      await page.fill('#Revenu2', inputs['income2']);
+      await page.fill('#AgeAdulte2', inputs['age2'] ?? '');
+      await page.press('#AgeAdulte2', 'Tab');
+      await page.selectOption('#NbEnfants', { label: inputs['children'] ?? '' });
+    }
     for (const block of BLOCKS) {
       await page.click(block);
     }
-    // The page computes on each change; wait until the 2026 column shows the result for the income entered.
-    await page.waitForFunction(() => (document.querySelector<HTMLInputElement>('#RD_new')?.value ?? '') !== '');
+    // The page computes on each change; wait until the 2026 column shows the result for the income entered. The choice of the number of
+    // children first writes 0 in every field, then computes: a household with employment income never has a disposable income of 0.
+    await page.waitForFunction(() => !['', '0'].includes((document.querySelector<HTMLInputElement>('#RD_new')?.value ?? '').trim()));
     await record(page);
     const values = await page.evaluate(
       (ids) => ids.map((id) => document.querySelector<HTMLInputElement>(`#${id}`)?.value ?? null),

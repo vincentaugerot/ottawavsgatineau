@@ -1,0 +1,42 @@
+{
+  "id": "2026-11-25-finances-quebec-revenu-disponible-gatineau-commuter-couple-85000-55000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "finalUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "capturedAt": "2026-11-25T12:19:42.720Z",
+  "httpStatus": 200,
+  "title": "Calculateur : Calcul de votre revenu disponible, Outils de calcul, Ministère des Finances du Québec",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "bf93f0e25f0abf7a6b8565076e1b635b8478de930ac65a1477e7c0480cf91d1a",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "finances-quebec-revenu-disponible",
+    "case": "data/reference-cases/2026/gatineau-commuter-couple-85000-55000.json",
+    "inputs": {
+      "situation": "Couple",
+      "income": "85000",
+      "age": "40",
+      "income2": "55000",
+      "age2": "40",
+      "children": "Aucun enfant"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

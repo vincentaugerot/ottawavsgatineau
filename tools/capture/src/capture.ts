@@ -45,13 +45,15 @@ export interface CaptureOptions {
    * A scripted run of a calculator (`tools/capture/flows/`), with the reference case whose data it enters: the capture keeps the text
    * of each result page it records, the screenshot of the last one and the amounts it reads, in `amounts.json`.
    */
-  readonly flow?: { readonly flow: Flow; readonly referenceCase: ReferenceCase; readonly casePath: string } | undefined;
+  readonly flow?: { readonly flow: Flow; readonly referenceCase: ReferenceCase; readonly casePath: string; readonly adult?: number | undefined } | undefined;
 }
 
 /** The content of `amounts.json`, written by a flow only. */
 export interface FlowAmounts {
   readonly flow: string;
   readonly case: string;
+  /** The adult of a couple whose data the flow entered (from 1), absent when it entered the whole household. */
+  readonly adult?: number;
   readonly inputs: FlowInputs;
   readonly amounts: readonly FlowAmount[];
 }
@@ -90,9 +92,10 @@ export interface CaptureMeta {
   readonly files: { readonly screenshot: string | null; readonly text: string; readonly amounts?: string };
   /**
    * The flow that filled the form before the capture: its name, the case file whose data it entered, the inputs, and the number of
-   * result pages whose text `text.txt` keeps, separated by a form feed. Absent from the captures of the versions before 0.3.0.
+   * result pages whose text `text.txt` keeps, separated by a form feed. Absent from the captures of the versions before 0.3.0. `adult`,
+   * the adult of a couple whose data it entered (from 1, `--adult`), is absent when it entered the whole household.
    */
-  readonly flow?: { readonly name: string; readonly case: string; readonly inputs: FlowInputs; readonly pages: number } | null;
+  readonly flow?: { readonly name: string; readonly case: string; readonly adult?: number; readonly inputs: FlowInputs; readonly pages: number } | null;
   /** The file of a manual download: its name and its last modification, in UTC, usually the instant of the download. */
   readonly downloadedFile: { readonly name: string; readonly modifiedAt: string } | null;
   /** Null for a manual download. */
@@ -137,7 +140,7 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
     throw new CaptureError('invalid-argument', '--file records a PDF, and a flow fills the form of a page: give one of them.');
   }
   // A case the flow does not cover is refused before the browser starts.
-  const flowInputs = options.flow?.flow.inputsOf(options.flow.referenceCase);
+  const flowInputs = options.flow?.flow.inputsOf(options.flow.referenceCase, options.flow.adult);
   if (options.file !== undefined) {
     return captureFile(options, options.file, url, directory);
   }
@@ -183,7 +186,15 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
     files: { screenshot: snapshot.screenshot === null ? null : 'screenshot.png', text: 'text.txt', ...(snapshot.flow === null ? {} : { amounts: 'amounts.json' }) },
     ...(options.flow === undefined || snapshot.flow === null
       ? {}
-      : { flow: { name: options.flow.flow.name, case: options.flow.casePath, inputs: snapshot.flow.inputs, pages: snapshot.flow.pages } }),
+      : {
+          flow: {
+            name: options.flow.flow.name,
+            case: options.flow.casePath,
+            ...(options.flow.adult === undefined ? {} : { adult: options.flow.adult }),
+            inputs: snapshot.flow.inputs,
+            pages: snapshot.flow.pages,
+          },
+        }),
     downloadedFile: null,
     locale,
     tool: { name: TOOL.name, version: TOOL.version, browser: `chromium ${browser.version()}` },
@@ -191,7 +202,13 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
   const amounts: FlowAmounts | null =
     options.flow === undefined || snapshot.flow === null
       ? null
-      : { flow: options.flow.flow.name, case: options.flow.casePath, inputs: snapshot.flow.inputs, amounts: snapshot.flow.amounts };
+      : {
+          flow: options.flow.flow.name,
+          case: options.flow.casePath,
+          ...(options.flow.adult === undefined ? {} : { adult: options.flow.adult }),
+          inputs: snapshot.flow.inputs,
+          amounts: snapshot.flow.amounts,
+        };
   await write(directory, options, meta, textBytes, snapshot.screenshot, amounts);
   return { directory, meta };
 }

@@ -14,8 +14,11 @@ export interface Flow {
   readonly url: string;
   /** What the flow enters and reads, in one sentence, for `--help`. */
   readonly description: string;
-  /** The values entered in the form for a case. Throws an `invalid-argument` error for a case the flow does not cover. */
-  inputsOf(referenceCase: ReferenceCase): FlowInputs;
+  /**
+   * The values entered in the form for a case, or for one adult of a couple when `adult` (from 1) is given, for a calculator that computes
+   * one adult only. Throws an `invalid-argument` error for a case the flow does not cover, or an adult it does not take.
+   */
+  inputsOf(referenceCase: ReferenceCase, adult?: number): FlowInputs;
   /** Fills the form of the loaded page, records each result page with `record`, and returns the amounts read on them. */
   run(page: Page, inputs: FlowInputs, record: Recorder): Promise<readonly FlowAmount[]>;
 }
@@ -38,7 +41,8 @@ export interface ReferenceCase {
   readonly id: string;
   readonly year: number;
   readonly side: string;
-  readonly adults: readonly { readonly age: string; readonly employmentIncome: number; readonly workplace: string }[];
+  /** `workplace` is null for an adult without employment income, who has none. */
+  readonly adults: readonly { readonly age: string; readonly employmentIncome: number; readonly workplace: string | null }[];
   readonly childrenCount: number;
   readonly livesAlone: boolean;
 }
@@ -65,7 +69,12 @@ export function readCase(path: string): ReferenceCase {
     !Array.isArray(adults) ||
     !Array.isArray(value.household?.children) ||
     typeof value.household?.livesAlone !== 'boolean' ||
-    !adults.every((adult) => typeof adult.age === 'string' && typeof adult.employmentIncome === 'number' && typeof adult.workplace === 'string')
+    !adults.every(
+      (adult) =>
+        typeof adult.age === 'string' &&
+        typeof adult.employmentIncome === 'number' &&
+        (typeof adult.workplace === 'string' || (adult.workplace === undefined && adult.employmentIncome === 0)),
+    )
   ) {
     throw new CaptureError('invalid-argument', `${path} is not a reference case of data/reference-cases/ (see its README).`);
   }
@@ -73,19 +82,72 @@ export function readCase(path: string): ReferenceCase {
     id: value.id,
     year: value.year,
     side: value.side,
-    adults: adults.map((adult) => ({ age: adult.age as string, employmentIncome: adult.employmentIncome as number, workplace: adult.workplace as string })),
+    adults: adults.map((adult) => ({
+      age: adult.age as string,
+      employmentIncome: adult.employmentIncome as number,
+      workplace: typeof adult.workplace === 'string' ? adult.workplace : null,
+    })),
     childrenCount: value.household.children.length,
     livesAlone: value.household.livesAlone,
   };
 }
 
-/** The one adult of a case of a single person under 65 without children: the only household the flows cover so far. */
+/** The one adult of a case of a single person under 65 without children. */
 export function singleAdult(referenceCase: ReferenceCase, flow: string): ReferenceCase['adults'][number] {
   const adult = referenceCase.adults[0];
   if (referenceCase.adults.length !== 1 || adult === undefined || referenceCase.childrenCount !== 0 || adult.age !== 'under-65') {
     throw new CaptureError('invalid-argument', `The flow ${flow} covers a single person under 65 without children, and ${referenceCase.id} is not one.`);
   }
   return adult;
+}
+
+/** The two adults of a case of a couple under 65 without children (task 2.7), adult 1 then adult 2. */
+export function coupleAdults(
+  referenceCase: ReferenceCase,
+  flow: string,
+): readonly [ReferenceCase['adults'][number], ReferenceCase['adults'][number]] {
+  const [first, second] = referenceCase.adults;
+  if (
+    referenceCase.adults.length !== 2 ||
+    first === undefined ||
+    second === undefined ||
+    referenceCase.childrenCount !== 0 ||
+    referenceCase.livesAlone ||
+    first.age !== 'under-65' ||
+    second.age !== 'under-65'
+  ) {
+    throw new CaptureError('invalid-argument', `The flow ${flow} covers a couple under 65 without children, and ${referenceCase.id} is not one.`);
+  }
+  return [first, second];
+}
+
+/**
+ * The adult whose data a flow that computes one adult enters: the single person, without `adult`, or adult `adult` (from 1) of a couple,
+ * which must name it.
+ */
+export function oneAdult(referenceCase: ReferenceCase, flow: string, adult: number | undefined): ReferenceCase['adults'][number] {
+  if (referenceCase.adults.length === 1) {
+    if (adult !== undefined) {
+      throw new CaptureError('invalid-argument', `--adult chooses an adult of a couple, and ${referenceCase.id} has one adult.`);
+    }
+    return singleAdult(referenceCase, flow);
+  }
+  const adults = coupleAdults(referenceCase, flow);
+  if (adult === undefined) {
+    throw new CaptureError('invalid-argument', `The flow ${flow} computes one adult: give --adult 1 or --adult 2 for the couple ${referenceCase.id}.`);
+  }
+  const chosen = adults[adult - 1];
+  if (chosen === undefined) {
+    throw new CaptureError('invalid-argument', `--adult ${adult} is not an adult of ${referenceCase.id}: 1 or 2.`);
+  }
+  return chosen;
+}
+
+/** Refuses `--adult` for a flow that enters the whole household. */
+export function wholeHousehold(referenceCase: ReferenceCase, flow: string, adult: number | undefined): void {
+  if (adult !== undefined) {
+    throw new CaptureError('invalid-argument', `The flow ${flow} enters the whole household of ${referenceCase.id}: --adult does not apply.`);
+  }
 }
 
 /**

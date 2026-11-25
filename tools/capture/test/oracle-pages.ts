@@ -2,7 +2,10 @@
 // pages, with simple formulas instead of the real ones, so that a test of a flow runs without Internet. Each computes from what the flow
 // enters, so that a test checks the inputs as well as the amounts read.
 
-/** The calculator of the disposable income of the Ministère des Finances du Québec: Quebec tax at 10 % of the income, rounded. */
+/**
+ * The calculator of the disposable income of the Ministère des Finances du Québec: Quebec tax at 10 % of the income, rounded, of the
+ * household (the two incomes of a couple added).
+ */
 export const QUEBEC_PAGE = `<!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8"><title>Calcul de votre revenu disponible (test)</title></head>
@@ -12,6 +15,9 @@ export const QUEBEC_PAGE = `<!doctype html>
   <select id="Situation"><option>Couple</option><option>Personne vivant seule</option></select>
   <label for="Revenu1">Votre revenu brut de travail</label><input id="Revenu1" type="number" value="50000">
   <label for="AgeAdulte1">Votre âge</label><input id="AgeAdulte1" type="number" value="35">
+  <label for="Revenu2">Revenu brut de travail de votre conjoint</label><input id="Revenu2" type="number" value="50000">
+  <label for="AgeAdulte2">Âge de votre conjoint</label><input id="AgeAdulte2" type="number" value="35">
+  <label for="NbEnfants">Nombre d'enfants</label><select id="NbEnfants"><option value="0">Aucun enfant</option><option value="1">1 enfant</option></select>
   <table>
     <tr><th></th><th>2025</th><th>2026</th><th>Écart</th></tr>
     <tr><td>Revenu disponible</td><td><input id="RD_old" type="text" readonly></td><td><input id="RD_new" type="text" readonly></td><td></td></tr>
@@ -46,8 +52,8 @@ export const QUEBEC_PAGE = `<!doctype html>
     }
     const money = (amount) => (amount < 0 ? '−' : '') + Math.round(Math.abs(amount)).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' ');
     function compute() {
-      const income = Number(document.getElementById('Revenu1').value);
       const alone = document.getElementById('Situation').value === 'Personne vivant seule';
+      const income = Number(document.getElementById('Revenu1').value) + (alone ? 0 : Number(document.getElementById('Revenu2').value));
       const set = (id, amount) => (document.getElementById(id).value = amount === null ? '―' : money(amount));
       set('QC_impot_new', -income * 0.1);
       set('QC_total_new', -income * 0.1 + (alone ? 500 : 0));
@@ -59,15 +65,24 @@ export const QUEBEC_PAGE = `<!doctype html>
       set('Cotisation_new', -income * 0.013 - (income - 3500) * 0.063);
       set('RD_new', income * 0.83 - 3000 + Number(document.getElementById('AgeAdulte1').value));
     }
-    for (const id of ['Situation', 'Revenu1', 'AgeAdulte1']) {
+    for (const id of ['Situation', 'Revenu1', 'AgeAdulte1', 'Revenu2', 'AgeAdulte2']) {
       document.getElementById(id).addEventListener('input', compute);
       document.getElementById(id).addEventListener('change', compute);
     }
+    // As the calculator does, the choice of the number of children first writes 0 in every field, then computes.
+    document.getElementById('NbEnfants').addEventListener('change', () => {
+      for (const field of document.querySelectorAll('input[readonly]')) field.value = '0';
+      setTimeout(compute, 300);
+    });
   </script>
 </body>
 </html>`;
 
-/** The tax calculator of TaxTips.ca: a spreadsheet of `XLEW_1_<row>_<column>` fields, federal tax at 10 % of the income, Ontario at 5 %. */
+/**
+ * The tax calculator of TaxTips.ca: a spreadsheet of `XLEW_1_<row>_<column>` fields, federal tax at 10 % of the income, Ontario at 5 %.
+ * With « N » to « Are you single? », it computes the spouse too, from its income, in columns 10 (federal) and 12 (provincial, or the
+ * total of a line of income), and the spouse amount of each, 16 452 $ less the income of the other.
+ */
 export const TAXTIPS_PAGE = `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Tax Calculator 2025 and 2026 Canada (test)</title></head>
@@ -76,18 +91,24 @@ export const TAXTIPS_PAGE = `<!doctype html>
     <tr><td>Choose your province</td><td><select id="prov"><option>AB</option><option>ON</option></select></td>
       <td>Choose tax year</td><td><select id="taxyear"><option>2025</option><option>2026</option></select></td></tr>
     <tr><td>Birth Year &amp; Month</td><td><input id="byear" type="text" value="2000"></td></tr>
-    <tr><td>Are you eligible to claim the Canada Workers' Benefit (CWB)?</td><td><select id="witb"><option>Y</option><option>N</option></select></td></tr>
-    <tr><td>Employment (T4 box 14)</td><td>10100/10400</td><td><input id="XLEW_1_15_6" type="text" value="0"></td><td><input id="XLEW_1_15_8" type="text" value="0"></td><td><input id="XLEW_1_15_10" type="text" readonly value=" - "></td></tr>
+    <tr><td>Are you single? (must be "N" to calculate spouse tax)</td><td><select id="single"><option>Y</option><option>N</option></select></td>
+      <td>Spouse birth year</td><td><input id="sbyear" type="text" value="2000"></td></tr>
+    <tr><td>Are you eligible to claim the Canada Workers' Benefit (CWB)?</td><td><select id="witb"><option>Y</option><option>N</option></select></td>
+      <td>Spouse</td><td><select id="witbspouse"><option>Y</option><option>N</option></select></td></tr>
+    <tr><td>Employment (T4 box 14)</td><td>10100/10400</td><td><input id="XLEW_1_15_6" type="text" value="0"></td><td><input id="XLEW_1_15_8" type="text" value="0"></td><td><input id="XLEW_1_15_10" type="text" readonly value=" - "></td><td><input id="XLEW_1_15_12" type="text" readonly value=" - "></td></tr>
   </table>
   <script>
-    // [label, label in a read-only field of column 2?, row, columns and their formulas of the income]
+    // [label, label in a read-only field of column 2?, row, columns and their formulas of the income of the adult and of the other one,
+    // null for a single person]
     const lines = [
       ['Deduction for enhanced CPP contributions on employment income', false, 82, { 10: (i) => -i * 0.01 }],
       ['Federal and ON tax before non-refundable tax credits (A) Line 40400', true, 169, { 6: (i) => i * 0.14, 8: (i) => i * 0.0505 }],
       ['Basic personal amount (Fed, MB, NS & YT reduced above certain income levels) Line 30000', false, 170, { 6: () => 16452, 8: () => 12989 }],
+      ['Spouse/equivalent, plus family caregiver amt (Fed/YT) if applicable Line 30300/30400', false, 172, { 6: (i, o) => (o === null ? 0 : Math.max(0, 16452 - o)), 8: (i, o) => (o === null ? 0 : Math.max(0, 12132 - o)) }],
       ['Employment insurance Lines 31200', false, 183, { 6: (i) => i * 0.0163, 8: (i) => i * 0.0163 }],
       ['CPP on empl earnings (excluding Enhanced CPP deducted above) Line 30800', false, 184, { 6: (i) => (i - 3500) * 0.0495, 8: (i) => (i - 3500) * 0.0495 }],
       ['Canada employment credit amount (Fed/YT) Line 31260', false, 188, { 6: () => 1501, 8: () => 'n/a in ON' }],
+      ['Amounts transferred from spouse Schedule 2 Line 32600', false, 201, { 6: () => 0, 8: () => 0 }],
       ['Subtotal for non-refundable tax credits (B) Line 33500', false, 204, { 6: () => 20000, 8: () => 15000 }],
       ['Line 33800 Non-refundable tax credits @ (B) x', false, 205, { 6: () => -2800, 8: () => -757.5 }],
       ['Tax subtotal before dividend tax credits (A) - (C)', false, 210, { 6: (i) => i * 0.1, 8: (i) => i * 0.05 }],
@@ -107,7 +128,7 @@ export const TAXTIPS_PAGE = `<!doctype html>
     for (const [label, computed, row, columns] of lines) {
       const tr = document.createElement('tr');
       tr.innerHTML = (computed ? '<td><input id="XLEW_1_' + row + '_2" type="text" readonly value="' + label + '"></td>' : '<td>' + label + '</td>') +
-        [6, 8, 10].map((column) => '<td><input id="XLEW_1_' + row + '_' + column + '" type="text" readonly value=" - "></td>').join('');
+        [6, 8, 10, 12].map((column) => '<td><input id="XLEW_1_' + row + '_' + column + '" type="text" readonly value=" - "></td>').join('');
       sheet.appendChild(tr);
     }
     const english = (amount) => {
@@ -120,10 +141,16 @@ export const TAXTIPS_PAGE = `<!doctype html>
     function compute() {
       const ontario = document.getElementById('prov').value === 'ON' && document.getElementById('taxyear').value === '2026';
       const income = ontario && document.getElementById('witb').value === 'N' ? Number(document.getElementById('XLEW_1_15_6').value) : 0;
+      const couple = document.getElementById('single').value === 'N' && document.getElementById('witbspouse').value === 'N';
+      const spouse = couple ? Number(document.getElementById('XLEW_1_15_8').value) : null;
       document.getElementById('XLEW_1_15_10').value = english(income);
+      document.getElementById('XLEW_1_15_12').value = english(spouse ?? 0);
       for (const [, , row, columns] of lines) {
         for (const [column, formula] of Object.entries(columns)) {
-          document.getElementById('XLEW_1_' + row + '_' + column).value = english(formula(income));
+          document.getElementById('XLEW_1_' + row + '_' + column).value = english(formula(income, spouse));
+          if (spouse !== null) {
+            document.getElementById('XLEW_1_' + row + '_' + (column === '6' ? 10 : 12)).value = english(formula(spouse, income));
+          }
         }
       }
     }

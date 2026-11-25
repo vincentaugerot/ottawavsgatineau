@@ -11,6 +11,13 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
     private const string Worksheet = "docs/reference-cases/2026/ottawa-single-30000.md";
 
+    // A couple whose two adults work, with a reading of the CDRP for each and one of TaxTips.ca for the couple (task 2.7).
+    private const string Couple = "data/reference-cases/2026/ottawa-couple-125000-12000.json";
+
+    private const string CoupleWorksheet = "docs/reference-cases/2026/ottawa-couple-125000-12000.md";
+
+    private const string CouplePdocReading = "2026-11-25-cra-cdrp-ottawa-couple-125000-12000-adult-1";
+
     private const string PdocFlow = "\"flow\": \"cra-pdoc\",";
 
     private const string TaxTipsFlow = "\"flow\": \"taxtips-ontario\",";
@@ -92,6 +99,34 @@ public sealed partial class ReferenceCasesTests : IDisposable
             "data/reference-cases/2026/ottawa-commuter-30000.json",
             "data/reference-cases/2026/ottawa-commuter-55000.json",
             "data/reference-cases/2026/ottawa-commuter-85000.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
+    public void The_four_couples_of_Ottawa_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/ottawa-commuter-couple-85000-55000.json",
+            "data/reference-cases/2026/ottawa-couple-125000-12000.json",
+            "data/reference-cases/2026/ottawa-couple-55000-55000.json",
+            "data/reference-cases/2026/ottawa-couple-85000-0.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
+    public void The_four_couples_of_Gatineau_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/gatineau-commuter-couple-85000-55000.json",
+            "data/reference-cases/2026/gatineau-couple-125000-12000.json",
+            "data/reference-cases/2026/gatineau-couple-55000-55000.json",
+            "data/reference-cases/2026/gatineau-couple-85000-0.json",
         ];
 
         ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
@@ -238,6 +273,90 @@ public sealed partial class ReferenceCasesTests : IDisposable
         Copy(json => json.Replace("\"workplace\": \"ottawa\"", "\"workplace\": \"remote\""));
 
         ErrorsOfCopy().ShouldBe([$"{Case}: household.adults[0].workplace: 'remote' is none of ottawa, gatineau."]);
+    }
+
+    [Fact]
+    public void Reports_a_workplace_missing_for_an_adult_with_employment_income_and_given_to_an_adult_without_it()
+    {
+        Copy(json => json.Replace(",\n        \"workplace\": \"ottawa\"", ""));
+
+        ErrorsOfCopy().ShouldBe([$"{Case}: household.adults[0].workplace: missing: an adult with employment income has the workplace of its employer."]);
+
+        Copy(json => json.Replace("\"employmentIncome\": 30000.00", "\"employmentIncome\": 0.00"));
+
+        ErrorsOfCopy().ShouldContain(
+            $"{Case}: household.adults[0].workplace: 'ottawa' for an adult without employment income: it has no workplace, the field is absent.");
+    }
+
+    [Fact]
+    public void Reports_a_line_of_an_adult_and_a_reading_of_an_adult_in_a_case_of_one_adult()
+    {
+        Copy(
+            json => json
+                .Replace("\"id\": \"cpp.contributory-earnings\"", "\"id\": \"adult-1.cpp.contributory-earnings\"")
+                .Replace(PdocFlow, $"{PdocFlow}\n      \"adult\": 1,"),
+            sheet => sheet.Replace("| `cpp.contributory-earnings` |", "| `adult-1.cpp.contributory-earnings` |"));
+
+        var errors = ErrorsOfCopy();
+        errors.ShouldContain($"{Case}: lines[0].id: 'adult-1.cpp.contributory-earnings' names an adult: only a case of two adults prefixes its lines.");
+        errors.ShouldContain($"{Case}: oracles[0].adult: 1 is not an adult of the household: only a reading of one adult of a couple names it, 1 or 2.");
+        errors.ShouldContain($"{Case}: oracles[0].capture: the capture '{PdocReading}' was taken on the whole household, not on adult 1.");
+    }
+
+    [Fact]
+    public void Accepts_a_copy_of_a_real_couple()
+    {
+        CopyCouple();
+
+        ErrorsOfCopy().ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Reports_a_line_of_a_couple_without_its_adult_and_a_line_of_an_adult_the_couple_does_not_have()
+    {
+        CopyCouple(
+            json => json
+                .Replace("\"id\": \"adult-1.cpp.contributory-earnings\"", "\"id\": \"cpp.contributory-earnings\"")
+                .Replace("\"id\": \"adult-2.cpp.base\"", "\"id\": \"adult-3.cpp.base\""),
+            sheet => sheet
+                .Replace("| `adult-1.cpp.contributory-earnings` |", "| `cpp.contributory-earnings` |")
+                .Replace("| `adult-2.cpp.base` |", "| `adult-3.cpp.base` |"));
+
+        var errors = ErrorsOfCopy();
+        errors.ShouldContain(
+            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*) starts with adult-1. or adult-2.");
+        errors.ShouldContain($"{Couple}: lines[48].id: 'adult-3.cpp.base' names an adult the household does not have: a couple has adult-1. and adult-2.");
+    }
+
+    [Fact]
+    public void Reports_a_total_of_the_couple_that_is_not_the_sum_of_the_totals_of_its_adults()
+    {
+        CopyCouple(
+            json => json.Replace("\"id\": \"total.income-tax\",\n      \"amount\": 28405.91,", "\"id\": \"total.income-tax\",\n      \"amount\": 28405.92,"),
+            sheet => sheet.Replace("= 28 405,91 $ | aucune : lignes précédentes | 28 405,91 $ |", "= 28 405,91 $ | aucune : lignes précédentes | 28 405,92 $ |"));
+
+        ErrorsOfCopy().ShouldBe(
+            [$"{Couple}: lines: 'total.income-tax' is 28405.92, not the sum of 'adult-1.total.income-tax' and 'adult-2.total.income-tax', 28405.91."]);
+    }
+
+    [Fact]
+    public void Reports_a_couple_that_lives_alone()
+    {
+        CopyCouple(json => json.Replace("\"livesAlone\": false", "\"livesAlone\": true"));
+
+        ErrorsOfCopy().ShouldBe([$"{Couple}: household.livesAlone: true for a household of two adults, who live together."]);
+    }
+
+    [Fact]
+    public void Reports_a_reading_of_an_adult_other_than_the_adult_of_its_capture()
+    {
+        CopyCouple(json => json.Replace($"\"capture\": \"{CouplePdocReading}\",\n      {PdocFlow}\n      \"adult\": 1,", $"\"capture\": \"{CouplePdocReading}\",\n      {PdocFlow}\n      \"adult\": 2,"));
+
+        ErrorsOfCopy().ShouldBe([$"{Couple}: oracles[0].capture: the capture '{CouplePdocReading}' was taken on adult 1, not on adult 2."]);
+
+        CopyCouple(json => json.Replace($"\"capture\": \"{CouplePdocReading}\",\n      {PdocFlow}\n      \"adult\": 1,", $"\"capture\": \"{CouplePdocReading}\",\n      {PdocFlow}\n      \"adult\": 3,"));
+
+        ErrorsOfCopy().ShouldContain($"{Couple}: oracles[0].adult: 3 is not an adult of the household: only a reading of one adult of a couple names it, 1 or 2.");
     }
 
     [Fact]
@@ -431,6 +550,13 @@ public sealed partial class ReferenceCasesTests : IDisposable
         Write(Case, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Case)).ReplaceLineEndings("\n")));
         if (!withoutSheet)
             Write(Worksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Worksheet)).ReplaceLineEndings("\n")));
+    }
+
+    // Copies the real couple and its worksheet into the folder of the test, each changed by its function.
+    private void CopyCouple(Func<string, string>? json = null, Func<string, string>? sheet = null)
+    {
+        Write(Couple, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Couple)).ReplaceLineEndings("\n")));
+        Write(CoupleWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, CoupleWorksheet)).ReplaceLineEndings("\n")));
     }
 
     private void Write(string path, string text)

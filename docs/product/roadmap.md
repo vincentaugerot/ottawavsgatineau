@@ -1325,7 +1325,7 @@ Valeurs relevées :
 
 ### 2.7 Cas de référence et oracles 2026 : les couples sans enfant
 
-- [ ] À faire.
+- [x] Fait le 2026-11-25.
 
 Contexte : les cas des couples, des deux côtés, sur le modèle de 1.9 à 1.11 et de 2.3.
 
@@ -1340,6 +1340,49 @@ Travail :
 Critères d'acceptation : huit cas et leurs feuilles, chacun avec au moins un relevé d'oracle et aucun écart inexpliqué ; `git diff` sur les cas existants vide ; `pnpm --dir tools/capture test` et le check réussissent.
 
 HardSlice à l'épreuve : rien (outillage et documents).
+
+#### Résultat
+
+- **Format** (`data/reference-cases/README.md`, section « Lignes d'un couple », et `ReferenceCases` avec ses tests) :
+  - identifiant `<côté>-couple-<revenu1>-<revenu2>`, et `<côté>-commuter-couple-<revenu1>-<revenu2>` pour le couple dont un adulte travaille de l'autre côté ; l'adulte 1 est celui au revenu le plus élevé ;
+  - `household.adults` tient deux adultes, `workplace` absent seulement pour un adulte sans revenu d'emploi (refusé sinon, et refusé quand il manque à un adulte qui en a un), `livesAlone` toujours `false` pour deux adultes ;
+  - les lignes de chaque adulte portent le préfixe `adult-1.` ou `adult-2.` devant les identifiants existants ; les lignes du couple, sans préfixe, sont les trois `total.*`, chacune vérifiée comme la somme de la même ligne des deux adultes ; une ligne sans adulte, un `adult-3.` ou un préfixe dans un cas d'un adulte sont refusés ;
+  - sept identifiants de plus, propres aux couples : `federal.spouse-amount`, `federal.spouse-transfer`, `ontario.spouse-amount`, `ontario.spouse-transfer`, `ontario.lift.family-adjusted-net-income`, `quebec.tax-before-transfer`, `quebec.spouse-transfer` ;
+  - un relevé d'oracle d'un seul adulte d'un couple porte `adult` (1 ou 2), vérifié contre `flow.adult` du `meta.json` de sa capture.
+- **Huit cas et leurs feuilles** (`data/reference-cases/2026/`, `docs/reference-cases/2026/`), `captured` par `agent` :
+
+  | Cas | Impôts et cotisations du couple |
+  |---|---|
+  | `ottawa-couple-55000-55000` | 22 277,44 $ |
+  | `ottawa-couple-85000-0` | 18 460,33 $ |
+  | `ottawa-couple-125000-12000` | 34 876,78 $ |
+  | `ottawa-commuter-couple-85000-55000` | 32 605,21 $ |
+  | `gatineau-couple-55000-55000` | 25 615,80 $ |
+  | `gatineau-couple-85000-0` | 20 363,79 $ |
+  | `gatineau-couple-125000-12000` | 39 583,13 $ |
+  | `gatineau-commuter-couple-85000-55000` | 37 528,45 $ |
+
+- **Les 12 000 $ proposés sont gardés** : sur les seuils de 2026, le montant pour conjoint de l'adulte à 125 000 $ ne se réduit qu'en partie (4 537 $ au fédéral, 217 $ en Ontario, sur un revenu net du conjoint de 11 915 $), et l'adulte 2 de Gatineau a 1 085,98 $ de crédits du Québec inutilisés, transférés à l'adulte 1. À 85 000 $ et 0 $, les montants pour conjoint sont entiers (16 452 $ et 11 029 $) et le transfert du Québec vaut 2 653,28 $. À 55 000 $ et 55 000 $, aucun montant pour conjoint ni transfert, et le CIPFR de chaque adulte d'Ottawa se réduit sur le revenu familial (108 970 $, réduction de 2 198,50 $, crédit nul).
+- **Hypothèses écrites dans chaque cas** : l'adulte 1 demande le montant pour conjoint et reçoit le transfert du Québec ; l'adulte sans revenu d'emploi n'a pas de lieu de travail et produit sa déclaration ; au Québec, chaque adulte est couvert par le régime collectif d'assurance médicaments de l'employeur d'un des deux (numéro 14 à la case 449 pour son propre régime, 16 pour celui du conjoint, guide de la TP-1, page 67), ligne 447 nulle. Les couples du navetteur et du cas inverse reprennent ligne à ligne `gatineau-commuter-85000` et `ottawa-commuter-55000`, dont le couple ne change ni l'impôt ni la trésorerie.
+- **Deux points d'interprétation** :
+  - le transfert du Québec : celui qui transfère reporte sa ligne 430 négative à la ligne 431 et inscrit 0 à la ligne 432, celui qui reçoit inscrit le même montant à sa ligne 431, que sa ligne 432 retranche (guide de la TP-1, ligne 431, pages 62 et 63) ;
+  - la réduction d'impôt de l'Ontario d'un adulte sans impôt avant réduction est nulle : l'ON428 fait inscrire 0 à la ligne 80 quand la ligne 73 vaut 0. Les cas d'une personne seule n'ont jamais une ligne 73 nulle et ne changent pas ; TaxTips.ca, qui donne aussi 0, a révélé l'erreur de la première version des feuilles (600 $).
+- **Oracles** (22 captures du 2026-11-25, 164 en tout) :
+  - les parcours de `tools/capture` couvrent les couples : `--adult <n>` choisit l'adulte que `cra-pdoc` saisit, écrit dans `meta.flow.adult` et `amounts.json` ; `finances-quebec-revenu-disponible` saisit le couple entier ; `taxtips-ontario` saisit le conjoint (« N » à « Are you single? ») et relève ses colonnes, avec les montants pour conjoint et les transferts ;
+  - un relevé du CDRP par adulte qui a un revenu d'emploi (14), un relevé de TaxTips.ca par couple d'Ottawa (4), un relevé de Finances Québec par couple de Gatineau (4) ;
+  - outil 0.6.0, puis 0.6.1 : le parcours du Québec attendait un champ non vide, et le calculateur écrit un instant 0 dans chaque champ quand on choisit le nombre d'enfants d'un couple. Le premier relevé de `gatineau-couple-125000-12000` (tout à 0) a été supprimé avant tout commit et repris ; le parcours attend désormais un revenu disponible autre que 0, et la page de test reproduit la course.
+- **Écarts de plus d'un dollar, tous expliqués** :
+  - le CDRP retient au code de demande 1, sans le montant pour conjoint : l'écart sur l'impôt de l'adulte 1 qui le demande est exactement ce montant au taux du crédit (moins l'abattement du Québec à Gatineau ; en Ontario, plus la baisse de la surtaxe qu'il entraîne à 125 000 $), le reste étant l'écart du relevé de la personne seule de même revenu ;
+  - Finances Québec compte la prime du régime public d'assurance médicaments des deux adultes (1 532 $), une hypothèse différente ;
+  - TaxTips.ca affiche négatif le sous-total de l'impôt de l'Ontario d'un adulte aux crédits supérieurs à l'impôt, que l'ON428 ramène à 0 ;
+  - les couples du navetteur et du cas inverse reprennent les écarts de 2.3 (le calculateur ignore le lieu de travail), plus l'arrondi au dollar.
+- **Contrôle** : `git diff` sur les cas existants vide ; `pnpm --dir tools/capture test` : 82 tests réussis ; `bash scripts/check.sh` : code 0 (1 284 tests unitaires, 91 d'architecture, 74 d'intégration).
+- HardSlice : rien à l'épreuve (outillage et documents) ; aucune entrée ajoutée au journal des frictions.
+
+#### Ce qui change les tâches suivantes
+
+- 2.8 : les tests reprennent les lignes préfixées des huit cas : chaque adulte se calcule comme en phase 1 et en 2.4, avec les sept lignes propres aux couples, et ses propres `total.*` ; les `total.*` sans préfixe sont leurs sommes. La trace par adulte peut garder ces préfixes. La réduction d'impôt de l'Ontario est nulle quand l'impôt avant réduction l'est (ON428, ligne 80), ce que le calcul de la phase 1 n'a jamais eu à faire. Le transfert du Québec suit l'interprétation ci-dessus (ligne 430 sans plancher, 431 et 432) ; l'adulte 1 demande le montant pour conjoint et reçoit le transfert.
+- 2.9 et après : un cas d'un couple avec enfants garde le même format (préfixes, totaux du couple, `adult` sur un relevé d'un adulte) ; les parcours de Finances Québec et de TaxTips.ca saisissent déjà le second adulte, le nombre d'enfants restant à « Aucun enfant ».
 
 ### 2.8 Taxation et Comparison : les couples
 

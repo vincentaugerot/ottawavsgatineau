@@ -1,0 +1,42 @@
+{
+  "id": "2026-11-25-cra-cdrp-gatineau-commuter-couple-85000-55000-adult-2",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/entry",
+  "finalUrl": "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/results",
+  "capturedAt": "2026-11-25T12:24:39.863Z",
+  "httpStatus": 200,
+  "title": "Calcul du salaire : résultats",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "17b79a2a017ba9e31195c0d8a4599ead4091df8bee62c4ae0b19b32f767e4258",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "cra-pdoc",
+    "case": "data/reference-cases/2026/gatineau-commuter-couple-85000-55000.json",
+    "adult": 2,
+    "inputs": {
+      "year": "2026",
+      "province": "QUEBEC",
+      "periods": "10",
+      "salaryPerPeriod": "5500.00",
+      "claimCode": "CLAIM_CODE_1"
+    },
+    "pages": 10
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
