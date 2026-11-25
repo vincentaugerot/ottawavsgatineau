@@ -1820,7 +1820,7 @@ HardSlice à l'épreuve : le plus grand ensemble de value objects d'un module de
 
 ### 2.16 Bilan de la phase 2 et détail de la phase 3
 
-- [ ] À faire.
+- [x] Fait le 2026-11-25.
 
 Contexte : comme 1.18, pour la phase 2.
 
@@ -1834,10 +1834,363 @@ Critères d'acceptation : le bilan cite chaque entrée du journal des frictions 
 
 HardSlice à l'épreuve : le bilan lui-même.
 
+#### Résultat
+
+- **Bilan** : [`../research/phase-2.md`](../research/phase-2.md), en français, sur le modèle de celui de la phase 1. Ce que la chaîne a donné : 177 valeurs citées de plus dans onze nouveaux sujets et quatre fichiers existants (274 en tout dans seize fichiers : 239 d'interprétation 1, 12 d'interprétation 2, 23 d'interprétation 3), 82 sources au registre (28), 218 captures (63 : 130 de sources, 88 relevés d'oracle), seize valeurs lues par aucun calcul (le supplément de l'ACEBE de 2027, l'Allocation famille) ; 26 cas de plus (36 en tout, 3 030 lignes, 139 identifiants), tous exacts au cent par `GET /comparisons`, 88 relevés de quatre oracles (le calculateur de prestations de l'ARC nouveau), 1 332 comparaisons, 156 écarts de plus d'un dollar tous expliqués, dont un seul mesuré sans cause trouvée (l'impôt fédéral des couples en garde chez Finances Québec, à contre-vérifier en premier). Le plus gros manque connu de la comparaison : l'Allocation famille des familles de Gatineau, de 3 134 $ à 3 785 $ par an selon Finances Québec.
+- **Ce qui attend le mainteneur** : la contre-vérification des 274 citations (les neuf interprétations 3 de la phase en deux groupes, les quatorze de la phase 1) et des 36 cas et de leurs 88 relevés, aucun n'étant encore contre-vérifié ; la question ouverte 3 de la spec, que la recherche du navetteur propose de trancher ; les documents à recapturer quand ils paraîtront (paramètres de 2027 de Finances Québec, formulaires de 2026, annexe 6 du Québec de 2026, loi du supplément de l'ACEBE) ; six décisions avant la phase 3.
+- **Bilan HardSlice** : les 26 entrées du journal de la phase (numérotées 26 à 51 à la suite de la phase 1 : une à la préparation de la phase, six en 2.H, trois en 2.4, trois en 2.5, quatre en 2.8, cinq en 2.14, quatre en 2.15), chacune citée et classée : 1 bloquante (la liste calculée sans agrégat, 30), 18 à corriger avant la prochaine version (le type de liste de `--fields`, demandé six fois ; le `using` qu'il ne génère pas, trois modules touchés ; `HouseholdBudget` passé à 33 paramètres, quatre entrées ; les types de paramètres de la query calculée ; la mise à niveau par un agent et ses templates), 7 à mettre dans ses issues. Elles se ramènent à six demandes, dans l'ordre où elles soulageraient la phase 3. Des 25 entrées de la phase 1, `0.3.0-preview.2` en a corrigé 21 en tout ou en partie (PB-114 à PB-118), dont les cinq bloquantes (trois par `--result computed`, deux par la consigne, sans template) ; quatre restent ouvertes (PostgreSQL, l'outbox, l'outil hors .NET, le hook des ressources embarquées). Aucune version de HardSlice n'a paru depuis.
+- **Phase 3 détaillée** ci-dessous, seize tâches dans l'ordre des dépendances : le logement (recherche des loyers par quartier, spec question 1, données des loyers, de l'électricité et du chauffage, cas, regroupement des paramètres de `HouseholdBudget`, module `Housing` : 3.1 à 3.6), les taxes de vente (méthode du panier et données, cas, calcul : 3.7 à 3.9), le transport (recherche de l'auto, spec question 2, données, transport en commun et télétravail, cas, module `Transportation` : 3.10 à 3.14), « au-delà de l'argent » (3.15) et le bilan (3.16) ; puis cinq travaux qui attendent une publication ou une décision (l'Allocation famille de 2027, l'ACT du Québec de 2026, les formulaires de 2026, le supplément de l'ACEBE de 2027, le versement spécial du Québec). Aucune tâche SideHub créée.
+- `bash scripts/check.sh` : code 0 (1 951 tests unitaires, 91 d'architecture, 122 d'intégration), aucun code touché.
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des documents.
+
+#### Ce qui change les tâches suivantes
+
+- Avant de créer les tâches de la phase 3, le mainteneur les valide et prend les décisions de sa section « Avant de créer les tâches » ; les profils des cas (3.4, 3.13) et la place des taxes de vente dans les 36 cas existants (3.8) sont des propositions à confirmer.
+- La phase 3 rassemble au début ce que les phases 1 et 2 apprennent à toutes ses tâches (Revenu Québec, les prix courants et leur validité, la première estimation D, le nom d'un quartier que le format refuse, les défauts connus de `--fields`, les formes de la chaîne de requête) : chaque tâche s'y appuie.
+- Les « Ce qui change les tâches suivantes » de 2.14 et 2.15 qui nomment « le site (phase 3) » parlent du site de la phase 4 : la phase 3 ne touche pas `web/`.
+
+## Phase 3 : coût de la vie
+
+But : ajouter à la comparaison ce que le foyer dépense de chaque côté de la rivière : le loyer de son quartier, l'électricité et le chauffage, les taxes de vente sur un panier estimé, l'auto, le transport en commun et les jours de télétravail de chaque adulte ; puis « au-delà de l'argent », sourcé. Chaque poste suit le chemin des phases 1 et 2 : recherche ou données citées et capturées, cas de référence relevés sur les oracles quand il en existe, calcul testé ligne à ligne, servi par `GET /comparisons`. Ce qui change : la plupart des valeurs sont des prix courants (un loyer, un tarif, le prix de l'essence, une prime d'assurance), avec leur durée de validité (D3), et certaines ne se lisent nulle part et s'estiment (autorité D, méthode dans `docs/methods/`).
+
+Bilan de la phase 2 : [`../research/phase-2.md`](../research/phase-2.md).
+
+### Avant de créer les tâches
+
+Tâches proposées le 2026-11-25 par la tâche 2.16, à valider par le mainteneur. Décisions à prendre, chacune reprise dans la tâche qu'elle touche :
+
+- **HardSlice** : si une version de HardSlice répond au bilan HardSlice de la phase 2 (section 3 de `../research/phase-2.md`) avant le début de la phase, une tâche 3.H, en premier, met le dépôt à niveau comme 2.H (depuis un arbre sans changement : `dotnet tool update hardslice.tool --local --version <version>`, `dotnet hardslice upgrade`, puis `dotnet new install HardSlice.Templates@<version>`), retire les contournements que la version rend inutiles et met le journal à jour. Sinon, aucune.
+- **La source des loyers** (spec, question 1) : tranchée par le mainteneur à la fin de 3.1, sur sa recommandation.
+- **L'assurance auto** (spec, question 2) : tranchée par le mainteneur à la fin de 3.10, sur sa recommandation.
+- **Les cas du coût de la vie** (proposition) : de nouveaux cas pour le logement (3.4) et pour le transport (3.13), un foyer par profil de logement ou de déplacement, des deux côtés ; les taxes de vente ajoutées aux 36 cas existants et aux cas du logement (3.8), comme les prestations en 2.12, puisque le panier dépend du revenu et de la famille. Les 36 cas gardent le loyer de 18 000 $ de leur hypothèse ; le CIOCEIF d'un cas du logement lit le loyer de son quartier.
+- **La forme de `HouseholdBudget`** (proposition) : grouper ses 33 paramètres, sans changer aucun résultat, avant que le logement et le transport en ajoutent (3.5).
+- **La liste des quartiers** (proposition) : une slice de `Housing` qui rend les quartiers et leurs codes pour le formulaire du site (3.6), écrite à la main sur la forme de `hardslice-query --result filtered` (exception de D6 pour une liste sans agrégat) tant que HardSlice n'a pas de liste calculée ; ou le site de la phase 4 la lit autrement, et 3.6 ne l'écrit pas.
+- **Le « Versement spécial pour l'épicerie et l'énergie » du Québec** (2.12, 2.13) : le relever, ou l'écarter s'il tombe hors de la période de juillet 2026 à juin 2027 (travail E plus bas).
+- **La question ouverte 3 de la spec** : la trancher sur la réponse proposée de [`../research/navetteur.md`](../research/navetteur.md). Aucune tâche n'en dépend.
+
+### Ce que les phases 1 et 2 apprennent à toutes les tâches de la phase 3
+
+- **Revenu Québec refuse l'outil de capture** (HTTP 403), comme LégisQuébec et la RAMQ. Toute source qui refuse l'outil passe par un téléchargement du mainteneur et `tools/capture --file` (complément de D4) : chaque tâche de recherche ou de données qui en a besoin écrit d'abord la liste de ses documents (URL officielle, identifiant de capture, commande), puis s'arrête une seule fois avec `sidehub-cli task blocker`. L'outil ne contourne jamais le blocage d'un site.
+- **L'outil de capture** : `--open-details` n'ouvre que les `<details>`, pas les accordéons de scripts (pages de Retraite Québec, 2.11) ; une page trop longue pour une capture d'écran entière se prend avec `--selector` (2.10, le texte reste celui de toute la page). Une tâche qui change l'outil lance `pnpm --dir tools/capture test` (95 tests à la fin de la phase 2) et garde les clés de montants des parcours (2.0).
+- **Les prix courants** : un loyer, un tarif, le prix de l'essence, une prime d'assurance portent `validUntil` (`data/README.md`, champ de la citation) ; une fois la date passée, la citation s'affiche « À confirmer » (D3, `Citation`). Un tarif qui change en cours d'année suit la période d'effet de 2.11 (`periods`, `effectiveFrom`, `effectiveUntil`), et le calcul le répartit au mois (D6).
+- **Une estimation D** a sa méthode dans `docs/methods/<sujet>.md` (le dossier n'existe pas encore) et une source d'autorité D au registre. Une citation ne nomme qu'une capture (limite relevée en 2.9) : la première tâche qui écrit une estimation faite de plusieurs captures choisit la forme (une source D par méthode, la capture de la valeur retenue, ou un champ qui liste les captures du relevé), l'écrit dans `data/README.md` et la fait vérifier par les tests des citations.
+- **Le format de `data/` refuse un texte** : chaque feuille est une valeur citée. Le nom affiché d'un quartier, d'un mode de chauffage ou d'un point d'« au-delà de l'argent » n'en est pas une : la tâche qui en a besoin choisit sa forme et l'écrit dans `data/README.md`.
+- **Les juridictions municipales** existent déjà : `Jurisdiction` a `ottawa` et `gatineau` (`data/2026/ottawa/`, `data/2026/gatineau/`), qu'aucun fichier n'utilise encore.
+- **Les cas** : les 36 cas sont `captured` par `agent`, aucun n'est contre-vérifié. Un cas qui gagne des lignes repasse à `captured` à la date du jour, avec une note qui les nomme, et `git diff` sur lui ne montre que des ajouts et sa `verification`. Chaque nouvel identifiant de ligne entre d'abord dans la table de `data/reference-cases/README.md`, chaque nouveau champ du foyer dans le README et dans `ReferenceCasesTests` avec ses refus. Un cas a au moins un relevé d'oracle ; une ligne qu'aucun oracle ne calcule (un loyer, un panier) se vérifie par sa feuille et sa citation, et la feuille le dit, comme 2.12 l'a fait pour les lignes intermédiaires des prestations. Les parcours de `tools/capture/flows/` refusent tout foyer qu'ils ne couvrent pas : une tâche de cas les étend, avec leurs pages de test.
+- **`hardslice-value-object --fields`** (`0.3.0-preview.2`) : il n'écrit pas le `using` d'un type d'un autre module (`Money`, `Rate`, `ComputationTrace` sont dans `OttawaVsGatineau.Domain.Taxation`) : l'ajouter à la main, dans le value object et ses tests (journal, entrées 39, 44 et 48). Il refuse une liste : la générer sans elle, puis ajouter la liste, ses règles et l'égalité de séquence à la main (exemple dans `add-aggregate`), ou aplatir une liste de longueur fixe en champs nommés (`CanadaChildBenefit`). Ses valeurs valides générées ne suivent pas les règles d'un type (une année, une énumération) : réécrire les tests sur des échantillons partagés du module (`ChildcareSamples`, `BenefitsSamples`). Il ne change pas les champs d'un value object existant : en ajouter un se fait à la main, ou en le supprimant puis le générant de nouveau avant toute édition.
+- **Un nouveau module** (`Housing`, `Transportation`) naît d'`add-module`, sans slice si la comparaison l'appelle par le domaine (D6) ; son contrat traduit ses fichiers par `ReferenceReader` (contrat de `Sources`) et se construit au démarrage par `AddSingletonBuiltAtStart` depuis le catalogue du fournisseur ; sa ligne de `Program.cs` va où l'on veut ; un test qui remplace le catalogue lui donne des données valides pour chaque module qui le lit. Un calcul qui demande le résultat d'un autre module (le revenu net, la taille du foyer) le reçoit en paramètre, et `HouseholdBudget` les enchaîne (`Benefits`, entrée 51).
+- **Un nouveau poste** choisit son sens (`LineDirection`, `Paid` pour chaque coût de la phase), entre dans `LineItem` et `ComparisonNames` après les postes existants, et ce qu'il reste par an et par mois le compte. Ses hypothèses vont dans `Assumption`, une par choix que la réponse doit dire.
+- **`GET /comparisons`** : un nouveau paramètre garde inchangée l'URL des foyers existants (les 36 cas, identiques par HTTP sans lui). Les formes déjà prises : des scalaires plats et facultatifs (`secondIncome`, `secondWorkplace`), un jeton répété (`child`) dont l'erreur se nomme `child[<index>]`, des codes écrits dans `ComparisonNames` et vérifiés par le validateur. Une forme nouvelle se justifie dans le « Résultat ».
+- **Les valeurs des fichiers de l'impôt** : `TaxationReferenceTests` vérifie que chaque valeur des dix fichiers de l'impôt et des cotisations est lue (sa liste `FamilyOnly` pour celles des familles) ; un nouveau sujet de `Taxation` (les taxes de vente) dit s'il y entre.
+- **Le site est la phase 4** : la phase 3 ne touche pas `web/`. Les « Ce qui change » de 2.14 et 2.15 qui nomment « le site (phase 3) » parlent de la phase 4.
+- Le check de fin de phase 2 : 1 951 tests unitaires, 91 d'architecture, 122 d'intégration ; `pnpm --dir tools/capture test` : 95 tests.
+
+### 3.1 Recherche : les loyers par quartier des deux villes
+
+- [ ] À faire.
+
+Contexte : la spec (question ouverte 1) laisse à cette recherche le choix de la source des loyers par quartier. La SCHL publie des moyennes par zone (autorité B), sur tous les logements loués, en dessous des loyers affichés que paie un nouvel arrivant ; les rapports de loyers affichés sont privés (autorité C). Le foyer choisit un quartier de chaque côté, ou la moyenne de la ville, un nombre de chambres et si le chauffage est compris (spec, section 3), et le site aura une page par quartier (spec, section 5). D6 prévoit `Neighbourhood` (côté, zone de la SCHL). La tâche établit les règles et capture leurs sources ; elle n'écrit ni donnée de calcul ni code.
+
+À lire : `docs/product/spec.md` (sections 3, 5 et 9), `docs/architecture.md` (D1, D3, D4 et son complément, D6), `data/README.md`, `tools/capture/README.md`, `docs/research/navetteur.md` (le modèle d'une recherche), le « Résultat » de 2.10 (le CIOCEIF et le loyer).
+
+Travail :
+- `docs/research/loyers.md` (en français) : pour chaque question, ce que disent les sources (au registre), le texte exact et sa capture, le niveau d'interprétation justifié, et ce qui reste à confirmer. Au moins :
+  1. **Les sources candidates**, chacune avec son autorité, ce qu'elle mesure (tous les logements loués, les loyers affichés, les nouveaux baux), son découpage géographique, ses nombres de chambres, la date de son relevé et de sa publication, sa fiabilité publiée (une donnée supprimée, une cote de qualité), ses conditions de reproduction, et le loyer qu'elle donnerait pour 2026 (l'enquête d'octobre 2025, celle d'octobre 2026, un relevé mensuel). À chercher en premier : l'Enquête sur les logements locatifs de la SCHL et son portail de l'information sur le marché de l'habitation (zones et sous-zones de la RMR d'Ottawa-Gatineau, partie de l'Ontario et partie du Québec) ; les données de loyers de Statistique Canada ; au moins deux rapports de loyers affichés publiés, avec leur méthode ; ce que publient la Ville d'Ottawa et la Ville de Gatineau.
+  2. **Le découpage en quartiers** : la liste que le site proposera de chaque côté, le lien de chaque quartier avec les zones de la source retenue, et ce que vaut « la moyenne de la ville ».
+  3. **Le chauffage et l'électricité compris ou non** dans le loyer : ce que chaque source distingue, pour que le poste « Électricité et chauffage » (3.3) ne compte rien deux fois.
+  4. **L'écart entre une moyenne de tous les logements loués et le loyer d'un nouvel arrivant** : ce que les sources en mesurent, de chaque côté. L'encadrement des loyers du Québec et les règles de l'Ontario sur les hausses de loyer le font varier différemment : les relever, sourcés, pour « au-delà de l'argent » (3.15).
+  5. **Ce que le loyer change ailleurs** : le CIOCEIF de l'Ontario (sur le loyer de 2025, que la comparaison suppose égal à celui de l'année, D6), et toute prestation ou tout crédit de chaque côté qui dépend du loyer, trouvé par la recherche, avec ce que 2.10 et 2.11 en ont dit.
+  6. **Une recommandation**, et ce qu'elle donnerait comme autorité, interprétation et niveau affiché : une source B seule, une source C seule, ou la source B corrigée par un écart publié (interprétation 2, ou estimation D avec sa méthode).
+- Capturer chaque source avec `tools/capture`, en français d'abord, et l'ajouter au registre. Une source qui refuse l'outil : la liste au mainteneur, une seule fois (plus haut).
+- La fin du document, pour 3.2 : les valeurs à écrire (chemins proposés, sources, captures, interprétations, `validUntil`), la forme proposée du nom d'un quartier, les cas proposés pour 3.4, et la réponse proposée à la question ouverte 1 de la spec, sans modifier la spec.
+- La recherche finit par sa recommandation et s'arrête une fois avec `sidehub-cli task blocker` pour la décision du mainteneur (la source, le découpage, le chauffage). Sa décision s'écrit ensuite dans le « Résultat », dans « Avant de créer les tâches », et dans la spec s'il tranche la question 1.
+
+Critères d'acceptation :
+- Chaque source candidate a sa capture, ou dit pourquoi elle n'en a pas.
+- Le découpage en quartiers est proposé des deux côtés, chaque quartier relié à la source.
+- La recommandation est prête pour la décision, et la décision du mainteneur est écrite.
+- Le check réussit (le registre est valide).
+
+HardSlice à l'épreuve : rien (recherche et documents). Le dire dans le résumé.
+
+### 3.2 Données 2026 : les quartiers et leurs loyers
+
+- [ ] À faire.
+
+Contexte : les loyers de la source retenue en 3.1, par quartier et par nombre de chambres, des deux côtés, et la moyenne de chaque ville. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `docs/research/loyers.md` et la décision du mainteneur, `data/README.md`, `tools/capture/README.md`, `docs/architecture.md` (D1, D3, D4).
+
+Travail :
+- Écrire les loyers dans les fichiers de leur sujet, par exemple `data/2026/ottawa/rent.json` et `data/2026/gatineau/rent.json` (ou le sujet que 3.1 propose) : par quartier, puis par nombre de chambres, et la moyenne de la ville, chaque loyer avec sa citation et sa `validUntil` si c'est un prix courant.
+- Le nom d'un quartier : la forme proposée par 3.1 (par exemple sa clé camelCase dans `data/`, et son nom affiché dans le domaine de `Housing` ou dans un fichier à part), écrite dans `data/README.md` avec le contrôle de test qu'elle demande.
+- Une estimation D, si la décision de 3.1 en demande une : sa méthode dans `docs/methods/`, sa source D au registre, et la forme de ses captures (plus haut), avec ses tests.
+- Un quartier sans loyer publié pour un nombre de chambres (donnée supprimée par la source, fiabilité trop faible) n'est jamais estimé par l'agent : il manque, et le « Résultat » dit comment le calcul devra le traiter (la moyenne de la ville en hypothèse dite, ou un 400), à décider en 3.6.
+- Compléter le registre ; recapturer sous un nouvel identifiant toute page de 3.1 dont la citation demande une autre zone.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; chaque prix courant a sa date de fin de validité ; le « Résultat » donne la table des loyers et la liste des quartiers sans loyer.
+
+HardSlice à l'épreuve : comme 1.6. Noter si le format ou le catalogue empêchent d'écrire une valeur légitime (le nom d'un quartier, une estimation de plusieurs captures).
+
+### 3.3 Données 2026 : l'électricité et le chauffage
+
+- [ ] À faire.
+
+Contexte : le poste « Électricité et chauffage » de la spec : Hydro Ottawa aux tarifs de la Commission de l'énergie de l'Ontario, et le chauffage, à Ottawa ; Hydro-Québec au tarif D, et le chauffage, à Gatineau. Un tarif fixé par l'organisme est d'autorité A ; la consommation d'un logement ne l'est pas : elle se mesure (B) ou s'estime (D). Le loyer peut comprendre le chauffage (3.1). La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `data/README.md` (la période d'effet), `docs/research/loyers.md` (chauffage compris ou non), `docs/product/spec.md` (section 3), `docs/architecture.md` (D1, D3, D6 : un tarif qui change en cours d'année porte sa période d'effet et se proratise au mois).
+
+Travail :
+- Relever pour 2026 : les tarifs d'électricité résidentiels d'Ottawa (prix de l'électricité, frais de livraison d'Hydro Ottawa, frais fixes, et ce que la facture retranche ou ajoute, un rabais de l'Ontario compris s'il s'applique) et le tarif D d'Hydro-Québec (redevance d'abonnement, prix par tranche), chacun avec ses périodes d'effet ; les modes de chauffage courants des logements loués de chaque côté (source B), et le tarif de l'énergie de chauffage qui l'emporte de chaque côté s'il n'est pas l'électricité.
+- La consommation d'un logement loué, par nombre de chambres et mode de chauffage : chercher une source B (Hydro-Québec, Ressources naturelles Canada, Statistique Canada, la Commission de l'énergie de l'Ontario) ; à défaut, une estimation D, avec sa méthode dans `docs/methods/`.
+- Les taxes de vente de la facture (TVH à Ottawa, TPS et TVQ à Gatineau) : dire si le poste les compte, pour que le panier de 3.7 ne les compte pas une seconde fois.
+- Écrire les fichiers (par exemple `data/2026/ottawa/electricity.json` et `data/2026/gatineau/electricity.json`) et compléter le registre.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; les périodes d'effet couvrent l'année 2026 ; le « Résultat » dit quelle part du poste est un tarif (A) et quelle part une consommation mesurée ou estimée, et ce que le poste compte des taxes.
+
+HardSlice à l'épreuve : comme 1.6. Noter si le format manque d'une forme (une tranche de consommation, une période d'effet qui ne suit pas l'année civile).
+
+### 3.4 Cas de référence et oracles 2026 : le logement
+
+- [ ] À faire.
+
+Contexte : la vérité contre laquelle le calcul du logement sera testé (D5) : le loyer d'un quartier, l'électricité et le chauffage, et le CIOCEIF qui lit ce loyer.
+
+À lire : `data/reference-cases/README.md`, les feuilles de la phase 2, les données de 3.2 et 3.3, `tools/capture/README.md` et `tools/capture/flows/`, `docs/architecture.md` (D5).
+
+Travail :
+- Le format d'abord : le logement dans le foyer d'un cas (le quartier de son côté, ou la moyenne de la ville, le nombre de chambres, le chauffage compris ou non, le mode de chauffage), avec ses refus dans `ReferenceCasesTests` ; les identifiants des lignes du logement (par exemple `housing.*` et `electricity.*`) dans la table du README, avec leurs sources ou leurs formulaires, sans préfixe dans un couple (le logement du foyer, comme `childcare.*`) ; `household.annualRent` d'un cas du logement est le loyer de son quartier, que le CIOCEIF lit.
+- Des cas, validés par le mainteneur (propositions) : une personne seule de 55 000 $ dans un logement d'une chambre, chauffage compris ; un couple de 85 000 $ et 55 000 $ avec deux enfants de 1 et 3 ans en garde subventionnée, dans un logement de trois chambres, chauffage non compris ; chacun des deux côtés, dans un quartier au loyer au-dessus de la moyenne, un en dessous, et à la moyenne de la ville, parmi ceux de 3.2. Chaque cas reprend ses lignes d'impôt, de garde et de prestations du cas existant du même foyer, ligne à ligne, sauf celles que le loyer change (le CIOCEIF), et le dit. Chaque adulte qui travaille a un employeur de son côté.
+- Les feuilles et les fichiers de cas, puis les oracles : les calculateurs de facture d'électricité des distributeurs, de la Commission de l'énergie de l'Ontario ou d'Hydro-Québec s'ils couvrent ces logements, et le calculateur de prestations de l'ARC au loyer du cas pour le CIOCEIF, en étendant les parcours. Un loyer n'a pas d'oracle : sa ligne se vérifie par sa feuille et sa citation, et la feuille le dit. Chaque écart de plus d'un dollar s'explique ; une erreur de feuille se corrige avant tout code, en le disant ; un écart inexpliqué arrête la tâche avec la table des écarts.
+
+Critères d'acceptation : les cas et leurs feuilles, chacun avec au moins un relevé d'oracle, chaque ligne couverte par une comparaison d'oracle ou par l'explication de son absence, et aucun écart inexpliqué ; `git diff` sur les cas existants vide ; `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (outillage et documents).
+
+### 3.5 Comparison : les paramètres de `HouseholdBudget` groupés
+
+- [ ] À faire.
+
+Contexte : `HouseholdBudget` prend 33 paramètres, passés dans l'ordre par `ComparisonReference` (journal des frictions, entrées de 2.H, 2.8, 2.14 et 2.15 ; bilan de la phase 2, section 3). Le logement et le transport en ajouteraient chacun plusieurs. Le bilan recommande de les grouper d'abord, sans changer aucun résultat, et `BenefitsParameters` montre une forme : un value object des paramètres d'un module pour une année.
+
+À lire : le code de `Comparison` (`HouseholdBudget`, `ComparisonReference`, leurs tests), les entrées du journal citées, le skill `add-aggregate` (« A computation that composes several value objects »), `docs/architecture.md` (D6 et ses compléments).
+
+Travail :
+- Choisir la forme selon la consigne d'`add-aggregate` : par exemple un value object des paramètres d'une année et de leurs valeurs citées par côté ou par module, généré avec `hardslice-value-object --fields`, que `HouseholdBudget` tient à la place de ses paramètres, ou une `static class` qui les reçoit. Justifier le choix dans le « Résultat », et au journal des frictions ce que la consigne a donné ou n'a pas donné.
+- Aucun résultat ne change : tous les cas par les tests, et les réponses de `GET /comparisons` des 36 cas comparées octet pour octet avant et après (au `traceId` près pour un 400).
+- Si la forme change ce que le complément de D6 de la tâche 2.H dit de `HouseholdBudget`, une entrée datée de `docs/architecture.md`, reprise dans `AGENTS.md`.
+
+Critères d'acceptation : le constructeur de `HouseholdBudget` prend un paramètre par module ou par côté au plus ; les réponses identiques ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : la consigne d'`add-aggregate` sur un service construit une fois des valeurs qu'il compose (entrée de 2.H sur `HouseholdBudget`) ; des value objects qui tiennent d'autres value objects et des listes de valeurs citées, nés de `--fields`.
+
+### 3.6 Housing : le loyer, l'électricité et le chauffage des deux côtés
+
+- [ ] À faire.
+
+Contexte : les postes « Loyer par quartier » et « Électricité et chauffage » des cas de 3.4, et le CIOCEIF enfin servi par HTTP (2.15).
+
+À lire : comme 2.15, plus les données de 3.2 et 3.3, les cas et feuilles de 3.4, le code de 3.5, le skill `add-module`.
+
+Travail :
+- `add-module` : module `Housing` (route `/housing`), enregistré dans `Program.cs` où l'on veut, ajouté à la carte d'`AGENTS.md`.
+- Les tests d'abord : les lignes du logement des cas de 3.4, au cent, et leurs oracles à un dollar.
+- Avec `hardslice-value-object --fields` (module `Housing`) : le quartier (`Neighbourhood` : son côté, sa zone, son nom), les loyers par nombre de chambres, les tarifs d'électricité et leurs périodes d'effet, la consommation, le coût d'une année et sa trace ; la traduction des fichiers de 3.2 et 3.3 dans le contrat du module, construite au démarrage par `AddSingletonBuiltAtStart` depuis le catalogue du fournisseur.
+- `Household` gagne son logement (le nombre de chambres, le quartier de chaque côté ou la moyenne de la ville, le chauffage compris ou non) ; son loyer annuel est celui de son quartier, que le CIOCEIF lit (`AnnualRent`, 2.15). `GET /comparisons` aussi, validés (un quartier inconnu, un nombre de chambres que les données ne couvrent pas : un 400 qui nomme le champ), sous une forme que le site garde dans son URL, justifiée dans le « Résultat ». Sans logement, la réponse reste celle de la phase 2 (les 36 cas identiques par HTTP), le CIOCEIF toujours non servi.
+- Deux postes payés, « Loyer » et « Électricité et chauffage », présents seulement avec un logement, chacun avec sa trace, sa confiance et ses hypothèses (la source des loyers et ce qu'elle mesure, la consommation estimée, un quartier sans loyer publié selon la décision de 3.2). L'hypothèse `benefits.ontario-energy-property-rent` disparaît avec un logement.
+- Si le mainteneur l'a retenue : `GetNeighbourhoods` (`GET /housing/neighbourhoods?year=`), les quartiers de chaque côté et leurs codes, écrite à la main sur la forme de `hardslice-query --result filtered` (exception de D6), ou avec un template de liste calculée si HardSlice l'a livré entre-temps.
+
+Critères d'acceptation : les lignes du logement des cas de 3.4 exactes au cent, par les tests et par HTTP ; le CIOCEIF servi avec un logement ; tous les cas précédents toujours verts ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : un troisième module né d'`add-module` pendant ce projet, le premier aux données municipales ; des tarifs à périodes d'effet dans des value objects nés de `--fields` (une liste) ; un paramètre d'énumération et des paramètres liés dans la query calculée (entrées de 2.4 et 2.8) ; une deuxième liste calculée sans agrégat (entrée de 2.H sur `GetSources`), si la slice est retenue.
+
+### 3.7 Méthode et données 2026 : les taxes de vente sur un panier estimé
+
+- [ ] À faire.
+
+Contexte : le poste « Taxes de vente » de la spec : la TVH à Ottawa, la TPS et la TVQ à Gatineau, sur un même panier de consommation estimé, avec sa méthode (D3 : une estimation D a sa méthode écrite dans `docs/methods/`). Les taux sont d'autorité A ; le panier se mesure (Statistique Canada, B) ou s'estime. D6 range les taxes de vente dans `Taxation`. Le crédit pour la TPS/TVH, devenu l'ACEBE, est déjà dans les prestations (2.15).
+
+À lire : `data/README.md`, `tools/capture/README.md`, `docs/product/spec.md` (section 3), `docs/architecture.md` (D1, D3, D6), les « Résultat » de 3.3 (ce que le poste électricité compte des taxes).
+
+Travail :
+- `docs/methods/panier.md` (en français) : le panier d'un foyer selon son revenu et sa composition, depuis une source B (l'Enquête sur les dépenses des ménages de Statistique Canada, ou mieux trouvé, avec la région la plus proche qu'elle publie) ; les catégories taxables, détaxées et exonérées de chaque côté, et les remboursements au point de vente de la part de l'Ontario de la TVH ; ce qu'un autre poste compte déjà et que le panier écarte (le loyer, l'électricité et le chauffage de 3.3, l'auto et l'essence, le transport en commun, la garde) ; ce que la méthode suppose, et l'indexation d'une enquête d'une autre année si elle en demande une (une indexation publiée, interprétation 2).
+- Relever les taux, les règles de chaque catégorie et les parts du panier, chacun cité et capturé, dans les fichiers de leur sujet (par exemple `data/2026/federal/sales-tax.json`, `ontario/sales-tax.json`, `quebec/sales-tax.json`, et le panier dans un sujet à lui). Revenu Québec : téléchargement du mainteneur (plus haut).
+- Un panier que la source ne donne pas pour un foyer de la v1 (un revenu, une composition) : la méthode dit comment l'obtenir des valeurs publiées, jamais une valeur inventée.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; la méthode est écrite et chaque part du panier citée ; le « Résultat » dit ce que chaque autre poste compte déjà.
+
+HardSlice à l'épreuve : comme 1.6.
+
+### 3.8 Cas de référence 2026 : les taxes de vente
+
+- [ ] À faire.
+
+Contexte : le panier dépend du revenu et de la famille, comme les prestations : ses lignes s'ajoutent aux 36 cas existants et aux cas du logement de 3.4, comme 2.12 l'a fait pour les prestations (proposition, « Avant de créer les tâches »).
+
+À lire : `data/reference-cases/README.md`, `docs/methods/panier.md`, les données de 3.7, le « Résultat » de 2.12.
+
+Travail :
+- Les identifiants des lignes des taxes de vente (par exemple `sales-tax.*`) dans la table du README, sans préfixe dans un couple (le panier du foyer), avec leur signe.
+- Les lignes dans chaque cas, et une partie à sa feuille (le panier, chaque catégorie, chaque taxe), sans changer aucune ligne existante ; chaque cas qui gagne des lignes repasse à `captured` avec sa note.
+- Les oracles : aucun calculateur officiel ne calcule les taxes d'un panier ; chaque ligne se vérifie par la méthode et ses citations, et la feuille le dit. Un calculateur public qui en couvre une part se relève, en étendant les parcours.
+
+Critères d'acceptation : chaque cas a ses lignes de taxes de vente, chacune couverte par une comparaison d'oracle ou par l'explication de son absence ; `git diff` sur les cas existants ne montre que des ajouts, et la `verification` de chaque cas qui en a gagné ; le check réussit.
+
+HardSlice à l'épreuve : rien (documents et cas).
+
+### 3.9 Taxation : les taxes de vente
+
+- [ ] À faire.
+
+Contexte : le poste « Taxes de vente » de tous les cas (3.8), le premier poste fait d'une estimation (D3 : « Estimation » une fois contre-vérifié, jamais « Officiel »).
+
+À lire : comme 2.15, plus `docs/methods/panier.md`, les données de 3.7, les cas de 3.8 et le code de 3.5.
+
+Travail :
+- Les tests d'abord : les lignes des taxes de vente de tous les cas, au cent.
+- Avec `hardslice-value-object --fields` (module `Taxation`) : les taux et leurs règles, le panier, les taxes d'une année et leur trace ; la traduction des fichiers de 3.7 dans le contrat de `Taxation`, construite au démarrage, et la place des nouveaux sujets dans `TaxationReferenceTests`, dite dans le « Résultat ».
+- Un poste payé « Taxes de vente », toujours présent, avec ses hypothèses (le panier estimé, sa méthode, ce qu'il écarte), sa confiance sur ses valeurs citées.
+
+Critères d'acceptation : les lignes des taxes de vente de tous les cas exactes au cent, par les tests et par HTTP ; ce qu'il reste à chaque cas est le revenu brut moins les postes payés plus les postes reçus ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : un poste de plus dans un module existant, sur des sujets nouveaux ; la croissance du service du domaine après 3.5.
+
+### 3.10 Recherche : l'auto
+
+- [ ] À faire.
+
+Contexte : le poste « Auto » de la spec : à Ottawa, l'immatriculation, le permis, l'assurance estimée et le carburant ; à Gatineau, l'immatriculation avec la contribution d'assurance de la SAAQ, le permis, l'assurance estimée et le carburant. Le foyer a 0, 1 ou 2 autos et leur kilométrage annuel (spec, section 3). La spec (question ouverte 2) laisse à cette recherche l'estimation de l'assurance, faute de tarif public des assureurs privés. La tâche établit les règles et capture leurs sources ; elle n'écrit ni donnée de calcul ni code.
+
+À lire : `docs/product/spec.md` (sections 3 et 9), `docs/architecture.md` (D3, D4 et son complément), `data/README.md`, `tools/capture/README.md`.
+
+Travail :
+- `docs/research/auto.md` (en français), question par question, chacune avec ses sources, ses textes exacts, ses captures et son niveau d'interprétation :
+  1. **L'immatriculation et le permis** de chaque côté : les droits, les contributions d'assurance de la SAAQ (selon le véhicule et le lieu de résidence), ce que l'Ontario fait payer chaque année, et ce que paie un nouvel arrivant d'une autre province la première année (pour une note, la v1 calculant une année établie).
+  2. **L'assurance** (question 2) : les régimes des deux côtés (le régime public de la SAAQ pour le préjudice corporel au Québec, l'assurance privée de l'Ontario), pour comparer des garanties comparables ; les sources candidates de primes moyennes (les autorités de réglementation de chaque province, les organismes statistiques des assureurs, le Bureau d'assurance du Canada, Statistique Canada), avec leur autorité, leur date et ce qu'elles mesurent ; une recommandation et le niveau qu'elle donnerait (C ou D, avec `validUntil`).
+  3. **Le carburant** : le prix au litre de chaque côté (une source B, avec `validUntil`), la consommation d'un véhicule type à supposer (une source A ou B), et ce que le prix comprend déjà des taxes.
+  4. **Ce que le poste ne compte pas** (l'achat, l'entretien, le stationnement, les péages s'il y en a) : ce qui change d'un côté à l'autre, et ce que la réponse doit le dire.
+- Capturer chaque source, l'ajouter au registre ; une source qui refuse l'outil : la liste au mainteneur, une seule fois.
+- La fin du document : les valeurs pour 3.11 (chemins, sources, captures, interprétations, `validUntil`), les oracles (un calculateur de la SAAQ ou de l'Ontario s'il en existe), les cas proposés pour 3.13, et la réponse proposée à la question ouverte 2, sans modifier la spec. La recherche s'arrête une fois avec `sidehub-cli task blocker` pour la décision du mainteneur sur l'assurance.
+
+Critères d'acceptation : chaque mécanisme a sa citation capturée, ou dit pourquoi il n'en a pas et reste « À confirmer » ; la recommandation sur l'assurance est prête pour la décision, et la décision est écrite ; le check réussit (le registre est valide).
+
+HardSlice à l'épreuve : rien (recherche et documents). Le dire dans le résumé.
+
+### 3.11 Données 2026 : l'auto
+
+- [ ] À faire.
+
+Contexte : les valeurs que 3.10 a listées, selon la décision du mainteneur sur l'assurance. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `docs/research/auto.md` et la décision du mainteneur, `data/README.md`, `tools/capture/README.md`, `docs/architecture.md` (D3, D4).
+
+Travail :
+- Écrire chaque valeur dans le fichier de son sujet (par exemple `data/2026/ontario/vehicle.json`, `data/2026/quebec/vehicle.json`, et le carburant de chaque ville), chaque prix courant avec sa `validUntil` ; une estimation D avec sa méthode dans `docs/methods/` et la forme de ses captures (plus haut).
+- Compléter le registre, comme en 1.6.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; chaque prix courant a sa date de fin de validité ; le « Résultat » donne leur table.
+
+HardSlice à l'épreuve : comme 1.6.
+
+### 3.12 Données 2026 : le transport en commun et le télétravail
+
+- [ ] À faire.
+
+Contexte : le poste « Transport en commun » de la spec : OC Transpo et le passage vers Gatineau, la STO et le passage vers Ottawa. Les jours de télétravail de chaque adulte ne changent ni l'impôt ni les cotisations (complément de D5) : ils comptent pour les trajets. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
+
+À lire : `data/README.md`, `tools/capture/README.md`, `docs/product/spec.md` (section 3), `docs/architecture.md` (D3, D5 et son complément), `docs/research/navetteur.md` (le lieu de travail).
+
+Travail :
+- Relever pour 2026, avec leurs périodes d'effet : les titres d'OC Transpo et de la STO (laissez-passer mensuel ou annuel, passage simple, tarifs selon l'âge, ce qu'un enfant paie), et ce qui vaut entre les deux réseaux (un titre d'un réseau accepté par l'autre, un supplément, une entente de tarif).
+- Établir, sourcé, comment le transport en commun se calcule pour un adulte selon son lieu de travail et ses jours au bureau (un laissez-passer, ou des passages simples quand ils coûtent moins), et ce que les jours de télétravail changent au kilométrage d'une auto (le foyer donne son kilométrage, spec, section 3) : une règle de la comparaison, écrite dans le « Résultat » comme une hypothèse à faire valider, jamais une valeur inventée.
+- Écrire les fichiers (par exemple `data/2026/ottawa/transit.json` et `data/2026/gatineau/transit.json`) et compléter le registre.
+
+Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; le « Résultat » donne leur table et la règle proposée du télétravail.
+
+HardSlice à l'épreuve : comme 1.6.
+
+### 3.13 Cas de référence et oracles 2026 : l'auto et le transport en commun
+
+- [ ] À faire.
+
+Contexte : la vérité contre laquelle le calcul du transport sera testé (D5).
+
+À lire : `data/reference-cases/README.md`, les feuilles de la phase 2 et de 3.4, les données de 3.11 et 3.12, `tools/capture/flows/`.
+
+Travail :
+- Le format d'abord : dans le foyer, les autos (0, 1 ou 2, chacune avec son kilométrage annuel), le transport en commun de chaque adulte et ses jours de télétravail, avec leurs refus dans `ReferenceCasesTests` ; les identifiants des lignes (par exemple `car.*` et `transit.*`) dans la table du README, sans préfixe dans un couple pour les autos du foyer, avec le préfixe `adult-<n>.` pour le transport d'un adulte si le README le choisit.
+- Des cas, validés par le mainteneur (propositions) : une personne seule de 55 000 $ sans auto, en transport en commun, qui travaille de l'autre côté trois jours par semaine ; un couple de 85 000 $ et 55 000 $ avec deux enfants et deux autos de 15 000 km et de 8 000 km ; chacun des deux côtés, avec le logement d'un cas de 3.4. Chaque cas reprend ses autres lignes d'un cas existant du même foyer, et le dit.
+- Les feuilles et les fichiers de cas, puis les oracles : un calculateur de la SAAQ ou de l'Ontario, ou des transporteurs, s'il en existe, en étendant les parcours ; une ligne sans oracle se vérifie par sa feuille et sa citation. Chaque écart de plus d'un dollar s'explique.
+
+Critères d'acceptation : les cas et leurs feuilles, chacun avec au moins un relevé d'oracle, chaque ligne couverte par une comparaison d'oracle ou par l'explication de son absence, aucun écart inexpliqué ; `git diff` sur les cas existants vide ; `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (outillage et documents).
+
+### 3.14 Transportation : l'auto et le transport en commun
+
+- [ ] À faire.
+
+Contexte : les postes « Auto » et « Transport en commun » des cas de 3.13.
+
+À lire : comme 3.6, plus les données de 3.11 et 3.12, les cas et feuilles de 3.13 et le code de 3.6.
+
+Travail :
+- `add-module` : module `Transportation` (route `/transportation`), enregistré dans `Program.cs` où l'on veut, ajouté à la carte d'`AGENTS.md`.
+- Les tests d'abord : les lignes du transport des cas de 3.13, au cent, et leurs oracles à un dollar.
+- Avec `hardslice-value-object --fields` (module `Transportation`) : l'immatriculation, le permis, l'assurance, le carburant, les titres de transport, le coût d'une année de chaque auto et de chaque adulte, avec leur trace ; la traduction des fichiers de 3.11 et 3.12 dans le contrat du module, construite au démarrage.
+- `Household` gagne ses autos et, pour chaque adulte, son transport en commun et ses jours de télétravail ; `GET /comparisons` aussi, validés (plus de deux autos, un kilométrage hors des bornes, des jours de télétravail sans lieu de travail ou hors de 0 à 5 : un 400 qui nomme le champ), sous une forme que le site garde dans son URL, justifiée dans le « Résultat » (une auto répétée comme `child`, les jours d'un adulte liés à cet adulte comme `secondWorkplace`). Sans ces champs, la réponse reste celle de 3.9.
+- Deux postes payés, « Auto » et « Transport en commun », présents seulement quand le foyer en a, avec leurs hypothèses (l'assurance estimée, le véhicule type, la règle du télétravail).
+
+Critères d'acceptation : les lignes du transport des cas de 3.13 exactes au cent, par les tests et par HTTP ; tous les cas précédents toujours verts ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : un quatrième module né d'`add-module` ; une liste dans la chaîne de requête et des paramètres liés à un adulte (entrées de 2.8 et 2.14) ; des listes dans des value objects nés de `--fields` (entrées de 2.5 à 2.15).
+
+### 3.15 Recherche : au-delà de l'argent
+
+- [ ] À faire.
+
+Contexte : la page « Au-delà de l'argent » de la spec (section 5) : ce qui change sans être un montant, chaque point sourcé. Par exemple la langue de l'école, le délai de carence de l'assurance maladie du Québec pour un nouvel arrivant, l'encadrement des loyers, le régime d'assurance auto, la rareté des places en garderie subventionnée, les ponts et le trajet. Ces points ne servent pas au calcul, et le format de `data/` n'accepte que des nombres. Les recherches de 3.1 et 3.10 en ont relevé une part.
+
+À lire : `docs/product/spec.md` (sections 4, 5 et 6), `docs/architecture.md` (D3, D4), `docs/research/loyers.md`, `docs/research/auto.md`, `tools/capture/README.md`.
+
+Travail :
+- `docs/research/au-dela-de-l-argent.md` (en français) : pour chaque point, la règle de chaque côté, sa source (au registre), son texte exact et sa capture, ce qu'elle change pour un nouvel arrivant, et sa date. Un point sans source n'entre pas : il se dit, avec ce qui a été cherché.
+- La forme que le site (phase 4) lira : un fichier de points cités, hors des fichiers que lit le catalogue ou dans un sujet qu'il accepte, dont un test vérifie que chaque citation est dans sa capture ; ou le document lui-même. La tâche choisit, l'écrit dans `data/README.md` si c'est un fichier, et le dit dans le « Résultat ». Aucune slice : la phase 4 décide comment le site le lit.
+
+Critères d'acceptation : chaque point a sa citation capturée, ou il est écarté avec sa raison ; la forme est choisie et testée si c'est un fichier ; le check réussit.
+
+HardSlice à l'épreuve : rien (recherche et documents), sauf si la forme choisie touche le catalogue. Le dire dans le résumé.
+
+### 3.16 Bilan de la phase 3 et détail de la phase 4
+
+- [ ] À faire.
+
+Contexte : comme 2.16, pour la phase 3.
+
+À lire : ce fichier en entier (les « Résultat »), `docs/research/phase-1.md`, `docs/research/phase-2.md`, les recherches de la phase 3, `docs/hardslice-friction.md`, `docs/architecture.md`, `docs/product/spec.md`.
+
+Travail :
+- `docs/research/phase-3.md` (en français), sur le modèle de `phase-2.md` : ce que la chaîne a donné, ce qui attend la contre-vérification du mainteneur (les prix courants et leurs dates de validité d'abord), et un bilan HardSlice qui reprend chaque entrée du journal des frictions de la phase 3, la classe, et dit lesquelles des phases 1 et 2 HardSlice a corrigées entre-temps.
+- Détailler la phase 4 dans ce fichier, au même niveau, dans l'ordre des dépendances, en commençant par les foyers types (`GetHouseholdArchetypes`, voir « Phases suivantes »). Ne créer aucune tâche SideHub.
+
+Critères d'acceptation : le bilan cite chaque entrée du journal des frictions de la phase 3 ; la phase 4 est détaillée ; le check réussit.
+
+HardSlice à l'épreuve : le bilan lui-même.
+
+### Les travaux qui attendent une publication ou une décision
+
+Hors de l'ordre de la file : chacun devient une tâche quand son document paraît, ou quand le mainteneur a décidé, et passe avant la tâche suivante de la file. Chacun suit les règles de la phase (les cas qui gagnent des lignes, jamais une valeur indexée par un agent).
+
+- **A. L'Allocation famille de 2027** (paramètres de 2027 de Finances Québec, attendus fin novembre ou en décembre 2026). Relever `$.familyAllowance.periods[1]` de `data/2026/quebec/benefits.json` (`effectiveFrom` 2027-01, `effectiveUntil` 2027-12), au format de `periods[0]` (2.11) ; ajouter ses identifiants à la table du README, puis ses lignes aux quatre familles de Gatineau, qui repassent à `captured`, et les comparer au relevé de Finances Québec de chacune (sa colonne 2026 couvre l'année civile, pas juillet à juin : un nouveau relevé, ou un écart expliqué) ; la calculer dans `Benefits`, répartie au mois sur juillet 2026 à juin 2027, avec le contrôle que les périodes couvrent la période (2.15) ; retirer l'hypothèse `benefits.family-allowance`. Critères : les lignes exactes au cent par les tests et par HTTP, le check. HardSlice à l'épreuve : la première période d'effet traduite et répartie au mois (D6).
+- **B. L'ACT propre au Québec de 2026** (annexe 6 du Québec de 2026, janvier 2027). La relever sous un groupe à part de `federal/benefits.json` (par exemple `$.canadaWorkersBenefit.quebec`, 2.10) ; ajouter ses lignes aux cas de Gatineau, qui repassent à `captured`, et les comparer à l'ACT de Finances Québec que leurs feuilles écartaient (832 $ à 30 000 $) ; la calculer dans `Benefits` ; retirer l'hypothèse `benefits.gatineau-no-workers-benefit`.
+- **C. Les formulaires de 2026** (ARC et Revenu Québec, début 2027 ; Revenu Québec par téléchargement du mainteneur). Les recapturer sous de nouveaux identifiants, pointer vers eux `forms` des cas et les citations qu'ils couvrent, et faire passer à leur texte les interprétations 3 qu'ils écrivent, sans changer aucune valeur : un formulaire qui contredit une valeur ou une ligne d'un cas arrête la tâche (`sidehub-cli task blocker`) avec l'écart.
+- **D. Le supplément de l'ACEBE de 2027**, s'il est adopté : recapturer la loi, pointer vers elle ses cinq citations, puis le servir (décision de 2.10), avec ses lignes dans les cas qu'il touche et le retrait de l'hypothèse `benefits.groceries-2027-supplement`.
+- **E. Le « Versement spécial pour l'épicerie et l'énergie » du Québec**, selon la décision du mainteneur (« Avant de créer les tâches ») : le relever, le calculer et l'ajouter aux cas qu'il touche, ou écrire pourquoi il est écarté dans les feuilles qui le nomment.
+
 ## Phases suivantes
 
 2. **Couples, familles et navetteur.** Détaillée plus haut (« Phase 2 : couples, familles et navetteur »).
-3. **Coût de la vie.** Les quartiers des deux villes et leurs loyers par nombre de chambres (spec, question 1), l'électricité et le chauffage, les taxes de vente sur un panier estimé (avec sa méthode), l'auto (spec, question 2), le transport en commun et les jours de télétravail de chaque adulte (complément de D5) ; « au-delà de l'argent » sourcé.
+3. **Coût de la vie.** Détaillée plus haut (« Phase 3 : coût de la vie »).
 4. **Site en français.** Les foyers types d'abord, retirés de la phase 2 (décision du mainteneur du 2026-11-24 : un foyer type complet a un logement, des autos et le transport de la phase 3) : dans le domaine de `Comparison`, chacun relié aux cas de référence qui le vérifient, et la slice `GetHouseholdArchetypes` écrite à la main sur la forme de `hardslice-query --result many` (exception D6), qui donne la chaîne de requête de `GET /comparisons` de chacun. Puis le front Astro dans `web/` (simulateur, résultat, détail de chaque poste, pages des foyers types et des quartiers, « au-delà de l'argent », Méthode et sources), avec la structure de l'anglais ; la liste d'attente (module `Waitlist`, premier agrégat et première migration, prérequis P4) et la politique de confidentialité ; accessibilité et performance sur mobile.
 5. **Mise à jour 2027 et lancement.** Les données et les cas de référence 2027, première mise à jour annuelle, en suivant une procédure écrite pour les suivantes ; la contre-vérification complète par le mainteneur ; le déploiement sur Railway et les domaines (prérequis P5 et P6), d'abord sans indexation ; puis le lancement public (prérequis P7).
 6. **Après la v1.** L'anglais, puis, selon les retours : le rapport détaillé, les scénarios enregistrés, les propriétaires.
