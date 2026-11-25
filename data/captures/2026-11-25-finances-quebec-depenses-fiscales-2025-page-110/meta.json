@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-finances-quebec-depenses-fiscales-2025-page-110",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.budget.finances.gouv.qc.ca/Budget/outils/depenses-fiscales/documents/AUTFR_Depenses_fiscales_2025.pdf",
+  "finalUrl": "https://www.budget.finances.gouv.qc.ca/Budget/outils/depenses-fiscales/documents/AUTFR_Depenses_fiscales_2025.pdf",
+  "capturedAt": "2026-11-25T14:57:34.244Z",
+  "httpStatus": 200,
+  "title": "Dépenses fiscales - Édition 2025",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 110,
+  "pdfPageCount": 505,
+  "fileSha256": "c8fcc72a211bceffe921b6f2aa76babe48aafba899792daea5ad00895da9880f",
+  "textSha256": "e3dc27e100d93e1fca53341498c0b8fdfe5fac79fd4f2abeca7c74b574ffb8a7",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.6.1",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

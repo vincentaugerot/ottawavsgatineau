@@ -701,6 +701,15 @@
       "authority": "A",
       "authorityJustification": "Annexe de la déclaration de 2025 de l’Agence du revenu du Canada pour les résidents du Québec : elle donne les montants, les seuils et les taux propres au Québec de l’Allocation canadienne pour les travailleurs de 2025, fixés par l’accord de reconfiguration.",
       "language": "fr"
+    },
+    {
+      "id": "retraite-quebec-mesure-allocation-famille",
+      "publisher": "Retraite Québec",
+      "title": "La mesure de l'Allocation famille",
+      "url": "https://www.retraitequebec.gouv.qc.ca/fr/programmes/mesure-allocation-famille",
+      "authority": "A",
+      "authorityJustification": "Page de Retraite Québec, qui administre et verse l’Allocation famille et ses suppléments : elle donne le supplément pour l’achat de fournitures scolaires de l’année scolaire 2026-2027 et dit quand les montants sont rajustés (en janvier) et recalculés selon le revenu familial (en juillet).",
+      "language": "fr"
     }
   ]
 }
