@@ -1,0 +1,46 @@
+Annexe ON(S2)
+2025
+Protégé B une fois rempli
+Montants provinciaux transférés
+de votre époux ou conjoint de fait
+Remplissez cette annexe pour demander un transfert de la partie inutilisée des montants provinciaux de votre époux ou
+conjoint de fait ci-dessous.
+Joignez une copie de cette annexe à votre déclaration papier.
+Vous pouvez demander ces montants si vous avez le droit de demander les montants fédéraux équivalents dans votre
+annexe 2 fédérale.
+Si votre époux ou conjoint de fait produit une déclaration, utilisez les montants qu'il a inscrits dans son formulaire ON428.
+Si votre époux ou conjoint de fait ne produit pas de déclaration, utilisez les montants qu'il inscrirait dans son formulaire ON428
+comme s'il produisait une déclaration et joignez ses feuillets de renseignements.
+Si votre époux ou conjoint de fait n'était pas résident de l'Ontario à la fin de l'année, des règles spéciales peuvent s'appliquer.
+Pour en savoir plus, appelez l'Agence du revenu du Canada au 1-800-959-7383.
+59020 1
+Montant en raison de l'âge (si votre époux ou conjoint de fait est né en 1960 ou avant) :
+Inscrivez le montant de la ligne 58080 de son formulaire ON428.
+59050 2
+Montant pour revenu de pension :
+Inscrivez le montant de la ligne 58360 de son formulaire ON428. (maximum 1 762 $) +
+59070 3
+Montant pour personnes handicapées :
+Inscrivez le montant de la ligne 58440 de son formulaire ON428. +
+4Additionnez les lignes 1 à 3. =
+5
+Revenu imposable de votre époux ou conjoint de fait :
+Inscrivez le montant de la ligne 26000 de sa déclaration à la ligne 5 s'il est de 52 886 $ ou moins.
+S'il est plus de 52 886 $, inscrivez le résultat du calcul suivant :
+Montant de la ligne 8
+de son formulaire ON428 ÷ 5,05 % =
+6Montant de la ligne 58040 de son formulaire ON428
+7Montant de la ligne 24 de son formulaire ON428 +
+8Montant de la ligne 58560 de son formulaire ON428 +
+9Additionnez les lignes 6 à 8. =
+Ż –
+59120 10
+Revenu imposable rajusté de votre époux ou conjoint de fait :
+Ligne 5 moins ligne 9 (si négatif, inscrivez « 0 ») =Ż –
+11
+Montants provinciaux transférés
+de votre époux ou conjoint de fait
+Ligne 4 moins ligne 10 (si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 58640 de votre formulaire ON428. =
+Consultez l'avis de confidentialité dans votre déclaration.
+5006-S2 F (25) (This form is available in English.) Page 1 de 1

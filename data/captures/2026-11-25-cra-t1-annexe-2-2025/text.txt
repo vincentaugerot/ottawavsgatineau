@@ -1,0 +1,60 @@
+T1-2025 Annexe 2
+Protégé B une fois rempli
+Montants fédéraux transférés
+de votre époux ou conjoint de fait
+Remplissez cette annexe pour demander un transfert de la partie inutilisée des montants fédéraux, indiqués ci-dessous,
+auxquels votre époux ou conjoint de fait a droit.
+Vous pourriez avoir le droit de demander une partie ou la totalité de certains montants auxquels votre époux ou conjoint de fait
+a droit, s'il n'a pas besoin de les utiliser pour réduire son impôt fédéral à zéro.
+Remplissez l'annexe (S2) provinciale ou territoriale pour calculer vos montants provinciaux ou territoriaux.
+Si, en raison de la rupture de votre union, vous avez vécu séparément pendant une période de 90 jours ou plus qui inclut
+le 31 décembre 2025, votre époux ou conjoint de fait ne peut pas vous transférer les montants inutilisés.
+Si votre époux ou conjoint de fait produit une déclaration, utilisez les montants qu'il a inscrits dans sa déclaration.
+Si votre époux ou conjoint de fait ne produit pas de déclaration, utilisez les montants qu'il inscrirait dans sa déclaration, ses
+annexes et ses feuilles de travail comme s'il produisait une déclaration, et joignez ses feuillets de renseignements.
+Joignez une copie de cette annexe à votre déclaration papier.
+35200 1
+Montant en raison de l'âge (si votre époux ou conjoint de fait est né en 1960 ou avant) :
+Inscrivez le montant de la ligne 30100 de sa déclaration.
+35300 2
+Montant canadien pour aidant naturel pour enfants âgés de moins de 18 ans ayant une
+infirmité : Inscrivez le montant de la ligne 30500 de sa déclaration. +
+35500 3
+Montant pour revenu de pension :
+Inscrivez le montant de la ligne 31400 de sa déclaration. (maximum 2 000 $) +
+35700 4
+Montant pour personnes handicapées :
+Inscrivez le montant de la ligne 31600 de sa déclaration. (1) +
+36000 5
+Frais de scolarité :
+Inscrivez le montant fédéral qui vous est désigné selon ses formulaires T2202, TL11A ou TL11C. (2) +
+6Additionnez les lignes 1 à 5. =
+7
+Revenu imposable de votre époux ou conjoint de fait :
+Inscrivez le montant de la ligne 26000 de sa déclaration à la ligne 7 s'il est de 57 375 $ ou moins.
+S'il est plus de 57 375 $, inscrivez le résultat du calcul suivant :
+montant de la ligne 76 de sa déclaration ÷ 14,5 % =
+8Montant de la ligne 30000 de sa déclaration
+9Montant de la ligne 96 de sa déclaration +
+10Montant de la ligne 32300 de sa déclaration +
+11Additionnez les lignes 8 à 10. = Ź –
+36100 12
+Revenu imposable rajusté de votre époux ou conjoint de fait :
+Ligne 7 moins ligne 11 (si négatif, inscrivez « 0 ») = Ź –
+13
+Montants fédéraux transférés
+de votre époux ou conjoint de fait
+Ligne 6 moins ligne 12 (si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 32600 de votre déclaration. =
+(1) Si le montant pour personnes handicapées se rapporte à une nouvelle demande, joignez à votre déclaration papier le
+formulaire T2201, Certificat pour le crédit d'impôt pour personnes handicapées, correctement rempli et attesté.
+L'Agence du revenu du Canada (ARC) examinera votre demande pour déterminer si votre époux ou conjoint de fait est
+admissible au crédit d'impôt pour personnes handicapées avant d'établir la cotisation de votre déclaration. S'il était
+admissible en 2024 et qu'il remplit toujours les conditions exigées en 2025, vous n'avez pas besoin d'envoyer à l'ARC
+un nouveau formulaire T2201 pour demander ce montant. Toutefois, vous devez envoyer à l'ARC un nouveau
+formulaire T2201 si la période d'approbation précédente s'est terminée avant 2025 ou si l'ARC vous le demande.
+(2) Le montant maximal de frais de scolarité que votre époux ou conjoint de fait peut vous transférer est de 5 000 $ moins
+les montants de l'année courante qu'il utilise, même si une partie des frais de l'année est inutilisée.
+Votre époux ou conjoint de fait ne peut pas vous transférer ses frais de scolarité qui proviennent des années passées.
+Consultez l'avis de confidentialité dans votre déclaration.
+5000-S2 F (25) (This form is available in English.) Page 1 de 1

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-t1-annexe-5-2025",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25f.pdf",
+  "capturedAt": "2026-11-25T11:36:28.804Z",
+  "httpStatus": 200,
+  "title": "Montants pour époux ou conjoint de fait et les personnes à charge",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 6,
+  "fileSha256": "e5bb9cdfa038a464a5f19113d2a3ae2a16642baaae2aa68c8abce33d5f11765a",
+  "textSha256": "50f178414cbdb97dd4313306a4db3d139b31993b05ca9c48fd71d850d3bab707",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

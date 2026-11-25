@@ -1,0 +1,52 @@
+Protégé B une fois rempli
+TD1ON-WSFeuille de calcul pour la déclaration des crédits d'impôt
+personnels de l'Ontario pour 2026
+Remplissez cette feuille de calcul si vous voulez demander un montant partiel pour l'un des crédits suivants sur le formulaire TD1ON,
+Déclaration des crédits d'impôt personnels de l'Ontario pour 2026.
+Ne remettez pas votre feuille de calcul remplie à votre employeur ou payeur. Gardez-la dans vos dossiers.
+Ligne 2 du formulaire TD1ON – Montant en raison de l'âge
+Si vous prévoyez que votre revenu net estimé se situera entre 47 210 $ et 89 490 $ et que vous serez âgé de 65 ans ou plus le
+31 décembre 2026, faites le calcul suivant pour déterminer le montant partiel auquel vous avez droit :
+1Montant maximum
+2Votre revenu net estimé pour l'année
+3Montant de base –
+4Ligne 2 moins ligne 3 (si négatif, inscrivez « 0 ») =
+5Taux applicable ×
+6Ligne 4 multipliée par ligne 5 =
+Ż –
+7
+Ligne 1 moins ligne 6
+Inscrivez ce montant à la ligne 2 du formulaire TD1ON. =
+Ligne 5 du formulaire TD1ON – Montant pour époux ou conjoint de fait
+Si vous prévoyez que, pour l'année, le revenu net estimé de votre époux ou conjoint de fait (gagné avant et pendant le mariage ou l'union
+de fait) se situera entre 1 103 $ et 12 132 $, faites le calcul suivant pour déterminer le montant partiel auquel vous avez droit :
+1Montant de base
+2Revenu net estimé pour l'année de votre époux ou conjoint de fait –
+3
+Ligne 1 moins ligne 2 (maximum 11 029 $, si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 5 du formulaire TD1ON. =
+Ligne 6 du formulaire TD1ON – Montant pour une personne à charge admissible
+Si vous prévoyez que, pour l'année, le revenu net estimé de la personne à votre charge se situera entre 1 103 $ et 12 132 $, faites le calcul
+suivant pour déterminer le montant partiel auquel vous avez droit :
+1Montant de base
+2Revenu net estimé pour l'année de la personne à votre charge –
+3
+Ligne 1 moins ligne 2 (maximum 11 029 $, si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 6 du formulaire TD1ON. =
+Ligne 7 du formulaire TD1ON – Montant pour aidants naturels de l'Ontario
+Si vous prévoyez que, pour l'année, le revenu net estimé de la personne à votre charge se situera entre 20 944 $ et 27 066 $, faites le
+calcul suivant pour déterminer le montant auquel vous avez droit :
+1Montant de base
+2Revenu net estimé pour l'année de la personne à votre charge –
+3Ligne 1 moins ligne 2 (maximum 6 122 $, si négatif, inscrivez « 0 ») =
+4Inscrivez le montant que vous avez demandé pour une personne à charge à la ligne 6 du formulaire TD1ON. –
+5
+Ligne 3 moins ligne 4 (si négatif, inscrivez « 0 »)
+Inscrivez ce montant à la ligne 7 du formulaire TD1ON. =
+TD1ON-WS F (26) (This form is available in English.)
+6 342,00
+47 210,00
+15 %
+12 132,00
+12 132,00
+27 066,00

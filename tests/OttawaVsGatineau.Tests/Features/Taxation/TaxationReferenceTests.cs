@@ -6,12 +6,19 @@ namespace OttawaVsGatineau.Tests.Features.Taxation;
 
 // The cited values that the taxes and contributions of each side read, for an employer on its side or on the other (task 2.4), and
 // those that the cash flow of the commuter and of the reverse case read (task 2.5), on the real data of data/2026/ as the web project
-// embeds them, and the years whose files exist.
+// embeds them, and the years whose files exist. A value that a later task will read waits in NotYetRead, with that task.
 public sealed class TaxationReferenceTests
 {
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
 
     private static readonly TaxationReference Reference = TaxationReference.From(Catalog);
+
+    // The amounts for a spouse or common-law partner (task 2.6), that the couples will read (task 2.8).
+    private static readonly (Jurisdiction Jurisdiction, string Subject, string PathPrefix, string Task)[] NotYetRead =
+    [
+        (Jurisdiction.Federal, IncomeTaxReference.Subject, "$.spouseAmount.", "2.8"),
+        (Jurisdiction.Ontario, IncomeTaxReference.Subject, "$.spouseAmount.", "2.8"),
+    ];
 
     private static readonly (Jurisdiction, string)[] Files =
     [
@@ -175,6 +182,26 @@ public sealed class TaxationReferenceTests
     }
 
     [Fact]
+    public void A_value_not_yet_read_is_in_its_file_and_read_by_no_situation_nor_cash_flow()
+    {
+        var read = Reference.OntarioResidentValues(2026)
+            .Concat(Reference.QuebecResidentValues(2026))
+            .Concat(Reference.QuebecCommuterValues(2026))
+            .Concat(Reference.OntarioCommuterValues(2026))
+            .Concat(Reference.QuebecCommuterCashFlowValues(2026))
+            .Concat(Reference.OntarioCommuterCashFlowValues(2026))
+            .ToHashSet();
+
+        foreach (var (jurisdiction, subject, prefix, task) in NotYetRead)
+        {
+            var values = Catalog.Document(2026, jurisdiction, subject).Values.Where(value => value.Path.StartsWith(prefix, StringComparison.Ordinal)).ToArray();
+            values.ShouldNotBeEmpty($"{jurisdiction} {subject}: {prefix}");
+            foreach (var value in values)
+                read.ShouldNotContain(value.Value, $"{jurisdiction} {subject}: {value.Path} is read: remove it from NotYetRead (task {task})");
+        }
+    }
+
+    [Fact]
     public void The_cash_flow_covers_the_years_whose_withholding_files_exist()
     {
         Reference.CommuterCashFlowYears.ShouldBe([2026]);
@@ -238,11 +265,15 @@ public sealed class TaxationReferenceTests
 
         IncomeTaxReference.Federal(document, read);
 
-        read.ShouldBe(document.Values, ignoreOrder: true);
+        read.ShouldBe(ValuesOf(Jurisdiction.Federal, IncomeTaxReference.Subject), ignoreOrder: true);
     }
 
     private static CitedValue[] Distinct(CitedValue[] values) => [.. values.Distinct()];
 
+    // The values of a file that a situation or a cash flow may read, without those not yet read.
     private static IReadOnlyList<ReferenceValue> ValuesOf(Jurisdiction jurisdiction, string subject) =>
-        Catalog.Document(2026, jurisdiction, subject).Values;
+        [
+            .. Catalog.Document(2026, jurisdiction, subject).Values.Where(value => !NotYetRead.Any(unread =>
+                unread.Jurisdiction == jurisdiction && unread.Subject == subject && value.Path.StartsWith(unread.PathPrefix, StringComparison.Ordinal))),
+        ];
 }

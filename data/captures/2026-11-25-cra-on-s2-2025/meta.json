@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-25-cra-on-s2-2025",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-25f.pdf",
+  "finalUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-25f.pdf",
+  "capturedAt": "2026-11-25T11:36:41.649Z",
+  "httpStatus": 200,
+  "title": "Montants provinciaux transférés de votre époux ou conjoint de fait",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 1,
+  "fileSha256": "886bb2dc9f27ecf575d2cee5246bfcbd897972ac1ab477aeba8e4b4505d75c45",
+  "textSha256": "f4baf4f8f3da17a8a0c52624685105df5a2af815794bee5d8da7d71085de08d6",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.5.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

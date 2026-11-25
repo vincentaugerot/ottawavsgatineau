@@ -494,6 +494,60 @@
       "authority": "A",
       "authorityJustification": "Formulaire de Revenu Québec, qui administre l’impôt du Québec et ses acomptes provisionnels ; l’édition de février 2026, téléchargé par le mainteneur dans son navigateur parce que Revenu Québec refuse l’outil de capture, donne le calcul du montant de chaque acompte de 2026.",
       "language": "fr"
+    },
+    {
+      "id": "cra-td1on-ws-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Feuille de calcul pour la déclaration des crédits d'impôt personnels de l'Ontario pour 2026 (TD1ON-WS)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on-ws/td1on-ws-26f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario sur le revenu des particuliers pour le compte de la province ; la feuille de calcul de 2026 fixe le montant de base et le plafond du montant pour époux ou conjoint de fait de l’année, que l’ON428 de 2026, pas encore publié, reprendra.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-td1on-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Déclaration des crédits d'impôt personnels de l'Ontario pour 2026 (TD1ON)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario pour le compte de la province ; celui de 2026 dit quels montants un époux ou conjoint de fait peut transférer en Ontario cette année (ligne 8), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-td1-2026",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Déclaration des crédits d'impôt personnels pour 2026 (TD1)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1/td1-26f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu ; celui de 2026 donne la règle de l’année du montant pour époux ou conjoint de fait (ligne 7 : le montant personnel de base moins le revenu net du conjoint), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-5-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe 5, Montants pour époux ou conjoint de fait et les personnes à charge, T1-2025 (5000-S5)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu des particuliers ; la version de 2025, la plus récente publiée, donne le calcul de la ligne 30300 que suivent les feuilles de calcul des cas de référence de 2026, sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-t1-annexe-2-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe 2, Montants fédéraux transférés de votre époux ou conjoint de fait, T1-2025 (5000-S2)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt fédéral sur le revenu des particuliers ; la version de 2025, la plus récente publiée, dit quels montants un époux ou conjoint de fait peut transférer (ligne 32600), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-on-s2-2025",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Annexe ON(S2), Montants provinciaux transférés de votre époux ou conjoint de fait, 2025 (5006-S2)",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-25f.pdf",
+      "authority": "A",
+      "authorityJustification": "Formulaire de l’Agence du revenu du Canada, qui administre l’impôt de l’Ontario pour le compte de la province ; la version de 2025, la plus récente publiée, dit quels montants de l’Ontario un époux ou conjoint de fait peut transférer (ligne 58640), sans qu’aucune valeur n’en soit citée.",
+      "language": "fr"
     }
   ]
 }

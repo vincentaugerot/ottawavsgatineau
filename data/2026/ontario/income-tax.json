@@ -223,6 +223,46 @@
       }
     }
   },
+  "spouseAmount": {
+    "baseAmount": {
+      "value": 12132,
+      "citation": {
+        "source": "cra-td1on-ws-2026",
+        "quote": "Ligne 5 du formulaire TD1ON – Montant pour époux ou conjoint de fait Si vous prévoyez que, pour l'année, le revenu net estimé de votre époux ou conjoint de fait (gagné avant et pendant le mariage ou l'union de fait) se situera entre 1 103 $ et 12 132 $",
+        "location": "TD1ON-WS 2026, page 1, section « Ligne 5 du formulaire TD1ON – Montant pour époux ou conjoint de fait », ligne 1 « Montant de base »",
+        "capture": "2026-11-25-cra-td1on-ws-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 2,
+          "justification": "Le montant partiel est la ligne 1 (montant de base) moins le revenu net du conjoint, plafonné à 11 029 $ et nul quand ce revenu atteint 12 132 $ : le montant de base est 12 132 $ (12 132 − 1 103 = 11 029), la valeur que le formulaire préremplit à la ligne 1 (« 12 132,00 »), comme la ligne 11 de l’ON428 de 2025 (11 905 $)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    },
+    "maximum": {
+      "value": 11029,
+      "citation": {
+        "source": "cra-td1on-ws-2026",
+        "quote": "Ligne 1 moins ligne 2 (maximum 11 029 $, si négatif, inscrivez « 0 ») Inscrivez ce montant à la ligne 5 du formulaire TD1ON.",
+        "location": "TD1ON-WS 2026, page 1, section « Ligne 5 du formulaire TD1ON – Montant pour époux ou conjoint de fait », ligne 3",
+        "capture": "2026-11-25-cra-td1on-ws-2026",
+        "recordedOn": "2026-11-25",
+        "interpretation": {
+          "level": 1,
+          "justification": "Plafond lu tel quel dans le calcul du montant pour conjoint de 2026, le même que la ligne 13 de l’ON428 de 2025 (« maximum 10 823 $ ») indexé ; le formulaire de paie de l’année est la source qui fixe déjà la valeur tant que l’ON428 de 2026 n’est pas publié."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-25"
+        }
+      }
+    }
+  },
   "surtax": [
     {
       "threshold": {
