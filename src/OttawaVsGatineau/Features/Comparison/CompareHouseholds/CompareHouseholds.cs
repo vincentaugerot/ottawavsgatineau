@@ -1,4 +1,6 @@
+using System.Globalization;
 using FluentValidation;
+using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
@@ -19,24 +21,31 @@ namespace OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 // SecondIncome, from the query string, optional (task 2.8): the gross annual employment income of adult 2, its spouse, in dollars and
 // cents; without it, adult 1 lives alone. 0 is a spouse without employment income.
 // SecondWorkplace, from the query string, optional: the city of the employer of adult 2, which needs SecondIncome.
+// Child, from the query string, optional and repeated (task 2.14): one child of the household each, in the order given, its age at
+// December 31 (0 to 17) then, for a child of 0 to 5 years in care, its days of care per week (1 to 5), then, for a place that is not
+// subsidized, the daily rate the household pays for it, in dollars and cents: child=8 for a child not in care, child=1,5 for a
+// subsidized place five days a week, child=3,5,54 for a place at 54 $ a day. A field of a child at fault is answered with 400 under
+// child[<index>], from 0.
 // Flat parameters, one per field of each adult, keep the household in a URL that the site shares as it is (docs/product/spec.md,
-// section 5): ?year=2026&income=85000&workplace=ottawa&secondIncome=55000&secondWorkplace=gatineau. The URL of an adult alone stays
-// the same, and a 400 names the field at fault.
+// section 5): ?year=2026&income=85000&workplace=ottawa&secondIncome=55000&secondWorkplace=gatineau&child=1,5&child=3,5,54. The URL of
+// an adult alone stays the same, and a 400 names the field at fault.
 public sealed record CompareHouseholdsQuery(
     int? Year,
     decimal? Income,
     string? Workplace = null,
     decimal? SecondIncome = null,
-    string? SecondWorkplace = null) : IQuery<ComparisonDto>;
+    string? SecondWorkplace = null,
+    string[]? Child = null) : IQuery<ComparisonDto>;
 
 // Values only. The gross income of the household, that of its adults, and each adult with its income and its workplace (null without
-// one), each line on both sides with its gap (Gatineau less Ottawa), what is left per year and per month on each side, the assumptions
-// the comparison makes about the household, the cash flow of each adult who works on the other side of one of its residences (none
+// one), each child with its age and its childcare (none without children), each line on both sides with its gap (Gatineau less
+// Ottawa), what is left per year and per month on each side, the assumptions the comparison makes about the household, the cash flow of each adult who works on the other side of one of its residences (none
 // without a workplace), the edition of the reference data, and the day the confidence levels were computed on.
 public sealed record ComparisonDto(
     int Year,
     decimal GrossIncome,
     IReadOnlyList<AdultDto> Adults,
+    IReadOnlyList<ChildDto> Children,
     IReadOnlyList<LineItemDto> Lines,
     SidesDto Remaining,
     SidesDto MonthlyRemaining,
@@ -48,6 +57,14 @@ public sealed record ComparisonDto(
 // An adult of the household: its number, 1 or 2, which prefixes its lines in the trace of a couple (adult-1., adult-2.), its gross
 // annual employment income, and the city of its employer (ottawa or gatineau, null without one).
 public sealed record AdultDto(int Number, decimal EmploymentIncome, string? Workplace);
+
+// A child of the household: its number, from 1 in the order given, its age at December 31, and its childcare (null when it is not in
+// care).
+public sealed record ChildDto(int Number, int Age, ChildcareDto? Childcare);
+
+// The childcare of a child for the whole year: its days of care per week, whether its place is subsidized, and the daily rate of a place
+// that is not (null for a subsidized place).
+public sealed record ChildcareDto(int DaysPerWeek, bool Subsidized, decimal? DailyRate);
 
 // An amount on each side and the gap between them, Gatineau less Ottawa.
 public sealed record SidesDto(decimal Ottawa, decimal Gatineau, decimal Gap);
@@ -97,7 +114,9 @@ public sealed record EditionDto(IReadOnlyList<int> Years, string Fingerprint);
 
 // Checks the filters before the handler runs: a year that the reference data cover, an income in dollars and cents between zero and
 // the maximum of an adult, and a workplace, when given, among the codes of ComparisonNames, then the same for the second adult, when
-// given, whose workplace needs its income. The rules of the household itself stay in the domain.
+// given, whose workplace needs its income, then each child, when given: its age between 0 and 17, its days of care between 1 and 5 for a
+// child of 0 to 5 years only, and the daily rate of a place that is not subsidized, in dollars and cents, above zero and at most the
+// maximum of a place. The rules of the household itself stay in the domain.
 internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHouseholdsQuery>
 {
     public CompareHouseholdsValidator(ComparisonReference comparisons)
@@ -130,6 +149,15 @@ internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHous
             .Must(workplace => ComparisonNames.WorkplaceOf(workplace) is not null)
             .WithMessage($"'secondWorkplace' must be the city of the employer of the second adult: {string.Join(" or ", ComparisonNames.Workplaces)}.")
             .When(query => query.SecondWorkplace is not null);
+        RuleFor(query => query.Child)
+            .Must(children => children!.Length <= Household.MaximumChildren)
+            .WithMessage($"'child' is given for at most {Household.MaximumChildren} children.")
+            .When(query => query.Child is not null);
+        RuleForEach(query => query.Child).Custom((token, context) =>
+        {
+            if (CompareHouseholdsHandler.ErrorOf(token) is { } error)
+                context.AddFailure(error);
+        });
     }
 }
 
@@ -145,7 +173,7 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             new(new Money(query.Income!.Value), ComparisonNames.WorkplaceOf(query.Workplace)),
             .. query.SecondIncome is { } secondIncome ? [new Adult(new Money(secondIncome), ComparisonNames.WorkplaceOf(query.SecondWorkplace))] : Array.Empty<Adult>(),
         ];
-        var household = new Household(query.Year!.Value, adults);
+        var household = new Household(query.Year!.Value, adults, (query.Child ?? []).Select(ChildOf));
         var today = ConfidenceDay.Of(clock);
         var result = comparisons.Budget(household.Year).Compare(household, today);
 
@@ -154,6 +182,10 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             result.GrossIncome.Amount,
             [.. household.Adults.Select((adult, index) => new AdultDto(
                 index + 1, adult.EmploymentIncome.Amount, adult.Workplace is { } workplace ? ComparisonNames.NameOf(workplace) : null))],
+            [.. household.Children.Select((child, index) => new ChildDto(
+                index + 1,
+                child.Age,
+                child.Childcare is { } childcare ? new ChildcareDto(childcare.DaysPerWeek, childcare.Subsidized, childcare.DailyRate?.Amount) : null))],
             [.. result.Lines.Select(ToDto)],
             new SidesDto(result.OttawaRemaining.Amount, result.GatineauRemaining.Amount, result.RemainingGap.Amount),
             new SidesDto(result.OttawaMonthlyRemaining.Amount, result.GatineauMonthlyRemaining.Amount, result.MonthlyRemainingGap.Amount),
@@ -187,6 +219,45 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
 
     private static AssumptionDto ToDto(Assumption assumption) => new(assumption.Id, assumption.Text);
 
+    // What is wrong with a child of the query string, for the validator, or null when the handler can build it: up to three fields
+    // separated by commas, the age, the days of care per week and the daily rate.
+    internal static string? ErrorOf(string? token)
+    {
+        var fields = (token ?? "").Split(',');
+        if (fields.Length > 3 || !int.TryParse(fields[0], NumberStyles.None, CultureInfo.InvariantCulture, out var age))
+            return "'child' must be the age of the child, then for a child in care its days per week, then for a place that is not subsidized its daily rate, separated by commas, such as 3,5,54.";
+        if (age > Domain.Comparison.Child.OldestAge)
+            return $"The age of a child must be between 0 and {Domain.Comparison.Child.OldestAge}.";
+        if (fields.Length == 1)
+            return null;
+        if (age > ChildcareNeed.OldestChild)
+            return $"Only a child of 0 to {ChildcareNeed.OldestChild} years has days of care: a child of {age} goes to school.";
+        if (!int.TryParse(fields[1], NumberStyles.None, CultureInfo.InvariantCulture, out var days) || days is < 1 or > ChildcareNeed.MostDaysPerWeek)
+            return $"The days of care of a child must be a whole number between 1 and {ChildcareNeed.MostDaysPerWeek} per week.";
+        if (fields.Length == 2)
+            return null;
+        if (!decimal.TryParse(fields[2], NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var rate)
+            || rate <= 0m || rate > ChildcareNeed.MaximumDailyRate.Amount || decimal.Round(rate, 2) != rate)
+            return $"The daily rate of a place must be in dollars and cents, above 0 and at most {ChildcareNeed.MaximumDailyRate.Amount}.";
+        return null;
+    }
+
+    // The child of a token that the validator accepted.
+    private static Child ChildOf(string token)
+    {
+        var fields = token.Split(',');
+        var age = int.Parse(fields[0], NumberStyles.None, CultureInfo.InvariantCulture);
+        return new Child(age, fields.Length switch
+        {
+            1 => null,
+            2 => new ChildcareNeed(int.Parse(fields[1], NumberStyles.None, CultureInfo.InvariantCulture), subsidized: true, null),
+            _ => new ChildcareNeed(
+                int.Parse(fields[1], NumberStyles.None, CultureInfo.InvariantCulture),
+                subsidized: false,
+                new Money(decimal.Parse(fields[2], NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture))),
+        });
+    }
+
     private static LineSourceDto ToDto(Source source) =>
         new(source.Id, source.Publisher, source.Title, source.Url.OriginalString, ReferenceNames.NameOf(source.Authority));
 
@@ -197,7 +268,7 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
 internal static class CompareHouseholdsEndpoint
 {
     // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026&income=85000&workplace=ottawa, and
-    // for a couple &secondIncome=55000&secondWorkplace=gatineau.
+    // for a couple &secondIncome=55000&secondWorkplace=gatineau, and for each child &child=3,5,54.
     public static void Map(RouteGroupBuilder group) =>
         group.MapGet("/", async ([AsParameters] CompareHouseholdsQuery query, IMediator mediator, CancellationToken cancellationToken) =>
             TypedResults.Ok(await mediator.Send(query, cancellationToken)));

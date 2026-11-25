@@ -637,6 +637,8 @@
     {
       "id": "adult-1.total.income-tax",
       "amount": 15551.06,
+      "form": "t1",
+      "formLine": "43500",
       "data": []
     },
     {
@@ -1181,6 +1183,8 @@
     {
       "id": "adult-2.total.income-tax",
       "amount": 4815.91,
+      "form": "t1",
+      "formLine": "43500",
       "data": []
     },
     {

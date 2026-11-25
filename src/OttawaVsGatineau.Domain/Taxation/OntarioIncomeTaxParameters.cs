@@ -60,7 +60,7 @@ public sealed record OntarioIncomeTaxParameters
         if (federal is { OfACouple: true })
             throw new DomainException("The Ontario income tax of an adult of a couple needs its amount for a spouse and the adjusted net income of the family.");
 
-        return Compute(federal, null, null);
+        return Compute(federal, OntarioClaims.Alone);
     }
 
     // The Ontario income tax of an adult of a couple (task 2.8), whose federal income tax is that of an adult of a couple: its amount
@@ -75,20 +75,35 @@ public sealed record OntarioIncomeTaxParameters
         if (spouseAmount is null || familyAdjustedNetIncome is null)
             throw new DomainException("The Ontario income tax of an adult of a couple needs its amount for a spouse, even nil, and the adjusted net income of the family.");
 
-        return Compute(federal!, spouseAmount, familyAdjustedNetIncome);
+        return Compute(federal!, new OntarioClaims(spouseAmount, familyAdjustedNetIncome, null, null));
     }
 
-    private OntarioIncomeTax Compute(FederalIncomeTax federal, Money? spouseAmount, Money? familyAdjustedNetIncome)
+    // The Ontario income tax of an adult with what its household adds to its ON428 (task 2.14): those of an adult of a couple, whose
+    // federal income tax is that of an adult of a couple, the amount for an eligible dependant of line 58160 of a parent without spouse,
+    // added to the credit amounts, and the part of the tax reduction for the dependent children of the adult who claims it (line 75),
+    // added to the basic amount of the reduction.
+    public OntarioIncomeTax TaxOn(FederalIncomeTax federal, OntarioClaims claims)
+    {
+        if (claims is null)
+            throw new DomainException("The Ontario income tax needs what the household adds to the ON428, Alone for a person alone without children.");
+        if (federal is not null && federal.OfACouple != claims.OfACouple)
+            throw new DomainException("The Ontario income tax of an adult of a couple needs the federal income tax of an adult of a couple, and that of a person without spouse that of a person without spouse.");
+
+        return Compute(federal!, claims);
+    }
+
+    private OntarioIncomeTax Compute(FederalIncomeTax federal, OntarioClaims claims)
     {
         if (federal is null)
             throw new DomainException("The Ontario income tax needs the federal income tax of the same income.");
+        var (spouseAmount, familyAdjustedNetIncome) = (claims.SpouseAmount, claims.FamilyAdjustedNetIncome);
         if (federal.Residence != Province.Ontario)
             throw new DomainException($"The Ontario income tax needs the federal income tax of a resident of Ontario, not of {federal.Residence}.");
 
         var taxableIncome = federal.TaxableIncome;
         var taxOnTaxableIncome = Brackets.TaxOn(taxableIncome);
         var nonRefundableCredits = NonRefundableCreditRate.Of(
-            BasicPersonalAmount + (spouseAmount ?? Money.Zero) + federal.PensionBaseAmount + federal.EiPremiumAmount);
+            BasicPersonalAmount + (spouseAmount ?? Money.Zero) + (claims.EligibleDependantAmount ?? Money.Zero) + federal.PensionBaseAmount + federal.EiPremiumAmount);
         var basicTax = (taxOnTaxableIncome - nonRefundableCredits).AtLeastZero();
         var surtax = Surtax.On(basicTax);
 
@@ -100,7 +115,9 @@ public sealed record OntarioIncomeTaxParameters
             federal.EiPremiumAmount,
             nonRefundableCredits,
             surtax,
-            TaxReduction.For(basicTax + surtax),
+            claims.DependantChildrenAmount is { } dependantChildrenAmount
+                ? TaxReduction.For(basicTax + surtax, dependantChildrenAmount)
+                : TaxReduction.For(basicTax + surtax),
             LowIncomeTaxCredit.MaximumFor(federal.EmploymentIncome),
             federal.NetIncome,
             familyAdjustedNetIncome is null
@@ -108,6 +125,7 @@ public sealed record OntarioIncomeTaxParameters
                 : LowIncomeTaxCredit.ReductionFor(federal.NetIncome, familyAdjustedNetIncome),
             HealthPremium.On(taxableIncome),
             spouseAmount,
-            familyAdjustedNetIncome);
+            familyAdjustedNetIncome,
+            claims.EligibleDependantAmount);
     }
 }

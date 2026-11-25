@@ -80,6 +80,8 @@ internal static class TaxationFiles
         ["quebecAbatementRate"] = 0.165m,
         ["spouseAmount.maximum"] = 16452m,
         ["spouseAmount.minimum"] = 14829m,
+        ["eligibleDependantAmount.maximum"] = 16452m,
+        ["eligibleDependantAmount.minimum"] = 14829m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> OntarioIncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -111,6 +113,9 @@ internal static class TaxationFiles
         ["lowIncomeTaxCredit.familyThreshold"] = 65000m,
         ["spouseAmount.baseAmount"] = 12132m,
         ["spouseAmount.maximum"] = 11029m,
+        ["eligibleDependantAmount.baseAmount"] = 12132m,
+        ["eligibleDependantAmount.maximum"] = 11029m,
+        ["taxReduction.dependantChildAmount"] = 554m,
     };
 
     public static readonly IReadOnlyDictionary<string, decimal> QuebecIncomeTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
@@ -273,7 +278,7 @@ internal static class TaxationFiles
 
     // The document, its values nested by their dotted paths, a path "name[n].field" in the item n of the list "name", and a last part
     // "name[n]" the value n of the list "name".
-    private static string File(string subject, Dictionary<string, decimal> values, string jurisdiction = "federal")
+    public static string File(string subject, IReadOnlyDictionary<string, decimal> values, string jurisdiction = "federal")
     {
         var root = new SortedDictionary<string, object>(StringComparer.Ordinal);
         foreach (var (path, value) in values)

@@ -1,7 +1,9 @@
 using OttawaVsGatineau.Domain;
+using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Tests.Domain.Childcare;
 using OttawaVsGatineau.Tests.Domain.Sources;
 using static OttawaVsGatineau.Tests.Domain.Comparison.ComparisonSamples;
 using static OttawaVsGatineau.Tests.Domain.Taxation.TaxationSamples;
@@ -27,6 +29,20 @@ public sealed class HouseholdBudgetTests
     private static readonly CitedValue OntarioCoupleValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-td1on-ws", recordedOn: SourcesSamples.Today.AddDays(-7)));
 
     private static readonly CitedValue QuebecCoupleValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(status: VerificationStatus.Captured, sourceId: "cra-annexe-5", recordedOn: SourcesSamples.Today.AddDays(-8)));
+
+    // What the children add (task 2.14): the amounts for an eligible dependant of each side, the Ontario reduction for the children,
+    // the federal deduction for child care expenses, and the childcare of each side.
+    private static readonly CitedValue OntarioSingleParentValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-on428", recordedOn: SourcesSamples.Today.AddDays(-11)));
+
+    private static readonly CitedValue QuebecSingleParentValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-schedule-5", recordedOn: SourcesSamples.Today.AddDays(-12)));
+
+    private static readonly CitedValue OntarioChildrenValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-on428-c", recordedOn: SourcesSamples.Today.AddDays(-13)));
+
+    private static readonly CitedValue FederalChildcareValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-t778", recordedOn: SourcesSamples.Today.AddDays(-14)));
+
+    private static readonly CitedValue OttawaChildcareValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "ontario-cwelcc", recordedOn: SourcesSamples.Today.AddDays(-15)));
+
+    private static readonly CitedValue GatineauChildcareValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "rq-annexe-c", recordedOn: SourcesSamples.Today.AddDays(-16)));
 
     [Fact]
     public void Compares_the_taxes_and_contributions_of_the_household_on_both_sides()
@@ -269,33 +285,43 @@ public sealed class HouseholdBudgetTests
     [Fact]
     public void Refuses_missing_parameters()
     {
-        CitedValue[] o = [OntarioValue], q = [QuebecValue], qc = [QuebecCommuterValue], oc = [OntarioCommuterValue];
-        CitedValue[] qcf = [QuebecCommuterCashFlowValue], ocf = [OntarioCommuterCashFlowValue];
-        var (fp, ft, ot, qp, qt, qcp, ocp) = (FederalPayroll(), FederalIncomeTax(), OntarioIncomeTax(), QuebecPayroll(), QuebecIncomeTax(), QuebecCommuterPayroll(), OntarioCommuterPayroll());
-        var (qccf, occf) = (QuebecCommuterCashFlow(), OntarioCommuterCashFlow());
-        var c = Couple();
-        CitedValue[] oc2 = [OntarioCoupleValue], qc2 = [QuebecCoupleValue];
+        object?[] valid =
+        [
+            FederalPayroll(), FederalIncomeTax(), OntarioIncomeTax(), new[] { OntarioValue }, QuebecPayroll(), QuebecIncomeTax(), new[] { QuebecValue },
+            QuebecCommuterPayroll(), new[] { QuebecCommuterValue }, OntarioCommuterPayroll(), new[] { OntarioCommuterValue },
+            QuebecCommuterCashFlow(), new[] { QuebecCommuterCashFlowValue }, OntarioCommuterCashFlow(), new[] { OntarioCommuterCashFlowValue },
+            Couple(), new[] { OntarioCoupleValue }, new[] { QuebecCoupleValue },
+            Dependants(), new[] { OntarioSingleParentValue }, new[] { QuebecSingleParentValue }, new[] { OntarioChildrenValue },
+            ChildcareSamples.Parameters(), new[] { FederalChildcareValue }, new[] { OttawaChildcareValue }, new[] { GatineauChildcareValue },
+            Edition,
+        ];
+        string?[] messages =
+        [
+            null, null, null, null, null, null, null, "commuter", null, "reverse case", null, "cash flow of the commuter", null,
+            "cash flow of the reverse case", null, "couple", null, null, "dependants", "parent without spouse in Ottawa",
+            "parent without spouse in Gatineau", "children in Ottawa", "parameters of the childcare", "federal deduction for child care expenses",
+            "childcare in Ottawa", "childcare in Gatineau", "edition",
+        ];
 
-        Should.Throw<DomainException>(() => new HouseholdBudget(null!, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, null!, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, null!, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, null!, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, null!, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, null!, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, null!, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, null!, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition)).Message.ShouldContain("commuter");
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, null!, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, null!, oc, qccf, qcf, occf, ocf, c, oc2, qc2, Edition)).Message.ShouldContain("reverse case");
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, null!, qccf, qcf, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, null!, qcf, occf, ocf, c, oc2, qc2, Edition)).Message.ShouldContain("cash flow of the commuter");
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, null!, occf, ocf, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, null!, ocf, c, oc2, qc2, Edition)).Message.ShouldContain("cash flow of the reverse case");
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, null!, c, oc2, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, null!, oc2, qc2, Edition)).Message.ShouldContain("couple");
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, null!, qc2, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, null!, Edition));
-        Should.Throw<DomainException>(() => new HouseholdBudget(fp, ft, ot, o, qp, qt, q, qcp, qc, ocp, oc, qccf, qcf, occf, ocf, c, oc2, qc2, null!));
+        Construct(valid).Year.ShouldBe(2026);
+        for (var index = 0; index < valid.Length; index++)
+        {
+            var arguments = (object?[])valid.Clone();
+            arguments[index] = null;
+            var exception = Should.Throw<DomainException>(() => Construct(arguments), $"parameter {index}");
+            if (messages[index] is { } message)
+                exception.Message.ShouldContain(message);
+        }
     }
+
+    // The constructor of the budget on its 27 parameters, in their order.
+    private static HouseholdBudget Construct(object?[] a) => new(
+        (FederalPayrollParameters)a[0]!, (FederalIncomeTaxParameters)a[1]!, (OntarioIncomeTaxParameters)a[2]!, (CitedValue[])a[3]!,
+        (QuebecPayrollParameters)a[4]!, (QuebecIncomeTaxParameters)a[5]!, (CitedValue[])a[6]!, (QuebecCommuterPayrollParameters)a[7]!,
+        (CitedValue[])a[8]!, (OntarioCommuterPayrollParameters)a[9]!, (CitedValue[])a[10]!, (QuebecCommuterCashFlowParameters)a[11]!,
+        (CitedValue[])a[12]!, (OntarioCommuterCashFlowParameters)a[13]!, (CitedValue[])a[14]!, (CoupleParameters)a[15]!, (CitedValue[])a[16]!,
+        (CitedValue[])a[17]!, (DependantParameters)a[18]!, (CitedValue[])a[19]!, (CitedValue[])a[20]!, (CitedValue[])a[21]!,
+        (ChildcareParameters)a[22]!, (CitedValue[])a[23]!, (CitedValue[])a[24]!, (CitedValue[])a[25]!, (ReferenceEdition)a[26]!);
 
     [Fact]
     public void Refuses_a_cash_flow_without_cited_values()
@@ -460,5 +486,13 @@ public sealed class HouseholdBudgetTests
             couple ?? Couple(),
             ontarioCoupleValues ?? [OntarioCoupleValue],
             quebecCoupleValues ?? [QuebecCoupleValue],
+            Dependants(),
+            [OntarioSingleParentValue],
+            [QuebecSingleParentValue],
+            [OntarioChildrenValue],
+            ChildcareSamples.Parameters(),
+            [FederalChildcareValue],
+            [OttawaChildcareValue],
+            [GatineauChildcareValue],
             edition ?? Edition);
 }

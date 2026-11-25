@@ -68,6 +68,31 @@ internal sealed partial record ReferenceCase(
         "gatineau-couple-55000-55000", "gatineau-couple-85000-0", "gatineau-couple-125000-12000", "gatineau-commuter-couple-85000-55000",
     ];
 
+    // The families of task 2.13, each compared to itself on the other side of the river (data/reference-cases/README.md, pairs): a parent
+    // alone and couples with children in care, subsidized or not, or of school age.
+    public static TheoryData<string> Families() =>
+    [
+        "ottawa-single-parent-55000", "ottawa-family-subsidized-85000-55000", "ottawa-family-unsubsidized-85000-55000", "ottawa-family-school-age-125000-0",
+        "gatineau-single-parent-55000", "gatineau-family-subsidized-85000-55000", "gatineau-family-unsubsidized-85000-55000", "gatineau-family-school-age-125000-0",
+    ];
+
+    // The children of the household of the case, in its order: the age of each and its childcare, null when it is not in care.
+    public static IReadOnlyList<(int Age, (int DaysPerWeek, bool Subsidized, decimal? DailyRate)? Childcare)> ChildrenOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return
+        [
+            .. json.RootElement.GetProperty("household").GetProperty("children").EnumerateArray().Select(child => (
+                child.GetProperty("age").GetInt32(),
+                child.TryGetProperty("childcare", out var childcare)
+                    ? ((int, bool, decimal?)?)(
+                        childcare.GetProperty("daysPerWeek").GetInt32(),
+                        childcare.GetProperty("subsidized").GetBoolean(),
+                        childcare.TryGetProperty("dailyRate", out var rate) ? rate.GetDecimal() : null)
+                    : null)),
+        ];
+    }
+
     // The employment income and the workplace (ottawa, gatineau or none) of each adult of the household of the case, adult 1 first.
     public static IReadOnlyList<(Money EmploymentIncome, string? Workplace)> AdultsOf(string id)
     {

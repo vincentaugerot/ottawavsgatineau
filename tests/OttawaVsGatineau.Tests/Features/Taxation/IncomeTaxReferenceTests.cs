@@ -31,9 +31,10 @@ public sealed class IncomeTaxReferenceTests
             new Rate(0.165m)));
     }
 
-    // The paths that the federal income tax reads: $.spouseAmount is that of a couple, below.
+    // The paths that the federal income tax reads: $.spouseAmount is that of a couple, and $.eligibleDependantAmount that of a family,
+    // below.
     public static TheoryData<string> RequiredPaths() =>
-        [.. IncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal) && !path.StartsWith("spouseAmount.", StringComparison.Ordinal))];
+        [.. IncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal) && !IsOfACoupleOrAFamily(path))];
 
     [Theory]
     [MemberData(nameof(RequiredPaths))]
@@ -189,7 +190,13 @@ public sealed class IncomeTaxReferenceTests
     }
 
     public static TheoryData<string> OntarioRequiredPaths() =>
-        [.. OntarioIncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal) && !path.StartsWith("spouseAmount.", StringComparison.Ordinal))];
+        [.. OntarioIncomeTaxValues.Keys.Where(path => path != "brackets[2].rate" && !path.EndsWith(".upTo", StringComparison.Ordinal) && !IsOfACoupleOrAFamily(path))];
+
+    // A path that only a couple ($.spouseAmount) or a family ($.eligibleDependantAmount, $.taxReduction.dependantChildAmount) reads.
+    private static bool IsOfACoupleOrAFamily(string path) =>
+        path.StartsWith("spouseAmount.", StringComparison.Ordinal)
+        || path.StartsWith("eligibleDependantAmount.", StringComparison.Ordinal)
+        || path == "taxReduction.dependantChildAmount";
 
     [Theory]
     [MemberData(nameof(OntarioRequiredPaths))]
@@ -467,6 +474,59 @@ public sealed class IncomeTaxReferenceTests
             .Errors.ShouldHaveSingleItem().ShouldStartWith($"{File}: $.spouseAmount: ");
         Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Couple(Document(IncomeTax()), OntarioDocument(OntarioIncomeTax(changed: ("spouseAmount.maximum", 13000m)))))
             .Errors.ShouldBe([$"{OntarioIncomeTaxFile}: $.spouseAmount: The maximum of the Ontario amount for a spouse, 13 000,00 $, is above its base amount, 12 132,00 $."]);
+    }
+
+    [Fact]
+    public void Translates_the_amounts_for_the_children_of_the_federal_and_the_ontario_files_with_the_thresholds_of_the_basic_personal_amount()
+    {
+        var federalRead = new List<ReferenceValue>();
+        var ontarioEligibleDependantRead = new List<ReferenceValue>();
+        var ontarioChildRead = new List<ReferenceValue>();
+
+        var parameters = IncomeTaxReference.Dependants(
+            Document(IncomeTax()), OntarioDocument(OntarioIncomeTax()), federalRead, ontarioEligibleDependantRead, ontarioChildRead);
+
+        parameters.ShouldBe(new DependantParameters(
+            2026,
+            new FederalEligibleDependantAmount(new BasicPersonalAmount(new Money(16452m), new Money(14829m), new Money(181440m), new Money(258482m))),
+            new OntarioEligibleDependantAmount(new Money(12132m), new Money(11029m)),
+            new OntarioDependantChildReduction(new Money(554m))));
+        federalRead.Select(value => value.Path).ShouldBe([IncomeTaxReference.EligibleDependantAmountMaximum, IncomeTaxReference.EligibleDependantAmountMinimum]);
+        ontarioEligibleDependantRead.Select(value => value.Path).ShouldBe([IncomeTaxReference.EligibleDependantAmountBaseAmount, IncomeTaxReference.EligibleDependantAmountMaximum]);
+        ontarioChildRead.Select(value => value.Path).ShouldBe([IncomeTaxReference.TaxReductionDependantChildAmount]);
+    }
+
+    [Theory]
+    [InlineData("eligibleDependantAmount.maximum")]
+    [InlineData("eligibleDependantAmount.minimum")]
+    [InlineData("basicPersonalAmount.reductionEndsAt")]
+    public void Fails_on_a_missing_federal_value_of_the_children_naming_its_file_and_its_path(string name)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Dependants(Document(IncomeTax(without: name)), OntarioDocument(OntarioIncomeTax())));
+
+        exception.Errors.ShouldContain($"{File}: $.{name}: value missing.");
+    }
+
+    [Theory]
+    [InlineData("eligibleDependantAmount.baseAmount")]
+    [InlineData("eligibleDependantAmount.maximum")]
+    [InlineData("taxReduction.dependantChildAmount")]
+    public void Fails_on_a_missing_ontario_value_of_the_children_naming_its_file_and_its_path(string name)
+    {
+        var exception = Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Dependants(Document(IncomeTax()), OntarioDocument(OntarioIncomeTax(without: name))));
+
+        exception.Errors.ShouldBe([$"{OntarioIncomeTaxFile}: $.{name}: value missing."]);
+    }
+
+    [Fact]
+    public void Fails_on_the_rules_of_the_amounts_for_the_children_at_the_path_of_their_group()
+    {
+        Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Dependants(Document(IncomeTax(changed: ("eligibleDependantAmount.minimum", 17000m))), OntarioDocument(OntarioIncomeTax())))
+            .Errors.ShouldHaveSingleItem().ShouldStartWith($"{File}: $.eligibleDependantAmount: ");
+        Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Dependants(Document(IncomeTax()), OntarioDocument(OntarioIncomeTax(changed: ("eligibleDependantAmount.maximum", 13000m)))))
+            .Errors.ShouldHaveSingleItem().ShouldStartWith($"{OntarioIncomeTaxFile}: $.eligibleDependantAmount: ");
+        Should.Throw<ReferenceDataException>(() => IncomeTaxReference.Dependants(Document(IncomeTax()), OntarioDocument(OntarioIncomeTax(changed: ("taxReduction.dependantChildAmount", -1m)))))
+            .Errors.ShouldHaveSingleItem().ShouldStartWith($"{OntarioIncomeTaxFile}: $.taxReduction: ");
     }
 
     [Fact]

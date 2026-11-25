@@ -73,6 +73,37 @@ public sealed class OntarioIncomeTaxParametersTests
     }
 
     [Fact]
+    public void Adds_the_amount_for_an_eligible_dependant_to_the_credits_and_the_part_for_the_children_to_the_tax_reduction()
+    {
+        // The same net income of 59 500 $ with an amount for an eligible dependant of 11 000 $ (line 58160): credits 785 $ + 550 $ =
+        // 1 335 $, basic tax 2 115 $; the reduction of a parent of two children, (300 $ + 1 000 $) × 2 = 2 600 $, less the tax: 485 $.
+        var tax = OntarioIncomeTax().TaxOn(Federal(60000m, 500m, 2800m, 900m), new OntarioClaims(null, null, Dollars(11000m), Dollars(1000m)));
+
+        tax.NonRefundableCredits.ShouldBe(Dollars(1335m));
+        tax.BasicTax.ShouldBe(Dollars(2115m));
+        tax.TaxReduction.ShouldBe(Dollars(485m));
+        tax.EligibleDependantAmount.ShouldBe(Dollars(11000m));
+        tax.Trace.Step(OttawaVsGatineau.Domain.Taxation.OntarioIncomeTax.EligibleDependantAmountLine).Amount.ShouldBe(Dollars(11000m));
+    }
+
+    [Fact]
+    public void Gives_a_person_alone_the_same_tax_whatever_the_overload()
+    {
+        var federal = Federal(60000m, 500m, 2800m, 900m);
+
+        OntarioIncomeTax().TaxOn(federal, OntarioClaims.Alone).ShouldBe(OntarioIncomeTax().TaxOn(federal));
+        OntarioIncomeTax().TaxOn(federal, OntarioClaims.Alone).Trace.FindStep(OttawaVsGatineau.Domain.Taxation.OntarioIncomeTax.EligibleDependantAmountLine).ShouldBeNull();
+    }
+
+    [Fact]
+    public void Refuses_missing_claims_and_claims_of_a_couple_on_the_federal_tax_of_a_person_without_spouse()
+    {
+        Should.Throw<DomainException>(() => OntarioIncomeTax().TaxOn(Federal(60000m, 500m, 2800m, 900m), (OntarioClaims)null!)).Message.ShouldContain("Alone");
+        Should.Throw<DomainException>(() => OntarioIncomeTax().TaxOn(Federal(60000m, 500m, 2800m, 900m), new OntarioClaims(Money.Zero, Dollars(60000m), null, null)))
+            .Message.ShouldContain("adult of a couple");
+    }
+
+    [Fact]
     public void Computes_the_surtax_on_the_basic_tax()
     {
         // Net income 149 000 $: 12 400 $ less 805 $ = 11 595 $; (11 595 $ - 5 000 $) x 0,20 + (11 595 $ - 7 000 $) x 0,36 = 2 973,20 $.

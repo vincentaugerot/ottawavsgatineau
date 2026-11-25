@@ -66,6 +66,45 @@ public sealed class FederalIncomeTaxParametersTests
     }
 
     [Fact]
+    public void Subtracts_the_deduction_for_child_care_expenses_from_the_net_income_and_adds_the_amount_for_an_eligible_dependant()
+    {
+        // The same 75 000 $ with a deduction of 3 000 $ (line 21400) and an amount for an eligible dependant of 15 000 $ (line 30400):
+        // net income 74 135 $ − 3 000 $ = 71 135 $; tax 5 000 $ + 21 135 $ × 0,20 = 9 227 $; credit amounts 20 865 $ + 15 000 $ =
+        // 35 865 $, credits 3 586,50 $.
+        var tax = FederalIncomeTax().TaxOn(Dollars(75000m), Contributions(75000m).FederalAmounts, new FederalClaims(null, Dollars(3000m), Dollars(15000m)));
+
+        tax.NetIncome.ShouldBe(Dollars(71135m));
+        tax.TaxOnTaxableIncome.ShouldBe(Dollars(9227m));
+        tax.NonRefundableCredits.ShouldBe(Dollars(3586.50m));
+        tax.BasicTax.ShouldBe(Dollars(5640.50m));
+        tax.OfACouple.ShouldBeFalse();
+        var lines = tax.Trace.Steps.Select(step => step.LineId).ToList();
+        lines.IndexOf(OttawaVsGatineau.Domain.Taxation.FederalIncomeTax.ChildcareExpenseDeductionLine).ShouldBe(lines.IndexOf(OttawaVsGatineau.Domain.Taxation.FederalIncomeTax.EmploymentIncomeLine) + 1);
+        lines.IndexOf(OttawaVsGatineau.Domain.Taxation.FederalIncomeTax.EligibleDependantAmountLine).ShouldBe(lines.IndexOf(OttawaVsGatineau.Domain.Taxation.FederalIncomeTax.BasicPersonalAmountLine) + 1);
+        tax.Trace.Step(OttawaVsGatineau.Domain.Taxation.FederalIncomeTax.ChildcareExpenseDeductionLine).Amount.ShouldBe(Dollars(3000m));
+        tax.Trace.Step(OttawaVsGatineau.Domain.Taxation.FederalIncomeTax.EligibleDependantAmountLine).Amount.ShouldBe(Dollars(15000m));
+    }
+
+    [Fact]
+    public void Gives_the_same_tax_to_a_person_alone_whatever_the_overload_and_no_line_of_a_family()
+    {
+        var alone = FederalIncomeTax().TaxOn(Dollars(75000m), Contributions(75000m).FederalAmounts, FederalClaims.Alone);
+
+        alone.ShouldBe(TaxOn(75000m));
+        alone.Trace.FindStep(OttawaVsGatineau.Domain.Taxation.FederalIncomeTax.ChildcareExpenseDeductionLine).ShouldBeNull();
+        alone.Trace.FindStep(OttawaVsGatineau.Domain.Taxation.FederalIncomeTax.EligibleDependantAmountLine).ShouldBeNull();
+    }
+
+    [Fact]
+    public void Refuses_missing_claims_and_deductions_above_the_employment_income()
+    {
+        Should.Throw<DomainException>(() => FederalIncomeTax().TaxOn(Dollars(75000m), Contributions(75000m).FederalAmounts, (FederalClaims)null!))
+            .Message.ShouldContain("Alone");
+        Should.Throw<DomainException>(() => FederalIncomeTax().TaxOn(Dollars(75000m), Contributions(75000m).FederalAmounts, new FederalClaims(null, Dollars(75000m), null)))
+            .Message.ShouldContain("above the employment income");
+    }
+
+    [Fact]
     public void Limits_the_canada_employment_amount_to_the_employment_income_and_never_gives_a_negative_tax()
     {
         // 1 000 $, under the CPP exemption: no CPP, EI 16 $, tax 100 $, credits (15 000 $ + 16 $ + 1 000 $) × 0,10 = 1 601,60 $.

@@ -1,4 +1,5 @@
 using FluentValidation;
+using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
@@ -15,11 +16,12 @@ public static class ComparisonModule
 
     // Handlers are registered by their contract only: endpoints reach them through IMediator, never directly.
     // The household budget of each year is built once, when the application starts (AddSingletonBuiltAtStart), from the parameters of
-    // Taxation and the edition of the catalog of Sources, read from the provider: the order of the modules in Program.cs does not matter.
+    // Taxation, those of Childcare and the edition of the catalog of Sources, read from the provider: the order of the modules in Program.cs does not matter.
     public static IServiceCollection AddComparisonModule(this IServiceCollection services) =>
         services
             .AddSingletonBuiltAtStart(provider => ComparisonReference.From(
                 provider.GetRequiredService<TaxationReference>(),
+                provider.GetRequiredService<ChildcareReference>(),
                 provider.GetRequiredService<ReferenceCatalog>().Edition))
             .AddScoped<IRequestHandler<CompareHouseholdsQuery, ComparisonDto>, CompareHouseholdsHandler>()
             .AddScoped<IValidator<CompareHouseholdsQuery>, CompareHouseholdsValidator>();

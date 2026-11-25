@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
 using OttawaVsGatineau.Domain.Sources;
+using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Sources.GetSources;
@@ -252,14 +253,16 @@ public sealed class GetSourcesTests(PostgresDatabase database)
         sources.Sum(source => source.Citations.Count).ShouldBe(catalog.Documents.Sum(document => document.Values.Count));
     }
 
-    // The parameters of Taxation and the household budgets of the real data. AddTaxationModule and AddComparisonModule build theirs
-    // from the catalog of the provider when the application starts, and the catalog of the tests, which holds only the brackets of the
-    // federal income tax, is no valid input for them: the instance keeps those of the real data.
+    // The parameters of Taxation and of Childcare and the household budgets of the real data. AddTaxationModule, AddChildcareModule and
+    // AddComparisonModule build theirs from the catalog of the provider when the application starts, and the catalog of the tests, which
+    // holds only the brackets of the federal income tax, is no valid input for them: the instance keeps those of the real data.
     private static readonly ReferenceCatalog Embedded = ReferenceCatalog.LoadEmbedded();
 
     private static readonly TaxationReference Taxation = TaxationReference.From(Embedded);
 
-    private static readonly ComparisonReference Comparisons = ComparisonReference.From(Taxation, Embedded.Edition);
+    private static readonly ChildcareReference Childcare = ChildcareReference.From(Embedded);
+
+    private static readonly ComparisonReference Comparisons = ComparisonReference.From(Taxation, Childcare, Embedded.Edition);
 
     // The application on the catalog of the tests, its clock at that instant.
     private static WebApplicationFactory<Program> App(AppFactory app, DateTimeOffset now) =>
@@ -267,6 +270,7 @@ public sealed class GetSourcesTests(PostgresDatabase database)
         {
             services.AddSingleton(Catalog);
             services.AddSingleton(Taxation);
+            services.AddSingleton(Childcare);
             services.AddSingleton(Comparisons);
             services.AddSingleton<TimeProvider>(new FakeTimeProvider(now));
         }));

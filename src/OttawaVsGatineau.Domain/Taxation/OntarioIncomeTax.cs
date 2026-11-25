@@ -6,12 +6,15 @@ namespace OttawaVsGatineau.Domain.Taxation;
 // employer in Quebec, the QPP (task 2.4), each under its own line identifier. An adult of a couple (task 2.8) also has the amount for a
 // spouse of line 58120, nil for the adult who does not claim it, the amounts transferred from the spouse of line 58640 (schedule
 // ON(S2)), nil for a salaried adult under 65 (task 2.6), and the low-income tax credit of part B of the ON428-A, reduced on the higher of
-// its own adjusted net income and that of the family; a person alone has none of these lines and fills part A.
+// its own adjusted net income and that of the family; a person alone has none of these lines and fills part A. A parent without spouse
+// (task 2.14) also has the amount for an eligible dependant of line 58160, and the adult who claims the reduction for its dependent
+// children adds their part to it (line 75), without a line of its own.
 public sealed record OntarioIncomeTax
 {
     public const string TaxOnTaxableIncomeLine = "ontario.tax-on-taxable-income";
     public const string BasicPersonalAmountLine = "ontario.basic-personal-amount";
     public const string SpouseAmountLine = "ontario.spouse-amount";
+    public const string EligibleDependantAmountLine = "ontario.eligible-dependant-amount";
     public const string CppBaseAmountLine = "ontario.cpp-base-amount";
     public const string QppBaseAmountLine = "ontario.qpp-base-amount";
     public const string EiPremiumAmountLine = "ontario.ei-premium-amount";
@@ -53,7 +56,8 @@ public sealed record OntarioIncomeTax
         Money lowIncomeTaxCreditReduction,
         Money healthPremium,
         Money? spouseAmount = null,
-        Money? familyAdjustedNetIncome = null)
+        Money? familyAdjustedNetIncome = null,
+        Money? eligibleDependantAmount = null)
     {
         foreach (var (name, amount) in new[]
         {
@@ -80,6 +84,10 @@ public sealed record OntarioIncomeTax
             throw new DomainException("The Ontario income tax of an adult of a couple needs both its amount for a spouse and the adjusted net income of the family, and that of a person alone neither.");
         if (spouseAmount is not null && spouseAmount < Money.Zero)
             throw new DomainException($"The amount for a spouse of the Ontario income tax, {spouseAmount}, is negative.");
+        if (eligibleDependantAmount is not null && eligibleDependantAmount < Money.Zero)
+            throw new DomainException($"The amount for an eligible dependant of the Ontario income tax, {eligibleDependantAmount}, is negative.");
+        if (spouseAmount is not null && eligibleDependantAmount is not null)
+            throw new DomainException("The Ontario income tax of an adult of a couple has no amount for an eligible dependant: only a person without spouse claims it.");
         if (familyAdjustedNetIncome is not null && familyAdjustedNetIncome < adjustedNetIncome)
             throw new DomainException($"The adjusted net income of the family, {familyAdjustedNetIncome}, is below that of the adult, {adjustedNetIncome}.");
 
@@ -89,6 +97,7 @@ public sealed record OntarioIncomeTax
         PensionBaseAmount = pensionBaseAmount;
         EiPremiumAmount = eiPremiumAmount;
         SpouseAmount = spouseAmount;
+        EligibleDependantAmount = eligibleDependantAmount;
         FamilyAdjustedNetIncome = familyAdjustedNetIncome;
         NonRefundableCredits = nonRefundableCredits;
         Surtax = surtax;
@@ -121,6 +130,9 @@ public sealed record OntarioIncomeTax
     // Line 58120, for an adult of a couple: the amount for its spouse, nil when the other adult claims it; null for a person alone.
     public Money? SpouseAmount { get; }
 
+    // Line 58160, for a parent without spouse: the amount for an eligible dependant; null for any other.
+    public Money? EligibleDependantAmount { get; }
+
     // Whether the tax is that of an adult of a couple, whose ON428 has lines 58120 and 58640 and whose ON428-A fills part B.
     public bool OfACouple => SpouseAmount is not null;
 
@@ -129,7 +141,7 @@ public sealed record OntarioIncomeTax
 
     // Line 58800.
     public Money CreditAmounts =>
-        BasicPersonalAmount + (SpouseAmount ?? Money.Zero) + PensionBaseAmount + EiPremiumAmount + (OfACouple ? SpouseTransfer : Money.Zero);
+        BasicPersonalAmount + (SpouseAmount ?? Money.Zero) + (EligibleDependantAmount ?? Money.Zero) + PensionBaseAmount + EiPremiumAmount + (OfACouple ? SpouseTransfer : Money.Zero);
 
     // Line 58840, then 61500, without any donation.
     public Money NonRefundableCredits { get; }
@@ -209,6 +221,9 @@ public sealed record OntarioIncomeTax
         new(BasicPersonalAmountLine, "Montant personnel de base de l'Ontario", Form, "58040 (ligne 9)", BasicPersonalAmount),
         .. SpouseAmount is { } spouseAmount
             ? [new ComputationStep(SpouseAmountLine, "Montant pour époux ou conjoint de fait de l'Ontario", Form, "58120 (lignes 11 à 13)", spouseAmount)]
+            : Array.Empty<ComputationStep>(),
+        .. EligibleDependantAmount is { } eligibleDependantAmount
+            ? [new ComputationStep(EligibleDependantAmountLine, "Montant pour personne à charge admissible de l'Ontario", Form, "58160 (lignes 14 à 16)", eligibleDependantAmount)]
             : Array.Empty<ComputationStep>(),
         Plan == PensionPlan.Cpp
             ? new(CppBaseAmountLine, "Cotisations de base au RPC", Form, "58240 (ligne 19)", PensionBaseAmount)

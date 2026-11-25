@@ -13,7 +13,8 @@ namespace OttawaVsGatineau.Features.Taxation;
 // exists: data/<year>/quebec/settlement.json for the commuter, data/<year>/federal/settlement.json for the reverse case. Their cash flow
 // (task 2.5) is translated for each year whose withholding file of their employer exists: data/<year>/ontario/withholding.json for the
 // commuter, data/<year>/quebec/withholding.json for the reverse case, each with the other files it reads. The parameters of a couple
-// (task 2.8) are translated for each year whose federal and Ontario income tax files both exist, from $.spouseAmount of each.
+// (task 2.8) are translated for each year whose federal and Ontario income tax files both exist, from $.spouseAmount of each, and so are
+// the amounts for the children (task 2.14), from $.eligibleDependantAmount of each and $.taxReduction.dependantChildAmount of Ontario.
 public sealed class TaxationReference
 {
     private readonly IReadOnlyDictionary<int, Translated<FederalPayrollParameters>> _federalPayroll;
@@ -36,6 +37,8 @@ public sealed class TaxationReference
 
     private readonly IReadOnlyDictionary<int, Translated<CoupleTranslation>> _couple;
 
+    private readonly IReadOnlyDictionary<int, Translated<DependantTranslation>> _dependants;
+
     private TaxationReference(
         IReadOnlyDictionary<int, Translated<FederalPayrollParameters>> federalPayroll,
         IReadOnlyDictionary<int, Translated<QuebecPayrollParameters>> quebecPayroll,
@@ -46,7 +49,8 @@ public sealed class TaxationReference
         IReadOnlyDictionary<int, Translated<OntarioCommuterPayrollParameters>> ontarioCommuterPayroll,
         IReadOnlyDictionary<int, Translated<QuebecCommuterCashFlowParameters>> quebecCommuterCashFlow,
         IReadOnlyDictionary<int, Translated<OntarioCommuterCashFlowParameters>> ontarioCommuterCashFlow,
-        IReadOnlyDictionary<int, Translated<CoupleTranslation>> couple)
+        IReadOnlyDictionary<int, Translated<CoupleTranslation>> couple,
+        IReadOnlyDictionary<int, Translated<DependantTranslation>> dependants)
     {
         _federalPayroll = federalPayroll;
         _quebecPayroll = quebecPayroll;
@@ -58,6 +62,7 @@ public sealed class TaxationReference
         _quebecCommuterCashFlow = quebecCommuterCashFlow;
         _ontarioCommuterCashFlow = ontarioCommuterCashFlow;
         _couple = couple;
+        _dependants = dependants;
     }
 
     // The years whose federal payroll file exists, ascending.
@@ -109,6 +114,26 @@ public sealed class TaxationReference
     // amount for a spouse; the transfer of the Quebec credits has no cited value of its own (task 2.6). A KeyNotFoundException that
     // names the file when it is missing.
     public IReadOnlyList<CitedValue> QuebecCoupleValues(int year) => Find(_couple, year, Jurisdiction.Federal, IncomeTaxReference.Subject).Parameters.Federal;
+
+    // The years whose amounts for the children were translated (the federal and the Ontario income tax files, task 2.14), ascending.
+    public IReadOnlyList<int> DependantYears => [.. _dependants.Keys.Order()];
+
+    // What the children of a household add to the income tax of its adults: the federal and the Ontario amounts for an eligible
+    // dependant, from $.eligibleDependantAmount of data/<year>/federal/income-tax.json and data/<year>/ontario/income-tax.json, and the
+    // part of the Ontario tax reduction for each dependent child, from $.taxReduction.dependantChildAmount of the Ontario file.
+    public DependantParameters Dependants(int year) => FindDependants(year).Parameters;
+
+    // The cited values that a parent without spouse of Ontario adds to those of its situation in that year: both amounts for an eligible
+    // dependant. A KeyNotFoundException that names the file when one of them is missing.
+    public IReadOnlyList<CitedValue> OntarioSingleParentValues(int year) => [.. FindDependants(year).Federal, .. FindDependants(year).OntarioEligibleDependant];
+
+    // The cited values that a parent without spouse of Quebec adds to those of its situation in that year: the federal amount for an
+    // eligible dependant; Quebec has no amount of its own for it (task 2.9).
+    public IReadOnlyList<CitedValue> QuebecSingleParentValues(int year) => FindDependants(year).Federal;
+
+    // The cited values that the children under 19 of a household of Ontario add to its income taxes in that year: the part of the Ontario
+    // tax reduction for each dependent child.
+    public IReadOnlyList<CitedValue> OntarioChildrenValues(int year) => FindDependants(year).OntarioChild;
 
     // What the cash flow of the commuter of Gatineau reads: the withholdings of its employer in Ontario and its settlement, translated
     // with data/<year>/ontario/withholding.json.
@@ -255,12 +280,20 @@ public sealed class TaxationReference
             errors,
             year => catalog.FindDocument(year, Jurisdiction.Ontario, IncomeTaxReference.Subject) is not null);
 
+        var dependants = Translate(
+            catalog,
+            Jurisdiction.Federal,
+            IncomeTaxReference.Subject,
+            (federal, read) => Dependants(catalog, federal, read),
+            errors,
+            year => catalog.FindDocument(year, Jurisdiction.Ontario, IncomeTaxReference.Subject) is not null);
+
         // The payroll of the commuters reads the payroll files too, as the Quebec payroll reads $.ei of the federal file: an error there
         // is reported once.
         return errors.Count == 0
             ? new TaxationReference(
                 federalPayroll, quebecPayroll, federalIncomeTax, ontarioIncomeTax, quebecIncomeTax, quebecCommuterPayroll, ontarioCommuterPayroll,
-                quebecCommuterCashFlow, ontarioCommuterCashFlow, couple)
+                quebecCommuterCashFlow, ontarioCommuterCashFlow, couple, dependants)
             : throw new ReferenceDataException([.. errors.Distinct(StringComparer.Ordinal)]);
     }
 
@@ -328,6 +361,27 @@ public sealed class TaxationReference
         return new CoupleTranslation(parameters, [.. federalRead.Select(value => value.Value)]);
     }
 
+    // The amounts for the children of the year of the federal income tax file, which also needs the Ontario income tax file of that year,
+    // with the cited values of each amount apart: a household reads only those of its situation.
+    private static DependantTranslation Dependants(ReferenceCatalog catalog, ReferenceDocument federal, ICollection<ReferenceValue> read)
+    {
+        var ontario = Required(catalog, federal, Jurisdiction.Ontario, IncomeTaxReference.Subject, "the amounts for the children");
+        var federalRead = new List<ReferenceValue>();
+        var ontarioEligibleDependantRead = new List<ReferenceValue>();
+        var ontarioChildRead = new List<ReferenceValue>();
+        var parameters = IncomeTaxReference.Dependants(federal, ontario, federalRead, ontarioEligibleDependantRead, ontarioChildRead);
+        foreach (var value in federalRead.Concat(ontarioEligibleDependantRead).Concat(ontarioChildRead))
+            read.Add(value);
+
+        return new DependantTranslation(
+            parameters,
+            [.. federalRead.Select(value => value.Value)],
+            [.. ontarioEligibleDependantRead.Select(value => value.Value)],
+            [.. ontarioChildRead.Select(value => value.Value)]);
+    }
+
+    private DependantTranslation FindDependants(int year) => Find(_dependants, year, Jurisdiction.Federal, IncomeTaxReference.Subject).Parameters;
+
     // The file of the year of that document that a translation needs, or a ReferenceDataException that names it.
     private static ReferenceDocument Required(ReferenceCatalog catalog, ReferenceDocument document, Jurisdiction jurisdiction, string subject, string what) =>
         catalog.FindDocument(document.Year, jurisdiction, subject)
@@ -382,6 +436,14 @@ public sealed class TaxationReference
     // The parameters of one file and the cited values they were translated from, by their path, in the order they were read.
     // The parameters of a couple and the cited values of the federal file they were translated from.
     private sealed record CoupleTranslation(CoupleParameters Parameters, IReadOnlyList<CitedValue> Federal);
+
+    // The amounts for the children and the cited values of each: the federal amount for an eligible dependant, that of Ontario, and the
+    // part of the Ontario tax reduction for each dependent child.
+    private sealed record DependantTranslation(
+        DependantParameters Parameters,
+        IReadOnlyList<CitedValue> Federal,
+        IReadOnlyList<CitedValue> OntarioEligibleDependant,
+        IReadOnlyList<CitedValue> OntarioChild);
 
     private sealed record Translated<T>(T Parameters, IReadOnlyList<ReferenceValue> Read)
     {

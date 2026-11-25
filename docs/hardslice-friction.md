@@ -351,3 +351,43 @@ Template for an entry:
 - Workaround tried: none: kept as a `sealed class`.
 - Verdict: documentation suggestion, as in 2.H: a form for a stateless service built once from the values it composes, such as one value object of parameters per side (`OttawaParameters`, `GatineauParameters`) that the service holds instead of nineteen loose values, and a word on the private records of such a service.
 - Status: open.
+
+## 2026-11-25: hardslice-value-object, a list field generated as a single value: `CreditRateSchedule` of the childcare credits
+
+- Task: roadmap 2.14, the rates of the childcare credits of Ontario (CARE) and of Quebec (schedule C), one rate per tier of family income: `dotnet new hardslice-value-object --module Childcare --name CreditRateSchedule --fields Tiers:...` with the list of `CreditRateTier`.
+- What happened: `--fields` takes no list (entries of 2.H, 2.4, 2.5 and 2.8): the value object came out with one field of the type given, its equality that of a reference and its tests on one value. It was rewritten by hand: an `IReadOnlyList<CreditRateTier>` copied from an `IEnumerable`, its rules (at least one tier, none missing, ceilings in increasing order, the last one open), `Equals` and `GetHashCode` on the sequence, and its tests.
+- Workaround tried: the list, its rules and its equality written by hand, as for `Household` in 2.8.
+- Verdict: missing template option, the fifth time it is asked: a list type in `--fields` (`Tiers:CreditRateTier[]`), with the copy, the sequence equality and its tests.
+- Status: open.
+
+## 2026-11-25: hardslice-value-object, the `using` of another module missing again, in the value objects and the tests of `Childcare`
+
+- Task: roadmap 2.14, the eleven value objects of `Childcare`, nearly all of them on `Money` or `Rate`, which live in `OttawaVsGatineau.Domain.Taxation` (D6).
+- What happened: the same defect as the entry of 2.8 on `Adult`, at a larger scale: every generated file of `Childcare` that names `Money` or `Rate` failed to build with `error CS0246: The type or namespace name 'Money' could not be found`, in `src/OttawaVsGatineau.Domain/Childcare/` and in `tests/OttawaVsGatineau.Tests/Domain/Childcare/`. The generated tests, on one sample value per field, were then rewritten on shared samples of the 2026 values (`ChildcareSamples`), with the rules of each type.
+- Workaround tried: `using OttawaVsGatineau.Domain.Taxation;` added by hand to each file, and the tests rewritten.
+- Verdict: template defect, as in 2.8: `--fields` knows the namespace of each type it accepts and can write its `using`, in the value object and in its tests. A second module whose domain builds on the value objects of the first makes it hit every file.
+- Status: open.
+
+## 2026-11-25: add-module, a reader of reference files shared by the contracts of two modules moved to the contract of `Sources`
+
+- Task: roadmap 2.14, `ChildcareReference`, the translation of the three childcare files, on the form of `add-module` ("The public contract of a module": every error gathered with its file and its JSON path, each value read recorded for the confidence of its line).
+- What happened: that form lived in the `internal` class `ReferenceReader` of `Features/Taxation`. HS012 forbids `Childcare` to use it (a type of `Taxation` that is not in its contract), and copying it would have made two readers drift. It moved, with `git mv`, to `Features/Sources`, public, next to `ReferenceCatalog` whose documents it reads: the contract of `Sources` is where every module already reads the data. The rule worked as intended and pointed to the right place, but `add-module` describes the translation of a contract as if each module wrote its own reader.
+- Workaround tried: none needed: the reader is in the contract of `Sources`, and both modules use it.
+- Verdict: documentation suggestion: `add-module` could say that the reader of the reference data belongs to the module that owns the store (here `Sources`), or HardSlice could ship one, since every contract built at start from files needs the same gathering of errors.
+- Status: open.
+
+## 2026-11-25: hardslice-query --result computed, a repeated parameter of the query string and the index of the element at fault
+
+- Task: roadmap 2.14, the children of `GET /comparisons`: `child` repeated, one per child, `age[,days[,daily rate]]`, each child at fault answered with 400 under its index.
+- What happened: the query generated with `--result computed` binds with `[AsParameters]`, which binds a `string[]? Child` from the repeated keys `child=` without help, so the list cost one property. Its validator was written by hand: `RuleFor(Child)` for at most ten children, then `RuleForEach(Child).Custom(...)`, whose error FluentValidation names `Child[1]`, which the camelCase of the problem details turns into `child[1]`, the name the task wanted. A list of objects (`child[0].age=`) would have needed a binder of its own and lost the name of the field, so each child is a token parsed by the handler, and the parsing and its messages are shared by the validator and the handler (`CompareHouseholdsHandler.ErrorOf`, `internal` to the slice). Neither `--parameters` nor `add-slice` says how to write a repeated filter or how its errors are named.
+- Workaround tried: none: the list, its rules and its parsing written by hand on the guidance of FluentValidation.
+- Verdict: improvement suggestion: a list type in `--parameters` (`Child:string[]`), generated with its `RuleForEach` and the test of the 400 under `child[<index>]`, and a word in `add-slice` on the name of the error of an element.
+- Status: open.
+
+## 2026-11-25: add-aggregate, the domain service `HouseholdBudget` grows to twenty-seven parameters
+
+- Task: roadmap 2.14, the families: the children and the childcare in the comparison of an adult and of a couple.
+- What happened: the entries of 2.H and 2.8 foresaw it. The constructor of `HouseholdBudget` takes eight more parameters (the parameters of the children and of the childcare, and the cited values that a parent alone, the children and the childcare add on each side): twenty-seven, which `ComparisonReference` passes in order. The test of the missing parameters, which listed nineteen constructions, was rewritten on one array of valid arguments and one helper that nulls each in turn. The two paths of `Compare` now carry the claims of each adult (`FederalClaims`, `OntarioClaims`), and the private records of the couple gained the net income of each adult, which the deduction for child care expenses and the family income need.
+- Workaround tried: none: kept as a `sealed class`, as D6 and its complements say.
+- Verdict: documentation suggestion, the third time: a form for a stateless service built once from the values it composes, such as one value object of parameters per side, before 2.15 adds the benefits to the same constructor.
+- Status: open.

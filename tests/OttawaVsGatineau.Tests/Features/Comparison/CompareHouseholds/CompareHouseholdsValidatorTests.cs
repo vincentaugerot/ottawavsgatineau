@@ -1,4 +1,5 @@
 using FluentValidation.TestHelper;
+using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 using OttawaVsGatineau.Features.Sources;
@@ -11,7 +12,7 @@ public sealed class CompareHouseholdsValidatorTests
 {
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
 
-    private readonly CompareHouseholdsValidator _validator = new(ComparisonReference.From(TaxationReference.From(Catalog), Catalog.Edition));
+    private readonly CompareHouseholdsValidator _validator = new(ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), Catalog.Edition));
 
     [Theory]
     [InlineData(0)]
@@ -136,6 +137,47 @@ public sealed class CompareHouseholdsValidatorTests
 
         result.ShouldHaveValidationErrorFor(query => query.SecondWorkplace)
             .WithErrorMessage("'secondWorkplace' must be the city of the employer of the second adult: ottawa or gatineau.");
+        result.Errors.Count.ShouldBe(1);
+    }
+
+    [Theory]
+    [InlineData("8")]
+    [InlineData("0,5")]
+    [InlineData("5,1")]
+    [InlineData("3,5,54")]
+    [InlineData("1,3,64.5")]
+    [InlineData("17")]
+    public void Accepts_a_child_of_its_age_with_its_days_of_care_and_the_daily_rate_of_a_place_that_is_not_subsidized(string child)
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Child: [child, "10"])).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Theory]
+    [InlineData("18", "The age of a child must be between 0 and 17.")]
+    [InlineData("-1", "'child' must be the age of the child, then for a child in care its days per week, then for a place that is not subsidized its daily rate, separated by commas, such as 3,5,54.")]
+    [InlineData("", "'child' must be the age of the child, then for a child in care its days per week, then for a place that is not subsidized its daily rate, separated by commas, such as 3,5,54.")]
+    [InlineData("3,5,54,1", "'child' must be the age of the child, then for a child in care its days per week, then for a place that is not subsidized its daily rate, separated by commas, such as 3,5,54.")]
+    [InlineData("6,5", "Only a child of 0 to 5 years has days of care: a child of 6 goes to school.")]
+    [InlineData("12,3,40", "Only a child of 0 to 5 years has days of care: a child of 12 goes to school.")]
+    [InlineData("3,0", "The days of care of a child must be a whole number between 1 and 5 per week.")]
+    [InlineData("3,6", "The days of care of a child must be a whole number between 1 and 5 per week.")]
+    [InlineData("3,5,0", "The daily rate of a place must be in dollars and cents, above 0 and at most 1000.")]
+    [InlineData("3,5,54.255", "The daily rate of a place must be in dollars and cents, above 0 and at most 1000.")]
+    [InlineData("3,5,1000.01", "The daily rate of a place must be in dollars and cents, above 0 and at most 1000.")]
+    public void Refuses_a_child_at_fault_and_names_it_by_its_index(string child, string message)
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Child: ["3,5", child]));
+
+        result.ShouldHaveValidationErrorFor("Child[1]").WithErrorMessage(message);
+        result.Errors.Count.ShouldBe(1);
+    }
+
+    [Fact]
+    public void Refuses_more_than_ten_children()
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Child: [.. Enumerable.Repeat("8", 11)]));
+
+        result.ShouldHaveValidationErrorFor(query => query.Child).WithErrorMessage("'child' is given for at most 10 children.");
         result.Errors.Count.ShouldBe(1);
     }
 }

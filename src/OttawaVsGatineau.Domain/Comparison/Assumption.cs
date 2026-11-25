@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
+using OttawaVsGatineau.Domain.Taxation;
 
 namespace OttawaVsGatineau.Domain.Comparison;
 
@@ -27,6 +28,36 @@ public sealed partial record Assumption
     public static readonly Assumption CoupleClaims = new(
         "couple.spouse-amount-and-transfer",
         "Les deux conjoints vivent ensemble toute l'année et produisent chacun leur déclaration. Celui dont le revenu net est le plus élevé demande le montant pour époux ou conjoint de fait, au fédéral et en Ontario ; au Québec, la partie inutilisée des crédits non remboursables de l'un est transférée à l'autre (ligne 431). Aucun des deux ne vit seul.");
+
+    // What a parent without spouse claims for its children (task 2.14; data/reference-cases/README.md, families): the amount for an
+    // eligible dependant for one child, at the federal level and in Ontario, and in Ontario the reduction for each dependent child; in
+    // Quebec, the amount for a person living alone of a parent who lives only with its minor children, and no supplement for a
+    // single-parent family, which needs an adult child in post-secondary studies (task 2.9).
+    public static readonly Assumption SingleParentClaims = new(
+        "children.single-parent-claims",
+        "Le parent seul vit seul avec ses enfants mineurs, qui n'ont aucun revenu. Il demande pour un enfant le montant pour une personne à charge admissible, au fédéral (ligne 30400) et en Ontario (ligne 58160), et la réduction de l'impôt de l'Ontario pour chaque enfant de moins de 19 ans. Au Québec, il garde le montant pour personne vivant seule, sans le supplément pour famille monoparentale, qui demande un enfant majeur aux études.");
+
+    // What a couple claims for its children (task 2.14): the Ontario reduction for each dependent child by the spouse of the highest net
+    // income, the federal deduction for child care expenses by the spouse of the lowest.
+    public static readonly Assumption CoupleChildrenClaims = new(
+        "children.couple-claims",
+        "Les enfants n'ont aucun revenu. En Ontario, le conjoint dont le revenu net est le plus élevé demande la réduction de l'impôt de l'Ontario pour chaque enfant de moins de 19 ans ; s'il y a des frais de garde, le conjoint dont le revenu net est le moins élevé demande la déduction pour frais de garde d'enfants (ligne 21400), l'adulte 2 si les revenus sont égaux.");
+
+    // The days of care of the year (task 2.14): every week of the year, without closure.
+    public static Assumption ChildcareDays(int year, int daysOfFiveDaysAWeek) => new(
+        "childcare.days",
+        $"Chaque enfant gardé l'est toute l'année {year}, les jours de la semaine donnés à partir du lundi, sans fermeture ni vacances : {daysOfFiveDaysAWeek} jours au plus. Seule la limite de la déduction fédérale des enfants de moins de 7 ans est comptée, sans celle des enfants de 7 à 16 ans.");
+
+    // The fee of a place in Ottawa (decision of the maintainer of 2026-11-25, task 2.9): the capped fee of the Canada-wide system, whatever
+    // the place the household says.
+    public static Assumption OttawaCappedFee(Money dailyMaximum) => new(
+        "childcare.ottawa-capped-fee",
+        $"À Ottawa, chaque place est au tarif plafonné du système pancanadien d'apprentissage et de garde des jeunes enfants, {dailyMaximum.Amount.ToString("0.##", new NumberFormatInfo { NumberDecimalSeparator = "," })} $ par jour, subventionnée ou non : le tarif journalier donné pour une place non subventionnée ne sert qu'à Gatineau.");
+
+    // The price of a place that is not subsidized in Gatineau, which the household gives (decision of the maintainer, task 2.9).
+    public static readonly Assumption GatineauDailyRate = new(
+        "childcare.gatineau-daily-rate",
+        "À Gatineau, une place non subventionnée coûte le tarif journalier que le foyer donne, aucune source publique n'en publiant le prix ; elle donne droit au crédit d'impôt remboursable pour frais de garde d'enfants du Québec, et une place subventionnée paie la contribution réduite, qui n'y donne pas droit.");
 
     // The notes of the cash flow of an adult who works on the other side (task 2.5), in the order the site shows them.
 

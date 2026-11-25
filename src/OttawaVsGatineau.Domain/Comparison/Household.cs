@@ -4,14 +4,18 @@ using OttawaVsGatineau.Domain.Taxation;
 namespace OttawaVsGatineau.Domain.Comparison;
 
 // The household the simulator compares on both sides of the river (docs/product/spec.md, section 3): one or two adults (task 2.8),
-// under 65, without children, each with the gross annual employment income it earns for the whole tax year and the city of its
+// under 65, and its children (task 2.14), each adult with the gross annual employment income it earns for the whole tax year and the city of its
 // employer, Ottawa or Gatineau, or none known yet (task 2.4). One adult lives alone; two adults are a couple, married or common-law
-// partners who live together the whole year, each filing its own return. The other fields of the spec (the children, the housing, the
-// cars) come with the lines that need them.
+// partners who live together the whole year, each filing its own return. Each child has its age and, from 0 to 5 years, the childcare it
+// needs for the year (Child); a household of one adult with children is a single-parent family, whose parent lives only with its
+// children. The other fields of the spec (the housing, the cars) come with the lines that need them.
 public sealed record Household
 {
     // The most adults of a household: a couple.
     public const int MaximumAdults = 2;
+
+    // The most children of a household that the simulator compares.
+    public const int MaximumChildren = 10;
 
     // A household of one adult, who lives alone.
     public Household(int year, Money employmentIncome, Workplace? workplace = null)
@@ -19,8 +23,14 @@ public sealed record Household
     {
     }
 
-    // A household of one adult, or of two adults who are a couple, adult 1 first.
+    // A household of one adult, or of two adults who are a couple, adult 1 first, without children.
     public Household(int year, IEnumerable<Adult> adults)
+        : this(year, adults, [])
+    {
+    }
+
+    // A household of one adult, or of two adults who are a couple, adult 1 first, and its children, in the order given.
+    public Household(int year, IEnumerable<Adult> adults, IEnumerable<Child> children)
     {
         if (year is < ReferenceEdition.FirstYear or > ReferenceEdition.LastYear)
             throw new DomainException($"The year {year} of a household is not between {ReferenceEdition.FirstYear} and {ReferenceEdition.LastYear}.");
@@ -30,8 +40,15 @@ public sealed record Household
         if (all.Any(adult => adult is null))
             throw new DomainException("An adult of a household is missing.");
 
+        var allChildren = children?.ToArray() ?? throw new DomainException("A household needs its children, even none.");
+        if (allChildren.Length > MaximumChildren)
+            throw new DomainException($"A household has at most {MaximumChildren} children, not {allChildren.Length}.");
+        if (allChildren.Any(child => child is null))
+            throw new DomainException("A child of a household is missing.");
+
         Year = year;
         Adults = Array.AsReadOnly(all);
+        Children = Array.AsReadOnly(allChildren);
     }
 
     // The tax year of the comparison: a whole year of residence (docs/architecture.md, D6).
@@ -40,13 +57,26 @@ public sealed record Household
     // The adults of the household, adult 1 first.
     public IReadOnlyList<Adult> Adults { get; }
 
+    // The children of the household, in the order given; none for a household without children.
+    public IReadOnlyList<Child> Children { get; }
+
     // Whether the household is a couple, two adults.
     public bool IsCouple => Adults.Count == MaximumAdults;
+
+    // Whether the household has children.
+    public bool HasChildren => Children.Count > 0;
+
+    // The childcare of the children who are in care, in the order of the children.
+    public IReadOnlyList<Childcare.ChildcareNeed> Childcare => [.. Children.Where(child => child.Childcare is not null).Select(child => child.Childcare!)];
+
+    // The children younger than that age at the end of the year.
+    public int ChildrenUnder(int age) => Children.Count(child => child.Age < age);
 
     // The gross annual employment income of the household, that of every adult, before any contribution or tax.
     public Money EmploymentIncome => Adults.Aggregate(Money.Zero, (total, adult) => total + adult.EmploymentIncome);
 
-    public bool Equals(Household? other) => other is not null && Year == other.Year && Adults.SequenceEqual(other.Adults);
+    public bool Equals(Household? other) =>
+        other is not null && Year == other.Year && Adults.SequenceEqual(other.Adults) && Children.SequenceEqual(other.Children);
 
     public override int GetHashCode()
     {
@@ -54,6 +84,8 @@ public sealed record Household
         hash.Add(Year);
         foreach (var adult in Adults)
             hash.Add(adult);
+        foreach (var child in Children)
+            hash.Add(child);
         return hash.ToHashCode();
     }
 }

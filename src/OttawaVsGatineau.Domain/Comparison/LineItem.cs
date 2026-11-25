@@ -12,6 +12,9 @@ public sealed partial record LineItem
     // The line of the income taxes and the payroll contributions.
     public const string TaxesAndContributions = "taxes-and-contributions";
 
+    // The line of the childcare of the children, present only when a child is in care (task 2.14).
+    public const string Childcare = "childcare";
+
     public LineItem(
         string id,
         string label,

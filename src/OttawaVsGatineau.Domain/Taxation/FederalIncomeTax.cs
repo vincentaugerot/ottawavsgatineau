@@ -6,16 +6,21 @@ namespace OttawaVsGatineau.Domain.Taxation;
 // (task 2.4), whose steps carry the form each situation follows; the province of residence names the T1 (5006-R or 5005-R), whose part A
 // ends at line 76 or 77. QuebecResidentFederalIncomeTax holds it with the Quebec abatement. An adult of a couple (task 2.8) also has the
 // amount for a spouse of line 30300 (schedule 5), nil for the adult who does not claim it, and the amounts transferred from the spouse of
-// line 32600 (schedule 2), nil for a salaried adult under 65 (task 2.6); a person alone has neither line.
+// line 32600 (schedule 2), nil for a salaried adult under 65 (task 2.6); a person alone has neither line. A family (task 2.14) adds the
+// deduction for child care expenses of line 21400 (T778) to the return of the adult who claims it, which lowers its net income, and
+// the amount for an eligible dependant of line 30400 (schedule 5) to that of a parent without spouse; the other returns have neither
+// line.
 public sealed record FederalIncomeTax
 {
     public const string EmploymentIncomeLine = "federal.employment-income";
+    public const string ChildcareExpenseDeductionLine = "federal.childcare-expense-deduction";
     public const string CppEnhancedDeductionLine = "federal.cpp-enhanced-deduction";
     public const string NetIncomeLine = "federal.net-income";
     public const string TaxableIncomeLine = "federal.taxable-income";
     public const string TaxOnTaxableIncomeLine = "federal.tax-on-taxable-income";
     public const string BasicPersonalAmountLine = "federal.basic-personal-amount";
     public const string SpouseAmountLine = "federal.spouse-amount";
+    public const string EligibleDependantAmountLine = "federal.eligible-dependant-amount";
     public const string CppBaseAmountLine = "federal.cpp-base-amount";
     public const string EiPremiumAmountLine = "federal.ei-premium-amount";
     public const string QpipOutsideQuebecAmountLine = "federal.qpip-outside-quebec-amount";
@@ -36,6 +41,9 @@ public sealed record FederalIncomeTax
     // Schedule 2 of the T1, the amounts transferred from the spouse of line 32600.
     public const string SpouseTransferForm = "t1-schedule-2";
 
+    // Form T778, whose part B computes the deduction for child care expenses of line 21400.
+    public const string ChildcareExpenseDeductionForm = "t778";
+
     public FederalIncomeTax(
         Province residence,
         Money employmentIncome,
@@ -45,7 +53,9 @@ public sealed record FederalIncomeTax
         bool basicPersonalAmountReduced,
         Money canadaEmploymentAmount,
         Money nonRefundableCredits,
-        Money? spouseAmount = null)
+        Money? spouseAmount = null,
+        Money? childcareExpenseDeduction = null,
+        Money? eligibleDependantAmount = null)
     {
         if (!Enum.IsDefined(residence))
             throw new DomainException($"The province of residence {residence} of the federal income tax is not a province.");
@@ -69,6 +79,14 @@ public sealed record FederalIncomeTax
             throw new DomainException($"The Canada employment amount, {canadaEmploymentAmount}, is above the employment income, {employmentIncome}.");
         if (spouseAmount is not null && spouseAmount < Money.Zero)
             throw new DomainException($"The amount for a spouse of the federal income tax, {spouseAmount}, is negative.");
+        if (childcareExpenseDeduction is not null && childcareExpenseDeduction < Money.Zero)
+            throw new DomainException($"The deduction for child care expenses of the federal income tax, {childcareExpenseDeduction}, is negative.");
+        if (eligibleDependantAmount is not null && eligibleDependantAmount < Money.Zero)
+            throw new DomainException($"The amount for an eligible dependant of the federal income tax, {eligibleDependantAmount}, is negative.");
+        if (spouseAmount is not null && eligibleDependantAmount is not null)
+            throw new DomainException("The federal income tax of an adult of a couple has no amount for an eligible dependant: only a person without spouse claims it.");
+        if ((childcareExpenseDeduction ?? Money.Zero) + contributions.EnhancedDeduction.Amount > employmentIncome)
+            throw new DomainException($"The deductions of the federal income tax, {(childcareExpenseDeduction ?? Money.Zero) + contributions.EnhancedDeduction.Amount}, are above the employment income, {employmentIncome}.");
 
         Residence = residence;
         EmploymentIncome = employmentIncome;
@@ -78,6 +96,8 @@ public sealed record FederalIncomeTax
         CanadaEmploymentAmount = canadaEmploymentAmount;
         NonRefundableCredits = nonRefundableCredits;
         SpouseAmount = spouseAmount;
+        ChildcareExpenseDeduction = childcareExpenseDeduction;
+        EligibleDependantAmount = eligibleDependantAmount;
     }
 
     // The province of residence on December 31: the T1 that computes this tax.
@@ -89,11 +109,15 @@ public sealed record FederalIncomeTax
     // The amounts of lines 22215, 30800, 31200 and, for a resident of Quebec, 31205 or 31210.
     public FederalContributionAmounts Contributions { get; }
 
+    // Line 21400, for the adult of a family who claims it: the deduction for child care expenses of the T778; null for any other.
+    public Money? ChildcareExpenseDeduction { get; }
+
     // Line 22215.
     public Money EnhancedDeduction => Contributions.EnhancedDeduction.Amount;
 
-    // Line 23600: the employment income less the deduction, without any other.
-    public Money NetIncome => EmploymentIncome - EnhancedDeduction;
+    // Line 23600: the employment income less the deduction for child care expenses and that of the enhanced contributions, without any
+    // other.
+    public Money NetIncome => EmploymentIncome - (ChildcareExpenseDeduction ?? Money.Zero) - EnhancedDeduction;
 
     // Line 26000: the net income, without any deduction of step 4.
     public Money TaxableIncome => NetIncome;
@@ -109,6 +133,9 @@ public sealed record FederalIncomeTax
 
     // Line 30300, for an adult of a couple: the amount for its spouse, nil when the other adult claims it; null for a person alone.
     public Money? SpouseAmount { get; }
+
+    // Line 30400, for a parent without spouse: the amount for an eligible dependant; null for any other.
+    public Money? EligibleDependantAmount { get; }
 
     // Whether the tax is that of an adult of a couple, whose T1 has lines 30300 and 32600.
     public bool OfACouple => SpouseAmount is not null;
@@ -130,7 +157,7 @@ public sealed record FederalIncomeTax
 
     // Line 33500.
     public Money CreditAmounts =>
-        BasicPersonalAmount + (SpouseAmount ?? Money.Zero) + Contributions.CreditAmounts + CanadaEmploymentAmount + (OfACouple ? SpouseTransfer : Money.Zero);
+        BasicPersonalAmount + (SpouseAmount ?? Money.Zero) + (EligibleDependantAmount ?? Money.Zero) + Contributions.CreditAmounts + CanadaEmploymentAmount + (OfACouple ? SpouseTransfer : Money.Zero);
 
     // Line 33800, then 35000.
     public Money NonRefundableCredits { get; }
@@ -147,6 +174,9 @@ public sealed record FederalIncomeTax
     public ComputationTrace Trace => new(
     [
         new(EmploymentIncomeLine, "Revenus d'emploi", Form, "10100", EmploymentIncome),
+        .. ChildcareExpenseDeduction is { } childcareExpenseDeduction
+            ? [new ComputationStep(ChildcareExpenseDeductionLine, "Déduction pour frais de garde d'enfants", ChildcareExpenseDeductionForm, "partie B, lignes 4 à 9 (puis T1, 21400)", childcareExpenseDeduction)]
+            : Array.Empty<ComputationStep>(),
         Contributions.EnhancedDeduction,
         new(NetIncomeLine, "Revenu net", Form, "23600", NetIncome),
         new(TaxableIncomeLine, "Revenu imposable", Form, "26000", TaxableIncome),
@@ -156,6 +186,9 @@ public sealed record FederalIncomeTax
             : new(BasicPersonalAmountLine, "Montant personnel de base", Form, "30000", BasicPersonalAmount),
         .. SpouseAmount is { } spouseAmount
             ? [new ComputationStep(SpouseAmountLine, "Montant pour époux ou conjoint de fait", SpouseAmountForm, "lignes 1 à 5 (puis T1, 30300)", spouseAmount)]
+            : Array.Empty<ComputationStep>(),
+        .. EligibleDependantAmount is { } eligibleDependantAmount
+            ? [new ComputationStep(EligibleDependantAmountLine, "Montant pour une personne à charge admissible", SpouseAmountForm, "ligne 30400, lignes 1 à 5 (puis T1, 30400)", eligibleDependantAmount)]
             : Array.Empty<ComputationStep>(),
         .. Contributions.CreditSteps,
         new(CanadaEmploymentAmountLine, "Montant canadien pour emploi", Form, "31260", CanadaEmploymentAmount),

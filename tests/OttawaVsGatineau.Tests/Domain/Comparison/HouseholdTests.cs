@@ -1,4 +1,5 @@
 using OttawaVsGatineau.Domain;
+using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Taxation;
 
@@ -96,5 +97,36 @@ public sealed class HouseholdTests
         Should.Throw<DomainException>(() => new Household(2026, [adult, adult, adult])).Message.ShouldContain("one or two adults, not 3");
         Should.Throw<DomainException>(() => new Household(2026, [adult, null!])).Message.ShouldContain("missing");
         Should.Throw<DomainException>(() => new Household(2026, (IEnumerable<Adult>)null!)).Message.ShouldContain("needs its adults");
+    }
+
+    [Fact]
+    public void Holds_its_children_in_order_and_their_childcare()
+    {
+        var adult = new Adult(new Money(55000m));
+        Child[] children = [new(3, new ChildcareNeed(5, true, null)), new(8, null), new(1, new ChildcareNeed(3, false, new Money(54m)))];
+
+        var household = new Household(2026, [adult], children);
+
+        household.Children.ShouldBe(children);
+        household.HasChildren.ShouldBeTrue();
+        household.Childcare.ShouldBe([children[0].Childcare!, children[2].Childcare!]);
+        household.ChildrenUnder(7).ShouldBe(2);
+        household.ChildrenUnder(19).ShouldBe(3);
+        household.ShouldBe(new Household(2026, [adult], children));
+        household.ShouldNotBe(new Household(2026, [adult], [children[1], children[0], children[2]]));
+        household.ShouldNotBe(new Household(2026, [adult]));
+        household.GetHashCode().ShouldBe(new Household(2026, [adult], children).GetHashCode());
+        new Household(2026, [adult]).HasChildren.ShouldBeFalse();
+        new Household(2026, [adult]).Childcare.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Refuses_more_than_ten_children_or_a_missing_one()
+    {
+        var adult = new Adult(new Money(55000m));
+
+        Should.Throw<DomainException>(() => new Household(2026, [adult], Enumerable.Repeat(new Child(3, null), 11))).Message.ShouldContain("at most 10 children");
+        Should.Throw<DomainException>(() => new Household(2026, [adult], [null!])).Message.ShouldContain("missing");
+        Should.Throw<DomainException>(() => new Household(2026, [adult], null!)).Message.ShouldContain("even none");
     }
 }

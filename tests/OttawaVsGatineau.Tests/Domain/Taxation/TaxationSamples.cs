@@ -66,6 +66,17 @@ internal static class TaxationSamples
 
     public static CoupleParameters Couple() => new(2026, FederalSpouseAmount(), OntarioSpouseAmount());
 
+    // The amounts for the children (task 2.14): the federal amount for an eligible dependant on the thresholds of the basic personal
+    // amount, the Ontario one, and the part of the Ontario tax reduction for each dependent child.
+    public static FederalEligibleDependantAmount FederalEligibleDependantAmount() => new(BasicPersonalAmount());
+
+    public static OntarioEligibleDependantAmount OntarioEligibleDependantAmount() => new(Dollars(12000m), Dollars(11000m));
+
+    public static OntarioDependantChildReduction OntarioDependantChildReduction() => new(Dollars(500m));
+
+    public static DependantParameters Dependants() =>
+        new(2026, FederalEligibleDependantAmount(), OntarioEligibleDependantAmount(), OntarioDependantChildReduction());
+
     // An abatement of 15 % for a resident of Quebec.
     public static FederalIncomeTaxParameters FederalIncomeTax() =>
         new(2026, Brackets(), new Rate(0.10m), BasicPersonalAmount(), Dollars(1500m), new Rate(0.15m));
