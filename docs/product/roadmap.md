@@ -1972,7 +1972,7 @@ HardSlice à l'épreuve : rien (recherche et documents). Le dire dans le résum�
 
 ### 3.2 Données 2026 : les quartiers et leurs loyers
 
-- [ ] À faire.
+- [x] Fait le 2026-11-26.
 
 Contexte : les loyers de la source retenue en 3.1, par quartier et par nombre de chambres, des deux côtés, et la moyenne de chaque ville. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
 
@@ -1988,6 +1988,79 @@ Travail :
 Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; chaque prix courant a sa date de fin de validité ; le « Résultat » donne la table des loyers et la liste des quartiers sans loyer.
 
 HardSlice à l'épreuve : comme 1.6. Noter si le format ou le catalogue empêchent d'écrire une valeur légitime (le nom d'un quartier, une estimation de plusieurs captures).
+
+#### Résultat
+
+- **Fichiers** : `data/2026/ottawa/rent.json` et `data/2026/gatineau/rent.json`, les premiers des juridictions municipales, selon la section « Pour 3.2 » de [`../research/loyers.md`](../research/loyers.md) et la décision du mainteneur : `cityAverage` et `neighbourhoods.<clé>`, chacun par nombre de chambres (`studio`, `oneBedroom`, `twoBedrooms`, `threeBedroomsOrMore`), en dollars par mois. 84 loyers de 25 quartiers à Ottawa, 21 de 9 quartiers à Gatineau, et les 4 loyers de la moyenne de chaque ville : 113 valeurs citées, comme 3.1 les comptait. Les fichiers sont écrits depuis le `text.txt` des captures, ligne par ligne, et non recopiés à la main.
+- **Citations** : les quatre sources et captures de 3.1 (`schl-loyers-subdivisions-ottawa`, `schl-loyers-subdivisions-gatineau`, `schl-loyers-quartiers-ottawa`, `schl-loyers-quartiers-gatineau`, capturées le 2026-11-26), autorité B, interprétation 1, `recordedOn` 2026-11-26, statut `captured` par `agent`, et `validUntil` 2026-12-31 sur chaque loyer (un prix courant, D3). La citation copie la ligne du tableau depuis son nom jusqu'à la colonne du loyer (`"Alta Vista 1 292 a 1 605 b"`), la moyenne de la ville comprise : une précision de la citation type de 3.1, qui donnait toute la ligne de la ville à ses quatre loyers, pour que la dernière cellule de chaque citation soit son loyer. La justification nomme la cote de chaque loyer, et pour les cinq cotes « d » la décision du mainteneur. Aucune page n'a eu à être recapturée : chaque citation est dans le texte de sa capture. Aucune source nouvelle au registre (101).
+- **Aucune estimation D**, aucune méthode dans `docs/methods/` : la décision de 3.1 n'en demande pas.
+- **Le nom d'un quartier**, écrit dans `data/README.md` (« Loyers et quartiers ») : la clé dans `data/` dérive mécaniquement du nom de la ligne de la SCHL (sa partie avant la première barre oblique, sans parenthèses ni accents, en camelCase : `orleansEst`, `quartierChinois`, `lacDesFees`) ; le nom de la SCHL est au début de la `quote` de chaque loyer ; le code de l'API est la clé en kebab-case, et le nom affiché ira dans le contrat de `Housing` (3.6). La règle de dérivation remplace les clés libres que 3.1 proposait (`quartierChinoisHintonburg` y devient `quartierChinois`) : elle se vérifie sans table à tenir.
+- **Le contrôle de test** : `RentTables` (tests unitaires, à côté d'`EffectivePeriods`), que `ReferenceDataTests` lance sur les vraies données, vérifie chaque fichier `rent` : sa forme, `validUntil` sur chaque loyer, la citation qui s'arrête à la colonne du loyer et dont la dernière cellule est la valeur, les loyers d'une ligne cités sur la même ligne, source et capture, la clé dérivée du nom de la ligne, la moyenne de la ville présente ; `RentTablesTests` couvre sa règle de clé et chacun de ses refus (20 tests). Le test des vraies données compte aussi les quartiers (25 et 9), les loyers (84 et 21), les cotes « d » (5) et les moyennes des villes.
+
+Loyers mensuels moyens d'octobre 2025, avec leur cote ; `**` : supprimé par la SCHL, absent du fichier.
+
+| Ottawa : clé | Nom de la SCHL | Studio | 1 ch. | 2 ch. | 3 ch. + |
+|---|---|---|---|---|---|
+| `cityAverage` | Ottawa (CV) | 1 332 a | 1 597 a | 1 918 a | 2 078 a |
+| `altaVista` | Alta Vista | 1 292 a | 1 605 b | 1 907 b | ** |
+| `barrhaven` | Barrhaven/Nepean (zones rurales) | ** | ** | ** | 1 997 a |
+| `basseVille` | Basse-ville | 1 402 b | 1 780 b | 2 067 c | ** |
+| `bayshore` | Bayshore/Crystal Beach/West College | ** | 1 629 c | 1 799 c | 2 029 c |
+| `beaconHill` | Beacon Hill/Cyrville | ** | 1 713 a | 1 847 c | 1 795 b |
+| `britannia` | Britannia/Lincoln Heights | 1 237 b | 1 420 a | 1 679 a | 2 056 b |
+| `carlington` | Carlington | 1 160 a | 1 367 a | 1 556 a | 2 068 b |
+| `centreVille` | Centre-ville | 1 358 a | 1 601 a | 2 021 a | 2 413 b |
+| `centreVilleOuest` | Centre-ville Ouest/Fisher Park | 1 327 c | 1 692 d | 2 028 c | ** |
+| `coteDeSable` | Côte-de-Sable | 1 342 a | 1 611 a | 2 158 b | 2 824 b |
+| `glebe` | Glebe | 1 357 b | 1 770 b | 1 992 b | 2 440 c |
+| `gloucester` | Gloucester/Orléans (Ouest) | 1 179 a | 1 494 b | 1 921 b | 1 814 b |
+| `hamptonPark` | Hampton Park | ** | ** | 1 983 c | ** |
+| `huntClub` | Hunt Club/South Keys | 1 007 a | 1 440 a | 1 768 b | 2 284 a |
+| `iris` | Iris/Queensway Terrace/Whitehaven | 1 142 a | 1 370 a | 1 635 a | 1 928 b |
+| `kanata` | Kanata/Stittsville | 1 847 a | 2 109 a | 2 527 a | ** |
+| `knoxdale` | Knoxdale/Merivale/East College | 1 392 a | 1 517 a | 1 800 a | 2 123 a |
+| `newEdinburgh` | New Edinburgh/Manor Park/Rockcliffe Park | 1 132 a | 1 354 b | 1 650 b | 1 654 b |
+| `orleansEst` | Orléans (Es)t/Ottawa (zones rurales Est) | ** | 2 004 a | 2 465 a | 2 766 a |
+| `overbrook` | Overbrook/Castle Heights | 1 168 a | 1 687 b | 2 108 c | 1 608 b |
+| `quartierChinois` | Quartier chinois/Hintonburg | 1 341 b | 1 726 a | 2 213 b | ** |
+| `vanier` | Vanier | 1 122 b | 1 407 a | 1 518 b | 1 721 c |
+| `vieilOttawaSud` | Vieil Ottawa-Sud | 1 319 c | 1 784 b | 2 123 b | 2 077 c |
+| `westboroNord` | Westboro Nord/Pré Tunney | 1 461 b | 1 625 b | 2 188 b | ** |
+| `westboroSud` | Westboro Sud | 1 196 a | 1 384 a | 1 649 b | ** |
+
+| Gatineau : clé | Nom de la SCHL | Studio | 1 ch. | 2 ch. | 3 ch. + |
+|---|---|---|---|---|---|
+| `cityAverage` | Gatineau (V) | 1 046 c | 1 360 a | 1 450 a | 1 506 b |
+| `centreVille` | Centre-ville | ** | 1 737 b | 1 893 c | 2 302 d |
+| `duMoulin` | Du Moulin | ** | ** | 1 303 c | 1 233 c |
+| `lacDeschenes` | Lac-Deschênes | 1 282 b | ** | ** | 1 927 d |
+| `lacDesFees` | Lac-des-Fées/Mont-Bleu/Hautes-Plaines | 895 d | 1 153 b | 1 218 b | ** |
+| `lePlateau` | Le Plateau | 1 598 a | 1 658 a | 1 771 a | 2 007 b |
+| `lesGolfs` | Les Golfs | ** | 1 746 a | 2 169 b | ** |
+| `massonAngers` | Masson-Angers | ** | ** | ** | 1 830 a |
+| `riviereBlanche` | Rivière-Blanche | ** | ** | 1 448 c | ** |
+| `riviereGatineau` | Rivière-Gatineau/Les Rapides | ** | 956 b | 1 158 b | 1 198 d |
+
+**Les quartiers sans loyer publié**, par nombre de chambres (16 cellules à Ottawa, 15 à Gatineau, jamais estimées) :
+
+| Nombre de chambres | Ottawa | Gatineau |
+|---|---|---|
+| Studio | `barrhaven`, `bayshore`, `beaconHill`, `hamptonPark`, `orleansEst` | `centreVille`, `duMoulin`, `lesGolfs`, `massonAngers`, `riviereBlanche`, `riviereGatineau` |
+| 1 chambre | `barrhaven`, `hamptonPark` | `duMoulin`, `lacDeschenes`, `massonAngers`, `riviereBlanche` |
+| 2 chambres | `barrhaven` | `lacDeschenes`, `massonAngers` |
+| 3 chambres et plus | `altaVista`, `basseVille`, `centreVilleOuest`, `hamptonPark`, `kanata`, `quartierChinois`, `westboroNord`, `westboroSud` | `lacDesFees`, `lesGolfs`, `riviereBlanche` |
+
+Les moyennes des deux villes sont complètes. Les quartiers des huit cas de 3.4 publient les deux loyers dont ils ont besoin (`orleansEst` : 2 004 $ et 2 766 $ ; `lePlateau` : 1 658 $ et 2 007 $).
+
+- **Comment le calcul devra traiter une cellule absente** (à décider en 3.6) : la recommandation est un 400 qui nomme le champ du quartier, comme la description de 3.6 le prévoit déjà, et non la moyenne de la ville en hypothèse : la moyenne de la ville n'est pas le loyer du quartier, et la mettre à sa place changerait l'écart entre les deux côtés sans que le foyer l'ait choisi. Pour que le site n'offre jamais ce choix, `GetNeighbourhoods` rend avec chaque quartier les nombres de chambres qu'il publie. L'autre choix reste possible : la moyenne de la ville, avec une hypothèse qui le dit.
+- `bash scripts/check.sh` : code 0 (2 046 tests unitaires, 21 de plus : `RentTablesTests` et le test des vraies données ; 91 d'architecture, 124 d'intégration). L'empreinte de l'édition change avec les deux fichiers, comme à chaque tâche de données ; aucun calcul ni aucune valeur attendue ne change.
+- HardSlice : aucune entrée ajoutée au journal des frictions, rien ne touchait HardSlice (des données JSON et un test de données). Le format de `data/` (propre au dépôt) a permis d'écrire chaque loyer légitime ; le nom d'un quartier, un texte qu'il refuse, n'en a pas eu besoin : la clé se dérive du nom de la SCHL, que la citation porte déjà. Aucune estimation de plusieurs captures n'était à écrire.
+
+#### Ce qui change les tâches suivantes
+
+- **3.4** : `household.annualRent` d'un cas du logement vaut 12 fois `$.neighbourhoods.<clé>.<chambres>` ou `$.cityAverage.<chambres>` de son côté ; les clés des quartiers des cas sont `orleansEst` et `lePlateau`, et le format du logement d'un cas les reprend (en kebab-case si le cas suit l'API).
+- **3.6** : `HousingReference` lit `data/<année>/<ville>/rent.json` par ses chemins ; le nom affiché de chaque quartier entre dans le contrat de `Housing`, avec le test qui rapproche chaque clé de son nom, de chaque côté (le nom de la SCHL se lit au début de la `quote`, et `RentTables.KeyOf` en donne la clé). Une cellule absente est la décision de 3.6 (plus haut). La confiance d'un loyer passe à « À confirmer » après le 2026-12-31 (`validUntil`), même contre-vérifié. Les hypothèses du poste nomment les cotes « d » (cinq cellules) et la cote du loyer servi.
+- **2027** : l'enquête d'octobre 2026 de la SCHL (décembre 2026) se capture sous de nouveaux identifiants pour `data/2027/<ville>/rent.json`, `validUntil` 2027-12-31 ; un quartier renommé par la SCHL change de clé, et la tâche le dit pour les URL du site.
 
 ### 3.3 Données 2026 : l'électricité et le chauffage
 

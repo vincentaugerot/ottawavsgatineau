@@ -39,6 +39,31 @@ public sealed partial class ReferenceDataTests
     }
 
     [Fact]
+    public void Every_rent_of_the_reference_data_is_the_cell_of_its_row_under_the_key_of_its_neighbourhood()
+    {
+        var catalog = ReferenceCatalog.LoadEmbedded();
+
+        RentTables.ErrorsOf(catalog).ShouldBeEmpty();
+        // The neighbourhoods of the SCHL in each city that publish at least one rent (docs/research/loyers.md, section 2), and the
+        // rents they publish, five of them rated d, written as the others (decision of the maintainer of 2026-11-26).
+        var ottawa = catalog.Document(2026, Jurisdiction.Ottawa, RentTables.Subject);
+        var gatineau = catalog.Document(2026, Jurisdiction.Gatineau, RentTables.Subject);
+        Neighbourhoods(ottawa).Count.ShouldBe(25);
+        Neighbourhoods(gatineau).Count.ShouldBe(9);
+        ottawa.Values.Count(value => value.Path.StartsWith("$.neighbourhoods.", StringComparison.Ordinal)).ShouldBe(84);
+        gatineau.Values.Count(value => value.Path.StartsWith("$.neighbourhoods.", StringComparison.Ordinal)).ShouldBe(21);
+        RentTables.Bedrooms.Select(bedrooms => ottawa.Value($"$.cityAverage.{bedrooms}").Value).ShouldBe([1332m, 1597m, 1918m, 2078m]);
+        RentTables.Bedrooms.Select(bedrooms => gatineau.Value($"$.cityAverage.{bedrooms}").Value).ShouldBe([1046m, 1360m, 1450m, 1506m]);
+        new[] { ottawa, gatineau }.SelectMany(document => document.Values)
+            .Count(value => value.Value.Citation.Quote.EndsWith(" d", StringComparison.Ordinal)).ShouldBe(5);
+    }
+
+    private static HashSet<string> Neighbourhoods(ReferenceDocument document) =>
+        document.Values.Where(value => value.Path.StartsWith("$.neighbourhoods.", StringComparison.Ordinal))
+            .Select(value => value.Path.Split('.')[2])
+            .ToHashSet(StringComparer.Ordinal);
+
+    [Fact]
     public void The_examples_of_the_README_of_data_are_valid_and_quoted_in_their_capture()
     {
         var readme = File.ReadAllText(Path.Combine(Repository.Data, "README.md"));

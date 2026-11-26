@@ -1,0 +1,1819 @@
+{
+  "year": 2026,
+  "jurisdiction": "ottawa",
+  "subject": "rent",
+  "cityAverage": {
+    "studio": {
+      "value": 1332,
+      "citation": {
+        "source": "schl-loyers-subdivisions-ottawa",
+        "quote": "Ottawa (CV) 1 332 a",
+        "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par subdivision de recensement », octobre 2025, En rangée / Appartements, ligne « Ottawa (CV) », colonne « Studio »",
+        "capture": "2026-11-26-schl-loyers-subdivisions-ottawa",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        },
+        "validUntil": "2026-12-31"
+      }
+    },
+    "oneBedroom": {
+      "value": 1597,
+      "citation": {
+        "source": "schl-loyers-subdivisions-ottawa",
+        "quote": "Ottawa (CV) 1 332 a 1 597 a",
+        "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par subdivision de recensement », octobre 2025, En rangée / Appartements, ligne « Ottawa (CV) », colonne « 1 chambre »",
+        "capture": "2026-11-26-schl-loyers-subdivisions-ottawa",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        },
+        "validUntil": "2026-12-31"
+      }
+    },
+    "twoBedrooms": {
+      "value": 1918,
+      "citation": {
+        "source": "schl-loyers-subdivisions-ottawa",
+        "quote": "Ottawa (CV) 1 332 a 1 597 a 1 918 a",
+        "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par subdivision de recensement », octobre 2025, En rangée / Appartements, ligne « Ottawa (CV) », colonne « 2 chambres »",
+        "capture": "2026-11-26-schl-loyers-subdivisions-ottawa",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        },
+        "validUntil": "2026-12-31"
+      }
+    },
+    "threeBedroomsOrMore": {
+      "value": 2078,
+      "citation": {
+        "source": "schl-loyers-subdivisions-ottawa",
+        "quote": "Ottawa (CV) 1 332 a 1 597 a 1 918 a 2 078 a",
+        "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par subdivision de recensement », octobre 2025, En rangée / Appartements, ligne « Ottawa (CV) », colonne « 3 chambres + »",
+        "capture": "2026-11-26-schl-loyers-subdivisions-ottawa",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        },
+        "validUntil": "2026-12-31"
+      }
+    }
+  },
+  "neighbourhoods": {
+    "altaVista": {
+      "studio": {
+        "value": 1292,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Alta Vista 1 292 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Alta Vista », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1605,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Alta Vista 1 292 a 1 605 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Alta Vista », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1907,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Alta Vista 1 292 a 1 605 b 1 907 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Alta Vista », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "barrhaven": {
+      "threeBedroomsOrMore": {
+        "value": 1997,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Barrhaven/Nepean (zones rurales) ** ** ** 1 997 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Barrhaven/Nepean (zones rurales) », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "basseVille": {
+      "studio": {
+        "value": 1402,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Basse-ville 1 402 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Basse-ville », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1780,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Basse-ville 1 402 b 1 780 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Basse-ville », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2067,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Basse-ville 1 402 b 1 780 b 2 067 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Basse-ville », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "bayshore": {
+      "oneBedroom": {
+        "value": 1629,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Bayshore/Crystal Beach/West College ** 1 629 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Bayshore/Crystal Beach/West College », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1799,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Bayshore/Crystal Beach/West College ** 1 629 c 1 799 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Bayshore/Crystal Beach/West College », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2029,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Bayshore/Crystal Beach/West College ** 1 629 c 1 799 c 2 029 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Bayshore/Crystal Beach/West College », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "beaconHill": {
+      "oneBedroom": {
+        "value": 1713,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Beacon Hill/Cyrville ** 1 713 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Beacon Hill/Cyrville », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1847,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Beacon Hill/Cyrville ** 1 713 a 1 847 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Beacon Hill/Cyrville », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 1795,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Beacon Hill/Cyrville ** 1 713 a 1 847 c 1 795 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Beacon Hill/Cyrville », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "britannia": {
+      "studio": {
+        "value": 1237,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Britannia/Lincoln Heights 1 237 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Britannia/Lincoln Heights », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1420,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Britannia/Lincoln Heights 1 237 b 1 420 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Britannia/Lincoln Heights », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1679,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Britannia/Lincoln Heights 1 237 b 1 420 a 1 679 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Britannia/Lincoln Heights », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2056,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Britannia/Lincoln Heights 1 237 b 1 420 a 1 679 a 2 056 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Britannia/Lincoln Heights », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "carlington": {
+      "studio": {
+        "value": 1160,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Carlington 1 160 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Carlington », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1367,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Carlington 1 160 a 1 367 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Carlington », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1556,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Carlington 1 160 a 1 367 a 1 556 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Carlington », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2068,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Carlington 1 160 a 1 367 a 1 556 a 2 068 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Carlington », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "centreVille": {
+      "studio": {
+        "value": 1358,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Centre-ville 1 358 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1601,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Centre-ville 1 358 a 1 601 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2021,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Centre-ville 1 358 a 1 601 a 2 021 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2413,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Centre-ville 1 358 a 1 601 a 2 021 a 2 413 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "centreVilleOuest": {
+      "studio": {
+        "value": 1327,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Centre-ville Ouest/Fisher Park 1 327 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville Ouest/Fisher Park », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1692,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Centre-ville Ouest/Fisher Park 1 327 c 1 692 d",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville Ouest/Fisher Park », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « d » qui le suit est sa cote de fiabilité (passable, à utiliser avec prudence), écrite comme les autres selon la décision du mainteneur du 2026-11-26, et dite dans l’hypothèse du poste ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2028,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Centre-ville Ouest/Fisher Park 1 327 c 1 692 d 2 028 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville Ouest/Fisher Park », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "coteDeSable": {
+      "studio": {
+        "value": 1342,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Côte-de-Sable 1 342 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Côte-de-Sable », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1611,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Côte-de-Sable 1 342 a 1 611 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Côte-de-Sable », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2158,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Côte-de-Sable 1 342 a 1 611 a 2 158 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Côte-de-Sable », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2824,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Côte-de-Sable 1 342 a 1 611 a 2 158 b 2 824 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Côte-de-Sable », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "glebe": {
+      "studio": {
+        "value": 1357,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Glebe 1 357 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Glebe », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1770,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Glebe 1 357 b 1 770 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Glebe », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1992,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Glebe 1 357 b 1 770 b 1 992 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Glebe », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2440,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Glebe 1 357 b 1 770 b 1 992 b 2 440 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Glebe », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "gloucester": {
+      "studio": {
+        "value": 1179,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Gloucester/Orléans (Ouest) 1 179 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Gloucester/Orléans (Ouest) », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1494,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Gloucester/Orléans (Ouest) 1 179 a 1 494 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Gloucester/Orléans (Ouest) », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1921,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Gloucester/Orléans (Ouest) 1 179 a 1 494 b 1 921 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Gloucester/Orléans (Ouest) », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 1814,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Gloucester/Orléans (Ouest) 1 179 a 1 494 b 1 921 b 1 814 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Gloucester/Orléans (Ouest) », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "hamptonPark": {
+      "twoBedrooms": {
+        "value": 1983,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Hampton Park ** ** 1 983 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Hampton Park », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "huntClub": {
+      "studio": {
+        "value": 1007,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Hunt Club/South Keys 1 007 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Hunt Club/South Keys », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1440,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Hunt Club/South Keys 1 007 a 1 440 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Hunt Club/South Keys », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1768,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Hunt Club/South Keys 1 007 a 1 440 a 1 768 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Hunt Club/South Keys », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2284,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Hunt Club/South Keys 1 007 a 1 440 a 1 768 b 2 284 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Hunt Club/South Keys », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "iris": {
+      "studio": {
+        "value": 1142,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Iris/Queensway Terrace/Whitehaven 1 142 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Iris/Queensway Terrace/Whitehaven », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1370,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Iris/Queensway Terrace/Whitehaven 1 142 a 1 370 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Iris/Queensway Terrace/Whitehaven », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1635,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Iris/Queensway Terrace/Whitehaven 1 142 a 1 370 a 1 635 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Iris/Queensway Terrace/Whitehaven », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 1928,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Iris/Queensway Terrace/Whitehaven 1 142 a 1 370 a 1 635 a 1 928 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Iris/Queensway Terrace/Whitehaven », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "kanata": {
+      "studio": {
+        "value": 1847,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Kanata/Stittsville 1 847 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Kanata/Stittsville », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 2109,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Kanata/Stittsville 1 847 a 2 109 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Kanata/Stittsville », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2527,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Kanata/Stittsville 1 847 a 2 109 a 2 527 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Kanata/Stittsville », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "knoxdale": {
+      "studio": {
+        "value": 1392,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Knoxdale/Merivale/East College 1 392 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Knoxdale/Merivale/East College », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1517,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Knoxdale/Merivale/East College 1 392 a 1 517 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Knoxdale/Merivale/East College », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1800,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Knoxdale/Merivale/East College 1 392 a 1 517 a 1 800 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Knoxdale/Merivale/East College », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2123,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Knoxdale/Merivale/East College 1 392 a 1 517 a 1 800 a 2 123 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Knoxdale/Merivale/East College », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "newEdinburgh": {
+      "studio": {
+        "value": 1132,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "New Edinburgh/Manor Park/Rockcliffe Park 1 132 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « New Edinburgh/Manor Park/Rockcliffe Park », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1354,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "New Edinburgh/Manor Park/Rockcliffe Park 1 132 a 1 354 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « New Edinburgh/Manor Park/Rockcliffe Park », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1650,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "New Edinburgh/Manor Park/Rockcliffe Park 1 132 a 1 354 b 1 650 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « New Edinburgh/Manor Park/Rockcliffe Park », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 1654,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "New Edinburgh/Manor Park/Rockcliffe Park 1 132 a 1 354 b 1 650 b 1 654 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « New Edinburgh/Manor Park/Rockcliffe Park », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "orleansEst": {
+      "oneBedroom": {
+        "value": 2004,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Orléans (Es)t/Ottawa (zones rurales Est) ** 2 004 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Orléans (Es)t/Ottawa (zones rurales Est) », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2465,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Orléans (Es)t/Ottawa (zones rurales Est) ** 2 004 a 2 465 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Orléans (Es)t/Ottawa (zones rurales Est) », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2766,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Orléans (Es)t/Ottawa (zones rurales Est) ** 2 004 a 2 465 a 2 766 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Orléans (Es)t/Ottawa (zones rurales Est) », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "overbrook": {
+      "studio": {
+        "value": 1168,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Overbrook/Castle Heights 1 168 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Overbrook/Castle Heights », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1687,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Overbrook/Castle Heights 1 168 a 1 687 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Overbrook/Castle Heights », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2108,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Overbrook/Castle Heights 1 168 a 1 687 b 2 108 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Overbrook/Castle Heights », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 1608,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Overbrook/Castle Heights 1 168 a 1 687 b 2 108 c 1 608 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Overbrook/Castle Heights », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "quartierChinois": {
+      "studio": {
+        "value": 1341,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Quartier chinois/Hintonburg 1 341 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Quartier chinois/Hintonburg », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1726,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Quartier chinois/Hintonburg 1 341 b 1 726 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Quartier chinois/Hintonburg », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2213,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Quartier chinois/Hintonburg 1 341 b 1 726 a 2 213 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Quartier chinois/Hintonburg », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "vanier": {
+      "studio": {
+        "value": 1122,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Vanier 1 122 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Vanier », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1407,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Vanier 1 122 b 1 407 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Vanier », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1518,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Vanier 1 122 b 1 407 a 1 518 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Vanier », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 1721,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Vanier 1 122 b 1 407 a 1 518 b 1 721 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Vanier », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "vieilOttawaSud": {
+      "studio": {
+        "value": 1319,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Vieil Ottawa-Sud 1 319 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Vieil Ottawa-Sud », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1784,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Vieil Ottawa-Sud 1 319 c 1 784 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Vieil Ottawa-Sud », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2123,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Vieil Ottawa-Sud 1 319 c 1 784 b 2 123 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Vieil Ottawa-Sud », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2077,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Vieil Ottawa-Sud 1 319 c 1 784 b 2 123 b 2 077 c",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Vieil Ottawa-Sud », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "westboroNord": {
+      "studio": {
+        "value": 1461,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Westboro Nord/Pré Tunney 1 461 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Westboro Nord/Pré Tunney », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1625,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Westboro Nord/Pré Tunney 1 461 b 1 625 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Westboro Nord/Pré Tunney », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2188,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Westboro Nord/Pré Tunney 1 461 b 1 625 b 2 188 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Westboro Nord/Pré Tunney », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "westboroSud": {
+      "studio": {
+        "value": 1196,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Westboro Sud 1 196 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Westboro Sud », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1384,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Westboro Sud 1 196 a 1 384 a",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Westboro Sud », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1649,
+        "citation": {
+          "source": "schl-loyers-quartiers-ottawa",
+          "quote": "Westboro Sud 1 196 a 1 384 a 1 649 b",
+          "location": "Tableau « Ottawa – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Westboro Sud », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-ottawa",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    }
+  }
+}

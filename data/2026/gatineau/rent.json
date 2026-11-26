@@ -1,0 +1,527 @@
+{
+  "year": 2026,
+  "jurisdiction": "gatineau",
+  "subject": "rent",
+  "cityAverage": {
+    "studio": {
+      "value": 1046,
+      "citation": {
+        "source": "schl-loyers-subdivisions-gatineau",
+        "quote": "Gatineau (V) 1 046 c",
+        "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par subdivision de recensement », octobre 2025, En rangée / Appartements, ligne « Gatineau (V) », colonne « Studio »",
+        "capture": "2026-11-26-schl-loyers-subdivisions-gatineau",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        },
+        "validUntil": "2026-12-31"
+      }
+    },
+    "oneBedroom": {
+      "value": 1360,
+      "citation": {
+        "source": "schl-loyers-subdivisions-gatineau",
+        "quote": "Gatineau (V) 1 046 c 1 360 a",
+        "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par subdivision de recensement », octobre 2025, En rangée / Appartements, ligne « Gatineau (V) », colonne « 1 chambre »",
+        "capture": "2026-11-26-schl-loyers-subdivisions-gatineau",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        },
+        "validUntil": "2026-12-31"
+      }
+    },
+    "twoBedrooms": {
+      "value": 1450,
+      "citation": {
+        "source": "schl-loyers-subdivisions-gatineau",
+        "quote": "Gatineau (V) 1 046 c 1 360 a 1 450 a",
+        "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par subdivision de recensement », octobre 2025, En rangée / Appartements, ligne « Gatineau (V) », colonne « 2 chambres »",
+        "capture": "2026-11-26-schl-loyers-subdivisions-gatineau",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        },
+        "validUntil": "2026-12-31"
+      }
+    },
+    "threeBedroomsOrMore": {
+      "value": 1506,
+      "citation": {
+        "source": "schl-loyers-subdivisions-gatineau",
+        "quote": "Gatineau (V) 1 046 c 1 360 a 1 450 a 1 506 b",
+        "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par subdivision de recensement », octobre 2025, En rangée / Appartements, ligne « Gatineau (V) », colonne « 3 chambres + »",
+        "capture": "2026-11-26-schl-loyers-subdivisions-gatineau",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        },
+        "validUntil": "2026-12-31"
+      }
+    }
+  },
+  "neighbourhoods": {
+    "centreVille": {
+      "oneBedroom": {
+        "value": 1737,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Centre-ville ** 1 737 b",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1893,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Centre-ville ** 1 737 b 1 893 c",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2302,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Centre-ville ** 1 737 b 1 893 c 2 302 d",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Centre-ville », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « d » qui le suit est sa cote de fiabilité (passable, à utiliser avec prudence), écrite comme les autres selon la décision du mainteneur du 2026-11-26, et dite dans l’hypothèse du poste ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "duMoulin": {
+      "twoBedrooms": {
+        "value": 1303,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Du Moulin ** ** 1 303 c",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Du Moulin », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 1233,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Du Moulin ** ** 1 303 c 1 233 c",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Du Moulin », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "lacDeschenes": {
+      "studio": {
+        "value": 1282,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Lac-Deschênes 1 282 b",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Lac-Deschênes », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 1927,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Lac-Deschênes 1 282 b ** ** 1 927 d",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Lac-Deschênes », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « d » qui le suit est sa cote de fiabilité (passable, à utiliser avec prudence), écrite comme les autres selon la décision du mainteneur du 2026-11-26, et dite dans l’hypothèse du poste ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "lacDesFees": {
+      "studio": {
+        "value": 895,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Lac-des-Fées/Mont-Bleu/Hautes-Plaines 895 d",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Lac-des-Fées/Mont-Bleu/Hautes-Plaines », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « d » qui le suit est sa cote de fiabilité (passable, à utiliser avec prudence), écrite comme les autres selon la décision du mainteneur du 2026-11-26, et dite dans l’hypothèse du poste ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1153,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Lac-des-Fées/Mont-Bleu/Hautes-Plaines 895 d 1 153 b",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Lac-des-Fées/Mont-Bleu/Hautes-Plaines », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1218,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Lac-des-Fées/Mont-Bleu/Hautes-Plaines 895 d 1 153 b 1 218 b",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Lac-des-Fées/Mont-Bleu/Hautes-Plaines », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "lePlateau": {
+      "studio": {
+        "value": 1598,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Le Plateau 1 598 a",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Le Plateau », colonne « Studio »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "oneBedroom": {
+        "value": 1658,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Le Plateau 1 598 a 1 658 a",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Le Plateau », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1771,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Le Plateau 1 598 a 1 658 a 1 771 a",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Le Plateau », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 2007,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Le Plateau 1 598 a 1 658 a 1 771 a 2 007 b",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Le Plateau », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "lesGolfs": {
+      "oneBedroom": {
+        "value": 1746,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Les Golfs ** 1 746 a",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Les Golfs », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 2169,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Les Golfs ** 1 746 a 2 169 b",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Les Golfs », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "massonAngers": {
+      "threeBedroomsOrMore": {
+        "value": 1830,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Masson-Angers ** ** ** 1 830 a",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Masson-Angers », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "riviereBlanche": {
+      "twoBedrooms": {
+        "value": 1448,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Rivière-Blanche ** ** 1 448 c",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Rivière-Blanche », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    "riviereGatineau": {
+      "oneBedroom": {
+        "value": 956,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Rivière-Gatineau/Les Rapides ** 956 b",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Rivière-Gatineau/Les Rapides », colonne « 1 chambre »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "twoBedrooms": {
+        "value": 1158,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Rivière-Gatineau/Les Rapides ** 956 b 1 158 b",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Rivière-Gatineau/Les Rapides », colonne « 2 chambres »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      },
+      "threeBedroomsOrMore": {
+        "value": 1198,
+        "citation": {
+          "source": "schl-loyers-quartiers-gatineau",
+          "quote": "Rivière-Gatineau/Les Rapides ** 956 b 1 158 b 1 198 d",
+          "location": "Tableau « Gatineau – Loyer moyen, selon le nombre de chambres par quartier », octobre 2025, En rangée / Appartements, ligne « Rivière-Gatineau/Les Rapides », colonne « 3 chambres + »",
+          "capture": "2026-11-26-schl-loyers-quartiers-gatineau",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « d » qui le suit est sa cote de fiabilité (passable, à utiliser avec prudence), écrite comme les autres selon la décision du mainteneur du 2026-11-26, et dite dans l’hypothèse du poste ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          },
+          "validUntil": "2026-12-31"
+        }
+      }
+    }
+  }
+}
