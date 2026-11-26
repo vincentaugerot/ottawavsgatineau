@@ -1885,6 +1885,24 @@ Tâches proposées le 2026-11-25 par la tâche 2.16, à valider par le mainteneu
 - **Le site est la phase 4** : la phase 3 ne touche pas `web/`. Les « Ce qui change » de 2.14 et 2.15 qui nomment « le site (phase 3) » parlent de la phase 4.
 - Le check de fin de phase 2 : 1 951 tests unitaires, 91 d'architecture, 122 d'intégration ; `pnpm --dir tools/capture test` : 95 tests.
 
+### 3.H HardSlice 0.3.0-preview.3 : mise à niveau et retrait des contournements
+
+- [ ] À faire. En premier, avant 3.1 (demandée par le mainteneur le 2026-11-26).
+
+Contexte : HardSlice `0.3.0-preview.3` est publié sur NuGet.org depuis le 2026-11-26. Il répond au journal des frictions de la phase 2 (arbitrage 30 du backlog HardSlice, PB-121 à PB-128) : `hardslice-value-object --fields` prend une liste (`<Type>[]`) et un type d'un autre module (`<Module>.<Type>`, qui écrit son `using`), `hardslice-query --result computed-many` calcule une liste sans agrégat, `app.StartFailure<TException>()` dans `AppFactory`, la ligne `dotnet new install` à la fin de `dotnet hardslice upgrade` et l'avertissement du check, un `AGENTS.md` généré qui laisse un agent lancer la mise à niveau quand sa tâche le demande (paragraphe des fichiers protégés écrit une phrase par ligne), et la consigne des skills sur la troisième forme d'un service du domaine et les cas tranchés seuls en phase 2. Son essai sur un clone jetable de ce dépôt (commit `90d5f1b`, PB-127) : 8 fichiers HardSlice réécrits, `AppFactory.cs` et `BuiltAtStartTests.cs` mis à jour, un seul conflit, dans `AGENTS.md`.
+
+À lire : `AGENTS.md` (Forbidden), la section `0.3.0-preview.3` de `../hardslice/CHANGELOG.md` et les statuts de PB-121 à PB-127 dans `../hardslice/docs/design/product-backlog.md` (le lire, ne jamais le modifier), `docs/hardslice-friction.md`, puis, après la mise à niveau, les skills `add-aggregate`, `add-module` et `add-slice`.
+
+Travail :
+1. **La mise à niveau, seule dans son commit**, comme 2.H : depuis un arbre sans changement, `dotnet tool update hardslice.tool --local --version 0.3.0-preview.3`, `dotnet hardslice upgrade`, puis la ligne `dotnet new install` qu'il imprime. Dans le conflit d'`AGENTS.md`, garder les lignes du template et écrire sur sa propre ligne la précision du mainteneur (la tâche qui demande la mise à niveau est une tâche de ce fichier). Un conflit dans un fichier protégé arrête la tâche. Puis `bash scripts/check.sh`, et un commit `build: upgrade HardSlice to 0.3.0-preview.3` qui liste chaque fichier protégé changé.
+2. **`StartFailure`** : le retirer au profit d'`app.StartFailure<ReferenceDataException>()` (PB-123).
+3. **`GetSources`** : la régénérer avec `--result computed-many --dto SourceDto` (PB-122), comme 2.H l'a fait pour `CompareHouseholds`, sa réponse HTTP identique.
+4. **Les quatre réductions de l'allocation canadienne pour enfants** : `CanadaChildBenefit` redevient une liste (`Reductions:CanadaChildBenefitReduction[]`, PB-121), généré à nouveau, aucun résultat changé. Les autres value objects à liste ou à `using` écrits à la main gardent leur forme (PB-127).
+5. **`AGENTS.md`, `docs/architecture.md` et ce fichier** : la version, les exceptions de D6 (une liste sans agrégat n'en est plus une), la phrase de `dotnet new install` que l'outil dit désormais, et ce que les tâches de la phase 3 reprennent (`--fields`, 3.5, 3.6).
+6. **Le journal des frictions** : l'en-tête et le statut de chaque entrée, avec le ticket qui la ferme et le contournement retiré, ou pourquoi elle reste ouverte ; une entrée nouvelle pour chaque friction de cette mise à niveau.
+
+Critères d'acceptation : `Directory.HardSlice.props` et `.config/dotnet-tools.json` à `0.3.0-preview.3`, la mise à niveau dans un commit à elle, aucun fichier protégé édité à la main ; les réponses de `GET /sources` et de `GET /comparisons` des 36 cas identiques ; aucune valeur attendue changée ; chaque entrée du journal a son statut à jour ; le check réussit.
+
 ### 3.1 Recherche : les loyers par quartier des deux villes
 
 - [ ] À faire.
