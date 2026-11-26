@@ -308,47 +308,12 @@ public sealed class HouseholdBudgetTests
     [Fact]
     public void Refuses_missing_parameters()
     {
-        object?[] valid =
-        [
-            FederalPayroll(), FederalIncomeTax(), OntarioIncomeTax(), new[] { OntarioValue }, QuebecPayroll(), QuebecIncomeTax(), new[] { QuebecValue },
-            QuebecCommuterPayroll(), new[] { QuebecCommuterValue }, OntarioCommuterPayroll(), new[] { OntarioCommuterValue },
-            QuebecCommuterCashFlow(), new[] { QuebecCommuterCashFlowValue }, OntarioCommuterCashFlow(), new[] { OntarioCommuterCashFlowValue },
-            Couple(), new[] { OntarioCoupleValue }, new[] { QuebecCoupleValue },
-            Dependants(), new[] { OntarioSingleParentValue }, new[] { QuebecSingleParentValue }, new[] { OntarioChildrenValue },
-            ChildcareSamples.Parameters(), new[] { FederalChildcareValue }, new[] { OttawaChildcareValue }, new[] { GatineauChildcareValue },
-            BenefitsSamples.Parameters(), new[] { OttawaBenefitsValue }, new[] { OttawaChildrenBenefitsValue }, new[] { OttawaRentBenefitsValue },
-            new[] { GatineauBenefitsValue }, new[] { GatineauChildrenBenefitsValue },
-            Edition,
-        ];
-        string?[] messages =
-        [
-            null, null, null, null, null, null, null, "commuter", null, "reverse case", null, "cash flow of the commuter", null,
-            "cash flow of the reverse case", null, "couple", null, null, "dependants", "parent without spouse in Ottawa",
-            "parent without spouse in Gatineau", "children in Ottawa", "parameters of the childcare", "federal deduction for child care expenses",
-            "childcare in Ottawa", "childcare in Gatineau", "parameters of the benefits", "benefits in Ottawa", "benefits of the children in Ottawa",
-            "benefits of a rent in Ottawa", "benefits in Gatineau", "benefits of the children in Gatineau", "edition",
-        ];
-
-        Construct(valid).Year.ShouldBe(2026);
-        for (var index = 0; index < valid.Length; index++)
-        {
-            var arguments = (object?[])valid.Clone();
-            arguments[index] = null;
-            var exception = Should.Throw<DomainException>(() => Construct(arguments), $"parameter {index}");
-            if (messages[index] is { } message)
-                exception.Message.ShouldContain(message);
-        }
+        Should.Throw<DomainException>(() => new HouseholdBudget(null!, Childcare(), Benefits(), Edition)).Message.ShouldContain("taxes and contributions");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), null!, Benefits(), Edition)).Message.ShouldContain("parameters of the childcare");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), null!, Edition)).Message.ShouldContain("parameters of the benefits");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), null!)).Message.ShouldContain("edition");
+        new HouseholdBudget(Taxation(), Childcare(), Benefits(), Edition).Year.ShouldBe(2026);
     }
-
-    // The constructor of the budget on its 33 parameters, in their order.
-    private static HouseholdBudget Construct(object?[] a) => new(
-        (FederalPayrollParameters)a[0]!, (FederalIncomeTaxParameters)a[1]!, (OntarioIncomeTaxParameters)a[2]!, (CitedValue[])a[3]!,
-        (QuebecPayrollParameters)a[4]!, (QuebecIncomeTaxParameters)a[5]!, (CitedValue[])a[6]!, (QuebecCommuterPayrollParameters)a[7]!,
-        (CitedValue[])a[8]!, (OntarioCommuterPayrollParameters)a[9]!, (CitedValue[])a[10]!, (QuebecCommuterCashFlowParameters)a[11]!,
-        (CitedValue[])a[12]!, (OntarioCommuterCashFlowParameters)a[13]!, (CitedValue[])a[14]!, (CoupleParameters)a[15]!, (CitedValue[])a[16]!,
-        (CitedValue[])a[17]!, (DependantParameters)a[18]!, (CitedValue[])a[19]!, (CitedValue[])a[20]!, (CitedValue[])a[21]!,
-        (ChildcareParameters)a[22]!, (CitedValue[])a[23]!, (CitedValue[])a[24]!, (CitedValue[])a[25]!, (BenefitsParameters)a[26]!,
-        (CitedValue[])a[27]!, (CitedValue[])a[28]!, (CitedValue[])a[29]!, (CitedValue[])a[30]!, (CitedValue[])a[31]!, (ReferenceEdition)a[32]!);
 
     [Fact]
     public void Refuses_a_cash_flow_without_cited_values()
@@ -558,8 +523,6 @@ public sealed class HouseholdBudgetTests
     private static Household CoupleOf(decimal first, Workplace? firstWorkplace, decimal second, Workplace? secondWorkplace) =>
         new(2026, [new Adult(Dollars(first), firstWorkplace), new Adult(Dollars(second), secondWorkplace)]);
 
-    private static FederalPayrollParameters FederalPayroll() => new(2026, Cpp(), Ei());
-
     private static HouseholdBudget Budget(CitedValue[]? ontarioValues = null, CitedValue[]? quebecValues = null) =>
         Build(ontarioValues: ontarioValues, quebecValues: quebecValues);
 
@@ -581,37 +544,64 @@ public sealed class HouseholdBudgetTests
         CitedValue[]? ottawaBenefitsValues = null,
         ReferenceEdition? edition = null) =>
         new(
-            FederalPayroll(),
-            FederalIncomeTax(),
-            OntarioIncomeTax(),
+            Taxation(
+                ontarioValues, quebecIncomeTax, quebecValues, quebecCommuterPayroll, quebecCommuterValues, ontarioCommuterPayroll, ontarioCommuterValues,
+                quebecCommuterCashFlowValues, ontarioCommuterCashFlowValues, couple, ontarioCoupleValues, quebecCoupleValues),
+            Childcare(),
+            Benefits(benefits, ottawaBenefitsValues),
+            edition ?? Edition);
+
+    // What the budget reads of Taxation: valid parameters of 2026 and one cited value per situation, each replaced by the one given.
+    private static CitedTaxation Taxation(
+        CitedValue[]? ontarioValues = null,
+        QuebecIncomeTaxParameters? quebecIncomeTax = null,
+        CitedValue[]? quebecValues = null,
+        QuebecCommuterPayrollParameters? quebecCommuterPayroll = null,
+        CitedValue[]? quebecCommuterValues = null,
+        OntarioCommuterPayrollParameters? ontarioCommuterPayroll = null,
+        CitedValue[]? ontarioCommuterValues = null,
+        CitedValue[]? quebecCommuterCashFlowValues = null,
+        CitedValue[]? ontarioCommuterCashFlowValues = null,
+        CoupleParameters? couple = null,
+        CitedValue[]? ontarioCoupleValues = null,
+        CitedValue[]? quebecCoupleValues = null) =>
+        new(
+            new TaxationParameters(
+                2026,
+                FederalPayroll(),
+                FederalIncomeTax(),
+                OntarioIncomeTax(),
+                QuebecPayroll(),
+                quebecIncomeTax ?? QuebecIncomeTax(),
+                quebecCommuterPayroll ?? QuebecCommuterPayroll(),
+                ontarioCommuterPayroll ?? OntarioCommuterPayroll(),
+                QuebecCommuterCashFlow(),
+                OntarioCommuterCashFlow(),
+                couple ?? Couple(),
+                Dependants()),
             ontarioValues ?? [OntarioValue],
-            QuebecPayroll(),
-            quebecIncomeTax ?? QuebecIncomeTax(),
             quebecValues ?? [QuebecValue],
-            quebecCommuterPayroll ?? QuebecCommuterPayroll(),
             quebecCommuterValues ?? [QuebecCommuterValue],
-            ontarioCommuterPayroll ?? OntarioCommuterPayroll(),
             ontarioCommuterValues ?? [OntarioCommuterValue],
-            QuebecCommuterCashFlow(),
             quebecCommuterCashFlowValues ?? [QuebecCommuterCashFlowValue],
-            OntarioCommuterCashFlow(),
             ontarioCommuterCashFlowValues ?? [OntarioCommuterCashFlowValue],
-            couple ?? Couple(),
             ontarioCoupleValues ?? [OntarioCoupleValue],
             quebecCoupleValues ?? [QuebecCoupleValue],
-            Dependants(),
             [OntarioSingleParentValue],
             [QuebecSingleParentValue],
-            [OntarioChildrenValue],
-            ChildcareSamples.Parameters(),
-            [FederalChildcareValue],
-            [OttawaChildcareValue],
-            [GatineauChildcareValue],
+            [OntarioChildrenValue]);
+
+    // What the budget reads of Childcare: valid parameters of 2026 and one cited value per side.
+    private static CitedChildcare Childcare() =>
+        new(ChildcareSamples.Parameters(), [FederalChildcareValue], [OttawaChildcareValue], [GatineauChildcareValue]);
+
+    // What the budget reads of Benefits: valid parameters of 2026 and one cited value per situation, each replaced by the one given.
+    private static CitedBenefits Benefits(BenefitsParameters? benefits = null, CitedValue[]? ottawaBenefitsValues = null) =>
+        new(
             benefits ?? BenefitsSamples.Parameters(),
             ottawaBenefitsValues ?? [OttawaBenefitsValue],
             [OttawaChildrenBenefitsValue],
             [OttawaRentBenefitsValue],
             [GatineauBenefitsValue],
-            [GatineauChildrenBenefitsValue],
-            edition ?? Edition);
+            [GatineauChildrenBenefitsValue]);
 }

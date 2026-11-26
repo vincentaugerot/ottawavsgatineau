@@ -13,7 +13,8 @@ namespace OttawaVsGatineau.Features.Comparison;
 // three withholding files of their cash flow (TaxationReference.CommuterCashFlowYears, task 2.5), whose federal and Ontario income tax
 // files also give the parameters of a couple (TaxationReference.CoupleYears, task 2.8) and the amounts for the children
 // (TaxationReference.DependantYears, task 2.14), the three childcare files (ChildcareReference.Years, task 2.14) and the three benefits
-// files (BenefitsReference.Years, task 2.15).
+// files (BenefitsReference.Years, task 2.15). Each budget holds one value object per module (task 3.5): the parameters of Taxation,
+// of Childcare and of Benefits with the cited values that their lines read, and the edition of the catalog.
 public sealed class ComparisonReference
 {
     private readonly IReadOnlyDictionary<int, HouseholdBudget> _budgets;
@@ -44,38 +45,27 @@ public sealed class ComparisonReference
         return new ComparisonReference(years.ToDictionary(
             year => year,
             year => new HouseholdBudget(
-                taxation.FederalPayroll(year),
-                taxation.FederalIncomeTax(year),
-                taxation.OntarioIncomeTax(year),
-                taxation.OntarioResidentValues(year),
-                taxation.QuebecPayroll(year),
-                taxation.QuebecIncomeTax(year),
-                taxation.QuebecResidentValues(year),
-                taxation.QuebecCommuterPayroll(year),
-                taxation.QuebecCommuterValues(year),
-                taxation.OntarioCommuterPayroll(year),
-                taxation.OntarioCommuterValues(year),
-                taxation.QuebecCommuterCashFlow(year),
-                taxation.QuebecCommuterCashFlowValues(year),
-                taxation.OntarioCommuterCashFlow(year),
-                taxation.OntarioCommuterCashFlowValues(year),
-                taxation.Couple(year),
-                taxation.OntarioCoupleValues(year),
-                taxation.QuebecCoupleValues(year),
-                taxation.Dependants(year),
-                taxation.OntarioSingleParentValues(year),
-                taxation.QuebecSingleParentValues(year),
-                taxation.OntarioChildrenValues(year),
-                childcare.Parameters(year),
-                childcare.FederalValues(year),
-                childcare.OttawaValues(year),
-                childcare.GatineauValues(year),
-                benefits.Parameters(year),
-                benefits.OttawaValues(year),
-                benefits.OttawaChildrenValues(year),
-                benefits.OttawaRentValues(year),
-                benefits.GatineauValues(year),
-                benefits.GatineauChildrenValues(year),
+                new CitedTaxation(
+                    taxation.Parameters(year),
+                    taxation.OntarioResidentValues(year),
+                    taxation.QuebecResidentValues(year),
+                    taxation.QuebecCommuterValues(year),
+                    taxation.OntarioCommuterValues(year),
+                    taxation.QuebecCommuterCashFlowValues(year),
+                    taxation.OntarioCommuterCashFlowValues(year),
+                    taxation.OntarioCoupleValues(year),
+                    taxation.QuebecCoupleValues(year),
+                    taxation.OntarioSingleParentValues(year),
+                    taxation.QuebecSingleParentValues(year),
+                    taxation.OntarioChildrenValues(year)),
+                new CitedChildcare(childcare.Parameters(year), childcare.FederalValues(year), childcare.OttawaValues(year), childcare.GatineauValues(year)),
+                new CitedBenefits(
+                    benefits.Parameters(year),
+                    benefits.OttawaValues(year),
+                    benefits.OttawaChildrenValues(year),
+                    benefits.OttawaRentValues(year),
+                    benefits.GatineauValues(year),
+                    benefits.GatineauChildrenValues(year)),
                 edition)));
     }
 }

@@ -202,6 +202,24 @@ public sealed class TaxationReference
     public QuebecIncomeTaxParameters QuebecIncomeTax(int year) =>
         Find(_quebecIncomeTax, year, Jurisdiction.Quebec, IncomeTaxReference.Subject).Parameters;
 
+    // Every parameter of the taxes and contributions of that year (task 3.5): those of the payroll, of the income taxes, of the cash flow
+    // of each commuter, of a couple and of the dependants, which the household budget of the year holds. A KeyNotFoundException that
+    // names the file when one of them is missing: a year of TaxesAndContributionsYears, CommuterCashFlowYears, CoupleYears and
+    // DependantYears has them all.
+    public TaxationParameters Parameters(int year) => new(
+        year,
+        FederalPayroll(year),
+        FederalIncomeTax(year),
+        OntarioIncomeTax(year),
+        QuebecPayroll(year),
+        QuebecIncomeTax(year),
+        QuebecCommuterPayroll(year),
+        OntarioCommuterPayroll(year),
+        QuebecCommuterCashFlow(year),
+        OntarioCommuterCashFlow(year),
+        Couple(year),
+        Dependants(year));
+
     // The cited values that the taxes and contributions of a resident of Ontario, employee outside Quebec, read in that year, whose
     // citations give the confidence of their line: those of the federal payroll, of the federal income tax but the rate of the Quebec
     // abatement, and of the Ontario income tax. A KeyNotFoundException that names the file when one of them is missing.

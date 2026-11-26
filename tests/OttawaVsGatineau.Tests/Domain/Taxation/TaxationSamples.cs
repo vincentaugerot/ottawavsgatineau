@@ -195,6 +195,13 @@ internal static class TaxationSamples
     public static OntarioCommuterCashFlowParameters OntarioCommuterCashFlow() =>
         new(2026, QuebecEmployerWithholding(), Instalments(3000m));
 
+    public static FederalPayrollParameters FederalPayroll() => new(2026, Cpp(), Ei());
+
+    // The taxes and contributions of a year of the tests, every part above (task 3.5).
+    public static TaxationParameters Parameters() => new(
+        2026, FederalPayroll(), FederalIncomeTax(), OntarioIncomeTax(), QuebecPayroll(), QuebecIncomeTax(), QuebecCommuterPayroll(),
+        OntarioCommuterPayroll(), QuebecCommuterCashFlow(), OntarioCommuterCashFlow(), Couple(), Dependants());
+
     public static ComputationStep Step(string lineId, decimal amount) =>
         new(lineId, $"Libellé de {lineId}", "t1", "ligne 1", Dollars(amount));
 }
