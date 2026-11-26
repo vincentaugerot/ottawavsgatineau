@@ -46,6 +46,33 @@ internal static partial class ReferenceCases
     // The lines of the Ontario energy and property tax credit, computed on the rent of the household.
     private const string RentPrefix = "benefits.ontario-energy-property.";
 
+    // The lines of the dwelling of the household (task 3.4), its rent and its electricity and heating: a couple has them once, without
+    // the prefix of an adult, and only a case with a dwelling has them.
+    private static readonly string[] DwellingPrefixes = ["housing.", "electricity.", "natural-gas."];
+
+    private const string NaturalGasPrefix = "natural-gas.";
+
+    private static readonly string[] DwellingTotals = ["housing.rent", "housing.energy"];
+
+    // The numbers of bedrooms of a dwelling, as a case writes them, and the key of each in data/<year>/<side>/rent.json.
+    private static readonly IReadOnlyDictionary<string, string> Bedrooms = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["studio"] = "studio",
+        ["one-bedroom"] = "oneBedroom",
+        ["two-bedrooms"] = "twoBedrooms",
+        ["three-bedrooms-or-more"] = "threeBedroomsOrMore",
+    };
+
+    // The heating a household pays when its rent does not include it: the one that prevails on each side, fixed in v1 (decision of the
+    // maintainer of 2026-11-26, task 3.3).
+    private static readonly IReadOnlyDictionary<string, string> HeatingOfSide = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["ottawa"] = "natural-gas",
+        ["gatineau"] = "electricity",
+    };
+
+    private const int MonthsPerYear = 12;
+
     private static readonly JsonSerializerOptions Options = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -148,6 +175,8 @@ internal static partial class ReferenceCases
                 Error("side", $"'{@case.Side}' is none of {string.Join(", ", Sides)}.");
 
             Household(@case.Household);
+            if (@case.Household.Dwelling is { } dwelling)
+                Dwelling(dwelling, @case.Household.AnnualRent, @case.Side, year);
             var forms = Forms(@case.Forms);
             var worksheet = $"docs/reference-cases/{year}/{id}.md";
             if (@case.Worksheet != worksheet)
@@ -209,6 +238,43 @@ internal static partial class ReferenceCases
                 Error("household.annualRent", $"{rent} is not an amount in dollars and cents, zero or more.");
         }
 
+        // A dwelling is in a neighbourhood of its side, or at the average of its city, that publishes a rent for its number of bedrooms
+        // in data/<year>/<side>/rent.json; the annual rent of the household is 12 times that rent; the heating the household pays is the
+        // one of its side, given when the rent does not include it, and only then.
+        private void Dwelling(DwellingEntry dwelling, decimal? annualRent, string side, int year)
+        {
+            if (dwelling.Neighbourhood is { } code && !NeighbourhoodCode().IsMatch(code))
+                Error("household.dwelling.neighbourhood", $"'{code}' is not a code of a neighbourhood, lowercase words joined by single hyphens, such as orleans-est.");
+            if (!Bedrooms.TryGetValue(dwelling.Bedrooms, out var bedrooms))
+                Error("household.dwelling.bedrooms", $"'{dwelling.Bedrooms}' is none of {string.Join(", ", Bedrooms.Keys)}.");
+            if (dwelling.HeatingIncluded && dwelling.Heating is not null)
+                Error("household.dwelling.heating", $"'{dwelling.Heating}' for a rent that includes the heating: the household pays none, the field is absent.");
+            else if (!dwelling.HeatingIncluded && dwelling.Heating is null)
+                Error("household.dwelling.heating", "missing: a household whose rent does not include the heating pays it, and the case names it.");
+            else if (dwelling.Heating is { } heating && HeatingOfSide.TryGetValue(side, out var ofSide) && heating != ofSide)
+                Error("household.dwelling.heating", $"'{heating}' is not the heating of the side {side}, '{ofSide}' (decision of the maintainer of 2026-11-26, task 3.3).");
+            if (annualRent is null)
+                Error("household.annualRent", "missing: a household with a dwelling pays its rent.");
+            if (bedrooms is null || !Sides.Contains(side) || (dwelling.Neighbourhood is { } neighbourhood && !NeighbourhoodCode().IsMatch(neighbourhood)))
+                return;
+
+            var file = $"data/{year}/{side}/rent.json";
+            var path = dwelling.Neighbourhood is { } key ? $"$.neighbourhoods.{CamelCase(key)}.{bedrooms}" : $"$.cityAverage.{bedrooms}";
+            var rent = catalog.Documents.SingleOrDefault(document => document.File == file)?.FindValue(path);
+            if (rent is null)
+            {
+                Error("household.dwelling", $"no rent at {path} of {file}: {(dwelling.Neighbourhood is null ? "the city" : $"the neighbourhood '{dwelling.Neighbourhood}'")} publishes none for {dwelling.Bedrooms}.");
+                return;
+            }
+
+            if (annualRent is { } annual && annual != rent.Value * MonthsPerYear)
+                Error("household.annualRent", $"{annual} is not 12 times the monthly rent of the dwelling, {path} of {file}, {rent.Value * MonthsPerYear}.");
+        }
+
+        // The key of a neighbourhood in data/: its code in camelCase, orleansEst for orleans-est.
+        private static string CamelCase(string code) =>
+            string.Concat(code.Split('-').Select((word, index) => index == 0 ? word : char.ToUpperInvariant(word[0]) + word[1..]));
+
         // A place in childcare is taken one to five days a week by a child under 6; a place that is not subsidized has its daily rate,
         // and a subsidized place none, its fees being those of its program.
         private void Childcare(string field, int age, ChildcareEntry childcare)
@@ -257,9 +323,9 @@ internal static partial class ReferenceCases
                 if (!lineIds.Contains(tableId))
                     Error($"{field}.id", $"'{tableId}' is not a line identifier of {Readme}: add it to its table first.");
                 else if (adults == 2 && !prefix.Success && !tableId.StartsWith(TotalPrefix, StringComparison.Ordinal) && !IsOfHousehold(tableId))
-                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*), its benefits ({BenefitsPrefix}*) and its childcare ({ChildcarePrefix}*) starts with adult-1. or adult-2.");
+                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*), its benefits ({BenefitsPrefix}*), its childcare ({ChildcarePrefix}*) and its dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) starts with adult-1. or adult-2.");
                 else if (prefix.Success && IsOfHousehold(tableId))
-                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*) and the childcare ({ChildcarePrefix}*) are those of the household, without prefix.");
+                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*), the childcare ({ChildcarePrefix}*) and the dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) are those of the household, without prefix.");
                 else if (adults == 2 && prefix.Success && int.Parse(prefix.Groups["adult"].Value, CultureInfo.InvariantCulture) is not (1 or 2))
                     Error($"{field}.id", $"'{line.Id}' names an adult the household does not have: a couple has adult-1. and adult-2.");
                 else if (adults != 2 && prefix.Success)
@@ -286,12 +352,24 @@ internal static partial class ReferenceCases
                 Error("lines", $"lines {ChildcarePrefix}* for a household without a child in childcare: they are computed on the childcare of its children.");
             if (household.AnnualRent is null && ids.Any(id => id.StartsWith(RentPrefix, StringComparison.Ordinal)))
                 Error("household.annualRent", $"missing: the lines {RentPrefix}* are computed on the rent of the household.");
+            if (household.Dwelling is null && ids.Any(IsOfDwelling))
+                Error("lines", $"lines of the dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) for a household without one: they are computed on its dwelling, household.dwelling.");
+            else if (household.Dwelling is { } dwelling)
+            {
+                foreach (var missing in DwellingTotals.Where(total => !ids.Contains(total)))
+                    Error("lines", $"no line '{missing}': a household with a dwelling gives its rent and its electricity and heating.");
+                if (dwelling.Heating != "natural-gas" && ids.Any(id => id.StartsWith(NaturalGasPrefix, StringComparison.Ordinal)))
+                    Error("lines", $"lines {NaturalGasPrefix}* for a dwelling that natural gas does not heat: they are its gas bill.");
+            }
             if (adults == 2)
                 CoupleTotals(lines);
         }
 
         private static bool IsOfHousehold(string tableId) =>
-            tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal) || tableId.StartsWith(ChildcarePrefix, StringComparison.Ordinal);
+            tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal) || tableId.StartsWith(ChildcarePrefix, StringComparison.Ordinal) || IsOfDwelling(tableId);
+
+        private static bool IsOfDwelling(string tableId) =>
+            DwellingPrefixes.Any(dwellingPrefix => tableId.StartsWith(dwellingPrefix, StringComparison.Ordinal));
 
         private void CoupleTotals(IReadOnlyList<LineEntry> lines)
         {
@@ -538,6 +616,9 @@ internal static partial class ReferenceCases
     [GeneratedRegex(@"^adult-(?<adult>\d+)\.")]
     private static partial Regex AdultPrefix();
 
+    [GeneratedRegex("^[a-z]+(?:-[a-z]+)*$")]
+    private static partial Regex NeighbourhoodCode();
+
     private sealed record CaseFile(
         string Id,
         int Year,
@@ -555,7 +636,10 @@ internal static partial class ReferenceCases
         IReadOnlyList<ChildEntry> Children,
         bool LivesAlone,
         string Housing,
-        decimal? AnnualRent = null);
+        decimal? AnnualRent = null,
+        DwellingEntry? Dwelling = null);
+
+    private sealed record DwellingEntry(string Bedrooms, bool HeatingIncluded, string? Neighbourhood = null, string? Heating = null);
 
     private sealed record AdultEntry(string Age, decimal EmploymentIncome, string? Workplace = null);
 

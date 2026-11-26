@@ -1,0 +1,840 @@
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-03-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	0,00	5 500,00
+Cotisations au RPC	0,00	306,43
+Cotisations au RPC2	0,00	0,00
+Gains assurables	0,00	5 500,00
+Cotisations à l'AE retenues	0,00	89,65
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-04-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	5 500,00	11 000,00
+Cotisations au RPC	306,43	612,86
+Cotisations au RPC2	0,00	0,00
+Gains assurables	5 500,00	11 000,00
+Cotisations à l'AE retenues	89,65	179,30
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-05-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	11 000,00	16 500,00
+Cotisations au RPC	612,86	919,29
+Cotisations au RPC2	0,00	0,00
+Gains assurables	11 000,00	16 500,00
+Cotisations à l'AE retenues	179,30	268,95
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-06-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	16 500,00	22 000,00
+Cotisations au RPC	919,29	1 225,72
+Cotisations au RPC2	0,00	0,00
+Gains assurables	16 500,00	22 000,00
+Cotisations à l'AE retenues	268,95	358,60
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-07-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	22 000,00	27 500,00
+Cotisations au RPC	1 225,72	1 532,15
+Cotisations au RPC2	0,00	0,00
+Gains assurables	22 000,00	27 500,00
+Cotisations à l'AE retenues	358,60	448,25
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-08-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	27 500,00	33 000,00
+Cotisations au RPC	1 532,15	1 838,58
+Cotisations au RPC2	0,00	0,00
+Gains assurables	27 500,00	33 000,00
+Cotisations à l'AE retenues	448,25	537,90
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-09-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	33 000,00	38 500,00
+Cotisations au RPC	1 838,58	2 145,01
+Cotisations au RPC2	0,00	0,00
+Gains assurables	33 000,00	38 500,00
+Cotisations à l'AE retenues	537,90	627,55
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-10-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	38 500,00	44 000,00
+Cotisations au RPC	2 145,01	2 451,44
+Cotisations au RPC2	0,00	0,00
+Gains assurables	38 500,00	44 000,00
+Cotisations à l'AE retenues	627,55	717,20
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-11-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	44 000,00	49 500,00
+Cotisations au RPC	2 451,44	2 757,87
+Cotisations au RPC2	0,00	0,00
+Gains assurables	44 000,00	49 500,00
+Cotisations à l'AE retenues	717,20	806,85
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+/ Government of Canada
+Sélection de la langue
+English
+Vous êtes ici :
+Canada.caImpôtsCalculateur en direct de retenues sur la paie
+Calcul du salaire : résultats
+Étape 4 de 4
+Les renseignements de l'employé
+Les renseignements de l'employé Les renseignements de l'employé sont terminées
+Les renseignements du salaire
+Les renseignements du salaire Les renseignements du salaire sont terminées
+Les renseignements additionnels
+Les renseignements additionnels Les renseignements additionnels are done
+4
+Résultats
+Résultats
+Nom de l'employé
+Nom de l'employeur
+Fréquence des périodes de paie
+(10 périodes de paie par année)
+Date à laquelle l'employé est rémunéré
+2026-12-15 (AAAA-MM-JJ)
+Province d'emploi
+Ontario
+Montant du formulaire TD1 fédéral
+Minimum - 16 452,00 (Code de demande 1)
+Montant du formulaire TD1 provincial
+Minimum - 12 989,00 (Code de demande 1)
+Revenu du salaire ou traitement		5 500,00	
+Revenu total monétaire			5 500,00
+Retenue d'impôt fédéral	463,21		
+Retenue d'impôt provincial	254,54		
+Total des retenues d'impôts sur le revenu		717,75	
+Retenues pour le RPC		306,43	
+Retenues pour le RPC2		0,00	
+Retenues pour l'AE		89,65	
+Total des retenues			1 113,83
+Montant net			4 386,17
+Autres montants
+Retenues des cotisations supplémentaires du RPC
+51,50
+Revenu imposable pour la période de paie
+5 448,50
+Gains ouvrant droit à pension pour la période de paie
+5 500,00
+Gains assurables pour la période de paie
+5 500,00
+
+Montants cumulatifs annuel	Montant inscrit	Total pour ce dossier
+Gains ouvrant droit à pension	49 500,00	55 000,00
+Cotisations au RPC	2 757,87	3 064,30
+Cotisations au RPC2	0,00	0,00
+Gains assurables	49 500,00	55 000,00
+Cotisations à l'AE retenues	806,85	896,50
+
+Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au Régime de pensions du Canada pour l'année est 4 230,45 $. Si le maximum des gains annuels ouvrant droit à pension de l'employé est atteint, les cotisations au RPC2 sont requises. Selon les mois ouvrant droit à pension inscrits, la cotisation maximale de l'employé et de l'employeur au RPC2 pour l'année est de 416,00 $.
+
+Les calculs imprimés créés par le CDRP ne doivent pas être utilisés comme des états des gains. Pour vous assurer de fournir tous les renseignements qui sont exigés par la loi de votre province ou territoire sur un état des gains, veuillez communiquer avec votre représentant des normes d'emploi.
+
+PrécédentSommaire des versements pour l'employeur
+ Consulter en PDF Consulter les résultats combinés en PDFVoir le résultat sous forme de rangée
+Modifier le calcul actuelPasser au calcul suivantRevenir au début
+ID écran :
+SA_R
+Version :
+2026-10-28
+Menu secondaire
+Calculateur en direct de retenues sur la paie
+Comment utiliser le CDRP
+Renseignements à l'écran des résultats
+FAQ
+Besoin d'aide ?
+Demandes de renseignements des entreprises
+À propos de ce site
+Agence du revenu du Canada (ARC)
+Contacter l'ARC
+À propos de l'ARC
+Observation et exécution
+Organisation du gouvernement du Canada
+AvisConfidentialité
+ 

@@ -1,0 +1,41 @@
+{
+  "id": "2026-11-26-cra-cdrp-gatineau-housing-single-le-plateau-55000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/entry",
+  "finalUrl": "https://apps.cra-arc.gc.ca/ebci/rhpd/beta/results",
+  "capturedAt": "2026-11-26T13:47:31.831Z",
+  "httpStatus": 200,
+  "title": "Calcul du salaire : résultats",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "17b79a2a017ba9e31195c0d8a4599ead4091df8bee62c4ae0b19b32f767e4258",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "cra-pdoc",
+    "case": "data/reference-cases/2026/gatineau-housing-single-le-plateau-55000.json",
+    "inputs": {
+      "year": "2026",
+      "province": "QUEBEC",
+      "periods": "10",
+      "salaryPerPeriod": "5500.00",
+      "claimCode": "CLAIM_CODE_1"
+    },
+    "pages": 10
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
