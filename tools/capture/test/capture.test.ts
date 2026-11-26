@@ -6,7 +6,7 @@ import type { Server } from 'node:http';
 import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import type { CaptureMeta } from '../src/capture.ts';
-import { closedPort, entries, newCapturesDir, PDF, pngSize, runCapture, startServer, stopServer } from './fixtures.ts';
+import { closedPort, entries, newCapturesDir, PDF, pngSize, runCapture, startServer, stopServer, TABLE_CSV, TABLE_ZIP } from './fixtures.ts';
 
 const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const readMeta = async (dir: string) => JSON.parse(await readFile(join(dir, 'meta.json'), 'utf8')) as CaptureMeta;
@@ -226,6 +226,148 @@ describe('a PDF downloaded by hand (--file)', { concurrency: 3 }, () => {
       const capturesDir = await newCapturesDir();
       const file = await writeDownload(bytes ?? PDF);
       const run = await runCapture([...args(file), '--id', '2026-11-24-test-echec', '--captures-dir', capturesDir]);
+
+      assert.equal(run.code, code, run.stderr);
+      assert.match(run.stderr, message);
+      assert.deepEqual(await entries(capturesDir), []);
+    });
+  }
+});
+
+describe('a source fetched with a plain HTTP client (--http)', { concurrency: 3 }, () => {
+  const USER_AGENT = /^ottawavsgatineau-capture\/\d+\.\d+\.\d+ \(\+https:\/\/github\.com\/vincentaugerot\/ottawavsgatineau\)$/;
+
+  test('headless Chromium is refused with a 403 that points to --http, and writes nothing', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture(['--url', `${baseUrl}/quotidien.html`, '--id', '2026-11-26-test-quotidien', '--captures-dir', capturesDir]);
+
+    assert.equal(run.code, 1);
+    assert.match(run.stderr, /\(http-error\).*answered HTTP 403 to headless Chromium.*--http.*Never disguise the tool as a browser/);
+    assert.deepEqual(await entries(capturesDir), []);
+  });
+
+  test('a page is fetched under the honest User-Agent of the tool, its text rendered offline without its scripts', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture(['--url', `${baseUrl}/quotidien.html`, '--http', '--id', '2026-11-26-test-quotidien', '--captures-dir', capturesDir]);
+
+    assert.equal(run.code, 0, run.stderr);
+    assert.match(run.stdout, /plain HTTP {4}ottawavsgatineau-capture\//);
+    const dir = join(capturesDir, '2026-11-26-test-quotidien');
+    assert.deepEqual(await entries(dir), ['meta.json', 'text.txt']);
+    const text = await readFile(join(dir, 'text.txt'));
+    const content = text.toString('utf8');
+    assert.match(content, /Enquête sur les dépenses des ménages, 2023\n+Dépenses moyennes : 105 367 \$/);
+    assert.doesNotMatch(content, /Texte caché/);
+    assert.doesNotMatch(content, /Ajouté par le script/);
+    const client = /Client : (.*)/.exec(content)?.[1];
+    assert.match(client ?? '', USER_AGENT);
+    assert.doesNotMatch(client ?? '', /Mozilla|Chrome|Safari/);
+
+    const meta = await readMeta(dir);
+    assert.equal(meta.acquisition, 'http');
+    assert.equal(meta.kind, 'html');
+    assert.equal(meta.title, 'Le Quotidien');
+    assert.equal(meta.httpStatus, 200);
+    assert.equal(meta.contentType, 'text/html; charset=UTF-8');
+    assert.equal(meta.finalUrl, `${baseUrl}/quotidien.html`);
+    assert.equal(meta.fileSha256, sha256(Buffer.from(await (await fetch(`${baseUrl}/quotidien.html`, { headers: { 'user-agent': client ?? '' } })).arrayBuffer())));
+    assert.equal(meta.textSha256, sha256(text));
+    assert.deepEqual(meta.files, { screenshot: null, text: 'text.txt' });
+    assert.deepEqual(meta.request, { userAgent: client, zipEntry: null, csvWhere: null, csvRows: null });
+    assert.equal(meta.locale, 'fr-CA');
+    assert.match(meta.tool.browser ?? '', /^chromium \d+\./);
+  });
+
+  test('a table in a ZIP archive keeps the hash of the archive, and only the rows of --csv-where, each line as served', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--url', `${baseUrl}/old-table.zip`, '--http', '--zip-entry', '11100223.csv',
+      '--csv-where', 'PÉRIODE DE RÉFÉRENCE=2023', '--csv-where', 'GÉO=Canada',
+      '--csv-where', 'Quintile=Tous les quintiles', '--csv-where', 'Quintile=Quintile supérieur',
+      '--id', '2026-11-26-test-tableau', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    assert.match(run.stdout, /zip entry {5}11100223\.csv/);
+    assert.match(run.stdout, /CSV rows {6}2 kept, with the header/);
+    const dir = join(capturesDir, '2026-11-26-test-tableau');
+    const text = await readFile(join(dir, 'text.txt'));
+    assert.equal(
+      text.toString('utf8'),
+      '"PÉRIODE DE RÉFÉRENCE";"GÉO";"Quintile";"Catégorie";"VALEUR"\n'
+        + '"2023";"Canada";"Tous les quintiles";"Dépenses totales";"105367"\n'
+        + '"2023";"Canada";"Quintile supérieur";"Vêtements; chaussures ""enfants""";"1 940"\n',
+    );
+
+    const meta = await readMeta(dir);
+    assert.equal(meta.acquisition, 'http');
+    assert.equal(meta.kind, 'csv');
+    assert.equal(meta.requestedUrl, `${baseUrl}/old-table.zip`);
+    assert.equal(meta.finalUrl, `${baseUrl}/table.zip`);
+    assert.equal(meta.fileSha256, sha256(TABLE_ZIP));
+    assert.equal(meta.textSha256, sha256(text));
+    assert.equal(meta.title, null);
+    assert.equal(meta.tool.browser, null);
+    assert.deepEqual(meta.request?.csvWhere, [
+      { column: 'PÉRIODE DE RÉFÉRENCE', values: ['2023'] },
+      { column: 'GÉO', values: ['Canada'] },
+      { column: 'Quintile', values: ['Tous les quintiles', 'Quintile supérieur'] },
+    ]);
+    assert.equal(meta.request?.zipEntry, '11100223.csv');
+    assert.equal(meta.request?.csvRows, 2);
+  });
+
+  test('a CSV without --csv-where is kept whole, without its byte order mark', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture(['--url', `${baseUrl}/table.csv`, '--http', '--id', '2026-11-26-test-csv', '--captures-dir', capturesDir]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const dir = join(capturesDir, '2026-11-26-test-csv');
+    assert.equal(await readFile(join(dir, 'text.txt'), 'utf8'), TABLE_CSV.replace(/^﻿/, '').replace(/\r\n/g, '\n'));
+    const meta = await readMeta(dir);
+    assert.equal(meta.kind, 'csv');
+    assert.equal(meta.fileSha256, sha256(Buffer.from(TABLE_CSV, 'utf8')));
+    assert.equal(meta.request?.zipEntry, null);
+    assert.equal(meta.request?.csvRows, null);
+  });
+
+  test('a PDF is read as served, even without its content type, and --pdf-page keeps one page', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture(['--url', `${baseUrl}/guide-octet.pdf`, '--http', '--pdf-page', '2', '--id', '2026-11-26-test-guide', '--captures-dir', capturesDir]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const dir = join(capturesDir, '2026-11-26-test-guide');
+    const text = await readFile(join(dir, 'text.txt'), 'utf8');
+    assert.match(text, /Taux de 14 % en 2026/);
+    assert.doesNotMatch(text, /Premiere page/);
+    const meta = await readMeta(dir);
+    assert.equal(meta.kind, 'pdf');
+    assert.equal(meta.title, 'Guide de test');
+    assert.equal(meta.pdfPage, 2);
+    assert.equal(meta.pdfPageCount, 2);
+    assert.equal(meta.fileSha256, sha256(PDF));
+  });
+
+  const refused: { name: string; args: (base: string) => string[]; code: number; message: RegExp }[] = [
+    { name: 'an archive of several files without --zip-entry', args: (base) => ['--url', `${base}/table.zip`, '--http'], code: 2, message: /archive of 2 files: choose one with --zip-entry \(11100223\.csv, 11100223_MetaData\.csv\)/ },
+    { name: 'a file that is not in the archive', args: (base) => ['--url', `${base}/table.zip`, '--http', '--zip-entry', 'absent.csv'], code: 2, message: /--zip-entry absent\.csv is not in the archive/ },
+    { name: 'a column that the CSV does not have', args: (base) => ['--url', `${base}/table.csv`, '--http', '--csv-where', 'GEO=Canada'], code: 2, message: /names the column "GEO", which the CSV does not have: "PÉRIODE DE RÉFÉRENCE", "GÉO"/ },
+    { name: 'conditions that no row matches', args: (base) => ['--url', `${base}/table.csv`, '--http', '--csv-where', 'GÉO=Québec'], code: 2, message: /No row of the CSV matches every --csv-where/ },
+    { name: 'a condition without its value', args: (base) => ['--url', `${base}/table.csv`, '--http', '--csv-where', 'GÉO'], code: 2, message: /--csv-where must be <column>=<value>/ },
+    { name: '--csv-where on a page', args: (base) => ['--url', `${base}/quotidien.html`, '--http', '--csv-where', 'GÉO=Canada'], code: 2, message: /--csv-where applies to a CSV only/ },
+    { name: '--zip-entry on a CSV', args: (base) => ['--url', `${base}/table.csv`, '--http', '--zip-entry', 'table.csv'], code: 2, message: /--zip-entry applies to a ZIP archive/ },
+    { name: '--pdf-page on a CSV', args: (base) => ['--url', `${base}/table.csv`, '--http', '--pdf-page', '1'], code: 2, message: /--pdf-page applies to a PDF only/ },
+    { name: '--csv-where without --http', args: (base) => ['--url', `${base}/table.csv`, '--csv-where', 'GÉO=Canada'], code: 2, message: /--zip-entry and --csv-where go with --http/ },
+    { name: 'a selector', args: (base) => ['--url', `${base}/quotidien.html`, '--http', '--selector', 'h1'], code: 2, message: /--selector and --open-details need the browser/ },
+    { name: 'a file downloaded by hand', args: (base) => ['--url', `${base}/guide.pdf`, '--http', '--file', 'guide.pdf'], code: 2, message: /--file and --flow do not go with it/ },
+    { name: 'a 404', args: (base) => ['--url', `${base}/missing.csv`, '--http'], code: 1, message: /answered HTTP 404 Not Found/ },
+    { name: 'a timeout', args: (base) => ['--url', `${base}/slow`, '--http', '--timeout', '2'], code: 1, message: /\(timeout\).*did not finish loading within 2 s/ },
+    { name: 'an unreachable URL', args: () => ['--url', unreachableUrl, '--http'], code: 1, message: /\(unreachable\).*ECONNREFUSED/ },
+  ];
+  for (const { name, args, code, message } of refused) {
+    test(`refuses ${name}, and writes nothing`, async () => {
+      const capturesDir = await newCapturesDir();
+      const run = await runCapture([...args(baseUrl), '--id', '2026-11-26-test-echec', '--captures-dir', capturesDir]);
 
       assert.equal(run.code, code, run.stderr);
       assert.match(run.stderr, message);

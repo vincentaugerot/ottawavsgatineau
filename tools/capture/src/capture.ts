@@ -6,6 +6,7 @@ import { chromium, errors, type Browser, type BrowserContext, type Page, type Re
 import { assertCaptureId } from './capture-id.ts';
 import { CaptureError } from './errors.ts';
 import { pageText, type Flow, type FlowAmount, type FlowInputs, type ReferenceCase } from './flow.ts';
+import { csvConditions, decodeText, fetchHttp, filterCsv, honestUserAgent, isZip, readZipEntry, zipEntries, type CsvCondition } from './http.ts';
 import { extractPdfText } from './pdf.ts';
 
 const TOOL = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { name: string; version: string };
@@ -42,6 +43,19 @@ export interface CaptureOptions {
    */
   readonly file?: string | undefined;
   /**
+   * Fetches the source with a plain HTTP client instead of headless Chromium, under the honest User-Agent of the tool, for a site
+   * that serves that client but refuses the browser (the security check of Statistics Canada). No screenshot: the text of a page is
+   * read from the HTML as served, rendered offline without its scripts; a PDF, a CSV or a ZIP archive of a CSV is read as served.
+   */
+  readonly http?: boolean | undefined;
+  /** With `http`, the file of a ZIP archive whose text is kept (the data of a table of Statistics Canada, not its metadata). */
+  readonly zipEntry?: string | undefined;
+  /**
+   * With `http`, the `<column>=<value>` conditions of the rows of a CSV kept in `text.txt`, with its header: the values of one
+   * column are alternatives, the columns must all match. The hash of the whole file stays in `fileSha256`.
+   */
+  readonly csvWhere?: readonly string[] | undefined;
+  /**
    * A scripted run of a calculator (`tools/capture/flows/`), with the reference case whose data it enters: the capture keeps the text
    * of each result page it records, the screenshot of the last one and the amounts it reads, in `amounts.json`.
    */
@@ -63,9 +77,10 @@ export interface CaptureMeta {
   readonly id: string;
   /**
    * `headless-chromium`: the tool fetched the source itself. `manual-download`: a person downloaded the PDF in their
-   * browser and the tool recorded the file (`--file`). Absent from the captures of version 0.1.0, all fetched.
+   * browser and the tool recorded the file (`--file`). `http`: the tool fetched the source with a plain HTTP client, under the
+   * User-Agent of `request` (`--http`, since version 0.9.0). Absent from the captures of version 0.1.0, all fetched.
    */
-  readonly acquisition: 'headless-chromium' | 'manual-download';
+  readonly acquisition: 'headless-chromium' | 'manual-download' | 'http';
   readonly requestedUrl: string;
   /** The URL after the redirects, null for a manual download. */
   readonly finalUrl: string | null;
@@ -75,7 +90,8 @@ export interface CaptureMeta {
   readonly httpStatus: number | null;
   readonly title: string | null;
   readonly contentType: string | null;
-  readonly kind: 'html' | 'pdf';
+  /** `csv` since version 0.9.0, fetched with `--http` only. */
+  readonly kind: 'html' | 'pdf' | 'csv';
   readonly selector: string | null;
   /**
    * True when every `<details>` element of the page was opened before the screenshot and the text (`--open-details`). Absent from the
@@ -84,7 +100,7 @@ export interface CaptureMeta {
   readonly openDetails?: boolean;
   readonly pdfPage: number | null;
   readonly pdfPageCount: number | null;
-  /** SHA-256 of the PDF file as downloaded, null for a page. */
+  /** SHA-256 of the PDF file as downloaded, null for a page in Chromium; with `--http`, of the body as served, whatever its kind. */
   readonly fileSha256: string | null;
   /** SHA-256 of the bytes of `text.txt`. */
   readonly textSha256: string;
@@ -98,6 +114,16 @@ export interface CaptureMeta {
   readonly flow?: { readonly name: string; readonly case: string; readonly adult?: number; readonly inputs: FlowInputs; readonly pages: number } | null;
   /** The file of a manual download: its name and its last modification, in UTC, usually the instant of the download. */
   readonly downloadedFile: { readonly name: string; readonly modifiedAt: string } | null;
+  /**
+   * How `--http` fetched the source and read its text: the User-Agent it sent, the file of the archive it read and the conditions
+   * of the rows it kept, with their count. Absent from every other capture.
+   */
+  readonly request?: {
+    readonly userAgent: string;
+    readonly zipEntry: string | null;
+    readonly csvWhere: readonly CsvCondition[] | null;
+    readonly csvRows: number | null;
+  };
   /** Null for a manual download. */
   readonly locale: string | null;
   readonly tool: { readonly name: string; readonly version: string; readonly browser: string | null };
@@ -141,6 +167,18 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
   }
   // A case the flow does not cover is refused before the browser starts.
   const flowInputs = options.flow?.flow.inputsOf(options.flow.referenceCase, options.flow.adult);
+  if (options.http !== true && (options.zipEntry !== undefined || options.csvWhere !== undefined)) {
+    throw new CaptureError('invalid-argument', '--zip-entry and --csv-where go with --http, which reads an archive or a CSV as served.');
+  }
+  if (options.http === true) {
+    if (options.file !== undefined || options.flow !== undefined) {
+      throw new CaptureError('invalid-argument', '--http fetches the source itself: --file and --flow do not go with it.');
+    }
+    if (options.selector !== undefined || options.openDetails === true) {
+      throw new CaptureError('invalid-argument', '--selector and --open-details need the browser, and --http takes no screenshot.');
+    }
+    return captureHttp(options, url, directory);
+  }
   if (options.file !== undefined) {
     return captureFile(options, options.file, url, directory);
   }
@@ -259,6 +297,116 @@ async function captureFile(options: CaptureOptions, file: string, url: string, d
   return { directory, meta };
 }
 
+async function captureHttp(options: CaptureOptions, url: string, directory: string): Promise<CaptureResult> {
+  const conditions = options.csvWhere === undefined ? null : csvConditions(options.csvWhere);
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const locale = options.locale ?? 'fr-CA';
+  const userAgent = honestUserAgent(TOOL.version);
+  const response = await fetchHttp(url, userAgent, locale, timeoutMs);
+  const capturedAt = new Date().toISOString();
+  assertStatus(response.status, response.statusText, url);
+
+  let kind: CaptureMeta['kind'];
+  let text: string;
+  let title: string | null = null;
+  let pdf: { pageCount: number } | null = null;
+  let csvRows: number | null = null;
+  let browser: string | null = null;
+  const zip = isZip(response.body);
+  if (!zip && options.zipEntry !== undefined) {
+    throw new CaptureError('invalid-argument', `--zip-entry applies to a ZIP archive, and ${url} answered ${response.contentType ?? 'without a content type'}.`);
+  }
+  const csv = zip || isCsv(response.contentType);
+  if (options.pdfPage !== undefined && (csv || !(isPdf(response.contentType) || isPdfBody(response.body)))) {
+    throw new CaptureError('invalid-argument', `--pdf-page applies to a PDF only, and ${url} answered ${response.contentType ?? 'without a content type'}.`);
+  }
+  if (!csv && conditions !== null) {
+    throw new CaptureError('invalid-argument', `--csv-where applies to a CSV only, and ${url} answered ${response.contentType ?? 'without a content type'}.`);
+  }
+  if (csv) {
+    kind = 'csv';
+    let content = response.body;
+    if (zip) {
+      const names = zipEntries(response.body);
+      const entry = options.zipEntry ?? (names.length === 1 ? names[0] : undefined);
+      if (entry === undefined) {
+        throw new CaptureError('invalid-argument', `${url} is an archive of ${names.length} files: choose one with --zip-entry (${names.join(', ')}).`);
+      }
+      content = readZipEntry(response.body, entry);
+    }
+    const decoded = decodeText(content, zip ? null : response.contentType);
+    if (conditions === null) {
+      text = decoded;
+    } else {
+      const filtered = filterCsv(decoded, conditions);
+      text = filtered.text;
+      csvRows = filtered.rows;
+    }
+  } else if (isPdf(response.contentType) || isPdfBody(response.body)) {
+    kind = 'pdf';
+    const extracted = await extractPdfText(response.body, options.pdfPage);
+    text = extracted.text;
+    title = extracted.title;
+    pdf = { pageCount: extracted.pageCount };
+  } else {
+    kind = 'html';
+    const rendered = await renderOffline(decodeText(response.body, response.contentType), timeoutMs);
+    text = rendered.text;
+    title = rendered.title;
+    browser = rendered.browser;
+  }
+
+  const textBytes = Buffer.from(normalize(text), 'utf8');
+  const meta: CaptureMeta = {
+    id: options.id,
+    acquisition: 'http',
+    requestedUrl: url,
+    finalUrl: response.finalUrl,
+    capturedAt,
+    httpStatus: response.status,
+    title,
+    contentType: response.contentType,
+    kind,
+    selector: null,
+    openDetails: false,
+    pdfPage: kind === 'pdf' ? (options.pdfPage ?? null) : null,
+    pdfPageCount: pdf?.pageCount ?? null,
+    fileSha256: sha256(response.body),
+    textSha256: sha256(textBytes),
+    files: { screenshot: null, text: 'text.txt' },
+    downloadedFile: null,
+    request: {
+      userAgent,
+      zipEntry: zip ? (options.zipEntry ?? zipEntries(response.body)[0] ?? null) : null,
+      csvWhere: conditions,
+      csvRows,
+    },
+    locale,
+    tool: { name: TOOL.name, version: TOOL.version, browser },
+  };
+  await write(directory, options, meta, textBytes, null);
+  return { directory, meta };
+}
+
+/**
+ * The visible text of an HTML page fetched with `--http`, as `innerText` gives it: Chromium renders the HTML as served, offline,
+ * without its scripts nor any request, so the text is that of the bytes whose hash `fileSha256` keeps.
+ */
+async function renderOffline(html: string, timeoutMs: number): Promise<{ text: string; title: string | null; browser: string }> {
+  const browser = await launch();
+  try {
+    const context = await browser.newContext({ javaScriptEnabled: false, offline: true, viewport: { width: 1280, height: 1024 } });
+    const page = await context.newPage();
+    await page.route('**/*', (route) => route.abort());
+    await page.setContent(html, { waitUntil: 'load', timeout: timeoutMs });
+    const text = await page.evaluate(() => document.body?.innerText ?? '');
+    const title = (await page.title()).trim() || null;
+    return { text, title, browser: `chromium ${browser.version()}` };
+  } finally {
+    await browser.close();
+  }
+}
+
 async function launch(): Promise<Browser> {
   try {
     return await chromium.launch({
@@ -297,6 +445,14 @@ async function take(
   }
   if (response === null) {
     throw new CaptureError('navigation-failed', `${url} gave no response.`);
+  }
+  if (response.status() === 403) {
+    throw new CaptureError(
+      'http-error',
+      `${url} answered HTTP 403 to headless Chromium. If the site serves a plain client, capture it with --http, under the honest `
+        + 'User-Agent of the tool; if it refuses that too, take another official source or ask the maintainer to download it (--file). '
+        + 'Never disguise the tool as a browser.',
+    );
   }
   assertStatus(response.status(), response.statusText(), url);
   const contentType = response.headers()['content-type'] ?? null;
@@ -505,6 +661,14 @@ function remaining(deadline: number, timeoutMs: number): number {
 
 function isPdf(contentType: string | null): boolean {
   return contentType !== null && /^application\/(x-)?pdf\b/i.test(contentType);
+}
+
+function isPdfBody(body: Uint8Array): boolean {
+  return Buffer.from(body.subarray(0, 5)).toString('latin1') === '%PDF-';
+}
+
+function isCsv(contentType: string | null): boolean {
+  return contentType !== null && /^(text\/csv|application\/csv|application\/vnd\.ms-excel)\b/i.test(contentType);
 }
 
 /** One trailing newline, Unix line ends; every other character is kept as served, non-breaking spaces included. */

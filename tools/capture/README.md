@@ -28,6 +28,9 @@ pnpm --dir tools/capture capture --url <URL> --id <captureId> [--selector <css>]
 | Option | Rôle |
 |---|---|
 | `--url <URL>` | URL absolue, `http` ou `https`, de la page ou du PDF. Avec `--file`, l'URL officielle d'où le PDF a été téléchargé. |
+| `--http` | Télécharge la source avec un client HTTP ordinaire, sous le User-Agent honnête de l'outil, au lieu de Chromium sans interface : pour un site qui sert ce client mais refuse le navigateur (voir plus bas). Aucune capture d'écran. |
+| `--zip-entry <nom>` | Avec `--http`, le fichier d'une archive ZIP dont le texte est gardé, quand l'archive en a plusieurs. |
+| `--csv-where <colonne>=<valeur>` | Avec `--http`, ne garde du CSV que l'en-tête et les lignes dont la colonne vaut la valeur, chacune telle que servie. Se répète : les valeurs d'une même colonne sont des alternatives, toutes les colonnes doivent correspondre. |
 | `--file <chemin>` | Un PDF téléchargé à la main depuis `--url`, pour une source qui refuse Chromium sans interface : rien n'est téléchargé (voir plus bas). |
 | `--id <captureId>` | `<aaaa-mm-jj>-<éditeur>-<sujet>`, en minuscules, chiffres et tirets, daté du jour du relevé : `2026-11-25-cra-taux-federaux`. |
 | `--selector <css>` | Capture d'écran de cette zone seulement, au lieu de la page entière (page HTML seulement). Le texte reste celui de toute la page. |
@@ -72,13 +75,38 @@ Pour un PDF (type de contenu `application/pdf`, ou téléchargement déclenché 
 }
 ```
 
-- `acquisition` : `headless-chromium` quand l'outil a lui-même téléchargé la source, `manual-download` pour un PDF téléchargé à la main (`--file`). Les captures de la version 0.1.0 n'ont pas ce champ : toutes ont été téléchargées par l'outil.
+- `acquisition` : `headless-chromium` quand l'outil a lui-même téléchargé la source dans Chromium, `http` quand il l'a téléchargée avec un client HTTP ordinaire (`--http`, depuis la version 0.9.0), `manual-download` pour un PDF téléchargé à la main (`--file`). Les captures de la version 0.1.0 n'ont pas ce champ : toutes ont été téléchargées par l'outil.
 
 - `capturedAt` : instant de la réponse, en UTC (ISO 8601).
 - `finalUrl` : l'URL après les redirections.
 - `openDetails` : `true` quand les sections repliées de la page ont été ouvertes (`--open-details`). Absent des captures des versions antérieures à 0.5.0, qui ne les ouvraient jamais.
-- `kind` : `html` ou `pdf`. Pour un PDF, `pdfPage` (`null` pour tout le document), `pdfPageCount` et `fileSha256` sont remplis, et `files.screenshot` vaut `null`.
+- `kind` : `html`, `pdf` ou `csv` (avec `--http` seulement). Pour un PDF, `pdfPage` (`null` pour tout le document), `pdfPageCount` et `fileSha256` sont remplis, et `files.screenshot` vaut `null`.
 - `textSha256` : empreinte des octets exacts de `text.txt`.
+
+### Un client HTTP honnête : `--http`
+
+Certains sites arrêtent Chromium sans interface par une vérification de sécurité qui doit s'exécuter dans un navigateur, mais servent leurs pages et leurs fichiers à un client HTTP ordinaire : Statistique Canada répond 403 à Chromium, et sert à `--http` ses pages, ses PDF et l'archive CSV officielle de chaque tableau. Quand Chromium reçoit un 403, l'outil le dit et propose `--http` ; il ne bascule jamais seul.
+
+```text
+pnpm --dir tools/capture capture --http --url <URL> --id <captureId> [--pdf-page <n>] [--zip-entry <nom>] [--csv-where <colonne>=<valeur> ...]
+```
+
+L'outil envoie le User-Agent `ottawavsgatineau-capture/<version> (+https://github.com/vincentaugerot/ottawavsgatineau)`, qui dit qui télécharge et où lire pourquoi, jamais celui d'un navigateur, suit les redirections, et lit la réponse selon ce qu'elle est :
+
+- une page HTML : son texte est celui du HTML tel que servi, rendu hors ligne dans Chromium, sans ses scripts ni aucune requête, comme `innerText` le donne ; aucune capture d'écran, et `tool.browser` nomme le Chromium qui a lu le texte ;
+- un PDF (son type de contenu, ou ses premiers octets `%PDF-`) : comme dans Chromium, `--pdf-page` compris ;
+- un CSV (`text/csv`), ou une archive ZIP (ses premiers octets) dont `--zip-entry` choisit le fichier, sauf si elle n'en a qu'un : son texte, en UTF-8, sans marque d'ordre des octets, fins de ligne Unix. Avec `--csv-where`, seulement l'en-tête et les lignes qui correspondent à toutes les conditions, chacune écrite telle que le fichier l'écrit, de sorte qu'une citation reprend la ligne entière. Le séparateur est celui de l'en-tête (le point-virgule des tableaux en français de Statistique Canada, sinon la virgule).
+
+`meta.json` a `acquisition` à `http`, `fileSha256` l'empreinte du corps de la réponse tel que servi (page, PDF, CSV ou archive), `files.screenshot` à `null`, et `request` : `userAgent`, le User-Agent envoyé, `zipEntry`, le fichier lu dans l'archive (`null` hors archive), `csvWhere`, les conditions groupées par colonne (`[{ "column": "GÉO", "values": ["Canada"] }]`, `null` sans filtre), et `csvRows`, le nombre de lignes gardées. Quiconque retélécharge la source vérifie son empreinte et refait l'extraction.
+
+Pour un tableau de Statistique Canada, l'archive officielle en français est `https://www150.statcan.gc.ca/n1/tbl/csv/<8 chiffres du tableau>-fra.zip`, son fichier de données `<8 chiffres>.csv`, à côté de ses métadonnées `<8 chiffres>_MetaData.csv`, par exemple :
+
+```text
+pnpm --dir tools/capture capture --http --url https://www150.statcan.gc.ca/n1/tbl/csv/11100223-fra.zip --zip-entry 11100223.csv \
+  --csv-where "PÉRIODE DE RÉFÉRENCE=2023" --csv-where GÉO=Canada --id 2026-11-26-statcan-edm-quintiles-2023
+```
+
+Un site qui refuse aussi ce client (Revenu Québec, LégisQuébec et la RAMQ répondent 403 à `--http`) ne se force pas : une autre source officielle qui accepte l'outil, sinon le téléchargement à la main ci-dessous. `--selector`, `--open-details`, `--file` et `--flow` sont refusés avec `--http`, et `--zip-entry` et `--csv-where` sans lui.
 
 ### Un PDF téléchargé à la main
 
@@ -149,8 +177,8 @@ Le message dit ce qui a échoué, précédé de sa nature entre parenthèses, et
 | Code | Cas |
 |---|---|
 | 0 | Capture écrite. |
-| 1 | `already-exists` (identifiant pris), `unreachable` (URL injoignable : nom inconnu, connexion refusée), `http-error` (statut 4xx ou 5xx), `timeout` (chargement trop long), `selector-not-found` (aucun élément visible ne correspond au sélecteur, après 5 secondes d'attente), `pdf-page-out-of-range`, `navigation-failed` (dont un parcours qui ne trouve pas un champ, une page ou un montant attendu, ou que le calculateur refuse), `browser-failed` (Chromium ne démarre pas). |
-| 2 | Argument invalide : option inconnue ou manquante, identifiant mal formé ou date impossible, URL relative, sélecteur invalide, `--selector` ou `--open-details` sur un PDF, `--pdf-page` sur une page HTML, `--file` illisible ou qui n'est pas un PDF, `--selector`, `--open-details`, `--timeout` ou `--locale` avec `--file`, `--flow` sans `--case` ou l'inverse, parcours inconnu, cas illisible ou que le parcours ne couvre pas, `--selector`, `--open-details`, `--pdf-page` ou `--file` avec `--flow`, `--adult` sans `--flow`, qui n'est pas un entier positif, ou qui ne convient pas au cas ou au parcours. |
+| 1 | `already-exists` (identifiant pris), `unreachable` (URL injoignable : nom inconnu, connexion refusée), `http-error` (statut 4xx ou 5xx ; un 403 à Chromium propose `--http`), `timeout` (chargement trop long), `selector-not-found` (aucun élément visible ne correspond au sélecteur, après 5 secondes d'attente), `pdf-page-out-of-range`, `navigation-failed` (dont un parcours qui ne trouve pas un champ, une page ou un montant attendu, ou que le calculateur refuse), `browser-failed` (Chromium ne démarre pas). |
+| 2 | Argument invalide : option inconnue ou manquante, identifiant mal formé ou date impossible, URL relative, sélecteur invalide, `--selector` ou `--open-details` sur un PDF, `--pdf-page` sur une page HTML, `--file` illisible ou qui n'est pas un PDF, `--selector`, `--open-details`, `--timeout` ou `--locale` avec `--file`, `--flow` sans `--case` ou l'inverse, parcours inconnu, cas illisible ou que le parcours ne couvre pas, `--selector`, `--open-details`, `--pdf-page` ou `--file` avec `--flow`, `--adult` sans `--flow`, qui n'est pas un entier positif, ou qui ne convient pas au cas ou au parcours ; avec `--http`, `--selector`, `--open-details`, `--file` ou `--flow`, `--zip-entry` ou `--csv-where` sans `--http`, `--zip-entry` absent de l'archive ou manquant pour une archive de plusieurs fichiers, `--csv-where` mal formé, qui nomme une colonne absente ou qu'aucune ligne ne satisfait, `--csv-where` ou `--pdf-page` sur une page, `--zip-entry` hors d'une archive. |
 
 ## Limites
 
@@ -164,4 +192,4 @@ Le message dit ce qui a échoué, précédé de sa nature entre parenthèses, et
 pnpm --dir tools/capture test
 ```
 
-Vérifie les types (`tsc --noEmit`), puis lance `node --test` sans Internet : un serveur local sert une page HTML, un PDF de deux pages généré par les tests, une redirection, un 404, un 500 et une URL qui ne répond jamais. Le serveur sert aussi, pour chaque parcours, une page qui reproduit la forme de son calculateur (ses champs, ses boutons, ses étapes, ses formats de montant) avec des formules simples : les tests vérifient que le parcours remplit et lit la page, pas les montants du vrai calculateur. Les tests passent par la ligne de commande, comme un agent : page entière, zone d'un sélecteur, redirection, PDF entier et une de ses pages, PDF téléchargé à la main (`--file`), chaque parcours sur un cas réel, identifiant déjà pris, et chaque erreur, qui ne doit rien écrire. Ceux de `compare` relisent une copie d'une capture réelle sous un autre identifiant, telle quelle puis changée, et chacun de ses refus. `bash scripts/check.sh` ne lance pas ces tests : les lancer après toute modification de l'outil.
+Vérifie les types (`tsc --noEmit`), puis lance `node --test` sans Internet : un serveur local sert une page HTML, un PDF de deux pages généré par les tests, une redirection, un 404, un 500 et une URL qui ne répond jamais, et, pour `--http`, une page qui refuse Chromium et sert un autre client, un CSV de Statistique Canada et son archive ZIP construite par les tests. Le serveur sert aussi, pour chaque parcours, une page qui reproduit la forme de son calculateur (ses champs, ses boutons, ses étapes, ses formats de montant) avec des formules simples : les tests vérifient que le parcours remplit et lit la page, pas les montants du vrai calculateur. Les tests passent par la ligne de commande, comme un agent : page entière, zone d'un sélecteur, redirection, PDF entier et une de ses pages, PDF téléchargé à la main (`--file`), client HTTP (`--http` : page, PDF sans type de contenu, CSV entier, archive filtrée, et chaque refus), chaque parcours sur un cas réel, identifiant déjà pris, et chaque erreur, qui ne doit rien écrire. Ceux de `compare` relisent une copie d'une capture réelle sous un autre identifiant, telle quelle puis changée, et chacun de ses refus. `bash scripts/check.sh` ne lance pas ces tests : les lancer après toute modification de l'outil.
