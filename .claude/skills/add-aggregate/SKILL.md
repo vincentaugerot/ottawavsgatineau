@@ -75,25 +75,37 @@ A value object holds values that belong together and the rules on them, without 
    dotnet new hardslice-value-object --project src/OttawaVsGatineau/OttawaVsGatineau.csproj --module <Module> --name <Name> --fields <Name>:<Type>[,<Name>:<Type>...]
    ```
 
-   Each field is a parameter of the constructor and a property without setter: a base type (`string`, `bool`, `int`, `long`, `decimal`, `double`, `Guid`, `DateOnly`, `TimeOnly`, `DateTimeOffset`) or a type of the domain, such as another value object or an enum, followed by `?` when the value is optional, such as `--fields Level:InterpretationLevel,Justification:string,Note:string?`. Without `--fields`, it holds `Value:decimal`. It refuses an unknown module, a name that the domain of the module or its tests already have, that of an aggregate, an entity, an identifier or another value object, and a field that the record cannot hold.
-2. Complete `src/OttawaVsGatineau.Domain/<Module>/<Name>.cs`, a `sealed record`: a required `string` is already refused when it is blank, and the compiler refuses a `null` for any required field. Replace the marker `TODO(hardslice):` with the rules that the types do not say, each throwing a `DomainException`, such as a positive amount, an order between two dates or a value of an enum that it does not define (`Enum.IsDefined`), or remove it when there are none. Add each rule computed from the values as a property or a method.
-3. Complete `tests/OttawaVsGatineau.Tests/Domain/<Module>/<Name>Tests.cs`: give each field of a type of the domain a valid value where its `TODO(hardslice):` marker throws, then add one test per rule that the constructor refuses (`Should.Throw<DomainException>`, with `Create(...)` and the valid value of each other field) and one per computed rule. The generated tests compile as generated, so that tests written first, such as reference cases, run beside them: give the value object its fields at the generation, and change its tests in the same edit when its fields change afterwards. A value object that holds a list, such as `IReadOnlyList<Citation> Citations`, compares the list by reference: write its `Equals` and `GetHashCode`, which the test of equality then proves:
+   Each field is a parameter of the constructor and a property without setter: a base type (`string`, `bool`, `int`, `long`, `decimal`, `double`, `Guid`, `DateOnly`, `TimeOnly`, `DateTimeOffset`) or a type of the domain, such as another value object or an enum, followed by `?` when the value is optional, such as `--fields Level:InterpretationLevel,Justification:string,Note:string?`. A type followed by `[]` is a list of it, such as `Tiers:CreditRateTier[]`, without `?` after it: an empty list says the absence, and only a type of the domain takes `?` before it, for a list that may hold a missing value (`Steps:ComputationStep?[]`). A type of the domain of another module is prefixed with that module, such as `Ceiling:Taxation.Money` or `Steps:Taxation.ComputationStep[]`: the value object and its tests then take the `using` of that module. Without `--fields`, it holds `Value:decimal`. It refuses an unknown module, a name that the domain of the module or its tests already have, that of an aggregate, an entity, an identifier or another value object, and a field that the record cannot hold.
+2. Complete `src/OttawaVsGatineau.Domain/<Module>/<Name>.cs`, a `sealed record`: a required `string` is already refused when it is blank, a list when it is missing or holds a missing value, and the compiler refuses a `null` for any required field. A list may be empty: a rule such as at least one element or their order goes where the marker is. Replace the marker `TODO(hardslice):` with the rules that the types do not say, each throwing a `DomainException`, such as a positive amount, an order between two dates or a value of an enum that it does not define (`Enum.IsDefined`), or remove it when there are none. Add each rule computed from the values as a property or a method.
+3. Complete `tests/OttawaVsGatineau.Tests/Domain/<Module>/<Name>Tests.cs`: give each field of a type of the domain a valid value where its `TODO(hardslice):` marker throws, then add one test per rule that the constructor refuses (`Should.Throw<DomainException>`, with `Create(...)` and the valid value of each other field) and one per computed rule. The generated tests compile as generated, so that tests written first, such as reference cases, run beside them: give the value object its fields at the generation, and change its tests in the same edit when its fields change afterwards. A record compares a list by reference: for a field such as `Citations:Citation[]`, held as `IReadOnlyList<Citation> Citations`, the template writes the `Equals` and `GetHashCode` that compare its elements, which the test of equality proves with two values built from equal but distinct lists. A list added by hand afterwards needs the same, with each other field:
 
    ```csharp
    public bool Equals(CitedValue? other) =>
-       other is not null && Amount == other.Amount && Citations.SequenceEqual(other.Citations);
+       other is not null
+       && Equals(Amount, other.Amount)
+       && Citations.SequenceEqual(other.Citations);
 
    public override int GetHashCode()
    {
        var hash = new HashCode();
        hash.Add(Amount);
-       foreach (var citation in Citations)
-           hash.Add(citation);
+       foreach (var item in Citations)
+           hash.Add(item);
        return hash.ToHashCode();
    }
    ```
 
 4. An aggregate or a child entity holds it as a property, which a method replaces whole, and its mapping stores it in the columns of its row, as [A value object stored in the row of its entity](#a-value-object-stored-in-the-row-of-its-entity) says, then a migration. A value object that a method or a query computes and returns, such as the rate of a set of rows, needs no mapping. Then run the check.
+
+### A field added to an existing value object
+
+No template changes the fields of a value object that exists. Before any edit of its own, delete its file and its test file, then generate it again with every field. Once it holds rules, methods or callers, add the field by hand, in one edit:
+
+- its parameter and its property, after the others: an optional last parameter with its default, such as `Workplace? workplace = null`, when its callers must keep their call, or a required one when each of them must give it;
+- its rule in the constructor, such as `Enum.IsDefined` for an enumeration, each throwing a `DomainException`;
+- in its tests, the field in `Create(...)` with a valid value, one test per value that the rule refuses, and one of the default when the parameter is optional.
+
+The equality of the record takes a field of a base type or of the domain by itself. A list field changes `Equals` and `GetHashCode` too, as step 3 shows. A value object stored in the row of its entity gains a column, and a migration.
 
 ## Enumerations of the domain
 
@@ -114,6 +126,40 @@ A value object or an entity that holds one refuses a value that it does not defi
 
 A rule that one value object owns is its property or its method. A computation that composes the results of several value objects, none of which owns it, such as an income tax computed from a schedule of brackets, a basic amount and the contributions of a payroll, is a domain service: a `static class` of `src/OttawaVsGatineau.Domain/<Module>/`, named after what it computes, whose methods take the value objects and return a value object. It is pure: it receives every value, the date included, and reads no store, no clock and no configuration. Its unit tests sit at `tests/OttawaVsGatineau.Tests/Domain/<Module>/<Name>Tests.cs`, one per case of the computation. No template generates it: write it by hand, with its tests.
 
+The records of its work, such as the state of an iteration over the pays of a year, are `private` records nested in the class that uses them: no other type reads them, and no rule gives them a role (HS901). What it returns is a value object of the module, generated.
+
+A computation that holds values that never change between its calls, such as the parameters of a year that each comparison of a household reads, is a stateless service instead: a `sealed class` of `src/OttawaVsGatineau.Domain/<Module>/` with `readonly` fields only, built once when the application starts by a service of the public contract of its module, registered with `AddSingletonBuiltAtStart` (`add-module`), and whose methods take what the request gives, such as a household and a date, and return a value object. Its constructor takes one value object of parameters per module that it composes, such as `BenefitsParameters` for the benefits of a year, generated with `--fields`, never the dozens of values that these parameters hold. A new part of the computation then adds a field to the value object of its module, or one value object more, and the constructor, its callers and its tests keep their shape. It reads no store, no clock and no configuration either, its records of work stay private to it, and its unit tests build it from the value objects of a small year of the test, one test per case of the computation:
+
+```csharp
+// src/OttawaVsGatineau.Domain/Comparison/HouseholdBudget.cs
+namespace OttawaVsGatineau.Domain.Comparison;
+
+// The comparison of a household for one year, built once at start by ComparisonReference: one value object of parameters per module.
+public sealed class HouseholdBudget
+{
+    private readonly TaxationParameters _taxation;
+    private readonly ChildcareParameters _childcare;
+    private readonly BenefitsParameters _benefits;
+
+    public HouseholdBudget(TaxationParameters taxation, ChildcareParameters childcare, BenefitsParameters benefits)
+    {
+        _taxation = taxation;
+        _childcare = childcare;
+        _benefits = benefits;
+    }
+
+    public ComparisonResult Compare(Household household, DateOnly today)
+    {
+        // One private method per part: the taxes of each adult, then the childcare and the benefits, which take their results.
+    }
+
+    // What the couple reads of each adult: a record of work, private to the service.
+    private sealed record AdultFigures(Money NetIncome, ComputationTrace Trace);
+}
+```
+
+A value object that several computations hold may carry the steps of the trace that the response shows, such as the line and the label of the form that gives each amount, beside the amounts: the holder that builds it is the one that knows which form gives the amount, so a computation that reads it never repeats the choice of the situation to trace it again. These texts are values of the domain, as its amounts are, and the handler maps them to its DTO without writing any of its own. A value object of amounts alone fits when no response shows where they come from.
+
 Two value objects that compute the same way with other values, such as two pension plans with their own rates and maximums, share the computation instead of repeating it:
 
 - a value object that both hold, such as a `ContributionSchedule` of a maximum, an exemption and rates, whose method computes the contribution, while each plan keeps its own values, names and messages;
@@ -123,7 +169,7 @@ Never a base record that both derive from: the value objects are `sealed`, and t
 
 ## A value object that several modules use
 
-The domain belongs to no module (HS012): every module may use any type of `src/OttawaVsGatineau.Domain/`. A value object that several modules use, such as an amount of money or a rate, is generated in the module that owns its concept, the one whose rules it carries, and the other modules use it from its namespace, `OttawaVsGatineau.Domain.<Module>`. When none owns it more than the others, it stays in the first module that needed it: moving it later is a rename of its namespace, without a rule to change.
+The domain belongs to no module (HS012): every module may use any type of `src/OttawaVsGatineau.Domain/`. A value object that several modules use, such as an amount of money or a rate, is generated in the module that owns its concept, the one whose rules it carries, and the other modules use it from its namespace, `OttawaVsGatineau.Domain.<Module>`. When none owns it more than the others, it stays in the first module that needed it: moving it later is a rename of its namespace, without a rule to change. A value object of another module that holds it names it with its module in `--fields`, such as `Ceiling:Taxation.Money`, and its file and its tests take `using OttawaVsGatineau.Domain.Taxation;`.
 
 ## Concurrent changes
 
