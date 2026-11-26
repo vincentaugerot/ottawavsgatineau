@@ -38,9 +38,10 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     // The benefits of the household (benefits.*, task 2.12), served in a line of their own (task 2.15).
     private const string BenefitsPrefix = "benefits.";
 
-    // The sales taxes of the household on its basket (sales-tax.*, task 3.8), which task 3.9 serves in a line of their own: until then,
-    // the response has none of them, and the tests never read them.
+    // The sales taxes of the household on its basket (sales-tax.*, task 3.8), served in a line of their own, last (task 3.9).
     private const string SalesTaxPrefix = "sales-tax.";
+
+    private const string SalesTaxTotalLine = "sales-tax.total";
 
     private const string BenefitsTotalLine = "benefits.total";
 
@@ -74,7 +75,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
 
         comparison.Year.ShouldBe(2026);
         comparison.GrossIncome.ShouldBe(ottawa.EmploymentIncome);
-        comparison.Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "benefits"]);
+        comparison.Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "benefits", "sales-tax"]);
         var line = TaxesOf(comparison);
         line.Id.ShouldBe("taxes-and-contributions");
         line.Label.ShouldBe("Impôts et cotisations");
@@ -86,8 +87,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         line.Trace.Gatineau.Select(step => (step.LineId, step.Amount)).ShouldBe(gatineau.Amounts.Select(amount => (amount.Key, amount.Value)));
         comparison.CashFlows.ShouldBeEmpty();
         comparison.Adults.ShouldBe([new AdultDto(1, ottawa.EmploymentIncome, null)]);
-        var ottawaRemaining = ottawa.EmploymentIncome - ottawa.Amounts[TotalLine] + ServedBenefitsTotal($"ottawa-single-{income}");
-        var gatineauRemaining = gatineau.EmploymentIncome - gatineau.Amounts[TotalLine] + ServedBenefitsTotal($"gatineau-single-{income}");
+        var ottawaRemaining = ottawa.EmploymentIncome - ottawa.Amounts[TotalLine] + ServedBenefitsTotal($"ottawa-single-{income}") - SalesTaxTotal($"ottawa-single-{income}");
+        var gatineauRemaining = gatineau.EmploymentIncome - gatineau.Amounts[TotalLine] + ServedBenefitsTotal($"gatineau-single-{income}") - SalesTaxTotal($"gatineau-single-{income}");
         comparison.Remaining.ShouldBe(new SidesDto(ottawaRemaining, gatineauRemaining, gatineauRemaining - ottawaRemaining));
         var ottawaMonthly = decimal.Round(ottawaRemaining / 12, 2, MidpointRounding.AwayFromZero);
         var gatineauMonthly = decimal.Round(gatineauRemaining / 12, 2, MidpointRounding.AwayFromZero);
@@ -152,7 +153,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         section.Notes.Select(note => note.Id).ShouldContain("cash-flow.first-year");
         section.Notes.Select(note => note.Id).ShouldContain("cash-flow.no-additional-withholding");
         var remaining = workplace == ComparisonNames.Ottawa ? comparison.Remaining.Gatineau : comparison.Remaining.Ottawa;
-        remaining.ShouldBe(lines.EmploymentIncome - lines.Amounts[TotalLine] + ServedBenefitsTotal(commuter));
+        remaining.ShouldBe(lines.EmploymentIncome - lines.Amounts[TotalLine] + ServedBenefitsTotal(commuter) - SalesTaxTotal(commuter));
     }
 
     [Fact]
@@ -206,7 +207,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         line.Gap.ShouldBe(gatineau.Amounts[TotalLine] - ottawa.Amounts[TotalLine]);
         line.Trace.Ottawa.Select(step => (step.LineId, step.Amount)).ShouldBe(ottawa.Amounts.Select(amount => (amount.Key, amount.Value)));
         line.Trace.Gatineau.Select(step => (step.LineId, step.Amount)).ShouldBe(gatineau.Amounts.Select(amount => (amount.Key, amount.Value)));
-        comparison.Remaining.Ottawa.ShouldBe(comparison.GrossIncome - ottawa.Amounts[TotalLine] + ServedBenefitsTotal(ottawaCase));
+        comparison.Remaining.Ottawa.ShouldBe(comparison.GrossIncome - ottawa.Amounts[TotalLine] + ServedBenefitsTotal(ottawaCase) - SalesTaxTotal(ottawaCase));
         comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("couple.spouse-amount-and-transfer");
     }
 
@@ -305,7 +306,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         var comparison = await response.Content.ReadFromJsonAsync<ComparisonDto>(TestContext.Current.CancellationToken);
-        comparison.ShouldNotBeNull().Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "benefits"]);
+        comparison.ShouldNotBeNull().Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "benefits", "sales-tax"]);
     }
 
     [Fact]
@@ -349,7 +350,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         if (!ottawa.Amounts.ContainsKey(ChildcareTotalLine))
         {
             childcare.ShouldBeNull();
-            comparison.Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "benefits"]);
+            comparison.Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "benefits", "sales-tax"]);
             return;
         }
 
@@ -360,11 +361,11 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         childcare.Gap.ShouldBe(gatineau.Amounts[ChildcareTotalLine] - ottawa.Amounts[ChildcareTotalLine]);
         childcare.Trace.Ottawa.Select(step => (step.LineId, step.Amount)).ShouldBe(ChildcareLinesOf(ottawa));
         childcare.Trace.Gatineau.Select(step => (step.LineId, step.Amount)).ShouldBe(ChildcareLinesOf(gatineau));
-        comparison.Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "childcare", "benefits"]);
+        comparison.Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "childcare", "benefits", "sales-tax"]);
         comparison.Remaining.Ottawa.ShouldBe(
-            comparison.GrossIncome - ottawa.Amounts[TotalLine] - ottawa.Amounts[ChildcareTotalLine] + ServedBenefitsTotal($"ottawa-{family}"));
+            comparison.GrossIncome - ottawa.Amounts[TotalLine] - ottawa.Amounts[ChildcareTotalLine] + ServedBenefitsTotal($"ottawa-{family}") - SalesTaxTotal($"ottawa-{family}"));
         comparison.Remaining.Gatineau.ShouldBe(
-            comparison.GrossIncome - gatineau.Amounts[TotalLine] - gatineau.Amounts[ChildcareTotalLine] + ServedBenefitsTotal($"gatineau-{family}"));
+            comparison.GrossIncome - gatineau.Amounts[TotalLine] - gatineau.Amounts[ChildcareTotalLine] + ServedBenefitsTotal($"gatineau-{family}") - SalesTaxTotal($"gatineau-{family}"));
         comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("childcare.days");
     }
 
@@ -376,7 +377,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         var comparison = await Get(app, "?year=2026&income=85000&secondIncome=55000");
 
         comparison.Children.ShouldBeEmpty();
-        comparison.Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "benefits"]);
+        comparison.Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "benefits", "sales-tax"]);
     }
 
     // Every pair of reference cases (task 2.15): the single persons without a workplace and with each workplace, the couples and the
@@ -431,6 +432,29 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("benefits.ontario-energy-property-rent");
     }
 
+    [Theory]
+    [MemberData(nameof(AllPairs))]
+    public async Task Serves_the_line_of_the_sales_taxes_of_each_pair_of_cases_exact_to_the_cent_paid_last_on_the_same_basket(
+        string queryString, string ottawaCase, string gatineauCase)
+    {
+        await using var app = new AppFactory(database);
+
+        var comparison = await Get(app, queryString);
+
+        var line = comparison.Lines[^1];
+        (line.Id, line.Label, line.Direction).ShouldBe(("sales-tax", "Taxes de vente", ComparisonNames.Paid));
+        line.Trace.Ottawa.Select(step => (step.LineId, step.Amount)).ShouldBe(SalesTaxLinesOf(ottawaCase));
+        line.Trace.Gatineau.Select(step => (step.LineId, step.Amount)).ShouldBe(SalesTaxLinesOf(gatineauCase));
+        line.Trace.Ottawa.ShouldAllBe(step => step.Label.Length > 0);
+        line.Ottawa.ShouldBe(SalesTaxTotal(ottawaCase));
+        line.Gatineau.ShouldBe(SalesTaxTotal(gatineauCase));
+        line.Gap.ShouldBe(line.Gatineau - line.Ottawa);
+        line.Sources.Select(source => source.Id).ShouldContain("statcan-ipc-annuel");
+        line.Confidence.Level.ShouldBe(ReferenceNames.ToConfirm);
+        comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("sales-tax.basket");
+        comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("sales-tax.where-bought");
+    }
+
     [Fact]
     public async Task Says_what_the_benefits_assume_and_what_the_children_add()
     {
@@ -444,7 +468,9 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
             "benefits.payment-period", "benefits.ontario-energy-property-rent", "benefits.solidarity-housing", "benefits.gatineau-no-workers-benefit",
             "benefits.groceries-2027-supplement",
         ]);
-        family.Assumptions.Select(assumption => assumption.Id).TakeLast(2).ShouldBe(["benefits.child-ages", "benefits.family-allowance"]);
+        family.Assumptions.Select(assumption => assumption.Id).Where(id => id.StartsWith(BenefitsPrefix, StringComparison.Ordinal)).TakeLast(2)
+            .ShouldBe(["benefits.child-ages", "benefits.family-allowance"]);
+        family.Assumptions.Select(assumption => assumption.Id).TakeLast(4).ShouldBe(["sales-tax.basket", "sales-tax.exclusions", "sales-tax.where-bought", "sales-tax.children"]);
         family.Assumptions.Single(assumption => assumption.Id == "benefits.payment-period").Text.ShouldContain("juillet 2026 à juin 2027");
     }
 
@@ -593,9 +619,27 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
 
     private static LineItemDto BenefitsOf(ComparisonDto comparison) => comparison.Lines.Single(line => line.Id == "benefits");
 
-    // The assumptions of a response but those of its benefits, which Says_what_the_benefits_assume_and_what_the_children_add checks.
+    // The assumptions of a response but those of its benefits, which Says_what_the_benefits_assume_and_what_the_children_add checks, and
+    // those of its sales taxes, which Serves_the_line_of_the_sales_taxes... checks.
     private static AssumptionDto[] WithoutBenefits(IEnumerable<AssumptionDto> assumptions) =>
-        [.. assumptions.Where(assumption => !assumption.Id.StartsWith(BenefitsPrefix, StringComparison.Ordinal))];
+    [
+        .. assumptions.Where(assumption =>
+            !assumption.Id.StartsWith(BenefitsPrefix, StringComparison.Ordinal) && !assumption.Id.StartsWith(SalesTaxPrefix, StringComparison.Ordinal)),
+    ];
+
+    // The lines sales-tax.* of a case, in the order of the file, and their total (task 3.9).
+    private static (string LineId, decimal Amount)[] SalesTaxLinesOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return
+        [
+            .. json.RootElement.GetProperty("lines").EnumerateArray()
+                .Select(line => (LineId: line.GetProperty("id").GetString()!, Amount: line.GetProperty("amount").GetDecimal()))
+                .Where(line => line.LineId.StartsWith(SalesTaxPrefix, StringComparison.Ordinal)),
+        ];
+    }
+
+    private static decimal SalesTaxTotal(string id) => SalesTaxLinesOf(id).Single(line => line.LineId == SalesTaxTotalLine).Amount;
 
     // The lines benefits.* of a case as the API serves them, in the order of the file: without the Ontario energy and property tax
     // credit, and its total without that credit.
@@ -630,7 +674,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     // The employment income of the adult of a reference case, and of its second adult for a couple (null otherwise), and the amount of
     // each of its annual lines, in the order of the file, without the lines of the cash flow of a commuter (withholding.*, settlement.*,
     // instalments.*, under the prefix of its adult in a couple), which CashFlowOf reads, and without its benefits (benefits.*), which
-    // BenefitsLinesOf reads, nor its sales taxes (sales-tax.*), which no line serves before task 3.9.
+    // BenefitsLinesOf reads, nor its sales taxes (sales-tax.*), which SalesTaxLinesOf reads.
     private static (decimal EmploymentIncome, decimal? SecondEmploymentIncome, IReadOnlyDictionary<string, decimal> Amounts) Case(string id)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "data", "reference-cases", "2026", $"{id}.json")));

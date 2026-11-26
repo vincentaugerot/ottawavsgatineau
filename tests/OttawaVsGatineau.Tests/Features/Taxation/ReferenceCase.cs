@@ -127,7 +127,7 @@ internal sealed partial record ReferenceCase(
     public static readonly string[] HousingPrefixes = ["housing.", "electricity.", "natural-gas."];
 
     // The prefix of the sales taxes of the household on its basket (sales-tax.*, task 3.8), without the prefix of an adult in a couple,
-    // which task 3.9 computes on the line "Taxes de vente": until then, the tests of the calculation never read them.
+    // which task 3.9 computes on the line "Taxes de vente" (SalesTaxCasesTests).
     public const string SalesTaxPrefix = "sales-tax.";
 
     // The dwelling of the household of the case (task 3.4): the code of its number of bedrooms, the code of its neighbourhood on the side

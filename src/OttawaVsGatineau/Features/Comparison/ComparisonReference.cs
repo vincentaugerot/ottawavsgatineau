@@ -13,7 +13,8 @@ namespace OttawaVsGatineau.Features.Comparison;
 // each side and the settlement files of the commuter and of the reverse case (TaxationReference.TaxesAndContributionsYears), and the
 // three withholding files of their cash flow (TaxationReference.CommuterCashFlowYears, task 2.5), whose federal and Ontario income tax
 // files also give the parameters of a couple (TaxationReference.CoupleYears, task 2.8) and the amounts for the children
-// (TaxationReference.DependantYears, task 2.14), the three childcare files (ChildcareReference.Years, task 2.14) and the three benefits
+// (TaxationReference.DependantYears, task 2.14), the household spending and the three sales tax files (TaxationReference.SalesTaxYears,
+// task 3.9), the three childcare files (ChildcareReference.Years, task 2.14) and the three benefits
 // files (BenefitsReference.Years, task 2.15), and the ten files of the housing (HousingReference.Years, task 3.6). Each budget holds one
 // value object per module (task 3.5): the parameters of Taxation, of Childcare, of Benefits and of Housing with the cited values that
 // their lines read, and the edition of the catalog.
@@ -44,6 +45,7 @@ public sealed class ComparisonReference
             .Intersect(taxation.CommuterCashFlowYears)
             .Intersect(taxation.CoupleYears)
             .Intersect(taxation.DependantYears)
+            .Intersect(taxation.SalesTaxYears)
             .Intersect(childcare.Years)
             .Intersect(benefits.Years)
             .Intersect(housing.Years);
@@ -62,7 +64,10 @@ public sealed class ComparisonReference
                     taxation.QuebecCoupleValues(year),
                     taxation.OntarioSingleParentValues(year),
                     taxation.QuebecSingleParentValues(year),
-                    taxation.OntarioChildrenValues(year)),
+                    taxation.OntarioChildrenValues(year),
+                    taxation.SalesTaxBasketValues(year).Select(value => new CitedBasketValue(value.Quintile, value.Household, value.Category, value.Value)),
+                    taxation.OttawaSalesTaxValues(year),
+                    taxation.GatineauSalesTaxValues(year)),
                 new CitedChildcare(childcare.Parameters(year), childcare.FederalValues(year), childcare.OttawaValues(year), childcare.GatineauValues(year)),
                 new CitedBenefits(
                     benefits.Parameters(year),

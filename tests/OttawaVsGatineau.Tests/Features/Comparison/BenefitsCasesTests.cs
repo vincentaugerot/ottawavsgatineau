@@ -83,7 +83,7 @@ public sealed partial class BenefitsCasesTests
     public void What_is_left_is_the_employment_income_less_the_lines_paid_plus_the_line_received(string caseId)
     {
         var result = Compare(caseId);
-        var paid = ReferenceCase.Read(caseId, "total.taxes-and-contributions", "childcare.total").Lines.Sum(line => line.Amount);
+        var paid = ReferenceCase.Read(caseId, "total.taxes-and-contributions", "childcare.total", OttawaSalesTax.TotalLine).Lines.Sum(line => line.Amount);
         var received = ReferenceCase.Read(caseId, OttawaBenefits.TotalLine).Lines.Single().Amount;
 
         (IsOttawa(caseId) ? result.OttawaRemaining : result.GatineauRemaining).ShouldBe(new Money(result.GrossIncome.Amount - paid + received), caseId);

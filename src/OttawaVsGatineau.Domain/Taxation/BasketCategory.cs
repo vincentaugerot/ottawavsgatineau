@@ -1,0 +1,46 @@
+namespace OttawaVsGatineau.Domain.Taxation;
+
+// A category of the household basket (docs/methods/panier.md, section 6): a category of the Survey of Household Spending of Statistics
+// Canada that is taxable on at least one side of the river, or a daughter that its mother category leaves out, in the order of the
+// groups of data/<year>/federal/household-spending.json, whose keys BasketCategories names.
+public enum BasketCategory
+{
+    StoreFood = 1,
+    RestaurantFood = 2,
+    Communications = 3,
+    DomesticHelp = 4,
+    Pets = 5,
+    CleaningProducts = 6,
+    Stationery = 7,
+    OtherPaperArticles = 8,
+    PlasticAndFoilArticles = 9,
+    Gardening = 10,
+    OtherHouseAccessories = 11,
+    FurnishingsAndEquipment = 12,
+    ClothingAndAccessories = 13,
+    ChildrensClothing = 14,
+    Taxi = 15,
+    OtherLocalTransport = 16,
+    Ridesharing = 17,
+    Moving = 18,
+    NonPrescriptionHealthProducts = 19,
+    PersonalCare = 20,
+    RecreationEquipment = 21,
+    Toys = 22,
+    HomeEntertainment = 23,
+    Entertainment = 24,
+    RecreationFacilities = 25,
+    OtherRecreationServices = 26,
+    RecreationalVehicles = 27,
+    RecreationalVehicleInsurance = 28,
+    RecreationalVehicleRegistration = 29,
+    PersonalInterestCourses = 30,
+    TextbooksAndSupplies = 31,
+    ReadingMaterials = 32,
+    Books = 33,
+    TobaccoAlcoholCannabis = 34,
+    LegalFees = 35,
+    SocialClubs = 36,
+    FuneralServices = 37,
+    WarehouseMemberships = 38,
+}

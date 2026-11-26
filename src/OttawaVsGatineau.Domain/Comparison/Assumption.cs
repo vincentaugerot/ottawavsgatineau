@@ -138,6 +138,29 @@ public sealed partial record Assumption
         "housing.ontario-tiered-plan",
         "À Ottawa, l'électricité suit le plan par paliers de la grille tarifaire réglementée de la Commission de l'énergie de l'Ontario ; le plan par défaut est selon l'heure de consommation, et le foyer peut choisir. Les pertes en ligne s'appliquent aux seuls frais d'électricité, les frais par kWh de la livraison et les frais réglementaires à la consommation mesurée, et la remise de l'Ontario pour l'électricité se retranche avant la TVH.");
 
+    // The basket of the line "Taxes de vente" (docs/methods/panier.md, sections 4 and 8; task 3.9): an estimate, the same on both sides,
+    // placed by the employment income of the adults, in dollars of the year before the household.
+    public static Assumption SalesTaxBasket(int surveyYear, int basketYear) => new(
+        "sales-tax.basket",
+        $"Les taxes de vente se calculent sur un panier estimé, le même des deux côtés de la rivière, et non sur les achats réels du foyer : la dépense moyenne d'un ménage du Canada au même revenu, selon l'Enquête sur les dépenses des ménages de {surveyYear} de Statistique Canada, ramenée en dollars de {basketYear} par l'indice des prix à la consommation d'ensemble. Le foyer se situe par le revenu d'emploi brut de ses adultes, sans ses prestations, entre les revenus moyens des quintiles de l'Enquête canadienne sur le revenu. La différence entre les deux côtés ne vient que des taxes, pas des habitudes d'achat d'une province.");
+
+    // What the basket leaves out (docs/methods/panier.md, sections 3 and 8): what another line counts, what is taxed where it is bought,
+    // and what is zero-rated or exempt on both sides.
+    public static readonly Assumption SalesTaxExclusions = new(
+        "sales-tax.exclusions",
+        "Le panier écarte ce que comptent les autres postes : le loyer, l'électricité et le chauffage, la garde des enfants, l'auto, son essence et son entretien, le transport en commun ; et aussi les voyages, taxés au lieu du voyage, les impôts et cotisations, l'assurance-vie et les dons. Les achats détaxés ou exonérés des deux côtés n'y changent rien : les produits alimentaires de base (seules les boissons gazeuses sucrées, les confiseries et les croustilles des aliments achetés au magasin sont taxées), les médicaments sur ordonnance, les services de santé et l'enseignement. La taxe sur les primes d'assurance du Québec et la taxe de vente au détail de l'Ontario sur certaines primes ne sont pas comptées.");
+
+    // Where the basket is bought and the rules of each side (docs/methods/panier.md, section 6): the HST and its point-of-sale rebates in
+    // Ottawa, the GST and the QST in Gatineau, without QST on the books, nor on the other paper articles from the day they are zero-rated.
+    public static Assumption SalesTaxWhereBought(decimal hstRate, decimal rebate, DateOnly? paperArticlesFrom) => new(
+        "sales-tax.where-bought",
+        $"Tout le panier est acheté dans la province de résidence, rien en ligne d'un vendeur d'ailleurs ni de l'autre côté de la rivière. À Ottawa, la TVH de {Percent(hstRate)} %, dont la partie provinciale de {Percent(rebate)} % est remise au point de vente sur les livres et sur les vêtements et chaussures pour enfants. À Gatineau, la TPS et la TVQ, sans TVQ sur les livres{(paperArticlesFrom is { } from ? $", ni sur le papier hygiénique et les mouchoirs à partir du {(from.Day == 1 ? "1er" : from.Day.ToString(CultureInfo.InvariantCulture))} {MonthName(from.Month)} {from.Year}" : "")}. Une caisse arrondit la taxe de chaque achat : l'écart se compte en cents.");
+
+    // The categories of the children of a household with children (docs/methods/panier.md, sections 5 and 8).
+    public static readonly Assumption SalesTaxChildren = new(
+        "sales-tax.children",
+        "Les vêtements et chaussures des enfants de moins de 14 ans et les jouets du panier sont la dépense moyenne des ménages du même type au Canada, couples avec enfants ou ménages monoparentaux, quel que soit le nombre ou l'âge des enfants.");
+
     // The notes of the cash flow of an adult who works on the other side (task 2.5), in the order the site shows them.
 
     // The ten equal pays of the reference cases (data/reference-cases/README.md, commuter).
@@ -173,6 +196,10 @@ public sealed partial record Assumption
 
     private static readonly string[] MonthNames =
         ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+    // A rate as a percentage in the French format, such as 9,975 for 0.09975.
+    private static string Percent(decimal fraction) =>
+        (fraction * 100m).ToString("0.###", new NumberFormatInfo { NumberDecimalSeparator = "," });
 
     private static string MonthName(int month) =>
         month is >= 1 and <= 12 ? MonthNames[month - 1] : throw new DomainException($"The month {month} is not a month of the year.");

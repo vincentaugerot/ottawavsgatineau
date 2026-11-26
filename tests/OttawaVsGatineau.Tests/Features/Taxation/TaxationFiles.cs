@@ -1,5 +1,6 @@
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Features.Sources;
+using OttawaVsGatineau.Features.Taxation;
 using OttawaVsGatineau.Tests.Features.Sources;
 
 namespace OttawaVsGatineau.Tests.Features.Taxation;
@@ -27,6 +28,15 @@ internal static class TaxationFiles
     public const string OntarioWithholdingFile = "data/2026/ontario/withholding.json";
 
     public const string QuebecWithholdingFile = "data/2026/quebec/withholding.json";
+
+    // The household basket and its sales taxes (task 3.9).
+    public const string HouseholdSpendingFile = "data/2026/federal/household-spending.json";
+
+    public const string FederalSalesTaxFile = "data/2026/federal/sales-tax.json";
+
+    public const string OntarioSalesTaxFile = "data/2026/ontario/sales-tax.json";
+
+    public const string QuebecSalesTaxFile = "data/2026/quebec/sales-tax.json";
 
     public static readonly IReadOnlyDictionary<string, decimal> PayrollValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
     {
@@ -194,6 +204,80 @@ internal static class TaxationFiles
         ["taxConstants[3]"] = 10465m,
     };
 
+    // The household basket of the sample of SalesTaxSamples (tests/OttawaVsGatineau.Tests/Domain/Taxation): the price indexes of 2023
+    // to 2025, the deciles and the quintiles, the spending of the types of household and the food purchased from stores, of which the
+    // federal file makes the candies taxable.
+    public static readonly IReadOnlyDictionary<string, decimal> HouseholdSpendingValues = SpendingValues();
+
+    public static readonly IReadOnlyDictionary<string, decimal> FederalSalesTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["gstRate"] = 0.05m,
+        ["taxableStoreFood.candies"] = 0.5m,
+    };
+
+    public static readonly IReadOnlyDictionary<string, decimal> OntarioSalesTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["hstRate"] = 0.13m,
+        ["pointOfSaleRebates.books"] = 0.08m,
+        ["pointOfSaleRebates.childrensClothing"] = 0.08m,
+    };
+
+    // The QST of the other paper articles: 9,975 % from January 2026 to July 14, then none from July 15 to December.
+    public static readonly IReadOnlyDictionary<string, decimal> QuebecSalesTaxValues = new Dictionary<string, decimal>(StringComparer.Ordinal)
+    {
+        ["qstRate"] = 0.09975m,
+        ["basketRates.books"] = 0m,
+        ["basketRates.otherPaperArticles.periods[0].effectiveFrom.year"] = 2026m,
+        ["basketRates.otherPaperArticles.periods[0].effectiveFrom.month"] = 1m,
+        ["basketRates.otherPaperArticles.periods[0].effectiveUntil.year"] = 2026m,
+        ["basketRates.otherPaperArticles.periods[0].effectiveUntil.month"] = 7m,
+        ["basketRates.otherPaperArticles.periods[0].effectiveUntil.day"] = 14m,
+        ["basketRates.otherPaperArticles.periods[0].rate"] = 0.09975m,
+        ["basketRates.otherPaperArticles.periods[1].effectiveFrom.year"] = 2026m,
+        ["basketRates.otherPaperArticles.periods[1].effectiveFrom.month"] = 7m,
+        ["basketRates.otherPaperArticles.periods[1].effectiveFrom.day"] = 15m,
+        ["basketRates.otherPaperArticles.periods[1].effectiveUntil.year"] = 2026m,
+        ["basketRates.otherPaperArticles.periods[1].effectiveUntil.month"] = 12m,
+        ["basketRates.otherPaperArticles.periods[1].rate"] = 0m,
+    };
+
+    public static string HouseholdSpending(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("household-spending", Values(HouseholdSpendingValues, without, changed));
+
+    public static string FederalSalesTax(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("sales-tax", Values(FederalSalesTaxValues, without, changed));
+
+    public static string OntarioSalesTax(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("sales-tax", Values(OntarioSalesTaxValues, without, changed), "ontario");
+
+    public static string QuebecSalesTax(string? without = null, (string Path, decimal Value)? changed = null) =>
+        File("sales-tax", Values(QuebecSalesTaxValues, without, changed), "quebec");
+
+    private static Dictionary<string, decimal> SpendingValues()
+    {
+        var values = new Dictionary<string, decimal>(StringComparer.Ordinal);
+        foreach (var (index, year, value) in new[] { (0, 2023, 100m), (1, 2024, 125m), (2, 2025, 110m) })
+        {
+            values[$"consumerPriceIndex[{index}].year"] = year;
+            values[$"consumerPriceIndex[{index}].index"] = value;
+        }
+
+        for (var q = 1; q <= 5; q++)
+        {
+            values[$"incomeDeciles[{(2 * q) - 2}].meanIncome"] = q == 5 ? 30000m : (15000m * q) - 7500m;
+            values[$"incomeDeciles[{(2 * q) - 1}].meanIncome"] = q == 5 ? 170000m : (15000m * q) + 7500m;
+            foreach (var (category, amount) in Domain.Taxation.SalesTaxSamples.FirstQuintile)
+                values[$"quintiles[{q - 1}].{SalesTaxReference.KeyOf(category)}"] = amount * q;
+        }
+
+        values["householdTypes.coupleWithChildren.childrensClothing"] = 700m;
+        values["householdTypes.coupleWithChildren.toys"] = 300m;
+        values["householdTypes.loneParent.childrensClothing"] = 400m;
+        values["storeFood.total"] = 1000m;
+        values["storeFood.candies"] = 200m;
+        return values;
+    }
+
     public static string FederalWithholding(string? without = null, (string Path, decimal Value)? changed = null) =>
         File("withholding", Values(FederalWithholdingValues, without, changed));
 
@@ -225,6 +309,10 @@ internal static class TaxationFiles
             (FederalWithholdingFile, FederalWithholding()),
             (OntarioWithholdingFile, OntarioWithholding()),
             (QuebecWithholdingFile, QuebecWithholding()),
+            (HouseholdSpendingFile, HouseholdSpending()),
+            (FederalSalesTaxFile, FederalSalesTax()),
+            (OntarioSalesTaxFile, OntarioSalesTax()),
+            (QuebecSalesTaxFile, QuebecSalesTax()),
         ];
         return Catalog([.. valid.Select(file => replaced.FirstOrDefault(other => other.Path == file.Path) is { Path: not null } other ? other : file)]);
     }

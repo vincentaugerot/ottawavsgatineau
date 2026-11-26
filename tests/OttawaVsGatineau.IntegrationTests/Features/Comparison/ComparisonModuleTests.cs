@@ -55,9 +55,10 @@ public sealed class ComparisonModuleTests
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         var comparison = await response.Content.ReadFromJsonAsync<ComparisonDto>(TestContext.Current.CancellationToken);
-        comparison.ShouldNotBeNull().Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "childcare", "benefits", "rent", "electricity-and-heating"]);
+        comparison.ShouldNotBeNull().Lines.Select(line => line.Id).ShouldBe(["taxes-and-contributions", "childcare", "benefits", "rent", "electricity-and-heating", "sales-tax"]);
         comparison.Edition.Fingerprint.ShouldBe(app.Services.GetRequiredService<ReferenceCatalog>().Edition.Fingerprint);
         app.Services.GetRequiredService<TaxationReference>().TaxesAndContributionsYears.ShouldBe([2026]);
+        app.Services.GetRequiredService<TaxationReference>().SalesTaxYears.ShouldBe([2026]);
         app.Services.GetRequiredService<ChildcareReference>().Years.ShouldBe([2026]);
         app.Services.GetRequiredService<BenefitsReference>().Years.ShouldBe([2026]);
         app.Services.GetRequiredService<HousingReference>().Years.ShouldBe([2026]);

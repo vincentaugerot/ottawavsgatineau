@@ -79,15 +79,15 @@ public sealed class ComparisonReferenceTests
         var result = Reference.Budget(2026).Compare(new Household(2026, ottawa.EmploymentIncome), SourcesSamples.Today);
 
         gatineau.EmploymentIncome.ShouldBe(ottawa.EmploymentIncome);
-        result.Lines.Select(line => line.Id).ShouldBe([LineItem.TaxesAndContributions, LineItem.Benefits]);
+        result.Lines.Select(line => line.Id).ShouldBe([LineItem.TaxesAndContributions, LineItem.Benefits, LineItem.SalesTax]);
         var line = TaxesOf(result);
         ottawa.ShouldMatch(line.OttawaTrace);
         gatineau.ShouldMatch(line.GatineauTrace);
         line.Ottawa.ShouldBe(Total(ottawa));
         line.Gatineau.ShouldBe(Total(gatineau));
         line.Gap.ShouldBe(Total(gatineau) - Total(ottawa));
-        result.OttawaRemaining.ShouldBe(ottawa.EmploymentIncome - Total(ottawa) + BenefitsOf(result).Ottawa);
-        result.GatineauRemaining.ShouldBe(gatineau.EmploymentIncome - Total(gatineau) + BenefitsOf(result).Gatineau);
+        result.OttawaRemaining.ShouldBe(ottawa.EmploymentIncome - Total(ottawa) + BenefitsOf(result).Ottawa - SalesTaxOf($"ottawa-single-{income}"));
+        result.GatineauRemaining.ShouldBe(gatineau.EmploymentIncome - Total(gatineau) + BenefitsOf(result).Gatineau - SalesTaxOf($"gatineau-single-{income}"));
         WithoutBenefits(result.Assumptions).ShouldBe([Assumption.EmployerOnEachSide]);
     }
 
@@ -143,8 +143,8 @@ public sealed class ComparisonReferenceTests
             workplace == Workplace.Ottawa ? Taxation.QuebecCommuterCashFlowValues(2026) : Taxation.OntarioCommuterCashFlowValues(2026),
             SourcesSamples.Today));
         section.Confidence.Level.ShouldBe(ConfidenceLevel.ToConfirm);
-        result.GatineauRemaining.ShouldBe(cashFlow.EmploymentIncome - TaxesOf(result).Gatineau + BenefitsOf(result).Gatineau);
-        result.OttawaRemaining.ShouldBe(cashFlow.EmploymentIncome - TaxesOf(result).Ottawa + BenefitsOf(result).Ottawa);
+        result.GatineauRemaining.ShouldBe(cashFlow.EmploymentIncome - TaxesOf(result).Gatineau + BenefitsOf(result).Gatineau - SalesTaxOf(gatineauCase));
+        result.OttawaRemaining.ShouldBe(cashFlow.EmploymentIncome - TaxesOf(result).Ottawa + BenefitsOf(result).Ottawa - SalesTaxOf(ottawaCase));
     }
 
     [Theory]
@@ -180,11 +180,17 @@ public sealed class ComparisonReferenceTests
 
     private static LineItem TaxesOf(ComparisonResult result) => result.Lines.Single(line => line.Id == LineItem.TaxesAndContributions);
 
+    // The sales taxes of the case, on the side of the case (task 3.9).
+    private static Money SalesTaxOf(string caseId) => new(ReferenceCase.Read(caseId, OttawaSalesTax.TotalLine).Lines.Single().Amount);
+
     private static LineItem BenefitsOf(ComparisonResult result) => result.Lines.Single(line => line.Id == LineItem.Benefits);
 
-    // The assumptions of a result but those of its benefits, which BenefitsCasesTests checks.
+    // The assumptions of a result but those of its benefits and of its sales taxes, which BenefitsCasesTests and SalesTaxCasesTests check.
     private static Assumption[] WithoutBenefits(IEnumerable<Assumption> assumptions) =>
-        [.. assumptions.Where(assumption => !assumption.Id.StartsWith(ReferenceCase.BenefitsPrefix, StringComparison.Ordinal))];
+    [
+        .. assumptions.Where(assumption =>
+            !assumption.Id.StartsWith(ReferenceCase.BenefitsPrefix, StringComparison.Ordinal) && !assumption.Id.StartsWith(ReferenceCase.SalesTaxPrefix, StringComparison.Ordinal)),
+    ];
 
     private static Money Total(ReferenceCase reference) =>
         new(reference.Lines.Single(line => line.Id == OntarioTaxesAndContributions.TaxesAndContributionsLine).Amount);

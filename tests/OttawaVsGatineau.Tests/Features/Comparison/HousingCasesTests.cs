@@ -52,7 +52,7 @@ public sealed class HousingCasesTests
     [MemberData(nameof(Cases))]
     public void Every_other_line_of_the_case_is_unchanged(string caseId)
     {
-        var reference = ReferenceCase.Read(caseId, "").Except([.. ReferenceCase.HousingPrefixes, ReferenceCase.SalesTaxPrefix]);
+        var reference = ReferenceCase.Read(caseId, "").Except(ReferenceCase.HousingPrefixes);
         var trace = FullTrace(Compare(caseId), caseId);
 
         reference.Lines.ShouldNotBeEmpty(caseId);
@@ -62,13 +62,14 @@ public sealed class HousingCasesTests
 
     [Theory]
     [MemberData(nameof(Cases))]
-    public void The_two_lines_are_paid_last_with_their_labels_and_their_gap_is_Gatineau_less_Ottawa(string caseId)
+    public void The_two_lines_are_paid_last_before_the_sales_taxes_with_their_labels_and_their_gap_is_Gatineau_less_Ottawa(string caseId)
     {
         var result = Compare(caseId);
 
-        result.Lines.TakeLast(2).Select(line => (line.Id, line.Label, line.Direction)).ShouldBe(
+        result.Lines.SkipLast(1).TakeLast(2).Select(line => (line.Id, line.Label, line.Direction)).ShouldBe(
             [(LineItem.Rent, HouseholdBudget.RentLabel, LineDirection.Paid), (LineItem.Energy, HouseholdBudget.EnergyLabel, LineDirection.Paid)]);
-        result.Lines.TakeLast(2).ShouldAllBe(line => line.Gap == line.Gatineau - line.Ottawa);
+        result.Lines[^1].Id.ShouldBe(LineItem.SalesTax);
+        result.Lines.SkipLast(1).TakeLast(2).ShouldAllBe(line => line.Gap == line.Gatineau - line.Ottawa);
         Side(Line(result, LineItem.Rent), caseId).Steps.Single().Amount
             .ShouldBe(new Money(ReferenceCase.Read(caseId, OttawaHousingCost.RentLine).Lines.Single().Amount));
     }
@@ -89,7 +90,7 @@ public sealed class HousingCasesTests
     public void What_is_left_is_the_employment_income_less_the_lines_paid_plus_the_line_received(string caseId)
     {
         var result = Compare(caseId);
-        var paid = ReferenceCase.Read(caseId, "total.taxes-and-contributions", "childcare.total", OttawaHousingCost.RentLine, OttawaHousingCost.EnergyLine)
+        var paid = ReferenceCase.Read(caseId, "total.taxes-and-contributions", "childcare.total", OttawaHousingCost.RentLine, OttawaHousingCost.EnergyLine, OttawaSalesTax.TotalLine)
             .Lines.Sum(line => line.Amount);
         var received = ReferenceCase.Read(caseId, "benefits.total").Lines.Single().Amount;
 
@@ -147,7 +148,7 @@ public sealed class HousingCasesTests
                 .. Housing.GatineauElectricityValues(2026), .. Housing.GatineauHeatingValues(2026),
             ],
             SourcesSamples.Today));
-        result.Assumptions.TakeLast(5).Select(assumption => assumption.Id).ShouldBe(
+        result.Assumptions.Where(assumption => assumption.Id.StartsWith("housing.", StringComparison.Ordinal)).Select(assumption => assumption.Id).ShouldBe(
             ["housing.rent-source", "housing.rent-not-estimated", "housing.heating", "housing.energy-use", "housing.ontario-tiered-plan"]);
         result.Assumptions.Single(assumption => assumption.Id == "housing.rent-source").Text
             .ShouldContain("À Ottawa, le quartier Orléans Est/Ottawa (zones rurales Est), cote de fiabilité");

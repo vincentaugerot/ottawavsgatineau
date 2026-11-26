@@ -120,7 +120,8 @@ public sealed class CoupleCasesTests
 
         TaxesOf(single).OttawaTrace.FindStep(FederalIncomeTax.SpouseAmountLine).ShouldBeNull();
         TaxesOf(single).GatineauTrace.FindStep(QuebecIncomeTax.SpouseTransferLine).ShouldBeNull();
-        single.Assumptions.ShouldNotContain(assumption => !assumption.Id.StartsWith(ReferenceCase.BenefitsPrefix, StringComparison.Ordinal));
+        single.Assumptions.ShouldNotContain(assumption =>
+            !assumption.Id.StartsWith(ReferenceCase.BenefitsPrefix, StringComparison.Ordinal) && !assumption.Id.StartsWith(ReferenceCase.SalesTaxPrefix, StringComparison.Ordinal));
     }
 
     // The explanations of task 2.7 for the gaps above one dollar (data/reference-cases/2026/*-couple-*.json, oracles).

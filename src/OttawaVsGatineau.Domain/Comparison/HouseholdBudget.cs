@@ -24,7 +24,9 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // computed once its income taxes give the net income of each adult, after the deduction for child care expenses. A household with a
 // dwelling (task 3.6) has two lines more, paid, after them: "Loyer", the rent of its neighbourhood on each side, which the Ontario
 // energy and property tax credit reads, and "Électricité et chauffage", the bills of the year of its electricity and, when its rent does
-// not include the heating, of its heating. Pure: it reads no clock, the day of the confidence comes as a parameter (HS010).
+// not include the heating, of its heating. Every household has a last line "Taxes de vente" (task 3.9), paid: the HST in Ottawa, the GST
+// and the QST in Gatineau, on the same estimated basket of the household, placed by the employment income of its adults. Pure: it reads
+// no clock, the day of the confidence comes as a parameter (HS010).
 public sealed class HouseholdBudget
 {
     public const string TaxesAndContributionsLabel = "Impôts et cotisations";
@@ -36,6 +38,8 @@ public sealed class HouseholdBudget
     public const string RentLabel = "Loyer";
 
     public const string EnergyLabel = "Électricité et chauffage";
+
+    public const string SalesTaxLabel = "Taxes de vente";
 
     // The pays of the year of the cash flow, those of the reference cases (data/reference-cases/README.md, commuter).
     public const int PayPeriods = 10;
@@ -153,6 +157,7 @@ public sealed class HouseholdBudget
                 today),
             benefits,
             .. HousingLines(household, today),
+            SalesTaxLine(household, today),
         ];
         CashFlow? cashFlow = adult.Workplace switch
         {
@@ -167,6 +172,7 @@ public sealed class HouseholdBudget
             .. ChildcareAssumptions(household),
             .. BenefitsAssumptions(household),
             .. HousingAssumptions(household),
+            .. SalesTaxAssumptions(household),
         ];
         return new ComparisonResult(household, lines, assumptions, Edition, cashFlow is null ? [] : [cashFlow]);
     }
@@ -208,6 +214,7 @@ public sealed class HouseholdBudget
             .. ChildcareAssumptions(household),
             .. BenefitsAssumptions(household),
             .. HousingAssumptions(household),
+            .. SalesTaxAssumptions(household),
         ];
         var benefits = BenefitsLine(
             household,
@@ -222,7 +229,11 @@ public sealed class HouseholdBudget
             today);
         LineItem[] lines =
         [
-            taxesAndContributions, .. ChildcareLines(household, ottawa.Childcare, gatineau.Childcare, today), benefits, .. HousingLines(household, today),
+            taxesAndContributions,
+            .. ChildcareLines(household, ottawa.Childcare, gatineau.Childcare, today),
+            benefits,
+            .. HousingLines(household, today),
+            SalesTaxLine(household, today),
         ];
         return new ComparisonResult(household, lines, assumptions, Edition, cashFlows.OfType<CashFlow>());
     }
@@ -365,6 +376,53 @@ public sealed class HouseholdBudget
             Assumption.OntarioTieredPlan,
         ];
     }
+
+    // The line "Taxes de vente" of a household, paid: the HST in Ottawa, the GST and the QST in Gatineau, on the same basket, placed by
+    // the employment income of its adults and by its type; its confidence on the cited values of that basket and the rates of each side.
+    private LineItem SalesTaxLine(Household household, DateOnly today)
+    {
+        var income = household.Adults.Aggregate(Money.Zero, (total, adult) => total + adult.EmploymentIncome);
+        var ottawa = Taxes.SalesTax.InOttawa(income, BasketHouseholdOf(household));
+        var gatineau = Taxes.SalesTax.InGatineau(income, BasketHouseholdOf(household));
+        CitedValue[] values =
+        [
+            .. _taxation.BasketValuesOf(ottawa.Basket),
+            .. _taxation.OttawaSalesTaxValues,
+            .. _taxation.GatineauSalesTaxValues,
+        ];
+        return new LineItem(
+            LineItem.SalesTax,
+            SalesTaxLabel,
+            LineDirection.Paid,
+            ottawa.Total,
+            gatineau.Total,
+            new LineConfidence([.. values.Distinct()], today),
+            ottawa.Trace,
+            gatineau.Trace);
+    }
+
+    // What the comparison assumes of the sales taxes of a household: the estimated basket, what it leaves out, where it is bought and
+    // the rules of each side, and, with children, the categories of the children.
+    private IEnumerable<Assumption> SalesTaxAssumptions(Household household)
+    {
+        var paperPeriods = Taxes.SalesTax.Quebec.OtherPaperArticlesQst;
+        return
+        [
+            Assumption.SalesTaxBasket(Taxes.SalesTax.Spending.SurveyPriceIndex.Year, Taxes.SalesTax.Spending.BasketPriceIndex.Year),
+            Assumption.SalesTaxExclusions,
+            Assumption.SalesTaxWhereBought(
+                Taxes.SalesTax.Ontario.HstRate.Fraction,
+                Taxes.SalesTax.Ontario.ChildrensClothingRebate.Fraction,
+                paperPeriods.FirstOrDefault(period => period.From > new DateOnly(Year, 1, 1) && period.Rate.Fraction == 0m)?.From),
+            .. household.HasChildren ? [Assumption.SalesTaxChildren] : Array.Empty<Assumption>(),
+        ];
+    }
+
+    // The type of household whose spending on the categories of the children the basket reads.
+    private static BasketHousehold BasketHouseholdOf(Household household) =>
+        !household.HasChildren ? BasketHousehold.WithoutChildren
+        : household.IsCouple ? BasketHousehold.CoupleWithChildren
+        : BasketHousehold.LoneParent;
 
     // Where the dwelling is in that city, as the assumption of the rent says it: the name of its neighbourhood, or the average of the
     // city.

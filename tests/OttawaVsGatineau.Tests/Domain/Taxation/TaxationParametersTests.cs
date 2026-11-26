@@ -23,6 +23,7 @@ public sealed class TaxationParametersTests
         value.OntarioCommuterCashFlow.ShouldBe(OntarioCommuterCashFlow());
         value.Couple.ShouldBe(Couple());
         value.Dependants.ShouldBe(Dependants());
+        value.SalesTax.ShouldBe(SalesTaxSamples.Parameters());
         value.ShouldBe(Parameters());
     }
 
@@ -46,6 +47,10 @@ public sealed class TaxationParametersTests
         Should.Throw<DomainException>(() => Create(ontarioCommuterPayroll: reverse2027)).Message.ShouldContain("not all of the year 2026");
         Should.Throw<DomainException>(() => Create(couple: new CoupleParameters(2027, FederalSpouseAmount(), OntarioSpouseAmount())))
             .Message.ShouldContain("not all of the year 2026");
+        var paper2027 = new SalesTaxPeriod(new DateOnly(2026, 1, 1), new DateOnly(2027, 12, 31), new Rate(0.09975m));
+        var salesTax2027 = new SalesTaxParameters(
+            2027, SalesTaxSamples.Spending(), SalesTaxSamples.Ontario(), new QuebecSalesTaxRates(new Rate(0.05m), new Rate(0.09975m), new Rate(0m), [paper2027]));
+        Should.Throw<DomainException>(() => Create(salesTax: salesTax2027)).Message.ShouldContain("not all of the year 2026");
     }
 
     [Fact]
@@ -54,12 +59,13 @@ public sealed class TaxationParametersTests
         object[] valid =
         [
             FederalPayroll(), FederalIncomeTax(), OntarioIncomeTax(), QuebecPayroll(), QuebecIncomeTax(), QuebecCommuterPayroll(),
-            OntarioCommuterPayroll(), QuebecCommuterCashFlow(), OntarioCommuterCashFlow(), Couple(), Dependants(),
+            OntarioCommuterPayroll(), QuebecCommuterCashFlow(), OntarioCommuterCashFlow(), Couple(), Dependants(), SalesTaxSamples.Parameters(),
         ];
         string[] messages =
         [
             "federal payroll", "federal income tax", "Ontario income tax", "Quebec payroll", "Quebec income tax", "commuter of Gatineau",
             "payroll parameters of the reverse case", "cash flow of the commuter", "cash flow of the reverse case", "couple", "dependants",
+            "sales taxes",
         ];
 
         for (var index = 0; index < valid.Length; index++)
@@ -74,7 +80,8 @@ public sealed class TaxationParametersTests
     private static TaxationParameters Construct(object?[] a) => new(
         2026, (FederalPayrollParameters)a[0]!, (FederalIncomeTaxParameters)a[1]!, (OntarioIncomeTaxParameters)a[2]!, (QuebecPayrollParameters)a[3]!,
         (QuebecIncomeTaxParameters)a[4]!, (QuebecCommuterPayrollParameters)a[5]!, (OntarioCommuterPayrollParameters)a[6]!,
-        (QuebecCommuterCashFlowParameters)a[7]!, (OntarioCommuterCashFlowParameters)a[8]!, (CoupleParameters)a[9]!, (DependantParameters)a[10]!);
+        (QuebecCommuterCashFlowParameters)a[7]!, (OntarioCommuterCashFlowParameters)a[8]!, (CoupleParameters)a[9]!, (DependantParameters)a[10]!,
+        (SalesTaxParameters)a[11]!);
 
     // Valid parameters of 2026, each part replaced by the one given.
     private static TaxationParameters Create(
@@ -82,9 +89,10 @@ public sealed class TaxationParametersTests
         QuebecIncomeTaxParameters? quebecIncomeTax = null,
         QuebecCommuterPayrollParameters? quebecCommuterPayroll = null,
         OntarioCommuterPayrollParameters? ontarioCommuterPayroll = null,
-        CoupleParameters? couple = null) =>
+        CoupleParameters? couple = null,
+        SalesTaxParameters? salesTax = null) =>
         new(
             year, FederalPayroll(), FederalIncomeTax(), OntarioIncomeTax(), QuebecPayroll(), quebecIncomeTax ?? QuebecIncomeTax(),
             quebecCommuterPayroll ?? QuebecCommuterPayroll(), ontarioCommuterPayroll ?? OntarioCommuterPayroll(), QuebecCommuterCashFlow(),
-            OntarioCommuterCashFlow(), couple ?? Couple(), Dependants());
+            OntarioCommuterCashFlow(), couple ?? Couple(), Dependants(), salesTax ?? SalesTaxSamples.Parameters());
 }

@@ -233,11 +233,44 @@ public sealed class CitedTaxationTests
         Should.Throw<DomainException>(() => Create(ValidParameters, ValidOntarioResidentValues, ValidQuebecResidentValues, ValidQuebecCommuterValues, ValidOntarioCommuterValues, ValidQuebecCommuterCashFlowValues, ValidOntarioCommuterCashFlowValues, ValidOntarioCoupleValues, ValidQuebecCoupleValues, ValidOntarioSingleParentValues, ValidQuebecSingleParentValues, [])).Message.ShouldContain("at least one cited value");
     }
 
+    [Fact]
+    public void Holds_the_cited_values_of_the_sales_taxes_it_is_built_with()
+    {
+        var value = Valid();
+
+        value.SalesTaxBasketValues.ShouldBe(ValidSalesTaxBasketValues);
+        value.OttawaSalesTaxValues.ShouldBe(ValidOttawaSalesTaxValues);
+        value.GatineauSalesTaxValues.ShouldBe(ValidGatineauSalesTaxValues);
+        value.ShouldNotBe(Create(ValidParameters, ValidOntarioResidentValues, ValidQuebecResidentValues, ValidQuebecCommuterValues, ValidOntarioCommuterValues, ValidQuebecCommuterCashFlowValues, ValidOntarioCommuterCashFlowValues, ValidOntarioCoupleValues, ValidQuebecCoupleValues, ValidOntarioSingleParentValues, ValidQuebecSingleParentValues, ValidOntarioChildrenValues, ottawaSalesTaxValues: [SourcesSamples.CitedValue(0.15m)]));
+    }
+
+    [Fact]
+    public void Refuses_missing_or_empty_lists_of_the_sales_taxes()
+    {
+        foreach (var create in new Func<CitedTaxation>[]
+                 {
+                     () => Create(ValidParameters, ValidOntarioResidentValues, ValidQuebecResidentValues, ValidQuebecCommuterValues, ValidOntarioCommuterValues, ValidQuebecCommuterCashFlowValues, ValidOntarioCommuterCashFlowValues, ValidOntarioCoupleValues, ValidQuebecCoupleValues, ValidOntarioSingleParentValues, ValidQuebecSingleParentValues, ValidOntarioChildrenValues, salesTaxBasketValues: []),
+                     () => Create(ValidParameters, ValidOntarioResidentValues, ValidQuebecResidentValues, ValidQuebecCommuterValues, ValidOntarioCommuterValues, ValidQuebecCommuterCashFlowValues, ValidOntarioCommuterCashFlowValues, ValidOntarioCoupleValues, ValidQuebecCoupleValues, ValidOntarioSingleParentValues, ValidQuebecSingleParentValues, ValidOntarioChildrenValues, salesTaxBasketValues: [default!]),
+                     () => Create(ValidParameters, ValidOntarioResidentValues, ValidQuebecResidentValues, ValidQuebecCommuterValues, ValidOntarioCommuterValues, ValidQuebecCommuterCashFlowValues, ValidOntarioCommuterCashFlowValues, ValidOntarioCoupleValues, ValidQuebecCoupleValues, ValidOntarioSingleParentValues, ValidQuebecSingleParentValues, ValidOntarioChildrenValues, ottawaSalesTaxValues: []),
+                     () => Create(ValidParameters, ValidOntarioResidentValues, ValidQuebecResidentValues, ValidQuebecCommuterValues, ValidOntarioCommuterValues, ValidQuebecCommuterCashFlowValues, ValidOntarioCommuterCashFlowValues, ValidOntarioCoupleValues, ValidQuebecCoupleValues, ValidOntarioSingleParentValues, ValidQuebecSingleParentValues, ValidOntarioChildrenValues, gatineauSalesTaxValues: []),
+                 })
+        {
+            Should.Throw<DomainException>(create);
+        }
+    }
+
+    [Fact]
+    public void Gives_the_cited_values_of_the_basket_that_a_basket_reads()
+    {
+        // Halfway between the quintiles 2 and 3, without children: those of every basket and of the quintile 3.
+        Valid().BasketValuesOf(SalesTaxSamples.HalfwayBasket()).ShouldBe([SourcesSamples.CitedValue(157.1m), SourcesSamples.CitedValue(36000m)]);
+    }
+
     // A valid CitedTaxation, built anew at each call from the valid value of each field below.
     private static CitedTaxation Valid() => Create(ValidParameters, ValidOntarioResidentValues, ValidQuebecResidentValues, ValidQuebecCommuterValues, ValidOntarioCommuterValues, ValidQuebecCommuterCashFlowValues, ValidOntarioCommuterCashFlowValues, ValidOntarioCoupleValues, ValidQuebecCoupleValues, ValidOntarioSingleParentValues, ValidQuebecSingleParentValues, ValidOntarioChildrenValues);
 
-    private static CitedTaxation Create(TaxationParameters parameters, IEnumerable<CitedValue> ontarioResidentValues, IEnumerable<CitedValue> quebecResidentValues, IEnumerable<CitedValue> quebecCommuterValues, IEnumerable<CitedValue> ontarioCommuterValues, IEnumerable<CitedValue> quebecCommuterCashFlowValues, IEnumerable<CitedValue> ontarioCommuterCashFlowValues, IEnumerable<CitedValue> ontarioCoupleValues, IEnumerable<CitedValue> quebecCoupleValues, IEnumerable<CitedValue> ontarioSingleParentValues, IEnumerable<CitedValue> quebecSingleParentValues, IEnumerable<CitedValue> ontarioChildrenValues) =>
-        new(parameters, ontarioResidentValues, quebecResidentValues, quebecCommuterValues, ontarioCommuterValues, quebecCommuterCashFlowValues, ontarioCommuterCashFlowValues, ontarioCoupleValues, quebecCoupleValues, ontarioSingleParentValues, quebecSingleParentValues, ontarioChildrenValues);
+    private static CitedTaxation Create(TaxationParameters parameters, IEnumerable<CitedValue> ontarioResidentValues, IEnumerable<CitedValue> quebecResidentValues, IEnumerable<CitedValue> quebecCommuterValues, IEnumerable<CitedValue> ontarioCommuterValues, IEnumerable<CitedValue> quebecCommuterCashFlowValues, IEnumerable<CitedValue> ontarioCommuterCashFlowValues, IEnumerable<CitedValue> ontarioCoupleValues, IEnumerable<CitedValue> quebecCoupleValues, IEnumerable<CitedValue> ontarioSingleParentValues, IEnumerable<CitedValue> quebecSingleParentValues, IEnumerable<CitedValue> ontarioChildrenValues, IEnumerable<CitedBasketValue>? salesTaxBasketValues = null, IEnumerable<CitedValue>? ottawaSalesTaxValues = null, IEnumerable<CitedValue>? gatineauSalesTaxValues = null) =>
+        new(parameters, ontarioResidentValues, quebecResidentValues, quebecCommuterValues, ontarioCommuterValues, quebecCommuterCashFlowValues, ontarioCommuterCashFlowValues, ontarioCoupleValues, quebecCoupleValues, ontarioSingleParentValues, quebecSingleParentValues, ontarioChildrenValues, salesTaxBasketValues ?? ValidSalesTaxBasketValues, ottawaSalesTaxValues ?? ValidOttawaSalesTaxValues, gatineauSalesTaxValues ?? ValidGatineauSalesTaxValues);
 
     private static TaxationParameters ValidParameters => TaxationSamples.Parameters();
     private static CitedValue[] ValidOntarioResidentValues => [SourcesSamples.CitedValue(0.01m)];
@@ -251,4 +284,13 @@ public sealed class CitedTaxationTests
     private static CitedValue[] ValidOntarioSingleParentValues => [SourcesSamples.CitedValue(0.09m)];
     private static CitedValue[] ValidQuebecSingleParentValues => [SourcesSamples.CitedValue(0.10m)];
     private static CitedValue[] ValidOntarioChildrenValues => [SourcesSamples.CitedValue(0.11m)];
+    private static CitedBasketValue[] ValidSalesTaxBasketValues =>
+    [
+        new(null, null, null, SourcesSamples.CitedValue(157.1m)),
+        new(3, null, null, SourcesSamples.CitedValue(36000m)),
+        new(4, null, null, SourcesSamples.CitedValue(48000m)),
+        new(null, BasketHousehold.CoupleWithChildren, BasketCategory.Toys, SourcesSamples.CitedValue(300m)),
+    ];
+    private static CitedValue[] ValidOttawaSalesTaxValues => [SourcesSamples.CitedValue(0.13m)];
+    private static CitedValue[] ValidGatineauSalesTaxValues => [SourcesSamples.CitedValue(0.09975m)];
 }
