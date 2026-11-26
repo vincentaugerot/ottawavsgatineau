@@ -4,7 +4,7 @@
 
 Méthode : comme [`electricite-chauffage.md`](electricite-chauffage.md), chaque règle cite sa source du registre (`data/sources.json`), le texte exact copié du `text.txt` de sa capture (`data/captures/<id>/`) et le niveau d'interprétation de D3 (1 : lue telle quelle, 2 : dérivée par un calcul simple et écrit, 3 : règle interprétée d'un texte). Dans les tableaux, les cellules séparées par des tabulations sont écrites ici par des espaces. Tout est capturé par un agent, donc « À confirmer » jusqu'à la contre-vérification du mainteneur. Trois sources refusent l'outil (la SAAQ, l'ARSF de l'Ontario et l'AMF du Québec) : leur liste, une seule pour le mainteneur, est à la section 6.
 
-**Décision du mainteneur** : en attente (section 5).
+**Décision du mainteneur du 2026-11-26** : les quatre recommandations de la section 5, retenues telles quelles, dont la réponse proposée à la question ouverte 2. Les captures de la SAAQ et de l'ARSF (section 6) restent à faire par le mainteneur avant que 3.11 écrive leurs valeurs.
 
 ## Résumé
 
@@ -302,6 +302,8 @@ Interprétation 1 pour chaque taux ; 3 pour « le prix à la pompe comprend tout
 La réponse dit, par une hypothèse du poste : « Le poste compte l'immatriculation, le permis, l'assurance estimée et le carburant d'une voiture à essence ; il ne compte ni l'achat, ni l'entretien, ni le stationnement. »
 
 ## 5. Les décisions attendues, et la recommandation
+
+Retenues telles quelles par le mainteneur le 2026-11-26.
 
 1. **L'assurance (question ouverte 2)** : une estimation D par auto et par côté, sur la prime moyenne de l'ARSF (Ontario, toutes garanties) et du GAA (Québec, 1 067 $ en 2025, dommages matériels, le préjudice corporel payé à la SAAQ avec l'immatriculation et le permis), la même pour chaque auto, `validUntil` au 2026-12-31, méthode dans `docs/methods/assurance-auto.md` (section 2). Elle attend la capture de la page de l'ARSF par le mainteneur (section 6).
 2. **Le carburant** : Ottawa, la moyenne de janvier à octobre 2026 de Statistique Canada (163,3 ¢) ; Gatineau, la moyenne cumulative de l'Outaouais de la Régie (170,3 ¢), sans correction de l'écart de Gatineau, que l'hypothèse dit ; une seule consommation des deux côtés, celle des voitures à essence du Canada de RNCan (section 3).
