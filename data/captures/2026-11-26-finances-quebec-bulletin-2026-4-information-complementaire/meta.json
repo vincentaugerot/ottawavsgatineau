@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-finances-quebec-bulletin-2026-4-information-complementaire",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4_Information_complementaire.pdf",
+  "finalUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4_Information_complementaire.pdf",
+  "capturedAt": "2026-11-26T09:24:01.954Z",
+  "httpStatus": 200,
+  "title": "Soutenir les Québécois face à la hausse du coût de la vie : document explicatif",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 10,
+  "fileSha256": "6532a6c3eb035b9ea49d3c8f45e9cf9b9675a63eb0a053c58386bb5f162f9fa3",
+  "textSha256": "6f3bb509b4487963224cc5472ccf1477e64a0ae6171742f33ee900d0eb7bcf9a",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
