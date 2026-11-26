@@ -1,0 +1,145 @@
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+Version HTML simplifiée
+Canada.ca Services Ministères 
+Sélection de la langue
+English
+Ressources naturelles Canada
+Recherch
+Recherchez le site Web
+ 
+Rechercher
+Menu des sujets
+Énergie
+ 
+Mines/Matériaux
+ 
+Forêts
+ 
+Sciences de la Terre
+ 
+Risques
+ 
+Explosifs
+ 
+Le Nord
+ 
+Environnement
+Vous êtes ici :
+Accueil Efficacité énergétique Statistiques de la consommation d’énergie Base de données nationale sur la consommation d'énergie Tableaux de données de l’Enquête 2019 sur l’utilisation de l’énergie par les ménages (EUÉM) par région métropolitaine de recensement Tableau 4.2
+Retour à la liste des tableaux
+Tableau précédent
+Tableau suivant
+Page 1
+Page 2
+»
+ Télécharger
+Tableau 4.2 – Nombre de ménages par RMR et source d’énergie principale utilisée pour le chauffage
+
+
+Région Métropolitaine de Recensement (RMR)	Nombre total de ménages	Électricité	Gaz naturel et propane	Mazout
+#	I.Q.	Part (%)	#	I.Q.	Part (%)	#	I.Q.	Part (%)	#	I.Q.	Part (%)
+Canada	14,954,936	A	100.00%	4,692,939	A	31.38%	6,761,865	A	45.21%	438,317	A	2.93%
+St. John’s, Terre−Neuve−et−Labrador	124,053	A	0.83%	83,074	A	66.97%	−	−	−	−	U	−
+Terre−Neuve−et−Labrador, Non−RMR	94,012	A	0.63%	45,167	M	48.04%	−	−	−	−	U	−
+Ile−du−Prince−Édouard, Non−RMR	63,486	A	0.42%	−	U	−	−	U	−	24,761	A	39.00%
+Halifax, Nouvelle−Écosse	177,216	A	1.18%	45,261	M	25.54%	−	U	−	64,493	M	36.39%
+Nouvelle−Écosse, Non−RMR	238,336	A	1.59%	53,373	A	22.39%	−	U	−	71,132	A	29.85%
+Moncton, Nouveau−Brunswick	66,608	M	0.45%	−	U	−	−	U	−	−	U	−
+Saint John, Nouveau−Brunswick	38,294	M	0.26%	−	U	−	−	U	−	−	U	−
+Nouveau−Brunswick, Non−RMR	221,266	A	1.48%	77,410	A	34.99%	−	U	−	−	U	−
+Saguenay, Québec	101,127	M	0.68%	83,589	M	82.66%	−	−	−	−	U	−
+Québec, Québec	417,314	A	2.79%	317,969	A	76.19%	−	U	−	−	−	−
+Sherbrooke, Québec	109,027	A	0.73%	84,527	M	77.53%	−	−	−	−	−	−
+Trois−Rivières, Québec	76,116	M	0.51%	56,444	M	74.16%	−	−	−	−	U	−
+Montréal, Québec	1,633,408	A	10.92%	1,077,897	A	65.99%	91,110	M	5.58%	−	U	−
+Québec, Non−RMR	1,171,213	A	7.83%	693,651	A	59.23%	−	U	−	−	U	−
+Ottawa − Gatineau, Ontario/Québec	685,132	A	4.58%	164,145	M	23.96%	422,038	A	61.60%	−	U	−
+Kingston, Ontario	70,047	M	0.47%	−	U	−	54,753	M	78.17%	−	U	−
+Belleville, Ontario	40,301	M	0.27%	−	U	−	−	U	−	−	−	−
+Peterborough, Ontario	50,853	A	0.34%	−	U	−	24,746	M	48.66%	−	−	−
+Oshawa, Ontario	155,190	M	1.04%	−	U	−	123,034	M	79.28%	−	U	−
+Toronto, Ontario	2,285,051	A	15.28%	587,263	M	25.70%	1,291,142	A	56.50%	−	U	−
+Hamilton, Ontario	371,488	A	2.48%	−	U	−	269,784	A	72.62%	−	U	−
+St. Catharines − Niagara, Ontario	146,010	M	0.98%	−	U	−	98,835	M	67.69%	−	−	−
+Kitchener, Ontario	262,893	A	1.76%	−	U	−	202,111	M	76.88%	−	−	−
+Brantford, Ontario	69,071	M	0.46%	−	U	−	45,795	M	66.30%	−	U	−
+Guelph, Ontario	47,460	M	0.32%	−	U	−	40,239	M	84.78%	−	U	−
+London, Ontario	207,838	A	1.39%	−	U	−	150,352	A	72.34%	−	−	−
+Windsor, Ontario	120,048	M	0.80%	−	U	−	81,530	M	67.91%	−	−	−
+Barrie, Ontario	136,757	M	0.91%	−	U	−	107,319	M	78.47%	−	U	−
+Greater/Grand Sudbury, Ontario	69,576	M	0.47%	−	U	−	56,837	M	81.69%	−	−	−
+Thunder Bay, Ontario	77,037	M	0.52%	−	U	−	51,997	M	67.50%	−	U	−
+Ontario, Non−RMR	1,042,212	A	6.97%	151,392	A	14.53%	675,116	A	64.78%	47,289	M	4.54%
+Winnipeg, Manitoba	370,624	A	2.48%	84,869	M	22.90%	243,002	A	65.57%	−	−	−
+Manitoba, Non−RMR	134,363	A	0.90%	70,267	M	52.30%	50,496	M	37.58%	−	−	−
+Regina, Saskatchewan	133,138	M	0.89%	−	−	−	130,825	M	98.26%	−	−	−
+Saskatoon, Saskatchewan	103,849	M	0.69%	−	−	−	85,779	M	82.60%	−	−	−
+Saskatchewan, Non−RMR	208,243	A	1.39%	−	U	−	172,491	A	82.83%	−	U	−
+Lethbridge, Alberta	57,541	M	0.38%	−	U	−	41,424	M	71.99%	−	−	−
+Calgary, Alberta	554,085	A	3.71%	−	U	−	427,116	A	77.08%	−	−	−
+Edmonton, Alberta	579,530	A	3.88%	−	U	−	439,441	A	75.83%	−	−	−
+Alberta, Non−RMR	448,723	A	3.00%	−	U	−	357,952	A	79.77%	−	−	−
+Kelowna, Colombie−Britanique	87,732	M	0.59%	−	U	−	58,586	M	66.78%	−	−	−
+Abbotsford, Colombie−Britanique	70,885	M	0.47%	−	U	−	54,010	M	76.19%	−	−	−
+Vancouver, Colombie−Britanique	987,104	A	6.60%	308,811	A	31.28%	495,651	A	50.21%	−	U	−
+Victoria, Colombie−Britanique	192,598	A	1.29%	92,045	M	47.79%	28,759	M	14.93%	−	U	−
+Colombie−Britanique, Non−RMR	658,081	A	4.40%	165,184	A	25.10%	311,391	A	47.32%	−	U	−
+
+Source : Enquête 2019 sur l’utilisation de l’énergie par les ménages
+
+Note(s) :
+
+Une région métropolitaine de recensement (RMR) est formée d’une ou de plusieurs municipalités adjacentes situées autour d’un centre de population avec une population totale d’au moins 100 000 habitants et son noyau doit compter au moins 50 000 habitants.
+La lettre à droite de chaque estimation détermine sa qualité comme suit : A–Acceptable, M–À utiliser avec prudence, U–Trop peu fiable pour être publiée.
+Les nombres étant arrondis, leur somme peut différer des totaux indiqués et varier légèrement d’un tableau à l’autre.
+
+ Télécharger
+Retour à la liste des tableaux
+Tableau précédent
+Tableau suivant
+Page 1
+Page 2
+»
+Base de données nationale sur la consommation d'énergie
+Accueil
+Bases de données
+Publications BNCÉ
+[ContentMenuPublicationMenuItemsPlaceHolder]
+Répertoire des programmes
+Glossaire
+Énergie
+Éfficacité énergétique
+Efficacité énergétique pour les maisons
+Produits éconergétiques
+Calculateurs d’économies
+Transports
+Carburants de remplacement
+Efficacité énergétique des bâtiments
+Efficacité énergétique pour l'industrie
+Collectivités et infrastructures
+Notre organisation
+Statistiques de la consommation d'énergie
+Règlements et normes
+À propos de ce site
+Avis Transparence
+À propos de nous
+Notre sous-ministre
+Lois et règlements
+Possibilités de carrières
+Publications et rapports
+Média
+Communiqués
+Avis aux médias
+Galerie de photos
+Contactez-nous
+Trouvez un(e) employé(e)
+Restez branchés
+Twitter
+YouTube
+Fils RSS
+Pied de page du gouvernement du Canada
+SANTÉ VOYAGE SERVICE CANADA EMPLOIS ÉCONOMIE
+Canada.ca
+ 

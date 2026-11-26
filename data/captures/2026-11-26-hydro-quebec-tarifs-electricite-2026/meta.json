@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-hydro-quebec-tarifs-electricite-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.hydroquebec.com/data/documents-donnees/pdf/tarifs-electricite.pdf",
+  "finalUrl": "https://www.hydroquebec.com/data/documents-donnees/pdf/tarifs-electricite.pdf",
+  "capturedAt": "2026-11-26T10:54:19.540Z",
+  "httpStatus": 200,
+  "title": "Tarifs d’électricité en vigueur le 1er avril 2026.",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 14,
+  "pdfPageCount": 160,
+  "fileSha256": "6977ca7390ad636faf83ab3d82eca3a97d82c20f6abeec5f232586439d39313b",
+  "textSha256": "bbb77c01012b9ce934c112069f2681977b101741f726e436f9e5a3c2a03a042c",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

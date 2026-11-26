@@ -1,0 +1,41 @@
+10 – Tarifs d’électricité 2026
+Section 2 – Tarif D
+SECTION 2 –
+TARIF D
+Domaine d’application 2.4
+Le tarif domestique D s’applique à un abonnement pour usage domestique dans un logement dont
+l’électricité est mesurée distinctement et au titre duquel la puissance maximale appelée a été inférieure
+à 65 kilowatts pendant les 12 périodes mensuelles consécutives prenant fin au terme de la période de
+consommation visée.
+À moins de dispositions à l’effet contraire, il ne s’applique pas :
+a) aux établissements d’hébergement touristique jeunesse ni aux établissements d’hébergement
+touristique général visés par la Loi sur l’hébergement touristique et son règlement d’application ;
+b) aux établissements visés par la Loi sur les services de santé et les services sociaux.
+Structure du tarif D 2.5
+La structure du tarif D pour un abonnement hebdomadaire est la suivante :
+46,154 ¢ de frais d’accès au réseau par jour compris dans la période de consommation
+plus
+7,065 ¢ le kilowattheure pour l’énergie consommée jusqu’à concurrence du produit de
+40 kilowattheures par le nombre de jours de la période de consommation et
+11,142 ¢ le kilowattheure pour le reste de l’énergie consommée.
+S’il y a lieu, le crédit d’alimentation décrit dans l’article 12.3 s’applique.
+Passage au tarif DP d’un abonnement au tarif D au titre duquel la puissance
+maximale appelée a été d’au moins 50 kilowatts, mais inférieure à 65 kilowatts
+2.6
+À la suite de l’entrée en vigueur des nouveaux tarifs le 1er avril de chaque année, Hydro-Québec
+évalue s’il serait plus avantageux pour le client ou la cliente de passer au tarif DP. Elle remplace
+automatiquement le tarif D par le tarif DP à compter de la période de consommation débutant le ou
+après le 1er avril de l’année en cours si, pour les 12 périodes mensuelles consécutives qui précèdent
+immédiatement cette période, les conditions suivantes sont remplies :
+a) la puissance maximale appelée au titre de l’abonnement a été d’au moins 50 kilowatts,
+mais inférieure à 65 kilowatts ;
+b) l’application du tarif DP permet au client ou à la cliente d’économiser au moins 3 % sur sa facture
+d’électricité par rapport à ce qu’il ou elle payerait au tarif D, compte tenu des nouveaux prix en vigueur.
+Le client ou la cliente dont le tarif est modifié par Hydro-Québec en vertu du présent article peut, une
+seule fois, choisir un autre tarif auquel son abonnement est admissible. Il ou elle doit transmettre une
+demande de changement de tarif à Hydro-Québec avant la fin de la 3e période mensuelle suivant la date
+de la modification du tarif par Hydro-Québec. Le changement prend effet au début de la période au
+cours de laquelle le tarif a été modifié par Hydro-Québec.
+Si un client ou une cliente dont le tarif a été modifié demande le détail de l’analyse d’optimisation,
+Hydro-Québec s’engage à le lui transmettre avant la fin de la période de consommation suivant celle
+où elle reçoit la demande.

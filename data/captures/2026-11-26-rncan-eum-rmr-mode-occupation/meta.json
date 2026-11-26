@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-rncan-eum-rmr-mode-occupation",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=21&page=1",
+  "finalUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=21&page=1",
+  "capturedAt": "2026-11-26T10:55:46.201Z",
+  "httpStatus": 200,
+  "title": "Tableau 5.7 − Consommation moyenne d’énergie du ménage (GJ) par RMR et mode d’occupation | Ressources naturelles Canada",
+  "contentType": "text/html;charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "84dc918f1b1099db41d938a5ba66880634c91cd42132273571e7c7c2268abf9c",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

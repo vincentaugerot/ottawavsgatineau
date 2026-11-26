@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-hydro-quebec-prix-electricite",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.hydroquebec.com/residentiel/espace-clients/tarifs/prix-electricite.html",
+  "finalUrl": "https://www.hydroquebec.com/residentiel/espace-clients/tarifs/prix-electricite.html",
+  "capturedAt": "2026-11-26T10:54:25.000Z",
+  "httpStatus": 200,
+  "title": "Prix de l’électricité | Résidentiel - Hydro-Québec",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "e99f5dba4f8c0c7349e9373f984b5b366cea1bcab62870358dc517e0a417153c",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

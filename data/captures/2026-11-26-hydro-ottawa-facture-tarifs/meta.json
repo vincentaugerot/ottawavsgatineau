@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-hydro-ottawa-facture-tarifs",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://hydroottawa.com/fr/residentiel/tarifs-et-facturation/votre-facture-et-vos-tarifs-expliques",
+  "finalUrl": "https://hydroottawa.com/fr/residentiel/tarifs-et-facturation/votre-facture-et-vos-tarifs-expliques",
+  "capturedAt": "2026-11-26T10:54:35.641Z",
+  "httpStatus": 200,
+  "title": "Votre facture et vos tarifs expliqués | Hydro Ottawa",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "1d6ee73cc496c6e61910d80c5178a368ad6742f5aaa29b334e4bd2af7e10fb19",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

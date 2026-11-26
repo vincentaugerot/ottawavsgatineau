@@ -1,0 +1,139 @@
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+Version HTML simplifiée
+Canada.ca Services Ministères 
+Sélection de la langue
+English
+Ressources naturelles Canada
+Recherch
+Recherchez le site Web
+ 
+Rechercher
+Menu des sujets
+Énergie
+ 
+Mines/Matériaux
+ 
+Forêts
+ 
+Sciences de la Terre
+ 
+Risques
+ 
+Explosifs
+ 
+Le Nord
+ 
+Environnement
+Vous êtes ici :
+Accueil Efficacité énergétique Statistiques de la consommation d’énergie Base de données nationale sur la consommation d'énergie Tableaux de données de l’Enquête 2019 sur l’utilisation de l’énergie par les ménages (EUÉM) par région métropolitaine de recensement Tableau 2.5
+Retour à la liste des tableaux
+Tableau précédent
+Tableau suivant
+ Télécharger
+Tableau 2.5 – Superficie moyenne chauffée du logement (mètres carrés) par RMR et type de logement
+
+
+Région Métropolitaine de Recensement (RMR)	Superficie moyenne chauffée	Maison individuelle	Maison jumelée / en rangée / duplex / mobile	Immeuble résidentiel bas ou tour d’habitation	Ne sait pas / non déclaré
+#	I.Q.	#	I.Q.	#	I.Q.	#	I.Q.	#	I.Q.
+Canada	136.4	A	157.0	A	134.1	A	87.1	A	108.4	A
+St. John’s, Terre−Neuve−et−Labrador	162.7	A	173.8	A	−	U	−	U	−	U
+Terre−Neuve−et−Labrador, Non−RMR	136.3	A	135.9	A	−	U	−	U	−	−
+Ile−du−Prince−Édouard, Non−RMR	149.9	A	161.5	A	−	U	−	U	−	U
+Halifax, Nouvelle−Écosse	141.2	A	158.8	A	−	U	105.0	A	−	U
+Nouvelle−Écosse, Non−RMR	130.1	A	137.1	A	−	U	−	U	−	U
+Moncton, Nouveau−Brunswick	126.0	A	138.2	A	−	U	−	U	−	U
+Saint John, Nouveau−Brunswick	119.9	A	−	U	−	U	−	U	−	U
+Nouveau−Brunswick, Non−RMR	133.8	A	140.2	A	−	U	−	U	−	U
+Saguenay, Québec	104.5	A	122.5	A	−	U	−	U	−	U
+Québec, Québec	118.2	A	136.2	A	123.9	A	93.7	A	−	U
+Sherbrooke, Québec	124.3	A	145.5	A	−	U	−	U	−	U
+Trois−Rivières, Québec	115.2	A	127.2	A	−	U	−	U	−	−
+Montréal, Québec	119.2	A	146.2	A	121.6	A	93.9	A	93.2	A
+Québec, Non−RMR	123.4	A	136.9	A	106.8	A	80.9	A	−	U
+Ottawa − Gatineau, Ontario/Québec	137.8	A	163.4	A	145.6	A	83.5	A	−	U
+Kingston, Ontario	159.2	A	167.1	A	−	U	−	U	−	U
+Belleville, Ontario	109.6	A	−	U	−	U	−	U	−	−
+Peterborough, Ontario	119.3	A	138.2	A	−	U	−	U	−	−
+Oshawa, Ontario	171.5	A	184.9	A	−	U	−	U	−	U
+Toronto, Ontario	148.6	A	193.8	A	156.8	A	90.6	A	−	U
+Hamilton, Ontario	138.4	A	161.6	A	134.3	A	−	U	−	U
+St. Catharines − Niagara, Ontario	129.2	A	137.4	A	−	U	−	U	−	U
+Kitchener, Ontario	144.8	A	177.9	A	−	U	−	U	−	U
+Brantford, Ontario	141.2	A	165.2	A	−	U	−	U	−	U
+Guelph, Ontario	152.4	A	155.0	A	−	U	−	U	−	−
+London, Ontario	149.8	A	178.1	A	−	U	−	U	−	U
+Windsor, Ontario	152.0	A	156.1	A	−	U	−	U	−	−
+Barrie, Ontario	145.5	A	158.1	A	−	U	−	U	−	−
+Greater/Grand Sudbury, Ontario	118.5	A	128.9	A	−	U	−	U	−	−
+Thunder Bay, Ontario	111.6	A	120.2	A	−	U	−	U	−	U
+Ontario, Non−RMR	146.5	A	151.9	A	174.3	A	76.7	A	−	U
+Winnipeg, Manitoba	123.8	A	133.0	A	−	U	82.4	A	−	U
+Manitoba, Non−RMR	127.8	A	135.0	A	−	U	−	U	−	U
+Regina, Saskatchewan	113.8	A	122.1	A	−	−	−	U	−	U
+Saskatoon, Saskatchewan	134.3	A	147.5	A	−	U	−	U	−	U
+Saskatchewan, Non−RMR	117.5	A	118.5	A	−	U	−	U	−	U
+Lethbridge, Alberta	137.1	A	148.2	A	−	U	−	U	−	−
+Calgary, Alberta	144.7	A	167.9	A	133.9	A	77.5	A	−	U
+Edmonton, Alberta	121.6	A	139.6	A	120.0	A	84.4	A	−	U
+Alberta, Non−RMR	141.4	A	148.9	A	−	U	−	U	−	U
+Kelowna, Colombie−Britanique	141.8	A	160.9	A	−	U	−	U	−	−
+Abbotsford, Colombie−Britanique	174.9	A	225.9	A	−	U	−	U	−	U
+Vancouver, Colombie−Britanique	143.2	A	197.0	A	140.3	A	78.0	A	−	U
+Victoria, Colombie−Britanique	147.4	A	182.4	A	−	U	93.2	A	−	U
+Colombie−Britanique, Non−RMR	148.6	A	163.7	A	130.9	A	85.5	A	−	U
+
+Source : Enquête 2019 sur l’utilisation de l’énergie par les ménages
+
+Note(s) :
+
+Une région métropolitaine de recensement (RMR) est formée d’une ou de plusieurs municipalités adjacentes situées autour d’un centre de population avec une population totale d’au moins 100 000 habitants et son noyau doit compter au moins 50 000 habitants.
+La lettre à droite de chaque estimation détermine sa qualité comme suit : A–Acceptable, M–À utiliser avec prudence, U–Trop peu fiable pour être publiée.
+Les nombres étant arrondis, leur somme peut différer des totaux indiqués et varier légèrement d’un tableau à l’autre.
+
+ Télécharger
+Retour à la liste des tableaux
+Tableau précédent
+Tableau suivant
+Base de données nationale sur la consommation d'énergie
+Accueil
+Bases de données
+Publications BNCÉ
+[ContentMenuPublicationMenuItemsPlaceHolder]
+Répertoire des programmes
+Glossaire
+Énergie
+Éfficacité énergétique
+Efficacité énergétique pour les maisons
+Produits éconergétiques
+Calculateurs d’économies
+Transports
+Carburants de remplacement
+Efficacité énergétique des bâtiments
+Efficacité énergétique pour l'industrie
+Collectivités et infrastructures
+Notre organisation
+Statistiques de la consommation d'énergie
+Règlements et normes
+À propos de ce site
+Avis Transparence
+À propos de nous
+Notre sous-ministre
+Lois et règlements
+Possibilités de carrières
+Publications et rapports
+Média
+Communiqués
+Avis aux médias
+Galerie de photos
+Contactez-nous
+Trouvez un(e) employé(e)
+Restez branchés
+Twitter
+YouTube
+Fils RSS
+Pied de page du gouvernement du Canada
+SANTÉ VOYAGE SERVICE CANADA EMPLOIS ÉCONOMIE
+Canada.ca
+ 

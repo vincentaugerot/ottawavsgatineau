@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-rncan-bdce-appartements-utilisation-quebec",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=qc&year=2023&rn=39&page=0",
+  "finalUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=qc&year=2023&rn=39&page=0",
+  "capturedAt": "2026-11-26T10:55:33.378Z",
+  "httpStatus": 200,
+  "title": "Secteur résidentiel Québec1 Tableau 39 : Consommation d'énergie secondaire et émissions de GES des appartements par utilisation finale | Ressources naturelles Canada",
+  "contentType": "text/html;charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "68e0dc1b25d33ed15b42e53e4ec4eeaf5b437bbf36f24faf13c1fffc459d21a9",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

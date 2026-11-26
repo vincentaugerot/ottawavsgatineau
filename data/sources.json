@@ -908,6 +908,159 @@
       "authority": "A",
       "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre le CIOCEIF au nom de l’Ontario : elle dit quel loyer payé en 2025 s’inscrit à la case 61100 du formulaire ON-BEN et ce qui en est exclu.",
       "language": "fr"
+    },
+    {
+      "id": "hydro-quebec-tarifs-electricite-2026",
+      "publisher": "Hydro-Québec",
+      "title": "Tarifs d’électricité d’Hydro‑Québec dans ses activités de distribution d’électricité, en vigueur le 1er avril 2026",
+      "url": "https://www.hydroquebec.com/data/documents-donnees/pdf/tarifs-electricite.pdf",
+      "authority": "A",
+      "authorityJustification": "Texte officiel des tarifs d’Hydro‑Québec, approuvé par la Régie de l’énergie et en vigueur le 1er avril 2026 : il fixe la structure du tarif D (frais d’accès au réseau par jour, prix de l’énergie jusqu’à 40 kWh par jour et du reste).",
+      "language": "fr"
+    },
+    {
+      "id": "hydro-quebec-grille-tarifaire-2026",
+      "publisher": "Hydro-Québec",
+      "title": "Grille des tarifs d’électricité 2026",
+      "url": "https://www.hydroquebec.com/data/documents-donnees/pdf/grille-tarifaire.pdf",
+      "authority": "A",
+      "authorityJustification": "Grille d’Hydro‑Québec qui donne, pour chaque composante de prix, le prix au 1er avril 2025 et au 1er avril 2026 des tarifs fixés par la Régie de l’énergie, dont le tarif D.",
+      "language": "fr"
+    },
+    {
+      "id": "hydro-quebec-prix-electricite",
+      "publisher": "Hydro-Québec",
+      "title": "Prix de l’électricité",
+      "url": "https://www.hydroquebec.com/residentiel/espace-clients/tarifs/prix-electricite.html",
+      "authority": "A",
+      "authorityJustification": "Page d’Hydro‑Québec sur ses tarifs : elle dit la hausse du 1er avril 2026 et que les nouveaux tarifs fixés par la Régie de l’énergie entrent en vigueur le 1er avril de chaque année.",
+      "language": "fr"
+    },
+    {
+      "id": "oeb-hydro-ottawa-tarifs-2026",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Decision and Rate Order, EB-2024-0115, Hydro Ottawa Limited, Application for electricity distribution rates and other charges beginning January 1, 2026",
+      "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/943758/File/document",
+      "authority": "A",
+      "authorityJustification": "Décision et ordonnance tarifaire de la Commission de l’énergie de l’Ontario, qui fixe le barème des tarifs et frais d’Hydro Ottawa en vigueur le 1er janvier 2026 (livraison, frais réglementaires, facteur de perte), publiée dans son répertoire de documents réglementaires.",
+      "language": "en"
+    },
+    {
+      "id": "oeb-prix-electricite-2025-11",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Nouvelle tarification de l’électricité, en vigueur le 1er novembre 2025 au 30 avril 2026",
+      "url": "https://hydroottawa.com/sites/default/files/2025-11/HOL-RPP-RATES-2025-11-F.pdf",
+      "authority": "A",
+      "authorityJustification": "Fiche de la Commission de l’énergie de l’Ontario, qui fixe les prix de la grille tarifaire réglementée, distribuée par Hydro Ottawa : les prix selon l’heure de consommation, par palier et de nuit très bas du 1er novembre 2025, et la remise de l’Ontario de 23,5 %.",
+      "language": "fr"
+    },
+    {
+      "id": "hydro-ottawa-facture-tarifs",
+      "publisher": "Hydro Ottawa",
+      "title": "Votre facture et vos tarifs expliqués",
+      "url": "https://hydroottawa.com/fr/residentiel/tarifs-et-facturation/votre-facture-et-vos-tarifs-expliques",
+      "authority": "A",
+      "authorityJustification": "Page du distributeur d’Ottawa, qui facture au nom de la Commission de l’énergie de l’Ontario les prix de la grille tarifaire réglementée et les frais qu’elle lui approuve : les prix du 1er novembre 2026, les seuils de palier de chaque saison, et l’ordre dans lequel sa facture applique la remise de l’Ontario et la TVH.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-reglement-230-25",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Règlement de l’Ontario 230/25 modifiant le Règl. de l’Ont. 363/16 (Dispositions générales), pris en vertu de la Loi de 2016 sur la remise de l’Ontario pour les consommateurs d’électricité",
+      "url": "https://www.ontario.ca/fr/lois/reglement/r25230",
+      "authority": "A",
+      "authorityJustification": "Règlement du gouvernement de l’Ontario, qui fixe le pourcentage de la remise de l’Ontario pour l’électricité : 23,5 % à compter du 1er novembre 2025.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-reglement-328-26",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Règlement de l’Ontario 328/26 modifiant le Règl. de l’Ont. 363/16 (Dispositions générales), pris en vertu de la Loi de 2016 sur la remise de l’Ontario pour les consommateurs d’électricité",
+      "url": "https://www.ontario.ca/fr/lois/reglement/r26328",
+      "authority": "A",
+      "authorityJustification": "Règlement du gouvernement de l’Ontario, qui fixe le pourcentage de la remise de l’Ontario pour l’électricité : 15,7 % à compter du 1er novembre 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "enbridge-tarif-1-octobre-2026",
+      "publisher": "Enbridge Gas",
+      "title": "Les tarifs de gaz naturel ont changé, Tarif 1, pour les clients résidentiels (octobre 2026)",
+      "url": "https://www.enbridgegas.com/-/media/Extranet-Pages/ontario/residential/myaccount/rates/EGD---Rate-1---System-Notice.pdf",
+      "authority": "A",
+      "authorityJustification": "Avis du distributeur de gaz naturel d’Ottawa (zone tarifaire EGD) sur les tarifs résidentiels que la Commission de l’énergie de l’Ontario lui a approuvés, en vigueur le 1er octobre 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "arc-taux-tps-tvh",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Calculatrice de la TPS/TVH (et tableau des taux)",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/facturer-percevoir-quel-taux/calculatrice.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre la TPS et la TVH : le taux de la TPS/TVH de chaque province, et le taux de la taxe provinciale des provinces hors de la TVH, dont la TVQ du Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-systemes-chauffage-appartements-quebec",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Québec, tableau 24 : Stock des systèmes de chauffage des appartements par type de système",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=qc&year=2023&rn=24&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc des systèmes de chauffage des appartements du Québec par type, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-systemes-chauffage-appartements-ontario",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Ontario, tableau 24 : Stock des systèmes de chauffage des appartements par type de système",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=24&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc des systèmes de chauffage des appartements de l’Ontario par type, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-appartements-utilisation-quebec",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Québec, tableau 39 : Consommation d’énergie secondaire et émissions de GES des appartements par utilisation finale",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=qc&year=2023&rn=39&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : l’énergie consommée par les appartements du Québec par utilisation finale, leur nombre de ménages et leur surface, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-appartements-utilisation-ontario",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Ontario, tableau 39 : Consommation d’énergie secondaire et émissions de GES des appartements par utilisation finale",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=39&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : l’énergie consommée par les appartements de l’Ontario par utilisation finale, leur nombre de ménages et leur surface, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-eum-rmr-source-chauffage",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Enquête 2019 sur l’utilisation de l’énergie par les ménages, tableau 4.2 : Nombre de ménages par RMR et source d’énergie principale utilisée pour le chauffage",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=13&page=1",
+      "authority": "B",
+      "authorityJustification": "Enquête de Ressources naturelles Canada et de Statistique Canada, organismes publics qui mesurent sans fixer : la source d’énergie principale de chauffage des ménages de chaque RMR en 2019, dont Ottawa-Gatineau, avec la qualité de chaque estimation.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-eum-rmr-mode-occupation",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Enquête 2019 sur l’utilisation de l’énergie par les ménages, tableau 5.7 : Consommation moyenne d’énergie du ménage (GJ) par RMR et mode d’occupation",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=21&page=1",
+      "authority": "B",
+      "authorityJustification": "Enquête de Ressources naturelles Canada et de Statistique Canada, organismes publics qui mesurent sans fixer : la consommation moyenne d’énergie des ménages propriétaires et locataires de chaque RMR en 2019, dont Ottawa-Gatineau.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-eum-rmr-superficie-type-logement",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Enquête 2019 sur l’utilisation de l’énergie par les ménages, tableau 2.5 : Superficie moyenne chauffée du logement (mètres carrés) par RMR et type de logement",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=9&page=1",
+      "authority": "B",
+      "authorityJustification": "Enquête de Ressources naturelles Canada et de Statistique Canada, organismes publics qui mesurent sans fixer : la superficie moyenne chauffée des logements de chaque RMR en 2019 par type de logement, dont Ottawa-Gatineau.",
+      "language": "fr"
     }
   ]
 }

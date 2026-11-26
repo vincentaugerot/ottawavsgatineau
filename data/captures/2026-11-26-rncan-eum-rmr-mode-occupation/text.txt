@@ -1,0 +1,139 @@
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+Version HTML simplifiée
+Canada.ca Services Ministères 
+Sélection de la langue
+English
+Ressources naturelles Canada
+Recherch
+Recherchez le site Web
+ 
+Rechercher
+Menu des sujets
+Énergie
+ 
+Mines/Matériaux
+ 
+Forêts
+ 
+Sciences de la Terre
+ 
+Risques
+ 
+Explosifs
+ 
+Le Nord
+ 
+Environnement
+Vous êtes ici :
+Accueil Efficacité énergétique Statistiques de la consommation d’énergie Base de données nationale sur la consommation d'énergie Tableaux de données de l’Enquête 2019 sur l’utilisation de l’énergie par les ménages (EUÉM) par région métropolitaine de recensement Tableau 5.7
+Retour à la liste des tableaux
+Tableau précédent
+Tableau suivant
+ Télécharger
+Tableau 5.7 – Consommation moyenne d’énergie du ménage (GJ) par RMR et mode d’occupation
+
+
+Région Métropolitaine de Recensement (RMR)	Consommation moyenne d’énergie du ménage (GJ)	Propriétaire	Locataire	Ne sait pas / non déclaré
+#	I.Q.	#	I.Q.	#	I.Q.	#	I.Q.
+Canada	98.1	A	112.3	A	55.4	A	−	U
+St. John’s, Terre−Neuve−et−Labrador	79.5	A	85.3	A	−	U	−	−
+Terre−Neuve−et−Labrador, Non−RMR	93.6	A	93.0	A	−	U	−	−
+Ile−du−Prince−Édouard, Non−RMR	98.5	A	106.3	A	−	U	−	−
+Halifax, Nouvelle−Écosse	72.2	A	77.4	A	60.8	A	−	−
+Nouvelle−Écosse, Non−RMR	93.6	A	96.1	A	74.0	M	−	−
+Moncton, Nouveau−Brunswick	77.2	A	83.8	A	−	U	−	−
+Saint John, Nouveau−Brunswick	73.7	A	79.2	A	−	U	−	−
+Nouveau−Brunswick, Non−RMR	86.8	A	95.2	A	43.4	M	−	U
+Saguenay, Québec	81.5	A	106.1	A	−	U	−	−
+Québec, Québec	73.3	A	88.3	A	36.2	A	−	−
+Sherbrooke, Québec	85.3	A	100.8	A	−	U	−	−
+Trois−Rivières, Québec	95.4	M	108.9	M	−	U	−	−
+Montréal, Québec	71.8	A	84.7	A	49.8	A	−	−
+Québec, Non−RMR	115.6	A	128.6	A	65.0	M	−	−
+Ottawa − Gatineau, Ontario/Québec	92.9	A	113.8	A	45.9	A	−	−
+Kingston, Ontario	101.5	A	102.2	A	−	U	−	−
+Belleville, Ontario	70.9	A	−	U	−	U	−	−
+Peterborough, Ontario	91.5	A	115.6	A	−	U	−	−
+Oshawa, Ontario	112.6	A	117.6	A	−	U	−	−
+Toronto, Ontario	93.9	A	116.7	A	48.5	A	−	−
+Hamilton, Ontario	104.7	A	114.0	A	−	U	−	−
+St. Catharines − Niagara, Ontario	106.1	A	112.3	A	−	U	−	−
+Kitchener, Ontario	98.2	A	112.6	A	−	U	−	−
+Brantford, Ontario	100.4	A	120.1	A	−	U	−	−
+Guelph, Ontario	108.8	A	114.4	A	−	U	−	−
+London, Ontario	99.8	A	115.4	A	−	U	−	−
+Windsor, Ontario	103.0	A	104.9	A	−	U	−	−
+Barrie, Ontario	100.4	A	117.1	A	−	U	−	−
+Greater/Grand Sudbury, Ontario	96.4	A	108.2	A	−	U	−	−
+Thunder Bay, Ontario	89.1	A	99.4	A	−	U	−	−
+Ontario, Non−RMR	105.2	A	113.2	A	54.2	A	−	−
+Winnipeg, Manitoba	118.4	A	134.2	A	60.9	M	−	−
+Manitoba, Non−RMR	112.7	A	119.2	A	90.3	A	−	−
+Regina, Saskatchewan	122.5	A	122.9	A	−	U	−	−
+Saskatoon, Saskatchewan	114.3	A	130.8	A	−	U	−	−
+Saskatchewan, Non−RMR	125.8	A	128.5	A	−	U	−	−
+Lethbridge, Alberta	121.1	A	126.2	A	−	U	−	−
+Calgary, Alberta	124.8	A	133.7	A	86.3	M	−	−
+Edmonton, Alberta	114.4	A	126.9	A	79.7	A	−	−
+Alberta, Non−RMR	138.5	A	143.4	A	−	U	−	−
+Kelowna, Colombie−Britanique	96.3	A	102.6	A	−	U	−	−
+Abbotsford, Colombie−Britanique	98.7	A	107.0	A	−	U	−	−
+Vancouver, Colombie−Britanique	89.6	A	109.8	A	44.6	A	−	−
+Victoria, Colombie−Britanique	74.5	A	91.9	A	35.4	M	−	−
+Colombie−Britanique, Non−RMR	97.0	A	104.0	A	64.2	M	−	−
+
+Source : Enquête 2019 sur l’utilisation de l’énergie par les ménages
+
+Note(s) :
+
+Une région métropolitaine de recensement (RMR) est formée d’une ou de plusieurs municipalités adjacentes situées autour d’un centre de population avec une population totale d’au moins 100 000 habitants et son noyau doit compter au moins 50 000 habitants.
+La lettre à droite de chaque estimation détermine sa qualité comme suit : A–Acceptable, M–À utiliser avec prudence, U–Trop peu fiable pour être publiée.
+Les nombres étant arrondis, leur somme peut différer des totaux indiqués et varier légèrement d’un tableau à l’autre.
+
+ Télécharger
+Retour à la liste des tableaux
+Tableau précédent
+Tableau suivant
+Base de données nationale sur la consommation d'énergie
+Accueil
+Bases de données
+Publications BNCÉ
+[ContentMenuPublicationMenuItemsPlaceHolder]
+Répertoire des programmes
+Glossaire
+Énergie
+Éfficacité énergétique
+Efficacité énergétique pour les maisons
+Produits éconergétiques
+Calculateurs d’économies
+Transports
+Carburants de remplacement
+Efficacité énergétique des bâtiments
+Efficacité énergétique pour l'industrie
+Collectivités et infrastructures
+Notre organisation
+Statistiques de la consommation d'énergie
+Règlements et normes
+À propos de ce site
+Avis Transparence
+À propos de nous
+Notre sous-ministre
+Lois et règlements
+Possibilités de carrières
+Publications et rapports
+Média
+Communiqués
+Avis aux médias
+Galerie de photos
+Contactez-nous
+Trouvez un(e) employé(e)
+Restez branchés
+Twitter
+YouTube
+Fils RSS
+Pied de page du gouvernement du Canada
+SANTÉ VOYAGE SERVICE CANADA EMPLOIS ÉCONOMIE
+Canada.ca
+ 

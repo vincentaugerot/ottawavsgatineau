@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-ontario-reglement-230-25",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/lois/reglement/r25230",
+  "finalUrl": "https://www.ontario.ca/lois/reglement/r25230",
+  "capturedAt": "2026-11-26T10:54:43.701Z",
+  "httpStatus": 200,
+  "title": "Règl. de l'Ont. 230/25 DISPOSITIONS GÉNÉRALES | ontario.ca",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "7b425b4c67dec5e73bd1d0b609de1c79c2dfd58606fb70e12aab001a0b26c9ac",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

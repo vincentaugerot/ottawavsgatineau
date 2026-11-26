@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.hydroquebec.com/data/documents-donnees/pdf/grille-tarifaire.pdf",
+  "finalUrl": "https://www.hydroquebec.com/data/documents-donnees/pdf/grille-tarifaire.pdf",
+  "capturedAt": "2026-11-26T10:54:21.622Z",
+  "httpStatus": 200,
+  "title": "Grille des tarifs d’électricité 2026",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 1,
+  "pdfPageCount": 15,
+  "fileSha256": "1451fa62ddaaed947dc5881cf86542ca3012c6e25ca632d94b89cceb8916b002",
+  "textSha256": "c4f7053f8fc0bf12867a7c814bbdbfd00c1cd06492c9582e1bd8e30d000239f2",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
