@@ -5,11 +5,14 @@ namespace OttawaVsGatineau.Tests.Features.Sources;
 
 // Checks the periods of effect of a catalog (data/README.md, docs/architecture.md D6): amounts that change during a payment period are
 // a list named periods, each element bounded by its first and last month, effectiveFrom and effectiveUntil { year, month }, in order and
-// without gap. Whether the periods cover what a calculation needs is the rule of the module that translates the file. Each error names
+// without gap. A bound may name its day too, { year, month, day }, for a change that takes effect during a month (the QST of
+// July 15, 2026): without it, a period starts on the first day of its first month and ends on the last day of its last month. Whether the periods cover what a calculation needs is the rule of the module that translates the file. Each error names
 // the file and the JSON path of the value, as the catalog does.
 internal static partial class EffectivePeriods
 {
-    private const string Format = "a period of effect is an element of a list named periods, with effectiveFrom and effectiveUntil { year, month } (data/README.md)";
+    private const string Format =
+        "a period of effect is an element of a list named periods, with effectiveFrom and effectiveUntil { year, month }, "
+        + "and their day if any (data/README.md)";
 
     public static IReadOnlyList<string> ErrorsOf(ReferenceCatalog catalog)
     {
@@ -37,30 +40,37 @@ internal static partial class EffectivePeriods
 
     private static void CheckList(ReferenceDocument document, string list, List<string> errors)
     {
-        DateOnly? previousUntil = null;
+        PeriodBound? previousUntil = null;
         for (var index = 0; index < document.Count(list); index++)
         {
             var element = $"{list}[{index}]";
-            var from = Month(document, $"{element}.effectiveFrom", errors);
-            var until = Month(document, $"{element}.effectiveUntil", errors);
+            var from = BoundOf(document, $"{element}.effectiveFrom", isEnd: false, errors);
+            var until = BoundOf(document, $"{element}.effectiveUntil", isEnd: true, errors);
             if (from is null || until is null)
             {
                 previousUntil = null;
                 continue;
             }
 
-            if (until < from)
-                errors.Add($"{document.File}: {element}.effectiveUntil: {until:yyyy-MM} is before effectiveFrom {from:yyyy-MM}.");
-            if (previousUntil is not null && from != previousUntil.Value.AddMonths(1))
+            if (until.Day < from.Day)
+                errors.Add($"{document.File}: {element}.effectiveUntil: {until} is before effectiveFrom {from}.");
+            if (previousUntil is not null && from.Day != previousUntil.Day.AddDays(1))
                 errors.Add(
-                    $"{document.File}: {element}.effectiveFrom: {from:yyyy-MM} does not follow the end of the previous period, "
-                    + $"{previousUntil:yyyy-MM}: the periods follow each other in order, without gap nor overlap.");
+                    $"{document.File}: {element}.effectiveFrom: {from} does not follow the end of the previous period, "
+                    + $"{previousUntil}: the periods follow each other in order, without gap nor overlap.");
 
             previousUntil = until;
         }
     }
 
-    private static DateOnly? Month(ReferenceDocument document, string bound, List<string> errors)
+    // A bound of a period: the day it stands for (the first or the last day of its month without a day of its own), written as the
+    // file writes it, a month or a day.
+    private sealed record PeriodBound(DateOnly Day, string Text)
+    {
+        public override string ToString() => Text;
+    }
+
+    private static PeriodBound? BoundOf(ReferenceDocument document, string bound, bool isEnd, List<string> errors)
     {
         var year = document.FindValue($"{bound}.year");
         var month = document.FindValue($"{bound}.month");
@@ -82,7 +92,20 @@ internal static partial class EffectivePeriods
             return null;
         }
 
-        return new DateOnly((int)year.Value, (int)month.Value, 1);
+        var first = new DateOnly((int)year.Value, (int)month.Value, 1);
+        var day = document.FindValue($"{bound}.day");
+        if (day is null)
+            return new PeriodBound(isEnd ? first.AddMonths(1).AddDays(-1) : first, $"{first:yyyy-MM}");
+
+        var daysInMonth = DateTime.DaysInMonth(first.Year, first.Month);
+        if (day.Value != decimal.Truncate(day.Value) || day.Value < 1 || day.Value > daysInMonth)
+        {
+            errors.Add($"{document.File}: {bound}.day: {day.Value} is not a day of {first:yyyy-MM}.");
+            return null;
+        }
+
+        var date = first.AddDays((int)day.Value - 1);
+        return new PeriodBound(date, $"{date:yyyy-MM-dd}");
     }
 
     // A value of an element of a list named periods, such as $.familyAllowance.periods[0].maximumPerChild.
@@ -90,6 +113,6 @@ internal static partial class EffectivePeriods
     private static partial Regex PeriodElement();
 
     // A bound of a period of effect, such as $.familyAllowance.periods[0].effectiveFrom.month.
-    [GeneratedRegex(@"^.*\.periods\[\d+\]\.(effectiveFrom|effectiveUntil)\.(year|month)$")]
+    [GeneratedRegex(@"^.*\.periods\[\d+\]\.(effectiveFrom|effectiveUntil)\.(year|month|day)$")]
     private static partial Regex Bound();
 }

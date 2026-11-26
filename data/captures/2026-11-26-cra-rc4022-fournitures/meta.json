@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-cra-rc4022-fournitures",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4022/renseignements-generaux-tps-tvh-inscrits.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4022/renseignements-generaux-tps-tvh-inscrits.html",
+  "capturedAt": "2026-11-26T16:09:13.323Z",
+  "httpStatus": 200,
+  "title": "Renseignements généraux sur la TPS/TVH pour les inscrits - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": "h1",
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "da3751f658df16acaccaaa8606105ceb7ea4ede220f3fc499c42ddbdd23b94b6",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

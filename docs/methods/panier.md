@@ -2,7 +2,9 @@
 
 Écrit le 26 novembre 2026 par la tâche 3.7 de [`../product/roadmap.md`](../product/roadmap.md). Le poste « Taxes de vente » de la spec (section 3) compte la TVH à Ottawa, la TPS et la TVQ à Gatineau, sur un même panier de consommation estimé. Les taux sont fixés par la loi (autorité A) ; le panier ne l'est pas : il se mesure (Statistique Canada, B) et ce document dit comment, depuis les valeurs publiées, on obtient celui d'un foyer de la v1 (D3 : une estimation a sa méthode écrite ici).
 
-**Statut : proposition, en attente des décisions du mainteneur (section 9) et des téléchargements de la section 10.** Statistique Canada refuse l'outil de capture (section 1) : aucune valeur du panier n'est encore citée. Les montants de ce document qui viennent de Statistique Canada ont été lus, pour la recherche seulement, dans les fichiers CSV que Statistique Canada publie ; ils seront relus dans les captures du mainteneur, et ce sont ces captures que les fichiers de données citeront.
+**Décision du mainteneur du 2026-11-26** : les huit recommandations de la section 9, retenues telles quelles.
+
+**Statut : en attente des téléchargements de la section 10.** Statistique Canada refuse l'outil de capture (section 1) : aucune valeur du panier n'est encore citée. Le format de `data/` a déjà son jour facultatif (décision 8), et les trois sources que l'outil accepte sont capturées. Les montants de ce document qui viennent de Statistique Canada ont été lus, pour la recherche seulement, dans les fichiers CSV que Statistique Canada publie ; ils seront relus dans les captures du mainteneur, et ce sont ces captures que les fichiers de données citeront.
 
 ## 1. Ce qui refuse l'outil
 
@@ -143,13 +145,13 @@ Chacune deviendra une hypothèse du poste (`Assumption`, tâche 3.9) :
 
 ## 10. Les documents
 
-**Capturables par l'outil** (la tâche les capture une fois les décisions prises) :
+**Capturées par l'outil** :
 
 | Identifiant de capture | Source | Pour |
 |---|---|---|
-| `<date>-cra-rc4022-fournitures` | ARC, RC4022, « Renseignements généraux sur la TPS/TVH pour les inscrits » | Fournitures détaxées et exonérées |
-| `<date>-ontario-remises-point-de-vente` | Ministère des Finances de l'Ontario, « TVH : Remises au point de vente de l'Ontario » | Les remises de la partie provinciale |
-| `<date>-finances-quebec-bulletin-2026-4` | Ministère des Finances du Québec, bulletin d'information 2026-4 (PDF) | La détaxation du 15 juillet 2026 |
+| `2026-11-26-cra-rc4022-fournitures` | ARC, RC4022, « Renseignements généraux sur la TPS/TVH pour les inscrits » | Fournitures détaxées et exonérées |
+| `2026-11-26-ontario-remises-point-de-vente` | Ministère des Finances de l'Ontario, « TVH : Remises au point de vente de l'Ontario » | Les remises de la partie provinciale |
+| `2026-11-26-finances-quebec-bulletin-2026-4` | Ministère des Finances du Québec, bulletin d'information 2026-4 (PDF entier), déjà capturé par le travail E | La détaxation du 15 juillet 2026 |
 
 **À télécharger par le mainteneur**, chacun imprimé en PDF depuis son navigateur (« Enregistrer au format PDF ») puis enregistré avec, depuis la racine du dépôt :
 
@@ -157,7 +159,7 @@ Chacune deviendra une hypothèse du poste (`Assumption`, tâche 3.9) :
 corepack pnpm --dir tools/capture capture --url "<URL>" --file <fichier.pdf> --id <identifiant>
 ```
 
-L'identifiant porte la date du jour du téléchargement (`<date>`, par exemple `2026-11-27`). Avec la décision 9.2 (b), remplacer « Canada » par « Ontario » dans la géographie choisie.
+L'identifiant porte la date du jour du téléchargement (`<date>`, par exemple `2026-11-27`).
 
 | Identifiant | URL | Vue à imprimer |
 |---|---|---|
@@ -173,9 +175,7 @@ L'identifiant porte la date du jour du téléchargement (`<date>`, par exemple `
 | `<date>-revenu-quebec-produits-alimentaires-base` | `https://www.revenuquebec.ca/fr/citoyens/taxes/biens-et-services-taxables-detaxes-ou-exoneres/tps-et-tvq/alimentation-produits-taxables-detaxes-ou-exoneres/produits-alimentaires-de-base/` | La page entière |
 | `<date>-revenu-quebec-precisions-detaxation-2026` | `https://www.revenuquebec.ca/fr/salle-de-presse/nouvelles-fiscales/details/2026-08-07/precisions-concernant-la-detaxation-de-certains-produits-dans-le-regime-de-la-tvq/` | La page entière |
 
-Avec la décision 9.1 (b), les six tableaux de Statistique Canada se téléchargent plutôt en CSV (« Télécharger les données telles qu'affichées »), après le changement de l'outil.
-
 ## Ce qui reste à confirmer
 
-- Les décisions de la section 9, puis chaque citation, contre-vérifiée par le mainteneur.
+- Chaque citation, contre-vérifiée par le mainteneur.
 - Le niveau affiché : le panier est d'autorité B, mais sa construction (la répartition de l'ECR pour l'EDM, la correspondance des catégories) est une interprétation 3 ; le poste restera « À confirmer » jusqu'à la revue du mainteneur, puis « Estimation » ou « Officiel » selon l'autorité de la source D que le mainteneur voudra pour la méthode (une source `D` du registre qui nomme ce document, si la méthode est jugée notre estimation plutôt qu'une mesure de Statistique Canada).
