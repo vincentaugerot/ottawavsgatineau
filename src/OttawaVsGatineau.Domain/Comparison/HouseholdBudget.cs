@@ -1,5 +1,6 @@
 using OttawaVsGatineau.Domain.Benefits;
 using OttawaVsGatineau.Domain.Childcare;
+using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
 
@@ -20,8 +21,10 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // parent without spouse and the Ontario tax reduction for the dependent children of the adult of the highest net income, and, when a
 // child is in care, a line "Garde des enfants": the fees of each side less its refundable credit for childcare expenses. Every household
 // has a line "Allocations et crédits remboursables" (task 2.15), the first line it receives instead of paying: the benefits of each side,
-// computed once its income taxes give the net income of each adult, after the deduction for child care expenses. Pure: it reads no
-// clock, the day of the confidence comes as a parameter (HS010).
+// computed once its income taxes give the net income of each adult, after the deduction for child care expenses. A household with a
+// dwelling (task 3.6) has two lines more, paid, after them: "Loyer", the rent of its neighbourhood on each side, which the Ontario
+// energy and property tax credit reads, and "Électricité et chauffage", the bills of the year of its electricity and, when its rent does
+// not include the heating, of its heating. Pure: it reads no clock, the day of the confidence comes as a parameter (HS010).
 public sealed class HouseholdBudget
 {
     public const string TaxesAndContributionsLabel = "Impôts et cotisations";
@@ -29,6 +32,10 @@ public sealed class HouseholdBudget
     public const string ChildcareLabel = "Garde des enfants";
 
     public const string BenefitsLabel = "Allocations et crédits remboursables";
+
+    public const string RentLabel = "Loyer";
+
+    public const string EnergyLabel = "Électricité et chauffage";
 
     // The pays of the year of the cash flow, those of the reference cases (data/reference-cases/README.md, commuter).
     public const int PayPeriods = 10;
@@ -39,19 +46,22 @@ public sealed class HouseholdBudget
 
     private readonly CitedBenefits _benefits;
 
+    private readonly CitedHousing _housing;
+
     // What the budget reads of each module for one year (task 3.5): the parameters of the taxes and contributions of Taxation, of the
-    // childcare of Childcare and of the benefits of Benefits, each with the cited values that its lines read, and the edition of the
-    // reference data of Sources, which holds the same year. A new part of the computation adds a field to the value object of its
-    // module, or one value object more for a new module, and this constructor keeps its shape.
-    public HouseholdBudget(CitedTaxation taxation, CitedChildcare childcare, CitedBenefits benefits, ReferenceEdition edition)
+    // childcare of Childcare, of the benefits of Benefits and of the housing of Housing (task 3.6), each with the cited values that its
+    // lines read, and the edition of the reference data of Sources, which holds the same year. A new part of the computation adds a
+    // field to the value object of its module, or one value object more for a new module, and this constructor keeps its shape.
+    public HouseholdBudget(CitedTaxation taxation, CitedChildcare childcare, CitedBenefits benefits, CitedHousing housing, ReferenceEdition edition)
     {
         _taxation = taxation ?? throw new DomainException("A household budget needs the parameters of the taxes and contributions.");
         _childcare = childcare ?? throw new DomainException("A household budget needs the parameters of the childcare.");
         _benefits = benefits ?? throw new DomainException("A household budget needs the parameters of the benefits.");
+        _housing = housing ?? throw new DomainException("A household budget needs the parameters of the housing.");
         Edition = edition ?? throw new DomainException("A household budget needs the edition of its reference data.");
 
         Year = taxation.Parameters.Year;
-        if (childcare.Parameters.Year != Year || benefits.Parameters.Year != Year)
+        if (childcare.Parameters.Year != Year || benefits.Parameters.Year != Year || housing.Parameters.Year != Year)
             throw new DomainException($"The parameters of a household budget are not all of the year {Year}.");
         if (!edition.Years.Contains(Year))
             throw new DomainException($"The edition of the reference data of a household budget has no year {Year}.");
@@ -107,7 +117,7 @@ public sealed class HouseholdBudget
             Taxes.FederalIncomeTax.TaxOnQuebecResident(adult.EmploymentIncome, gatineauContributions.Federal, gatineauFederal), gatineauQuebec);
         var benefits = BenefitsLine(
             household,
-            _benefits.Parameters.InOttawa([(ottawa.NetIncome, adult.EmploymentIncome)], ChildAges(household), household.AnnualRent),
+            _benefits.Parameters.InOttawa([(ottawa.NetIncome, adult.EmploymentIncome)], ChildAges(household), OttawaAnnualRent(household)),
             _benefits.Parameters.InGatineau([(gatineau.FederalNetIncome, gatineau.QuebecNetIncome, adult.EmploymentIncome)], ChildAges(household)),
             today);
 
@@ -142,6 +152,7 @@ public sealed class HouseholdBudget
                 gatineauFees is not null ? _childcare.Parameters.GatineauCost(household.Childcare, gatineauQuebec.NetIncome) : null,
                 today),
             benefits,
+            .. HousingLines(household, today),
         ];
         CashFlow? cashFlow = adult.Workplace switch
         {
@@ -155,6 +166,7 @@ public sealed class HouseholdBudget
             .. household.HasChildren ? [Assumption.SingleParentClaims] : Array.Empty<Assumption>(),
             .. ChildcareAssumptions(household),
             .. BenefitsAssumptions(household),
+            .. HousingAssumptions(household),
         ];
         return new ComparisonResult(household, lines, assumptions, Edition, cashFlow is null ? [] : [cashFlow]);
     }
@@ -195,11 +207,12 @@ public sealed class HouseholdBudget
             .. household.HasChildren ? [Assumption.CoupleChildrenClaims] : Array.Empty<Assumption>(),
             .. ChildcareAssumptions(household),
             .. BenefitsAssumptions(household),
+            .. HousingAssumptions(household),
         ];
         var benefits = BenefitsLine(
             household,
             _benefits.Parameters.InOttawa(
-                [(ottawa.First.NetIncome, first.EmploymentIncome), (ottawa.Second.NetIncome, second.EmploymentIncome)], ChildAges(household), household.AnnualRent),
+                [(ottawa.First.NetIncome, first.EmploymentIncome), (ottawa.Second.NetIncome, second.EmploymentIncome)], ChildAges(household), OttawaAnnualRent(household)),
             _benefits.Parameters.InGatineau(
                 [
                     (gatineau.First.FederalNetIncome, gatineau.First.QuebecNetIncome, first.EmploymentIncome),
@@ -207,7 +220,10 @@ public sealed class HouseholdBudget
                 ],
                 ChildAges(household)),
             today);
-        LineItem[] lines = [taxesAndContributions, .. ChildcareLines(household, ottawa.Childcare, gatineau.Childcare, today), benefits];
+        LineItem[] lines =
+        [
+            taxesAndContributions, .. ChildcareLines(household, ottawa.Childcare, gatineau.Childcare, today), benefits, .. HousingLines(household, today),
+        ];
         return new ComparisonResult(household, lines, assumptions, Edition, cashFlows.OfType<CashFlow>());
     }
 
@@ -272,7 +288,7 @@ public sealed class HouseholdBudget
     private IEnumerable<Assumption> BenefitsAssumptions(Household household) =>
     [
         Assumption.BenefitsPaymentPeriod(Year),
-        .. household.AnnualRent is null ? [Assumption.OntarioEnergyPropertyWithoutRent] : Array.Empty<Assumption>(),
+        .. OttawaAnnualRent(household) is null ? [Assumption.OntarioEnergyPropertyWithoutRent] : Array.Empty<Assumption>(),
         Assumption.SolidarityHousing(Year),
         Assumption.NoQuebecWorkersBenefit(Year),
         Assumption.GroceriesSupplementNotAdopted,
@@ -280,6 +296,82 @@ public sealed class HouseholdBudget
             ? [Assumption.ChildAges(Year, _benefits.Parameters.SchoolSupplies.AgeMonth, _benefits.Parameters.SchoolSupplies.AgeDay), Assumption.FamilyAllowanceNotYet]
             : Array.Empty<Assumption>(),
     ];
+
+    // The rent that the household pays in a year in Ottawa, which the Ontario energy and property tax credit reads: that of the
+    // neighbourhood of its dwelling, or the annual rent it gives without one; null when it gives neither.
+    private Money? OttawaAnnualRent(Household household) =>
+        household.Dwelling is { } dwelling ? _housing.Parameters.AnnualRentIn(City.Ottawa, dwelling) : household.AnnualRent;
+
+    // The lines "Loyer" and "Électricité et chauffage" of a household with a dwelling, none without one: the rent of its neighbourhood on
+    // each side, with the confidence of the two rents it reads, then the bills of its electricity and of its heating, with the confidence
+    // of the tariffs, the energy and the taxes that each side reads for it.
+    private IEnumerable<LineItem> HousingLines(Household household, DateOnly today)
+    {
+        if (household.Dwelling is not { } dwelling)
+            return [];
+
+        var ottawa = _housing.Parameters.OttawaCost(dwelling);
+        var gatineau = _housing.Parameters.GatineauCost(dwelling);
+        CitedValue[] rents =
+        [
+            _housing.RentOf(City.Ottawa, dwelling.OttawaNeighbourhood, dwelling.Bedrooms).Value,
+            _housing.RentOf(City.Gatineau, dwelling.GatineauNeighbourhood, dwelling.Bedrooms).Value,
+        ];
+        CitedValue[] energy =
+        [
+            .. _housing.OttawaElectricityValues,
+            .. dwelling.HeatingIncluded ? [] : _housing.OttawaNaturalGasValues,
+            .. _housing.GatineauElectricityValues,
+            .. dwelling.HeatingIncluded ? [] : _housing.GatineauHeatingValues,
+        ];
+        return
+        [
+            new LineItem(
+                LineItem.Rent,
+                RentLabel,
+                LineDirection.Paid,
+                ottawa.AnnualRent,
+                gatineau.AnnualRent,
+                new LineConfidence([.. rents.Distinct()], today),
+                ottawa.RentTrace,
+                gatineau.RentTrace),
+            new LineItem(
+                LineItem.Energy,
+                EnergyLabel,
+                LineDirection.Paid,
+                ottawa.Energy,
+                gatineau.Energy,
+                new LineConfidence([.. energy.Distinct()], today),
+                ottawa.EnergyTrace,
+                gatineau.EnergyTrace),
+        ];
+    }
+
+    // What the comparison assumes of the dwelling of a household, none without one: the source of the rents and the grade of each rent
+    // it reads, the neighbourhoods it never estimates, the heating, the energy use and the bill of Hydro Ottawa.
+    private IEnumerable<Assumption> HousingAssumptions(Household household)
+    {
+        if (household.Dwelling is not { } dwelling)
+            return [];
+
+        var ottawaRent = _housing.RentOf(City.Ottawa, dwelling.OttawaNeighbourhood, dwelling.Bedrooms);
+        var gatineauRent = _housing.RentOf(City.Gatineau, dwelling.GatineauNeighbourhood, dwelling.Bedrooms);
+        return
+        [
+            Assumption.RentSource(Year, PlaceOf(City.Ottawa, dwelling), ottawaRent.Grade, PlaceOf(City.Gatineau, dwelling), gatineauRent.Grade),
+            Assumption.RentNotEstimated,
+            Assumption.Heating(dwelling.HeatingIncluded),
+            Assumption.EnergyUse,
+            Assumption.OntarioTieredPlan,
+        ];
+    }
+
+    // Where the dwelling is in that city, as the assumption of the rent says it: the name of its neighbourhood, or the average of the
+    // city.
+    private string PlaceOf(City city, Dwelling dwelling) =>
+        dwelling.NeighbourhoodIn(city) is { } code && _housing.Parameters.RentsOf(city).Find(code) is { } rents
+            ? $"le quartier {rents.Neighbourhood.Name}"
+            : "la moyenne de la ville";
 
     // The ages at December 31 of the children of the household, in their order.
     private static int[] ChildAges(Household household) => [.. household.Children.Select(child => child.Age)];

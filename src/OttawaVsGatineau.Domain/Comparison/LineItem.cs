@@ -18,6 +18,12 @@ public sealed partial record LineItem
     // The line of the benefits and refundable credits that the household receives (task 2.15).
     public const string Benefits = "benefits";
 
+    // The line of the rent of the dwelling, present only with a dwelling (task 3.6).
+    public const string Rent = "rent";
+
+    // The line of the electricity and the heating of the dwelling, present only with a dwelling (task 3.6).
+    public const string Energy = "electricity-and-heating";
+
     public LineItem(
         string id,
         string label,

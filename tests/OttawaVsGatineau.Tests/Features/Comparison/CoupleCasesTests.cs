@@ -4,6 +4,7 @@ using OttawaVsGatineau.Domain.Taxation;
 using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
+using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
 using OttawaVsGatineau.Tests.Domain.Sources;
@@ -29,7 +30,7 @@ public sealed class CoupleCasesTests
 
     private static readonly TaxationReference Taxation = TaxationReference.From(Catalog);
 
-    private static readonly HouseholdBudget Budget = ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), Catalog.Edition).Budget(2026);
+    private static readonly HouseholdBudget Budget = ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), Catalog.Edition).Budget(2026);
 
     private static readonly string[] Adults = ["adult-1.", "adult-2."];
 

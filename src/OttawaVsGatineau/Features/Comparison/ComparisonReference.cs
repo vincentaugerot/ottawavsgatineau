@@ -2,6 +2,7 @@ using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
+using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Taxation;
 
 namespace OttawaVsGatineau.Features.Comparison;
@@ -13,8 +14,9 @@ namespace OttawaVsGatineau.Features.Comparison;
 // three withholding files of their cash flow (TaxationReference.CommuterCashFlowYears, task 2.5), whose federal and Ontario income tax
 // files also give the parameters of a couple (TaxationReference.CoupleYears, task 2.8) and the amounts for the children
 // (TaxationReference.DependantYears, task 2.14), the three childcare files (ChildcareReference.Years, task 2.14) and the three benefits
-// files (BenefitsReference.Years, task 2.15). Each budget holds one value object per module (task 3.5): the parameters of Taxation,
-// of Childcare and of Benefits with the cited values that their lines read, and the edition of the catalog.
+// files (BenefitsReference.Years, task 2.15), and the ten files of the housing (HousingReference.Years, task 3.6). Each budget holds one
+// value object per module (task 3.5): the parameters of Taxation, of Childcare, of Benefits and of Housing with the cited values that
+// their lines read, and the edition of the catalog.
 public sealed class ComparisonReference
 {
     private readonly IReadOnlyDictionary<int, HouseholdBudget> _budgets;
@@ -29,8 +31,10 @@ public sealed class ComparisonReference
         _budgets.GetValueOrDefault(year)
         ?? throw new KeyNotFoundException($"No comparison covers the year {year}: the reference data do not have every file of its lines.");
 
-    public static ComparisonReference From(TaxationReference taxation, ChildcareReference childcare, BenefitsReference benefits, ReferenceEdition edition)
+    public static ComparisonReference From(
+        TaxationReference taxation, ChildcareReference childcare, BenefitsReference benefits, HousingReference housing, ReferenceEdition edition)
     {
+        ArgumentNullException.ThrowIfNull(housing);
         ArgumentNullException.ThrowIfNull(taxation);
         ArgumentNullException.ThrowIfNull(childcare);
         ArgumentNullException.ThrowIfNull(benefits);
@@ -41,7 +45,8 @@ public sealed class ComparisonReference
             .Intersect(taxation.CoupleYears)
             .Intersect(taxation.DependantYears)
             .Intersect(childcare.Years)
-            .Intersect(benefits.Years);
+            .Intersect(benefits.Years)
+            .Intersect(housing.Years);
         return new ComparisonReference(years.ToDictionary(
             year => year,
             year => new HouseholdBudget(
@@ -66,6 +71,13 @@ public sealed class ComparisonReference
                     benefits.OttawaRentValues(year),
                     benefits.GatineauValues(year),
                     benefits.GatineauChildrenValues(year)),
+                new CitedHousing(
+                    housing.Parameters(year),
+                    housing.Rents(year).Select(rent => new CitedRent(rent.City, rent.Neighbourhood, rent.Bedrooms, rent.Grade, rent.Value)),
+                    housing.OttawaElectricityValues(year),
+                    housing.OttawaNaturalGasValues(year),
+                    housing.GatineauElectricityValues(year),
+                    housing.GatineauHeatingValues(year)),
                 edition)));
     }
 }
