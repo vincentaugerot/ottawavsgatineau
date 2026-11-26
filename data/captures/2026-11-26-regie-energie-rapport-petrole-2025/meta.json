@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-regie-energie-rapport-petrole-2025",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.regie-energie.qc.ca/storage/app/media/PP/rapport-annuel-au-ministre-pp-2025-20260130.pdf",
+  "finalUrl": "https://www.regie-energie.qc.ca/storage/app/media/PP/rapport-annuel-au-ministre-pp-2025-20260130.pdf",
+  "capturedAt": "2026-11-26T18:20:19.412Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 63,
+  "pdfPageCount": 90,
+  "fileSha256": "58cb16bacb0b7d8459d57940a5c55fea8862151e4e56e9958886c06b0709b5c1",
+  "textSha256": "c8d540f77ca70bd885362f65df6e43b404c20f94455ab3e3603bf025fe92513f",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

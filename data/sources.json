@@ -1151,6 +1151,240 @@
       "authority": "B",
       "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : l’indice des prix à la consommation, moyenne de chaque année ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
       "language": "fr"
+    },
+    {
+      "id": "ontario-droits-permis-immatriculation",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Droits des permis de conduire et des certificats d’immatriculation",
+      "url": "https://www.ontario.ca/fr/page/droits-des-permis-de-conduire-et-des-certificats-dimmatriculation",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe par règlement les droits du permis de conduire et de l’immatriculation : le droit de renouvellement du permis et celui de la plaque d’un véhicule de tourisme, ramené à 0 $ depuis le 13 mars 2022, et le renouvellement automatique de la plaque.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-renouveler-permis-conduire",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Renouveler votre permis de conduire",
+      "url": "https://www.ontario.ca/fr/page/renouveler-permis-de-conduire",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui délivre le permis de conduire : sa durée de validité de cinq ans et le droit qu’en coûte le renouvellement.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-immatriculer-vehicule",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Immatriculer un véhicule : certificat et plaque d’immatriculation",
+      "url": "https://www.ontario.ca/fr/page/immatriculer-un-vehicule-certificat-et-plaque-dimmatriculation",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui immatricule les véhicules : les droits du certificat et de la plaque qu’un nouvel arrivant paie à la première immatriculation.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-vehicule-exterieur",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Immatriculer un véhicule provenant de l’extérieur de l’Ontario",
+      "url": "https://www.ontario.ca/fr/page/immatriculer-un-vehicule-provenant-de-lexterieur-de-lontario",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui immatricule les véhicules : ce qu’exige l’immatriculation d’un véhicule venu d’une autre province, dont le certificat de sécurité et la taxe de vente au détail d’un véhicule acheté d’un particulier ; aucune valeur n’en est citée, elle justifie la note sur le nouvel arrivant.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-echange-permis",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Échange d’un permis de conduire non délivré par la province de l’Ontario",
+      "url": "https://www.ontario.ca/fr/page/echange-dun-permis-de-conduire-non-delivre-par-la-province-de-lontario",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui délivre le permis de conduire : l’échange du permis d’une autre province par un nouvel arrivant ; aucune valeur n’en est citée, elle justifie la note sur le nouvel arrivant.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-taxe-essence",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Taxe sur l’essence",
+      "url": "https://www.ontario.ca/fr/document/taxe-sur-lessence",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe et perçoit la taxe sur l’essence : son taux par litre d’essence sans plomb, compris dans le prix affiché à la pompe.",
+      "language": "fr"
+    },
+    {
+      "id": "finances-canada-suspension-accise-carburant-2026",
+      "publisher": "Ministère des Finances du Canada",
+      "title": "Suspension temporaire de la taxe d’accise fédérale sur le carburant",
+      "url": "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/04/suspension-temporaire-de-la-taxe-daccise-federale-sur-le-carburant.html",
+      "authority": "A",
+      "authorityJustification": "Communiqué d’avril 2026 du ministère des Finances du Canada, qui conçoit la taxe d’accise fédérale : son taux de 10 cents le litre d’essence, intégré au prix à la pompe, et sa suspension du 20 avril au 7 septembre 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "canada-prolongation-accise-carburant-2026",
+      "publisher": "Gouvernement du Canada",
+      "title": "Le gouvernement du Canada prolonge l’allègement de la taxe d’accise fédérale sur l’essence, le combustible diesel et les carburants d’aviation",
+      "url": "https://www.canada.ca/fr/sante-canada/nouvelles/2026/09/le-gouvernement-du-canada-prolonge-lallegement-de-la-taxe-daccise-federale-sur-lessence-le-combustible-diesel-et-les-carburants-daviation-pour-les-.html",
+      "authority": "A",
+      "authorityJustification": "Communiqué du 9 septembre 2026 du gouvernement du Canada, publié sur canada.ca : la prolongation de la suspension de la taxe d’accise fédérale sur l’essence jusqu’au 31 janvier 2027, puis 5 cents le litre jusqu’au 31 mars 2027 et 10 cents à partir du 1er avril 2027.",
+      "language": "fr"
+    },
+    {
+      "id": "gatineau-budget-2026",
+      "publisher": "Ville de Gatineau",
+      "title": "Budget 2026",
+      "url": "https://www.gatineau.ca/docs/guichet_municipal/administration_municipale/budget/budget_2026/budget.fr-CA.pdf",
+      "authority": "A",
+      "authorityJustification": "Document budgétaire de la Ville de Gatineau, qui impose par règlement la taxe sur l’immatriculation des véhicules de promenade de ses résidents, perçue par la SAAQ : son montant de 90 $ en 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "gazette-quebec-2024-contributions-assurance",
+      "publisher": "Éditeur officiel du Québec",
+      "title": "Gazette officielle du Québec, partie 2, 16 octobre 2024 : Règlement modifiant le Règlement sur les contributions d’assurance",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2024F/84258.pdf",
+      "authority": "A",
+      "authorityJustification": "Règlement de la Société de l’assurance automobile du Québec, publié à la Gazette officielle : les contributions d’assurance annuelles du permis de conduire et de l’immatriculation de 2025 à 2027, et leur indexation.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-saaq-permis-2026",
+      "publisher": "Société de l’assurance automobile du Québec",
+      "title": "Permis de conduire : 462 M$ en économie pour les Québécois en 2026",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/permis-de-conduire-462-m-en-economie-pour-les-quebecois-en-2026-67165",
+      "authority": "A",
+      "authorityJustification": "Communiqué du 20 novembre 2025 de la SAAQ, qui fixe les contributions d’assurance, publié sur quebec.ca : la réduction de 75 % de la contribution d’assurance du permis de conduire des classes 5 et 6 en 2026 ; le site de la SAAQ refuse l’outil de capture.",
+      "language": "fr"
+    },
+    {
+      "id": "saaq-contributions-assurance",
+      "publisher": "Société de l’assurance automobile du Québec",
+      "title": "Contributions d’assurance",
+      "url": "https://saaq.gouv.qc.ca/accident-route/regime-public-assurance-automobile/contributions-assurance",
+      "authority": "A",
+      "authorityJustification": "Page de la SAAQ, qui fixe et perçoit les contributions d’assurance et les droits du permis et de l’immatriculation : le coût total du permis de conduire de classe 5 et de l’immatriculation d’un véhicule de promenade en 2026, et ce qui les compose ; le site présente une vérification anti-robot à l’outil, et le mainteneur doit l’enregistrer en PDF.",
+      "language": "fr"
+    },
+    {
+      "id": "regie-energie-essence-ordinaire-2026",
+      "publisher": "Régie de l’énergie du Québec",
+      "title": "Prix moyen de l’essence ordinaire par région administrative, 2026",
+      "url": "https://www.regie-energie.qc.ca/storage/app/media/consommateurs/informations-pratiques/prix-petrole/Tableaux/region-administrative/ordinaire/prix-moyen/ordinaire_moyen2026.pdf",
+      "authority": "B",
+      "authorityJustification": "Tableau de la Régie de l’énergie, organisme public qui relève les prix de l’essence au Québec sans les fixer : le prix moyen de l’essence ordinaire, taxes comprises, par semaine et par mois, de chaque région administrative, dont l’Outaouais.",
+      "language": "fr"
+    },
+    {
+      "id": "regie-energie-rapport-petrole-2025",
+      "publisher": "Régie de l’énergie du Québec",
+      "title": "Rapport annuel sur l’évolution du marché au détail d’essence ou de carburant diesel au 31 décembre 2025",
+      "url": "https://www.regie-energie.qc.ca/storage/app/media/PP/rapport-annuel-au-ministre-pp-2025-20260130.pdf",
+      "authority": "B",
+      "authorityJustification": "Rapport du 30 janvier 2026 de la Régie de l’énergie, organisme public qui relève les prix de l’essence au Québec sans les fixer : le prix mensuel moyen de l’essence ordinaire de 2025 par sous-région de l’Outaouais, dont Gatineau à moins de 15 km de l’Ontario.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-prix-detail-essence",
+      "publisher": "Statistique Canada",
+      "title": "Prix de détail moyens mensuels de l’essence et du mazout selon la région géographique (tableau 18-10-0001-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100001-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : le prix de détail moyen mensuel de l’essence ordinaire en libre-service, taxes comprises, de la partie ontarienne d’Ottawa-Gatineau ; l’archive CSV officielle en français, que l’outil télécharge en HTTP.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-edm-provinces-2023",
+      "publisher": "Statistique Canada",
+      "title": "Dépenses des ménages, Canada, régions et provinces (tableau 11-10-0222-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100222-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de 2023 en primes d’assurance de véhicules, en frais d’immatriculation et en essence, au Québec et en Ontario ; l’archive CSV officielle en français, que l’outil télécharge en HTTP.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-voitures-quebec",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur des transports, Québec, tableau 21 : Variables explicatives des voitures",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=tran&juris=qc&year=2023&rn=21&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc de voitures du Québec, leur distance moyenne annuelle et leur consommation moyenne de carburant sur route, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-voitures-ontario",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur des transports, Ontario, tableau 21 : Variables explicatives des voitures",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=tran&juris=on&year=2023&rn=21&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc de voitures de l’Ontario, leur distance moyenne annuelle et leur consommation moyenne de carburant sur route, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "fsra-prime-moyenne-assurance-automobile",
+      "publisher": "Autorité ontarienne de réglementation des services financiers",
+      "title": "Votre prime moyenne d’assurance automobile",
+      "url": "https://www.fsrao.ca/fr/pour-les-consommateurs/assurance-automobile/tarification-de-votre-assurance-automobile/votre-prime-moyenne",
+      "authority": "B",
+      "authorityJustification": "Page de l’ARSF, organisme public qui approuve les tarifs des assureurs automobiles de l’Ontario sans fixer les primes : la prime moyenne d’assurance automobile de l’Ontario, toutes garanties comprises ; le site refuse l’outil de capture (403 à Chromium et en HTTP), et le mainteneur doit l’enregistrer en PDF.",
+      "language": "fr"
+    },
+    {
+      "id": "amf-rapport-tarification-assurance-automobile-2025",
+      "publisher": "Autorité des marchés financiers",
+      "title": "Rapport annuel : Tarification de l’assurance automobile 2025",
+      "url": "https://lautorite.qc.ca/fileadmin/lautorite/grand_public/publications/organisation/rapports-annuels/autorite/Rapport-annuel-Tarification-assurance-automobile-2025.pdf",
+      "authority": "B",
+      "authorityJustification": "Rapport de l’Autorité des marchés financiers, organisme public qui encadre les assureurs du Québec sans fixer leurs primes : l’évolution des primes d’assurance automobile des dommages matériels au Québec ; le site refuse l’outil de capture (403 à Chromium et en HTTP), et le mainteneur doit le télécharger.",
+      "language": "fr"
+    },
+    {
+      "id": "gaa-cout-voitures-tourisme",
+      "publisher": "Groupement des assureurs automobiles",
+      "title": "Coût de l’assurance pour les voitures de tourisme",
+      "url": "https://gaa.qc.ca/fr/statistiques/cout-de-l-assurance-automobile/cout-de-l-assurance-pour-les-voitures-de-tourisme/",
+      "authority": "C",
+      "authorityJustification": "Page du Groupement des assureurs automobiles, organisme privé à qui la Loi sur l’assurance automobile confie le plan statistique des assureurs du Québec : la prime moyenne d’assurance des dommages matériels d’une voiture de tourisme en 2025, et par garantie ; source privée reconnue, qui ne fixe aucune prime.",
+      "language": "fr"
+    },
+    {
+      "id": "gaa-tarification-regions",
+      "publisher": "Groupement des assureurs automobiles",
+      "title": "Critères de tarification : selon les régions",
+      "url": "https://gaa.qc.ca/fr/statistiques/criteres-de-tarification/selon-les-regions/",
+      "authority": "C",
+      "authorityJustification": "Page du Groupement des assureurs automobiles, organisme privé qui tient le plan statistique des assureurs du Québec : la prime moyenne de toutes les localisations en 2025, sans tableau par région ; aucune valeur n’en est citée, elle justifie de prendre la moyenne du Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "gaa-regime-mixte",
+      "publisher": "Groupement des assureurs automobiles",
+      "title": "Le régime mixte d’assurance auto du Québec",
+      "url": "https://gaa.qc.ca/fr/lassurance-auto-au-quebec/le-regime-mixte-d-assurance-auto-du-quebec/",
+      "authority": "C",
+      "authorityJustification": "Page du Groupement des assureurs automobiles, organisme privé qui tient le plan statistique des assureurs du Québec : le partage entre les dommages corporels, couverts par la SAAQ, et les dommages matériels, couverts par les assureurs privés ; aucune valeur n’en est citée.",
+      "language": "fr"
+    },
+    {
+      "id": "gaa-dommages-materiels",
+      "publisher": "Groupement des assureurs automobiles",
+      "title": "L’assurance pour les dommages matériels",
+      "url": "https://gaa.qc.ca/fr/lassurance-auto-au-quebec/lassurance-pour-les-dommages-materiels/",
+      "authority": "C",
+      "authorityJustification": "Page du Groupement des assureurs automobiles, organisme privé qui tient le plan statistique des assureurs du Québec : la responsabilité civile minimale de 50 000 $ et les garanties facultatives ; aucune valeur n’en est citée.",
+      "language": "fr"
+    },
+    {
+      "id": "bac-modifications-assurance-ontario-2026",
+      "publisher": "Bureau d’assurance du Canada",
+      "title": "Modifications de l’assurance automobile en Ontario",
+      "url": "https://bac.ibc.ca/enjeux-et-lobbyisme/assurance-automobile/modifications-de-l-assurance-automobile-en-ontario",
+      "authority": "C",
+      "authorityJustification": "Page du Bureau d’assurance du Canada, association privée des assureurs de dommages, source privée reconnue : les indemnités d’accident légales de l’Ontario qui deviennent facultatives au 1er juillet 2026 ; aucune valeur n’en est citée.",
+      "language": "fr"
+    },
+    {
+      "id": "bac-assurance-obligatoire",
+      "publisher": "Bureau d’assurance du Canada",
+      "title": "Exigences relatives à l’assurance automobile obligatoire",
+      "url": "https://bac.ibc.ca/principes-de-base-de-l-assurance/assurance-automobile/types-d-assurance-automobile/exigences-relatives-a-l-assurance-automobile-obligatoire",
+      "authority": "C",
+      "authorityJustification": "Page du Bureau d’assurance du Canada, association privée des assureurs de dommages, source privée reconnue : qui assure quoi au Québec, entre l’assureur public et les assureurs privés, et en Ontario ; aucune valeur n’en est citée.",
+      "language": "fr"
     }
   ]
 }

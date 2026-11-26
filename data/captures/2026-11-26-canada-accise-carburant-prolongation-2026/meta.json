@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-canada-accise-carburant-prolongation-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/sante-canada/nouvelles/2026/09/le-gouvernement-du-canada-prolonge-lallegement-de-la-taxe-daccise-federale-sur-lessence-le-combustible-diesel-et-les-carburants-daviation-pour-les-.html",
+  "finalUrl": "https://www.canada.ca/fr/sante-canada/nouvelles/2026/09/le-gouvernement-du-canada-prolonge-lallegement-de-la-taxe-daccise-federale-sur-lessence-le-combustible-diesel-et-les-carburants-daviation-pour-les-.html",
+  "capturedAt": "2026-11-26T18:18:13.024Z",
+  "httpStatus": 200,
+  "title": "Le gouvernement du Canada prolonge l'allègement de la taxe d'accise fédérale sur l'essence, le combustible diesel et les carburants d'aviation pour les Canadiens - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "b980366b7ec3197141805c4eed762d86472100d769af77f2e6a6d18ee0107126",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

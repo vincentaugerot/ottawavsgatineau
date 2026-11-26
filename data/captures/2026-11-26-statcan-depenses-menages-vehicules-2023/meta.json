@@ -1,0 +1,62 @@
+{
+  "id": "2026-11-26-statcan-depenses-menages-vehicules-2023",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100222-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100222-fra.zip",
+  "capturedAt": "2026-11-26T18:19:33.444Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "af53f9e3f0ae56f2c40a4e8cd7ea76303f53439a3c675be6581852e03806c61c",
+  "textSha256": "ba83fcb44cb5c91b9a0a97d7e411abbae0302afeac8810dd36fb4a1ff1dd9ca3",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.9.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "11100222.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2023"
+        ]
+      },
+      {
+        "column": "GÉO",
+        "values": [
+          "Québec",
+          "Ontario"
+        ]
+      },
+      {
+        "column": "Statistique",
+        "values": [
+          "Dépense moyenne par ménage"
+        ]
+      },
+      {
+        "column": "Dépenses des ménages, catégories de niveau sommaire",
+        "values": [
+          "Primes d'assurances publique et privée pour véhicules",
+          "Frais d'immatriculation pour automobiles, fourgonnettes et camions (inclut les primes d'assurance versées avec les frais d'immatriculation)",
+          "Essence et autres carburants (tous les véhicules et outils)"
+        ]
+      }
+    ],
+    "csvRows": 6
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": null
+  }
+}

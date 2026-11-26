@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-bac-assurance-obligatoire",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://bac.ibc.ca/principes-de-base-de-l-assurance/assurance-automobile/types-d-assurance-automobile/exigences-relatives-a-l-assurance-automobile-obligatoire",
+  "finalUrl": "https://bac.ibc.ca/principes-de-base-de-l-assurance/assurance-automobile/types-d-assurance-automobile/exigences-relatives-a-l-assurance-automobile-obligatoire",
+  "capturedAt": "2026-11-26T18:19:16.501Z",
+  "httpStatus": 200,
+  "title": "Exigences relatives à l’assurance automobile obligatoire",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "3c77938987292ed88c08f16c48d5747d0dd9488f5293f90484ffccca35029046",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-gatineau-budget-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.gatineau.ca/docs/guichet_municipal/administration_municipale/budget/budget_2026/budget.fr-CA.pdf",
+  "finalUrl": "https://www.gatineau.ca/docs/guichet_municipal/administration_municipale/budget/budget_2026/budget.fr-CA.pdf",
+  "capturedAt": "2026-11-26T18:18:19.562Z",
+  "httpStatus": 200,
+  "title": "Budget2026_Couverture_Cahier",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 5,
+  "pdfPageCount": 29,
+  "fileSha256": "9404a8301782ea46db67d1ceb7b49c4780bbc9af928fe9fe28a51721dc4356ab",
+  "textSha256": "a70acc3482a7771f8e24dc92203faa8f0f7ee483adfea1c95df8b4a14f9b9d57",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

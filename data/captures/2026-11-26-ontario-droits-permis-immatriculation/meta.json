@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-ontario-droits-permis-immatriculation",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/page/droits-des-permis-de-conduire-et-des-certificats-dimmatriculation",
+  "finalUrl": "https://www.ontario.ca/fr/page/droits-des-permis-de-conduire-et-des-certificats-dimmatriculation",
+  "capturedAt": "2026-11-26T18:17:29.813Z",
+  "httpStatus": 200,
+  "title": "Droits des permis de conduire et des certificats d’immatriculation | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "e78094ecf6699ab1ca8a3ffac68f2a3c9f680089148f09afd56af900eb3322c1",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

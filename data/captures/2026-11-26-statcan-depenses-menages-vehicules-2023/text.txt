@@ -1,0 +1,7 @@
+"PÉRIODE DE RÉFÉRENCE";"GÉO";"DGUID";"Statistique";"Dépenses des ménages, catégories de niveau sommaire";"UNITÉ DE MESURE";"IDENTIFICATEUR D'UNITÉ DE MESURE";"FACTEUR SCALAIRE";"IDENTIFICATEUR SCALAIRE";"VECTEUR";"COORDONNÉES";"VALEUR";"STATUS";"SYMBOLE";"TERMINÉ";"DÉCIMALES"
+"2023";"Québec";"2016A000224";"Dépense moyenne par ménage";"Frais d'immatriculation pour automobiles, fourgonnettes et camions (inclut les primes d'assurance versées avec les frais d'immatriculation)";"Dollars";"81";"unités";"0";"v64470869";"7.1.172";"229";"";"";"";"0"
+"2023";"Québec";"2016A000224";"Dépense moyenne par ménage";"Primes d'assurances publique et privée pour véhicules";"Dollars";"81";"unités";"0";"v64470870";"7.1.173";"863";"";"";"";"0"
+"2023";"Québec";"2016A000224";"Dépense moyenne par ménage";"Essence et autres carburants (tous les véhicules et outils)";"Dollars";"81";"unités";"0";"v64470874";"7.1.177";"2382";"";"";"";"0"
+"2023";"Ontario";"2016A000235";"Dépense moyenne par ménage";"Frais d'immatriculation pour automobiles, fourgonnettes et camions (inclut les primes d'assurance versées avec les frais d'immatriculation)";"Dollars";"81";"unités";"0";"v64471142";"8.1.172";"60";"";"";"";"0"
+"2023";"Ontario";"2016A000235";"Dépense moyenne par ménage";"Primes d'assurances publique et privée pour véhicules";"Dollars";"81";"unités";"0";"v64471143";"8.1.173";"1643";"";"";"";"0"
+"2023";"Ontario";"2016A000235";"Dépense moyenne par ménage";"Essence et autres carburants (tous les véhicules et outils)";"Dollars";"81";"unités";"0";"v64471147";"8.1.177";"2180";"";"";"";"0"

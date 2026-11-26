@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-gazette-quebec-2024-contributions-assurance",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2024F/84258.pdf",
+  "finalUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2024F/84258.pdf",
+  "capturedAt": "2026-11-26T18:18:22.785Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 6,
+  "fileSha256": "50f137639a4a39b5e852a7dd93babd70dd08de2fac803364cfa91299d36cbeff",
+  "textSha256": "f86cd890c595edf376a2c9aae306bbe94778f401b642cb91b5cc9aa7c5590d48",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

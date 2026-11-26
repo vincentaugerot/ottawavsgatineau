@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-quebec-saaq-permis-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.quebec.ca/nouvelles/actualites/details/permis-de-conduire-462-m-en-economie-pour-les-quebecois-en-2026-67165",
+  "finalUrl": "https://www.quebec.ca/nouvelles/actualites/details/permis-de-conduire-462-m-en-economie-pour-les-quebecois-en-2026-67165",
+  "capturedAt": "2026-11-26T18:18:25.874Z",
+  "httpStatus": 200,
+  "title": "Détails Gouvernement du Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "cba3e36a974dac1a8faa780b71c5061f43e936542c9fa0a99ae5c407c32cfbc7",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
