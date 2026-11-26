@@ -4,7 +4,7 @@
 
 Méthode : comme [`loyers.md`](loyers.md), chaque règle cite sa source du registre (`data/sources.json`), le texte exact copié du `text.txt` de sa capture (`data/captures/<id>/`) et le niveau d'interprétation de D3 (1 : lue telle quelle, 2 : dérivée par un calcul simple et écrit, 3 : règle interprétée d'un texte). Dans les tableaux, les cellules séparées par des tabulations sont écrites ici par des espaces. Tout est capturé par un agent, donc « À confirmer » jusqu'à la contre-vérification du mainteneur.
 
-**Décision attendue du mainteneur** : la section 7, six questions. Les tarifs (sections 1 et 2) n'en dépendent pas, sauf le plan de prix de l'Ontario (question 3) ; la consommation (section 5) et le gaz naturel (section 4) en dépendent.
+**Décision du mainteneur du 2026-11-26** : les six recommandations de la section 7, retenues telles quelles. Les fichiers de données qui en découlent sont décrits dans le « Résultat » de la tâche 3.3 de la feuille de route.
 
 ## Résumé
 
@@ -122,7 +122,7 @@ Ottawa est dans la zone tarifaire EGD d'Enbridge Gas ; ses tarifs, approuvés pa
 > « Customer Charge $27.69 Monthly fee No change », « First 30 m³ 14.2691 ¢/m³ », « Next 55 m³ 13.4308 ¢/m³ », « Next 85 m³ 12.7744 ¢/m³ », « Over 170 m³ 12.2850 ¢/m³ », « Transportation to Enbridge 5.4818 ¢/m³ $1.32 », « Gas Supply Commodity Charge* 9.4741 ¢/m³ ($19.88) », « Cost Adjustment 0.5322 ¢/m³ $16.82 »
 > (`enbridge-tarif-1-octobre-2026`, capture `2026-11-26-enbridge-tarif-1-octobre-2026`, tableau de l'avis ; la version française suit dans le même document)
 
-Enbridge remplace cet avis à chaque trimestre : ceux du 1er janvier, du 1er avril et du 1er juillet 2026 ne sont plus sur son site. La CEO publie les avis trimestriels sur `oeb.ca`, qui ne répond pas à l'outil, mais les demandes et ordonnances trimestrielles sont dans son répertoire de documents réglementaires (`rds.oeb.ca`), qui répond : celle d'avril 2026 (EB-2026-0091) porte l'annexe B du manuel des tarifs (« EGD Rate 1 – Delivery Charges (commodity) (pg. 8) »). Si le gaz est retenu (question 2), la tâche relève les quatre trimestres de 2026 dans ce répertoire, sans téléchargement du mainteneur. Chaque trimestre ajoute une dizaine de valeurs (frais mensuels, quatre tranches de livraison par mois, transport, approvisionnement, ajustement, avenants), et la consommation de gaz demande un pouvoir calorifique cité pour passer des GJ de RNCan aux m³ de la facture.
+Enbridge remplace cet avis à chaque trimestre : ceux du 1er janvier, du 1er avril et du 1er juillet 2026 ne sont plus sur son site. La CEO publie les avis trimestriels sur `oeb.ca`, qui ne répond pas à l'outil, mais les demandes et ordonnances trimestrielles sont dans son répertoire de documents réglementaires (`rds.oeb.ca`), qui répond : celle d'avril 2026 (EB-2026-0091) porte l'annexe B du manuel des tarifs (« EGD Rate 1 – Delivery Charges (commodity) (pg. 8) »). Le gaz étant retenu (question 2), la tâche a relevé les trois premiers trimestres de 2026 dans les décisions trimestrielles de la CEO de ce répertoire (EB-2025-0308, EB-2026-0091 et EB-2026-0156, recherche `CaseNumber:<dossier>`), sans téléchargement du mainteneur. Chaque trimestre ajoute une dizaine de valeurs (frais mensuels, quatre tranches de livraison par mois, transport, approvisionnement, ajustement, avenants), et la consommation de gaz demande un pouvoir calorifique cité pour passer des GJ de RNCan aux m³ de la facture.
 
 ## 5. La consommation d'un logement loué
 
@@ -180,7 +180,7 @@ Hydro-Québec ne dit pas sur une page capturée que sa facture porte la TPS et l
 - des périodes qui ne suivent pas l'année civile (novembre à avril, avril à mars) s'écrivent déjà : `EffectivePeriods` ne demande que des mois qui se suivent ;
 - les tranches de livraison d'Enbridge, par mois, sont des tranches `{ upTo, price }` comme celles de l'impôt.
 
-Un prix courant porte `validUntil` (D3) : pour un tarif de 2026, le 31 décembre 2026, l'année qu'il sert, comme un loyer (3.2), même pour une période close (le prix de janvier à mars 2026 ne change pas, mais la comparaison de 2027 lira celui de 2027).
+Un tarif porte sa période d'effet et ne vieillit pas dans sa période : ses valeurs n'ont pas de `validUntil`, réservé à un prix affiché comme un loyer (3.2). La comparaison de 2027 lira les fichiers de 2027.
 
 ## 7. Les décisions attendues, et la recommandation
 
@@ -194,14 +194,14 @@ Un prix courant porte `validUntil` (D3) : pour un tarif de 2026, le 31 décembre
 
 **Ce qui refuse l'outil** : `oeb.ca` ne répond pas depuis le VPS (connexion qui n'aboutit pas, en HTTP comme dans Chromium), ni Revenu Québec (403). Aucun téléchargement n'est nécessaire avec les recommandations : les prix de la CEO se lisent sur sa fiche et sur la page d'Hydro Ottawa, les tarifs d'Enbridge dans `rds.oeb.ca`. Avec 3 (b), le mainteneur télécharge le rapport sur la GTR de la CEO d'octobre 2026 ; avec 4 (b), une page de Revenu Québec.
 
-## Pour la suite : les valeurs à écrire
+## Pour la suite : les valeurs écrites
 
-Avec les recommandations, la tâche écrit :
+La tâche 3.3 a écrit, avec les recommandations (noms exacts et valeurs dans son « Résultat ») :
 
-- `data/2026/ottawa/electricity.json` : `periods` (trois périodes : prix des paliers et leur seuil, remise de l'Ontario), `delivery` (frais mensuels et par kWh du barème de 2026, sans l'avenant du revenu perdu ni celui de l'ajustement global), `regulatory`, `totalLossFactor`, chaque valeur avec `validUntil` 2026-12-31 ;
-- `data/2026/gatineau/electricity.json` : `firstBlockDailyKWh` (40) et `periods` (deux périodes : frais d'accès au réseau par jour, prix de la première tranche et du reste), en dollars ;
-- `data/2026/ottawa/natural-gas.json` : `periods` (les quatre trimestres d'Enbridge), si le gaz est retenu ;
-- la consommation retenue, par côté et par utilisation finale, dans le fichier de chaque ville ;
+- `data/2026/ottawa/electricity.json` : `periods` (trois périodes : prix des paliers et leur seuil, remise de l'Ontario), `delivery` (frais mensuels et par kWh du barème de 2026, sans l'avenant du revenu perdu ni celui de l'ajustement global), `regulatory`, `totalLossFactor` ;
+- `data/2026/gatineau/electricity.json` : `firstBlockDailyKwh` (40) et `periods` (deux périodes : frais d'accès au réseau par jour, prix de la première tranche et du reste), en dollars ;
+- `data/2026/ottawa/natural-gas.json` : `periods` (les quatre trimestres d'Enbridge) et le pouvoir calorifique ;
+- `data/2026/ottawa/energy-use.json` et `data/2026/gatineau/energy-use.json` : la consommation d'un appartement de la province par utilisation finale ;
 - `data/2026/federal/sales-tax.json` (`gstRate`), `ontario/sales-tax.json` (`hstRate`), `quebec/sales-tax.json` (`qstRate`).
 
 Pour 3.4 : le calculateur de facture de la CEO (`oeb.ca`) ne répond pas à l'outil ; Hydro-Québec n'a pas de calculateur sans adresse. Les lignes de l'électricité se vérifieront par leur feuille et leurs citations, sauf un oracle trouvé alors.

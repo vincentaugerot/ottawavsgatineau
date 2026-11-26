@@ -1,0 +1,102 @@
+{
+  "year": 2026,
+  "jurisdiction": "gatineau",
+  "subject": "energy-use",
+  "apartmentAverage": {
+    "spaceHeating": {
+      "value": 36.65,
+      "citation": {
+        "source": "rncan-bdce-appartements-utilisation-quebec",
+        "quote": "Chauffage des locaux 54.8 64.0 66.6 61.9 61.1 66.5 61.4",
+        "location": "Tableau 39 « Utilisation d’énergie secondaire et émissions de GES des appartements par utilisation finale », Québec, ligne « Chauffage des locaux », colonne 2023, en PJ",
+        "capture": "2026-11-26-rncan-bdce-appartements-utilisation-quebec",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le chauffage des locaux en 2023, toutes sources, en GJ par an : 61,4 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "waterHeating": {
+      "value": 10.57,
+      "citation": {
+        "source": "rncan-bdce-appartements-utilisation-quebec",
+        "quote": "Chauffage de l'eau 20.2 16.2 16.3 17.2 17.2 17.4 17.7",
+        "location": "Tableau 39 « Utilisation d’énergie secondaire et émissions de GES des appartements par utilisation finale », Québec, ligne « Chauffage de l'eau », colonne 2023, en PJ",
+        "capture": "2026-11-26-rncan-bdce-appartements-utilisation-quebec",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le chauffage de l’eau en 2023, toutes sources, en GJ par an : 17,7 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "appliances": {
+      "value": 14.03,
+      "citation": {
+        "source": "rncan-bdce-appartements-utilisation-quebec",
+        "quote": "Appareils ménagers 18.7 20.2 20.5 21.9 22.2 22.7 23.5",
+        "location": "Tableau 39 « Utilisation d’énergie secondaire et émissions de GES des appartements par utilisation finale », Québec, ligne « Appareils ménagers », colonne 2023, en PJ",
+        "capture": "2026-11-26-rncan-bdce-appartements-utilisation-quebec",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le appareils ménagers en 2023, toutes sources, en GJ par an : 23,5 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "lighting": {
+      "value": 3.28,
+      "citation": {
+        "source": "rncan-bdce-appartements-utilisation-quebec",
+        "quote": "Éclairage 3.4 4.9 4.9 5.2 5.2 5.4 5.5",
+        "location": "Tableau 39 « Utilisation d’énergie secondaire et émissions de GES des appartements par utilisation finale », Québec, ligne « Éclairage », colonne 2023, en PJ",
+        "capture": "2026-11-26-rncan-bdce-appartements-utilisation-quebec",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le éclairage en 2023, toutes sources, en GJ par an : 5,5 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "spaceCooling": {
+      "value": 0.84,
+      "citation": {
+        "source": "rncan-bdce-appartements-utilisation-quebec",
+        "quote": "Climatisation 0.1 1.1 0.8 1.2 1.2 1.2 1.4",
+        "location": "Tableau 39 « Utilisation d’énergie secondaire et émissions de GES des appartements par utilisation finale », Québec, ligne « Climatisation », colonne 2023, en PJ",
+        "capture": "2026-11-26-rncan-bdce-appartements-utilisation-quebec",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le climatisation en 2023, toutes sources, en GJ par an : 1,4 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    }
+  }
+}

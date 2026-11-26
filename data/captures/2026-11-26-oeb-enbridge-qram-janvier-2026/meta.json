@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.rds.oeb.ca/CMWebDrawer/Record/926835/File/document",
+  "finalUrl": "https://www.rds.oeb.ca/CMWebDrawer/Record/926835/File/document",
+  "capturedAt": "2026-11-26T13:20:28.453Z",
+  "httpStatus": 200,
+  "title": "Decision and Interim Rate Order for Enbridge Gas QRAM for January 2026",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 143,
+  "fileSha256": "0265ff9185a47de230e0cbbdecd9f5449b6ab1c41a016eafc8e5469e0361fd33",
+  "textSha256": "e6f973840ef06b94b1470410f8873b98ec3e13b9b35a981895e0d9a6d8849921",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

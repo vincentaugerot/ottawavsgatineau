@@ -1061,6 +1061,33 @@
       "authority": "B",
       "authorityJustification": "Enquête de Ressources naturelles Canada et de Statistique Canada, organismes publics qui mesurent sans fixer : la superficie moyenne chauffée des logements de chaque RMR en 2019 par type de logement, dont Ottawa-Gatineau.",
       "language": "fr"
+    },
+    {
+      "id": "oeb-enbridge-qram-2026-01",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Decision and Interim Rate Order, EB-2025-0308, Enbridge Gas Inc., Application for quarterly rate adjustment mechanism commencing January 1, 2026",
+      "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/926835/File/document",
+      "authority": "A",
+      "authorityJustification": "Décision de la Commission de l’énergie de l’Ontario, qui fixe les tarifs d’Enbridge Gas : le barème du tarif 1 (zone EGD) et l’avenant d’ajustement du coût du gaz en vigueur le 1er janvier 2026.",
+      "language": "en"
+    },
+    {
+      "id": "oeb-enbridge-qram-2026-04",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Decision and Interim Rate Order, EB-2026-0091, Enbridge Gas Inc., Application for quarterly rate adjustment mechanism commencing April 1, 2026",
+      "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/936973/File/document",
+      "authority": "A",
+      "authorityJustification": "Décision de la Commission de l’énergie de l’Ontario, qui fixe les tarifs d’Enbridge Gas : le barème du tarif 1 (zone EGD) et l’avenant d’ajustement du coût du gaz en vigueur le 1er avril 2026.",
+      "language": "en"
+    },
+    {
+      "id": "oeb-enbridge-qram-2026-07",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Decision and Interim Rate Order, EB-2026-0156, Enbridge Gas Inc., Application for quarterly rate adjustment mechanism commencing July 1, 2026",
+      "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/946285/File/document",
+      "authority": "A",
+      "authorityJustification": "Décision de la Commission de l’énergie de l’Ontario, qui fixe les tarifs d’Enbridge Gas : le barème du tarif 1 (zone EGD) et l’avenant d’ajustement du coût du gaz en vigueur le 1er juillet 2026.",
+      "language": "en"
     }
   ]
 }

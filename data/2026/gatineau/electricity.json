@@ -1,0 +1,304 @@
+{
+  "year": 2026,
+  "jurisdiction": "gatineau",
+  "subject": "electricity",
+  "firstBlockDailyKwh": {
+    "value": 40,
+    "citation": {
+      "source": "hydro-quebec-tarifs-electricite-2026",
+      "quote": "40 kilowattheures par le nombre de jours de la période de consommation et",
+      "location": "Chapitre 2, article 2.5 « Structure du tarif D », page 10",
+      "capture": "2026-11-26-hydro-quebec-tarifs-electricite-2026",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 1,
+        "justification": "Énergie de la première tranche, en kWh par jour de la période de consommation, lue telle quelle dans la structure du tarif D."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-26"
+      }
+    }
+  },
+  "periods": [
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2025,
+          "citation": {
+            "source": "hydro-quebec-grille-tarifaire-2026",
+            "quote": "Prix au 1er avril 2025",
+            "location": "Grille des tarifs d’électricité, en-tête de la colonne des prix au 1er avril 2025",
+            "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les prix de cette colonne valent à compter du 1er avril 2025, lu tel quel dans son en-tête."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 4,
+          "citation": {
+            "source": "hydro-quebec-grille-tarifaire-2026",
+            "quote": "Prix au 1er avril 2025",
+            "location": "Grille des tarifs d’électricité, en-tête de la colonne des prix au 1er avril 2025",
+            "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les prix de cette colonne valent à compter du 1er avril 2025, lu tel quel dans son en-tête."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "hydro-quebec-grille-tarifaire-2026",
+            "quote": "Prix au 1er avril 2026",
+            "location": "Grille des tarifs d’électricité, en-tête de la colonne des prix au 1er avril 2026",
+            "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les prix du 1er avril 2025 valent jusqu’aux prix suivants, ceux du 1er avril 2026 : leur dernier mois est mars 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 3,
+          "citation": {
+            "source": "hydro-quebec-grille-tarifaire-2026",
+            "quote": "Prix au 1er avril 2026",
+            "location": "Grille des tarifs d’électricité, en-tête de la colonne des prix au 1er avril 2026",
+            "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les prix du 1er avril 2025 valent jusqu’aux prix suivants, ceux du 1er avril 2026 : leur dernier mois est mars 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "dailyAccessFee": {
+        "value": 0.46154,
+        "citation": {
+          "source": "hydro-quebec-grille-tarifaire-2026",
+          "quote": "2.5 2.5 Tarif D Frais d’accès au réseau, par jour 46,154 ¢ 46,154 ¢ 0,0 %",
+          "location": "Grille des tarifs d’électricité, article 2.5, tarif D, ligne « Frais d’accès au réseau, par jour », colonne « Prix au 1er avril 2025 »",
+          "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais d’accès au réseau par jour de la période de consommation au 1er avril 2025, lus tels quels (46,154 ¢), écrits en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "firstBlockPrice": {
+        "value": 0.06905,
+        "citation": {
+          "source": "hydro-quebec-grille-tarifaire-2026",
+          "quote": "Jusqu’à 40 kWh d’énergie par jour, par kWh 6,905 ¢ 7,065 ¢ 2,3 %",
+          "location": "Grille des tarifs d’électricité, article 2.5, tarif D, ligne « Jusqu’à 40 kWh d’énergie par jour, par kWh », colonne « Prix au 1er avril 2025 »",
+          "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix du kilowattheure des 40 premiers kWh par jour au 1er avril 2025, lu tel quel, écrit en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "remainingPrice": {
+        "value": 0.10652,
+        "citation": {
+          "source": "hydro-quebec-grille-tarifaire-2026",
+          "quote": "Reste de l’énergie, par kWh 10,652 ¢ 11,142 ¢ 4,6 %",
+          "location": "Grille des tarifs d’électricité, article 2.5, tarif D, ligne « Reste de l’énergie, par kWh », colonne « Prix au 1er avril 2025 »",
+          "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix du kilowattheure au-delà des 40 premiers kWh par jour au 1er avril 2025, lu tel quel, écrit en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      }
+    },
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "hydro-quebec-grille-tarifaire-2026",
+            "quote": "Prix au 1er avril 2026",
+            "location": "Grille des tarifs d’électricité, en-tête de la colonne des prix au 1er avril 2026",
+            "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les prix de cette colonne valent à compter du 1er avril 2026, lu tel quel dans son en-tête."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 4,
+          "citation": {
+            "source": "hydro-quebec-grille-tarifaire-2026",
+            "quote": "Prix au 1er avril 2026",
+            "location": "Grille des tarifs d’électricité, en-tête de la colonne des prix au 1er avril 2026",
+            "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les prix de cette colonne valent à compter du 1er avril 2026, lu tel quel dans son en-tête."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2027,
+          "citation": {
+            "source": "hydro-quebec-prix-electricite",
+            "quote": "1er avril : Les nouveaux tarifs entrent en vigueur.",
+            "location": "Section « Processus triennal auprès de la Régie de l’énergie », calendrier",
+            "capture": "2026-11-26-hydro-quebec-prix-electricite",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs changent le 1er avril de chaque année : les prix du 1er avril 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 3,
+          "citation": {
+            "source": "hydro-quebec-prix-electricite",
+            "quote": "1er avril : Les nouveaux tarifs entrent en vigueur.",
+            "location": "Section « Processus triennal auprès de la Régie de l’énergie », calendrier",
+            "capture": "2026-11-26-hydro-quebec-prix-electricite",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs changent le 1er avril de chaque année : les prix du 1er avril 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "dailyAccessFee": {
+        "value": 0.46154,
+        "citation": {
+          "source": "hydro-quebec-grille-tarifaire-2026",
+          "quote": "2.5 2.5 Tarif D Frais d’accès au réseau, par jour 46,154 ¢ 46,154 ¢ 0,0 %",
+          "location": "Grille des tarifs d’électricité, article 2.5, tarif D, ligne « Frais d’accès au réseau, par jour », colonne « Prix au 1er avril 2026 »",
+          "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais d’accès au réseau par jour de la période de consommation au 1er avril 2026, lus tels quels (46,154 ¢), écrits en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "firstBlockPrice": {
+        "value": 0.07065,
+        "citation": {
+          "source": "hydro-quebec-grille-tarifaire-2026",
+          "quote": "Jusqu’à 40 kWh d’énergie par jour, par kWh 6,905 ¢ 7,065 ¢ 2,3 %",
+          "location": "Grille des tarifs d’électricité, article 2.5, tarif D, ligne « Jusqu’à 40 kWh d’énergie par jour, par kWh », colonne « Prix au 1er avril 2026 »",
+          "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix du kilowattheure des 40 premiers kWh par jour au 1er avril 2026, lu tel quel, écrit en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "remainingPrice": {
+        "value": 0.11142,
+        "citation": {
+          "source": "hydro-quebec-grille-tarifaire-2026",
+          "quote": "Reste de l’énergie, par kWh 10,652 ¢ 11,142 ¢ 4,6 %",
+          "location": "Grille des tarifs d’électricité, article 2.5, tarif D, ligne « Reste de l’énergie, par kWh », colonne « Prix au 1er avril 2026 »",
+          "capture": "2026-11-26-hydro-quebec-grille-tarifaire-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix du kilowattheure au-delà des 40 premiers kWh par jour au 1er avril 2026, lu tel quel, écrit en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      }
+    }
+  ]
+}

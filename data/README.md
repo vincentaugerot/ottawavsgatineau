@@ -79,6 +79,16 @@ Une cellule supprimée par la SCHL (`**`, coefficient de variation au-delà de 1
 
 Un test (`ReferenceDataTests`, par `RentTables`) vérifie chaque fichier `rent` : la forme ci-dessus, `validUntil` sur chaque loyer, la citation qui s'arrête à la colonne du loyer et dont la dernière cellule est la valeur, les loyers d'une même ligne cités sur la même ligne, la même source et la même capture, la clé de chaque quartier dérivée du nom de sa ligne, et la moyenne de la ville présente. Si la SCHL renomme un quartier, la clé change avec lui : la tâche qui écrit l'année le dit, pour les URL du site.
 
+## Électricité, gaz naturel, consommation et taxes de vente
+
+Écrits par la tâche 3.3 de la feuille de route, selon la décision du mainteneur du 2026-11-26 ([`docs/research/electricite-chauffage.md`](../docs/research/electricite-chauffage.md)). Chaque prix par unité s'écrit en dollars par kWh ou par m³ (`0.07065` pour 7,065 ¢/kWh). Un tarif porte ses périodes d'effet (`periods`), qui peuvent déborder l'année du fichier (novembre à avril, avril à mars), et pas de `validUntil` : il ne vieillit pas dans sa période.
+
+- `ottawa/electricity` : `periods` (le seuil mensuel du palier 1 en kWh, `tierOneThreshold`, les prix `tierOnePrice` et `tierTwoPrice` de la grille tarifaire réglementée par palier, et `ontarioElectricityRebateRate`), `delivery` et `regulatory` (les frais du barème d'Hydro Ottawa, mensuels quand leur nom commence par `monthly`, par kWh sinon), `totalLossFactor` ;
+- `gatineau/electricity` : `firstBlockDailyKwh` (la tranche du tarif D, en kWh par jour) et `periods` (`dailyAccessFee` par jour, `firstBlockPrice`, `remainingPrice`) ;
+- `ottawa/natural-gas` : `periods` (`monthlyCustomerCharge`, `deliveryBlocks`, des tranches `{ "upTo": ..., "price": ... }` en m³ par mois dont la dernière n'a pas de `upTo`, `transportationCharge`, `commodityCharge`, `costAdjustment`) et `heatingValueMegajoulesPerCubicMetre` ;
+- `<ville>/energy-use` : `apartmentAverage`, la consommation d'un appartement de la province en GJ par an, par utilisation finale (`spaceHeating`, `waterHeating`, `appliances`, `lighting`, `spaceCooling`) ;
+- `federal/sales-tax` (`gstRate`), `ontario/sales-tax` (`hstRate`) et `quebec/sales-tax` (`qstRate`), que la tâche 3.7 complète de son panier.
+
 ## Citation
 
 Chaque valeur citée porte sa citation (D3), avec exactement ces champs :

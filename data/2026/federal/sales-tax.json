@@ -1,0 +1,24 @@
+{
+  "year": 2026,
+  "jurisdiction": "federal",
+  "subject": "sales-tax",
+  "gstRate": {
+    "value": 0.05,
+    "citation": {
+      "source": "arc-taux-tps-tvh",
+      "quote": "Québec 5 % 9,975 %",
+      "location": "Tableau « Taux de TPS/TVH et de TVP », ligne « Québec », colonne « TPS/TVH »",
+      "capture": "2026-11-26-arc-taux-tps-tvh",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 1,
+        "justification": "Taux de la TPS d’une province hors de la TVH, dont le Québec, lu tel quel, écrit en fraction."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-26"
+      }
+    }
+  }
+}

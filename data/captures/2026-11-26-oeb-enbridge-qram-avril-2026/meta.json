@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-oeb-enbridge-qram-avril-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.rds.oeb.ca/CMWebDrawer/Record/936973/File/document",
+  "finalUrl": "https://www.rds.oeb.ca/CMWebDrawer/Record/936973/File/document",
+  "capturedAt": "2026-11-26T13:20:38.625Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 139,
+  "fileSha256": "595df2cc7fd95d946cb12d6a3fb9be54a08d21c734a7a96074e346552f55ee6b",
+  "textSha256": "cd7d8676ec62051b3700151620e0b26c78e15f290b28198e4ac1833a90be9a58",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

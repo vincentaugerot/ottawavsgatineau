@@ -1,0 +1,732 @@
+{
+  "year": 2026,
+  "jurisdiction": "ottawa",
+  "subject": "electricity",
+  "periods": [
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2025,
+          "citation": {
+            "source": "oeb-prix-electricite-2025-11",
+            "quote": "En vigueur le 1er novembre 2025 au 30 avril 2026",
+            "location": "Fiche de la CEO, titre",
+            "capture": "2026-11-26-oeb-prix-electricite-2025-11",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Premier mois des prix de la fiche, lu tel quel : le 1er novembre 2025."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 11,
+          "citation": {
+            "source": "oeb-prix-electricite-2025-11",
+            "quote": "En vigueur le 1er novembre 2025 au 30 avril 2026",
+            "location": "Fiche de la CEO, titre",
+            "capture": "2026-11-26-oeb-prix-electricite-2025-11",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Premier mois des prix de la fiche, lu tel quel : le 1er novembre 2025."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "oeb-prix-electricite-2025-11",
+            "quote": "En vigueur le 1er novembre 2025 au 30 avril 2026",
+            "location": "Fiche de la CEO, titre",
+            "capture": "2026-11-26-oeb-prix-electricite-2025-11",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Dernier mois de la saison d’hiver de la fiche, lu tel quel : jusqu’au 30 avril 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 4,
+          "citation": {
+            "source": "oeb-prix-electricite-2025-11",
+            "quote": "En vigueur le 1er novembre 2025 au 30 avril 2026",
+            "location": "Fiche de la CEO, titre",
+            "capture": "2026-11-26-oeb-prix-electricite-2025-11",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Dernier mois de la saison d’hiver de la fiche, lu tel quel : jusqu’au 30 avril 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "tierOneThreshold": {
+        "value": 1000,
+        "citation": {
+          "source": "oeb-prix-electricite-2025-11",
+          "quote": "Résidentielle 0 1000 kWh 12,0 ¢/kWh",
+          "location": "Fiche de la CEO, « Tarification par palier (kilowattheures) », seuil résidentiel",
+          "capture": "2026-11-26-oeb-prix-electricite-2025-11",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil mensuel du palier 1 d’un client résidentiel pour la saison de la fiche, lu tel quel, en kWh par mois."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "tierOnePrice": {
+        "value": 0.12,
+        "citation": {
+          "source": "oeb-prix-electricite-2025-11",
+          "quote": "Résidentielle 0 1000 kWh 12,0 ¢/kWh",
+          "location": "Fiche de la CEO, « Tarification par palier (kilowattheures) », palier 1 résidentiel",
+          "capture": "2026-11-26-oeb-prix-electricite-2025-11",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix du kilowattheure du palier 1, de 0 à 1000 kWh par mois, lu tel quel, écrit en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "tierTwoPrice": {
+        "value": 0.142,
+        "citation": {
+          "source": "oeb-prix-electricite-2025-11",
+          "quote": "Palier 2 Palier 1 14,2 ¢/kWh",
+          "location": "Fiche de la CEO, « Tarification par palier (kilowattheures) », palier 2",
+          "capture": "2026-11-26-oeb-prix-electricite-2025-11",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix du kilowattheure du palier 2, au-delà du seuil : le texte de la fiche mêle ses étiquettes, 14,2 ¢/kWh est le second des deux prix de la grille par palier, le plus élevé, qu’elle place sur la barre du palier 2 ; écrit en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "ontarioElectricityRebateRate": {
+        "value": 0.235,
+        "citation": {
+          "source": "ontario-reglement-230-25",
+          "quote": "L’article 2 du Règlement de l’Ontario 363/16 est modifié par remplacement de «13,1 %» par «23,5 %».",
+          "location": "Article 1",
+          "capture": "2026-11-26-ontario-reglement-230-25",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux de la remise de l’Ontario pour l’électricité, 23,5 %, lu tel quel dans le règlement qui modifie l’article 2 du Règlement 363/16, en vigueur le 1er novembre 2025 ; écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      }
+    },
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "hydro-ottawa-facture-tarifs",
+            "quote": "Ses prix sont fixés par la Commission de l’énergie de l’Ontario (CEO) et mis à jour le 1er novembre de chaque année. Les heures de consommation et les seuils des tarifs par paliers changent selon la saison, le 1er mai et le 1er novembre.",
+            "location": "Section « Plans tarifaires »",
+            "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Le seuil des paliers change le 1er mai, lu tel quel : la saison d’été commence en mai."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 5,
+          "citation": {
+            "source": "hydro-ottawa-facture-tarifs",
+            "quote": "Ses prix sont fixés par la Commission de l’énergie de l’Ontario (CEO) et mis à jour le 1er novembre de chaque année. Les heures de consommation et les seuils des tarifs par paliers changent selon la saison, le 1er mai et le 1er novembre.",
+            "location": "Section « Plans tarifaires »",
+            "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Le seuil des paliers change le 1er mai, lu tel quel : la saison d’été commence en mai."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "hydro-ottawa-facture-tarifs",
+            "quote": "Ses prix sont fixés par la Commission de l’énergie de l’Ontario (CEO) et mis à jour le 1er novembre de chaque année. Les heures de consommation et les seuils des tarifs par paliers changent selon la saison, le 1er mai et le 1er novembre.",
+            "location": "Section « Plans tarifaires »",
+            "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les prix et le seuil changent le 1er novembre suivant : le dernier mois de la saison d’été de 2026 est octobre."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 10,
+          "citation": {
+            "source": "hydro-ottawa-facture-tarifs",
+            "quote": "Ses prix sont fixés par la Commission de l’énergie de l’Ontario (CEO) et mis à jour le 1er novembre de chaque année. Les heures de consommation et les seuils des tarifs par paliers changent selon la saison, le 1er mai et le 1er novembre.",
+            "location": "Section « Plans tarifaires »",
+            "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les prix et le seuil changent le 1er novembre suivant : le dernier mois de la saison d’été de 2026 est octobre."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "tierOneThreshold": {
+        "value": 600,
+        "citation": {
+          "source": "hydro-ottawa-facture-tarifs",
+          "quote": "Palier 1 Consommation allant jusqu’à 1000 kWh/mois Consommation allant jusqu’à 600 kWh/mois 11,2 ¢/kWh",
+          "location": "Section « Plans tarifaires », « Tarifs par palier », ligne « Palier 1 », colonne « Été (1er mai au 31 oct.) »",
+          "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 3,
+            "justification": "Seuil d’été du palier 1, 600 kWh par mois, lu dans la colonne d’été de la page ; la page donne le seuil de chaque saison sans année, et il vaut l’été 2026 comme l’été suivant (le seuil change selon la saison, pas chaque année)."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "tierOnePrice": {
+        "value": 0.12,
+        "citation": {
+          "source": "oeb-prix-electricite-2025-11",
+          "quote": "Résidentielle 0 1000 kWh 12,0 ¢/kWh",
+          "location": "Fiche de la CEO, « Tarification par palier (kilowattheures) », palier 1 résidentiel",
+          "capture": "2026-11-26-oeb-prix-electricite-2025-11",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 3,
+            "justification": "Prix de la fiche de la CEO en vigueur le 1er novembre 2025 ; la CEO met ses prix à jour le 1er novembre de chaque année (page d’Hydro Ottawa) : ils valent aussi de mai à octobre 2026, seul le seuil des paliers changeant le 1er mai."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "tierTwoPrice": {
+        "value": 0.142,
+        "citation": {
+          "source": "oeb-prix-electricite-2025-11",
+          "quote": "Palier 2 Palier 1 14,2 ¢/kWh",
+          "location": "Fiche de la CEO, « Tarification par palier (kilowattheures) », palier 2",
+          "capture": "2026-11-26-oeb-prix-electricite-2025-11",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 3,
+            "justification": "Prix de la fiche de la CEO en vigueur le 1er novembre 2025 ; la CEO met ses prix à jour le 1er novembre de chaque année (page d’Hydro Ottawa) : ils valent aussi de mai à octobre 2026, seul le seuil des paliers changeant le 1er mai."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "ontarioElectricityRebateRate": {
+        "value": 0.235,
+        "citation": {
+          "source": "ontario-reglement-230-25",
+          "quote": "L’article 2 du Règlement de l’Ontario 363/16 est modifié par remplacement de «13,1 %» par «23,5 %».",
+          "location": "Article 1",
+          "capture": "2026-11-26-ontario-reglement-230-25",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux de la remise de l’Ontario pour l’électricité, 23,5 %, lu tel quel dans le règlement qui modifie l’article 2 du Règlement 363/16, en vigueur le 1er novembre 2025, jusqu’au règlement 328/26 du 1er novembre 2026 ; écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      }
+    },
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "hydro-ottawa-facture-tarifs",
+            "quote": "Tarifs par palier En vigueur à compter du 1er novembre 2026",
+            "location": "Section « Plans tarifaires », « Tarifs par palier »",
+            "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les prix par palier de la page valent à compter du 1er novembre 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 11,
+          "citation": {
+            "source": "hydro-ottawa-facture-tarifs",
+            "quote": "Tarifs par palier En vigueur à compter du 1er novembre 2026",
+            "location": "Section « Plans tarifaires », « Tarifs par palier »",
+            "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les prix par palier de la page valent à compter du 1er novembre 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2027,
+          "citation": {
+            "source": "hydro-ottawa-facture-tarifs",
+            "quote": "Seuils de palier Hiver (1er nov.au 30 avril) Été (1er mai au 31 oct.)",
+            "location": "Section « Plans tarifaires », « Tarifs par palier », en-tête des seuils",
+            "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "La saison d’hiver va du 1er novembre au 30 avril, et le seuil change le 1er mai : la période finit en avril 2027."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 4,
+          "citation": {
+            "source": "hydro-ottawa-facture-tarifs",
+            "quote": "Seuils de palier Hiver (1er nov.au 30 avril) Été (1er mai au 31 oct.)",
+            "location": "Section « Plans tarifaires », « Tarifs par palier », en-tête des seuils",
+            "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "La saison d’hiver va du 1er novembre au 30 avril, et le seuil change le 1er mai : la période finit en avril 2027."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "tierOneThreshold": {
+        "value": 1000,
+        "citation": {
+          "source": "hydro-ottawa-facture-tarifs",
+          "quote": "Palier 1 Consommation allant jusqu’à 1000 kWh/mois Consommation allant jusqu’à 600 kWh/mois 11,2 ¢/kWh",
+          "location": "Section « Plans tarifaires », « Tarifs par palier », ligne « Palier 1 », colonne « Hiver (1er nov. au 30 avril) »",
+          "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Seuil d’hiver du palier 1, 1000 kWh par mois, lu tel quel dans la colonne d’hiver."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "tierOnePrice": {
+        "value": 0.112,
+        "citation": {
+          "source": "hydro-ottawa-facture-tarifs",
+          "quote": "Palier 1 Consommation allant jusqu’à 1000 kWh/mois Consommation allant jusqu’à 600 kWh/mois 11,2 ¢/kWh",
+          "location": "Section « Plans tarifaires », « Tarifs par palier », ligne « Palier 1 », colonne du prix",
+          "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix du kilowattheure du palier 1 à compter du 1er novembre 2026, lu tel quel, écrit en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "tierTwoPrice": {
+        "value": 0.132,
+        "citation": {
+          "source": "hydro-ottawa-facture-tarifs",
+          "quote": "Palier 2 Consommation supérieure à 1000 kWh/mois Consommation supérieure à 600 kWh/mois 13,2 ¢/kWh",
+          "location": "Section « Plans tarifaires », « Tarifs par palier », ligne « Palier 2 », colonne du prix",
+          "capture": "2026-11-26-hydro-ottawa-facture-tarifs",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix du kilowattheure du palier 2 à compter du 1er novembre 2026, lu tel quel, écrit en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "ontarioElectricityRebateRate": {
+        "value": 0.157,
+        "citation": {
+          "source": "ontario-reglement-328-26",
+          "quote": "L’article 2 du Règlement de l’Ontario 363/16 est modifié par remplacement de «23,5 %» par «15,7 %».",
+          "location": "Article 1",
+          "capture": "2026-11-26-ontario-reglement-328-26",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Taux de la remise de l’Ontario pour l’électricité, 15,7 %, lu tel quel dans le règlement qui modifie l’article 2 du Règlement 363/16, en vigueur le 1er novembre 2026 ; écrit en fraction."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      }
+    }
+  ],
+  "delivery": {
+    "monthlyServiceCharge": {
+      "value": 39.2,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Service Charge $ 39.20",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Delivery Component », ligne « Service Charge »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Frais de service mensuels d’un client résidentiel, lus tels quels. Le barème de 2026 s’applique à toute l’année (décision du mainteneur du 2026-11-26, docs/research/electricite-chauffage.md, section 7, question 6)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "monthlyGroupTwoDeferralRider": {
+      "value": -1.19,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Rate Rider for disposition of Group 2 Deferral/Variance Account Balances (2026) - effective until December 31, 2026 $ (1.19)",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Delivery Component », ligne « Rate Rider for disposition of Group 2 Deferral/Variance Account Balances (2026) »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Avenant mensuel en dollars, un crédit (montant entre parenthèses), en vigueur jusqu’au 31 décembre 2026, lu tel quel. Le barème de 2026 s’applique à toute l’année (décision du mainteneur du 2026-11-26, docs/research/electricite-chauffage.md, section 7, question 6)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "monthlySmartMeteringEntityCharge": {
+      "value": 0.42,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Smart Metering Entity Charge - effective until December 31, 2026 $ 0.42",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Delivery Component », ligne « Smart Metering Entity Charge »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Frais mensuels de l’entité de compteurs intelligents, en vigueur jusqu’au 31 décembre 2026, lus tels quels."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "lowVoltageRate": {
+      "value": 7e-05,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Low Voltage Service Rate $/kWh 0.00007",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Delivery Component », ligne « Low Voltage Service Rate »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Frais de basse tension par kWh, lus tels quels."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "groupOneDeferralRider": {
+      "value": -0.001,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "effective until December 31, 2026 $/kWh (0.0010)",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Delivery Component », ligne « Rate Rider for disposition of Group 1 Deferral/Variance Account Balances (excluding Global Adj.) (2026) »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Avenant par kWh, un crédit (montant entre parenthèses), en vigueur jusqu’au 31 décembre 2026 ; la citation est la fin de la ligne, qui commence à la ligne précédente du barème."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "capacityBasedRecoveryRider": {
+      "value": 0.0007,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "(2026) - effective until December 31, 2026 $/kWh 0.0007",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Delivery Component », ligne « Rate Rider for disposition of Capacity Based Recovery (CBR) Account Applicable only for Class B Customers (2026) »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Avenant par kWh des clients de catégorie B, dont les clients résidentiels, en vigueur jusqu’au 31 décembre 2026 ; la citation est la fin de la ligne, qui commence à la ligne précédente du barème."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "networkServiceRate": {
+      "value": 0.0138,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Retail Transmission Rate - Network Service Rate $/kWh 0.0138",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Delivery Component », ligne « Retail Transmission Rate - Network Service Rate »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Frais de transport (réseau) par kWh, lus tels quels."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "connectionServiceRate": {
+      "value": 0.0078,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Retail Transmission Rate - Line and Transformation Connection Service Rate $/kWh 0.0078",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Delivery Component », ligne « Retail Transmission Rate - Line and Transformation Connection Service Rate »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Frais de transport (raccordement) par kWh, lus tels quels."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    }
+  },
+  "regulatory": {
+    "wholesaleMarketServiceRate": {
+      "value": 0.0041,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Wholesale Market Service Rate (WMS) - not including CBR $/kWh 0.0041",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Regulatory Component », ligne « Wholesale Market Service Rate (WMS) - not including CBR »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Frais du marché de gros par kWh, lus tels quels."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "capacityBasedRecoveryRate": {
+      "value": 0.0006,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Capacity Based Recovery (CBR) - Applicable for Class B Customers $/kWh 0.0006",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Regulatory Component », ligne « Capacity Based Recovery (CBR) - Applicable for Class B Customers »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Frais de recouvrement de capacité par kWh des clients de catégorie B, lus tels quels."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "ruralRemoteRateProtectionRate": {
+      "value": 0.0006,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Rural or Remote Electricity Rate Protection Charge (RRRP) $/kWh 0.0006",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Regulatory Component », ligne « Rural or Remote Electricity Rate Protection Charge (RRRP) »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Frais de protection des tarifs ruraux ou éloignés par kWh, lus tels quels."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "monthlyStandardSupplyServiceCharge": {
+      "value": 0.25,
+      "citation": {
+        "source": "oeb-hydro-ottawa-tarifs-2026",
+        "quote": "Standard Supply Service - Administrative Charge (if applicable) $ 0.25",
+        "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, catégorie « RESIDENTIAL SERVICE CLASSIFICATION », « MONTHLY RATES AND CHARGES - Regulatory Component », ligne « Standard Supply Service - Administrative Charge (if applicable) »",
+        "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 3,
+          "justification": "Frais administratifs mensuels du service d’approvisionnement standard, lus tels quels ; ils s’appliquent à un client de la grille tarifaire réglementée, qui achète son électricité au distributeur."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    }
+  },
+  "totalLossFactor": {
+    "value": 1.0332,
+    "citation": {
+      "source": "oeb-hydro-ottawa-tarifs-2026",
+      "quote": "Total Loss Factor - Secondary Metered Customer < 5,000 kW 1.0332",
+      "location": "Barème d’Hydro Ottawa en vigueur le 1er janvier 2026, « LOSS FACTORS »",
+      "capture": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 1,
+        "justification": "Facteur de perte total d’un client mesuré au secondaire de moins de 5 000 kW, dont un logement, lu tel quel."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-26"
+      }
+    }
+  }
+}
