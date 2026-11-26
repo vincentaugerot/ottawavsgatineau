@@ -87,7 +87,7 @@
       "title": "Bulletin d’information 2026-4, Introduction de mesures fiscales pour soutenir les Québécois face à la hausse du coût de la vie et harmonisation avec certaines mesures fiscales fédérales annoncées dans la Mise à jour économique du printemps de 2026",
       "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4.pdf",
       "authority": "A",
-      "authorityJustification": "Bulletin d’information du 25 mai 2026 du ministère des Finances du Québec, qui conçoit la politique fiscale du Québec et y annonce les mesures fiscales que la législation reprendra : il instaure le versement spécial pour l’épicerie et l’énergie et en fixe le montant, les conditions d’admissibilité et la date de versement ; aucune valeur n’en est citée, il justifie d’écarter ce versement des cas (travail E de la phase 3).",
+      "authorityJustification": "Bulletin d’information du 25 mai 2026 du ministère des Finances du Québec, qui conçoit la politique fiscale du Québec et y annonce les mesures fiscales que la législation reprendra : il instaure le versement spécial pour l’épicerie et l’énergie et en fixe le montant, les conditions d’admissibilité et la date de versement ; il justifie d’écarter ce versement des cas (travail E de la phase 3), et il annonce la détaxation dans le régime de la TVQ, au 15 juillet 2026, de certains aliments et du papier hygiénique et des mouchoirs en papier (tâche 3.7).",
       "language": "fr"
     },
     {
@@ -1088,6 +1088,69 @@
       "authority": "A",
       "authorityJustification": "Décision de la Commission de l’énergie de l’Ontario, qui fixe les tarifs d’Enbridge Gas : le barème du tarif 1 (zone EGD) et l’avenant d’ajustement du coût du gaz en vigueur le 1er juillet 2026.",
       "language": "en"
+    },
+    {
+      "id": "cra-rc4022",
+      "publisher": "Agence du revenu du Canada",
+      "title": "RC4022, Renseignements généraux sur la TPS/TVH pour les inscrits",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4022/renseignements-generaux-tps-tvh-inscrits.html",
+      "authority": "A",
+      "authorityJustification": "Guide de l’Agence du revenu du Canada, qui administre la TPS et la TVH : il donne des exemples de fournitures taxables, détaxées et exonérées, que la TVH de l’Ontario suit.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-remises-point-de-vente",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "TVH : Remises au point de vente de l’Ontario",
+      "url": "https://www.ontario.ca/fr/document/taxe-de-vente-harmonisee-tvh/tvh-remises-au-point-de-vente-de-lontario",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe la partie provinciale de la TVH et ses remises au point de vente : le taux remis et les articles qui y donnent droit.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-edm-quintiles-2023",
+      "publisher": "Statistique Canada",
+      "title": "Dépenses des ménages selon le quintile de revenu du ménage, Canada, régions et provinces (tableau 11-10-0223-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100223-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie de l’Enquête sur les dépenses des ménages de 2023, par quintile de revenu avant impôt ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-edm-types-menage-2023",
+      "publisher": "Statistique Canada",
+      "title": "Dépenses des ménages selon le type de ménage (tableau 11-10-0224-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100224-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie de l’Enquête sur les dépenses des ménages de 2023, par type de ménage ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-edm-aliments-2023",
+      "publisher": "Statistique Canada",
+      "title": "Dépenses alimentaires détaillées, Canada, régions et provinces (tableau 11-10-0125-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100125-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie d’aliments de l’Enquête sur les dépenses des ménages de 2023 ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-ecr-deciles-2023",
+      "publisher": "Statistique Canada",
+      "title": "Limite supérieure du revenu, part du revenu et revenu moyen selon le type de famille économique et le décile de revenu (tableau 11-10-0192-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100192-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : le revenu moyen de chaque décile de l’Enquête canadienne sur le revenu ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-ipc-annuel",
+      "publisher": "Statistique Canada",
+      "title": "Indice des prix à la consommation, moyenne annuelle, non désaisonnalisé (tableau 18-10-0005-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100005-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : l’indice des prix à la consommation, moyenne de chaque année ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
     }
   ]
 }

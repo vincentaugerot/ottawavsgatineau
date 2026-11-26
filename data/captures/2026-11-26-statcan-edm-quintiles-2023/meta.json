@@ -1,0 +1,47 @@
+{
+  "id": "2026-11-26-statcan-edm-quintiles-2023",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100223-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100223-fra.zip",
+  "capturedAt": "2026-11-26T16:47:14.892Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "3cc1e9dff645ef313b1090df8cb04c9345750478e6c969ca721fb5331925a71f",
+  "textSha256": "211ca024766c6c4a35fb47040ddc62f5fee255f5a57ec56255c8d70868744a2d",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.9.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "11100223.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2023"
+        ]
+      },
+      {
+        "column": "GÉO",
+        "values": [
+          "Canada"
+        ]
+      }
+    ],
+    "csvRows": 1794
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": null
+  }
+}

@@ -87,7 +87,18 @@ Un test (`ReferenceDataTests`, par `RentTables`) vérifie chaque fichier `rent` 
 - `gatineau/electricity` : `firstBlockDailyKwh` (la tranche du tarif D, en kWh par jour) et `periods` (`dailyAccessFee` par jour, `firstBlockPrice`, `remainingPrice`) ;
 - `ottawa/natural-gas` : `periods` (`monthlyCustomerCharge`, `deliveryBlocks`, des tranches `{ "upTo": ..., "price": ... }` en m³ par mois dont la dernière n'a pas de `upTo`, `transportationCharge`, `commodityCharge`, `costAdjustment`) et `heatingValueMegajoulesPerCubicMetre` ;
 - `<ville>/energy-use` : `apartmentAverage`, la consommation d'un appartement de la province en GJ par an, par utilisation finale (`spaceHeating`, `waterHeating`, `appliances`, `lighting`, `spaceCooling`) ;
-- `federal/sales-tax` (`gstRate`), `ontario/sales-tax` (`hstRate`) et `quebec/sales-tax` (`qstRate`), que la tâche 3.7 complète de son panier.
+- `federal/sales-tax` (`gstRate`), `ontario/sales-tax` (`hstRate`) et `quebec/sales-tax` (`qstRate`), que la tâche 3.7 complète des règles de son panier (ci-dessous).
+
+## Le panier et ses taxes de vente
+
+Écrits par la tâche 3.7, selon la méthode de [`docs/methods/panier.md`](../docs/methods/panier.md) (décision du mainteneur du 2026-11-26), qui dit comment le calcul les lit.
+
+- `federal/household-spending`, le panier de l'Enquête sur les dépenses des ménages de 2023 au Canada (Statistique Canada, autorité B), en dollars par an : `consumerPriceIndex`, une liste de groupes `{ "year": ..., "index": ... }` (l'IPC d'ensemble, moyenne annuelle) ; `incomeDeciles`, dix groupes `{ "meanIncome": ... }` du premier au dixième décile (le revenu total moyen de l'Enquête canadienne sur le revenu, en dollars constants de 2024) ; `quintiles`, cinq groupes du premier au cinquième quintile, chacun avec la dépense moyenne par ménage de chaque catégorie du panier (une cellule supprimée par Statistique Canada, `F`, s'omet, jamais estimée) ; `householdTypes` (`coupleWithChildren`, `loneParent`) avec les catégories des enfants (`childrensClothing`, `toys`) ; `storeFood`, le `total` des aliments achetés au magasin et chaque catégorie d'aliments taxable. La citation d'une valeur copie sa ligne entière du CSV de Statistique Canada, telle que la capture la garde (`tools/capture --http --csv-where`).
+- `federal/sales-tax` `$.taxableStoreFood` : la part taxable (1, toute la catégorie) de chaque catégorie d'aliments de `storeFood` qui est taxable ; les autres aliments sont détaxés des deux côtés.
+- `ontario/sales-tax` `$.pointOfSaleRebates` : le taux remis au point de vente sur une catégorie du panier, la partie provinciale de la TVH (`books`, `childrensClothing`).
+- `quebec/sales-tax` `$.basketRates` : le taux de la TVQ d'une catégorie du panier qui s'écarte de `qstRate`, une valeur citée (`books`) ou des périodes d'effet bornées au jour (`otherPaperArticles`, détaxé le 15 juillet 2026).
+
+Une catégorie du panier sans règle propre a le taux général de son côté.
 
 ## Citation
 

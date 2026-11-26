@@ -1,0 +1,55 @@
+{
+  "id": "2026-11-26-statcan-edm-types-menage-2023",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100224-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100224-fra.zip",
+  "capturedAt": "2026-11-26T16:47:20.922Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "d3cb472f622067ec396483d1c1200824b5d0fa4a547538a30332b10aac85450a",
+  "textSha256": "d75bbadd22a5fd4a74962f83d409e68f5628eddbbec09941291c030cbe3d6c0a",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.9.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "11100224.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2023"
+        ]
+      },
+      {
+        "column": "GÉO",
+        "values": [
+          "Canada"
+        ]
+      },
+      {
+        "column": "Type de ménage",
+        "values": [
+          "Toutes les classes",
+          "Couples avec enfants",
+          "Ménages monoparentaux sans personne additionnelle"
+        ]
+      }
+    ],
+    "csvRows": 897
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": null
+  }
+}

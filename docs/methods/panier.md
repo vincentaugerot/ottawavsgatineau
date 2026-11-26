@@ -4,14 +4,13 @@
 
 **Décision du mainteneur du 2026-11-26** : les huit recommandations de la section 9, retenues telles quelles.
 
-**Statut : en attente des téléchargements de la section 10.** Statistique Canada refuse l'outil de capture (section 1) : aucune valeur du panier n'est encore citée. Le format de `data/` a déjà son jour facultatif (décision 8), et les trois sources que l'outil accepte sont capturées. Les montants de ce document qui viennent de Statistique Canada ont été lus, pour la recherche seulement, dans les fichiers CSV que Statistique Canada publie ; ils seront relus dans les captures du mainteneur, et ce sont ces captures que les fichiers de données citeront.
+**Statut : valeurs relevées le 2026-11-26** (section 11), chacune citée et capturée par l'outil, sans téléchargement du mainteneur : Statistique Canada par le client HTTP honnête de l'outil (`--http`, complément de D4 du 2026-11-26, section 1), les règles de la TVQ par le ministère des Finances du Québec à la place de Revenu Québec.
 
-## 1. Ce qui refuse l'outil
+## 1. Ce qui refuse l'outil, et comment chaque source est capturée
 
-- **Statistique Canada** (`www150.statcan.gc.ca`) répond HTTP 403 à l'outil de capture, pour ses tableaux, ses publications en PDF et son interface de données (une page « Vérification de sécurité »). L'outil ne contourne pas un blocage (D4) : chaque tableau passe par le mainteneur.
-- Le visualiseur de tableaux de Statistique Canada ne propose aucun PDF, seulement des CSV (« Télécharger les données telles qu'affichées », « Télécharger le tableau au complet »). Or `--file` n'accepte qu'un PDF. Deux voies (décision 9.1) : le mainteneur imprime la vue du tableau en PDF depuis son navigateur, comme 3.3 l'envisageait pour une page de Revenu Québec ; ou l'outil apprend à enregistrer un CSV téléchargé à la main.
-- **Revenu Québec** refuse l'outil (complément de D4) : ses pages sur la TVQ passent aussi par le mainteneur, imprimées en PDF.
-- Répondent à l'outil : l'ARC (`canada.ca`), le gouvernement de l'Ontario (`ontario.ca`) et le ministère des Finances du Québec (`cdn-contenu.quebec.ca`, bulletin d'information 2026-4).
+- **Statistique Canada** (`www150.statcan.gc.ca`) arrête Chromium sans interface par une « Vérification de sécurité » qui doit s'exécuter dans un navigateur, et son visualiseur de tableaux ne s'affichait pas non plus dans le navigateur du mainteneur le 2026-11-26. Il sert pourtant ses pages et l'archive CSV officielle de chaque tableau (`https://www150.statcan.gc.ca/n1/tbl/csv/<tableau>-fra.zip`) à un client HTTP ordinaire. Décision du mainteneur du 2026-11-26, qui remplace la décision 9.1 : l'outil apprend ce client (`--http`, sous un User-Agent qui le nomme, jamais celui d'un navigateur ; complément de D4 du 2026-11-26) et ne garde dans `text.txt` que l'en-tête et les lignes citées de chaque tableau (`--csv-where`), l'empreinte de l'archive entière dans `meta.json`. Rien n'est contourné : le serveur sert ce client.
+- **Revenu Québec** refuse l'outil, `--http` compris (403). Ses pages ne sont plus nécessaires : le rapport « Dépenses fiscales, édition 2025 » du ministère des Finances du Québec, que l'outil capture, décrit chaque mesure de la TVQ (la détaxation des livres, des couches, des produits alimentaires de base), avec son harmonisation ou non avec le fédéral ; le bulletin d'information 2026-4 décrit la détaxation du 15 juillet 2026.
+- Répondent à l'outil : l'ARC (`canada.ca`), le gouvernement de l'Ontario (`ontario.ca`) et le ministère des Finances du Québec (`budget.finances.gouv.qc.ca`, `cdn-contenu.quebec.ca`).
 
 ## 2. La source du panier : l'Enquête sur les dépenses des ménages de 2023
 
@@ -74,12 +73,12 @@ Chaque catégorie retenue a, de chaque côté, le taux qui s'applique à elle. L
 
 Les règles, chacune à citer (section 10) :
 
-- **TPS/TVH** (ARC, guide RC4022, « Fournitures détaxées » et « Fournitures exonérées », capturable) : sont détaxés « les produits alimentaires de base comme le lait, le pain et les légumes », « les médicaments sur ordonnance et les frais de préparation d'ordonnances », « les appareils médicaux comme les appareils auditifs et les dents artificielles », « les produits d'hygiène féminine » ; sont exonérés « la plupart des services de santé et des services médicaux et dentaires », « les services de garde d'enfants », « la plupart des services d'enseignement », « les leçons de musique », « la plupart des services fournis par une institution financière », « l'émission de polices d'assurance ».
-- **Remises de l'Ontario** (ministère des Finances de l'Ontario, « TVH : Remises au point de vente de l'Ontario », capturable) : « une remise au point de vente de la partie provinciale de 8 % de la TVH » sur « les livres », « les vêtements et chaussures pour enfants », « les sièges d'auto pour enfants et les sièges d'appoint », « les couches », « certains aliments et boissons » (les repas et boissons de moins de 4 $) et « les journaux ».
-- **TVQ** (Revenu Québec, à télécharger) : le régime suit celui de la TPS pour les fournitures détaxées et exonérées, avec ses différences propres : le livre imprimé et les couches détaxés pour la TVQ seulement, et, depuis le 15 juillet 2026, certains aliments et produits d'hygiène (ci-dessous).
-- **La détaxation du 15 juillet 2026** (ministère des Finances du Québec, bulletin d'information 2026-4 du 25 mai 2026, capturable ; précisions de Revenu Québec du 7 août 2026, à télécharger) : la TVQ ne s'applique plus, pour les fournitures « effectuées après le 14 juillet 2026 », à des aliments jusque-là taxables (la crème glacée, les produits de boulangerie sucrés et les poudings vendus en portion individuelle ou en quantité de moins de six unités, les salades et plateaux de fruits ou de légumes coupés, les noix et graines salées ou assaisonnées, les barres et mélanges à base de céréales, de noix ou de fruits séchés), sauf dans un établissement dont presque toutes les ventes d'aliments sont taxables, comme la plupart des restaurants, ni « au moyen d'un distributeur automatique » ; et au « papier hygiénique » et aux « mouchoirs en papier ». La TPS ne change pas. Pour 2026, la TVQ de ces catégories s'applique du 1er janvier au 14 juillet, 195 jours sur 365 (interprétation 2 ; décision 9.8 pour le format).
+- **TPS/TVH** (ARC, guide RC4022, « Fournitures taxables (autres que détaxées) », « Fournitures détaxées » et « Fournitures exonérées ») : sont taxables, par exemple, « les boissons gazeuses, les confiseries et les croustilles » ; sont détaxés « les produits alimentaires de base comme le lait, le pain et les légumes », « les médicaments sur ordonnance et les frais de préparation d'ordonnances », « les appareils médicaux comme les appareils auditifs et les dents artificielles », « les produits d'hygiène féminine » ; sont exonérés « la plupart des services de santé et des services médicaux et dentaires », « les services de garde d'enfants », « la plupart des services d'enseignement », « les leçons de musique », « la plupart des services fournis par une institution financière », « l'émission de polices d'assurance ».
+- **Remises de l'Ontario** (gouvernement de l'Ontario, « TVH : Remises au point de vente de l'Ontario ») : « une remise au point de vente de la partie provinciale de 8 % de la TVH » sur « les livres », « les vêtements et chaussures pour enfants », « les sièges d'auto pour enfants et les sièges d'appoint », « les couches », « certains aliments et boissons » (les repas et boissons de moins de 4 $) et « les journaux ».
+- **TVQ** (ministère des Finances du Québec, « Dépenses fiscales, édition 2025 ») : « Certains biens et services sont détaxés, comme les produits alimentaires de base et les médicaments sur ordonnance. D'autres biens et services sont exonérés. » Chaque mesure dit si elle est harmonisée avec le fédéral : « De façon générale, les livres ne sont pas assujettis à la TVQ » et « la TVQ ne s'applique plus aux couches », toutes deux « Harmonisation avec le fédéral : Non », donc détaxés pour la TVQ seulement ; depuis le 15 juillet 2026, certains aliments et produits d'hygiène (ci-dessous).
+- **La détaxation du 15 juillet 2026** (ministère des Finances du Québec, bulletin d'information 2026-4 du 25 mai 2026) : la TVQ ne s'applique plus, pour les fournitures « effectuées après le 14 juillet 2026 », à des aliments jusque-là taxables (la crème glacée, les produits de boulangerie sucrés et les poudings vendus en portion individuelle ou en quantité de moins de six unités, les salades et plateaux de fruits ou de légumes coupés, les noix et graines salées ou assaisonnées, les barres et mélanges à base de céréales, de noix ou de fruits séchés), sauf dans un établissement dont presque toutes les ventes d'aliments sont taxables, comme la plupart des restaurants, ni « au moyen d'un distributeur automatique » ; et au « papier hygiénique » et aux « mouchoirs en papier ». La TPS ne change pas. Pour 2026, la TVQ de ces catégories s'applique du 1er janvier au 14 juillet, 195 jours sur 365 (interprétation 2 ; décision 9.8 pour le format).
 
-La correspondance des catégories de l'EDM, à confirmer par la décision 9.2 (les numéros sont ceux des catégories du tableau 11-10-0223-01) :
+La correspondance des catégories de l'EDM (les clés sont celles de `data/2026/federal/household-spending.json`, section 11) :
 
 | Catégorie de l'EDM | Traitement | Interprétation |
 |---|---|---|
@@ -106,19 +105,20 @@ La correspondance des catégories de l'EDM, à confirmer par la décision 9.2 (l
 | Services financiers ; cotisations syndicales et professionnelles ; services gouvernementaux ; contraventions ; frais de recyclage | Exonéré ou hors taxe | 3 |
 | Honoraires d'avocat et de notaire, clubs sociaux, services funéraires, adhésion aux magasins de gros | Taxable | 1 |
 
-**La part taxable des aliments achetés au magasin** (recommandation 9.4 (b)) : le tableau 11-10-0125-01 détaille les aliments, sans quintile. La part taxable est la somme des catégories taxables (boissons gazeuses sucrées, eau gazéifiée et aromatisée, boissons énergisantes et sportives, bonbons et chocolats, collations à base de pommes de terre et autres collations, collations à base de céréales, barres de céréales) divisée par les aliments achetés au magasin, pour toute la région (interprétation 2 pour le calcul, 3 pour le choix des catégories), appliquée à la dépense de chaque quintile. Celles que la TVQ détaxe le 15 juillet 2026 (les barres de céréales) gardent la TPS toute l'année et la TVQ jusqu'au 14 juillet. La crème glacée, les pâtisseries et les noix ne se vendent pas toutes en portion individuelle : l'EDM ne le dit pas, elles restent détaxées (hypothèse affichée).
+**La part taxable des aliments achetés au magasin** (recommandation 9.4 (b)) : le tableau 11-10-0125-01 détaille les aliments, sans quintile. Les catégories taxables sont celles que nomme l'exemple du guide RC4022, « les boissons gazeuses, les confiseries et les croustilles » : les boissons gazeuses sucrées, les tablettes de chocolat, les autres produits chocolatés, les sucreries, la gomme à mâcher et les collations à base de pommes de terre (interprétation 3, chacune dans `federal/sales-tax` `$.taxableStoreFood`). La part taxable est leur somme divisée par les aliments achetés au magasin, tous ménages du Canada (531 $ sur 8 579 $ en 2023, 6,19 % ; interprétation 2), appliquée à la dépense de chaque quintile. L'eau gazéifiée et aromatisée mêle de l'eau gazéifiée, taxable, et de l'eau aromatisée, détaxée : elle reste détaxée. Les aliments que la TVQ détaxe le 15 juillet 2026 (la crème glacée, les pâtisseries et les poudings en portion individuelle, les noix salées, les barres de céréales) sont, pour la TPS, taxables en portion individuelle seulement, ce que l'EDM ne dit pas : ils restent détaxés des deux côtés (hypothèse affichée), et la TVQ de la part taxable des aliments ne change pas en cours d'année.
 
 Une catégorie détaxée ou exonérée des deux côtés ne change aucune taxe : elle n'entre pas dans le calcul, et son montant n'est pas cité.
 
 ## 7. Les règles du calcul
 
 1. Le revenu d'emploi brut du foyer, ramené en dollars de 2023 par l'IPC.
-2. Pour chaque catégorie retenue (taxable d'au moins un côté) : sa dépense interpolée entre les quintiles, ou celle du type de ménage pour une catégorie des enfants, ramenée en dollars de l'année par l'IPC.
-3. Une cellule supprimée (`F`) ne s'estime jamais : sa dépense reste dans la catégorie mère publiée, au traitement de la catégorie mère (les couches dans les produits de soins personnels, taxables des deux côtés). Une catégorie mère dont aucune valeur n'est publiée dans un quintile n'entre pas dans le panier de ce quintile, et l'hypothèse le dit.
-4. Chaque taxe sur la somme des catégories de son traitement, arrondie une fois au cent sur l'année : la TVH (13 % et 5 %) à Ottawa ; la TPS et la TVQ à Gatineau, la TVQ des catégories détaxées le 15 juillet au prorata des jours.
-5. Le poste « Taxes de vente », payé : la TVH à Ottawa, la TPS plus la TVQ à Gatineau, avec sa trace (le panier, chaque traitement, chaque taxe), sous des identifiants que la tâche 3.8 écrit (par exemple `sales-tax.*`).
+2. Pour chaque quintile, la dépense de chaque catégorie retenue (taxable d'au moins un côté). Une catégorie mère qui a des filles à un autre traitement (les vêtements et accessoires, le matériel de loisirs, les véhicules récréatifs, le matériel de lecture) compte sa dépense moins celle de ses filles publiées dans ce quintile (`childrensClothing`, `toys`, `recreationalVehicleInsurance` et `recreationalVehicleRegistration`, `books`). Pour un foyer avec enfants, la dépense de son type de ménage remplace celle d'une catégorie des enfants (`childrensClothing`, `toys`) dans un quintile où les deux sont publiées ; pour un foyer sans enfant, une catégorie des enfants vaut 0.
+3. Une cellule supprimée (`F`) ne s'estime jamais : sa dépense reste dans la catégorie mère publiée, au traitement de la catégorie mère, et ne se remplace pas (les couches dans les produits de soins personnels ; les jouets du deuxième et du quatrième quintiles, et ceux des ménages monoparentaux, dans le matériel de loisirs ; l'immatriculation des véhicules récréatifs du premier quintile). Une catégorie sans valeur publiée dans un quintile, et sans catégorie mère, n'entre pas dans le panier de ce quintile : aucune ne l'est en 2023.
+4. La dépense du foyer pour chaque catégorie, interpolée entre les quintiles qui encadrent son revenu (section 4), puis ramenée en dollars de l'année par l'IPC.
+5. Chaque taxe sur la somme des catégories de son traitement, arrondie une fois au cent sur l'année : la TVH (13 % et 5 %) à Ottawa ; la TPS et la TVQ à Gatineau, la TVQ des catégories détaxées le 15 juillet au prorata des jours.
+6. Le poste « Taxes de vente », payé : la TVH à Ottawa, la TPS plus la TVQ à Gatineau, avec sa trace (le panier, chaque traitement, chaque taxe), sous des identifiants que la tâche 3.8 écrit (par exemple `sales-tax.*`).
 
-Ordre de grandeur, lu pour la recherche (Canada, 2023, sans indexation ni composition, avec la part taxable des aliments approchée à 8 %) : le panier retenu va de 20 600 $ (premier quintile) à 61 300 $ (cinquième), et la taxe de Gatineau dépasse celle d'Ottawa d'environ 270 $ à 850 $ par an.
+Ordre de grandeur sur les valeurs relevées (Canada, 2023, par quintile, sans indexation ni composition) : la dépense taxable d'au moins un côté va de 13 041 $ (premier quintile) à 40 600 $ (cinquième) ; la TVH d'Ottawa de 1 684 $ à 5 229 $, la TPS et la TVQ de Gatineau de 1 939 $ à 6 047 $, soit 255 $ à 818 $ de plus par an à Gatineau.
 
 ## 8. Ce que la méthode suppose
 
@@ -132,7 +132,9 @@ Chacune deviendra une hypothèse du poste (`Assumption`, tâche 3.9) :
 - les voyages, l'auto et ce que comptent les autres postes sont hors du panier (section 3) ;
 - la taxe sur les primes d'assurance du Québec et la taxe de vente au détail de l'Ontario sur certaines primes ne sont pas des taxes de vente de ce poste ; l'assurance auto (3.10) dira si elle les compte.
 
-## 9. Les décisions attendues, et la recommandation
+## 9. Les décisions, et la recommandation retenue
+
+Le mainteneur a retenu les huit recommandations le 2026-11-26 ; la décision 1 a été remplacée le même jour par le client HTTP de l'outil (section 1).
 
 1. **La capture des tableaux de Statistique Canada.** (a) Recommandée : le mainteneur imprime en PDF la vue de chaque tableau (section 10) et l'enregistre avec `--file`, comme une page de Revenu Québec ; aucun changement de l'outil. (b) L'outil apprend à enregistrer un CSV téléchargé à la main (`--file` d'un fichier `text/csv`, son texte dans `text.txt`), un complément de D4 : l'empreinte du fichier se recalcule en retéléchargeant la même vue, et les citations copient une ligne du CSV.
 2. **La région du panier.** (a) Recommandée : le Canada, le même panier des deux côtés, la plus grande taille d'échantillon (une seule catégorie supprimée), sans prendre les habitudes de l'une des deux provinces. (b) L'Ontario, la province de la plus grande part de la région métropolitaine, avec ses cellules supprimées (section 2). (c) Un panier par côté (l'Ontario à Ottawa, le Québec à Gatineau) : contraire au « même panier » de la spec, et le Québec est le plus troué.
@@ -153,27 +155,26 @@ Chacune deviendra une hypothèse du poste (`Assumption`, tâche 3.9) :
 | `2026-11-26-ontario-remises-point-de-vente` | Ministère des Finances de l'Ontario, « TVH : Remises au point de vente de l'Ontario » | Les remises de la partie provinciale |
 | `2026-11-26-finances-quebec-bulletin-2026-4` | Ministère des Finances du Québec, bulletin d'information 2026-4 (PDF entier), déjà capturé par le travail E | La détaxation du 15 juillet 2026 |
 
-**À télécharger par le mainteneur**, chacun imprimé en PDF depuis son navigateur (« Enregistrer au format PDF ») puis enregistré avec, depuis la racine du dépôt :
+**Capturées par l'outil avec `--http`** (Statistique Canada), l'en-tête et les lignes citées de chaque tableau :
 
-```text
-corepack pnpm --dir tools/capture capture --url "<URL>" --file <fichier.pdf> --id <identifiant>
-```
-
-L'identifiant porte la date du jour du téléchargement (`<date>`, par exemple `2026-11-27`).
-
-| Identifiant | URL | Vue à imprimer |
+| Identifiant de capture | Source | Lignes gardées |
 |---|---|---|
-| `<date>-statcan-edm-quintiles-2023` | `https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1110022301` | Géographie : Canada ; période : 2023 ; tous les quintiles ; toutes les catégories (« Ajouter/retirer des données ») |
-| `<date>-statcan-edm-types-menage-2023` | `https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1110022401` | Canada ; 2023 ; « Toutes les classes », « Couples avec enfants », « Ménages monoparentaux sans personne additionnelle » ; toutes les catégories |
-| `<date>-statcan-edm-aliments-2023` | `https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1110012501` | Canada ; 2023 ; toutes les catégories |
-| `<date>-statcan-ecr-deciles-2023` | `https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1110019201` | Canada ; 2023 ; « Familles économiques et personnes hors famille économique » ; « Revenu total » ; « Limite supérieure du revenu » et « Revenu moyen » ; tous les déciles |
-| `<date>-statcan-ipc-annuel` | `https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1810000501` | Canada ; « Ensemble » ; 2023, 2024 et 2025 |
-| `<date>-statcan-quotidien-edm-2026-09-18` | `https://www150.statcan.gc.ca/n1/daily-quotidien/260918/dq260918a-fra.htm` | La page entière (la révision du 18 septembre 2026) |
-| `<date>-revenu-quebec-fournitures-detaxees` | `https://www.revenuquebec.ca/fr/entreprises/taxes/tpstvh-et-tvq/regles-de-base-relatives-a-lapplication-de-la-tpstvh-et-de-la-tvq/types-de-fournitures/fournitures-detaxees/` | La page entière |
-| `<date>-revenu-quebec-produits-enfants` | `https://www.revenuquebec.ca/fr/citoyens/taxes/biens-et-services-taxables-detaxes-ou-exoneres/tps-et-tvq/autres-situations/produits-et-services-pour-enfants/` | La page entière (les couches) |
-| `<date>-revenu-quebec-livre-imprime` | `https://www.revenuquebec.ca/fr/citoyens/taxes/biens-et-services-taxables-detaxes-ou-exoneres/tps-et-tvq/autres-situations/livres/livre-imprime` | La page entière |
-| `<date>-revenu-quebec-produits-alimentaires-base` | `https://www.revenuquebec.ca/fr/citoyens/taxes/biens-et-services-taxables-detaxes-ou-exoneres/tps-et-tvq/alimentation-produits-taxables-detaxes-ou-exoneres/produits-alimentaires-de-base/` | La page entière |
-| `<date>-revenu-quebec-precisions-detaxation-2026` | `https://www.revenuquebec.ca/fr/salle-de-presse/nouvelles-fiscales/details/2026-08-07/precisions-concernant-la-detaxation-de-certains-produits-dans-le-regime-de-la-tvq/` | La page entière |
+| `2026-11-26-statcan-edm-quintiles-2023` | Tableau 11-10-0223-01, archive `11100223-fra.zip` | 2023, Canada (299 catégories, six quintiles) |
+| `2026-11-26-statcan-edm-types-menage-2023` | Tableau 11-10-0224-01, archive `11100224-fra.zip` | 2023, Canada, « Toutes les classes », « Couples avec enfants », « Ménages monoparentaux sans personne additionnelle » |
+| `2026-11-26-statcan-edm-aliments-2023` | Tableau 11-10-0125-01, archive `11100125-fra.zip` | 2023, Canada |
+| `2026-11-26-statcan-ecr-deciles-2023` | Tableau 11-10-0192-01, archive `11100192-fra.zip` | 2023, Canada, « Familles économiques et personnes hors famille économique », « Revenu total », « Limite supérieure du revenu » et « Revenu moyen » |
+| `2026-11-26-statcan-ipc-annuel` | Tableau 18-10-0005-01, archive `18100005-fra.zip` | 2023 à 2025, Canada, « Ensemble » |
+| `2026-11-26-statcan-quotidien-edm-2026-09-18` | Le Quotidien du 18 septembre 2026 | La page entière (la révision des poids, non citée) |
+
+**Capturées par l'outil dans Chromium** : les pages 47, 460 et 461 du rapport « Dépenses fiscales, édition 2025 » du ministère des Finances du Québec (`2026-11-26-finances-quebec-depenses-fiscales-2025-taxes-consommation`, `-livres`, `-couches`).
+
+## 11. Les valeurs relevées
+
+- `data/2026/federal/household-spending.json` (nouveau sujet, le panier) : `consumerPriceIndex` (l'IPC de 2023, 2024 et 2025, `{ year, index }`), `incomeDeciles` (le revenu moyen de chaque décile de l'ECR, en dollars de 2024, `meanIncome`), `quintiles` (un groupe par quintile, du premier au cinquième, avec la dépense de chaque catégorie retenue de la section 6 ; une cellule supprimée s'omet), `householdTypes` (`coupleWithChildren` et `loneParent`, avec `childrensClothing` et `toys` quand ils sont publiés) et `storeFood` (`total`, les aliments achetés au magasin, et chaque catégorie taxable). Chaque valeur cite sa ligne entière du CSV, telle que servie.
+- `data/2026/federal/sales-tax.json` : `taxableStoreFood`, la part taxable (1) de chaque catégorie d'aliments taxable, sur l'exemple du guide RC4022.
+- `data/2026/ontario/sales-tax.json` : `pointOfSaleRebates`, le taux remis au point de vente (0,08) sur `books` et `childrensClothing`.
+- `data/2026/quebec/sales-tax.json` : `basketRates`, le taux de la TVQ des catégories qui s'écartent du taux général : `books` (0), et `otherPaperArticles` en deux périodes d'effet, au taux général du 1er janvier au 14 juillet 2026 puis à 0 du 15 juillet au 31 décembre.
+- Toute autre catégorie du panier a le taux général de son côté : `hstRate`, `gstRate` et `qstRate`.
 
 ## Ce qui reste à confirmer
 

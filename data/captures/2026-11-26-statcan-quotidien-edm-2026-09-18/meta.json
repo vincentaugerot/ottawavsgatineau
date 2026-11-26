@@ -1,0 +1,34 @@
+{
+  "id": "2026-11-26-statcan-quotidien-edm-2026-09-18",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/daily-quotidien/260918/dq260918a-fra.htm",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/daily-quotidien/260918/dq260918a-fra.htm",
+  "capturedAt": "2026-11-26T16:47:33.919Z",
+  "httpStatus": 200,
+  "title": "Le Quotidien — Enquête sur les dépenses des ménages, 2023",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "2eef8a54825a221a5f5450dcb3f419a9163c2660dbdba9926d45b7ed7a6eb4fa",
+  "textSha256": "527026b92d511efcde53248c8ed8604a5d31f03e9913eea32a0ce50dcd47643b",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.9.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": null,
+    "csvWhere": null,
+    "csvRows": null
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,4 @@
+"PÉRIODE DE RÉFÉRENCE";"GÉO";"DGUID";"Produits et groupes de produits";"UNITÉ DE MESURE";"IDENTIFICATEUR D'UNITÉ DE MESURE";"FACTEUR SCALAIRE";"IDENTIFICATEUR SCALAIRE";"VECTEUR";"COORDONNÉES";"VALEUR";"STATUS";"SYMBOLE";"TERMINÉ";"DÉCIMALES"
+"2023";"Canada";"2021A000011124";"Ensemble";"2002=100";"17";"unités";"0";"v41693271";"2.2";"157.1";"";"";"";"1"
+"2024";"Canada";"2021A000011124";"Ensemble";"2002=100";"17";"unités";"0";"v41693271";"2.2";"160.9";"";"";"";"1"
+"2025";"Canada";"2021A000011124";"Ensemble";"2002=100";"17";"unités";"0";"v41693271";"2.2";"164.2";"";"";"";"1"
