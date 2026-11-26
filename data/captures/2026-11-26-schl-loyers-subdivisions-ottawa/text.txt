@@ -1,0 +1,73 @@
+Marché locatif primaire
+Loyer moyen ($)
+Selon :
+Nombre de chambres
+Année de construction
+Taille de l'immeuble
+Options d'affichage :
+Zones d'enquête
+Subdivisions de recensement
+Quartiers
+Secteurs de recensement
+Séries chronologiques
+Nota :
+Si des changements sont apportés aux paramètres d’affichage, la période affichée sera automatiquement la plus récente. Les paramètres d'affichage pourraient changer selon les données disponibles.
+
+Ottawa – Loyer moyen, selon le nombre de chambres par subdivision de recensement
+Enregistrer
+Enregistrer dans Ma bibliothèque de données
+Fermer
+Fermer
+Vous devez avoir ouvert une session pour pouvoir enregistrer ou vous abonner.
+
+OK
+
+Partager
+Exporter
+Exporter au format Feuilles de calcul (CSV)
+Exporter au format PDF
+octobre 2025
+En rangée / Appartements
+Tableau
+Graphique
+Carte
+En rangée
+Appartements
+En rangée / Appartements
+Loyer moyen ($)
+En rangée
+Appartements
+En rangée / Appartements
+Loyer moyen ($)
+Période de référence
+Précédent Suivant
+2025
+janv.
+févr.
+mars
+avr.
+mai
+juin
+juil.
+août
+sept.
+oct.
+nov.
+déc.
+Appliquer
+ 	Studio	1 chambre	2 chambres	3 chambres +	Total
+Ottawa	1 332	a	1 593	a	1 916	a	2 090	a	1 743	a
+Arnprior (T)	**		1 299	b	1 672	b	2 299	a	1 584	b
+Carleton Place (T)	**		1 365	c	2 240	a	**		2 074	a
+Clarence-Rockland (C)	**		950	c	1 464	c	**		1 406	c
+McNab/Braeside (TP)	**		**		**		**		**	
+Mississippi Mills (T)	**		**		**		**		**	
+North Grenville (MU)	**		**		1 550	a	**		1 714	a
+Ottawa (CV)	1 332	a	1 597	a	1 918	a	2 078	a	1 741	a
+Russell (TP)	**		**		**		2 739	a	2 379	b
+Nota
+Les lettres suivantes indiquent le degré de fiabilité des données estimatives : a — Excellent, b — Très bon, c — Bon, d — Passable (utiliser avec prudence)
+** — Donnée non fournie pour des raisons de confidentialité ou de fiabilité statistique
+++ — La variation du loyer n’est pas statistiquement significative. Autrement dit, elle n’est pas différente de zéro (0) sur le plan statistique. (S'applique seulement au tableau Variation en pourcentage(%) des loyers moyens).
+Les RMR, les AR et les SDR sont définies selon les limites géographiques du Recensement de 2021.
+Source : SCHL (Enquête sur les logements locatifs) (ouvre dans une nouvelle fenêtre)

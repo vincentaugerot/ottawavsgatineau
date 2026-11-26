@@ -1,0 +1,82 @@
+Marché locatif primaire
+Loyer moyen ($)
+Selon :
+Nombre de chambres
+Année de construction
+Taille de l'immeuble
+Options d'affichage :
+Zones d'enquête
+Subdivisions de recensement
+Quartiers
+Secteurs de recensement
+Séries chronologiques
+Nota :
+Si des changements sont apportés aux paramètres d’affichage, la période affichée sera automatiquement la plus récente. Les paramètres d'affichage pourraient changer selon les données disponibles.
+
+Ottawa – Loyer moyen, selon le nombre de chambres par zone
+Enregistrer
+Enregistrer dans Ma bibliothèque de données
+Fermer
+Fermer
+Vous devez avoir ouvert une session pour pouvoir enregistrer ou vous abonner.
+
+OK
+
+Partager
+Exporter
+Exporter au format Feuilles de calcul (CSV)
+Exporter au format PDF
+octobre 2025
+En rangée / Appartements
+Tableau
+Graphique
+Carte
+En rangée
+Appartements
+En rangée / Appartements
+Loyer moyen ($)
+En rangée
+Appartements
+En rangée / Appartements
+Loyer moyen ($)
+Période de référence
+Précédent Suivant
+2025
+janv.
+févr.
+mars
+avr.
+mai
+juin
+juil.
+août
+sept.
+oct.
+nov.
+déc.
+Appliquer
+ 	Studio	1 chambre	2 chambres	3 chambres +	Total
+Ottawa	1 332	a	1 593	a	1 916	a	2 090	a	1 743	a
+Centre-ville	1 358	a	1 601	a	2 021	a	2 413	b	1 672	a
+Côte-de-Sable/Basse-ville	1 374	b	1 705	a	2 119	b	2 836	b	1 824	a
+Glebe/Vieil Ottawa-Sud	1 339	b	1 778	a	2 073	a	2 146	c	1 901	a
+Alta Vista	1 292	a	1 605	b	1 907	b	**		1 771	b
+Carlington/Iris	1 167	a	1 375	a	1 666	a	2 006	b	1 533	a
+Qtr chinois/Hintonburg/Westboro N	1 389	a	1 682	a	2 152	a	2 329	b	1 792	a
+New Edinb./Manor Park/Overbrook	1 149	a	1 564	a	1 885	b	1 623	a	1 697	a
+Westboro S/Parc Hampton/Britannia	1 216	a	1 407	a	1 667	a	1 984	b	1 522	a
+Hunt Club/South Keys	1 007	a	1 440	a	1 768	b	2 284	a	1 644	a
+Vanier	1 122	b	1 407	a	1 518	b	1 721	c	1 461	a
+Gloucester Nord/Orléans	1 342	a	1 638	a	1 886	b	1 806	a	1 757	a
+Périphérie d'Ottawa Est	**		1 917	a	2 160	b	2 766	a	2 160	b
+Nepean	1 432	b	1 581	a	1 856	b	2 100	a	1 854	a
+Périphérie d'Ottawa Ouest	1 847	a	2 062	a	2 495	a	**		2 297	a
+North Grenville	**		**		1 550	a	**		1 714	a
+Arnprior	**		1 286	b	1 633	b	2 299	a	1 547	a
+Carleton Place	**		1 405	c	2 211	a	**		1 988	a
+Nota
+Les lettres suivantes indiquent le degré de fiabilité des données estimatives : a — Excellent, b — Très bon, c — Bon, d — Passable (utiliser avec prudence)
+** — Donnée non fournie pour des raisons de confidentialité ou de fiabilité statistique
+++ — La variation du loyer n’est pas statistiquement significative. Autrement dit, elle n’est pas différente de zéro (0) sur le plan statistique. (S'applique seulement au tableau Variation en pourcentage(%) des loyers moyens).
+Les RMR, les AR et les SDR sont définies selon les limites géographiques du Recensement de 2021.
+Source : SCHL (Enquête sur les logements locatifs) (ouvre dans une nouvelle fenêtre)

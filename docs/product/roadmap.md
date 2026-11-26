@@ -1861,7 +1861,7 @@ Tâches proposées le 2026-11-25 par la tâche 2.16, validées par le mainteneur
 
 - **HardSlice** : `0.3.0-preview.3` a paru avant la phase ; la tâche 3.H l'a mise à niveau et a retiré les contournements qu'elle rend inutiles (fait le 2026-11-26).
 - **L'ordre de la file** : E, 3.5, puis 3.1, 3.2, 3.3, 3.4 et 3.6, le logement de bout en bout. 3.5 passe avant 3.1 : elle ne dépend d'aucune donnée, la consigne de `0.3.0-preview.3` en donne la forme, et 3.6 et 3.9 ajoutent alors leurs paramètres à un service déjà groupé. 3.7 et la suite entrent dans la file après 3.6, quand 3.3 aura dit ce que la facture d'électricité compte des taxes.
-- **La source des loyers** (spec, question 1) : tranchée par le mainteneur à la fin de 3.1, sur sa recommandation.
+- **La source des loyers** (spec, question 1) : tranchée par le mainteneur le 2026-11-26, à la fin de 3.1, sur sa recommandation ([`../research/loyers.md`](../research/loyers.md)) : le loyer moyen de l'Enquête sur les logements locatifs de la SCHL, sans correction, par quartier du portail de la SCHL dans la ville (25 à Ottawa, 9 à Gatineau) et par nombre de chambres, et la ville entière par sa subdivision de recensement ; pour 2026, l'enquête d'octobre 2025. Le loyer ne change pas selon que le chauffage est compris ; les cellules de cote « d » s'écrivent, et l'hypothèse le dit.
 - **L'assurance auto** (spec, question 2) : tranchée par le mainteneur à la fin de 3.10, sur sa recommandation.
 - **Les cas du coût de la vie** : de nouveaux cas pour le logement (3.4) et pour le transport (3.13) ; les taxes de vente ajoutées aux 36 cas existants et aux cas du logement (3.8), comme les prestations en 2.12, puisque le panier dépend du revenu et de la famille. Les 36 cas gardent le loyer de 18 000 $ de leur hypothèse ; le CIOCEIF d'un cas du logement lit le loyer de son quartier. Pour le logement, deux quartiers par côté, la moyenne de la ville et un quartier au loyer au-dessus, et non trois : un loyer n'a pas d'oracle, et le quartier ne change que la ligne du loyer et, côté Ottawa, le CIOCEIF (3.4). Les cas du transport de 3.13 sont retenus tels qu'ils sont proposés.
 - **La forme de `HouseholdBudget`** : grouper ses 33 paramètres, sans changer aucun résultat, avant que le logement et le transport en ajoutent (3.5, en tête de la file).
@@ -1924,7 +1924,7 @@ Critères d'acceptation : `Directory.HardSlice.props` et `.config/dotnet-tools.j
 
 ### 3.1 Recherche : les loyers par quartier des deux villes
 
-- [ ] À faire.
+- [x] Fait le 2026-11-26.
 
 Contexte : la spec (question ouverte 1) laisse à cette recherche le choix de la source des loyers par quartier. La SCHL publie des moyennes par zone (autorité B), sur tous les logements loués, en dessous des loyers affichés que paie un nouvel arrivant ; les rapports de loyers affichés sont privés (autorité C). Le foyer choisit un quartier de chaque côté, ou la moyenne de la ville, un nombre de chambres et si le chauffage est compris (spec, section 3), et le site aura une page par quartier (spec, section 5). D6 prévoit `Neighbourhood` (côté, zone de la SCHL). La tâche établit les règles et capture leurs sources ; elle n'écrit ni donnée de calcul ni code.
 
@@ -1949,6 +1949,26 @@ Critères d'acceptation :
 - Le check réussit (le registre est valide).
 
 HardSlice à l'épreuve : rien (recherche et documents). Le dire dans le résumé.
+
+#### Résultat
+
+- **[`../research/loyers.md`](../research/loyers.md)** répond aux six questions, avec 17 captures du 2026-11-26 et 17 sources nouvelles au registre (101 en tout) : les six tableaux du portail de la SCHL (quartiers, subdivisions de recensement et zones, de chaque côté), sa méthode d'enquête, son Rapport sur le marché locatif 2025 et sa mise à jour de mi-année 2026 (B) ; Zumper à Ottawa et à Gatineau (C, en anglais, aucune page française) ; les règles de hausse de l'Ontario, l'avis au nouveau locataire et les pourcentages 2026 du TAL, le programme Allocation-logement et son cadre normatif (PDF), les questions et réponses de l'ARC sur le CIOCEIF (A). Chaque citation du document a été comparée au `text.txt` de sa capture.
+- **Ce qui refuse l'outil ou qu'il ne lit pas**, sans contournement : Statistique Canada (HTTP 403, le tableau 46-10-0092-01 des loyers demandés n'existe qu'en CSV, et le PDF du Quotidien ne porte pas les montants d'Ottawa-Gatineau), Rentals.ca (403), liv.rent (405), les classeurs Excel de la SCHL (le loyer des logements vacants, l'univers) et l'onglet de chaque marché de son rapport 2025. Leurs chiffres éclairent la section 4 avec leur adresse, sans entrer dans aucune donnée. Le site principal de la SCHL n'affiche son texte qu'avec `--selector h1`. Les deux villes ne publient aucune mesure des loyers à elles.
+- **Décision du mainteneur, le 2026-11-26**, sur la recommandation :
+  1. **La source** : le loyer moyen de l'Enquête sur les logements locatifs de la SCHL (B, interprétation 1, « Officiel » après contre-vérification), sans correction ; pour 2026, l'enquête d'octobre 2025, `validUntil` 2026-12-31 ; celle d'octobre 2026 servira 2027. C'est le loyer de tous les logements loués des immeubles locatifs privés de 3 logements ou plus ; un nouvel arrivant paie le plus souvent de 15 % à 30 % de plus, des deux côtés, mais les sources (logements vacants de la SCHL, loyers demandés de Statistique Canada, Zumper) ne s'accordent pas sur le côté où l'écart est le plus grand : aucune correction n'est robuste. L'hypothèse du poste le dit, et 3.15 donne l'écart mesuré et les règles de hausse.
+  2. **Le découpage** : les quartiers du portail de la SCHL qui sont dans la ville et publient au moins un loyer, 25 à Ottawa et 9 à Gatineau (tables de la section 2), plus la moyenne de la ville, lue dans sa subdivision de recensement (Ottawa (CV), Gatineau (V)), et non dans le total de la partie de la RMR. Pas de zones : leur lien avec les quartiers n'est plus utile.
+  3. **Le chauffage** : aucune source ne distingue un loyer chauffage compris (la SCHL ne fait aucun rajustement) ; le loyer ne change pas selon le choix du foyer, seul le poste « Électricité et chauffage » le lit.
+  4. **Les cotes « d »** (5 cellules, une à Ottawa, quatre à Gatineau) : écrites comme les autres, et l'hypothèse du poste le dit. Une cellule supprimée (`**`) manque.
+- **La question ouverte 1 de la spec** est tranchée, et la spec le dit.
+- **Ce que le loyer change ailleurs** : seulement le CIOCEIF de l'Ontario. Tous les loyers d'Ottawa de la section 2 tombent dans la même branche de son calcul : aucun cas sous la moyenne n'est ajouté en 3.4. Le couple de 3.4 n'en a pas, quel que soit le quartier. L'Allocation-logement du Québec dépend du loyer, mais sous des revenus de 24 800 $ à 48 840 $ : hors de la v1, aucun cas n'y a droit.
+
+#### Ce qui change les tâches suivantes
+
+- **3.2** suit la section « Pour 3.2 » de `loyers.md` : `data/2026/ottawa/rent.json` et `data/2026/gatineau/rent.json`, en dollars par mois, `cityAverage` et `neighbourhoods.<code>` par nombre de chambres (`studio`, `oneBedroom`, `twoBedrooms`, `threeBedroomsOrMore`), cités sur les captures de 3.1 (`schl-loyers-subdivisions-*`, `schl-loyers-quartiers-*`), interprétation 1, `validUntil` 2026-12-31 ; 84 loyers à Ottawa, 21 à Gatineau, plus les moyennes. Aucune estimation D, aucune méthode dans `docs/methods/`. Le nom d'un quartier : sa clé camelCase dans `data/`, son code kebab-case dans l'API, son nom affiché et son nom de la SCHL dans le contrat de `Housing`, avec le test qui les rapproche ; 3.2 l'écrit dans `data/README.md`.
+- **3.3** ne retranche rien du loyer quand le chauffage est compris : le poste ne compte alors que l'électricité hors chauffage. Il cherche la part des logements loués chauffage compris de chaque côté (source B), pour l'hypothèse.
+- **3.4** : Orléans (Es)t/Ottawa (zones rurales Est) (nom écrit tel quel par la SCHL) et Le Plateau sont les quartiers au-dessus de la moyenne ; les loyers des huit cas sont dans la section « Pour 3.4 » de `loyers.md`.
+- **3.6** : `Neighbourhood` tient son côté, son code et son nom, sans zone de la SCHL. Un quartier sans loyer publié pour le nombre de chambres du foyer suit la règle de 3.2 et 3.6. Les hypothèses du poste « Loyer » : ce que mesure la SCHL (tous les logements loués, en dessous d'un loyer affiché), le chauffage mêlé dans la moyenne, une cote « d ».
+- **3.15** reprend la section 4 de `loyers.md` : l'écart mesuré, le taux légal de l'Ontario et ses exemptions, l'avis au nouveau locataire et les pourcentages du TAL.
 
 ### 3.2 Données 2026 : les quartiers et leurs loyers
 

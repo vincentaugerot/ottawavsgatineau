@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-ontario-augmentations-loyers",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/page/augmentations-des-loyers-residentiels",
+  "finalUrl": "https://www.ontario.ca/fr/page/augmentations-des-loyers-residentiels",
+  "capturedAt": "2026-11-26T09:57:28.324Z",
+  "httpStatus": 200,
+  "title": "Augmentations des loyers résidentiels | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "dbda99f8294176934bba2c7a6ffa300a37808d4c2bd36cd0c494f620d390096b",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-schl-loyers-quartiers-gatineau",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&GeographyId=1264&RowField=24",
+  "finalUrl": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&GeographyId=1264&RowField=24",
+  "capturedAt": "2026-11-26T09:56:18.486Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "6b17f9211ef4ec60a3c868b9f41cbd96a02b0f7b2f8ed7c41976e24a8e98982f",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

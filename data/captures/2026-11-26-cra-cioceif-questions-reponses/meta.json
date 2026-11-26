@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-cra-cioceif-questions-reponses",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/questions-reponses-credit-impot-ontario-couts-energie-impots-fonciers.html",
+  "finalUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/questions-reponses-credit-impot-ontario-couts-energie-impots-fonciers.html",
+  "capturedAt": "2026-11-26T09:57:52.407Z",
+  "httpStatus": 200,
+  "title": "Questions et réponses - Crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "3cb8af78babc766c95e170b348f7ea879f737fab8dee16751ae19feacaa7c973",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

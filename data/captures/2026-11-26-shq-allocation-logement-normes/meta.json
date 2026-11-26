@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-shq-allocation-logement-normes",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/org/shq/Documents/SHQ/acces/prise-de-decision/PAL-normes.pdf",
+  "finalUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/org/shq/Documents/SHQ/acces/prise-de-decision/PAL-normes.pdf",
+  "capturedAt": "2026-11-26T09:58:13.407Z",
+  "httpStatus": 200,
+  "title": "Normes du PAL",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 17,
+  "fileSha256": "2d76b267d277debef6dac9a42718d8e6b04767cfe1e22a9889a8aefcb0ee71df",
+  "textSha256": "7bf6c27b1179fae2360648cf91b46096b5dac728ac76abaf4596c6b83d32a7cc",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

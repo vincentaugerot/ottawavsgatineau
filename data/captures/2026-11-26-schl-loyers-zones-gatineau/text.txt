@@ -1,0 +1,69 @@
+Marché locatif primaire
+Loyer moyen ($)
+Selon :
+Nombre de chambres
+Année de construction
+Taille de l'immeuble
+Options d'affichage :
+Zones d'enquête
+Subdivisions de recensement
+Quartiers
+Secteurs de recensement
+Séries chronologiques
+Nota :
+Si des changements sont apportés aux paramètres d’affichage, la période affichée sera automatiquement la plus récente. Les paramètres d'affichage pourraient changer selon les données disponibles.
+
+Gatineau – Loyer moyen, selon le nombre de chambres par zone
+Enregistrer
+Enregistrer dans Ma bibliothèque de données
+Fermer
+Fermer
+Vous devez avoir ouvert une session pour pouvoir enregistrer ou vous abonner.
+
+OK
+
+Partager
+Exporter
+Exporter au format Feuilles de calcul (CSV)
+Exporter au format PDF
+octobre 2025
+En rangée / Appartements
+Tableau
+Graphique
+Carte
+En rangée
+Appartements
+En rangée / Appartements
+Loyer moyen ($)
+En rangée
+Appartements
+En rangée / Appartements
+Loyer moyen ($)
+Période de référence
+Précédent Suivant
+2025
+janv.
+févr.
+mars
+avr.
+mai
+juin
+juil.
+août
+sept.
+oct.
+nov.
+déc.
+Appliquer
+ 	Studio	1 chambre	2 chambres	3 chambres +	Total
+Gatineau	1 046	c	1 362	a	1 451	a	1 508	b	1 415	a
+Hull	980	d	1 370	b	1 400	b	**		1 372	b
+Aylmer	1 407	b	1 598	b	1 778	b	1 995	b	1 726	a
+Gatineau	850	b	1 035	c	1 269	c	1 345	c	1 228	b
+Périphérie	**		1 623	d	1 582	c	**		1 587	c
+Nota
+Les lettres suivantes indiquent le degré de fiabilité des données estimatives : a — Excellent, b — Très bon, c — Bon, d — Passable (utiliser avec prudence)
+** — Donnée non fournie pour des raisons de confidentialité ou de fiabilité statistique
+++ — La variation du loyer n’est pas statistiquement significative. Autrement dit, elle n’est pas différente de zéro (0) sur le plan statistique. (S'applique seulement au tableau Variation en pourcentage(%) des loyers moyens).
+Les RMR, les AR et les SDR sont définies selon les limites géographiques du Recensement de 2021.
+Source : SCHL (Enquête sur les logements locatifs) (ouvre dans une nouvelle fenêtre)

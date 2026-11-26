@@ -755,6 +755,159 @@
       "authority": "A",
       "authorityJustification": "Page de Retraite Québec, qui administre et verse l’Allocation famille et ses suppléments : elle donne le supplément pour l’achat de fournitures scolaires de l’année scolaire 2026-2027 et dit quand les montants sont rajustés (en janvier) et recalculés selon le revenu familial (en juillet).",
       "language": "fr"
+    },
+    {
+      "id": "schl-loyers-quartiers-ottawa",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Ottawa – Loyer moyen, selon le nombre de chambres par quartier",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1265&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=24",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 des logements d’initiative privée (appartements et maisons en rangée) de la partie ontarienne de la RMR, par quartier et par nombre de chambres, avec la cote de fiabilité de chaque estimation.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-quartiers-gatineau",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Gatineau – Loyer moyen, selon le nombre de chambres par quartier",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1264&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=24",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 des logements d’initiative privée (appartements et maisons en rangée) de la partie québécoise de la RMR, par quartier et par nombre de chambres, avec la cote de fiabilité de chaque estimation.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-subdivisions-ottawa",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Ottawa – Loyer moyen, selon le nombre de chambres par subdivision de recensement",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1265&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=22",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 par subdivision de recensement de la partie ontarienne de la RMR, dont la ville d’Ottawa (CV) entière, par nombre de chambres.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-subdivisions-gatineau",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Gatineau – Loyer moyen, selon le nombre de chambres par subdivision de recensement",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1264&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=22",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 par subdivision de recensement de la partie québécoise de la RMR, dont la ville de Gatineau (V) entière, par nombre de chambres.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-zones-ottawa",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Ottawa – Loyer moyen, selon le nombre de chambres par zone",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1265&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=25",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 par zone d’enquête de la partie ontarienne de la RMR, par nombre de chambres.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-zones-gatineau",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Gatineau – Loyer moyen, selon le nombre de chambres par zone",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1264&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=25",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 par zone d’enquête de la partie québécoise de la RMR, par nombre de chambres.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-methode-enquete-logements-locatifs",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Méthode de l’enquête sur les logements locatifs",
+      "url": "https://www.cmhc-schl.gc.ca/professionnels/marche-du-logement-donnees-et-recherche/recherche-sur-le-logement/enquetes-sur-le-logement/methodes-denquete/methode-de-lenquete-sur-les-logements-locatifs",
+      "authority": "B",
+      "authorityJustification": "Page de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mène l’Enquête sur les logements locatifs : elle définit ce que mesurent ses loyers (logements vacants ou occupés, services compris ou non) et ses cotes de fiabilité, sans fixer aucun loyer.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-rapport-marche-locatif-2025",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Rapport sur le marché locatif 2025",
+      "url": "https://www.cmhc-schl.gc.ca/professionnels/marche-du-logement-donnees-et-recherche/marches-de-lhabitation/rapports-sur-le-marche-locatif",
+      "authority": "B",
+      "authorityJustification": "Rapport annuel de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure le marché locatif sans le fixer, sur les résultats de son Enquête sur les logements locatifs d’octobre 2025.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-mise-a-jour-marche-locatif-mi-annee-2026",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Mise à jour sur le marché locatif de mi-année 2026",
+      "url": "https://www.cmhc-schl.gc.ca/observateur-logement/2026/mise-a-jour-sur-le-marche-locatif-de-mi-annee-2026",
+      "authority": "B",
+      "authorityJustification": "Analyse de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure le marché locatif sans le fixer, sur les loyers demandés (annoncés) jusqu’au début de 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "zumper-loyers-ottawa",
+      "publisher": "Zumper",
+      "title": "Average Rent in Ottawa, ON and Rent Price Trends",
+      "url": "https://www.zumper.com/rent-research/ottawa-on",
+      "authority": "C",
+      "authorityJustification": "Plateforme privée d’annonces de location, qui publie la médiane des loyers affichés sur son site à Ottawa au cours des 30 derniers jours, par nombre de chambres, sans découpage en quartiers ni cote de fiabilité.",
+      "language": "en"
+    },
+    {
+      "id": "zumper-loyers-gatineau",
+      "publisher": "Zumper",
+      "title": "Average Rent in Gatineau, QC and Rent Price Trends",
+      "url": "https://www.zumper.com/rent-research/gatineau-qc",
+      "authority": "C",
+      "authorityJustification": "Plateforme privée d’annonces de location, qui publie la médiane des loyers affichés sur son site à Gatineau au cours des 30 derniers jours, par nombre de chambres, sur un petit nombre d’annonces et sans cote de fiabilité.",
+      "language": "en"
+    },
+    {
+      "id": "ontario-augmentations-loyers",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Augmentations des loyers résidentiels",
+      "url": "https://www.ontario.ca/fr/page/augmentations-des-loyers-residentiels",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe chaque année le taux légal d’augmentation des loyers en vertu de la Loi de 2006 sur la location à usage d’habitation et en dit les exemptions.",
+      "language": "fr"
+    },
+    {
+      "id": "tal-avis-nouveau-locataire",
+      "publisher": "Tribunal administratif du logement",
+      "title": "Avis au nouveau locataire",
+      "url": "https://www.tal.gouv.qc.ca/fr/signature-d-un-bail/avis-au-nouveau-locataire",
+      "authority": "A",
+      "authorityJustification": "Page du Tribunal administratif du logement du Québec, qui fixe le loyer à la demande d’un locataire : elle dit l’avis que le locateur doit remettre au nouveau locataire (section G du bail), le recours en fixation et ses exceptions.",
+      "language": "fr"
+    },
+    {
+      "id": "tal-pourcentages-fixation-loyer-2026",
+      "publisher": "Tribunal administratif du logement",
+      "title": "Le calcul de l’ajustement des loyers en 2026",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/le-calcul-de-lajustement-des-loyers-en-2026-68053",
+      "authority": "A",
+      "authorityJustification": "Communiqué du Tribunal administratif du logement, publié sur Québec.ca, qui diffuse les pourcentages qu’il applique pour fixer les loyers en 2026 selon le Règlement sur les critères de fixation de loyer.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-programme-allocation-logement",
+      "publisher": "Gouvernement du Québec",
+      "title": "Programme Allocation-logement",
+      "url": "https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-allocation-logement",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement du Québec sur le programme Allocation-logement de la Société d’habitation du Québec, qui le finance avec la SCHL et en confie l’administration à Revenu Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "shq-allocation-logement-normes",
+      "publisher": "Société d’habitation du Québec",
+      "title": "Programme Allocation-logement : cadre normatif",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/org/shq/Documents/SHQ/acces/prise-de-decision/PAL-normes.pdf",
+      "authority": "A",
+      "authorityJustification": "Cadre normatif du programme Allocation-logement, établi par la Société d’habitation du Québec qui fixe ses conditions, ses revenus maximaux et ses montants au 1er octobre 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-cioceif-questions-reponses",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Questions et réponses - Crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/questions-reponses-credit-impot-ontario-couts-energie-impots-fonciers.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre le CIOCEIF au nom de l’Ontario : elle dit quel loyer payé en 2025 s’inscrit à la case 61100 du formulaire ON-BEN et ce qui en est exclu.",
+      "language": "fr"
     }
   ]
 }
