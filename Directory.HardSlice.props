@@ -3,6 +3,6 @@
        see "Forbidden" in AGENTS.md. dotnet hardslice check fails when the import is gone or when a project no longer receives this package. -->
 
   <ItemGroup Label="Analyzers">
-    <GlobalPackageReference Include="HardSlice.Analyzers" Version="0.3.0-preview.2" />
+    <GlobalPackageReference Include="HardSlice.Analyzers" Version="0.3.0-preview.3" />
   </ItemGroup>
 </Project>
