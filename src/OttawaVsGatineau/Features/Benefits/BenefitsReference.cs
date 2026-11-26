@@ -212,7 +212,7 @@ public sealed class BenefitsReference
             })
             .ToArray();
         return reader.Build(CanadaChild, () => count == CanadaChildReductionCount
-            ? new CanadaChildBenefit(under6!, from6To17!, firstThreshold!, secondThreshold!, reductions[0]!, reductions[1]!, reductions[2]!, reductions[3]!)
+            ? new CanadaChildBenefit(under6!, from6To17!, firstThreshold!, secondThreshold!, reductions.Select(reduction => reduction!))
             : throw new Domain.DomainException(
                 $"{CanadaChildReductions} has {count} reductions, not {CanadaChildReductionCount}: one, two, three, then four children or more."));
     }

@@ -24,8 +24,8 @@ public sealed class BenefitsReferenceTests
 
         parameters.Year.ShouldBe(2026);
         parameters.CanadaChild.MaximumPerChildUnder6.Amount.ShouldBe(Value(Jurisdiction.Federal, BenefitsReference.CanadaChildMaximumUnder6));
-        parameters.CanadaChild.FourOrMoreChildren.SecondBaseAmount.Amount.ShouldBe(Value(Jurisdiction.Federal, BenefitsReference.CanadaChildSecondBaseAmount(3)));
-        parameters.CanadaChild.TwoChildren.FirstRate.Fraction.ShouldBe(Value(Jurisdiction.Federal, BenefitsReference.CanadaChildFirstRate(1)));
+        parameters.CanadaChild.Reductions[3].SecondBaseAmount.Amount.ShouldBe(Value(Jurisdiction.Federal, BenefitsReference.CanadaChildSecondBaseAmount(3)));
+        parameters.CanadaChild.Reductions[1].FirstRate.Fraction.ShouldBe(Value(Jurisdiction.Federal, BenefitsReference.CanadaChildFirstRate(1)));
         parameters.Groceries.SingleSupplementPhaseInRate.Fraction.ShouldBe(Value(Jurisdiction.Federal, BenefitsReference.GroceriesSingleSupplementPhaseInRate));
         parameters.Workers.Family.Maximum.Amount.ShouldBe(Value(Jurisdiction.Federal, $"{BenefitsReference.WorkersFamily}.maximum"));
         parameters.Workers.SecondEarnerExemption.Amount.ShouldBe(Value(Jurisdiction.Federal, BenefitsReference.WorkersSecondEarnerExemption));

@@ -2,7 +2,6 @@ using System.Net;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Features.Sources;
 
@@ -35,11 +34,9 @@ public sealed class ReferenceCatalogTests(PostgresDatabase database)
     {
         var files = RepositoryData.Files();
         files[ReferenceCatalog.SourcesFile] = "[]"u8.ToArray();
-        var failure = new StartFailure();
         using var app = new AppFactory(database).WithWebHostBuilder(builder => builder
-            .ConfigureLogging(logging => logging.AddProvider(failure))
             .ConfigureTestServices(services => services.AddSingleton(_ => ReferenceCatalog.Load(files))));
 
-        failure.Of<ReferenceDataException>(app).Errors.ShouldContain("data/sources.json: $: expected an object, found a list.");
+        app.StartFailure<ReferenceDataException>().Errors.ShouldContain("data/sources.json: $: expected an object, found a list.");
     }
 }

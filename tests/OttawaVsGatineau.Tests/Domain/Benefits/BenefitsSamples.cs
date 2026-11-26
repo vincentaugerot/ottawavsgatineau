@@ -17,10 +17,16 @@ internal static class BenefitsSamples
         Dollars(6000m),
         Dollars(40000m),
         Dollars(80000m),
+        CanadaChildReductions());
+
+    // The reductions of one, two, three, then four children or more.
+    public static CanadaChildBenefitReduction[] CanadaChildReductions() =>
+    [
         new CanadaChildBenefitReduction(Percent(7m), Dollars(2800m), Percent(3m)),
         new CanadaChildBenefitReduction(Percent(13m), Dollars(5200m), Percent(5m)),
         new CanadaChildBenefitReduction(Percent(19m), Dollars(7600m), Percent(8m)),
-        new CanadaChildBenefitReduction(Percent(23m), Dollars(9200m), Percent(9m)));
+        new CanadaChildBenefitReduction(Percent(23m), Dollars(9200m), Percent(9m)),
+    ];
 
     // 400 $ per adult and for the spouse, 200 $ per child, 400 $ for the first child of a parent alone, a supplement of 200 $ phased in
     // at 2 % above 10 000 $, reduced at 5 % above 45 000 $.
