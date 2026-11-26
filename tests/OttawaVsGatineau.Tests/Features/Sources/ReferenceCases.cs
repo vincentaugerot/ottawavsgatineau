@@ -54,6 +54,18 @@ internal static partial class ReferenceCases
 
     private static readonly string[] DwellingTotals = ["housing.rent", "housing.energy"];
 
+    // The sales taxes of the household on its basket (task 3.8): every case has them, a couple once, without the prefix of an adult;
+    // the HST in Ottawa, the GST and the QST in Gatineau, the taxes of the province of residence, where the household buys.
+    private const string SalesTaxPrefix = "sales-tax.";
+
+    private const string SalesTaxTotal = "sales-tax.total";
+
+    private static readonly IReadOnlyDictionary<string, string[]> SalesTaxesOfSide = new Dictionary<string, string[]>(StringComparer.Ordinal)
+    {
+        ["ottawa"] = ["sales-tax.hst"],
+        ["gatineau"] = ["sales-tax.gst", "sales-tax.qst"],
+    };
+
     // The numbers of bedrooms of a dwelling, as a case writes them, and the key of each in data/<year>/<side>/rent.json.
     private static readonly IReadOnlyDictionary<string, string> Bedrooms = new Dictionary<string, string>(StringComparer.Ordinal)
     {
@@ -182,7 +194,7 @@ internal static partial class ReferenceCases
             if (@case.Worksheet != worksheet)
                 Error("worksheet", $"'{@case.Worksheet}' is not '{worksheet}'.");
 
-            Lines(@case.Lines, forms, year, @case.Household);
+            Lines(@case.Lines, forms, year, @case.Household, @case.Side);
             Worksheet(worksheet, @case.Lines);
             Oracles(@case.Oracles, @case.Lines, $"data/reference-cases/{year}/{id}.json", @case.Household.Adults.Count);
             var status = Verification(@case.Verification);
@@ -308,9 +320,10 @@ internal static partial class ReferenceCases
         }
 
         // A case of one adult has the identifiers of the table; a case of two adults has those of each adult, prefixed by adult-1. or
-        // adult-2., the totals of the couple, total.* without prefix, each the sum of the same total of the two adults, and the benefits
-        // and the childcare of the household, benefits.* and childcare.* without prefix, once.
-        private void Lines(IReadOnlyList<LineEntry> lines, HashSet<string> forms, int year, HouseholdEntry household)
+        // adult-2., the totals of the couple, total.* without prefix, each the sum of the same total of the two adults, and the benefits,
+        // the childcare, the dwelling and the sales taxes of the household, benefits.*, childcare.*, its dwelling and sales-tax.* without
+        // prefix, once.
+        private void Lines(IReadOnlyList<LineEntry> lines, HashSet<string> forms, int year, HouseholdEntry household, string side)
         {
             var adults = household.Adults.Count;
             var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -323,9 +336,9 @@ internal static partial class ReferenceCases
                 if (!lineIds.Contains(tableId))
                     Error($"{field}.id", $"'{tableId}' is not a line identifier of {Readme}: add it to its table first.");
                 else if (adults == 2 && !prefix.Success && !tableId.StartsWith(TotalPrefix, StringComparison.Ordinal) && !IsOfHousehold(tableId))
-                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*), its benefits ({BenefitsPrefix}*), its childcare ({ChildcarePrefix}*) and its dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) starts with adult-1. or adult-2.");
+                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*), its benefits ({BenefitsPrefix}*), its childcare ({ChildcarePrefix}*), its dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) and its sales taxes ({SalesTaxPrefix}*) starts with adult-1. or adult-2.");
                 else if (prefix.Success && IsOfHousehold(tableId))
-                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*), the childcare ({ChildcarePrefix}*) and the dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) are those of the household, without prefix.");
+                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*), the childcare ({ChildcarePrefix}*), the dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) and the sales taxes ({SalesTaxPrefix}*) are those of the household, without prefix.");
                 else if (adults == 2 && prefix.Success && int.Parse(prefix.Groups["adult"].Value, CultureInfo.InvariantCulture) is not (1 or 2))
                     Error($"{field}.id", $"'{line.Id}' names an adult the household does not have: a couple has adult-1. and adult-2.");
                 else if (adults != 2 && prefix.Success)
@@ -361,12 +374,23 @@ internal static partial class ReferenceCases
                 if (dwelling.Heating != "natural-gas" && ids.Any(id => id.StartsWith(NaturalGasPrefix, StringComparison.Ordinal)))
                     Error("lines", $"lines {NaturalGasPrefix}* for a dwelling that natural gas does not heat: they are its gas bill.");
             }
+            if (!ids.Contains(SalesTaxTotal))
+                Error("lines", $"no line '{SalesTaxTotal}': every case gives the sales taxes of its household on its basket.");
+            if (SalesTaxesOfSide.TryGetValue(side, out var own))
+            {
+                foreach (var (other, taxes) in SalesTaxesOfSide.Where(entry => entry.Key != side))
+                    foreach (var tax in taxes.Where(ids.Contains))
+                        Error("lines", $"line '{tax}' in a case of {side}: it is a sales tax of {other}, and a household pays those of the province where it lives.");
+                foreach (var tax in own.Where(tax => !ids.Contains(tax)))
+                    Error("lines", $"no line '{tax}': a case of {side} gives each sales tax of its side.");
+            }
             if (adults == 2)
                 CoupleTotals(lines);
         }
 
         private static bool IsOfHousehold(string tableId) =>
-            tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal) || tableId.StartsWith(ChildcarePrefix, StringComparison.Ordinal) || IsOfDwelling(tableId);
+            tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal) || tableId.StartsWith(ChildcarePrefix, StringComparison.Ordinal) || IsOfDwelling(tableId)
+            || tableId.StartsWith(SalesTaxPrefix, StringComparison.Ordinal);
 
         private static bool IsOfDwelling(string tableId) =>
             DwellingPrefixes.Any(dwellingPrefix => tableId.StartsWith(dwellingPrefix, StringComparison.Ordinal));

@@ -126,6 +126,10 @@ internal sealed partial record ReferenceCase(
     // The prefixes of the lines of the housing (task 3.4): the rent, the bills of electricity and of natural gas, and their total.
     public static readonly string[] HousingPrefixes = ["housing.", "electricity.", "natural-gas."];
 
+    // The prefix of the sales taxes of the household on its basket (sales-tax.*, task 3.8), without the prefix of an adult in a couple,
+    // which task 3.9 computes on the line "Taxes de vente": until then, the tests of the calculation never read them.
+    public const string SalesTaxPrefix = "sales-tax.";
+
     // The dwelling of the household of the case (task 3.4): the code of its number of bedrooms, the code of its neighbourhood on the side
     // of the case (null for the average of the city), and whether its rent includes the heating; null when the case gives none.
     public static (string Bedrooms, string? Neighbourhood, bool HeatingIncluded)? DwellingOf(string id)

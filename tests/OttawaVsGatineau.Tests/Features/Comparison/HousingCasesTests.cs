@@ -52,7 +52,7 @@ public sealed class HousingCasesTests
     [MemberData(nameof(Cases))]
     public void Every_other_line_of_the_case_is_unchanged(string caseId)
     {
-        var reference = ReferenceCase.Read(caseId, "").Except(ReferenceCase.HousingPrefixes);
+        var reference = ReferenceCase.Read(caseId, "").Except([.. ReferenceCase.HousingPrefixes, ReferenceCase.SalesTaxPrefix]);
         var trace = FullTrace(Compare(caseId), caseId);
 
         reference.Lines.ShouldNotBeEmpty(caseId);

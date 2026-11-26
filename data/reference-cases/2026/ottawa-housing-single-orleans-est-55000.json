@@ -928,6 +928,515 @@
       "id": "housing.energy",
       "amount": 809.11,
       "data": []
+    },
+    {
+      "id": "sales-tax.reference-income",
+      "amount": 52621.80,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.general",
+      "amount": 19783.35,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[1].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[2].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[3].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[4].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[5].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].storeFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].storeFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].restaurantFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].restaurantFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].communications"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].communications"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].domesticHelp"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].domesticHelp"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].pets"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].pets"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].cleaningProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].cleaningProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].stationery"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].stationery"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].plasticAndFoilArticles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].plasticAndFoilArticles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].gardening"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].gardening"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].otherHouseAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherHouseAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].furnishingsAndEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].furnishingsAndEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].clothingAndAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].childrensClothing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].clothingAndAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].childrensClothing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].taxi"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].taxi"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].otherLocalTransport"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherLocalTransport"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].ridesharing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].ridesharing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].moving"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].moving"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].nonPrescriptionHealthProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].nonPrescriptionHealthProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].personalCare"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].personalCare"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].toys"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].homeEntertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].homeEntertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].entertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].entertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationFacilities"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationFacilities"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].otherRecreationServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherRecreationServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationalVehicles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationalVehicleInsurance"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationalVehicleRegistration"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationalVehicles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationalVehicleInsurance"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationalVehicleRegistration"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].personalInterestCourses"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].personalInterestCourses"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].textbooksAndSupplies"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].textbooksAndSupplies"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].readingMaterials"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].books"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].readingMaterials"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].books"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].tobaccoAlcoholCannabis"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].tobaccoAlcoholCannabis"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].legalFees"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].legalFees"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].socialClubs"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].socialClubs"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].funeralServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].funeralServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].warehouseMemberships"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].warehouseMemberships"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.total"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.sweetenedSoftDrinks"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.chocolateBars"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.otherChocolateProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.candies"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.chewingGum"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.potatoSnacks"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.sweetenedSoftDrinks"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.chocolateBars"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.otherChocolateProducts"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.candies"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.chewingGum"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.potatoSnacks"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.childrens-clothing",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "sales-tax.basket.books",
+      "amount": 75.25,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[1].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[2].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[3].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[4].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[5].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].books"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].books"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.other-paper-articles",
+      "amount": 206.29,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[1].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[2].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[3].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[4].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[5].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].otherPaperArticles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherPaperArticles"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.total",
+      "amount": 20064.89,
+      "data": []
+    },
+    {
+      "id": "sales-tax.hst",
+      "amount": 2602.42,
+      "data": [
+        {
+          "file": "data/2026/ontario/sales-tax.json",
+          "path": "$.hstRate"
+        },
+        {
+          "file": "data/2026/ontario/sales-tax.json",
+          "path": "$.pointOfSaleRebates.books"
+        },
+        {
+          "file": "data/2026/ontario/sales-tax.json",
+          "path": "$.pointOfSaleRebates.childrensClothing"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.total",
+      "amount": 2602.42,
+      "data": []
     }
   ],
   "oracles": [
@@ -1288,6 +1797,6 @@
     "status": "captured",
     "by": "agent",
     "on": "2026-11-26",
-    "note": "Cas du logement (tâche 3.4) : reprend les lignes de ottawa-single-55000, ligne à ligne, sauf les lignes benefits.ontario-energy-property.* du CIOCEIF et benefits.total, que le loyer du logement change, et ajoute les lignes du logement (housing.*, electricity.*), sans oracle : elles se vérifient par la feuille et leurs citations."
+    "note": "Lignes des taxes de vente ajoutées le 2026-11-26 (tâche 3.8) : sales-tax.reference-income, sales-tax.basket.* (general, childrens-clothing, books, other-paper-articles, total), sales-tax.hst et sales-tax.total, sur le panier de docs/methods/panier.md, sans relevé d'oracle : aucun calculateur ne calcule les taxes d'un panier, et chacune se vérifie par la feuille, la méthode et les citations de ses données ; les lignes précédentes et leurs relevés ne changent pas. Note précédente, du 2026-11-26 : Cas du logement (tâche 3.4) : reprend les lignes de ottawa-single-55000, ligne à ligne, sauf les lignes benefits.ontario-energy-property.* du CIOCEIF et benefits.total, que le loyer du logement change, et ajoute les lignes du logement (housing.*, electricity.*), sans oracle : elles se vérifient par la feuille et leurs citations."
   }
 }

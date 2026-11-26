@@ -392,7 +392,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*), its benefits (benefits.*), its childcare (childcare.*) and its dwelling (housing.*, electricity.*, natural-gas.*) starts with adult-1. or adult-2.");
+            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*), its benefits (benefits.*), its childcare (childcare.*), its dwelling (housing.*, electricity.*, natural-gas.*) and its sales taxes (sales-tax.*) starts with adult-1. or adult-2.");
         errors.ShouldContain($"{Couple}: lines[48].id: 'adult-3.cpp.base' names an adult the household does not have: a couple has adult-1. and adult-2.");
     }
 
@@ -404,7 +404,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
             sheet => sheet.Replace("| `benefits.total` |", "| `adult-1.benefits.total` |"));
 
         ErrorsOfCopy().ShouldContain(
-            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*), the childcare (childcare.*) and the dwelling (housing.*, electricity.*, natural-gas.*) are those of the household, without prefix.");
+            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*) and the sales taxes (sales-tax.*) are those of the household, without prefix.");
     }
 
     [Fact]
@@ -453,7 +453,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Family}: lines[{LineIndexOf(Family, "childcare.total")}].id: 'adult-2.childcare.total' names an adult: the benefits (benefits.*), the childcare (childcare.*) and the dwelling (housing.*, electricity.*, natural-gas.*) are those of the household, without prefix.");
+            $"{Family}: lines[{LineIndexOf(Family, "childcare.total")}].id: 'adult-2.childcare.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*) and the sales taxes (sales-tax.*) are those of the household, without prefix.");
         errors.ShouldContain($"{Family}: lines: no line 'childcare.total': a household with a child in childcare gives what its childcare costs.");
     }
 
@@ -593,7 +593,49 @@ public sealed partial class ReferenceCasesTests : IDisposable
             sheet => sheet.Replace("| `housing.energy` |", "| `adult-1.housing.energy` |"));
 
         ErrorsOfCopy().ShouldContain(
-            $"{Dwelling}: lines[{LineIndexOf(Dwelling, "housing.energy")}].id: 'adult-1.housing.energy' names an adult: the benefits (benefits.*), the childcare (childcare.*) and the dwelling (housing.*, electricity.*, natural-gas.*) are those of the household, without prefix.");
+            $"{Dwelling}: lines[{LineIndexOf(Dwelling, "housing.energy")}].id: 'adult-1.housing.energy' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*) and the sales taxes (sales-tax.*) are those of the household, without prefix.");
+    }
+
+    [Fact]
+    public void Reports_a_case_without_its_sales_taxes_and_a_sales_tax_of_the_other_side()
+    {
+        Copy(
+            json => json.Replace("\"id\": \"sales-tax.total\"", "\"id\": \"sales-tax.gst\""),
+            sheet => sheet.Replace("| `sales-tax.total` |", "| `sales-tax.gst` |"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Case}: lines: no line 'sales-tax.total': every case gives the sales taxes of its household on its basket.",
+            $"{Case}: lines: line 'sales-tax.gst' in a case of ottawa: it is a sales tax of gatineau, and a household pays those of the province where it lives.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_sales_tax_of_its_side_missing()
+    {
+        Copy(
+            json => json.Replace("\"id\": \"sales-tax.hst\"", "\"id\": \"sales-tax.qst\""),
+            sheet => sheet.Replace("| `sales-tax.hst` |", "| `sales-tax.qst` |"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Case}: lines: line 'sales-tax.qst' in a case of ottawa: it is a sales tax of gatineau, and a household pays those of the province where it lives.",
+            $"{Case}: lines: no line 'sales-tax.hst': a case of ottawa gives each sales tax of its side.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_sales_tax_of_a_couple_given_to_one_of_its_adults()
+    {
+        CopyCouple(
+            json => json.Replace("\"id\": \"sales-tax.total\"", "\"id\": \"adult-1.sales-tax.total\""),
+            sheet => sheet.Replace("| `sales-tax.total` |", "| `adult-1.sales-tax.total` |"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Couple}: lines[{LineIndexOf(Couple, "sales-tax.total")}].id: 'adult-1.sales-tax.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*) and the sales taxes (sales-tax.*) are those of the household, without prefix.",
+            $"{Couple}: lines: no line 'sales-tax.total': every case gives the sales taxes of its household on its basket.",
+        ]);
     }
 
     [Fact]

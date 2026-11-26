@@ -38,6 +38,10 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     // The benefits of the household (benefits.*, task 2.12), served in a line of their own (task 2.15).
     private const string BenefitsPrefix = "benefits.";
 
+    // The sales taxes of the household on its basket (sales-tax.*, task 3.8), which task 3.9 serves in a line of their own: until then,
+    // the response has none of them, and the tests never read them.
+    private const string SalesTaxPrefix = "sales-tax.";
+
     private const string BenefitsTotalLine = "benefits.total";
 
     // The Ontario energy and property tax credit, which the API never serves before the line of the housing gives a rent (decision of
@@ -626,7 +630,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     // The employment income of the adult of a reference case, and of its second adult for a couple (null otherwise), and the amount of
     // each of its annual lines, in the order of the file, without the lines of the cash flow of a commuter (withholding.*, settlement.*,
     // instalments.*, under the prefix of its adult in a couple), which CashFlowOf reads, and without its benefits (benefits.*), which
-    // BenefitsLinesOf reads.
+    // BenefitsLinesOf reads, nor its sales taxes (sales-tax.*), which no line serves before task 3.9.
     private static (decimal EmploymentIncome, decimal? SecondEmploymentIncome, IReadOnlyDictionary<string, decimal> Amounts) Case(string id)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "data", "reference-cases", "2026", $"{id}.json")));
@@ -638,7 +642,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         foreach (var line in root.GetProperty("lines").EnumerateArray())
         {
             var lineId = line.GetProperty("id").GetString()!;
-            if (!IsCashFlowLine(lineId) && !lineId.StartsWith(BenefitsPrefix, StringComparison.Ordinal))
+            if (!IsCashFlowLine(lineId) && !lineId.StartsWith(BenefitsPrefix, StringComparison.Ordinal) && !lineId.StartsWith(SalesTaxPrefix, StringComparison.Ordinal))
                 amounts.Add(lineId, line.GetProperty("amount").GetDecimal());
         }
         return (incomes[0], incomes.Length > 1 ? incomes[1] : null, amounts);

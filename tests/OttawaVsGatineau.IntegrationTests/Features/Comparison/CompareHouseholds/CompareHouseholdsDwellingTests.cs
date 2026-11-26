@@ -18,6 +18,9 @@ public sealed class CompareHouseholdsDwellingTests(PostgresDatabase database)
 {
     private static readonly string[] HousingPrefixes = ["housing.", "electricity.", "natural-gas."];
 
+    // The sales taxes of the household on its basket (sales-tax.*, task 3.8), which task 3.9 serves: until then, never read here.
+    private const string SalesTaxPrefix = "sales-tax.";
+
     public static TheoryData<string> Cases() =>
     [
         "ottawa-housing-single-city-average-55000", "ottawa-housing-single-orleans-est-55000",
@@ -50,7 +53,7 @@ public sealed class CompareHouseholdsDwellingTests(PostgresDatabase database)
         var housing = rent.Trace.Ottawa.Concat(energy.Trace.Ottawa).Select(step => (step.LineId, step.Amount));
         (ottawa ? housing : rent.Trace.Gatineau.Concat(energy.Trace.Gatineau).Select(step => (step.LineId, step.Amount)))
             .ShouldBe(lines.Where(line => HousingPrefixes.Any(prefix => line.LineId.StartsWith(prefix, StringComparison.Ordinal))));
-        foreach (var (lineId, amount) in lines.Where(line => !IsCashFlowLine(line.LineId)))
+        foreach (var (lineId, amount) in lines.Where(line => !IsCashFlowLine(line.LineId) && !line.LineId.StartsWith(SalesTaxPrefix, StringComparison.Ordinal)))
             served[lineId].ShouldBe(amount, $"{caseId}: {lineId}");
         var paid = comparison.Lines.Where(line => line.Direction == ComparisonNames.Paid).Sum(line => ottawa ? line.Ottawa : line.Gatineau);
         var received = comparison.Lines.Single(line => line.Id == "benefits");
