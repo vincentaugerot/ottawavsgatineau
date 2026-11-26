@@ -52,7 +52,12 @@ Le résultat donne, de chaque côté : le revenu brut, chaque poste, et **ce qu'
 
 ### Le cas du navetteur
 
-Un résident de Gatineau qui travaille à Ottawa paie l'impôt du Québec (province de résidence au 31 décembre), mais son employeur retient selon les règles de l'Ontario. Le simulateur montre l'écart annuel et, à part, l'effet sur la trésorerie : retenues à la source, impôt dû au Québec, acomptes, transfert d'une partie de l'impôt retenu. Chaque mécanisme est établi par une recherche sourcée avant le code ([architecture, D5](../architecture.md)). Le cas inverse (résident d'Ottawa, employeur à Gatineau) est aussi dans la v1 : sans lui, une personne qui travaille à Gatineau, dont les fonctionnaires fédéraux de Portage et des Terrasses de la Chaudière, ne pourrait pas comparer. Si la recherche ne le source pas, elle s'arrête et le dit, plutôt que de le sortir de la v1.
+L'impôt suit la province de résidence au 31 décembre ; les retenues et les cotisations suivent la province de l'établissement de l'employeur où le salarié se présente, ou auquel il est rattaché en télétravail (décision du mainteneur du 2026-11-26, sur la recherche [`../research/navetteur.md`](../research/navetteur.md), qui en donne les sources et ce qui reste à confirmer).
+
+- **Le navetteur** (résident de Gatineau, employeur à Ottawa) paie sur l'année l'impôt du Québec, l'impôt fédéral avec l'abattement, l'AE et le RQAP d'un résident du Québec, mais le RPC au lieu du RRQ. Son employeur retient l'impôt fédéral sans abattement et l'impôt de l'Ontario ; une partie de l'impôt retenu est transférée au Québec par la déclaration fédérale, et le reste dû à Revenu Québec se paie au solde ou par acomptes quand les seuils l'exigent.
+- **Le cas inverse** (résident d'Ottawa, employeur à Gatineau) paie l'impôt et l'AE d'un résident de l'Ontario, mais le RRQ au lieu du RPC ; l'impôt du Québec retenu lui est rendu par sa déclaration fédérale.
+
+Le simulateur montre l'écart annuel et, à part, l'effet sur la trésorerie : retenues à la source, transfert, solde de chaque déclaration et acomptes. Chaque mécanisme est établi par une recherche sourcée avant le code ([architecture, D5](../architecture.md)). Le cas inverse (résident d'Ottawa, employeur à Gatineau) est aussi dans la v1 : sans lui, une personne qui travaille à Gatineau, dont les fonctionnaires fédéraux de Portage et des Terrasses de la Chaudière, ne pourrait pas comparer. Si la recherche ne le source pas, elle s'arrête et le dit, plutôt que de le sortir de la v1.
 
 ## 4. Confiance et sources
 
@@ -118,7 +123,7 @@ C'est la promesse du site : **chaque chiffre renvoie à sa source**, et dit pour
 
 1. Quelles sources pour les loyers par quartier ? La SCHL publie des moyennes par zone (autorité B), sur tous les logements loués, en dessous des loyers affichés que paie un nouvel arrivant ; les rapports de loyers affichés sont privés (autorité C). À trancher par la recherche de la phase 3.
 2. Comment estimer l'assurance auto, faute de tarif public des assureurs privés ? À trancher par la recherche de la phase 3.
-3. Le traitement exact du navetteur (section 3) : à établir par la recherche de la phase 2.
+3. Le traitement exact du navetteur (section 3) : tranché le 2026-11-26 par le mainteneur, sur la réponse proposée de [`../research/navetteur.md`](../research/navetteur.md). Ses règles restent « À confirmer » jusqu'à leur contre-vérification.
 4. Les conditions de reproduction des captures de pages officielles dans un dépôt public : à vérifier avant le lancement.
 
 ## 10. Pistes techniques
