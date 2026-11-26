@@ -1,9 +1,12 @@
 using System.Globalization;
+using System.Text.Json.Serialization;
 using FluentValidation;
 using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
+using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Shared.Messaging;
 
@@ -26,19 +29,33 @@ namespace OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 // subsidized, the daily rate the household pays for it, in dollars and cents: child=8 for a child not in care, child=1,5 for a
 // subsidized place five days a week, child=3,5,54 for a place at 54 $ a day. A field of a child at fault is answered with 400 under
 // child[<index>], from 0.
-// Flat parameters, one per field of each adult, keep the household in a URL that the site shares as it is (docs/product/spec.md,
-// section 5): ?year=2026&income=85000&workplace=ottawa&secondIncome=55000&secondWorkplace=gatineau&child=1,5&child=3,5,54. The URL of
-// an adult alone stays the same, and a 400 names the field at fault.
+// Bedrooms, from the query string, optional (task 3.6): the number of bedrooms of the rented dwelling of the household, studio,
+// one-bedroom, two-bedrooms or three-bedrooms-or-more (HousingNames). With it, the comparison has the lines "Loyer" and "Électricité et
+// chauffage", and the Ontario energy and property tax credit reads the rent of Ottawa; without it, the response is that of phase 2.
+// OttawaNeighbourhood and GatineauNeighbourhood, from the query string, optional, each needing Bedrooms: the code of the neighbourhood
+// of the dwelling on that side (GET /housing/neighbourhoods), which must publish a rent for that number of bedrooms; without one, the
+// average of the city.
+// HeatingIncluded, from the query string, optional, needing Bedrooms: whether the rent includes the heating of the premises and of
+// the water, false without it.
+// Flat parameters, one per field of each adult and of the dwelling, keep the household in a URL that the site shares as it is
+// (docs/product/spec.md, section 5): ?year=2026&income=85000&workplace=ottawa&secondIncome=55000&secondWorkplace=gatineau&child=1,5
+// &child=3,5,54&bedrooms=three-bedrooms-or-more&ottawaNeighbourhood=orleans-est&gatineauNeighbourhood=le-plateau&heatingIncluded=false.
+// The URL of a household without dwelling stays the same, and a 400 names the field at fault.
 public sealed record CompareHouseholdsQuery(
     int? Year,
     decimal? Income,
     string? Workplace = null,
     decimal? SecondIncome = null,
     string? SecondWorkplace = null,
-    string[]? Child = null) : IQuery<ComparisonDto>;
+    string[]? Child = null,
+    string? Bedrooms = null,
+    string? OttawaNeighbourhood = null,
+    string? GatineauNeighbourhood = null,
+    bool? HeatingIncluded = null) : IQuery<ComparisonDto>;
 
 // Values only. The gross income of the household, that of its adults, and each adult with its income and its workplace (null without
-// one), each child with its age and its childcare (none without children), each line on both sides with its gap (Gatineau less
+// one), each child with its age and its childcare (none without children), its dwelling (left out of the response without one, so
+// that the response of a household without dwelling stays that of phase 2), each line on both sides with its gap (Gatineau less
 // Ottawa), what is left per year and per month on each side (the gross income less the lines paid plus the lines received), the assumptions the comparison makes about the household, the cash flow of each adult who works on the other side of one of its residences (none
 // without a workplace), the edition of the reference data, and the day the confidence levels were computed on.
 public sealed record ComparisonDto(
@@ -46,6 +63,7 @@ public sealed record ComparisonDto(
     decimal GrossIncome,
     IReadOnlyList<AdultDto> Adults,
     IReadOnlyList<ChildDto> Children,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DwellingDto? Dwelling,
     IReadOnlyList<LineItemDto> Lines,
     SidesDto Remaining,
     SidesDto MonthlyRemaining,
@@ -65,6 +83,10 @@ public sealed record ChildDto(int Number, int Age, ChildcareDto? Childcare);
 // The childcare of a child for the whole year: its days of care per week, whether its place is subsidized, and the daily rate of a place
 // that is not (null for a subsidized place).
 public sealed record ChildcareDto(int DaysPerWeek, bool Subsidized, decimal? DailyRate);
+
+// The rented dwelling of the household: its number of bedrooms (HousingNames), the code of its neighbourhood on each side (null for the
+// average of the city), and whether its rent includes the heating.
+public sealed record DwellingDto(string Bedrooms, string? OttawaNeighbourhood, string? GatineauNeighbourhood, bool HeatingIncluded);
 
 // An amount on each side and the gap between them, Gatineau less Ottawa.
 public sealed record SidesDto(decimal Ottawa, decimal Gatineau, decimal Gap);
@@ -118,10 +140,12 @@ public sealed record EditionDto(IReadOnlyList<int> Years, string Fingerprint);
 // the maximum of an adult, and a workplace, when given, among the codes of ComparisonNames, then the same for the second adult, when
 // given, whose workplace needs its income, then each child, when given: its age between 0 and 17, its days of care between 1 and 5 for a
 // child of 0 to 5 years only, and the daily rate of a place that is not subsidized, in dollars and cents, above zero and at most the
-// maximum of a place. The rules of the household itself stay in the domain.
+// maximum of a place, then the dwelling, when given: its number of bedrooms among the codes of HousingNames, and each neighbourhood and
+// the heating only with it, each neighbourhood a neighbourhood of its city in the reference data of the year that publishes a rent for
+// that number of bedrooms. The rules of the household itself stay in the domain.
 internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHouseholdsQuery>
 {
-    public CompareHouseholdsValidator(ComparisonReference comparisons)
+    public CompareHouseholdsValidator(ComparisonReference comparisons, HousingReference housing)
     {
         RuleFor(query => query.Year)
             .Cascade(CascadeMode.Stop)
@@ -160,6 +184,47 @@ internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHous
             if (CompareHouseholdsHandler.ErrorOf(token) is { } error)
                 context.AddFailure(error);
         });
+        RuleFor(query => query.Bedrooms)
+            .Must(bedrooms => HousingNames.BedroomsOf(bedrooms) is not null)
+            .When(query => query.Bedrooms is not null)
+            .WithMessage($"'bedrooms' must be the number of bedrooms of the dwelling: {string.Join(", ", HousingNames.AllBedrooms)}.");
+        RuleFor(query => query.OttawaNeighbourhood)
+            .Custom((code, context) => NeighbourhoodRule(housing, context, City.Ottawa, code, "ottawaNeighbourhood"))
+            .When(query => query.OttawaNeighbourhood is not null);
+        RuleFor(query => query.GatineauNeighbourhood)
+            .Custom((code, context) => NeighbourhoodRule(housing, context, City.Gatineau, code, "gatineauNeighbourhood"))
+            .When(query => query.GatineauNeighbourhood is not null);
+        RuleFor(query => query.HeatingIncluded)
+            .Must((query, _) => query.Bedrooms is not null)
+            .When(query => query.HeatingIncluded is not null)
+            .WithMessage("'heatingIncluded' needs 'bedrooms': the heating comes with the dwelling.");
+    }
+
+    // A neighbourhood of that city given with the number of bedrooms, that the reference data of the year know and that publishes a rent
+    // for it. Without a year or a number of bedrooms that the other rules accept, only the need of the number of bedrooms is checked.
+    private static void NeighbourhoodRule(HousingReference housing, ValidationContext<CompareHouseholdsQuery> context, City city, string? code, string field)
+    {
+        var query = context.InstanceToValidate;
+        if (query.Bedrooms is null)
+        {
+            context.AddFailure($"'{field}' needs 'bedrooms': the neighbourhood comes with the dwelling.");
+            return;
+        }
+
+        if (query.Year is not { } year || !housing.Years.Contains(year) || HousingNames.BedroomsOf(query.Bedrooms) is not { } bedrooms)
+            return;
+
+        var rents = housing.Parameters(year).RentsOf(city);
+        if (code is null || rents.Find(code) is not { } neighbourhood)
+        {
+            context.AddFailure(
+                $"'{field}' must be the code of a neighbourhood of {HousingNames.NameOf(city)} in {year} (GET /housing/neighbourhoods): {string.Join(", ", rents.Neighbourhoods.Select(rent => rent.Neighbourhood.Code))}.");
+            return;
+        }
+
+        if (neighbourhood.Rents.For(bedrooms) is null)
+            context.AddFailure(
+                $"'{field}': the SCHL publishes no rent of {query.Bedrooms} in {code}, only of {string.Join(", ", neighbourhood.Rents.Published.Select(HousingNames.NameOf))}: choose another neighbourhood, or the average of the city without one.");
     }
 }
 
@@ -175,7 +240,10 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             new(new Money(query.Income!.Value), ComparisonNames.WorkplaceOf(query.Workplace)),
             .. query.SecondIncome is { } secondIncome ? [new Adult(new Money(secondIncome), ComparisonNames.WorkplaceOf(query.SecondWorkplace))] : Array.Empty<Adult>(),
         ];
-        var household = new Household(query.Year!.Value, adults, (query.Child ?? []).Select(ChildOf));
+        var dwelling = query.Bedrooms is { } bedrooms
+            ? new Dwelling(HousingNames.BedroomsOf(bedrooms)!.Value, query.OttawaNeighbourhood, query.GatineauNeighbourhood, query.HeatingIncluded ?? false)
+            : null;
+        var household = new Household(query.Year!.Value, adults, (query.Child ?? []).Select(ChildOf), null, dwelling);
         var today = ConfidenceDay.Of(clock);
         var result = comparisons.Budget(household.Year).Compare(household, today);
 
@@ -188,6 +256,9 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
                 index + 1,
                 child.Age,
                 child.Childcare is { } childcare ? new ChildcareDto(childcare.DaysPerWeek, childcare.Subsidized, childcare.DailyRate?.Amount) : null))],
+            household.Dwelling is { } home
+                ? new DwellingDto(HousingNames.NameOf(home.Bedrooms), home.OttawaNeighbourhood, home.GatineauNeighbourhood, home.HeatingIncluded)
+                : null,
             [.. result.Lines.Select(ToDto)],
             new SidesDto(result.OttawaRemaining.Amount, result.GatineauRemaining.Amount, result.RemainingGap.Amount),
             new SidesDto(result.OttawaMonthlyRemaining.Amount, result.GatineauMonthlyRemaining.Amount, result.MonthlyRemainingGap.Amount),
@@ -271,7 +342,8 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
 internal static class CompareHouseholdsEndpoint
 {
     // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026&income=85000&workplace=ottawa, and
-    // for a couple &secondIncome=55000&secondWorkplace=gatineau, and for each child &child=3,5,54.
+    // for a couple &secondIncome=55000&secondWorkplace=gatineau, for each child &child=3,5,54, and for a dwelling
+    // &bedrooms=one-bedroom&ottawaNeighbourhood=orleans-est&gatineauNeighbourhood=le-plateau&heatingIncluded=true.
     public static void Map(RouteGroupBuilder group) =>
         group.MapGet("/", async ([AsParameters] CompareHouseholdsQuery query, IMediator mediator, CancellationToken cancellationToken) =>
             TypedResults.Ok(await mediator.Send(query, cancellationToken)));

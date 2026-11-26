@@ -25,6 +25,30 @@ public sealed class AssumptionTests
     }
 
     [Fact]
+    public void Says_what_the_housing_assumes_each_assumption_with_its_own_id()
+    {
+        var source = Assumption.RentSource(2026, "le quartier Kanata", "b", "la moyenne de la ville", "a");
+        source.Id.ShouldBe("housing.rent-source");
+        source.Text.ShouldContain("12 fois le loyer mensuel moyen d'octobre 2025 de l'Enquête sur les logements locatifs de la SCHL");
+        source.Text.ShouldContain("en dessous du loyer qu'un nouvel arrivant trouve affiché");
+        source.Text.ShouldContain("À Ottawa, le quartier Kanata, cote de fiabilité « b » ; à Gatineau, la moyenne de la ville, cote « a ».");
+        source.Text.ShouldNotContain("passable");
+        Assumption.RentSource(2026, "le quartier Kanata", "d", "le quartier Le Plateau", "d").Text
+            .ShouldEndWith("La cote « d » (le quartier Kanata et le quartier Le Plateau) dit une fiabilité passable : ce loyer est à prendre avec prudence.");
+
+        Assumption.RentNotEstimated.Id.ShouldBe("housing.rent-not-estimated");
+        Assumption.RentNotEstimated.Text.ShouldContain("n'estime jamais un loyer");
+        Assumption.Heating(true).Id.ShouldBe("housing.heating");
+        Assumption.Heating(true).Text.ShouldContain("est compris dans le loyer");
+        Assumption.Heating(false).Id.ShouldBe("housing.heating");
+        Assumption.Heating(false).Text.ShouldContain("gaz naturel d'Enbridge Gas à Ottawa et à l'électricité d'Hydro-Québec à Gatineau");
+        Assumption.EnergyUse.Id.ShouldBe("housing.energy-use");
+        Assumption.EnergyUse.Text.ShouldContain("la même pour tout nombre de chambres");
+        Assumption.OntarioTieredPlan.Id.ShouldBe("housing.ontario-tiered-plan");
+        Assumption.OntarioTieredPlan.Text.ShouldContain("le plan par défaut est selon l'heure de consommation");
+    }
+
+    [Fact]
     public void Says_what_the_cash_flow_assumes_each_note_with_its_own_id()
     {
         Assumption.EqualPays(10).Id.ShouldBe("cash-flow.pay-periods");

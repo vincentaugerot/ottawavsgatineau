@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-schl-methode-enquete-logements-locatifs",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.cmhc-schl.gc.ca/professionnels/marche-du-logement-donnees-et-recherche/recherche-sur-le-logement/enquetes-sur-le-logement/methodes-denquete/methode-de-lenquete-sur-les-logements-locatifs",
+  "finalUrl": "https://www.cmhc-schl.gc.ca/professionnels/marche-du-logement-donnees-et-recherche/recherche-sur-le-logement/enquetes-sur-le-logement/methodes-denquete/methode-de-lenquete-sur-les-logements-locatifs",
+  "capturedAt": "2026-11-26T09:56:43.602Z",
+  "httpStatus": 200,
+  "title": "Méthode de l’enquête sur les logements locatifs | SCHL",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": "h1",
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "07a101b353775e660d84c78a3fd3d47dc4cd60a8e97c9c633362f7e4c49249f6",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

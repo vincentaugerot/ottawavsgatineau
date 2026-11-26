@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-rncan-bdce-systemes-chauffage-appartements-ontario",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=24&page=0",
+  "finalUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=24&page=0",
+  "capturedAt": "2026-11-26T10:55:29.440Z",
+  "httpStatus": 200,
+  "title": "Secteur résidentiel Ontario Tableau 24 : Stock des systèmes de chauffage des appartements par type de système | Ressources naturelles Canada",
+  "contentType": "text/html;charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "5419605ca4f325e724640a8a338411ef3b2b3be1762242123dfded7ae1a0cee7",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

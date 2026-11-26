@@ -121,7 +121,7 @@ C'est la promesse du site : **chaque chiffre renvoie à sa source**, et dit pour
 
 ## 9. Questions ouvertes
 
-1. Quelles sources pour les loyers par quartier ? La SCHL publie des moyennes par zone (autorité B), sur tous les logements loués, en dessous des loyers affichés que paie un nouvel arrivant ; les rapports de loyers affichés sont privés (autorité C). À trancher par la recherche de la phase 3.
+1. Quelles sources pour les loyers par quartier ? Tranché le 2026-11-26 par le mainteneur, sur la recommandation de [`../research/loyers.md`](../research/loyers.md) : le loyer moyen de l'Enquête sur les logements locatifs de la SCHL (autorité B), par quartier du portail de la SCHL et par nombre de chambres, ou celui de la ville entière ; pour l'année N, l'enquête d'octobre N-1. C'est le loyer de tous les logements loués des immeubles locatifs de 3 logements ou plus, en dessous du loyer qu'un nouvel arrivant trouve affiché : le résultat le dit, et « au-delà de l'argent » donne l'écart mesuré et les règles de hausse des deux provinces. Le loyer ne change pas selon que le chauffage est compris.
 2. Comment estimer l'assurance auto, faute de tarif public des assureurs privés ? À trancher par la recherche de la phase 3.
 3. Le traitement exact du navetteur (section 3) : tranché le 2026-11-26 par le mainteneur, sur la réponse proposée de [`../research/navetteur.md`](../research/navetteur.md). Ses règles restent « À confirmer » jusqu'à leur contre-vérification.
 4. Les conditions de reproduction des captures de pages officielles dans un dépôt public : à vérifier avant le lancement.

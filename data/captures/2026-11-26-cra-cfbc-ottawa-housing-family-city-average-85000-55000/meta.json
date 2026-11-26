@@ -1,0 +1,52 @@
+{
+  "id": "2026-11-26-cra-cfbc-ottawa-housing-family-city-average-85000-55000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/calculateur-prestations-enfants-familles.html",
+  "finalUrl": "https://apps.cra-arc.gc.ca/ebci/icbc/prot/proc_ontario",
+  "capturedAt": "2026-11-26T13:45:06.748Z",
+  "httpStatus": 200,
+  "title": "Calculateur de prestations pour enfants et familles - Estimé des prestations",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "d92f09d5b10079c97f4e0d38d146aaf3193e2488691f11aecd02c059f5fe9f5f",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "cra-cfbc",
+    "case": "data/reference-cases/2026/ottawa-housing-family-city-average-85000-55000.json",
+    "inputs": {
+      "taxYear": "2025",
+      "province": "ON",
+      "maritalStatus": "MARRIED",
+      "children": "2",
+      "birthDate": "1986-01-01",
+      "child1BirthDate": "2025-01-01",
+      "child2BirthDate": "2023-01-01",
+      "spouseBirthDate": "1986-01-01",
+      "netIncome": "83873",
+      "spouseNetIncome": "43001",
+      "workingIncome": "85000",
+      "spouseWorkingIncome": "55000",
+      "rent": "24936",
+      "propertyTaxes": "0",
+      "northernOntario": "false",
+      "studentResidence": "false"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

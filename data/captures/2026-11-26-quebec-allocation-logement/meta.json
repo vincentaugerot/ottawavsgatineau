@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-quebec-allocation-logement",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-allocation-logement",
+  "finalUrl": "https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-allocation-logement",
+  "capturedAt": "2026-11-26T09:57:39.154Z",
+  "httpStatus": 200,
+  "title": "Programme Allocation-logement | Gouvernement du Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "52ec6b0de1d5fd09111d31713ecc39f31eb142d799a1b682b7236c90e5831ddd",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

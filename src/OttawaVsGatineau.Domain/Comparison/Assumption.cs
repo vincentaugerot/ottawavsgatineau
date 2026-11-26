@@ -98,6 +98,46 @@ public sealed partial record Assumption
         "benefits.family-allowance",
         "À Gatineau, l'Allocation famille de Retraite Québec n'est pas encore comptée : ses montants de janvier à juin 2027 ne sont pas publiés. Une famille de Gatineau la reçoit en plus, selon son revenu familial et le nombre de ses enfants.");
 
+    // What the lines of the housing assume (task 3.6), in the order the site shows them.
+
+    // The source of the rents and what it measures (decision of the maintainer of 2026-11-26, task 3.1; docs/product/spec.md, question
+    // 1): the average of the Rental Market Survey of the SCHL of October of the year before, below the rent that a newcomer finds; where
+    // the rent of each side is read and its reliability grade, a rent of grade d said apart.
+    public static Assumption RentSource(int year, string ottawaPlace, string ottawaGrade, string gatineauPlace, string gatineauGrade)
+    {
+        var fair = new[] { (ottawaPlace, ottawaGrade), (gatineauPlace, gatineauGrade) }.Where(rent => rent.Item2 == "d").Select(rent => rent.Item1).ToArray();
+        return new(
+            "housing.rent-source",
+            $"Le loyer est 12 fois le loyer mensuel moyen d'octobre {year - 1} de l'Enquête sur les logements locatifs de la SCHL, pour le nombre de chambres du logement : celui de tous les logements loués des immeubles locatifs d'initiative privée de trois logements ou plus, en dessous du loyer qu'un nouvel arrivant trouve affiché. Il ne change pas selon que le chauffage est compris : la SCHL ne fait aucun rajustement. À Ottawa, {ottawaPlace}, cote de fiabilité « {ottawaGrade} » ; à Gatineau, {gatineauPlace}, cote « {gatineauGrade} »."
+            + (fair.Length == 0 ? "" : $" La cote « d » ({string.Join(" et ", fair)}) dit une fiabilité passable : ce loyer est à prendre avec prudence."));
+    }
+
+    // A neighbourhood without a published rent for a number of bedrooms is never offered (decision of task 3.6).
+    public static readonly Assumption RentNotEstimated = new(
+        "housing.rent-not-estimated",
+        "Un quartier dont la SCHL ne publie pas le loyer pour ce nombre de chambres n'est pas proposé : le simulateur n'estime jamais un loyer que la SCHL supprime, et la moyenne de la ville reste toujours possible.");
+
+    // The heating included in the rent or not, and the mode of each side when it is not (decision 2 of the maintainer of 2026-11-26,
+    // task 3.3).
+    public static Assumption Heating(bool included) => included
+        ? new(
+            "housing.heating",
+            "Le chauffage des locaux et de l'eau est compris dans le loyer : le poste ne compte que l'électricité des appareils ménagers, de l'éclairage et de la climatisation, à Hydro Ottawa et à Hydro-Québec.")
+        : new(
+            "housing.heating",
+            "Le chauffage des locaux et de l'eau n'est pas compris dans le loyer : il est au gaz naturel d'Enbridge Gas à Ottawa et à l'électricité d'Hydro-Québec à Gatineau, le mode qui l'emporte dans les appartements de chaque province ; le mode des seuls logements loués n'est mesuré nulle part.");
+
+    // The energy that a dwelling uses (decision 1 of the maintainer of 2026-11-26, task 3.3) and its spread over the year
+    // (interpretation 3, task 3.4).
+    public static readonly Assumption EnergyUse = new(
+        "housing.energy-use",
+        "La consommation est celle de l'appartement moyen de la province, toutes sources d'énergie, par utilisation finale (Base de données complète sur la consommation d'énergie de Ressources naturelles Canada), la même pour tout nombre de chambres. Elle est répartie uniformément sur l'année, un douzième par mois à Ottawa et un 365e par jour à Gatineau : le chauffage se consomme surtout l'hiver, et une facture réelle passe plus souvent aux tranches et aux prix les plus hauts.");
+
+    // The bill of Hydro Ottawa (decisions 3 and 6 of the maintainer of 2026-11-26, task 3.3; interpretation 3 of task 3.4).
+    public static readonly Assumption OntarioTieredPlan = new(
+        "housing.ontario-tiered-plan",
+        "À Ottawa, l'électricité suit le plan par paliers de la grille tarifaire réglementée de la Commission de l'énergie de l'Ontario ; le plan par défaut est selon l'heure de consommation, et le foyer peut choisir. Les pertes en ligne s'appliquent aux seuls frais d'électricité, les frais par kWh de la livraison et les frais réglementaires à la consommation mesurée, et la remise de l'Ontario pour l'électricité se retranche avant la TVH.");
+
     // The notes of the cash flow of an adult who works on the other side (task 2.5), in the order the site shows them.
 
     // The ten equal pays of the reference cases (data/reference-cases/README.md, commuter).

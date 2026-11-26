@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.rds.oeb.ca/CMWebDrawer/Record/946285/File/document",
+  "finalUrl": "https://www.rds.oeb.ca/CMWebDrawer/Record/946285/File/document",
+  "capturedAt": "2026-11-26T13:20:46.473Z",
+  "httpStatus": 200,
+  "title": "Decision and Order for Enbridge Gas QRAM Q3",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 140,
+  "fileSha256": "f7d0c01868ef9ef03aa3cd8c99507327752f34e391efaf5318afa88fce1cc140",
+  "textSha256": "7c6eb4584b3a83dcc61487ab5e36383b2528bf7b0fd1c5de7307f2c463acdaae",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

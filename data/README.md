@@ -59,6 +59,36 @@ La forme des valeurs d'un sujet (leurs noms, leurs groupes, leurs listes) est fi
 - une fraction qui n'a pas d'écriture décimale exacte, comme les deux tiers, est un groupe de deux valeurs citées, `{ "numerator": ..., "denominator": ... }` (`federal/childcare` `$.childcareExpenseDeduction.earnedIncomeLimit`) ;
 - des montants qui changent en cours de période, comme ceux d'une prestation versée de juillet à juin et indexée au 1er janvier, sont une liste `periods` d'un groupe par **période d'effet** (D6) : chaque groupe a `effectiveFrom` et `effectiveUntil`, son premier et son dernier mois, deux groupes `{ "year": ..., "month": ... }` de valeurs citées (le mois de 1 à 12), puis les montants de la période. Les périodes sont dans l'ordre, chacune commence le mois qui suit la fin de la précédente, et le calcul répartit chaque montant au mois sur la partie de sa période qui tombe dans la période de versement (`quebec/benefits` `$.familyAllowance.periods`). Une valeur qui ne change pas pendant la période, comme un taux, reste hors de la liste. Un test (`ReferenceDataTests`) vérifie cette forme dans tous les fichiers ; le module qui traduit le fichier vérifie que ses périodes couvrent ce que le calcul demande.
 
+## Loyers et quartiers : `data/<année>/<ville>/rent.json`
+
+Le loyer moyen mensuel de l'Enquête sur les logements locatifs de la SCHL (décision du mainteneur du 2026-11-26, [`docs/research/loyers.md`](../docs/research/loyers.md)), pour l'année N celui de l'enquête d'octobre N−1, en dollars par mois tels que la SCHL les publie (le calcul les multiplie par 12). Un fichier par ville, `ottawa` et `gatineau` :
+
+- `cityAverage` : le loyer de la ville entière, lu dans la ligne de sa subdivision de recensement (`Ottawa (CV)`, `Gatineau (V)`) du tableau « par subdivision de recensement » ;
+- `neighbourhoods.<clé>` : le loyer de chaque quartier du portail de la SCHL qui est dans la ville et publie au moins un loyer, lu dans sa ligne du tableau « par quartier » ;
+- sous chacun, un loyer par nombre de chambres, dans l'ordre des colonnes de la SCHL : `studio`, `oneBedroom`, `twoBedrooms`, `threeBedroomsOrMore` (3 chambres et plus). Rien d'autre.
+
+Une cellule supprimée par la SCHL (`**`, coefficient de variation au-delà de 10 %) s'omet, comme toute valeur qui n'existe pas : jamais estimée. Une cellule de cote « d » (passable) s'écrit comme les autres, et sa justification le dit.
+
+**La citation d'un loyer** copie la ligne de son tableau depuis le nom de la ligne jusqu'à la colonne du loyer, chaque cellule avec sa cote, une cellule supprimée écrite `**` : `"Alta Vista 1 292 a 1 605 b"` pour `$.neighbourhoods.altaVista.oneBedroom`, `"Barrhaven/Nepean (zones rurales) ** ** ** 1 997 a"` pour un loyer de 3 chambres et plus. La dernière cellule est le loyer et sa cote de fiabilité. Ainsi une ligne qui commence comme une autre (« Centre-ville » et « Centre-ville Ouest/Fisher Park ») reste reconnue. Chaque loyer est un prix courant : sa citation porte `validUntil`, le 31 décembre de l'année qu'il sert.
+
+**Le nom d'un quartier.** Le format refuse un texte, donc :
+
+- la **clé** du quartier dans `data/` dérive du nom de sa ligne à la SCHL : sa partie avant la première barre oblique, sans parenthèses ni accents, ses mots en camelCase (`Alta Vista` donne `altaVista`, `Côte-de-Sable` `coteDeSable`, `Orléans (Es)t/Ottawa (zones rurales Est)` `orleansEst`, `Lac-des-Fées/Mont-Bleu/Hautes-Plaines` `lacDesFees`) ;
+- le **nom de la SCHL** est celui de la ligne que cite chaque loyer du quartier, au début de sa `quote` ;
+- le **code** dans l'API et l'URL du site est la clé en kebab-case (`alta-vista`), et le **nom affiché** vit dans le contrat public du module `Housing`, avec le test qui vérifie que chaque clé a son nom et chaque nom sa clé, de chaque côté (tâche 3.6). Une clé est unique dans sa ville : `centreVille` existe des deux côtés.
+
+Un test (`ReferenceDataTests`, par `RentTables`) vérifie chaque fichier `rent` : la forme ci-dessus, `validUntil` sur chaque loyer, la citation qui s'arrête à la colonne du loyer et dont la dernière cellule est la valeur, les loyers d'une même ligne cités sur la même ligne, la même source et la même capture, la clé de chaque quartier dérivée du nom de sa ligne, et la moyenne de la ville présente. Si la SCHL renomme un quartier, la clé change avec lui : la tâche qui écrit l'année le dit, pour les URL du site.
+
+## Électricité, gaz naturel, consommation et taxes de vente
+
+Écrits par la tâche 3.3 de la feuille de route, selon la décision du mainteneur du 2026-11-26 ([`docs/research/electricite-chauffage.md`](../docs/research/electricite-chauffage.md)). Chaque prix par unité s'écrit en dollars par kWh ou par m³ (`0.07065` pour 7,065 ¢/kWh). Un tarif porte ses périodes d'effet (`periods`), qui peuvent déborder l'année du fichier (novembre à avril, avril à mars), et pas de `validUntil` : il ne vieillit pas dans sa période.
+
+- `ottawa/electricity` : `periods` (le seuil mensuel du palier 1 en kWh, `tierOneThreshold`, les prix `tierOnePrice` et `tierTwoPrice` de la grille tarifaire réglementée par palier, et `ontarioElectricityRebateRate`), `delivery` et `regulatory` (les frais du barème d'Hydro Ottawa, mensuels quand leur nom commence par `monthly`, par kWh sinon), `totalLossFactor` ;
+- `gatineau/electricity` : `firstBlockDailyKwh` (la tranche du tarif D, en kWh par jour) et `periods` (`dailyAccessFee` par jour, `firstBlockPrice`, `remainingPrice`) ;
+- `ottawa/natural-gas` : `periods` (`monthlyCustomerCharge`, `deliveryBlocks`, des tranches `{ "upTo": ..., "price": ... }` en m³ par mois dont la dernière n'a pas de `upTo`, `transportationCharge`, `commodityCharge`, `costAdjustment`) et `heatingValueMegajoulesPerCubicMetre` ;
+- `<ville>/energy-use` : `apartmentAverage`, la consommation d'un appartement de la province en GJ par an, par utilisation finale (`spaceHeating`, `waterHeating`, `appliances`, `lighting`, `spaceCooling`) ;
+- `federal/sales-tax` (`gstRate`), `ontario/sales-tax` (`hstRate`) et `quebec/sales-tax` (`qstRate`), que la tâche 3.7 complète de son panier.
+
 ## Citation
 
 Chaque valeur citée porte sa citation (D3), avec exactement ces champs :

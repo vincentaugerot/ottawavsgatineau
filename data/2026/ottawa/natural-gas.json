@@ -1,0 +1,1230 @@
+{
+  "year": 2026,
+  "jurisdiction": "ottawa",
+  "subject": "natural-gas",
+  "periods": [
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-01",
+            "quote": "Application for quarterly rate adjustment mechanism commencing January 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de la décision valent à compter du 1er janvier 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 1,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-01",
+            "quote": "Application for quarterly rate adjustment mechanism commencing January 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de la décision valent à compter du 1er janvier 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-04",
+            "quote": "Application for quarterly rate adjustment mechanism commencing April 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs du 1er janvier 2026 valent jusqu’aux suivants, ceux du 1er avril 2026 : leur dernier mois est le mois d’avant."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 3,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-04",
+            "quote": "Application for quarterly rate adjustment mechanism commencing April 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs du 1er janvier 2026 valent jusqu’aux suivants, ceux du 1er avril 2026 : leur dernier mois est le mois d’avant."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "monthlyCustomerCharge": {
+        "value": 27.69,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-01",
+          "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+          "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « Monthly Customer Charge (1) »",
+          "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais mensuels du client, lus tels quels ; ils comprennent 1 $ par mois de l’avenant K (note 1). Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "deliveryBlocks": [
+        {
+          "upTo": {
+            "value": 30,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-01",
+              "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+              "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the first 30 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : jusqu’à 30 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.145727,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-01",
+              "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+              "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the first 30 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : jusqu’à 30 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 85,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-01",
+              "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+              "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 55 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : les 55 m³ suivants, jusqu’à 85 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.137344,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-01",
+              "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+              "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 55 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 55 m³ suivants, jusqu’à 85 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 170,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-01",
+              "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+              "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 85 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : les 85 m³ suivants, jusqu’à 170 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.13078,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-01",
+              "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+              "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 85 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 85 m³ suivants, jusqu’à 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "price": {
+            "value": 0.125886,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-01",
+              "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+              "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For all over 170 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : au-delà de 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        }
+      ],
+      "transportationCharge": {
+        "value": 0.056716,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-01",
+          "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+          "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « Gas Supply Transportation Charge (if applicable) »",
+          "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 3,
+            "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, écrits en dollars ; les frais de transport à Dawn (« if applicable ») ne visent pas un client qui achète son gaz à Enbridge : l’avis d’octobre 2026 ne donne qu’un frais de transport, 5,4818 ¢/m³, qui augmente de 1,32 $ par an pour 2 400 m³ depuis les 5,4267 ¢/m³ du 1er juillet, sans celui de Dawn. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "commodityCharge": {
+        "value": 0.137599,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-01",
+          "quote": "Schedule. 13.7599 $27.69 14.5727 13.7344 13.0780 12.5886 5.6716 0.9430",
+          "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « Gas Supply Commodity Charge (if applicable) »",
+          "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais d’approvisionnement en gaz d’un client qui achète son gaz à Enbridge, en ¢/m³, écrits en dollars. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "costAdjustment": {
+        "value": -0.025663,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-01",
+          "quote": "(1.9870) (2.5821) (2.5821) (2.5663) 0.0927",
+          "location": "Ordonnance EB-2025-0308, annexe, Rate Handbook, « RIDER: C GAS COST ADJUSTMENT », EGD Rate Zone, ligne « Rate 1 », colonne « Sales Service »",
+          "capture": "2026-11-26-oeb-enbridge-qram-janvier-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Avenant d’ajustement du coût du gaz d’un client qui achète son gaz à Enbridge (service de vente), en ¢/m³, écrit en dollars. Le texte extrait du PDF donne la colonne « Sales Service » de l’avenant C de bas en haut, du tarif 200 au tarif 1 : sa dernière valeur, ici entre parenthèses (un crédit) ou non, est celle du tarif 1, vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      }
+    },
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-04",
+            "quote": "Application for quarterly rate adjustment mechanism commencing April 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de la décision valent à compter du 1er avril 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 4,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-04",
+            "quote": "Application for quarterly rate adjustment mechanism commencing April 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de la décision valent à compter du 1er avril 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-07",
+            "quote": "Application for quarterly rate adjustment mechanism commencing July 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs du 1er avril 2026 valent jusqu’aux suivants, ceux du 1er juillet 2026 : leur dernier mois est le mois d’avant."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 6,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-07",
+            "quote": "Application for quarterly rate adjustment mechanism commencing July 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs du 1er avril 2026 valent jusqu’aux suivants, ceux du 1er juillet 2026 : leur dernier mois est le mois d’avant."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "monthlyCustomerCharge": {
+        "value": 27.69,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-04",
+          "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+          "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « Monthly Customer Charge (1) »",
+          "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais mensuels du client, lus tels quels ; ils comprennent 1 $ par mois de l’avenant K (note 1). Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "deliveryBlocks": [
+        {
+          "upTo": {
+            "value": 30,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-04",
+              "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+              "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the first 30 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : jusqu’à 30 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.147285,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-04",
+              "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+              "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the first 30 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : jusqu’à 30 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 85,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-04",
+              "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+              "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 55 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : les 55 m³ suivants, jusqu’à 85 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.138902,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-04",
+              "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+              "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 55 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 55 m³ suivants, jusqu’à 85 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 170,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-04",
+              "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+              "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 85 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : les 85 m³ suivants, jusqu’à 170 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.132338,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-04",
+              "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+              "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 85 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 85 m³ suivants, jusqu’à 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "price": {
+            "value": 0.127444,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-04",
+              "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+              "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For all over 170 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : au-delà de 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        }
+      ],
+      "transportationCharge": {
+        "value": 0.06251,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-04",
+          "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+          "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « Gas Supply Transportation Charge (if applicable) »",
+          "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 3,
+            "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, écrits en dollars ; les frais de transport à Dawn (« if applicable ») ne visent pas un client qui achète son gaz à Enbridge : l’avis d’octobre 2026 ne donne qu’un frais de transport, 5,4818 ¢/m³, qui augmente de 1,32 $ par an pour 2 400 m³ depuis les 5,4267 ¢/m³ du 1er juillet, sans celui de Dawn. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "commodityCharge": {
+        "value": 0.101745,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-04",
+          "quote": "Schedule. 10.1745 $27.69 14.7285 13.8902 13.2338 12.7444 6.2510 0.9430",
+          "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « Gas Supply Commodity Charge (if applicable) »",
+          "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais d’approvisionnement en gaz d’un client qui achète son gaz à Enbridge, en ¢/m³, écrits en dollars. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "costAdjustment": {
+        "value": -0.025697,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-04",
+          "quote": "(2.2852) (2.5732) (2.5732) (2.5697)",
+          "location": "Ordonnance EB-2026-0091, annexe, Rate Handbook, « RIDER: C GAS COST ADJUSTMENT », EGD Rate Zone, ligne « Rate 1 », colonne « Sales Service »",
+          "capture": "2026-11-26-oeb-enbridge-qram-avril-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Avenant d’ajustement du coût du gaz d’un client qui achète son gaz à Enbridge (service de vente), en ¢/m³, écrit en dollars. Le texte extrait du PDF donne la colonne « Sales Service » de l’avenant C de bas en haut, du tarif 200 au tarif 1 : sa dernière valeur, ici entre parenthèses (un crédit) ou non, est celle du tarif 1, vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      }
+    },
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-07",
+            "quote": "Application for quarterly rate adjustment mechanism commencing July 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de la décision valent à compter du 1er juillet 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 7,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-07",
+            "quote": "Application for quarterly rate adjustment mechanism commencing July 1, 2026",
+            "location": "Page de titre de la décision",
+            "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de la décision valent à compter du 1er juillet 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "enbridge-tarif-1-octobre-2026",
+            "quote": "Les frais de gaz consommé à partir du 1er octobre 2026 seront calculés en fonction des nouveaux tarifs approuvés,",
+            "location": "Avis du tarif 1 d’octobre 2026, version française, section « Ajustement tarifaire »",
+            "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs du 1er juillet 2026 valent jusqu’aux suivants, ceux du 1er octobre 2026 : leur dernier mois est septembre."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 9,
+          "citation": {
+            "source": "enbridge-tarif-1-octobre-2026",
+            "quote": "Les frais de gaz consommé à partir du 1er octobre 2026 seront calculés en fonction des nouveaux tarifs approuvés,",
+            "location": "Avis du tarif 1 d’octobre 2026, version française, section « Ajustement tarifaire »",
+            "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs du 1er juillet 2026 valent jusqu’aux suivants, ceux du 1er octobre 2026 : leur dernier mois est septembre."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "monthlyCustomerCharge": {
+        "value": 27.69,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-07",
+          "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+          "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « Monthly Customer Charge (1) »",
+          "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais mensuels du client, lus tels quels ; ils comprennent 1 $ par mois de l’avenant K (note 1). Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "deliveryBlocks": [
+        {
+          "upTo": {
+            "value": 30,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-07",
+              "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+              "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the first 30 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : jusqu’à 30 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.143745,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-07",
+              "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+              "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the first 30 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : jusqu’à 30 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 85,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-07",
+              "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+              "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 55 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : les 55 m³ suivants, jusqu’à 85 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.135362,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-07",
+              "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+              "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 55 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 55 m³ suivants, jusqu’à 85 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 170,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-07",
+              "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+              "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 85 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : les 85 m³ suivants, jusqu’à 170 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.128798,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-07",
+              "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+              "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For the next 85 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 85 m³ suivants, jusqu’à 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "price": {
+            "value": 0.123904,
+            "citation": {
+              "source": "oeb-enbridge-qram-2026-07",
+              "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+              "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « For all over 170 m³ per month »",
+              "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : au-delà de 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        }
+      ],
+      "transportationCharge": {
+        "value": 0.054267,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-07",
+          "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+          "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « Gas Supply Transportation Charge (if applicable) »",
+          "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 3,
+            "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, écrits en dollars ; les frais de transport à Dawn (« if applicable ») ne visent pas un client qui achète son gaz à Enbridge : l’avis d’octobre 2026 ne donne qu’un frais de transport, 5,4818 ¢/m³, qui augmente de 1,32 $ par an pour 2 400 m³ depuis les 5,4267 ¢/m³ du 1er juillet, sans celui de Dawn. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "commodityCharge": {
+        "value": 0.103025,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-07",
+          "quote": "Schedule. 10.3025 $27.69 14.3745 13.5362 12.8798 12.3904 5.4267 0.9430",
+          "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RATE: 1 RESIDENTIAL SERVICE », « MONTHLY RATES AND CHARGES », ligne « Gas Supply Commodity Charge (if applicable) »",
+          "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais d’approvisionnement en gaz d’un client qui achète son gaz à Enbridge, en ¢/m³, écrits en dollars. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "costAdjustment": {
+        "value": -0.001686,
+        "citation": {
+          "source": "oeb-enbridge-qram-2026-07",
+          "quote": "(1.3265) (0.2272) (0.2272) (0.1686) 0.1682",
+          "location": "Ordonnance EB-2026-0156, annexe, Rate Handbook, « RIDER: C GAS COST ADJUSTMENT », EGD Rate Zone, ligne « Rate 1 », colonne « Sales Service »",
+          "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Avenant d’ajustement du coût du gaz d’un client qui achète son gaz à Enbridge (service de vente), en ¢/m³, écrit en dollars. Le texte extrait du PDF donne la colonne « Sales Service » de l’avenant C de bas en haut, du tarif 200 au tarif 1 : sa dernière valeur, ici entre parenthèses (un crédit) ou non, est celle du tarif 1, vérifiée sur la page du PDF."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      }
+    },
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "enbridge-tarif-1-octobre-2026",
+            "quote": "Les frais de gaz consommé à partir du 1er octobre 2026 seront calculés en fonction des nouveaux tarifs approuvés,",
+            "location": "Avis du tarif 1 d’octobre 2026, version française, section « Ajustement tarifaire »",
+            "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les nouveaux tarifs valent pour le gaz consommé à partir du 1er octobre 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 10,
+          "citation": {
+            "source": "enbridge-tarif-1-octobre-2026",
+            "quote": "Les frais de gaz consommé à partir du 1er octobre 2026 seront calculés en fonction des nouveaux tarifs approuvés,",
+            "location": "Avis du tarif 1 d’octobre 2026, version française, section « Ajustement tarifaire »",
+            "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les nouveaux tarifs valent pour le gaz consommé à partir du 1er octobre 2026, lu tel quel."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-07",
+            "quote": "in accordance with the Quarterly Rate Adjustment Mechanism (QRAM),",
+            "location": "Décision EB-2026-0156, section 1 « Introduction »",
+            "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 3,
+              "justification": "Les tarifs d’Enbridge changent au plus tôt au trimestre suivant (mécanisme trimestriel) : ceux du 1er octobre 2026 valent au moins jusqu’en décembre 2026, la fin de l’année que le fichier sert."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        },
+        "month": {
+          "value": 12,
+          "citation": {
+            "source": "oeb-enbridge-qram-2026-07",
+            "quote": "in accordance with the Quarterly Rate Adjustment Mechanism (QRAM),",
+            "location": "Décision EB-2026-0156, section 1 « Introduction »",
+            "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+            "recordedOn": "2026-11-26",
+            "interpretation": {
+              "level": 3,
+              "justification": "Les tarifs d’Enbridge changent au plus tôt au trimestre suivant (mécanisme trimestriel) : ceux du 1er octobre 2026 valent au moins jusqu’en décembre 2026, la fin de l’année que le fichier sert."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-26"
+            }
+          }
+        }
+      },
+      "monthlyCustomerCharge": {
+        "value": 27.69,
+        "citation": {
+          "source": "enbridge-tarif-1-octobre-2026",
+          "quote": "Frais pour le client 27,69 $ Frais mensuels Aucun changement",
+          "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « Frais pour le client »",
+          "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais mensuels du client au 1er octobre 2026, lus tels quels ; ils comprennent 1 $ par mois de l’avenant K."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "deliveryBlocks": [
+        {
+          "upTo": {
+            "value": 30,
+            "citation": {
+              "source": "enbridge-tarif-1-octobre-2026",
+              "quote": "30 premiers m³ 14,2691 ¢/m³",
+              "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « 30 premiers m³ »",
+              "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : jusqu’à 30 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.142691,
+            "citation": {
+              "source": "enbridge-tarif-1-octobre-2026",
+              "quote": "30 premiers m³ 14,2691 ¢/m³",
+              "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « 30 premiers m³ »",
+              "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : jusqu’à 30 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 85,
+            "citation": {
+              "source": "enbridge-tarif-1-octobre-2026",
+              "quote": "55 m³ suivants 13,4308 ¢/m³",
+              "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « 55 m³ suivants »",
+              "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : les 55 m³ suivants, jusqu’à 85 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.134308,
+            "citation": {
+              "source": "enbridge-tarif-1-octobre-2026",
+              "quote": "55 m³ suivants 13,4308 ¢/m³",
+              "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « 55 m³ suivants »",
+              "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 55 m³ suivants, jusqu’à 85 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 170,
+            "citation": {
+              "source": "enbridge-tarif-1-octobre-2026",
+              "quote": "85 m³ suivants 12,7744 ¢/m³",
+              "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « 85 m³ suivants »",
+              "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 2,
+                "justification": "Plafond cumulé de la tranche, en m³ par mois : les 85 m³ suivants, jusqu’à 170 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          },
+          "price": {
+            "value": 0.127744,
+            "citation": {
+              "source": "enbridge-tarif-1-octobre-2026",
+              "quote": "85 m³ suivants 12,7744 ¢/m³",
+              "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « 85 m³ suivants »",
+              "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 85 m³ suivants, jusqu’à 170 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "price": {
+            "value": 0.12285,
+            "citation": {
+              "source": "enbridge-tarif-1-octobre-2026",
+              "quote": "Plus de 170 m³ 12,2850 ¢/m³",
+              "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « Plus de 170 m³ »",
+              "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : au-delà de 170 m³."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        }
+      ],
+      "transportationCharge": {
+        "value": 0.054818,
+        "citation": {
+          "source": "enbridge-tarif-1-octobre-2026",
+          "quote": "Transport vers Enbridge 5,4818 ¢/m³ 1,32 $",
+          "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « Transport vers Enbridge »",
+          "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, lus tels quels, écrits en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "commodityCharge": {
+        "value": 0.094741,
+        "citation": {
+          "source": "enbridge-tarif-1-octobre-2026",
+          "quote": "l’approvisionnement en gaz* 9,4741 ¢/m³ (19,88 $)",
+          "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « Taxe sur les produits de base pour l’approvisionnement en gaz »",
+          "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Frais d’approvisionnement en gaz du 1er octobre 2026, en ¢/m³, lus tels quels, écrits en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      },
+      "costAdjustment": {
+        "value": 0.005322,
+        "citation": {
+          "source": "enbridge-tarif-1-octobre-2026",
+          "quote": "Ajustement des coûts 0,5322 ¢/m³ 16,82 $",
+          "location": "Avis du tarif 1 d’octobre 2026, version française, tableau « Tarifs au 1er octobre 2026 », ligne « Ajustement des coûts »",
+          "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
+          "recordedOn": "2026-11-26",
+          "interpretation": {
+            "level": 1,
+            "justification": "Ajustement des coûts, un montant à payer, somme de ses éléments (approvisionnement, transport, livraison), en ¢/m³, écrit en dollars."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-26"
+          }
+        }
+      }
+    }
+  ],
+  "heatingValueMegajoulesPerCubicMetre": {
+    "value": 39.08,
+    "citation": {
+      "source": "oeb-enbridge-qram-2026-07",
+      "quote": "$178.347/10³m³ ($4.564/GJ @ 39.08 MJ/m³)",
+      "location": "Décision EB-2026-0156, section « Gas Supply Commodity Charge », prix de référence d’Enbridge",
+      "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 3,
+        "justification": "Pouvoir calorifique, en MJ par m³, que la CEO prend pour passer du prix par m³ au prix par GJ ; il sert à passer des GJ de RNCan aux m³ de la facture (le pouvoir calorifique réel varie d’un mois à l’autre)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-26"
+      }
+    }
+  }
+}

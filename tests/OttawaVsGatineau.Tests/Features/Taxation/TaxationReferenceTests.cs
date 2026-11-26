@@ -1,4 +1,5 @@
 using OttawaVsGatineau.Domain.Sources;
+using OttawaVsGatineau.Domain.Taxation;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
 
@@ -213,6 +214,27 @@ public sealed class TaxationReferenceTests
         dependants.OntarioEligibleDependant.Maximum.Amount.ShouldBe(Catalog.Value(2026, Jurisdiction.Ontario, IncomeTaxReference.Subject, IncomeTaxReference.EligibleDependantAmountMaximum).Value);
         dependants.OntarioDependantChild.AmountPerChild.Amount.ShouldBe(Catalog.Value(2026, Jurisdiction.Ontario, IncomeTaxReference.Subject, IncomeTaxReference.TaxReductionDependantChildAmount).Value);
         Should.Throw<KeyNotFoundException>(() => Reference.Dependants(2025)).Message.ShouldContain("data/2025/federal/income-tax.json");
+    }
+
+    [Fact]
+    public void Gives_every_parameter_of_the_taxes_and_contributions_of_a_year_in_one_value_object()
+    {
+        var parameters = Reference.Parameters(2026);
+
+        parameters.ShouldBe(new TaxationParameters(
+            2026,
+            Reference.FederalPayroll(2026),
+            Reference.FederalIncomeTax(2026),
+            Reference.OntarioIncomeTax(2026),
+            Reference.QuebecPayroll(2026),
+            Reference.QuebecIncomeTax(2026),
+            Reference.QuebecCommuterPayroll(2026),
+            Reference.OntarioCommuterPayroll(2026),
+            Reference.QuebecCommuterCashFlow(2026),
+            Reference.OntarioCommuterCashFlow(2026),
+            Reference.Couple(2026),
+            Reference.Dependants(2026)));
+        Should.Throw<KeyNotFoundException>(() => Reference.Parameters(2025)).Message.ShouldContain("data/2025/federal/payroll.json");
     }
 
     [Fact]

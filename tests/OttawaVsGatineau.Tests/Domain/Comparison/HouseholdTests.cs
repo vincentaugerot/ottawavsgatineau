@@ -1,6 +1,7 @@
 using OttawaVsGatineau.Domain;
 using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
+using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Taxation;
 
 namespace OttawaVsGatineau.Tests.Domain.Comparison;
@@ -150,5 +151,29 @@ public sealed class HouseholdTests
     public void Refuses_a_negative_annual_rent()
     {
         Should.Throw<DomainException>(() => new Household(2026, [new Adult(new Money(30000m))], [], new Money(-0.01m))).Message.ShouldContain("rent");
+    }
+
+    [Fact]
+    public void Holds_its_dwelling_and_equals_only_a_household_with_the_same()
+    {
+        var adult = new Adult(new Money(30000m));
+        var dwelling = new Dwelling(Bedrooms.OneBedroom, "orleans-est", null, false);
+
+        var household = new Household(2026, [adult], [], null, dwelling);
+
+        household.Dwelling.ShouldBe(dwelling);
+        household.AnnualRent.ShouldBeNull();
+        new Household(2026, [adult]).Dwelling.ShouldBeNull();
+        household.ShouldBe(new Household(2026, [adult], [], null, new Dwelling(Bedrooms.OneBedroom, "orleans-est", null, false)));
+        household.GetHashCode().ShouldBe(new Household(2026, [adult], [], null, new Dwelling(Bedrooms.OneBedroom, "orleans-est", null, false)).GetHashCode());
+        household.ShouldNotBe(new Household(2026, [adult]));
+        household.ShouldNotBe(new Household(2026, [adult], [], null, new Dwelling(Bedrooms.OneBedroom, "orleans-est", null, true)));
+    }
+
+    [Fact]
+    public void Refuses_an_annual_rent_of_its_own_with_a_dwelling()
+    {
+        Should.Throw<DomainException>(() => new Household(2026, [new Adult(new Money(30000m))], [], new Money(18000m), new Dwelling(Bedrooms.Studio, null, null, false)))
+            .Message.ShouldContain("rent of its neighbourhood");
     }
 }

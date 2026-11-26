@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-finances-quebec-bulletin-2026-4",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4.pdf",
+  "finalUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4.pdf",
+  "capturedAt": "2026-11-26T09:23:58.050Z",
+  "httpStatus": 200,
+  "title": "Bulletin d’information 2026-4 - Introduction de mesures fiscales pour soutenir les Québécois face à la hausse du coût de la vie et harmonisation avec certaines mesures fiscales fédérales annoncées dans la Mise à jour économique du printemps de 2026",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 11,
+  "fileSha256": "d7d971c932cdc70faed2df3527bb65281921bc26e14ff7d2a453946d5c785331",
+  "textSha256": "3416375be6a9563ffac5ee2bc700ac9543b3ce112ff0d750321c8f078a9a08f5",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -3,6 +3,7 @@ using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
+using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
 
@@ -13,7 +14,11 @@ public sealed class CompareHouseholdsValidatorTests
 {
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
 
-    private readonly CompareHouseholdsValidator _validator = new(ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), Catalog.Edition));
+    private static readonly HousingReference Housing = HousingReference.From(Catalog);
+
+    private readonly CompareHouseholdsValidator _validator = new(
+        ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), Housing, Catalog.Edition),
+        Housing);
 
     [Theory]
     [InlineData(0)]
@@ -180,5 +185,64 @@ public sealed class CompareHouseholdsValidatorTests
 
         result.ShouldHaveValidationErrorFor(query => query.Child).WithErrorMessage("'child' is given for at most 10 children.");
         result.Errors.Count.ShouldBe(1);
+    }
+
+    [Theory]
+    [InlineData("studio", null, null, null)]
+    [InlineData("one-bedroom", "orleans-est", "le-plateau", true)]
+    [InlineData("three-bedrooms-or-more", "barrhaven", null, false)]
+    public void Accepts_a_dwelling_whose_neighbourhoods_publish_a_rent_for_its_bedrooms(string bedrooms, string? ottawa, string? gatineau, bool? heatingIncluded)
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Bedrooms: bedrooms, OttawaNeighbourhood: ottawa, GatineauNeighbourhood: gatineau, HeatingIncluded: heatingIncluded))
+            .ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Theory]
+    [InlineData("four-bedrooms")]
+    [InlineData("Studio")]
+    [InlineData("")]
+    public void Refuses_a_number_of_bedrooms_that_is_not_one_of_its_codes_and_names_them(string bedrooms)
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Bedrooms: bedrooms))
+            .ShouldHaveValidationErrorFor(query => query.Bedrooms)
+            .WithErrorMessage("'bedrooms' must be the number of bedrooms of the dwelling: studio, one-bedroom, two-bedrooms, three-bedrooms-or-more.");
+    }
+
+    [Fact]
+    public void Refuses_a_neighbourhood_or_the_heating_without_bedrooms()
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, OttawaNeighbourhood: "kanata", GatineauNeighbourhood: "le-plateau", HeatingIncluded: true));
+
+        result.ShouldHaveValidationErrorFor(query => query.OttawaNeighbourhood).WithErrorMessage("'ottawaNeighbourhood' needs 'bedrooms': the neighbourhood comes with the dwelling.");
+        result.ShouldHaveValidationErrorFor(query => query.GatineauNeighbourhood).WithErrorMessage("'gatineauNeighbourhood' needs 'bedrooms': the neighbourhood comes with the dwelling.");
+        result.ShouldHaveValidationErrorFor(query => query.HeatingIncluded).WithErrorMessage("'heatingIncluded' needs 'bedrooms': the heating comes with the dwelling.");
+    }
+
+    [Fact]
+    public void Refuses_a_neighbourhood_that_its_city_does_not_have_and_names_those_it_has()
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Bedrooms: "one-bedroom", OttawaNeighbourhood: "le-plateau", GatineauNeighbourhood: "hull"));
+
+        result.Errors.Single(error => error.PropertyName == nameof(CompareHouseholdsQuery.OttawaNeighbourhood)).ErrorMessage
+            .ShouldStartWith("'ottawaNeighbourhood' must be the code of a neighbourhood of ottawa in 2026 (GET /housing/neighbourhoods): alta-vista, ");
+        result.Errors.Single(error => error.PropertyName == nameof(CompareHouseholdsQuery.GatineauNeighbourhood)).ErrorMessage
+            .ShouldContain("of gatineau in 2026 (GET /housing/neighbourhoods): centre-ville, ");
+    }
+
+    [Fact]
+    public void Refuses_a_neighbourhood_that_publishes_no_rent_for_the_bedrooms_and_names_those_it_publishes()
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Bedrooms: "studio", OttawaNeighbourhood: "barrhaven"))
+            .ShouldHaveValidationErrorFor(query => query.OttawaNeighbourhood)
+            .WithErrorMessage("'ottawaNeighbourhood': the SCHL publishes no rent of studio in barrhaven, only of three-bedrooms-or-more: choose another neighbourhood, or the average of the city without one.");
+    }
+
+    [Fact]
+    public void Checks_only_the_need_of_bedrooms_for_a_year_or_bedrooms_that_the_other_rules_refuse()
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2025, 85000m, Bedrooms: "studio", OttawaNeighbourhood: "nowhere"))
+            .ShouldNotHaveValidationErrorFor(query => query.OttawaNeighbourhood);
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Bedrooms: "four", OttawaNeighbourhood: "nowhere"))
+            .ShouldNotHaveValidationErrorFor(query => query.OttawaNeighbourhood);
     }
 }

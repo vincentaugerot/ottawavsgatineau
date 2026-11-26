@@ -113,6 +113,32 @@ internal sealed partial record ReferenceCase(
         return json.RootElement.GetProperty("household").TryGetProperty("annualRent", out var rent) ? new Money(rent.GetDecimal()) : null;
     }
 
+    // The eight households in a dwelling of task 3.4, each compared to itself on the other side of the river (data/reference-cases/README.md,
+    // pairs): an adult alone and a family, in the average of the city or in a neighbourhood.
+    public static TheoryData<string> Housing() =>
+    [
+        "ottawa-housing-single-city-average-55000", "ottawa-housing-single-orleans-est-55000",
+        "ottawa-housing-family-city-average-85000-55000", "ottawa-housing-family-orleans-est-85000-55000",
+        "gatineau-housing-single-city-average-55000", "gatineau-housing-single-le-plateau-55000",
+        "gatineau-housing-family-city-average-85000-55000", "gatineau-housing-family-le-plateau-85000-55000",
+    ];
+
+    // The prefixes of the lines of the housing (task 3.4): the rent, the bills of electricity and of natural gas, and their total.
+    public static readonly string[] HousingPrefixes = ["housing.", "electricity.", "natural-gas."];
+
+    // The dwelling of the household of the case (task 3.4): the code of its number of bedrooms, the code of its neighbourhood on the side
+    // of the case (null for the average of the city), and whether its rent includes the heating; null when the case gives none.
+    public static (string Bedrooms, string? Neighbourhood, bool HeatingIncluded)? DwellingOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return json.RootElement.GetProperty("household").TryGetProperty("dwelling", out var dwelling)
+            ? (
+                dwelling.GetProperty("bedrooms").GetString()!,
+                dwelling.TryGetProperty("neighbourhood", out var neighbourhood) ? neighbourhood.GetString() : null,
+                dwelling.GetProperty("heatingIncluded").GetBoolean())
+            : null;
+    }
+
     // The same case without its lines whose identifier starts with one of the prefixes.
     public ReferenceCase Except(params string[] prefixes) =>
         this with { Lines = [.. Lines.Where(line => !prefixes.Any(prefix => line.Id.StartsWith(prefix, StringComparison.Ordinal)))] };

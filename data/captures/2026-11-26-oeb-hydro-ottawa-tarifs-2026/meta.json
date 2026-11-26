@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-oeb-hydro-ottawa-tarifs-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.rds.oeb.ca/CMWebDrawer/Record/943758/File/document",
+  "finalUrl": "https://www.rds.oeb.ca/CMWebDrawer/Record/943758/File/document",
+  "capturedAt": "2026-11-26T10:54:30.331Z",
+  "httpStatus": 200,
+  "title": "Decision and Rate Order",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 25,
+  "fileSha256": "cdbdf1cae954ec9163f58070a4ac22a19e2eeed8f4e3bb998b36f7d46139e46c",
+  "textSha256": "c8f352f2935625597f4f95da76633e76c3d4e89ba094d8c29057caa07642b51b",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

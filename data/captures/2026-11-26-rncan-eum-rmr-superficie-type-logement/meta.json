@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-rncan-eum-rmr-superficie-type-logement",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=9&page=1",
+  "finalUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=9&page=1",
+  "capturedAt": "2026-11-26T10:55:50.042Z",
+  "httpStatus": 200,
+  "title": "Tableau 2.5 − Superficie moyenne chauffée du logement (mètres carrés) par RMR et type de logement | Ressources naturelles Canada",
+  "contentType": "text/html;charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "5bd2e4278aa5b7bef3efc5608e579a530528ec55d6e663bfa908a50804431069",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,48 @@
+Grille des tarifs d’électricité
+Hausse au 1er avril 2026, 3 % pour la clientèle aux tarifs domestiques,
+3,8 % aux tarifs généraux et au tarif L
+Article
+1er avril
+2025
+Article
+1er avril
+2026
+Tarif, option,
+modalité ou
+composante de prix
+Description Prix au
+1er avril
+2025
+Prix au
+1er avril
+2026
+Variation
+2025-
+2026
+2.5 2.5 Tarif D Frais d’accès au réseau, par jour 46,154 ¢ 46,154 ¢ 0,0 %
+Jusqu’à 40 kWh d’énergie par jour, par kWh 6,905 ¢ 7,065 ¢ 2,3 %
+Reste de l’énergie, par kWh 10,652 ¢ 11,142 ¢ 4,6 %
+2.15 2.15 Tarif DP Jusqu’à 1 200 kWh d’énergie par mois, par kWh 6,678 ¢ 6,878 ¢ 3,0 %
+Reste de l’énergie, par kWh 10,153 ¢ 10,458 ¢ 3,0 %
+Prime de puissance, par kW au-delà de 50 kW – Période d’été 5,213 $ 5,369 $ 3,0 %
+Prime de puissance, par kW au-delà de 50 kW – Période d’hiver 7,054 $ 7,266 $ 3,0 %
+Minimum par mois – Électricité monophasée 13,833 $ 13,833 $ 0,0 %
+Minimum par mois – Électricité triphasée 20,750 $ 20,750 $ 0,0 %
+2.23 2.23 Tarif DM Frais d’accès au réseau, par jour x multiplicateur 46,154 ¢ 46,154 ¢ 0,0 %
+Jusqu’à 40 kWh d’énergie par jour, par kWh × multiplicateur 6,905 ¢ 7,065 ¢ 2,3 %
+Reste de l’énergie, par kWh 10,652 ¢ 11,142 ¢ 4,6 %
+Prime de puissance, par kW au-delà de 50 kW ou de 4 kW × multiplicateur 7,054 $ 7,266 $ 3,0 %
+2.34 2.34 Tarif DT Frais d’accès au réseau, par jour × multiplicateur 46,154 ¢ 46,154 ¢ 0,0 %
+Énergie, par kWh – Température égale ou supérieure à –12 °C ou à –15 °C 4,963 ¢ 5,131 ¢ 3,4 %
+Énergie, par kWh – Température inférieure à –12 °C ou à –15 °C 29,018 ¢ 30,001 ¢ 3,4 %
+Prime de puissance, par kW au-delà de 50 kW ou de 4 kW × multiplicateur 7,054 $ 7,266 $ 3,0 %
+2.51 2.51 Mesurage net pour
+autoproducteur ou
+autoproductrice –
+Option I
+Solde non utilisé de la banque de surplus,
+rémunéré au coût moyen de fourniture, par kWh
+4,600 ¢ 4,730 ¢ 2,8 %
+2.64 2.64 Option de crédit
+hivernal – Tarif D
+Crédit pour énergie effacée, par kWh 56,786 ¢ 58,490 ¢ 3,0 %

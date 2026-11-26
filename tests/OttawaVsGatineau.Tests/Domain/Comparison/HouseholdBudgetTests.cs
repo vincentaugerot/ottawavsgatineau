@@ -2,10 +2,12 @@ using OttawaVsGatineau.Domain;
 using OttawaVsGatineau.Domain.Benefits;
 using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
+using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
 using OttawaVsGatineau.Tests.Domain.Benefits;
 using OttawaVsGatineau.Tests.Domain.Childcare;
+using OttawaVsGatineau.Tests.Domain.Housing;
 using OttawaVsGatineau.Tests.Domain.Sources;
 using static OttawaVsGatineau.Tests.Domain.Comparison.ComparisonSamples;
 using static OttawaVsGatineau.Tests.Domain.Taxation.TaxationSamples;
@@ -308,47 +310,13 @@ public sealed class HouseholdBudgetTests
     [Fact]
     public void Refuses_missing_parameters()
     {
-        object?[] valid =
-        [
-            FederalPayroll(), FederalIncomeTax(), OntarioIncomeTax(), new[] { OntarioValue }, QuebecPayroll(), QuebecIncomeTax(), new[] { QuebecValue },
-            QuebecCommuterPayroll(), new[] { QuebecCommuterValue }, OntarioCommuterPayroll(), new[] { OntarioCommuterValue },
-            QuebecCommuterCashFlow(), new[] { QuebecCommuterCashFlowValue }, OntarioCommuterCashFlow(), new[] { OntarioCommuterCashFlowValue },
-            Couple(), new[] { OntarioCoupleValue }, new[] { QuebecCoupleValue },
-            Dependants(), new[] { OntarioSingleParentValue }, new[] { QuebecSingleParentValue }, new[] { OntarioChildrenValue },
-            ChildcareSamples.Parameters(), new[] { FederalChildcareValue }, new[] { OttawaChildcareValue }, new[] { GatineauChildcareValue },
-            BenefitsSamples.Parameters(), new[] { OttawaBenefitsValue }, new[] { OttawaChildrenBenefitsValue }, new[] { OttawaRentBenefitsValue },
-            new[] { GatineauBenefitsValue }, new[] { GatineauChildrenBenefitsValue },
-            Edition,
-        ];
-        string?[] messages =
-        [
-            null, null, null, null, null, null, null, "commuter", null, "reverse case", null, "cash flow of the commuter", null,
-            "cash flow of the reverse case", null, "couple", null, null, "dependants", "parent without spouse in Ottawa",
-            "parent without spouse in Gatineau", "children in Ottawa", "parameters of the childcare", "federal deduction for child care expenses",
-            "childcare in Ottawa", "childcare in Gatineau", "parameters of the benefits", "benefits in Ottawa", "benefits of the children in Ottawa",
-            "benefits of a rent in Ottawa", "benefits in Gatineau", "benefits of the children in Gatineau", "edition",
-        ];
-
-        Construct(valid).Year.ShouldBe(2026);
-        for (var index = 0; index < valid.Length; index++)
-        {
-            var arguments = (object?[])valid.Clone();
-            arguments[index] = null;
-            var exception = Should.Throw<DomainException>(() => Construct(arguments), $"parameter {index}");
-            if (messages[index] is { } message)
-                exception.Message.ShouldContain(message);
-        }
+        Should.Throw<DomainException>(() => new HouseholdBudget(null!, Childcare(), Benefits(), Housing(), Edition)).Message.ShouldContain("taxes and contributions");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), null!, Benefits(), Housing(), Edition)).Message.ShouldContain("parameters of the childcare");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), null!, Housing(), Edition)).Message.ShouldContain("parameters of the benefits");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), null!, Edition)).Message.ShouldContain("parameters of the housing");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), Housing(), null!)).Message.ShouldContain("edition");
+        new HouseholdBudget(Taxation(), Childcare(), Benefits(), Housing(), Edition).Year.ShouldBe(2026);
     }
-
-    // The constructor of the budget on its 33 parameters, in their order.
-    private static HouseholdBudget Construct(object?[] a) => new(
-        (FederalPayrollParameters)a[0]!, (FederalIncomeTaxParameters)a[1]!, (OntarioIncomeTaxParameters)a[2]!, (CitedValue[])a[3]!,
-        (QuebecPayrollParameters)a[4]!, (QuebecIncomeTaxParameters)a[5]!, (CitedValue[])a[6]!, (QuebecCommuterPayrollParameters)a[7]!,
-        (CitedValue[])a[8]!, (OntarioCommuterPayrollParameters)a[9]!, (CitedValue[])a[10]!, (QuebecCommuterCashFlowParameters)a[11]!,
-        (CitedValue[])a[12]!, (OntarioCommuterCashFlowParameters)a[13]!, (CitedValue[])a[14]!, (CoupleParameters)a[15]!, (CitedValue[])a[16]!,
-        (CitedValue[])a[17]!, (DependantParameters)a[18]!, (CitedValue[])a[19]!, (CitedValue[])a[20]!, (CitedValue[])a[21]!,
-        (ChildcareParameters)a[22]!, (CitedValue[])a[23]!, (CitedValue[])a[24]!, (CitedValue[])a[25]!, (BenefitsParameters)a[26]!,
-        (CitedValue[])a[27]!, (CitedValue[])a[28]!, (CitedValue[])a[29]!, (CitedValue[])a[30]!, (CitedValue[])a[31]!, (ReferenceEdition)a[32]!);
 
     [Fact]
     public void Refuses_a_cash_flow_without_cited_values()
@@ -510,6 +478,107 @@ public sealed class HouseholdBudgetTests
     }
 
     [Fact]
+    public void A_household_with_a_dwelling_pays_its_rent_and_its_electricity_and_heating_after_the_benefits()
+    {
+        var household = new Household(2026, [new Adult(Dollars(30000m))], [], null, HousingSamples.Dwelling());
+
+        var result = Budget().Compare(household, SourcesSamples.Today);
+
+        result.Lines.Select(line => line.Id).ShouldBe([LineItem.TaxesAndContributions, LineItem.Benefits, LineItem.Rent, LineItem.Energy]);
+        var housing = HousingSamples.Parameters();
+        var (ottawa, gatineau) = (housing.OttawaCost(household.Dwelling!), housing.GatineauCost(household.Dwelling!));
+        var rent = result.Lines.Single(line => line.Id == LineItem.Rent);
+        rent.ShouldBe(new LineItem(
+            LineItem.Rent,
+            HouseholdBudget.RentLabel,
+            LineDirection.Paid,
+            Dollars(14400m),
+            Dollars(12000m),
+            new LineConfidence(
+                [Housing().RentOf(City.Ottawa, null, Bedrooms.OneBedroom).Value, Housing().RentOf(City.Gatineau, null, Bedrooms.OneBedroom).Value], SourcesSamples.Today),
+            ottawa.RentTrace,
+            gatineau.RentTrace));
+        var energy = result.Lines.Single(line => line.Id == LineItem.Energy);
+        energy.ShouldBe(new LineItem(
+            LineItem.Energy,
+            HouseholdBudget.EnergyLabel,
+            LineDirection.Paid,
+            Dollars(2960.46m),
+            Dollars(1784.41m),
+            new LineConfidence([OttawaElectricityValue, OttawaNaturalGasValue, GatineauElectricityValue, GatineauHeatingValue], SourcesSamples.Today),
+            ottawa.EnergyTrace,
+            gatineau.EnergyTrace));
+        var withoutDwelling = Budget().Compare(new Household(2026, [new Adult(Dollars(30000m))], []), SourcesSamples.Today);
+        result.OttawaRemaining.ShouldBe(withoutDwelling.OttawaRemaining - Dollars(14400m) - Dollars(2960.46m) + BenefitsOf(result).Ottawa - BenefitsOf(withoutDwelling).Ottawa);
+        result.GatineauRemaining.ShouldBe(withoutDwelling.GatineauRemaining - Dollars(12000m) - Dollars(1784.41m));
+    }
+
+    [Fact]
+    public void A_household_with_a_dwelling_has_the_Ontario_energy_and_property_tax_credit_on_the_rent_of_Ottawa_and_the_assumptions_of_its_housing()
+    {
+        var result = Budget().Compare(new Household(2026, [new Adult(Dollars(30000m))], [], null, HousingSamples.Dwelling()), SourcesSamples.Today);
+
+        BenefitsOf(result).OttawaTrace.Step("benefits.ontario-energy-property.occupancy-cost").Amount.ShouldBe(Dollars(2880m));
+        result.Assumptions.Select(assumption => assumption.Id).ShouldBe(
+        [
+            "workplace.employer-on-each-side", "benefits.payment-period", "benefits.solidarity-housing", "benefits.gatineau-no-workers-benefit",
+            "benefits.groceries-2027-supplement", "housing.rent-source", "housing.rent-not-estimated", "housing.heating", "housing.energy-use", "housing.ontario-tiered-plan",
+        ]);
+        result.Assumptions.ShouldContain(Assumption.RentSource(2026, "la moyenne de la ville", "a", "la moyenne de la ville", "a"));
+        result.Assumptions.ShouldContain(Assumption.Heating(false));
+    }
+
+    [Fact]
+    public void A_dwelling_whose_rent_includes_the_heating_pays_the_electricity_alone_and_reads_none_of_the_values_of_the_heating()
+    {
+        var result = Budget().Compare(new Household(2026, [new Adult(Dollars(30000m))], [], null, HousingSamples.Dwelling(heatingIncluded: true)), SourcesSamples.Today);
+
+        var energy = result.Lines.Single(line => line.Id == LineItem.Energy);
+        energy.Ottawa.ShouldBe(Dollars(2392.63m));
+        energy.Gatineau.ShouldBe(Dollars(1049.72m));
+        energy.OttawaTrace.FindStep(NaturalGasBill.TotalLine).ShouldBeNull();
+        energy.Confidence.ShouldBe(new LineConfidence([OttawaElectricityValue, GatineauElectricityValue], SourcesSamples.Today));
+        result.Assumptions.ShouldContain(Assumption.Heating(true));
+    }
+
+    [Fact]
+    public void A_dwelling_in_a_neighbourhood_pays_its_rent_and_says_its_name_and_a_fair_grade()
+    {
+        var dwelling = HousingSamples.Dwelling(Bedrooms.TwoBedrooms, ottawa: "kanata", gatineau: "le-plateau");
+
+        var result = Budget().Compare(new Household(2026, [new Adult(Dollars(30000m))], [], null, dwelling), SourcesSamples.Today);
+
+        var rent = result.Lines.Single(line => line.Id == LineItem.Rent);
+        rent.Ottawa.ShouldBe(Dollars(20400m));
+        rent.Gatineau.ShouldBe(Dollars(15600m));
+        var source = result.Assumptions.Single(assumption => assumption.Id == "housing.rent-source");
+        source.ShouldBe(Assumption.RentSource(2026, "le quartier Kanata", "d", "le quartier Le Plateau", "a"));
+        source.Text.ShouldContain("La cote « d » (le quartier Kanata) dit une fiabilité passable");
+    }
+
+    [Fact]
+    public void Never_estimates_a_rent_that_the_neighbourhood_does_not_publish()
+    {
+        var household = new Household(2026, [new Adult(Dollars(30000m))], [], null, HousingSamples.Dwelling(Bedrooms.Studio, ottawa: "kanata"));
+
+        Should.Throw<DomainException>(() => Budget().Compare(household, SourcesSamples.Today)).Message.ShouldContain("publishes no rent");
+    }
+
+    [Fact]
+    public void Refuses_housing_parameters_of_another_year()
+    {
+        var housing = HousingSamples.Parameters();
+        var other = new HousingParameters(
+            2027, housing.OttawaRents, housing.GatineauRents, housing.OttawaEnergyUse, housing.GatineauEnergyUse,
+            new HydroOttawaTariff([new HydroOttawaPeriod(HousingSamples.Months(1, 12, 2027), 600m, 0.1m, 0.2m, new Rate(0.1m))], housing.OttawaElectricity.Delivery, housing.OttawaElectricity.Regulatory, 1.05m),
+            new HydroQuebecTariff(40m, [new HydroQuebecPeriod(HousingSamples.Months(1, 12, 2027), 0.4m, 0.06m, 0.1m)]),
+            new EnbridgeTariff([new EnbridgePeriod(HousingSamples.Months(1, 12, 2027), Dollars(25m), HousingSamples.Blocks(), 0.04m, 0.2m, 0m)], 40m),
+            housing.GstRate, housing.HstRate, housing.QstRate);
+
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), ComparisonSamples.Housing(other), Edition));
+    }
+
+    [Fact]
     public void The_children_add_their_benefits_their_values_and_their_assumptions()
     {
         var household = new Household(2026, [new Adult(Dollars(30000m))], [new Child(3, null), new Child(10, null)]);
@@ -558,8 +627,6 @@ public sealed class HouseholdBudgetTests
     private static Household CoupleOf(decimal first, Workplace? firstWorkplace, decimal second, Workplace? secondWorkplace) =>
         new(2026, [new Adult(Dollars(first), firstWorkplace), new Adult(Dollars(second), secondWorkplace)]);
 
-    private static FederalPayrollParameters FederalPayroll() => new(2026, Cpp(), Ei());
-
     private static HouseholdBudget Budget(CitedValue[]? ontarioValues = null, CitedValue[]? quebecValues = null) =>
         Build(ontarioValues: ontarioValues, quebecValues: quebecValues);
 
@@ -581,37 +648,68 @@ public sealed class HouseholdBudgetTests
         CitedValue[]? ottawaBenefitsValues = null,
         ReferenceEdition? edition = null) =>
         new(
-            FederalPayroll(),
-            FederalIncomeTax(),
-            OntarioIncomeTax(),
+            Taxation(
+                ontarioValues, quebecIncomeTax, quebecValues, quebecCommuterPayroll, quebecCommuterValues, ontarioCommuterPayroll, ontarioCommuterValues,
+                quebecCommuterCashFlowValues, ontarioCommuterCashFlowValues, couple, ontarioCoupleValues, quebecCoupleValues),
+            Childcare(),
+            Benefits(benefits, ottawaBenefitsValues),
+            Housing(),
+            edition ?? Edition);
+
+    // What the budget reads of Taxation: valid parameters of 2026 and one cited value per situation, each replaced by the one given.
+    private static CitedTaxation Taxation(
+        CitedValue[]? ontarioValues = null,
+        QuebecIncomeTaxParameters? quebecIncomeTax = null,
+        CitedValue[]? quebecValues = null,
+        QuebecCommuterPayrollParameters? quebecCommuterPayroll = null,
+        CitedValue[]? quebecCommuterValues = null,
+        OntarioCommuterPayrollParameters? ontarioCommuterPayroll = null,
+        CitedValue[]? ontarioCommuterValues = null,
+        CitedValue[]? quebecCommuterCashFlowValues = null,
+        CitedValue[]? ontarioCommuterCashFlowValues = null,
+        CoupleParameters? couple = null,
+        CitedValue[]? ontarioCoupleValues = null,
+        CitedValue[]? quebecCoupleValues = null) =>
+        new(
+            new TaxationParameters(
+                2026,
+                FederalPayroll(),
+                FederalIncomeTax(),
+                OntarioIncomeTax(),
+                QuebecPayroll(),
+                quebecIncomeTax ?? QuebecIncomeTax(),
+                quebecCommuterPayroll ?? QuebecCommuterPayroll(),
+                ontarioCommuterPayroll ?? OntarioCommuterPayroll(),
+                QuebecCommuterCashFlow(),
+                OntarioCommuterCashFlow(),
+                couple ?? Couple(),
+                Dependants()),
             ontarioValues ?? [OntarioValue],
-            QuebecPayroll(),
-            quebecIncomeTax ?? QuebecIncomeTax(),
             quebecValues ?? [QuebecValue],
-            quebecCommuterPayroll ?? QuebecCommuterPayroll(),
             quebecCommuterValues ?? [QuebecCommuterValue],
-            ontarioCommuterPayroll ?? OntarioCommuterPayroll(),
             ontarioCommuterValues ?? [OntarioCommuterValue],
-            QuebecCommuterCashFlow(),
             quebecCommuterCashFlowValues ?? [QuebecCommuterCashFlowValue],
-            OntarioCommuterCashFlow(),
             ontarioCommuterCashFlowValues ?? [OntarioCommuterCashFlowValue],
-            couple ?? Couple(),
             ontarioCoupleValues ?? [OntarioCoupleValue],
             quebecCoupleValues ?? [QuebecCoupleValue],
-            Dependants(),
             [OntarioSingleParentValue],
             [QuebecSingleParentValue],
-            [OntarioChildrenValue],
-            ChildcareSamples.Parameters(),
-            [FederalChildcareValue],
-            [OttawaChildcareValue],
-            [GatineauChildcareValue],
+            [OntarioChildrenValue]);
+
+    // What the budget reads of Childcare: valid parameters of 2026 and one cited value per side.
+    private static CitedChildcare Childcare() =>
+        new(ChildcareSamples.Parameters(), [FederalChildcareValue], [OttawaChildcareValue], [GatineauChildcareValue]);
+
+    // What the budget reads of Housing: the parameters of the tests and one cited value per rent and per situation.
+    private static CitedHousing Housing() => ComparisonSamples.Housing();
+
+    // What the budget reads of Benefits: valid parameters of 2026 and one cited value per situation, each replaced by the one given.
+    private static CitedBenefits Benefits(BenefitsParameters? benefits = null, CitedValue[]? ottawaBenefitsValues = null) =>
+        new(
             benefits ?? BenefitsSamples.Parameters(),
             ottawaBenefitsValues ?? [OttawaBenefitsValue],
             [OttawaChildrenBenefitsValue],
             [OttawaRentBenefitsValue],
             [GatineauBenefitsValue],
-            [GatineauChildrenBenefitsValue],
-            edition ?? Edition);
+            [GatineauChildrenBenefitsValue]);
 }

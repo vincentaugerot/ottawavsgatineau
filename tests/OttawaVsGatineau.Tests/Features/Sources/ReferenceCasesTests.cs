@@ -24,6 +24,14 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
     private const string FamilyWorksheet = "docs/reference-cases/2026/gatineau-family-unsubsidized-85000-55000.md";
 
+    // A family in a dwelling of a neighbourhood above the average of Ottawa, heated with natural gas (task 3.4).
+    private const string Dwelling = "data/reference-cases/2026/ottawa-housing-family-orleans-est-85000-55000.json";
+
+    private const string DwellingWorksheet = "docs/reference-cases/2026/ottawa-housing-family-orleans-est-85000-55000.md";
+
+    private const string DwellingBlock =
+        "\"dwelling\": {\n      \"neighbourhood\": \"orleans-est\",\n      \"bedrooms\": \"three-bedrooms-or-more\",\n      \"heatingIncluded\": false,\n      \"heating\": \"natural-gas\"\n    }";
+
     private const string PdocFlow = "\"flow\": \"cra-pdoc\",";
 
     private const string TaxTipsFlow = "\"flow\": \"taxtips-ontario\",";
@@ -169,6 +177,24 @@ public sealed partial class ReferenceCasesTests : IDisposable
             "data/reference-cases/2026/gatineau-family-subsidized-85000-55000.json",
             "data/reference-cases/2026/gatineau-family-unsubsidized-85000-55000.json",
             "data/reference-cases/2026/gatineau-family-school-age-125000-0.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
+    public void The_eight_households_in_a_dwelling_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/ottawa-housing-single-city-average-55000.json",
+            "data/reference-cases/2026/ottawa-housing-single-orleans-est-55000.json",
+            "data/reference-cases/2026/ottawa-housing-family-city-average-85000-55000.json",
+            "data/reference-cases/2026/ottawa-housing-family-orleans-est-85000-55000.json",
+            "data/reference-cases/2026/gatineau-housing-single-city-average-55000.json",
+            "data/reference-cases/2026/gatineau-housing-single-le-plateau-55000.json",
+            "data/reference-cases/2026/gatineau-housing-family-city-average-85000-55000.json",
+            "data/reference-cases/2026/gatineau-housing-family-le-plateau-85000-55000.json",
         ];
 
         ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
@@ -366,7 +392,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*), its benefits (benefits.*) and its childcare (childcare.*) starts with adult-1. or adult-2.");
+            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*), its benefits (benefits.*), its childcare (childcare.*) and its dwelling (housing.*, electricity.*, natural-gas.*) starts with adult-1. or adult-2.");
         errors.ShouldContain($"{Couple}: lines[48].id: 'adult-3.cpp.base' names an adult the household does not have: a couple has adult-1. and adult-2.");
     }
 
@@ -378,7 +404,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
             sheet => sheet.Replace("| `benefits.total` |", "| `adult-1.benefits.total` |"));
 
         ErrorsOfCopy().ShouldContain(
-            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*) and the childcare (childcare.*) are those of the household, without prefix.");
+            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*), the childcare (childcare.*) and the dwelling (housing.*, electricity.*, natural-gas.*) are those of the household, without prefix.");
     }
 
     [Fact]
@@ -427,7 +453,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Family}: lines[{LineIndexOf(Family, "childcare.total")}].id: 'adult-2.childcare.total' names an adult: the benefits (benefits.*) and the childcare (childcare.*) are those of the household, without prefix.");
+            $"{Family}: lines[{LineIndexOf(Family, "childcare.total")}].id: 'adult-2.childcare.total' names an adult: the benefits (benefits.*), the childcare (childcare.*) and the dwelling (housing.*, electricity.*, natural-gas.*) are those of the household, without prefix.");
         errors.ShouldContain($"{Family}: lines: no line 'childcare.total': a household with a child in childcare gives what its childcare costs.");
     }
 
@@ -451,6 +477,123 @@ public sealed partial class ReferenceCasesTests : IDisposable
         Copy(json => json.Replace("\"annualRent\": 18000.00", "\"annualRent\": -1.005"));
 
         ErrorsOfCopy().ShouldBe([$"{Case}: household.annualRent: -1.005 is not an amount in dollars and cents, zero or more."]);
+    }
+
+    [Fact]
+    public void Accepts_a_copy_of_a_real_dwelling()
+    {
+        CopyDwelling();
+
+        ErrorsOfCopy().ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Reports_a_dwelling_whose_neighbourhood_or_number_of_bedrooms_is_outside_the_format()
+    {
+        CopyDwelling(json => json
+            .Replace("\"neighbourhood\": \"orleans-est\"", "\"neighbourhood\": \"Orleans_Est\"")
+            .Replace("\"bedrooms\": \"three-bedrooms-or-more\"", "\"bedrooms\": \"three-bedrooms\""));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Dwelling}: household.dwelling.neighbourhood: 'Orleans_Est' is not a code of a neighbourhood, lowercase words joined by single hyphens, such as orleans-est.",
+            $"{Dwelling}: household.dwelling.bedrooms: 'three-bedrooms' is none of studio, one-bedroom, two-bedrooms, three-bedrooms-or-more.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_neighbourhood_that_publishes_no_rent_for_the_number_of_bedrooms_of_the_dwelling()
+    {
+        CopyDwelling(json => json.Replace("\"neighbourhood\": \"orleans-est\"", "\"neighbourhood\": \"kanata\""));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Dwelling}: household.dwelling: no rent at $.neighbourhoods.kanata.threeBedroomsOrMore of data/2026/ottawa/rent.json: the neighbourhood 'kanata' publishes none for three-bedrooms-or-more.",
+        ]);
+
+        CopyDwelling(json => json.Replace("\"neighbourhood\": \"orleans-est\"", "\"neighbourhood\": \"le-plateau\""));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Dwelling}: household.dwelling: no rent at $.neighbourhoods.lePlateau.threeBedroomsOrMore of data/2026/ottawa/rent.json: the neighbourhood 'le-plateau' publishes none for three-bedrooms-or-more.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_an_annual_rent_that_is_not_12_times_the_rent_of_the_dwelling_and_a_dwelling_without_its_rent()
+    {
+        CopyDwelling(json => json.Replace("\"annualRent\": 33192.00", "\"annualRent\": 18000.00"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Dwelling}: household.annualRent: 18000.00 is not 12 times the monthly rent of the dwelling, $.neighbourhoods.orleansEst.threeBedroomsOrMore of data/2026/ottawa/rent.json, 33192.",
+        ]);
+
+        CopyDwelling(json => json.Replace("\n      \"neighbourhood\": \"orleans-est\",", ""));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Dwelling}: household.annualRent: 33192.00 is not 12 times the monthly rent of the dwelling, $.cityAverage.threeBedroomsOrMore of data/2026/ottawa/rent.json, 24936.",
+        ]);
+
+        CopyDwelling(json => json.Replace("    \"annualRent\": 33192.00,\n", ""));
+
+        ErrorsOfCopy().ShouldContain($"{Dwelling}: household.annualRent: missing: a household with a dwelling pays its rent.");
+    }
+
+    [Fact]
+    public void Reports_a_heating_given_with_a_rent_that_includes_it_missing_without_it_or_of_the_other_side()
+    {
+        CopyDwelling(json => json.Replace("\"heatingIncluded\": false", "\"heatingIncluded\": true"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Dwelling}: household.dwelling.heating: 'natural-gas' for a rent that includes the heating: the household pays none, the field is absent.",
+        ]);
+
+        CopyDwelling(json => json.Replace(",\n      \"heating\": \"natural-gas\"", ""));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Dwelling}: household.dwelling.heating: missing: a household whose rent does not include the heating pays it, and the case names it.",
+            $"{Dwelling}: lines: lines natural-gas.* for a dwelling that natural gas does not heat: they are its gas bill.",
+        ]);
+
+        CopyDwelling(json => json.Replace("\"heating\": \"natural-gas\"", "\"heating\": \"electricity\""));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Dwelling}: household.dwelling.heating: 'electricity' is not the heating of the side ottawa, 'natural-gas' (decision of the maintainer of 2026-11-26, task 3.3).",
+            $"{Dwelling}: lines: lines natural-gas.* for a dwelling that natural gas does not heat: they are its gas bill.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_the_lines_of_a_dwelling_without_it_and_a_dwelling_without_its_rent_line()
+    {
+        CopyDwelling(json => json.Replace($",\n    {DwellingBlock}", ""));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Dwelling}: lines: lines of the dwelling (housing.*, electricity.*, natural-gas.*) for a household without one: they are computed on its dwelling, household.dwelling.",
+        ]);
+
+        CopyDwelling(
+            json => json.Replace("\"id\": \"housing.rent\"", "\"id\": \"electricity.access-fee\""),
+            sheet => sheet.Replace("| `housing.rent` |", "| `electricity.access-fee` |"));
+
+        ErrorsOfCopy().ShouldBe([$"{Dwelling}: lines: no line 'housing.rent': a household with a dwelling gives its rent and its electricity and heating."]);
+    }
+
+    [Fact]
+    public void Reports_a_line_of_the_dwelling_of_a_couple_given_to_one_of_its_adults()
+    {
+        CopyDwelling(
+            json => json.Replace("\"id\": \"housing.energy\"", "\"id\": \"adult-1.housing.energy\""),
+            sheet => sheet.Replace("| `housing.energy` |", "| `adult-1.housing.energy` |"));
+
+        ErrorsOfCopy().ShouldContain(
+            $"{Dwelling}: lines[{LineIndexOf(Dwelling, "housing.energy")}].id: 'adult-1.housing.energy' names an adult: the benefits (benefits.*), the childcare (childcare.*) and the dwelling (housing.*, electricity.*, natural-gas.*) are those of the household, without prefix.");
     }
 
     [Fact]
@@ -692,6 +835,13 @@ public sealed partial class ReferenceCasesTests : IDisposable
     {
         Write(Family, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Family)).ReplaceLineEndings("\n")));
         Write(FamilyWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, FamilyWorksheet)).ReplaceLineEndings("\n")));
+    }
+
+    // Copies the real family in a dwelling heated with natural gas and its worksheet into the folder of the test, each changed by its function.
+    private void CopyDwelling(Func<string, string>? json = null, Func<string, string>? sheet = null)
+    {
+        Write(Dwelling, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Dwelling)).ReplaceLineEndings("\n")));
+        Write(DwellingWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, DwellingWorksheet)).ReplaceLineEndings("\n")));
     }
 
     // The index of a line in the lines of a real case, as an error names it.

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-schl-mise-a-jour-mi-annee-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.cmhc-schl.gc.ca/observateur-logement/2026/mise-a-jour-sur-le-marche-locatif-de-mi-annee-2026",
+  "finalUrl": "https://www.cmhc-schl.gc.ca/observateur-logement/2026/mise-a-jour-sur-le-marche-locatif-de-mi-annee-2026",
+  "capturedAt": "2026-11-26T09:57:07.502Z",
+  "httpStatus": 200,
+  "title": "Mise à jour sur le marché locatif de mi-année 2026 | SCHL",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": "h1",
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "6c41b5540f22a4993121a2eadb416d1e3dd0a552cbe655932ae69e9621b307e2",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

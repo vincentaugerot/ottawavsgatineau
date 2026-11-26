@@ -1,0 +1,52 @@
+{
+  "id": "2026-11-26-cra-cfbc-ottawa-housing-family-orleans-est-85000-55000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/calculateur-prestations-enfants-familles.html",
+  "finalUrl": "https://apps.cra-arc.gc.ca/ebci/icbc/prot/proc_ontario",
+  "capturedAt": "2026-11-26T13:45:45.107Z",
+  "httpStatus": 200,
+  "title": "Calculateur de prestations pour enfants et familles - Estimé des prestations",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "537784e88da6c96fbf76aee6664b2752219258b77092c468259465dafecc29a8",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "cra-cfbc",
+    "case": "data/reference-cases/2026/ottawa-housing-family-orleans-est-85000-55000.json",
+    "inputs": {
+      "taxYear": "2025",
+      "province": "ON",
+      "maritalStatus": "MARRIED",
+      "children": "2",
+      "birthDate": "1986-01-01",
+      "child1BirthDate": "2025-01-01",
+      "child2BirthDate": "2023-01-01",
+      "spouseBirthDate": "1986-01-01",
+      "netIncome": "83873",
+      "spouseNetIncome": "43001",
+      "workingIncome": "85000",
+      "spouseWorkingIncome": "55000",
+      "rent": "33192",
+      "propertyTaxes": "0",
+      "northernOntario": "false",
+      "studentResidence": "false"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

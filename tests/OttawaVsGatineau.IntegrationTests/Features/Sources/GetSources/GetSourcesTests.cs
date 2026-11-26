@@ -11,6 +11,7 @@ using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
+using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Sources.GetSources;
 using OttawaVsGatineau.Features.Taxation;
@@ -263,7 +264,7 @@ public sealed class GetSourcesTests(PostgresDatabase database)
 
     private static readonly ChildcareReference Childcare = ChildcareReference.From(Embedded);
 
-    private static readonly ComparisonReference Comparisons = ComparisonReference.From(Taxation, Childcare, BenefitsReference.From(Embedded), Embedded.Edition);
+    private static readonly ComparisonReference Comparisons = ComparisonReference.From(Taxation, Childcare, BenefitsReference.From(Embedded), HousingReference.From(Embedded), Embedded.Edition);
 
     // The application on the catalog of the tests, its clock at that instant.
     private static WebApplicationFactory<Program> App(AppFactory app, DateTimeOffset now) =>

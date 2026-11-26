@@ -1,0 +1,24 @@
+{
+  "year": 2026,
+  "jurisdiction": "quebec",
+  "subject": "sales-tax",
+  "qstRate": {
+    "value": 0.09975,
+    "citation": {
+      "source": "arc-taux-tps-tvh",
+      "quote": "Québec 5 % 9,975 %",
+      "location": "Tableau « Taux de TPS/TVH et de TVP », ligne « Québec », colonne « TVP »",
+      "capture": "2026-11-26-arc-taux-tps-tvh",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 1,
+        "justification": "Taux de la TVQ, la taxe provinciale du Québec, lu tel quel sur la page de l’ARC, qui le donne sans le fixer (décision du mainteneur du 2026-11-26), écrit en fraction."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-26"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-oeb-prix-electricite-2025-11",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://hydroottawa.com/sites/default/files/2025-11/HOL-RPP-RATES-2025-11-F.pdf",
+  "finalUrl": "https://hydroottawa.com/sites/default/files/2025-11/HOL-RPP-RATES-2025-11-F.pdf",
+  "capturedAt": "2026-11-26T10:54:32.552Z",
+  "httpStatus": 200,
+  "title": "HOL-RPP-RATES-2025-11-FRE.pdf",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 1,
+  "fileSha256": "6a5dc853b0d2fd00a873a3f889994a48066bd87d68b17b98748c1eafe0bf3510",
+  "textSha256": "13f4c96b63945d4abe83ad5300e05116e6b7bab1ea972ad10986455300a17675",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

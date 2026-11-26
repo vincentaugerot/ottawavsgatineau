@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-enbridge-tarif-1-octobre-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.enbridgegas.com/-/media/Extranet-Pages/ontario/residential/myaccount/rates/EGD---Rate-1---System-Notice.pdf",
+  "finalUrl": "https://www.enbridgegas.com/-/media/Extranet-Pages/ontario/residential/myaccount/rates/EGD---Rate-1---System-Notice.pdf",
+  "capturedAt": "2026-11-26T10:54:53.683Z",
+  "httpStatus": 200,
+  "title": "Natural gas rates have changed - Rate 1 | Les tarifs de gaz naturel ont changé - Tarif 1 | Enbridge Gas Ontario",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 4,
+  "fileSha256": "37646f463eec18756cf0bcdeab2c5e29a2eb0101a64a0d556967763afb68fbad",
+  "textSha256": "672cd5c6a0e0f9e38dc221b73487b5d525a5dee3ec5dba9ec060faa91299f1ce",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

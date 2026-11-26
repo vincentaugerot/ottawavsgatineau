@@ -82,6 +82,24 @@
       "language": "fr"
     },
     {
+      "id": "finances-quebec-bulletin-2026-4",
+      "publisher": "Ministère des Finances du Québec",
+      "title": "Bulletin d’information 2026-4, Introduction de mesures fiscales pour soutenir les Québécois face à la hausse du coût de la vie et harmonisation avec certaines mesures fiscales fédérales annoncées dans la Mise à jour économique du printemps de 2026",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4.pdf",
+      "authority": "A",
+      "authorityJustification": "Bulletin d’information du 25 mai 2026 du ministère des Finances du Québec, qui conçoit la politique fiscale du Québec et y annonce les mesures fiscales que la législation reprendra : il instaure le versement spécial pour l’épicerie et l’énergie et en fixe le montant, les conditions d’admissibilité et la date de versement ; aucune valeur n’en est citée, il justifie d’écarter ce versement des cas (travail E de la phase 3).",
+      "language": "fr"
+    },
+    {
+      "id": "finances-quebec-bulletin-2026-4-information-complementaire",
+      "publisher": "Ministère des Finances du Québec",
+      "title": "Soutenir les Québécois face à la hausse du coût de la vie : document explicatif",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4_Information_complementaire.pdf",
+      "authority": "A",
+      "authorityJustification": "Document explicatif du 25 mai 2026 du ministère des Finances du Québec, publié avec son bulletin d’information 2026-4 : il présente le versement spécial pour l’épicerie et l’énergie, ses montants par type de ménage et le crédit d’impôt pour la solidarité de juillet 2025 à juin 2026 qui y donne droit ; aucune valeur n’en est citée, il justifie d’écarter ce versement des cas (travail E de la phase 3).",
+      "language": "fr"
+    },
+    {
       "id": "quebec-loi-2023-chapitre-19",
       "publisher": "Éditeur officiel du Québec",
       "title": "Loi modifiant la Loi sur les impôts, la Loi sur la taxe de vente du Québec et d’autres dispositions (projet de loi no 27, 2023, chapitre 19)",
@@ -737,6 +755,339 @@
       "authority": "A",
       "authorityJustification": "Page de Retraite Québec, qui administre et verse l’Allocation famille et ses suppléments : elle donne le supplément pour l’achat de fournitures scolaires de l’année scolaire 2026-2027 et dit quand les montants sont rajustés (en janvier) et recalculés selon le revenu familial (en juillet).",
       "language": "fr"
+    },
+    {
+      "id": "schl-loyers-quartiers-ottawa",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Ottawa – Loyer moyen, selon le nombre de chambres par quartier",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1265&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=24",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 des logements d’initiative privée (appartements et maisons en rangée) de la partie ontarienne de la RMR, par quartier et par nombre de chambres, avec la cote de fiabilité de chaque estimation.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-quartiers-gatineau",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Gatineau – Loyer moyen, selon le nombre de chambres par quartier",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1264&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=24",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 des logements d’initiative privée (appartements et maisons en rangée) de la partie québécoise de la RMR, par quartier et par nombre de chambres, avec la cote de fiabilité de chaque estimation.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-subdivisions-ottawa",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Ottawa – Loyer moyen, selon le nombre de chambres par subdivision de recensement",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1265&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=22",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 par subdivision de recensement de la partie ontarienne de la RMR, dont la ville d’Ottawa (CV) entière, par nombre de chambres.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-subdivisions-gatineau",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Gatineau – Loyer moyen, selon le nombre de chambres par subdivision de recensement",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1264&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=22",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 par subdivision de recensement de la partie québécoise de la RMR, dont la ville de Gatineau (V) entière, par nombre de chambres.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-zones-ottawa",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Ottawa – Loyer moyen, selon le nombre de chambres par zone",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1265&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=25",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 par zone d’enquête de la partie ontarienne de la RMR, par nombre de chambres.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-loyers-zones-gatineau",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Gatineau – Loyer moyen, selon le nombre de chambres par zone",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&GeographyId=1264&CategoryLevel1=March%C3%A9%20locatif%20primaire&CategoryLevel2=Loyer%20moyen%20%28%24%29&ColumnField=2&RowField=25",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure les loyers par son Enquête sur les logements locatifs d’octobre sans les fixer : le loyer moyen d’octobre 2025 par zone d’enquête de la partie québécoise de la RMR, par nombre de chambres.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-methode-enquete-logements-locatifs",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Méthode de l’enquête sur les logements locatifs",
+      "url": "https://www.cmhc-schl.gc.ca/professionnels/marche-du-logement-donnees-et-recherche/recherche-sur-le-logement/enquetes-sur-le-logement/methodes-denquete/methode-de-lenquete-sur-les-logements-locatifs",
+      "authority": "B",
+      "authorityJustification": "Page de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mène l’Enquête sur les logements locatifs : elle définit ce que mesurent ses loyers (logements vacants ou occupés, services compris ou non) et ses cotes de fiabilité, sans fixer aucun loyer.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-rapport-marche-locatif-2025",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Rapport sur le marché locatif 2025",
+      "url": "https://www.cmhc-schl.gc.ca/professionnels/marche-du-logement-donnees-et-recherche/marches-de-lhabitation/rapports-sur-le-marche-locatif",
+      "authority": "B",
+      "authorityJustification": "Rapport annuel de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure le marché locatif sans le fixer, sur les résultats de son Enquête sur les logements locatifs d’octobre 2025.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-mise-a-jour-marche-locatif-mi-annee-2026",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Mise à jour sur le marché locatif de mi-année 2026",
+      "url": "https://www.cmhc-schl.gc.ca/observateur-logement/2026/mise-a-jour-sur-le-marche-locatif-de-mi-annee-2026",
+      "authority": "B",
+      "authorityJustification": "Analyse de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure le marché locatif sans le fixer, sur les loyers demandés (annoncés) jusqu’au début de 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "zumper-loyers-ottawa",
+      "publisher": "Zumper",
+      "title": "Average Rent in Ottawa, ON and Rent Price Trends",
+      "url": "https://www.zumper.com/rent-research/ottawa-on",
+      "authority": "C",
+      "authorityJustification": "Plateforme privée d’annonces de location, qui publie la médiane des loyers affichés sur son site à Ottawa au cours des 30 derniers jours, par nombre de chambres, sans découpage en quartiers ni cote de fiabilité.",
+      "language": "en"
+    },
+    {
+      "id": "zumper-loyers-gatineau",
+      "publisher": "Zumper",
+      "title": "Average Rent in Gatineau, QC and Rent Price Trends",
+      "url": "https://www.zumper.com/rent-research/gatineau-qc",
+      "authority": "C",
+      "authorityJustification": "Plateforme privée d’annonces de location, qui publie la médiane des loyers affichés sur son site à Gatineau au cours des 30 derniers jours, par nombre de chambres, sur un petit nombre d’annonces et sans cote de fiabilité.",
+      "language": "en"
+    },
+    {
+      "id": "ontario-augmentations-loyers",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Augmentations des loyers résidentiels",
+      "url": "https://www.ontario.ca/fr/page/augmentations-des-loyers-residentiels",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe chaque année le taux légal d’augmentation des loyers en vertu de la Loi de 2006 sur la location à usage d’habitation et en dit les exemptions.",
+      "language": "fr"
+    },
+    {
+      "id": "tal-avis-nouveau-locataire",
+      "publisher": "Tribunal administratif du logement",
+      "title": "Avis au nouveau locataire",
+      "url": "https://www.tal.gouv.qc.ca/fr/signature-d-un-bail/avis-au-nouveau-locataire",
+      "authority": "A",
+      "authorityJustification": "Page du Tribunal administratif du logement du Québec, qui fixe le loyer à la demande d’un locataire : elle dit l’avis que le locateur doit remettre au nouveau locataire (section G du bail), le recours en fixation et ses exceptions.",
+      "language": "fr"
+    },
+    {
+      "id": "tal-pourcentages-fixation-loyer-2026",
+      "publisher": "Tribunal administratif du logement",
+      "title": "Le calcul de l’ajustement des loyers en 2026",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/le-calcul-de-lajustement-des-loyers-en-2026-68053",
+      "authority": "A",
+      "authorityJustification": "Communiqué du Tribunal administratif du logement, publié sur Québec.ca, qui diffuse les pourcentages qu’il applique pour fixer les loyers en 2026 selon le Règlement sur les critères de fixation de loyer.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-programme-allocation-logement",
+      "publisher": "Gouvernement du Québec",
+      "title": "Programme Allocation-logement",
+      "url": "https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-allocation-logement",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement du Québec sur le programme Allocation-logement de la Société d’habitation du Québec, qui le finance avec la SCHL et en confie l’administration à Revenu Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "shq-allocation-logement-normes",
+      "publisher": "Société d’habitation du Québec",
+      "title": "Programme Allocation-logement : cadre normatif",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/org/shq/Documents/SHQ/acces/prise-de-decision/PAL-normes.pdf",
+      "authority": "A",
+      "authorityJustification": "Cadre normatif du programme Allocation-logement, établi par la Société d’habitation du Québec qui fixe ses conditions, ses revenus maximaux et ses montants au 1er octobre 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-cioceif-questions-reponses",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Questions et réponses - Crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/questions-reponses-credit-impot-ontario-couts-energie-impots-fonciers.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre le CIOCEIF au nom de l’Ontario : elle dit quel loyer payé en 2025 s’inscrit à la case 61100 du formulaire ON-BEN et ce qui en est exclu.",
+      "language": "fr"
+    },
+    {
+      "id": "hydro-quebec-tarifs-electricite-2026",
+      "publisher": "Hydro-Québec",
+      "title": "Tarifs d’électricité d’Hydro‑Québec dans ses activités de distribution d’électricité, en vigueur le 1er avril 2026",
+      "url": "https://www.hydroquebec.com/data/documents-donnees/pdf/tarifs-electricite.pdf",
+      "authority": "A",
+      "authorityJustification": "Texte officiel des tarifs d’Hydro‑Québec, approuvé par la Régie de l’énergie et en vigueur le 1er avril 2026 : il fixe la structure du tarif D (frais d’accès au réseau par jour, prix de l’énergie jusqu’à 40 kWh par jour et du reste).",
+      "language": "fr"
+    },
+    {
+      "id": "hydro-quebec-grille-tarifaire-2026",
+      "publisher": "Hydro-Québec",
+      "title": "Grille des tarifs d’électricité 2026",
+      "url": "https://www.hydroquebec.com/data/documents-donnees/pdf/grille-tarifaire.pdf",
+      "authority": "A",
+      "authorityJustification": "Grille d’Hydro‑Québec qui donne, pour chaque composante de prix, le prix au 1er avril 2025 et au 1er avril 2026 des tarifs fixés par la Régie de l’énergie, dont le tarif D.",
+      "language": "fr"
+    },
+    {
+      "id": "hydro-quebec-prix-electricite",
+      "publisher": "Hydro-Québec",
+      "title": "Prix de l’électricité",
+      "url": "https://www.hydroquebec.com/residentiel/espace-clients/tarifs/prix-electricite.html",
+      "authority": "A",
+      "authorityJustification": "Page d’Hydro‑Québec sur ses tarifs : elle dit la hausse du 1er avril 2026 et que les nouveaux tarifs fixés par la Régie de l’énergie entrent en vigueur le 1er avril de chaque année.",
+      "language": "fr"
+    },
+    {
+      "id": "oeb-hydro-ottawa-tarifs-2026",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Decision and Rate Order, EB-2024-0115, Hydro Ottawa Limited, Application for electricity distribution rates and other charges beginning January 1, 2026",
+      "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/943758/File/document",
+      "authority": "A",
+      "authorityJustification": "Décision et ordonnance tarifaire de la Commission de l’énergie de l’Ontario, qui fixe le barème des tarifs et frais d’Hydro Ottawa en vigueur le 1er janvier 2026 (livraison, frais réglementaires, facteur de perte), publiée dans son répertoire de documents réglementaires.",
+      "language": "en"
+    },
+    {
+      "id": "oeb-prix-electricite-2025-11",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Nouvelle tarification de l’électricité, en vigueur le 1er novembre 2025 au 30 avril 2026",
+      "url": "https://hydroottawa.com/sites/default/files/2025-11/HOL-RPP-RATES-2025-11-F.pdf",
+      "authority": "A",
+      "authorityJustification": "Fiche de la Commission de l’énergie de l’Ontario, qui fixe les prix de la grille tarifaire réglementée, distribuée par Hydro Ottawa : les prix selon l’heure de consommation, par palier et de nuit très bas du 1er novembre 2025, et la remise de l’Ontario de 23,5 %.",
+      "language": "fr"
+    },
+    {
+      "id": "hydro-ottawa-facture-tarifs",
+      "publisher": "Hydro Ottawa",
+      "title": "Votre facture et vos tarifs expliqués",
+      "url": "https://hydroottawa.com/fr/residentiel/tarifs-et-facturation/votre-facture-et-vos-tarifs-expliques",
+      "authority": "A",
+      "authorityJustification": "Page du distributeur d’Ottawa, qui facture au nom de la Commission de l’énergie de l’Ontario les prix de la grille tarifaire réglementée et les frais qu’elle lui approuve : les prix du 1er novembre 2026, les seuils de palier de chaque saison, et l’ordre dans lequel sa facture applique la remise de l’Ontario et la TVH.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-reglement-230-25",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Règlement de l’Ontario 230/25 modifiant le Règl. de l’Ont. 363/16 (Dispositions générales), pris en vertu de la Loi de 2016 sur la remise de l’Ontario pour les consommateurs d’électricité",
+      "url": "https://www.ontario.ca/fr/lois/reglement/r25230",
+      "authority": "A",
+      "authorityJustification": "Règlement du gouvernement de l’Ontario, qui fixe le pourcentage de la remise de l’Ontario pour l’électricité : 23,5 % à compter du 1er novembre 2025.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-reglement-328-26",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Règlement de l’Ontario 328/26 modifiant le Règl. de l’Ont. 363/16 (Dispositions générales), pris en vertu de la Loi de 2016 sur la remise de l’Ontario pour les consommateurs d’électricité",
+      "url": "https://www.ontario.ca/fr/lois/reglement/r26328",
+      "authority": "A",
+      "authorityJustification": "Règlement du gouvernement de l’Ontario, qui fixe le pourcentage de la remise de l’Ontario pour l’électricité : 15,7 % à compter du 1er novembre 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "enbridge-tarif-1-octobre-2026",
+      "publisher": "Enbridge Gas",
+      "title": "Les tarifs de gaz naturel ont changé, Tarif 1, pour les clients résidentiels (octobre 2026)",
+      "url": "https://www.enbridgegas.com/-/media/Extranet-Pages/ontario/residential/myaccount/rates/EGD---Rate-1---System-Notice.pdf",
+      "authority": "A",
+      "authorityJustification": "Avis du distributeur de gaz naturel d’Ottawa (zone tarifaire EGD) sur les tarifs résidentiels que la Commission de l’énergie de l’Ontario lui a approuvés, en vigueur le 1er octobre 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "arc-taux-tps-tvh",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Calculatrice de la TPS/TVH (et tableau des taux)",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/facturer-percevoir-quel-taux/calculatrice.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre la TPS et la TVH : le taux de la TPS/TVH de chaque province, et le taux de la taxe provinciale des provinces hors de la TVH, dont la TVQ du Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-systemes-chauffage-appartements-quebec",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Québec, tableau 24 : Stock des systèmes de chauffage des appartements par type de système",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=qc&year=2023&rn=24&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc des systèmes de chauffage des appartements du Québec par type, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-systemes-chauffage-appartements-ontario",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Ontario, tableau 24 : Stock des systèmes de chauffage des appartements par type de système",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=24&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc des systèmes de chauffage des appartements de l’Ontario par type, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-appartements-utilisation-quebec",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Québec, tableau 39 : Consommation d’énergie secondaire et émissions de GES des appartements par utilisation finale",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=qc&year=2023&rn=39&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : l’énergie consommée par les appartements du Québec par utilisation finale, leur nombre de ménages et leur surface, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-appartements-utilisation-ontario",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Ontario, tableau 39 : Consommation d’énergie secondaire et émissions de GES des appartements par utilisation finale",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=39&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : l’énergie consommée par les appartements de l’Ontario par utilisation finale, leur nombre de ménages et leur surface, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-eum-rmr-source-chauffage",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Enquête 2019 sur l’utilisation de l’énergie par les ménages, tableau 4.2 : Nombre de ménages par RMR et source d’énergie principale utilisée pour le chauffage",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=13&page=1",
+      "authority": "B",
+      "authorityJustification": "Enquête de Ressources naturelles Canada et de Statistique Canada, organismes publics qui mesurent sans fixer : la source d’énergie principale de chauffage des ménages de chaque RMR en 2019, dont Ottawa-Gatineau, avec la qualité de chaque estimation.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-eum-rmr-mode-occupation",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Enquête 2019 sur l’utilisation de l’énergie par les ménages, tableau 5.7 : Consommation moyenne d’énergie du ménage (GJ) par RMR et mode d’occupation",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=21&page=1",
+      "authority": "B",
+      "authorityJustification": "Enquête de Ressources naturelles Canada et de Statistique Canada, organismes publics qui mesurent sans fixer : la consommation moyenne d’énergie des ménages propriétaires et locataires de chaque RMR en 2019, dont Ottawa-Gatineau.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-eum-rmr-superficie-type-logement",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Enquête 2019 sur l’utilisation de l’énergie par les ménages, tableau 2.5 : Superficie moyenne chauffée du logement (mètres carrés) par RMR et type de logement",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=SHCMA&sector=aaa&juris=ca&year=2019&rn=9&page=1",
+      "authority": "B",
+      "authorityJustification": "Enquête de Ressources naturelles Canada et de Statistique Canada, organismes publics qui mesurent sans fixer : la superficie moyenne chauffée des logements de chaque RMR en 2019 par type de logement, dont Ottawa-Gatineau.",
+      "language": "fr"
+    },
+    {
+      "id": "oeb-enbridge-qram-2026-01",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Decision and Interim Rate Order, EB-2025-0308, Enbridge Gas Inc., Application for quarterly rate adjustment mechanism commencing January 1, 2026",
+      "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/926835/File/document",
+      "authority": "A",
+      "authorityJustification": "Décision de la Commission de l’énergie de l’Ontario, qui fixe les tarifs d’Enbridge Gas : le barème du tarif 1 (zone EGD) et l’avenant d’ajustement du coût du gaz en vigueur le 1er janvier 2026.",
+      "language": "en"
+    },
+    {
+      "id": "oeb-enbridge-qram-2026-04",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Decision and Interim Rate Order, EB-2026-0091, Enbridge Gas Inc., Application for quarterly rate adjustment mechanism commencing April 1, 2026",
+      "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/936973/File/document",
+      "authority": "A",
+      "authorityJustification": "Décision de la Commission de l’énergie de l’Ontario, qui fixe les tarifs d’Enbridge Gas : le barème du tarif 1 (zone EGD) et l’avenant d’ajustement du coût du gaz en vigueur le 1er avril 2026.",
+      "language": "en"
+    },
+    {
+      "id": "oeb-enbridge-qram-2026-07",
+      "publisher": "Commission de l’énergie de l’Ontario",
+      "title": "Decision and Interim Rate Order, EB-2026-0156, Enbridge Gas Inc., Application for quarterly rate adjustment mechanism commencing July 1, 2026",
+      "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/946285/File/document",
+      "authority": "A",
+      "authorityJustification": "Décision de la Commission de l’énergie de l’Ontario, qui fixe les tarifs d’Enbridge Gas : le barème du tarif 1 (zone EGD) et l’avenant d’ajustement du coût du gaz en vigueur le 1er juillet 2026.",
+      "language": "en"
     }
   ]
 }
