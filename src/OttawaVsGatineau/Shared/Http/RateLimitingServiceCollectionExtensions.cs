@@ -8,6 +8,9 @@ namespace OttawaVsGatineau.Shared.Http;
 // The requests that one address may send in a window, read from the section RateLimiting of the configuration, such as
 // "RateLimiting": { "PermitLimit": 120, "WindowSeconds": 60 }, or RateLimiting__PermitLimit in the environment. A request beyond
 // the limit is answered with 429 until the window ends. A limit or a window that is not positive stops the start of the application.
+// The writes, such as a sign-up to the waitlist (task 4.11), have a limit of their own, much lower: a person fills a form a few
+// times, a script that fills the table thousands of times an hour. Several people behind the same address, such as the network of
+// an office, share it: 10 by 10 minutes leaves each of them room to correct a typo.
 public sealed class RateLimitingOptions
 {
     public const string Section = "RateLimiting";
@@ -15,6 +18,10 @@ public sealed class RateLimitingOptions
     public int PermitLimit { get; set; } = 120;
 
     public int WindowSeconds { get; set; } = 60;
+
+    public int WritePermitLimit { get; set; } = 10;
+
+    public int WriteWindowSeconds { get; set; } = 600;
 }
 
 public static class RateLimitingServiceCollectionExtensions
@@ -22,6 +29,10 @@ public static class RateLimitingServiceCollectionExtensions
     // The policy by address: a fixed window per remote IP address, without a queue. Each module requires it on its group, in
     // <Module>Module.cs (docs/rules/HS015.md), and Program.cs on its technical endpoints, such as the OpenAPI document.
     public const string PerAddressPolicy = "per-address";
+
+    // The policy of the writes by address: a fixed window per remote IP address, apart from that of the reads and stricter, which an
+    // endpoint that writes requires on itself, in its slice, after the policy of its group, which it replaces (docs/rules/HS015.md).
+    public const string PerAddressWritesPolicy = "per-address-writes";
 
     // The partition of the requests whose remote address is unknown, which share one window.
     internal const string UnknownAddress = "unknown";
@@ -32,6 +43,8 @@ public static class RateLimitingServiceCollectionExtensions
             .BindConfiguration(RateLimitingOptions.Section)
             .Validate(options => options.PermitLimit > 0, "RateLimiting:PermitLimit must be a positive number of requests.")
             .Validate(options => options.WindowSeconds > 0, "RateLimiting:WindowSeconds must be a positive number of seconds.")
+            .Validate(options => options.WritePermitLimit > 0, "RateLimiting:WritePermitLimit must be a positive number of requests.")
+            .Validate(options => options.WriteWindowSeconds > 0, "RateLimiting:WriteWindowSeconds must be a positive number of seconds.")
             .ValidateOnStart();
 
         return services.AddRateLimiter(limiter =>
@@ -41,18 +54,26 @@ public static class RateLimitingServiceCollectionExtensions
             limiter.AddPolicy(PerAddressPolicy, httpContext =>
             {
                 var options = httpContext.RequestServices.GetRequiredService<IOptions<RateLimitingOptions>>().Value;
-                return RateLimitPartition.GetFixedWindowLimiter(
-                    httpContext.Connection.RemoteIpAddress?.ToString() ?? UnknownAddress,
-                    _ => new FixedWindowRateLimiterOptions
-                    {
-                        PermitLimit = options.PermitLimit,
-                        Window = TimeSpan.FromSeconds(options.WindowSeconds),
-                        QueueLimit = 0,
-                        AutoReplenishment = true
-                    });
+                return ByAddress(httpContext, options.PermitLimit, options.WindowSeconds);
+            });
+            limiter.AddPolicy(PerAddressWritesPolicy, httpContext =>
+            {
+                var options = httpContext.RequestServices.GetRequiredService<IOptions<RateLimitingOptions>>().Value;
+                return ByAddress(httpContext, options.WritePermitLimit, options.WriteWindowSeconds);
             });
         });
     }
+
+    private static RateLimitPartition<string> ByAddress(HttpContext httpContext, int permitLimit, int windowSeconds) =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? UnknownAddress,
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = permitLimit,
+                Window = TimeSpan.FromSeconds(windowSeconds),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            });
 
     // The 429, with the seconds left in the window in Retry-After and the problem details that the other errors of the API write.
     private static async ValueTask WriteRejectionAsync(OnRejectedContext context, CancellationToken cancellationToken)

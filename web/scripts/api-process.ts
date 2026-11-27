@@ -1,7 +1,7 @@
 // Starts the API of the same commit and stops it: built from src/OttawaVsGatineau (Release), started on a free port of
-// 127.0.0.1, in Production and without a database (D2), its rate limit raised for one client that sends every request from one
-// address. scripts/with-api.ts runs a command against it (the build), scripts/e2e.ts the end-to-end tests, which also give it the
-// origin of the site they serve (CORS of task 4.3).
+// 127.0.0.1, in Production and without a database (D2), its rate limits, of the reads and of the writes, raised for one client that
+// sends every request from one address. scripts/with-api.ts runs a command against it (the build), scripts/e2e.ts the end-to-end
+// tests, which also give it the origin of the site they serve (CORS of task 4.3).
 import { spawn, type ChildProcess } from "node:child_process";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
@@ -65,6 +65,7 @@ export async function startApi(env: Readonly<Record<string, string>> = {}): Prom
         ASPNETCORE_ENVIRONMENT: "Production",
         DOTNET_ENVIRONMENT: "Production",
         RateLimiting__PermitLimit: "100000",
+        RateLimiting__WritePermitLimit: "100000",
         DOTNET_NOLOGO: "true",
         DOTNET_CLI_TELEMETRY_OPTOUT: "true",
         ...env,

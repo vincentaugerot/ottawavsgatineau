@@ -12,6 +12,7 @@ export const pages = {
   neighbourhoods: { fr: "/fr/quartiers/", en: "/en/neighbourhoods/" },
   beyondMoney: { fr: "/fr/au-dela-de-l-argent/", en: "/en/beyond-money/" },
   method: { fr: "/fr/methode/", en: "/en/method/" },
+  privacy: { fr: "/fr/confidentialite/", en: "/en/privacy/" },
 } as const satisfies Record<string, Readonly<Record<Locale, string>>>;
 
 export type Page = keyof typeof pages;
@@ -61,3 +62,11 @@ export function pairSlug(ottawa: string, gatineau: string): string {
 export function beyondMoneyPointHref(pointId: string, locale: Locale): string {
   return `${pathOf("beyondMoney", locale)}#${pointId}`;
 }
+
+/** The form of the waitlist on the home page of a language (task 4.11): its section, whose anchor the privacy policy links to. */
+export function waitlistHref(locale: Locale): string {
+  return `${pathOf("home", locale)}#${waitlistAnchor}`;
+}
+
+/** The anchor of the section of the waitlist on the home page. */
+export const waitlistAnchor = "rapport";

@@ -31,6 +31,7 @@ const context: MethodContext = {
   pointHref: (id) => `/fr/au-dela-de-l-argent/#${id}`,
   neighbourhoodsHref: "/fr/quartiers/",
   beyondMoneyHref: "/fr/au-dela-de-l-argent/",
+  privacyHref: "/fr/confidentialite/",
 };
 
 type Source = Schemas["SourceDto"];

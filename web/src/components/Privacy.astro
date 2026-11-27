@@ -1,0 +1,34 @@
+---
+// The privacy policy (task 4.11, spec, section 5): what the site collects and why, how long it keeps it, the rights and the person in
+// charge, decided by the maintainer on 2026-11-27, with the text of consent of the waitlist and its version as GET /waitlist/consent
+// serves them at build time. No island, no script. The English page keeps its layout and says that its content comes after the
+// launch (D10).
+import "../styles/archetypes.css";
+import "../styles/privacy.css";
+import Layout from "../layouts/Layout.astro";
+import { buildApi } from "../api/address.ts";
+import { messagesOf, waitlistHref, type Locale } from "../i18n/index.ts";
+import { published } from "../i18n/locales.ts";
+import { renderPrivacy, type PrivacyContext } from "../waitlist/privacy.ts";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const p = messagesOf(locale).privacy;
+const consent = await buildApi().require("/waitlist/consent");
+const context: PrivacyContext = { p, language: locale, waitlistHref: waitlistHref(locale) };
+---
+
+<Layout locale={locale} page="privacy" title={p.title} description={p.description}>
+  <section class="hero arch-hero" aria-labelledby="titre">
+    <div class="container">
+      <div>
+        <h1 id="titre">{p.heading}</h1>
+        <p class="lead">{p.lead}</p>
+      </div>
+    </div>
+  </section>
+  {published[locale] && <div class="container pv-page" data-privacy-page set:html={renderPrivacy(consent, context)} />}
+</Layout>

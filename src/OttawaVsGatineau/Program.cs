@@ -6,6 +6,7 @@ using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
 using OttawaVsGatineau.Features.Transportation;
+using OttawaVsGatineau.Features.Waitlist;
 using OttawaVsGatineau.Shared.Behaviors;
 using OttawaVsGatineau.Shared.Http;
 using OttawaVsGatineau.Shared.Messaging;
@@ -45,6 +46,7 @@ builder.Services.AddBenefitsModule();
 builder.Services.AddHousingModule();
 builder.Services.AddTransportationModule();
 builder.Services.AddComparisonModule();
+builder.Services.AddWaitlistModule();
 
 var app = builder.Build();
 
@@ -62,5 +64,6 @@ app.MapBenefitsModule();
 app.MapHousingModule();
 app.MapTransportationModule();
 app.MapComparisonModule();
+app.MapWaitlistModule();
 
 app.Run();

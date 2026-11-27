@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.Extensions.Options;
+using Microsoft.Net.Http.Headers;
 
 namespace OttawaVsGatineau.Shared.Http;
 
@@ -24,12 +25,17 @@ public sealed class CrossOriginOptions
 
 public static class CrossOriginServiceCollectionExtensions
 {
-    // The methods that the API serves: every endpoint is a GET. A method added to an endpoint, such as the POST of the waitlist, is
-    // added here, with the headers it reads.
-    internal static readonly string[] AllowedMethods = [HttpMethods.Get];
+    // The methods that the API serves: its reads, and the POST of the sign-up to the waitlist (task 4.11). A method added to an
+    // endpoint is added here, with the headers it reads.
+    internal static readonly string[] AllowedMethods = [HttpMethods.Get, HttpMethods.Post];
 
-    // The headers a page may send beyond those that a browser always allows (CORS-safelisted, such as Accept): none, a GET has no body.
-    internal static readonly string[] AllowedHeaders = [];
+    // The headers a page may send beyond those that a browser always allows (CORS-safelisted, such as Accept): Content-Type, which
+    // names the JSON body of a POST, application/json being no type that a browser sends without asking (task 4.11).
+    internal static readonly string[] AllowedHeaders = [HeaderNames.ContentType];
+
+    // The headers of a response that a page may read beyond those that a browser always shows (CORS-safelisted, such as
+    // Content-Type): Retry-After, the seconds that a 429 asks to wait, which the simulator and the waitlist say (task 4.11).
+    internal static readonly string[] ExposedHeaders = [HeaderNames.RetryAfter];
 
     // The default policy of the application, applied to every request by app.UseCors() in Program.cs: the allowed origins of the
     // configuration, read when the policy is first needed, so that a test sets them with builder.UseSetting.
@@ -46,7 +52,8 @@ public static class CrossOriginServiceCollectionExtensions
             cors.AddDefaultPolicy(policy => policy
                 .WithOrigins(origins.Value.AllowedOrigins)
                 .WithMethods(AllowedMethods)
-                .WithHeaders(AllowedHeaders)));
+                .WithHeaders(AllowedHeaders)
+                .WithExposedHeaders(ExposedHeaders)));
         return services;
     }
 }

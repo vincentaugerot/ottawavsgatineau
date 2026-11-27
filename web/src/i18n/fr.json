@@ -19,7 +19,8 @@
     "fingerprint": "empreinte",
     "yearsSeparator": " et ",
     "disclaimer": "Estimation, pas un avis fiscal.",
-    "languages": "Langues"
+    "languages": "Langues",
+    "privacy": "Politique de confidentialité"
   },
   "home": {
     "title": "Ottawa vs Gatineau : ce qu’il vous reste de chaque côté",
@@ -255,7 +256,8 @@
       },
       "disclaimer": "Estimation, pas un avis fiscal.",
       "disclaimerText": "Chaque montant est celui d’un foyer type décrit par ses hypothèses, calculé sur les règles et les tarifs publiés de l’année. Votre impôt, vos prestations et vos dépenses réels dépendent de votre situation : confirmez-les auprès de l’Agence du revenu du Canada, de Revenu Québec ou d’un professionnel. Le site est indépendant, sans publicité ni témoin de suivi.",
-      "beyondMoney": "Ce qui change sans être un montant : au-delà de l’argent"
+      "beyondMoney": "Ce qui change sans être un montant : au-delà de l’argent",
+      "privacy": "Ce que la liste d’attente garde, et pourquoi : la politique de confidentialité"
     },
     "sources": {
       "heading": "Les sources",
@@ -280,6 +282,79 @@
       "justification": "Interprétation : {justification}",
       "capture": "Sa capture : {capture}"
     }
+  },
+  "waitlist": {
+    "heading": "Le rapport détaillé, sur liste d’attente",
+    "lead": "Laissez votre courriel : nous vous écrirons une seule fois, à la sortie du rapport détaillé. Aucun envoi avant, aucun autre après.",
+    "email": "Courriel",
+    "language": "Langue de l’annonce",
+    "languages": {
+      "fr": "Français",
+      "en": "English"
+    },
+    "consentVersion": "Consentement, version {version}. Le texte que vous acceptez est gardé avec votre inscription.",
+    "privacyLink": "Ce que nous faisons de votre courriel : la politique de confidentialité",
+    "submit": "M’inscrire",
+    "sending": "Envoi en cours…",
+    "done": "C’est noté : {email} recevra l’annonce du rapport détaillé, en {language}.",
+    "doneLanguages": {
+      "fr": "français",
+      "en": "anglais"
+    },
+    "invalid": "L’inscription n’a pas pu se faire : voyez le champ signalé.",
+    "rateLimited": "Trop d’envois depuis votre adresse en peu de temps : réessayez dans {seconds} secondes.",
+    "rateLimitedLater": "Trop d’envois depuis votre adresse en peu de temps : réessayez dans un moment.",
+    "failed": "La liste d’attente ne répond pas : réessayez dans un moment. Rien n’a été gardé.",
+    "noApi": "Le formulaire ne joint pas l’API : ce site a été construit sans son adresse."
+  },
+  "privacy": {
+    "title": "Politique de confidentialité : Ottawa vs Gatineau",
+    "description": "Ce qu’Ottawa vs Gatineau recueille et pourquoi, combien de temps il le garde, vos droits et la personne responsable de vos renseignements personnels.",
+    "heading": "Politique de confidentialité",
+    "lead": "Ce que le site recueille et pourquoi, combien de temps il le garde, vos droits et la personne à qui écrire. Elle suit la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) du Canada et la Loi sur la protection des renseignements personnels dans le secteur privé du Québec.",
+    "index": "Les sections",
+    "responsible": {
+      "heading": "La personne responsable",
+      "p1": "La personne responsable de la protection des renseignements personnels est {name}, qui publie le site.",
+      "p2": "Pour une question, une demande ou une plainte au sujet de vos renseignements : {email}."
+    },
+    "collected": {
+      "heading": "Ce que le site recueille",
+      "simulator": "Le simulateur ne vous demande ni nom ni courriel. Le foyer que vous décrivez est dans l’adresse de la page, que le navigateur envoie à l’API pour calculer la comparaison : l’API ne l’enregistre pas dans sa base de données.",
+      "waitlist": "La liste d’attente garde, seulement si vous vous y inscrivez : votre courriel, la langue de l’annonce, la version du texte de consentement que vous avez accepté et le moment de votre inscription. Rien d’autre : ni nom, ni adresse IP, ni témoin.",
+      "cookies": "Le site ne dépose aucun témoin, n’affiche aucune publicité et ne charge aucune ressource d’un tiers qui vous suive d’un site à l’autre. Sa mesure d’audience, Cloudflare Web Analytics, ne dépose aucun témoin et ne compte que des visites regroupées.",
+      "logs": "Comme tout serveur, ceux du site et de l’API gardent des journaux techniques (l’heure et l’adresse de chaque page ou requête) pour leur fonctionnement et leur sécurité. L’API ne journalise jamais le contenu d’une inscription."
+    },
+    "purpose": {
+      "heading": "Pourquoi",
+      "p1": "Votre courriel ne sert qu’à une chose : vous annoncer la sortie du rapport détaillé, une seule fois, dans la langue choisie. Aucun courriel ne vous est envoyé avant, ni pour confirmer l’inscription.",
+      "p2": "Il n’est ni vendu, ni loué, ni prêté, ni utilisé pour une infolettre, une publicité ou un profil. Une autre fin demanderait un nouveau consentement."
+    },
+    "consent": {
+      "heading": "Votre consentement",
+      "p1": "Le consentement est explicite : la case du formulaire n’est jamais cochée d’avance, et sans elle l’inscription ne se fait pas. Le texte que vous acceptez porte une version, gardée avec votre inscription : un texte changé devient une nouvelle version, et les anciennes restent.",
+      "current": "Le texte d’aujourd’hui, version {version} :",
+      "p2": "Vous pouvez retirer votre consentement en tout temps, en écrivant à {email} : votre inscription est alors supprimée."
+    },
+    "storage": {
+      "heading": "Où et comment vos renseignements sont gardés",
+      "p1": "L’inscription est envoyée chiffrée (HTTPS) puis gardée dans la base de données de l’API, chez son hébergeur infonuagique, Railway, dont les serveurs peuvent être hors du Québec et du Canada. Seule la personne responsable y a accès.",
+      "p2": "Une adresse déjà inscrite reçoit la même réponse qu’une nouvelle : le formulaire ne dit à personne si une adresse est sur la liste, et une nouvelle inscription ne change pas la première."
+    },
+    "retention": {
+      "heading": "Combien de temps",
+      "p1": "Votre inscription est gardée jusqu’à l’annonce du rapport détaillé, puis supprimée, ou jusqu’à ce que vous retiriez votre consentement. Si le rapport détaillé ne voit pas le jour, la liste entière est supprimée."
+    },
+    "rights": {
+      "heading": "Vos droits",
+      "p1": "Vous pouvez demander à voir les renseignements que la liste garde sur vous, les faire corriger, par exemple la langue de l’annonce, les recevoir dans un format courant, ou les faire supprimer. Écrivez à {email} : la réponse vient dans le délai que fixe la loi, sans frais.",
+      "p2": "Si la réponse ne vous satisfait pas, vous pouvez porter plainte à la Commission d’accès à l’information du Québec ou au Commissariat à la protection de la vie privée du Canada."
+    },
+    "incidents": {
+      "heading": "En cas d’incident",
+      "p1": "Un incident de confidentialité qui présente un risque de préjudice sérieux, comme un accès non autorisé à la liste, vous est signalé, ainsi qu’à la Commission d’accès à l’information et au Commissariat à la protection de la vie privée, et il est consigné dans un registre."
+    },
+    "join": "S’inscrire à la liste d’attente"
   },
   "simulator": {
     "skip": "Aller au simulateur",

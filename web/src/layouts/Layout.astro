@@ -1,7 +1,7 @@
 ---
 // The common layout of every page (docs/design/maquette/): the notice of independence (spec, section 6), the bar with the
 // wordmark and the navigation, the main content, then the footer with the edition of the data, read from the API at build
-// time, and « Estimation, pas un avis fiscal ». The fonts are files of the site: no request to a third party.
+// time, « Estimation, pas un avis fiscal » and the link to the privacy policy (task 4.11). The fonts are files of the site: no request to a third party.
 import "@fontsource/hanken-grotesk/latin-500.css";
 import "@fontsource/hanken-grotesk/latin-600.css";
 import "@fontsource-variable/newsreader/opsz.css";
@@ -97,6 +97,7 @@ const homePath = pathOf("home", locale);
             <span class="num" title={edition.fingerprint} data-fingerprint>{shortFingerprint(edition.fingerprint)}</span>.
           </p>
           <p>{t.footer.disclaimer}</p>
+          <p><a href={pathOf("privacy", locale)} aria-current={page === "privacy" ? "page" : undefined} data-privacy-link>{t.footer.privacy}</a></p>
         </div>
         <nav aria-labelledby="langues">
           <h2 id="langues">{t.footer.languages}</h2>

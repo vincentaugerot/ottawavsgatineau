@@ -25,6 +25,7 @@ export interface MethodContext {
   readonly pointHref: (id: string) => string;
   readonly neighbourhoodsHref: string;
   readonly beyondMoneyHref: string;
+  readonly privacyHref: string;
 }
 
 /** What the page shows, as the API and the files of the cases give it. */
@@ -306,6 +307,7 @@ export function renderNotCovered(context: MethodContext): string {
     .join("")}</ul>
 <p class="mt-disclaimer" data-disclaimer><strong>${esc(n.disclaimer)}</strong> ${esc(n.disclaimerText)}</p>
 <p><a href="${esc(context.beyondMoneyHref)}">${esc(n.beyondMoney)}</a></p>
+<p><a href="${esc(context.privacyHref)}" data-privacy-link>${esc(n.privacy)}</a></p>
 </section>`;
 }
 

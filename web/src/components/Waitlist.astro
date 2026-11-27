@@ -1,0 +1,44 @@
+---
+// The waitlist of the detailed report on the home page (task 4.11, spec, section 5; docs/design/maquette/index.html, « .wait »):
+// the address, the language of the announcement, and the box of consent, never checked in advance, with the text of consent that
+// GET /waitlist/consent serves and its version, which the form sends once the box is checked. The island (src/waitlist/island.ts)
+// posts it to POST /waitlist from the browser. No e-mail is sent: the API records the sign-up and its consent, nothing more.
+import "../styles/waitlist.css";
+import { buildApi } from "../api/address.ts";
+import { messagesOf, pathOf, waitlistAnchor, type Locale } from "../i18n/index.ts";
+import { renderWaitlistForm, type WaitlistContext } from "../waitlist/render.ts";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = messagesOf(locale).waitlist;
+const consent = await buildApi().require("/waitlist/consent");
+const context: WaitlistContext = { t, language: locale, privacyHref: pathOf("privacy", locale) };
+---
+
+<section class="wait" id={waitlistAnchor} aria-labelledby="rapport-titre">
+  <div class="container">
+    <div>
+      <h2 id="rapport-titre">{t.heading}</h2>
+      <p class="lead">{t.lead}</p>
+    </div>
+    <form class="wait-form" novalidate data-waitlist data-locale={locale} data-state="prerendered" aria-labelledby="rapport-titre">
+      <Fragment set:html={renderWaitlistForm(consent, context)} />
+      <div class="submit">
+        <button class="btn btn--primary" type="submit">{t.submit}</button>
+        <p class="status" role="status" data-waitlist-status></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { startWaitlist } from "../waitlist/island.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-waitlist]");
+  if (form !== null) {
+    startWaitlist(form);
+  }
+</script>

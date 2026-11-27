@@ -1,9 +1,11 @@
 using System.Net;
+using System.Net.Http.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Options;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Sources;
+using OttawaVsGatineau.Features.Waitlist;
 
 namespace OttawaVsGatineau.IntegrationTests.Shared.Http;
 
@@ -71,7 +73,7 @@ public sealed class CrossOriginTests(PostgresDatabase database)
     }
 
     [Fact]
-    public async Task Answers_the_preflight_of_a_GET_with_the_only_method_that_the_API_serves()
+    public async Task Answers_the_preflight_of_a_GET_with_the_methods_that_the_API_serves()
     {
         await using var app = new AppFactory(database);
         using var instance = Allowing(app, Site);
@@ -80,10 +82,47 @@ public sealed class CrossOriginTests(PostgresDatabase database)
 
         response.StatusCode.ShouldBe(HttpStatusCode.NoContent);
         response.Headers.GetValues("Access-Control-Allow-Origin").ShouldBe([Site]);
-        response.Headers.GetValues("Access-Control-Allow-Methods").ShouldBe(["GET"]);
+        response.Headers.GetValues("Access-Control-Allow-Methods").ShouldBe(["GET,POST"]);
     }
 
-    // A browser sends nothing else than a GET: a method or a header that the API does not serve is never allowed.
+    // The form of the waitlist posts its JSON body (task 4.11): a type that a browser never sends without asking, so its page asks
+    // first whether it may send Content-Type with a POST.
+    [Fact]
+    public async Task Answers_the_preflight_of_the_POST_of_the_waitlist_with_its_Content_Type()
+    {
+        await using var app = new AppFactory(database);
+        using var instance = Allowing(app, Site);
+        var preflight = Preflight(WaitlistModule.Route, Site, "POST");
+        preflight.Headers.Add("Access-Control-Request-Headers", "content-type");
+
+        var response = await instance.CreateClient().SendAsync(preflight, TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        response.Headers.GetValues("Access-Control-Allow-Origin").ShouldBe([Site]);
+        response.Headers.GetValues("Access-Control-Allow-Methods").ShouldBe(["GET,POST"]);
+        response.Headers.GetValues("Access-Control-Allow-Headers").ShouldBe(["Content-Type"]);
+    }
+
+    // A validation problem of the POST reaches the page that sent it, which shows each message under its field.
+    [Fact]
+    public async Task Lets_a_page_of_an_allowed_origin_read_the_validation_problem_of_a_POST()
+    {
+        await using var app = new AppFactory(database);
+        using var instance = Allowing(app, Site);
+        var request = new HttpRequestMessage(HttpMethod.Post, WaitlistModule.Route)
+        {
+            Content = JsonContent.Create(new { email = "jo", language = "fr" })
+        };
+        request.Headers.Add("Origin", Site);
+
+        var response = await instance.CreateClient().SendAsync(request, TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        response.Headers.GetValues("Access-Control-Allow-Origin").ShouldBe([Site]);
+    }
+
+    // A browser sends nothing else than a GET or the POST of the waitlist: a method or a header that the API does not serve is never
+    // allowed.
     [Fact]
     public async Task Refuses_the_preflight_of_another_method_or_of_a_header_that_the_API_does_not_read()
     {
@@ -98,7 +137,8 @@ public sealed class CrossOriginTests(PostgresDatabase database)
         var otherOrigin = await client.SendAsync(Preflight(ComparisonModule.Route, "https://other.example", "GET"), TestContext.Current.CancellationToken);
 
         delete.Headers.GetValues("Access-Control-Allow-Methods").ShouldNotContain("DELETE");
-        withHeader.Headers.Contains("Access-Control-Allow-Headers").ShouldBeFalse();
+        // The preflight names the only header that the API reads, Content-Type, never the one asked: the browser then refuses it.
+        withHeader.Headers.GetValues("Access-Control-Allow-Headers").ShouldBe(["Content-Type"]);
         otherOrigin.Headers.Contains("Access-Control-Allow-Origin").ShouldBeFalse();
     }
 

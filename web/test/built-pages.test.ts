@@ -207,6 +207,9 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
       expect(html).toContain(`<a href="${pathOf(page, locale)}"${current}>${label}</a>`);
     }
     expect(text).toContain(t.footer.disclaimer);
+    // The privacy policy, from the footer of every page (task 4.11).
+    const current = entry.page === "privacy" ? ' aria-current="page"' : "";
+    expect(html).toContain(`<a href="${pathOf("privacy", locale)}"${current} data-privacy-link>${t.footer.privacy}</a>`);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html).toContain('<a class="skip" href="#contenu">');
   });
@@ -257,7 +260,9 @@ describe("the French home page", () => {
 
   it("has the simulator, its form and the default archetype pressed, with the data of its island", () => {
     const html = pageAt("/fr/");
-    expect(html.match(/<form\b/g)).toHaveLength(1);
+    // The form of the simulator, then that of the waitlist (task 4.11).
+    expect(html.match(/<form\b/g)).toHaveLength(2);
+    expect(html.match(/<form class="full"/g)).toHaveLength(1);
     expect(html).toContain('<button class="btn btn--primary" type="submit">' + fr.simulator.submit + "</button>");
     expect(html.match(/aria-pressed="true"/g)?.length).toBeGreaterThanOrEqual(1);
     const data = /<script type="application\/json" data-simulator-data>([\s\S]*?)<\/script>/.exec(html)?.[1];
@@ -283,6 +288,51 @@ describe("the French home page", () => {
 
   it("links to the English page in its footer", () => {
     expect(pageAt("/fr/")).toContain(`<a href="/en/" hreflang="${en.lang}" lang="${en.lang}">${en.languageName}</a>`);
+  });
+});
+
+describe("the waitlist of the French home page", () => {
+  const html = (): string => pageAt("/fr/");
+  const form = (): string => /<form class="wait-form"[\s\S]*?<\/form>/.exec(html())?.[0] ?? "";
+
+  it("has its section under its anchor, its heading and its lead", () => {
+    expect(html()).toContain('<section class="wait" id="rapport" aria-labelledby="rapport-titre">');
+    expect(textOf(html())).toContain(fr.waitlist.heading);
+    expect(textOf(html())).toContain(fr.waitlist.lead);
+  });
+
+  it("asks for the address, the language of the announcement, French checked, and a consent never checked in advance", () => {
+    const fields = attributesOf(form(), "input");
+    expect(fields.find((field) => field.id === "waitlist-email")).toMatchObject({ type: "email", name: "email", autocomplete: "email" });
+    const languages = fields.filter((field) => field.name === "language");
+    expect(languages.map((field) => field.value)).toEqual(["fr", "en"]);
+    expect(languages.map((field) => "checked" in field)).toEqual([true, false]);
+    const consent = fields.find((field) => field.id === "waitlist-consent");
+    expect(consent).toMatchObject({ type: "checkbox", name: "consentVersion" });
+    expect(consent !== undefined && "checked" in consent).toBe(false);
+    for (const id of ["waitlist-email", "waitlist-consent"]) {
+      expect(form()).toContain(`<label for="${id}"`);
+    }
+    expect(form()).toContain(`<legend>${fr.waitlist.language}</legend>`);
+  });
+
+  it("shows the text of consent whose version the box sends, as the API served them", () => {
+    const version = /name="consentVersion" value="([^"]+)"/.exec(form())?.[1];
+    expect(version, "the version of the consent").toBeDefined();
+    expect(form()).toContain(`data-consent-version="${version}"`);
+    expect(textOf(form())).toContain(fr.waitlist.consentVersion.replace("{version}", version ?? ""));
+    const text = /<label for="waitlist-consent" data-consent-text>([^<]+)<\/label>/.exec(form())?.[1] ?? "";
+    expect(text.length).toBeGreaterThan(0);
+    // The same text, of the same version, that the privacy policy quotes.
+    const policy = pageAt(pathOf("privacy", "fr"));
+    expect(policy).toContain(`<blockquote class="pv-consent" data-consent-version="${version}"><p>${text}</p></blockquote>`);
+  });
+
+  it("links to the privacy policy, and its island posts it from the browser", () => {
+    expect(form()).toContain(`<a href="${pathOf("privacy", "fr")}">${fr.waitlist.privacyLink}</a>`);
+    expect(form()).toContain(`<button class="btn btn--primary" type="submit">${fr.waitlist.submit}</button>`);
+    expect(form()).toContain('data-locale="fr" data-state="prerendered"');
+    expect(form()).toContain('<p class="status" role="status" data-waitlist-status></p>');
   });
 });
 
@@ -590,5 +640,61 @@ describe("the English page Méthode et sources", () => {
     const html = pageAt(pathOf("method", "en"));
     expect(textOf(html)).toContain(en.method.lead);
     expect(html).not.toContain("data-poste");
+  });
+});
+
+describe("the French privacy policy", () => {
+  const html = (): string => pageAt(pathOf("privacy", "fr"));
+
+  it("has its title, its description, its heading and no script", () => {
+    expect(html()).toContain(`<title>${fr.privacy.title}</title>`);
+    expect(html()).toContain(`<meta name="description" content="${fr.privacy.description}">`);
+    expect(textOf(html())).toContain(fr.privacy.heading);
+    expect(html()).not.toMatch(/<script\b(?![^>]*type="application\/json")/);
+    expect(html()).not.toContain("<form");
+  });
+
+  it("names the person in charge that the maintainer gave, and the address to write to, never a personal one", () => {
+    expect(html()).toContain("<strong data-privacy-name>Vincent Augerot</strong>");
+    const addresses = [...html().matchAll(/href="mailto:([^"]+)"/g)].map((match) => match[1]);
+    expect(addresses.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(addresses)).toEqual(new Set(["vie-privee@ottawavsgatineau.com"]));
+  });
+
+  it("says, section by section, what the site collects and why, the consent, where and how long it keeps it, the rights and the incidents", () => {
+    const sections = [...html().matchAll(/data-privacy-section="([^"]+)"/g)].map((match) => match[1]);
+    expect(sections).toEqual(["responsible", "collected", "purpose", "consent", "storage", "retention", "rights", "incidents"]);
+    const text = textOf(html());
+    for (const paragraph of [
+      fr.privacy.collected.waitlist,
+      fr.privacy.collected.cookies,
+      fr.privacy.purpose.p1,
+      fr.privacy.consent.p1,
+      fr.privacy.storage.p2,
+      fr.privacy.retention.p1,
+      fr.privacy.rights.p2,
+      fr.privacy.incidents.p1,
+    ]) {
+      expect(text).toContain(paragraph);
+    }
+    expect(text).toContain("Commission d’accès à l’information du Québec");
+  });
+
+  it("leads back to the form of the waitlist", () => {
+    expect(html()).toContain(`<a class="btn" href="/fr/#rapport">${fr.privacy.join}</a>`);
+  });
+});
+
+describe("the English privacy policy", () => {
+  it("has the layout alone until the launch", () => {
+    const html = pageAt(pathOf("privacy", "en"));
+    expect(textOf(html)).toContain(en.privacy.lead);
+    expect(html).not.toContain("data-privacy-section");
+  });
+});
+
+describe("the French page Méthode et sources and the privacy policy", () => {
+  it("links to the policy from what the site does not cover", () => {
+    expect(pageAt(pathOf("method", "fr"))).toContain(`<a href="${pathOf("privacy", "fr")}" data-privacy-link>${fr.method.notCovered.privacy}</a>`);
   });
 });

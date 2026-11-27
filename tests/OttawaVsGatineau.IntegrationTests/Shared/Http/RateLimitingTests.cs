@@ -13,12 +13,14 @@ using Microsoft.Extensions.Options;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
+using OttawaVsGatineau.Features.Waitlist;
 using OttawaVsGatineau.Shared.Http;
 
 namespace OttawaVsGatineau.IntegrationTests.Shared.Http;
 
 // The limit of requests by address (task 4.3): beyond the requests that one address may send in a window, the API answers 429 until
-// the window ends, to that address alone. Each module requires the policy on its group (docs/rules/HS015.md).
+// the window ends, to that address alone. Each module requires the policy on its group (docs/rules/HS015.md), and each write the
+// stricter policy of the writes on its endpoint (task 4.11).
 public sealed class RateLimitingTests(PostgresDatabase database)
 {
     // The header by which a test gives the remote address of its request, which TestServer leaves unknown.
@@ -78,6 +80,9 @@ public sealed class RateLimitingTests(PostgresDatabase database)
 
         limited.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
         limited.Headers.GetValues("Access-Control-Allow-Origin").ShouldBe(["https://site.example"]);
+        // Retry-After is no header that a browser shows a page of another origin without being told (task 4.11).
+        limited.Headers.GetValues("Access-Control-Expose-Headers").ShouldBe(["Retry-After"]);
+        limited.Headers.Contains("Retry-After").ShouldBeTrue();
     }
 
     [Fact]
@@ -93,19 +98,57 @@ public sealed class RateLimitingTests(PostgresDatabase database)
         limited.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
     }
 
-    // A module whose group forgets the policy would leave its endpoints without a limit: every endpoint of the application requires it.
+    // A module whose group forgets the policy would leave its endpoints without a limit: every read of the application requires the
+    // policy by address, and every write the policy of the writes, which replaces that of its group (task 4.11).
     [Fact]
-    public async Task Requires_the_policy_by_address_on_every_endpoint_of_the_application()
+    public async Task Requires_the_policy_by_address_on_every_read_and_that_of_the_writes_on_every_write()
     {
         await using var app = new AppFactory(database);
 
         var endpoints = app.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>().ToList();
+        static bool IsWrite(RouteEndpoint endpoint) =>
+            endpoint.Metadata.GetMetadata<HttpMethodMetadata>()?.HttpMethods.Any(method => method != HttpMethods.Get) == true;
 
         endpoints.ShouldNotBeEmpty();
+        endpoints.Where(IsWrite).ShouldNotBeEmpty();
         endpoints
+            .Where(endpoint => !IsWrite(endpoint))
             .Where(endpoint => endpoint.Metadata.GetMetadata<EnableRateLimitingAttribute>()?.PolicyName != RateLimitingServiceCollectionExtensions.PerAddressPolicy)
             .Select(endpoint => endpoint.DisplayName)
             .ShouldBeEmpty("Require the policy on the group of the module: MapGroup(Route).RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy).");
+        endpoints
+            .Where(IsWrite)
+            .Where(endpoint => endpoint.Metadata.GetMetadata<EnableRateLimitingAttribute>()?.PolicyName != RateLimitingServiceCollectionExtensions.PerAddressWritesPolicy)
+            .Select(endpoint => endpoint.DisplayName)
+            .ShouldBeEmpty("Require the policy of the writes on the endpoint, in its slice: .RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressWritesPolicy).");
+    }
+
+    // The writes of an address have a window of their own: the reads of the same address do not use it, and once the writes are
+    // limited, its reads still go through.
+    [Fact]
+    public async Task Counts_the_writes_of_an_address_apart_from_its_reads()
+    {
+        await using var app = new AppFactory(database);
+        using var instance = Limited(app, permitLimit: 2, builder =>
+        {
+            builder.UseSetting("RateLimiting:WritePermitLimit", "1");
+            builder.UseSetting("RateLimiting:WriteWindowSeconds", "3600");
+        });
+        var client = instance.CreateClient();
+
+        var read = await client.SendAsync(From("203.0.113.1", SourcesModule.Route), TestContext.Current.CancellationToken);
+        var write = await client.SendAsync(Post("203.0.113.1"), TestContext.Current.CancellationToken);
+        var limitedWrite = await client.SendAsync(Post("203.0.113.1"), TestContext.Current.CancellationToken);
+        var otherAddress = await client.SendAsync(Post("203.0.113.2"), TestContext.Current.CancellationToken);
+        var secondRead = await client.SendAsync(From("203.0.113.1", SourcesModule.Route), TestContext.Current.CancellationToken);
+
+        read.StatusCode.ShouldBe(HttpStatusCode.OK);
+        // A write that the validator refuses counts as any other: the limit is reached before the validation.
+        write.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        limitedWrite.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
+        int.Parse(limitedWrite.Headers.GetValues("Retry-After").Single()).ShouldBeInRange(1, 3600);
+        otherAddress.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        secondRead.StatusCode.ShouldBe(HttpStatusCode.OK);
     }
 
     [Fact]
@@ -117,11 +160,15 @@ public sealed class RateLimitingTests(PostgresDatabase database)
 
         options.PermitLimit.ShouldBe(120);
         options.WindowSeconds.ShouldBe(60);
+        options.WritePermitLimit.ShouldBe(10);
+        options.WriteWindowSeconds.ShouldBe(600);
     }
 
     [Theory]
     [InlineData("RateLimiting:PermitLimit", "RateLimiting:PermitLimit must be a positive number of requests.")]
     [InlineData("RateLimiting:WindowSeconds", "RateLimiting:WindowSeconds must be a positive number of seconds.")]
+    [InlineData("RateLimiting:WritePermitLimit", "RateLimiting:WritePermitLimit must be a positive number of requests.")]
+    [InlineData("RateLimiting:WriteWindowSeconds", "RateLimiting:WriteWindowSeconds must be a positive number of seconds.")]
     public async Task Stops_the_start_on_a_limit_or_a_window_that_is_not_positive(string setting, string message)
     {
         await using var app = new AppFactory(database);
@@ -146,6 +193,14 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     private static HttpRequestMessage From(string address, string route)
     {
         var request = new HttpRequestMessage(HttpMethod.Get, route);
+        request.Headers.Add(AddressHeader, address);
+        return request;
+    }
+
+    // A sign-up that the validator refuses, so that the test writes no row: the limit counts it all the same.
+    private static HttpRequestMessage Post(string address)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Post, WaitlistModule.Route) { Content = JsonContent.Create(new { email = "jo" }) };
         request.Headers.Add(AddressHeader, address);
         return request;
     }

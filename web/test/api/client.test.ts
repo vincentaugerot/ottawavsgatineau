@@ -102,4 +102,45 @@ describe("createApiClient", () => {
     const limited = createApiClient("http://api.test", fakeFetch(() => json(429, {})).fetch);
     await expect(limited.require("/sources")).rejects.toMatchObject({ status: 429 });
   });
+
+  it("posts a JSON body and reads its 200, its 400 by field and its 429 as a GET does", async () => {
+    const requests: { method: string; url: string; contentType: string | null; body: string }[] = [];
+    const answers = [
+      json(200, { email: "jo@example.ca", language: "fr", consentVersion: "1" }),
+      json(400, { errors: { email: ["Ce courriel n'est pas une adresse."] } }),
+      json(429, {}, { "Retry-After": "120" }),
+    ];
+    const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
+      requests.push({
+        method: init?.method ?? "GET",
+        url: String(input),
+        contentType: new Headers(init?.headers).get("Content-Type"),
+        body: String(init?.body),
+      });
+      const answer = answers.shift();
+      if (answer === undefined) {
+        throw new Error("no more answers");
+      }
+      return answer;
+    }) as typeof fetch;
+    const api = createApiClient("http://api.test", fetchImpl);
+    const body = { email: "Jo@Example.ca", language: "fr", consentVersion: "1" };
+
+    expect(await api.post("/waitlist", body)).toEqual({ ok: true, data: { email: "jo@example.ca", language: "fr", consentVersion: "1" } });
+    expect(await api.post("/waitlist", { email: "jo", language: "fr", consentVersion: null })).toEqual({
+      ok: false,
+      status: 400,
+      errors: { email: ["Ce courriel n'est pas une adresse."] },
+    });
+    expect(await api.post("/waitlist", body)).toEqual({ ok: false, status: 429, retryAfterSeconds: 120 });
+    expect(requests[0]).toEqual({ method: "POST", url: "http://api.test/waitlist", contentType: "application/json", body: JSON.stringify(body) });
+  });
+
+  it("throws on another status of a POST, such as the 500 of an API without its database", async () => {
+    const failing = createApiClient("http://api.test", fakeFetch(() => json(500, {})).fetch);
+
+    await expect(failing.post("/waitlist", { email: "jo@example.ca", language: "fr", consentVersion: "1" })).rejects.toThrow(
+      new ApiError("POST /waitlist: the API answered 500.", 500),
+    );
+  });
 });

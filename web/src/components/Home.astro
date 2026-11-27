@@ -1,8 +1,10 @@
 ---
-// The home page in one language: its heading, then the simulator and its result (task 4.6) once the language is published. The
-// English page keeps its layout and says that its content comes after the launch (D10).
+// The home page in one language: its heading, then the simulator and its result (task 4.6), then the waitlist of the detailed
+// report (task 4.11), once the language is published. The English page keeps its layout and says that its content comes after the
+// launch (D10).
 import Layout from "../layouts/Layout.astro";
 import Simulator from "./Simulator.astro";
+import Waitlist from "./Waitlist.astro";
 import { buildApi } from "../api/address.ts";
 import { siteEdition } from "../api/edition.ts";
 import { messagesOf, type Locale } from "../i18n/index.ts";
@@ -27,4 +29,5 @@ const { year } = await siteEdition(buildApi);
     </div>
   </section>
   {published[locale] && <Simulator locale={locale} year={year} />}
+  {published[locale] && <Waitlist locale={locale} />}
 </Layout>

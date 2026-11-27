@@ -1,12 +1,16 @@
-// The client of the API, the same at build time and in the browser: only its address changes (see address.ts).
+// The client of the API, the same at build time and in the browser: only its address changes (see address.ts). Its reads are GET,
+// its only write the POST of the waitlist (task 4.11).
 // Its paths, parameters and responses are the types generated from the OpenAPI document (schema.ts, D7). The 400 of the
 // validation and the 429 of the rate limit are not in the document, which only declares the 200 (task 4.3): they are typed here.
 import type { components, paths } from "./schema.ts";
 
 export type Schemas = components["schemas"];
 
-/** The paths that the API serves with GET, the only method it has. */
+/** The paths that the API serves with GET, its reads. */
 export type GetPath = { [P in keyof paths]: paths[P] extends { get: object } ? P : never }[keyof paths];
+
+/** The paths that the API serves with POST: the sign-up to the waitlist (task 4.11), its only write. */
+export type PostPath = { [P in keyof paths]: paths[P] extends { post: object } ? P : never }[keyof paths];
 
 type Operation<P extends GetPath> = paths[P]["get"];
 
@@ -15,6 +19,12 @@ export type QueryOf<P extends GetPath> = NonNullable<Operation<P>["parameters"][
 
 /** The body of the 200 of a path. */
 export type ResponseOf<P extends GetPath> = Operation<P>["responses"][200]["content"]["application/json"];
+
+/** The JSON body that a POST of a path sends. */
+export type BodyOf<P extends PostPath> = paths[P]["post"]["requestBody"]["content"]["application/json"];
+
+/** The body of the 200 of a POST of a path. */
+export type PostResponseOf<P extends PostPath> = paths[P]["post"]["responses"][200]["content"]["application/json"];
 
 /** A query string value: a list repeats its parameter (child, car), in its order. */
 export type QueryValue = string | number | boolean | readonly (string | number)[] | undefined;
@@ -65,6 +75,8 @@ export interface ApiClient {
   get<P extends GetPath>(path: P, query?: QueryOf<P> | string): Promise<ApiResult<ResponseOf<P>>>;
   /** The same GET, whose 200 alone is an answer: a 400 or a 429 throws, as a build that cannot go on. */
   require<P extends GetPath>(path: P, query?: QueryOf<P> | string): Promise<ResponseOf<P>>;
+  /** POST of a JSON body to a path: its 200, the errors of its validation by field (`email`), or the delay of its rate limit. */
+  post<P extends PostPath>(path: P, body: BodyOf<P>): Promise<ApiResult<PostResponseOf<P>>>;
 }
 
 export function createApiClient(baseUrl: string, fetchImpl: typeof fetch = fetch): ApiClient {
@@ -75,27 +87,31 @@ export function createApiClient(baseUrl: string, fetchImpl: typeof fetch = fetch
     return url;
   };
 
-  const get = async <P extends GetPath>(path: P, query?: QueryOf<P> | string): Promise<ApiResult<ResponseOf<P>>> => {
-    const url = urlOf(path, query);
+  // The same answers for every method: its 200, its 400 by field, its 429 with its delay; anything else throws.
+  const send = async <T>(method: "GET" | "POST", url: URL, init: RequestInit): Promise<ApiResult<T>> => {
+    const name = `${method} ${url.pathname}${url.search}`;
     let response: Response;
     try {
-      response = await fetchImpl(url, { headers: { Accept: "application/json" } });
+      response = await fetchImpl(url, { ...init, method });
     } catch (error) {
-      throw new ApiError(`GET ${url.pathname}${url.search}: the API did not answer (${(error as Error).message}).`, undefined);
+      throw new ApiError(`${name}: the API did not answer (${(error as Error).message}).`, undefined);
     }
     if (response.status === 429) {
       const retryAfter = Number.parseInt(response.headers.get("Retry-After") ?? "", 10);
       return { ok: false, status: 429, retryAfterSeconds: Number.isNaN(retryAfter) ? undefined : retryAfter };
     }
-    const body = await readJson(response, url);
+    const body = await readJson(response, name);
     if (response.status === 400) {
       return { ok: false, status: 400, errors: validationErrorsOf(body) };
     }
     if (!response.ok) {
-      throw new ApiError(`GET ${url.pathname}${url.search}: the API answered ${response.status}.`, response.status);
+      throw new ApiError(`${name}: the API answered ${response.status}.`, response.status);
     }
-    return { ok: true, data: body as ResponseOf<P> };
+    return { ok: true, data: body as T };
   };
+
+  const get = <P extends GetPath>(path: P, query?: QueryOf<P> | string): Promise<ApiResult<ResponseOf<P>>> =>
+    send<ResponseOf<P>>("GET", urlOf(path, query), { headers: { Accept: "application/json" } });
 
   return {
     get,
@@ -107,14 +123,20 @@ export function createApiClient(baseUrl: string, fetchImpl: typeof fetch = fetch
       const detail = result.status === 400 ? JSON.stringify(result.errors) : "rate limited";
       throw new ApiError(`GET ${path}: the API answered ${result.status}, ${detail}.`, result.status);
     },
+    post(path, body) {
+      return send("POST", urlOf(path, undefined), {
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    },
   };
 }
 
-async function readJson(response: Response, url: URL): Promise<unknown> {
+async function readJson(response: Response, name: string): Promise<unknown> {
   try {
     return await response.json();
   } catch {
-    throw new ApiError(`GET ${url.pathname}${url.search}: the answer ${response.status} is not JSON.`, response.status);
+    throw new ApiError(`${name}: the answer ${response.status} is not JSON.`, response.status);
   }
 }
 

@@ -1,0 +1,24 @@
+/* The waitlist of the detailed report (task 4.11), on the home page after the simulator, whose styles it reads (simulator.css: the
+ * fields, the segmented choice, the messages under a field, the status). From « Waitlist: form » of docs/design/maquette/page.css:
+ * the heading and its lead beside the form from 60rem, the form under a rule of 2 px, the email in a pill, the box of consent with
+ * its text. Mobile first. */
+
+.wait { padding-block: var(--section-gap); border-top: var(--rule-bar) solid var(--color-rule-2); }
+.wait .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+@media (min-width: 60rem) { .wait .container { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); } }
+.wait h2 { max-width: 14ch; }
+.wait .lead { margin-top: var(--space-lg); max-width: 40ch; }
+.wait-form { display: grid; gap: var(--space-lg); padding-top: var(--space-lg); border-top: var(--rule-bar) solid var(--color-rule-2); min-width: 0; }
+.wait-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wait-email { width: 100%; max-width: 28rem; min-height: 48px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-sheet); color: var(--color-ink); font-size: var(--text-md); }
+.wait-email:hover { border-color: var(--color-ink-2); }
+.wait-email:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -1px; }
+.is-invalid .wait-email { border-color: var(--color-error); box-shadow: inset 4px 0 0 var(--color-error); }
+.consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); align-items: start; max-width: 60ch; }
+.consent input { width: 24px; height: 24px; margin: var(--space-2xs) 0 0; accent-color: var(--color-ink); }
+.consent input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.consent label { cursor: pointer; }
+.is-invalid .consent input { outline: 2px solid var(--color-error); outline-offset: 2px; }
+.wait-privacy { font-size: var(--text-sm); }
+.wait-privacy a { display: inline-block; padding-block: var(--space-2xs); }
+.wait-form .status { overflow-wrap: anywhere; }

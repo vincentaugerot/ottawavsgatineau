@@ -19,7 +19,8 @@
     "fingerprint": "fingerprint",
     "yearsSeparator": " and ",
     "disclaimer": "An estimate, not tax advice.",
-    "languages": "Languages"
+    "languages": "Languages",
+    "privacy": "Privacy policy"
   },
   "home": {
     "title": "Ottawa vs Gatineau",
@@ -255,7 +256,8 @@
       },
       "disclaimer": "An estimate, not tax advice.",
       "disclaimerText": "Each amount is that of a household described by its assumptions, computed on the published rules and rates of the year. Your actual tax, benefits and expenses depend on your situation: confirm them with the Canada Revenue Agency, Revenu Québec or a professional. The site is independent, without advertising or tracking cookies.",
-      "beyondMoney": "What changes without being an amount: beyond money"
+      "beyondMoney": "What changes without being an amount: beyond money",
+      "privacy": "What the waitlist keeps, and why: the privacy policy"
     },
     "sources": {
       "heading": "The sources",
@@ -280,6 +282,79 @@
       "justification": "Interpretation: {justification}",
       "capture": "Its capture: {capture}"
     }
+  },
+  "waitlist": {
+    "heading": "The detailed report, on a waitlist",
+    "lead": "Leave your email address: we will write to you once, when the detailed report comes out. Nothing before, nothing else after.",
+    "email": "Email address",
+    "language": "Language of the announcement",
+    "languages": {
+      "fr": "Français",
+      "en": "English"
+    },
+    "consentVersion": "Consent, version {version}. The text you agree to is kept with your sign-up.",
+    "privacyLink": "What we do with your email address: the privacy policy",
+    "submit": "Sign me up",
+    "sending": "Sending…",
+    "done": "Noted: {email} will receive the announcement of the detailed report, in {language}.",
+    "doneLanguages": {
+      "fr": "French",
+      "en": "English"
+    },
+    "invalid": "The sign-up did not go through: see the field marked.",
+    "rateLimited": "Too many sign-ups from your address in a short time: try again in {seconds} seconds.",
+    "rateLimitedLater": "Too many sign-ups from your address in a short time: try again in a moment.",
+    "failed": "The waitlist does not answer: try again in a moment. Nothing was kept.",
+    "noApi": "The form cannot reach the API: this site was built without its address."
+  },
+  "privacy": {
+    "title": "Privacy policy: Ottawa vs Gatineau",
+    "description": "The English version of the privacy policy comes after the launch.",
+    "heading": "Privacy policy",
+    "lead": "The English version comes after the launch. The privacy policy is in French for now.",
+    "index": "The sections",
+    "responsible": {
+      "heading": "The person in charge",
+      "p1": "The person in charge of the protection of personal information is {name}, who publishes the site.",
+      "p2": "For a question, a request or a complaint about your information: {email}."
+    },
+    "collected": {
+      "heading": "What the site collects",
+      "simulator": "The simulator asks for neither your name nor your email address. The household you describe is in the address of the page, which the browser sends to the API to compute the comparison: the API does not record it in its database.",
+      "waitlist": "The waitlist keeps, only if you sign up: your email address, the language of the announcement, the version of the text of consent you agreed to and the moment of your sign-up. Nothing else: no name, no IP address, no cookie.",
+      "cookies": "The site sets no cookie, shows no advertising and loads no third-party resource that follows you from site to site. Its audience measurement, Cloudflare Web Analytics, sets no cookie and only counts aggregated visits.",
+      "logs": "Like any server, those of the site and of the API keep technical logs (the time and the address of each page or request) for their operation and their security. The API never logs the content of a sign-up."
+    },
+    "purpose": {
+      "heading": "Why",
+      "p1": "Your email address serves one purpose only: to tell you when the detailed report comes out, once, in the language you chose. No email is sent to you before, not even to confirm the sign-up.",
+      "p2": "It is never sold, rented, lent, nor used for a newsletter, advertising or a profile. Another purpose would require a new consent."
+    },
+    "consent": {
+      "heading": "Your consent",
+      "p1": "The consent is explicit: the box of the form is never checked in advance, and without it there is no sign-up. The text you agree to has a version, kept with your sign-up: a changed text becomes a new version, and the old ones remain.",
+      "current": "Today's text, version {version}:",
+      "p2": "You can withdraw your consent at any time by writing to {email}: your sign-up is then deleted."
+    },
+    "storage": {
+      "heading": "Where and how your information is kept",
+      "p1": "The sign-up is sent encrypted (HTTPS) then kept in the database of the API, at its cloud host, Railway, whose servers may be outside Quebec and Canada. Only the person in charge has access to it.",
+      "p2": "An address already signed up receives the same answer as a new one: the form tells nobody whether an address is on the list, and a new sign-up does not change the first one."
+    },
+    "retention": {
+      "heading": "How long",
+      "p1": "Your sign-up is kept until the detailed report is announced, then deleted, or until you withdraw your consent. If the detailed report never comes out, the whole list is deleted."
+    },
+    "rights": {
+      "heading": "Your rights",
+      "p1": "You can ask to see the information the list keeps about you, have it corrected, such as the language of the announcement, receive it in a common format, or have it deleted. Write to {email}: the answer comes within the time the law sets, free of charge.",
+      "p2": "If the answer does not satisfy you, you can file a complaint with the Commission d’accès à l’information du Québec or the Office of the Privacy Commissioner of Canada."
+    },
+    "incidents": {
+      "heading": "In case of an incident",
+      "p1": "A confidentiality incident that presents a risk of serious injury, such as an unauthorized access to the list, is reported to you, to the Commission d’accès à l’information and to the Office of the Privacy Commissioner, and recorded in a register."
+    },
+    "join": "Sign up to the waitlist"
   },
   "simulator": {
     "skip": "Skip to the simulator",
