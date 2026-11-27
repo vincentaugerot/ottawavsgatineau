@@ -1,0 +1,42 @@
+{
+  "id": "2026-11-27-finances-quebec-revenu-disponible-gatineau-transport-couple-55000-55000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "finalUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "capturedAt": "2026-11-27T14:53:17.176Z",
+  "httpStatus": 200,
+  "title": "Calculateur : Calcul de votre revenu disponible, Outils de calcul, Ministère des Finances du Québec",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "1814225c55e6e24c6257aaeeddaa938da2ea00c0b47fb09db568d948565e7ad2",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "finances-quebec-revenu-disponible",
+    "case": "data/reference-cases/2026/gatineau-transport-couple-55000-55000.json",
+    "inputs": {
+      "situation": "Couple",
+      "income": "55000",
+      "age": "40",
+      "income2": "55000",
+      "age2": "40",
+      "children": "Aucun enfant"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

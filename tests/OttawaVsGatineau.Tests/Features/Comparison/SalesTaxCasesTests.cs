@@ -18,7 +18,7 @@ using OttawaVsGatineau.Tests.Features.Taxation;
 
 namespace OttawaVsGatineau.Tests.Features.Comparison;
 
-// The line "Taxes de vente" of the 48 reference cases (docs/architecture.md, D5; tasks 3.8, 3.9 and 3.13), compared by the household budget
+// The line "Taxes de vente" of the 52 reference cases (docs/architecture.md, D5; tasks 3.8, 3.9, 3.13 and 4.1), compared by the household budget
 // of 2026 built from the real data of data/2026/ as the web project embeds them, each household as its case gives it, with its rent or
 // its dwelling, its cars and the public transit of its adults (task 3.14): every line sales-tax.* exact to the cent on the side of the
 // case, in its order, with the label of the README; the line paid, last but the lines of the transportation, on the same basket on both
@@ -43,9 +43,9 @@ public sealed class SalesTaxCasesTests
     ];
 
     [Fact]
-    public void Covers_the_48_cases()
+    public void Covers_the_52_cases()
     {
-        Cases().Count.ShouldBe(48);
+        Cases().Count.ShouldBe(52);
     }
 
     [Theory]

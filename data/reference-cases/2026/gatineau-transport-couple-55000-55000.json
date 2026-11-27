@@ -1,0 +1,2325 @@
+{
+  "id": "gatineau-transport-couple-55000-55000",
+  "year": 2026,
+  "side": "gatineau",
+  "household": {
+    "description": "Couple de Gatineau, mariés ou conjoints de fait qui vivent ensemble toute l'année (ni l'un ni l'autre ne vit seul), deux adultes de moins de 65 ans, sans enfant, locataires d'un logement de deux chambres à la moyenne de la ville de Gatineau (« Gatineau (V) » de la SCHL), au loyer de 1 450 $ par mois, chauffage non compris, chauffé à l'électricité d'Hydro-Québec (locaux et eau) ; adulte 1 : un revenu d'emploi de 55 000,00 $ d'un employeur du Québec, lieu de travail à Gatineau toute l'année ; adulte 2 : un revenu d'emploi de 55 000,00 $ d'un employeur du Québec, lieu de travail à Gatineau toute l'année ; chaque adulte couvert toute l'année par l'assurance médicaments de base du régime collectif auquel il a adhéré par son employeur ; une auto à essence de 15 000 km par an, conduite par un adulte titulaire de son permis de conduire, sans point d'inaptitude ; aucun adulte en transport en commun ; aucune autre déduction ni aucun autre crédit.",
+    "adults": [
+      {
+        "age": "under-65",
+        "employmentIncome": 55000.00,
+        "workplace": "gatineau"
+      },
+      {
+        "age": "under-65",
+        "employmentIncome": 55000.00,
+        "workplace": "gatineau"
+      }
+    ],
+    "children": [],
+    "livesAlone": false,
+    "annualRent": 17400.00,
+    "housing": "tenant",
+    "dwelling": {
+      "bedrooms": "two-bedrooms",
+      "heatingIncluded": false,
+      "heating": "electricity"
+    },
+    "cars": [
+      {
+        "annualKilometres": 15000
+      }
+    ]
+  },
+  "worksheet": "docs/reference-cases/2026/gatineau-transport-couple-55000-55000.md",
+  "forms": [
+    {
+      "id": "t1",
+      "source": "cra-t1-quebec-2025",
+      "capture": "2026-11-24-cra-t1-quebec-2025"
+    },
+    {
+      "id": "t1-schedule-8",
+      "source": "cra-t1-annexe-8-quebec-2025",
+      "capture": "2026-11-24-cra-t1-annexe-8-quebec-2025"
+    },
+    {
+      "id": "t1-federal-worksheet",
+      "source": "cra-t1-feuille-travail-federale-2025",
+      "capture": "2026-11-24-cra-t1-feuille-travail-federale-2025"
+    },
+    {
+      "id": "tp1",
+      "source": "revenu-quebec-tp1-2025",
+      "capture": "2026-11-24-revenu-quebec-tp1-2025"
+    },
+    {
+      "id": "tp1-schedule-b",
+      "source": "revenu-quebec-tp1-annexe-b-2025",
+      "capture": "2026-11-24-revenu-quebec-tp1-annexe-b-2025"
+    },
+    {
+      "id": "tp1-schedule-u",
+      "source": "revenu-quebec-tp1-annexe-u-2025",
+      "capture": "2026-11-24-revenu-quebec-tp1-annexe-u-2025"
+    },
+    {
+      "id": "tp1-grids",
+      "source": "revenu-quebec-tp1-grilles-2025",
+      "capture": "2026-11-24-revenu-quebec-tp1-grilles-2025"
+    },
+    {
+      "id": "tp1-guide",
+      "source": "revenu-quebec-tp1-guide-2025",
+      "capture": "2026-11-24-revenu-quebec-tp1-guide-2025"
+    },
+    {
+      "id": "t1-schedule-5",
+      "source": "cra-t1-annexe-5-2025",
+      "capture": "2026-11-25-cra-t1-annexe-5-2025"
+    },
+    {
+      "id": "t1-schedule-2",
+      "source": "cra-t1-annexe-2-2025",
+      "capture": "2026-11-25-cra-t1-annexe-2-2025"
+    },
+    {
+      "id": "tp1-schedule-d",
+      "source": "revenu-quebec-tp1-annexe-d-2025",
+      "capture": "2026-11-25-revenu-quebec-tp1-annexe-d-2025"
+    },
+    {
+      "id": "tp1-schedule-p",
+      "source": "revenu-quebec-tp1-annexe-p-2025",
+      "capture": "2026-11-25-revenu-quebec-tp1-annexe-p-2025"
+    }
+  ],
+  "lines": [
+    {
+      "id": "adult-1.qpp.contributory-earnings",
+      "amount": 51500.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 7",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.maximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.basicExemption"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.qpp.second-contributory-earnings",
+      "amount": 0.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 4",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.additionalMaximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.maximumPensionableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.qpp.base",
+      "amount": 2729.50,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 11",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.baseRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.qpp.first-enhancement",
+      "amount": 515.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 12",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.firstEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.qpp.second-enhancement",
+      "amount": 0.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 22",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.secondEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ei.insurable-earnings",
+      "amount": 55000.00,
+      "form": "t1",
+      "formLine": "31200 (case 24 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.ei.premium",
+      "amount": 715.00,
+      "form": "t1",
+      "formLine": "31200 (case 18 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.quebecEmployeeRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.qpip.insurable-earnings",
+      "amount": 55000.00,
+      "form": "t1",
+      "formLine": "31205 (case 56 du T4)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpip.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.qpip.premium",
+      "amount": 236.50,
+      "form": "t1",
+      "formLine": "31205 (case 55 du T4)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpip.employeeRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.employment-income",
+      "amount": 55000.00,
+      "form": "t1",
+      "formLine": "10100",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.qpp-enhanced-deduction",
+      "amount": 515.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2b, ligne 47 (puis T1, 22215)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.deductionRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.secondEnhancementDeductedShare"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.net-income",
+      "amount": 54485.00,
+      "form": "t1",
+      "formLine": "23600",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.taxable-income",
+      "amount": 54485.00,
+      "form": "t1",
+      "formLine": "26000",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.tax-on-taxable-income",
+      "amount": 7627.90,
+      "form": "t1",
+      "formLine": "étape 5, partie A, ligne 77 (puis 40400)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.basic-personal-amount",
+      "amount": 16452.00,
+      "form": "t1",
+      "formLine": "30000",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.spouse-amount",
+      "amount": 0.00,
+      "form": "t1-schedule-5",
+      "formLine": "lignes 1 à 5 (puis T1, 30300)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.spouseAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.spouseAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.qpp-base-amount",
+      "amount": 2729.50,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2b, ligne 35 (puis T1, 30800)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.ei-premium-amount",
+      "amount": 715.00,
+      "form": "t1",
+      "formLine": "31200",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.qpip-premium-amount",
+      "amount": 236.50,
+      "form": "t1",
+      "formLine": "31205",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpip.federalTaxTreatment.creditShare"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.canada-employment-amount",
+      "amount": 1501.00,
+      "form": "t1",
+      "formLine": "31260",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.canadaEmploymentAmount"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.spouse-transfer",
+      "amount": 0.00,
+      "form": "t1-schedule-2",
+      "formLine": "lignes 1 à 13 (puis T1, 32600)",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.credit-amounts",
+      "amount": 21634.00,
+      "form": "t1",
+      "formLine": "33500",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.non-refundable-credits",
+      "amount": 3028.76,
+      "form": "t1",
+      "formLine": "33800 (puis 35000)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.federal.basic-tax",
+      "amount": 4599.14,
+      "form": "t1",
+      "formLine": "42900",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.net-tax",
+      "amount": 4599.14,
+      "form": "t1",
+      "formLine": "42000",
+      "data": []
+    },
+    {
+      "id": "adult-1.federal.quebec-abatement",
+      "amount": 758.86,
+      "form": "t1",
+      "formLine": "44000",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.quebecAbatementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.quebec.employment-income",
+      "amount": 55000.00,
+      "form": "tp1",
+      "formLine": "101",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.worker-deduction",
+      "amount": 1450.00,
+      "form": "tp1-grids",
+      "formLine": "grille 201, lignes 1 à 9 (puis TP-1, 201)",
+      "data": [
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.workerDeduction.rate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.workerDeduction.maximum"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.quebec.qpp-deduction",
+      "amount": 515.00,
+      "form": "tp1-schedule-u",
+      "formLine": "partie B, ligne 23 (puis TP-1, 248)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.quebecTaxTreatment.deductionRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.quebecTaxTreatment.secondEnhancementDeductedShare"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.quebec.net-income",
+      "amount": 53035.00,
+      "form": "tp1",
+      "formLine": "275",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.taxable-income",
+      "amount": 53035.00,
+      "form": "tp1",
+      "formLine": "299",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.tax-on-taxable-income",
+      "amount": 7424.90,
+      "form": "tp1-grids",
+      "formLine": "grille 401, ligne 8 (puis TP-1, 401)",
+      "data": [
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.quebec.basic-personal-amount",
+      "amount": 18952.00,
+      "form": "tp1",
+      "formLine": "350",
+      "data": [
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.basicPersonalAmount"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.quebec.living-alone-amount",
+      "amount": 0.00,
+      "form": "tp1-schedule-b",
+      "formLine": "partie B, ligne 20 (puis 32, 34 et TP-1, 361)",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.credit-amounts",
+      "amount": 18952.00,
+      "form": "tp1",
+      "formLine": "377",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.non-refundable-credits",
+      "amount": 2653.28,
+      "form": "tp1",
+      "formLine": "377.1 (puis 399)",
+      "data": [
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-1.quebec.tax-before-transfer",
+      "amount": 4771.62,
+      "form": "tp1",
+      "formLine": "430 (lignes 413 et 425)",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.spouse-transfer",
+      "amount": 0.00,
+      "form": "tp1",
+      "formLine": "431",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.tax-after-credits",
+      "amount": 4771.62,
+      "form": "tp1",
+      "formLine": "432 (ligne 430 moins ligne 431)",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.health-services-fund",
+      "amount": 0.00,
+      "form": "tp1",
+      "formLine": "446",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.drug-insurance-premium",
+      "amount": 0.00,
+      "form": "tp1",
+      "formLine": "447",
+      "data": []
+    },
+    {
+      "id": "adult-1.quebec.tax",
+      "amount": 4771.62,
+      "form": "tp1",
+      "formLine": "450",
+      "data": []
+    },
+    {
+      "id": "adult-1.total.contributions",
+      "amount": 4196.00,
+      "data": []
+    },
+    {
+      "id": "adult-1.total.income-tax",
+      "amount": 8611.90,
+      "data": []
+    },
+    {
+      "id": "adult-1.total.taxes-and-contributions",
+      "amount": 12807.90,
+      "data": []
+    },
+    {
+      "id": "adult-2.qpp.contributory-earnings",
+      "amount": 51500.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 7",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.maximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.basicExemption"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.qpp.second-contributory-earnings",
+      "amount": 0.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 4",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.additionalMaximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.maximumPensionableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.qpp.base",
+      "amount": 2729.50,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 11",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.baseRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.qpp.first-enhancement",
+      "amount": 515.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 12",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.firstEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.qpp.second-enhancement",
+      "amount": 0.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2, ligne 22",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.secondEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ei.insurable-earnings",
+      "amount": 55000.00,
+      "form": "t1",
+      "formLine": "31200 (case 24 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.ei.premium",
+      "amount": 715.00,
+      "form": "t1",
+      "formLine": "31200 (case 18 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.quebecEmployeeRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.qpip.insurable-earnings",
+      "amount": 55000.00,
+      "form": "t1",
+      "formLine": "31205 (case 56 du T4)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpip.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.qpip.premium",
+      "amount": 236.50,
+      "form": "t1",
+      "formLine": "31205 (case 55 du T4)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpip.employeeRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.employment-income",
+      "amount": 55000.00,
+      "form": "t1",
+      "formLine": "10100",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.qpp-enhanced-deduction",
+      "amount": 515.00,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2b, ligne 47 (puis T1, 22215)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.deductionRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.secondEnhancementDeductedShare"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.net-income",
+      "amount": 54485.00,
+      "form": "t1",
+      "formLine": "23600",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.taxable-income",
+      "amount": 54485.00,
+      "form": "t1",
+      "formLine": "26000",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.tax-on-taxable-income",
+      "amount": 7627.90,
+      "form": "t1",
+      "formLine": "étape 5, partie A, ligne 77 (puis 40400)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.basic-personal-amount",
+      "amount": 16452.00,
+      "form": "t1",
+      "formLine": "30000",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.spouse-amount",
+      "amount": 0.00,
+      "form": "t1-schedule-5",
+      "formLine": "lignes 1 à 5 (puis T1, 30300)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.spouseAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.spouseAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.qpp-base-amount",
+      "amount": 2729.50,
+      "form": "t1-schedule-8",
+      "formLine": "partie 2b, ligne 35 (puis T1, 30800)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.federalTaxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.ei-premium-amount",
+      "amount": 715.00,
+      "form": "t1",
+      "formLine": "31200",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.qpip-premium-amount",
+      "amount": 236.50,
+      "form": "t1",
+      "formLine": "31205",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpip.federalTaxTreatment.creditShare"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.canada-employment-amount",
+      "amount": 1501.00,
+      "form": "t1",
+      "formLine": "31260",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.canadaEmploymentAmount"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.spouse-transfer",
+      "amount": 0.00,
+      "form": "t1-schedule-2",
+      "formLine": "lignes 1 à 13 (puis T1, 32600)",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.credit-amounts",
+      "amount": 21634.00,
+      "form": "t1",
+      "formLine": "33500",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.non-refundable-credits",
+      "amount": 3028.76,
+      "form": "t1",
+      "formLine": "33800 (puis 35000)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.federal.basic-tax",
+      "amount": 4599.14,
+      "form": "t1",
+      "formLine": "42900",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.net-tax",
+      "amount": 4599.14,
+      "form": "t1",
+      "formLine": "42000",
+      "data": []
+    },
+    {
+      "id": "adult-2.federal.quebec-abatement",
+      "amount": 758.86,
+      "form": "t1",
+      "formLine": "44000",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.quebecAbatementRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.quebec.employment-income",
+      "amount": 55000.00,
+      "form": "tp1",
+      "formLine": "101",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.worker-deduction",
+      "amount": 1450.00,
+      "form": "tp1-grids",
+      "formLine": "grille 201, lignes 1 à 9 (puis TP-1, 201)",
+      "data": [
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.workerDeduction.rate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.workerDeduction.maximum"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.quebec.qpp-deduction",
+      "amount": 515.00,
+      "form": "tp1-schedule-u",
+      "formLine": "partie B, ligne 23 (puis TP-1, 248)",
+      "data": [
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.quebecTaxTreatment.deductionRate"
+        },
+        {
+          "file": "data/2026/quebec/payroll.json",
+          "path": "$.qpp.quebecTaxTreatment.secondEnhancementDeductedShare"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.quebec.net-income",
+      "amount": 53035.00,
+      "form": "tp1",
+      "formLine": "275",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.taxable-income",
+      "amount": 53035.00,
+      "form": "tp1",
+      "formLine": "299",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.tax-on-taxable-income",
+      "amount": 7424.90,
+      "form": "tp1-grids",
+      "formLine": "grille 401, ligne 8 (puis TP-1, 401)",
+      "data": [
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.quebec.basic-personal-amount",
+      "amount": 18952.00,
+      "form": "tp1",
+      "formLine": "350",
+      "data": [
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.basicPersonalAmount"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.quebec.living-alone-amount",
+      "amount": 0.00,
+      "form": "tp1-schedule-b",
+      "formLine": "partie B, ligne 20 (puis 32, 34 et TP-1, 361)",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.credit-amounts",
+      "amount": 18952.00,
+      "form": "tp1",
+      "formLine": "377",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.non-refundable-credits",
+      "amount": 2653.28,
+      "form": "tp1",
+      "formLine": "377.1 (puis 399)",
+      "data": [
+        {
+          "file": "data/2026/quebec/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "adult-2.quebec.tax-before-transfer",
+      "amount": 4771.62,
+      "form": "tp1",
+      "formLine": "430 (lignes 413 et 425)",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.spouse-transfer",
+      "amount": 0.00,
+      "form": "tp1",
+      "formLine": "431",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.tax-after-credits",
+      "amount": 4771.62,
+      "form": "tp1",
+      "formLine": "432 (ligne 430 moins ligne 431)",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.health-services-fund",
+      "amount": 0.00,
+      "form": "tp1",
+      "formLine": "446",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.drug-insurance-premium",
+      "amount": 0.00,
+      "form": "tp1",
+      "formLine": "447",
+      "data": []
+    },
+    {
+      "id": "adult-2.quebec.tax",
+      "amount": 4771.62,
+      "form": "tp1",
+      "formLine": "450",
+      "data": []
+    },
+    {
+      "id": "adult-2.total.contributions",
+      "amount": 4196.00,
+      "data": []
+    },
+    {
+      "id": "adult-2.total.income-tax",
+      "amount": 8611.90,
+      "data": []
+    },
+    {
+      "id": "adult-2.total.taxes-and-contributions",
+      "amount": 12807.90,
+      "data": []
+    },
+    {
+      "id": "total.contributions",
+      "amount": 8392.00,
+      "data": []
+    },
+    {
+      "id": "total.income-tax",
+      "amount": 17223.80,
+      "data": []
+    },
+    {
+      "id": "total.taxes-and-contributions",
+      "amount": 25615.80,
+      "data": []
+    },
+    {
+      "id": "benefits.adjusted-family-net-income",
+      "amount": 108970.00,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.base-amount",
+      "amount": 890.00,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.adultAmount"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.spouseAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.single-supplement",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.reduction",
+      "amount": 3126.90,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.benefit",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "benefits.quebec-family-income",
+      "amount": 106070.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie C, ligne 54",
+      "data": []
+    },
+    {
+      "id": "benefits.solidarity.qst-component",
+      "amount": 726.00,
+      "form": "tp1-schedule-d",
+      "formLine": "partie B, ligne 40",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.qstComponent.baseAmount"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.qstComponent.spouseAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.solidarity.housing-component",
+      "amount": 906.00,
+      "form": "tp1-schedule-d",
+      "formLine": "partie A, lignes 32 et 33",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.housingComponent.coupleAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.solidarity.reduction",
+      "amount": 3772.50,
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.solidarity.credit",
+      "amount": 0.00,
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.solidarityCredit.singleComponentReductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.work-premium.work-income",
+      "amount": 110000.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie A, lignes 29 et 49 (puis partie E, ligne 64)",
+      "data": []
+    },
+    {
+      "id": "benefits.work-premium.before-reduction",
+      "amount": 1882.45,
+      "form": "tp1-schedule-p",
+      "formLine": "partie E, lignes 64 à 76",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.couple.reductionThreshold"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.couple.workIncomeExclusion"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.couple.rateWithoutChild"
+        }
+      ]
+    },
+    {
+      "id": "benefits.work-premium.reduction",
+      "amount": 8624.20,
+      "form": "tp1-schedule-p",
+      "formLine": "partie E, lignes 78 à 83",
+      "data": [
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.couple.reductionThreshold"
+        },
+        {
+          "file": "data/2026/quebec/benefits.json",
+          "path": "$.workPremium.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.work-premium.credit",
+      "amount": 0.00,
+      "form": "tp1-schedule-p",
+      "formLine": "partie E, ligne 84 (puis 87, 89 et 90 ; TP-1, ligne 456)",
+      "data": []
+    },
+    {
+      "id": "benefits.total",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "housing.rent",
+      "amount": 17400.00,
+      "data": [
+        {
+          "file": "data/2026/gatineau/rent.json",
+          "path": "$.cityAverage.twoBedrooms"
+        }
+      ]
+    },
+    {
+      "id": "electricity.access-fee",
+      "amount": 168.46,
+      "data": [
+        {
+          "file": "data/2026/gatineau/electricity.json",
+          "path": "$.periods[0].dailyAccessFee"
+        },
+        {
+          "file": "data/2026/gatineau/electricity.json",
+          "path": "$.periods[1].dailyAccessFee"
+        }
+      ]
+    },
+    {
+      "id": "electricity.first-block",
+      "amount": 1025.73,
+      "data": [
+        {
+          "file": "data/2026/gatineau/electricity.json",
+          "path": "$.firstBlockDailyKwh"
+        },
+        {
+          "file": "data/2026/gatineau/electricity.json",
+          "path": "$.periods[0].firstBlockPrice"
+        },
+        {
+          "file": "data/2026/gatineau/electricity.json",
+          "path": "$.periods[1].firstBlockPrice"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.appliances"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.lighting"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.spaceCooling"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.spaceHeating"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.waterHeating"
+        }
+      ]
+    },
+    {
+      "id": "electricity.remaining-energy",
+      "amount": 392.17,
+      "data": [
+        {
+          "file": "data/2026/gatineau/electricity.json",
+          "path": "$.firstBlockDailyKwh"
+        },
+        {
+          "file": "data/2026/gatineau/electricity.json",
+          "path": "$.periods[0].remainingPrice"
+        },
+        {
+          "file": "data/2026/gatineau/electricity.json",
+          "path": "$.periods[1].remainingPrice"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.appliances"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.lighting"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.spaceCooling"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.spaceHeating"
+        },
+        {
+          "file": "data/2026/gatineau/energy-use.json",
+          "path": "$.apartmentAverage.waterHeating"
+        }
+      ]
+    },
+    {
+      "id": "electricity.gst",
+      "amount": 79.32,
+      "data": [
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.gstRate"
+        }
+      ]
+    },
+    {
+      "id": "electricity.qst",
+      "amount": 158.24,
+      "data": [
+        {
+          "file": "data/2026/quebec/sales-tax.json",
+          "path": "$.qstRate"
+        }
+      ]
+    },
+    {
+      "id": "electricity.total",
+      "amount": 1823.92,
+      "data": []
+    },
+    {
+      "id": "housing.energy",
+      "amount": 1823.92,
+      "data": []
+    },
+    {
+      "id": "sales-tax.reference-income",
+      "amount": 105243.61,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.general",
+      "amount": 26840.85,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[1].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[4].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[5].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[6].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[7].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].storeFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].storeFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].restaurantFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].restaurantFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].communications"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].communications"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].domesticHelp"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].domesticHelp"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].pets"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].pets"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].cleaningProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].cleaningProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].stationery"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].stationery"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].plasticAndFoilArticles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].plasticAndFoilArticles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].gardening"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].gardening"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherHouseAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].otherHouseAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].furnishingsAndEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].furnishingsAndEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].clothingAndAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].childrensClothing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].clothingAndAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].childrensClothing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].taxi"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].taxi"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherLocalTransport"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].otherLocalTransport"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].ridesharing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].ridesharing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].moving"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].moving"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].nonPrescriptionHealthProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].nonPrescriptionHealthProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].personalCare"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].personalCare"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].toys"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].recreationEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].homeEntertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].homeEntertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].entertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].entertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationFacilities"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].recreationFacilities"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherRecreationServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].otherRecreationServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationalVehicles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationalVehicleInsurance"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationalVehicleRegistration"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].recreationalVehicles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].recreationalVehicleInsurance"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].recreationalVehicleRegistration"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].personalInterestCourses"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].personalInterestCourses"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].textbooksAndSupplies"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].textbooksAndSupplies"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].readingMaterials"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].books"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].readingMaterials"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].books"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].tobaccoAlcoholCannabis"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].tobaccoAlcoholCannabis"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].legalFees"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].legalFees"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].socialClubs"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].socialClubs"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].funeralServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].funeralServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].warehouseMemberships"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].warehouseMemberships"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.total"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.sweetenedSoftDrinks"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.chocolateBars"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.otherChocolateProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.candies"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.chewingGum"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.potatoSnacks"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.sweetenedSoftDrinks"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.chocolateBars"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.otherChocolateProducts"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.candies"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.chewingGum"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.potatoSnacks"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.childrens-clothing",
+      "amount": 0.00,
+      "data": []
+    },
+    {
+      "id": "sales-tax.basket.books",
+      "amount": 125.23,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[1].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[4].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[5].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[6].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[7].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].books"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].books"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.other-paper-articles",
+      "amount": 228.27,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[1].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[4].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[5].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[6].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[7].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherPaperArticles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[3].otherPaperArticles"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.total",
+      "amount": 27194.35,
+      "data": []
+    },
+    {
+      "id": "sales-tax.gst",
+      "amount": 1359.72,
+      "data": [
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.gstRate"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.qst",
+      "amount": 2689.54,
+      "data": [
+        {
+          "file": "data/2026/quebec/sales-tax.json",
+          "path": "$.qstRate"
+        },
+        {
+          "file": "data/2026/quebec/sales-tax.json",
+          "path": "$.basketRates.books"
+        },
+        {
+          "file": "data/2026/quebec/sales-tax.json",
+          "path": "$.basketRates.otherPaperArticles.periods[0].rate"
+        },
+        {
+          "file": "data/2026/quebec/sales-tax.json",
+          "path": "$.basketRates.otherPaperArticles.periods[0].effectiveUntil.month"
+        },
+        {
+          "file": "data/2026/quebec/sales-tax.json",
+          "path": "$.basketRates.otherPaperArticles.periods[0].effectiveUntil.day"
+        },
+        {
+          "file": "data/2026/quebec/sales-tax.json",
+          "path": "$.basketRates.otherPaperArticles.periods[1].rate"
+        },
+        {
+          "file": "data/2026/quebec/sales-tax.json",
+          "path": "$.basketRates.otherPaperArticles.periods[1].effectiveFrom.month"
+        },
+        {
+          "file": "data/2026/quebec/sales-tax.json",
+          "path": "$.basketRates.otherPaperArticles.periods[1].effectiveFrom.day"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.total",
+      "amount": 4049.26,
+      "data": []
+    },
+    {
+      "id": "car.registration",
+      "amount": 247.41,
+      "data": [
+        {
+          "file": "data/2026/quebec/vehicle.json",
+          "path": "$.registration"
+        }
+      ]
+    },
+    {
+      "id": "car.registration-tax",
+      "amount": 90.00,
+      "data": [
+        {
+          "file": "data/2026/gatineau/vehicle.json",
+          "path": "$.registrationTax"
+        }
+      ]
+    },
+    {
+      "id": "car.registration-reduction",
+      "amount": 16.67,
+      "data": [
+        {
+          "file": "data/2026/quebec/vehicle.json",
+          "path": "$.registrationReduction.periods[0].effectiveFrom.year"
+        },
+        {
+          "file": "data/2026/quebec/vehicle.json",
+          "path": "$.registrationReduction.periods[0].effectiveFrom.month"
+        },
+        {
+          "file": "data/2026/quebec/vehicle.json",
+          "path": "$.registrationReduction.periods[0].effectiveUntil.year"
+        },
+        {
+          "file": "data/2026/quebec/vehicle.json",
+          "path": "$.registrationReduction.periods[0].effectiveUntil.month"
+        },
+        {
+          "file": "data/2026/quebec/vehicle.json",
+          "path": "$.registrationReduction.periods[0].amount"
+        }
+      ]
+    },
+    {
+      "id": "car.drivers-licence",
+      "amount": 50.23,
+      "data": [
+        {
+          "file": "data/2026/quebec/vehicle.json",
+          "path": "$.driversLicence"
+        }
+      ]
+    },
+    {
+      "id": "car.insurance",
+      "amount": 1067.00,
+      "data": [
+        {
+          "file": "data/2026/quebec/vehicle.json",
+          "path": "$.insurancePremium"
+        }
+      ]
+    },
+    {
+      "id": "car.fuel",
+      "amount": 1966.97,
+      "data": [
+        {
+          "file": "data/2026/federal/vehicle.json",
+          "path": "$.fuelConsumptionLitresPer100Kilometres"
+        },
+        {
+          "file": "data/2026/gatineau/fuel.json",
+          "path": "$.gasolinePricePerLitre"
+        }
+      ]
+    },
+    {
+      "id": "car.total",
+      "amount": 3404.94,
+      "data": []
+    }
+  ],
+  "oracles": [
+    {
+      "source": "cra-cdrp",
+      "capture": "2026-11-27-cra-cdrp-gatineau-transport-couple-55000-55000-adult-1",
+      "flow": "cra-pdoc",
+      "adult": 1,
+      "lines": [
+        {
+          "label": "Retenue d'impôt fédéral, somme des 10 paies",
+          "amount": 3840.30,
+          "from": [
+            "federal-tax"
+          ],
+          "add": [
+            "adult-1.federal.net-tax"
+          ],
+          "subtract": [
+            "adult-1.federal.quebec-abatement"
+          ],
+          "expected": 3840.28,
+          "gap": 0.02
+        },
+        {
+          "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 3244.50,
+          "from": [
+            "pension"
+          ],
+          "add": [
+            "adult-1.qpp.base",
+            "adult-1.qpp.first-enhancement"
+          ],
+          "expected": 3244.50,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 0.00,
+          "from": [
+            "second-pension"
+          ],
+          "add": [
+            "adult-1.qpp.second-enhancement"
+          ],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies",
+          "amount": 515.00,
+          "from": [
+            "additional-pension"
+          ],
+          "add": [
+            "adult-1.qpp.first-enhancement",
+            "adult-1.qpp.second-enhancement"
+          ],
+          "expected": 515.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Gains assurables, « Total pour ce dossier » de la paie 10",
+          "amount": 55000.00,
+          "from": [
+            "insurable-earnings"
+          ],
+          "add": [
+            "adult-1.ei.insurable-earnings"
+          ],
+          "expected": 55000.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10",
+          "amount": 715.00,
+          "from": [
+            "ei"
+          ],
+          "add": [
+            "adult-1.ei.premium"
+          ],
+          "expected": 715.00,
+          "gap": 0.00
+        }
+      ]
+    },
+    {
+      "source": "cra-cdrp",
+      "capture": "2026-11-27-cra-cdrp-gatineau-transport-couple-55000-55000-adult-2",
+      "flow": "cra-pdoc",
+      "adult": 2,
+      "lines": [
+        {
+          "label": "Retenue d'impôt fédéral, somme des 10 paies",
+          "amount": 3840.30,
+          "from": [
+            "federal-tax"
+          ],
+          "add": [
+            "adult-2.federal.net-tax"
+          ],
+          "subtract": [
+            "adult-2.federal.quebec-abatement"
+          ],
+          "expected": 3840.28,
+          "gap": 0.02
+        },
+        {
+          "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 3244.50,
+          "from": [
+            "pension"
+          ],
+          "add": [
+            "adult-2.qpp.base",
+            "adult-2.qpp.first-enhancement"
+          ],
+          "expected": 3244.50,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 0.00,
+          "from": [
+            "second-pension"
+          ],
+          "add": [
+            "adult-2.qpp.second-enhancement"
+          ],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies",
+          "amount": 515.00,
+          "from": [
+            "additional-pension"
+          ],
+          "add": [
+            "adult-2.qpp.first-enhancement",
+            "adult-2.qpp.second-enhancement"
+          ],
+          "expected": 515.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Gains assurables, « Total pour ce dossier » de la paie 10",
+          "amount": 55000.00,
+          "from": [
+            "insurable-earnings"
+          ],
+          "add": [
+            "adult-2.ei.insurable-earnings"
+          ],
+          "expected": 55000.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10",
+          "amount": 715.00,
+          "from": [
+            "ei"
+          ],
+          "add": [
+            "adult-2.ei.premium"
+          ],
+          "expected": 715.00,
+          "gap": 0.00
+        }
+      ]
+    },
+    {
+      "source": "finances-quebec-calculateur-revenu-disponible",
+      "capture": "2026-11-27-finances-quebec-revenu-disponible-gatineau-transport-couple-55000-55000",
+      "flow": "finances-quebec-revenu-disponible",
+      "lines": [
+        {
+          "label": "Régime fiscal du Québec : Impôt sur le revenu des particuliers, 2026",
+          "amount": 9543.00,
+          "from": [
+            "quebec-income-tax"
+          ],
+          "add": [
+            "adult-1.quebec.tax-after-credits",
+            "adult-2.quebec.tax-after-credits"
+          ],
+          "expected": 9543.24,
+          "gap": -0.24
+        },
+        {
+          "label": "Fonds des services de santé, 2026",
+          "amount": 0.00,
+          "from": [
+            "health-services-fund"
+          ],
+          "add": [
+            "adult-1.quebec.health-services-fund",
+            "adult-2.quebec.health-services-fund"
+          ],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Régime d’assurance médicaments du Québec, 2026",
+          "amount": 1532.00,
+          "from": [
+            "drug-insurance"
+          ],
+          "add": [
+            "adult-1.quebec.drug-insurance-premium",
+            "adult-2.quebec.drug-insurance-premium"
+          ],
+          "expected": 0.00,
+          "gap": 1532.00,
+          "explanation": "Le calculateur compte la prime du régime public d'assurance médicaments des deux adultes (1 532,00 $ pour le couple), alors que le cas suppose l'assurance médicaments de base d'un régime collectif toute l'année, chaque adulte par le régime collectif auquel il a adhéré par son employeur (numéro 14 à la case 449 de la TP-1), hypothèse de la tâche 2.7 qui reprend la décision du mainteneur du 2026-11-24 (tâche 1.10) : une hypothèse différente, la ligne 447 de la TP-1 nulle pour chacun dans la feuille. Le calculateur n'a pas d'option pour un régime collectif."
+        },
+        {
+          "label": "Régime fiscal fédéral : Impôt sur le revenu des particuliers, 2026",
+          "amount": 7681.00,
+          "from": [
+            "federal-income-tax"
+          ],
+          "add": [
+            "adult-1.federal.net-tax",
+            "adult-2.federal.net-tax"
+          ],
+          "subtract": [
+            "adult-1.federal.quebec-abatement",
+            "adult-2.federal.quebec-abatement"
+          ],
+          "expected": 7680.56,
+          "gap": 0.44
+        },
+        {
+          "label": "Impôt sur le revenu des particuliers, du Québec et fédéral, 2026",
+          "amount": 17224.00,
+          "from": [
+            "quebec-income-tax",
+            "federal-income-tax"
+          ],
+          "add": [
+            "total.income-tax"
+          ],
+          "expected": 17223.80,
+          "gap": 0.20
+        },
+        {
+          "label": "Régime de rentes du Québec (RRQ), 2026",
+          "amount": 6489.00,
+          "from": [
+            "qpp"
+          ],
+          "add": [
+            "adult-1.qpp.base",
+            "adult-1.qpp.first-enhancement",
+            "adult-1.qpp.second-enhancement",
+            "adult-2.qpp.base",
+            "adult-2.qpp.first-enhancement",
+            "adult-2.qpp.second-enhancement"
+          ],
+          "expected": 6489.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Assurance-emploi, 2026",
+          "amount": 1430.00,
+          "from": [
+            "ei"
+          ],
+          "add": [
+            "adult-1.ei.premium",
+            "adult-2.ei.premium"
+          ],
+          "expected": 1430.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Régime québécois d’assurance parentale (RQAP), 2026",
+          "amount": 473.00,
+          "from": [
+            "qpip"
+          ],
+          "add": [
+            "adult-1.qpip.premium",
+            "adult-2.qpip.premium"
+          ],
+          "expected": 473.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Régime de rentes du Québec, assurance-emploi et RQAP, 2026",
+          "amount": 8392.00,
+          "from": [
+            "qpp",
+            "ei",
+            "qpip"
+          ],
+          "add": [
+            "total.contributions"
+          ],
+          "expected": 8392.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, 2026",
+          "amount": 0.00,
+          "from": [
+            "federal-groceries-benefit"
+          ],
+          "add": [
+            "benefits.groceries.benefit"
+          ],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Crédit pour la solidarité, 2026",
+          "amount": 0.00,
+          "from": [
+            "quebec-solidarity"
+          ],
+          "add": [
+            "benefits.solidarity.credit"
+          ],
+          "expected": 0.00,
+          "gap": 0.00
+        },
+        {
+          "label": "Prime au travail, 2026",
+          "amount": 0.00,
+          "from": [
+            "quebec-work-premium"
+          ],
+          "add": [
+            "benefits.work-premium.credit"
+          ],
+          "expected": 0.00,
+          "gap": 0.00
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "captured",
+    "by": "agent",
+    "on": "2026-11-27",
+    "note": "Cas du transport (tâche 4.1), le côté Gatineau du foyer type couple-sans-enfant : reprend, ligne à ligne, toutes les lignes de gatineau-couple-55000-55000 (impôt, cotisations, prestations et taxes de vente ; le loyer ne change aucune ligne du côté Gatineau) ; ajoute les lignes du logement (housing.*, electricity.*, celles de gatineau-housing-family-city-average-85000-55000 au loyer de deux chambres) et de l'auto (car.*, une auto de 15 000 km, un permis), sans oracle : elles se vérifient par la feuille et leurs citations. Aucun adulte en transport en commun : aucune ligne transit.*."
+  }
+}

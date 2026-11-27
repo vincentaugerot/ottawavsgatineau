@@ -18,8 +18,8 @@ using OttawaVsGatineau.Tests.Features.Taxation;
 
 namespace OttawaVsGatineau.Tests.Features.Comparison;
 
-// The lines "Auto" and "Transport en commun" of the four households of the transportation of task 3.13 (docs/architecture.md, D5; task
-// 3.14), compared by the household budget of 2026 built from the real data of data/2026/ as the web project embeds them, each household
+// The lines "Auto" and "Transport en commun" of the eight households of the transportation of tasks 3.13 and 4.1 (docs/architecture.md,
+// D5; task 3.14), compared by the household budget of 2026 built from the real data of data/2026/ as the web project embeds them, each household
 // with its cars, the public transit of its adults and the dwelling of its case: every line car.* and transit.* exact to the cent on the
 // side of the case, in its order, with the label of the README; every other line of the case unchanged, those of the taxes, the cash
 // flow, the benefits, the housing and the sales taxes it takes from the cases of the same household; what is left, the employment income
@@ -39,9 +39,9 @@ public sealed class TransportCasesTests
     public static TheoryData<string> Cases() => ReferenceCase.Transport();
 
     [Fact]
-    public void Covers_the_four_cases()
+    public void Covers_the_eight_cases()
     {
-        Cases().Count.ShouldBe(4);
+        Cases().Count.ShouldBe(8);
     }
 
     [Theory]

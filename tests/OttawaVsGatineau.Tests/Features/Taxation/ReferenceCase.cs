@@ -143,12 +143,15 @@ internal sealed partial record ReferenceCase(
             : null;
     }
 
-    // The four households of the transportation of task 3.13, in the dwelling of the average of the city: the single adult who goes to
-    // work across the river by public transit, and the family with two cars.
+    // The eight households of the transportation, in a dwelling of the average of the city: those of task 3.13, the single adult who goes
+    // to work across the river by public transit and the family with two cars; those of task 4.1, the missing sides of the household
+    // archetypes, the couple with one car and the single adult who goes to work by public transit on its own side of the river.
     public static TheoryData<string> Transport() =>
     [
         "ottawa-transport-commuter-55000", "ottawa-transport-family-85000-55000",
         "gatineau-transport-commuter-55000", "gatineau-transport-family-85000-55000",
+        "ottawa-transport-couple-55000-55000", "ottawa-transport-single-55000",
+        "gatineau-transport-couple-55000-55000", "gatineau-transport-single-55000",
     ];
 
     // The prefixes of the lines of the transportation (task 3.13): the cars of the household and the public transit of an adult alone.

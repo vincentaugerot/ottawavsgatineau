@@ -227,6 +227,20 @@ public sealed partial class ReferenceCasesTests : IDisposable
     }
 
     [Fact]
+    public void The_missing_sides_of_the_household_archetypes_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/ottawa-transport-couple-55000-55000.json",
+            "data/reference-cases/2026/ottawa-transport-single-55000.json",
+            "data/reference-cases/2026/gatineau-transport-couple-55000-55000.json",
+            "data/reference-cases/2026/gatineau-transport-single-55000.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
     public void The_line_identifiers_of_the_README_are_listed_once_each()
     {
         LineIds.ShouldContain("cpp.base");

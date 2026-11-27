@@ -2737,7 +2737,7 @@ HardSlice à l'épreuve : la mise à niveau elle-même.
 
 ### 4.1 Cas de référence 2026 : les côtés manquants des foyers types
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : quatre des cinq foyers types proposés n'ont pas de cas d'un côté ou des deux (« Avant de créer les tâches ») : le couple sans enfant dans un logement, avec une auto, des deux côtés ; et la personne seule qui va au bureau en transport en commun sur sa rive, des deux côtés. Les lignes de l'auto, du logement et du transport en commun se calculent déjà (3.6, 3.14) : ces cas vérifient le code existant, sans en changer.
 
@@ -2753,6 +2753,30 @@ Travail :
 Critères d'acceptation : les quatre cas et leurs feuilles, chacun avec au moins un relevé d'oracle, chaque ligne couverte par une comparaison d'oracle ou par l'explication de son absence, aucun écart inexpliqué ; les quatre cas exacts au cent par les tests et par HTTP, sans changement du calcul ; `git diff` sur les cas existants vide ; `pnpm --dir tools/capture test` et le check réussissent.
 
 HardSlice à l'épreuve : rien (des cas, leurs feuilles et les listes des tests).
+
+#### Résultat
+
+- **Quatre cas**, chacun avec sa feuille (`docs/reference-cases/2026/`), nommés comme la tâche le proposait et ajoutés aux foyers du README (`transport-couple` et `transport-single`, tâche 4.1) ; le foyer type que chacun complète :
+
+  | Code | Cas d'Ottawa | Cas de Gatineau | Requête de `GET /comparisons` |
+  |---|---|---|---|
+  | `couple-sans-enfant` | `ottawa-transport-couple-55000-55000` | `gatineau-transport-couple-55000-55000` | `?year=2026&income=55000&secondIncome=55000&bedrooms=two-bedrooms&heatingIncluded=false&car=15000` |
+  | `navetteur` | `ottawa-transport-single-55000` (sur sa rive) | `gatineau-transport-commuter-55000` | `?year=2026&income=55000&workplace=ottawa&transitTeleworkDays=2&bedrooms=one-bedroom&heatingIncluded=true` |
+  | `cas-inverse` | `ottawa-transport-commuter-55000` | `gatineau-transport-single-55000` (sur sa rive) | `?year=2026&income=55000&workplace=gatineau&transitTeleworkDays=2&bedrooms=one-bedroom&heatingIncluded=true` |
+
+  - **Le couple** reprend ligne à ligne `<côté>-couple-55000-55000` (impôt, cotisations, prestations, taxes de vente), et le logement de `<côté>-housing-family-city-average-85000-55000` au loyer de deux chambres : la consommation de l'appartement moyen ne dépend pas du nombre de chambres (tâche 3.3), donc les factures sont les mêmes, 1 506,04 $ à Ottawa (électricité et gaz naturel), 1 823,92 $ à Gatineau (électricité, chauffage compris dans la facture). Le loyer : 23 016,00 $ à Ottawa (12 × 1 918 $), 17 400,00 $ à Gatineau (12 × 1 450 $). À Ottawa, le CIOCEIF au loyer du logement : coût d'habitation 4 603,20 $, composante impôts fonciers 533,32 $, le crédit toujours nul (la réduction du couple, 1 453,22 $, dépasse ses composantes, comme pour tout loyer d'Ottawa de la SCHL) ; `benefits.total` reste 0,00 $. À Gatineau, le loyer ne change aucune ligne. L'auto de 15 000 km, un permis (une auto, deux adultes) : à Ottawa, 0,00 $ + 18,00 $ + 2 218,00 $ + 1 886,12 $ = `car.total` 4 122,12 $ ; à Gatineau, 247,41 $ + 90,00 $ − 16,67 $ + 50,23 $ + 1 067,00 $ + 1 966,97 $ = 3 404,94 $, 717,18 $ de moins qu'à Ottawa.
+  - **La personne seule sur sa rive** reprend toutes les lignes de `<côté>-housing-single-city-average-55000` (donc celles de `<côté>-single-55000`, le CIOCEIF au loyer du logement compris), et ajoute ses lignes `transit.*` selon la règle de 3.12, validée par le mainteneur : 312 passages, tous à son réseau ; à Ottawa, `transit.fares` 1 279,20 $ (312 × 4,10 $) contre `transit.passes` 1 662,00 $ ; à Gatineau, 1 248,00 $ (312 × 4,00 $) contre 1 398,00 $. Ces deux cas exercent le chemin « même rive » du calcul de 3.14, qu'aucun cas ne couvrait.
+- **Les oracles** : 12 relevés du 2026-11-27, pris sur les nouveaux cas par les parcours existants, sans parcours étendu : le CDRP de chaque adulte (`cra-pdoc --adult 1` et `--adult 2`), `taxtips-ontario` et `cra-cfbc` (au loyer du logement) pour le couple d'Ottawa ; le CDRP de chaque adulte et `finances-quebec-revenu-disponible` pour celui de Gatineau ; `cra-pdoc`, `taxtips-ontario` et `cra-cfbc` pour la personne seule d'Ottawa ; `finances-quebec-revenu-disponible` et `cra-pdoc` pour celle de Gatineau. Leurs `amounts.json` sont, montant par montant, ceux des relevés des cas repris (vérifié clé par clé ; le parcours `cra-cfbc` ajoute aujourd'hui quatre clés des allocations pour enfants, vides pour un foyer sans enfant) : leurs comparaisons, leurs écarts et leurs explications sont les mêmes, et le CIOCEIF du calculateur reste nul au loyer de 23 016 $. Aucun écart inexpliqué ; aucune erreur de feuille trouvée.
+- **Les lignes sans oracle**, dites dans chaque feuille et dans la note de vérification de chaque cas : le logement (comme en 3.4), l'auto et le transport en commun (comme en 3.13), les taxes de vente (comme en 3.8) ; chacune se vérifie par sa feuille et les citations de ses données.
+- **Les tests, sans changer le code** : les quatre cas sont dans `ReferenceCase.Transport()` (huit cas), que lit `TransportCasesTests` (chaque ligne `car.*` et `transit.*` au cent dans l'ordre du cas, toutes les autres lignes inchangées, ce qui reste, chaque relevé à un dollar près, la confiance) ; `SalesTaxCasesTests` couvre les 52 cas ; `ReferenceCasesTests` vérifie leur forme et leur présence (un test de plus). Par HTTP, `CompareHouseholdsTransportTests` lit les huit cas, et une théorie de plus compare chaque foyer type ci-dessus par sa seule requête : les deux cas de chaque paire exacts au cent sur leur côté, chaque ligne du cas servie et chaque ligne servie dans le cas (hors de la trésorerie, servie à part). Tout est passé du premier coup : aucune valeur attendue ni aucun calcul changé.
+- `git diff` sur les cas existants et leurs feuilles : vide. `pnpm --dir tools/capture test` : 114 tests réussis. `bash scripts/check.sh` : code 0 (2 883 tests unitaires, 49 de plus ; 91 d'architecture ; 197 d'intégration, 7 de plus).
+- HardSlice : rien à l'épreuve (des cas, leurs feuilles et les listes des tests) ; aucune entrée ajoutée au journal des frictions.
+
+#### Ce qui change les tâches suivantes
+
+- **4.2** : chaque foyer type a ses deux cas, ceux de la table ci-dessus (elle remplace les « à créer (4.1) » de « Avant de créer les tâches »), et sa requête de `GET /comparisons`, que la théorie `Pairs` de `CompareHouseholdsTransportTests` vérifie déjà ; `personne-seule` et `famille-garderie` gardent leurs cas de 3.4 et de 3.13. Les tests des foyers types peuvent lire ces paires plutôt que de les réécrire. Le couple sans enfant est comparé sans lieu de travail, alors que ses cas écrivent `workplace` `ottawa` ou `gatineau` (le format le demande pour un adulte qui a un revenu) : sans lieu de travail, chaque côté suppose un employeur de sa rive, ce que la théorie vérifie.
+- **Les réponses comparées octet pour octet** par une tâche qui change l'API : les 52 cas, avec et sans lieu de travail.
+- **2027** : les cas du transport de 2027 reprennent leurs lignes des cas de 2027 du même foyer, comme ceux de 3.13.
 
 ### 4.2 Comparison : les foyers types (`GetHouseholdArchetypes`)
 

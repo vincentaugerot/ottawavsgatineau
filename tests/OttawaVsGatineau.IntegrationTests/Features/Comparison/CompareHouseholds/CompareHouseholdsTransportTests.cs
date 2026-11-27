@@ -9,8 +9,8 @@ using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 
 namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.CompareHouseholds;
 
-// GET /comparisons with cars and public transit (task 3.14), on the real reference data: each of the four households of the
-// transportation of task 3.13, its cars, the public transit of its adults and its dwelling in the query string, the lines "Auto" and
+// GET /comparisons with cars and public transit (task 3.14), on the real reference data: each of the eight households of the
+// transportation of tasks 3.13 and 4.1, its cars, the public transit of its adults and its dwelling in the query string, the lines "Auto" and
 // "Transport en commun" exact to the cent on the side of its case, after the sales taxes, every other line of the case unchanged; the cars
 // and the public transit echoed in the response and absent from it without them; and the 400 that names each field at fault. The
 // expected amounts are read from the cases, never written here.
@@ -22,7 +22,19 @@ public sealed class CompareHouseholdsTransportTests(PostgresDatabase database)
     [
         "ottawa-transport-commuter-55000", "ottawa-transport-family-85000-55000",
         "gatineau-transport-commuter-55000", "gatineau-transport-family-85000-55000",
+        "ottawa-transport-couple-55000-55000", "ottawa-transport-single-55000",
+        "gatineau-transport-couple-55000-55000", "gatineau-transport-single-55000",
     ];
+
+    // The households with a car or public transit that one request compares on both sides (task 4.1, the household archetypes of phase
+    // 4): the couple with one car, without a workplace; the single adult by public transit whose employer is in Ottawa, then in Gatineau,
+    // on its own side of the river on one side and across it on the other.
+    public static TheoryData<string, string, string> Pairs() => new()
+    {
+        { "?year=2026&income=55000&secondIncome=55000&bedrooms=two-bedrooms&heatingIncluded=false&car=15000", "ottawa-transport-couple-55000-55000", "gatineau-transport-couple-55000-55000" },
+        { "?year=2026&income=55000&workplace=ottawa&transitTeleworkDays=2&bedrooms=one-bedroom&heatingIncluded=true", "ottawa-transport-single-55000", "gatineau-transport-commuter-55000" },
+        { "?year=2026&income=55000&workplace=gatineau&transitTeleworkDays=2&bedrooms=one-bedroom&heatingIncluded=true", "ottawa-transport-commuter-55000", "gatineau-transport-single-55000" },
+    };
 
     [Theory]
     [MemberData(nameof(Cases))]
@@ -56,6 +68,24 @@ public sealed class CompareHouseholdsTransportTests(PostgresDatabase database)
         var received = comparison.Lines.Single(line => line.Id == "benefits");
         (ottawa ? comparison.Remaining.Ottawa : comparison.Remaining.Gatineau)
             .ShouldBe(comparison.GrossIncome - paid + (ottawa ? received.Ottawa : received.Gatineau));
+    }
+
+    [Theory]
+    [MemberData(nameof(Pairs))]
+    public async Task Finds_both_cases_of_each_pair_exact_to_the_cent_in_one_request(string queryString, string ottawaCase, string gatineauCase)
+    {
+        await using var app = new AppFactory(database);
+
+        var comparison = await Get(app, queryString);
+
+        foreach (var (caseId, ottawa) in new[] { (ottawaCase, true), (gatineauCase, false) })
+        {
+            var served = comparison.Lines.SelectMany(line => ottawa ? line.Trace.Ottawa : line.Trace.Gatineau).ToDictionary(step => step.LineId, step => step.Amount);
+            var lines = Case(caseId).Lines.Where(line => !IsCashFlowLine(line.LineId)).ToArray();
+            served.Keys.Where(lineId => !IsCashFlowLine(lineId)).ShouldBe(lines.Select(line => line.LineId), ignoreOrder: true, caseId);
+            foreach (var (lineId, amount) in lines)
+                served[lineId].ShouldBe(amount, $"{caseId}: {lineId}");
+        }
     }
 
     [Fact]
