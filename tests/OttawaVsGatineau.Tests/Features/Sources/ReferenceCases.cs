@@ -85,6 +85,22 @@ internal static partial class ReferenceCases
 
     private const int MonthsPerYear = 12;
 
+    // The cars of the household (task 3.13): a case of the transport has 0, 1 or 2, and their lines car.* are those of the household,
+    // without the prefix of an adult in a couple; the registration tax and the reduction of the registration exist only in Gatineau.
+    private const int MostCars = 2;
+
+    private const string CarPrefix = "car.";
+
+    private const string CarTotal = "car.total";
+
+    private static readonly string[] GatineauOnlyCarLines = ["car.registration-tax", "car.registration-reduction"];
+
+    // The transit of an adult who goes to work by it (task 3.13): its lines transit.* are those of the adult, prefixed in a couple,
+    // whose transit.total without prefix is the sum of that of its adults.
+    private const string TransitPrefix = "transit.";
+
+    private const string TransitTotal = "transit.total";
+
     private static readonly JsonSerializerOptions Options = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -230,6 +246,20 @@ internal static partial class ReferenceCases
                     Error($"household.adults[{index}].workplace", $"'{adult.Workplace}' for an adult without employment income: it has no workplace, the field is absent.");
                 else if (!Workplaces.Contains(adult.Workplace))
                     Error($"household.adults[{index}].workplace", $"'{adult.Workplace}' is none of {string.Join(", ", Workplaces)}.");
+                if (adult.Transit is { } transit)
+                    Transit($"household.adults[{index}].transit", transit, adult.Workplace, household.Cars);
+            }
+
+            if (household.Cars is { } cars)
+            {
+                if (cars.Count > MostCars)
+                    Error("household.cars", $"{cars.Count} cars: a household has 0, 1 or {MostCars}.");
+                for (var index = 0; index < cars.Count; index++)
+                {
+                    var kilometres = cars[index].AnnualKilometres;
+                    if (kilometres <= 0 || kilometres != decimal.Truncate(kilometres))
+                        Error($"household.cars[{index}].annualKilometres", $"{kilometres} is not a whole number of kilometres, more than zero.");
+                }
             }
 
             if (household.Adults.Count == 2 && household.LivesAlone)
@@ -287,6 +317,18 @@ internal static partial class ReferenceCases
         private static string CamelCase(string code) =>
             string.Concat(code.Split('-').Select((word, index) => index == 0 ? word : char.ToUpperInvariant(word[0]) + word[1..]));
 
+        // An adult who takes transit to work has a workplace, the bank of its office, and works from home 0 to 5 days of the week of
+        // five days; only a case of the transport (task 3.13), with household.cars, gives it.
+        private void Transit(string field, TransitEntry transit, string? workplace, IReadOnlyList<CarEntry>? cars)
+        {
+            if (workplace is null)
+                Error(field, "for an adult without a workplace: only an adult who goes to work takes transit to it.");
+            else if (cars is null)
+                Error(field, "in a case without household.cars: only a case of the transport (task 3.13) gives the transport of its adults.");
+            if (transit.TeleworkDaysPerWeek is < 0 or > MostDaysPerWeek || transit.TeleworkDaysPerWeek != decimal.Truncate(transit.TeleworkDaysPerWeek))
+                Error($"{field}.teleworkDaysPerWeek", $"{transit.TeleworkDaysPerWeek} is not a number of days from 0 to {MostDaysPerWeek}.");
+        }
+
         // A place in childcare is taken one to five days a week by a child under 6; a place that is not subsidized has its daily rate,
         // and a subsidized place none, its fees being those of its program.
         private void Childcare(string field, int age, ChildcareEntry childcare)
@@ -320,9 +362,9 @@ internal static partial class ReferenceCases
         }
 
         // A case of one adult has the identifiers of the table; a case of two adults has those of each adult, prefixed by adult-1. or
-        // adult-2., the totals of the couple, total.* without prefix, each the sum of the same total of the two adults, and the benefits,
-        // the childcare, the dwelling and the sales taxes of the household, benefits.*, childcare.*, its dwelling and sales-tax.* without
-        // prefix, once.
+        // adult-2., the totals of the couple, total.* without prefix, each the sum of the same total of the two adults, the benefits,
+        // the childcare, the dwelling, the sales taxes and the cars of the household, benefits.*, childcare.*, its dwelling, sales-tax.*
+        // and car.* without prefix, once, and the transit of the household, transit.total, the sum of that of its adults.
         private void Lines(IReadOnlyList<LineEntry> lines, HashSet<string> forms, int year, HouseholdEntry household, string side)
         {
             var adults = household.Adults.Count;
@@ -335,10 +377,10 @@ internal static partial class ReferenceCases
                 var tableId = prefix.Success ? line.Id[prefix.Length..] : line.Id;
                 if (!lineIds.Contains(tableId))
                     Error($"{field}.id", $"'{tableId}' is not a line identifier of {Readme}: add it to its table first.");
-                else if (adults == 2 && !prefix.Success && !tableId.StartsWith(TotalPrefix, StringComparison.Ordinal) && !IsOfHousehold(tableId))
-                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*), its benefits ({BenefitsPrefix}*), its childcare ({ChildcarePrefix}*), its dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) and its sales taxes ({SalesTaxPrefix}*) starts with adult-1. or adult-2.");
+                else if (adults == 2 && !prefix.Success && !tableId.StartsWith(TotalPrefix, StringComparison.Ordinal) && !IsOfHousehold(tableId) && tableId != TransitTotal)
+                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*), its benefits ({BenefitsPrefix}*), its childcare ({ChildcarePrefix}*), its dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}), its sales taxes ({SalesTaxPrefix}*), its cars ({CarPrefix}*) and the transit of its adults ({TransitTotal}) starts with adult-1. or adult-2.");
                 else if (prefix.Success && IsOfHousehold(tableId))
-                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*), the childcare ({ChildcarePrefix}*), the dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) and the sales taxes ({SalesTaxPrefix}*) are those of the household, without prefix.");
+                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*), the childcare ({ChildcarePrefix}*), the dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}), the sales taxes ({SalesTaxPrefix}*) and the cars ({CarPrefix}*) are those of the household, without prefix.");
                 else if (adults == 2 && prefix.Success && int.Parse(prefix.Groups["adult"].Value, CultureInfo.InvariantCulture) is not (1 or 2))
                     Error($"{field}.id", $"'{line.Id}' names an adult the household does not have: a couple has adult-1. and adult-2.");
                 else if (adults != 2 && prefix.Success)
@@ -384,13 +426,51 @@ internal static partial class ReferenceCases
                 foreach (var tax in own.Where(tax => !ids.Contains(tax)))
                     Error("lines", $"no line '{tax}': a case of {side} gives each sales tax of its side.");
             }
+            Cars(ids, household.Cars, side);
+            Transits(ids, household.Adults);
             if (adults == 2)
                 CoupleTotals(lines);
         }
 
+        // The lines of the cars, present when the household has a car, and only then, with their total; those of Gatineau never in Ottawa.
+        private void Cars(HashSet<string> ids, IReadOnlyList<CarEntry>? cars, string side)
+        {
+            if (cars is not { Count: > 0 } && ids.Any(id => id.StartsWith(CarPrefix, StringComparison.Ordinal)))
+                Error("lines", $"lines {CarPrefix}* for a household without a car: they are computed on its cars, household.cars.");
+            else if (cars is { Count: > 0 } && !ids.Contains(CarTotal))
+                Error("lines", $"no line '{CarTotal}': a household with a car gives what its cars cost.");
+            if (side == "ottawa")
+            {
+                foreach (var line in GatineauOnlyCarLines.Where(ids.Contains))
+                    Error("lines", $"line '{line}' in a case of ottawa: it is a line of the car in Gatineau.");
+            }
+        }
+
+        // The lines of the transit of each adult, present when it takes transit to work, and only then, with its total, prefixed in a
+        // couple; a couple whose adult takes transit gives the transit of the household, transit.total without prefix.
+        private void Transits(HashSet<string> ids, IReadOnlyList<AdultEntry> adults)
+        {
+            for (var index = 0; index < adults.Count; index++)
+            {
+                var prefix = adults.Count == 2 ? $"adult-{index + 1}." : "";
+                if (adults[index].Transit is null && ids.Any(id => id.StartsWith(prefix + TransitPrefix, StringComparison.Ordinal)))
+                    Error("lines", $"lines {prefix}{TransitPrefix}* for an adult without transit: they are computed on household.adults[{index}].transit.");
+                else if (adults[index].Transit is not null && !ids.Contains(prefix + TransitTotal))
+                    Error("lines", $"no line '{prefix}{TransitTotal}': an adult who takes transit to work gives what it costs.");
+            }
+
+            if (adults.Count != 2)
+                return;
+            var inTransit = adults.Any(adult => adult.Transit is not null);
+            if (inTransit && !ids.Contains(TransitTotal))
+                Error("lines", $"no line '{TransitTotal}': a couple whose adult takes transit to work gives the transit of the household, the sum of that of its adults.");
+            else if (!inTransit && ids.Contains(TransitTotal))
+                Error("lines", $"line '{TransitTotal}' for a couple without transit: it is the sum of the transit of its adults.");
+        }
+
         private static bool IsOfHousehold(string tableId) =>
             tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal) || tableId.StartsWith(ChildcarePrefix, StringComparison.Ordinal) || IsOfDwelling(tableId)
-            || tableId.StartsWith(SalesTaxPrefix, StringComparison.Ordinal);
+            || tableId.StartsWith(SalesTaxPrefix, StringComparison.Ordinal) || tableId.StartsWith(CarPrefix, StringComparison.Ordinal);
 
         private static bool IsOfDwelling(string tableId) =>
             DwellingPrefixes.Any(dwellingPrefix => tableId.StartsWith(dwellingPrefix, StringComparison.Ordinal));
@@ -404,6 +484,14 @@ internal static partial class ReferenceCases
                     Error("lines", $"'{total}' of the couple has no 'adult-1.{total}' and 'adult-2.{total}' to add up: each adult gives its own totals.");
                 else if (amounts[total] != first + second)
                     Error("lines", $"'{total}' is {amounts[total]}, not the sum of 'adult-1.{total}' and 'adult-2.{total}', {first + second}.");
+            }
+
+            // The transit of the household, the sum of that of the adults who take it.
+            if (amounts.TryGetValue(TransitTotal, out var transit))
+            {
+                var sum = amounts.GetValueOrDefault($"adult-1.{TransitTotal}") + amounts.GetValueOrDefault($"adult-2.{TransitTotal}");
+                if (transit != sum)
+                    Error("lines", $"'{TransitTotal}' is {transit}, not the sum of the '{TransitTotal}' of the adults, {sum}.");
             }
         }
 
@@ -661,11 +749,16 @@ internal static partial class ReferenceCases
         bool LivesAlone,
         string Housing,
         decimal? AnnualRent = null,
-        DwellingEntry? Dwelling = null);
+        DwellingEntry? Dwelling = null,
+        IReadOnlyList<CarEntry>? Cars = null);
+
+    private sealed record CarEntry(decimal AnnualKilometres);
+
+    private sealed record TransitEntry(decimal TeleworkDaysPerWeek);
 
     private sealed record DwellingEntry(string Bedrooms, bool HeatingIncluded, string? Neighbourhood = null, string? Heating = null);
 
-    private sealed record AdultEntry(string Age, decimal EmploymentIncome, string? Workplace = null);
+    private sealed record AdultEntry(string Age, decimal EmploymentIncome, string? Workplace = null, TransitEntry? Transit = null);
 
     private sealed record ChildEntry(int Age, ChildcareEntry? Childcare = null);
 

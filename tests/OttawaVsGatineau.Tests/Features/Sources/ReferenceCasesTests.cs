@@ -32,6 +32,18 @@ public sealed partial class ReferenceCasesTests : IDisposable
     private const string DwellingBlock =
         "\"dwelling\": {\n      \"neighbourhood\": \"orleans-est\",\n      \"bedrooms\": \"three-bedrooms-or-more\",\n      \"heatingIncluded\": false,\n      \"heating\": \"natural-gas\"\n    }";
 
+    // The single person of Ottawa whose employer is in Gatineau, without a car, who takes transit to work three days a week (task 3.13).
+    private const string Transit = "data/reference-cases/2026/ottawa-transport-commuter-55000.json";
+
+    private const string TransitWorksheet = "docs/reference-cases/2026/ottawa-transport-commuter-55000.md";
+
+    private const string TransitBlock = ",\n        \"transit\": {\n          \"teleworkDaysPerWeek\": 2\n        }";
+
+    // The family of Ottawa in a dwelling with two cars of 15 000 km and 8 000 km, without transit (task 3.13).
+    private const string Cars = "data/reference-cases/2026/ottawa-transport-family-85000-55000.json";
+
+    private const string CarsWorksheet = "docs/reference-cases/2026/ottawa-transport-family-85000-55000.md";
+
     private const string PdocFlow = "\"flow\": \"cra-pdoc\",";
 
     private const string TaxTipsFlow = "\"flow\": \"taxtips-ontario\",";
@@ -195,6 +207,20 @@ public sealed partial class ReferenceCasesTests : IDisposable
             "data/reference-cases/2026/gatineau-housing-single-le-plateau-55000.json",
             "data/reference-cases/2026/gatineau-housing-family-city-average-85000-55000.json",
             "data/reference-cases/2026/gatineau-housing-family-le-plateau-85000-55000.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
+    public void The_four_households_of_the_transport_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/ottawa-transport-commuter-55000.json",
+            "data/reference-cases/2026/ottawa-transport-family-85000-55000.json",
+            "data/reference-cases/2026/gatineau-transport-commuter-55000.json",
+            "data/reference-cases/2026/gatineau-transport-family-85000-55000.json",
         ];
 
         ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
@@ -392,7 +418,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*), its benefits (benefits.*), its childcare (childcare.*), its dwelling (housing.*, electricity.*, natural-gas.*) and its sales taxes (sales-tax.*) starts with adult-1. or adult-2.");
+            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*), its benefits (benefits.*), its childcare (childcare.*), its dwelling (housing.*, electricity.*, natural-gas.*), its sales taxes (sales-tax.*), its cars (car.*) and the transit of its adults (transit.total) starts with adult-1. or adult-2.");
         errors.ShouldContain($"{Couple}: lines[48].id: 'adult-3.cpp.base' names an adult the household does not have: a couple has adult-1. and adult-2.");
     }
 
@@ -404,7 +430,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
             sheet => sheet.Replace("| `benefits.total` |", "| `adult-1.benefits.total` |"));
 
         ErrorsOfCopy().ShouldContain(
-            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*) and the sales taxes (sales-tax.*) are those of the household, without prefix.");
+            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.");
     }
 
     [Fact]
@@ -453,7 +479,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Family}: lines[{LineIndexOf(Family, "childcare.total")}].id: 'adult-2.childcare.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*) and the sales taxes (sales-tax.*) are those of the household, without prefix.");
+            $"{Family}: lines[{LineIndexOf(Family, "childcare.total")}].id: 'adult-2.childcare.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.");
         errors.ShouldContain($"{Family}: lines: no line 'childcare.total': a household with a child in childcare gives what its childcare costs.");
     }
 
@@ -593,7 +619,131 @@ public sealed partial class ReferenceCasesTests : IDisposable
             sheet => sheet.Replace("| `housing.energy` |", "| `adult-1.housing.energy` |"));
 
         ErrorsOfCopy().ShouldContain(
-            $"{Dwelling}: lines[{LineIndexOf(Dwelling, "housing.energy")}].id: 'adult-1.housing.energy' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*) and the sales taxes (sales-tax.*) are those of the household, without prefix.");
+            $"{Dwelling}: lines[{LineIndexOf(Dwelling, "housing.energy")}].id: 'adult-1.housing.energy' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.");
+    }
+
+    [Fact]
+    public void Accepts_a_copy_of_a_real_household_in_transit_and_of_a_real_household_with_two_cars()
+    {
+        CopyTransit();
+
+        ErrorsOfCopy().ShouldBeEmpty();
+
+        CopyCars();
+
+        ErrorsOfCopy().ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Reports_more_than_two_cars_and_a_mileage_that_is_not_a_whole_number_of_kilometres_more_than_zero()
+    {
+        CopyCars(json => json.Replace(
+            "\"annualKilometres\": 8000",
+            "\"annualKilometres\": 0\n      },\n      {\n        \"annualKilometres\": 12500.5"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Cars}: household.cars: 3 cars: a household has 0, 1 or 2.",
+            $"{Cars}: household.cars[1].annualKilometres: 0 is not a whole number of kilometres, more than zero.",
+            $"{Cars}: household.cars[2].annualKilometres: 12500.5 is not a whole number of kilometres, more than zero.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_transit_with_telework_days_outside_0_to_5_outside_a_case_of_the_transport_or_without_a_workplace()
+    {
+        CopyTransit(json => json.Replace("\"teleworkDaysPerWeek\": 2", "\"teleworkDaysPerWeek\": 6"));
+
+        ErrorsOfCopy().ShouldBe([$"{Transit}: household.adults[0].transit.teleworkDaysPerWeek: 6 is not a number of days from 0 to 5."]);
+
+        CopyTransit(json => json.Replace(",\n    \"cars\": []", ""));
+
+        ErrorsOfCopy().ShouldBe(
+            [$"{Transit}: household.adults[0].transit: in a case without household.cars: only a case of the transport (task 3.13) gives the transport of its adults."]);
+
+        CopyTransit(json => json.Replace(",\n        \"workplace\": \"gatineau\"", ""));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Transit}: household.adults[0].workplace: missing: an adult with employment income has the workplace of its employer.",
+            $"{Transit}: household.adults[0].transit: for an adult without a workplace: only an adult who goes to work takes transit to it.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_the_lines_of_the_cars_of_a_household_without_a_car()
+    {
+        CopyCars(json => CarList().Replace(json, "\"cars\": []"));
+
+        ErrorsOfCopy().ShouldBe([$"{Cars}: lines: lines car.* for a household without a car: they are computed on its cars, household.cars."]);
+    }
+
+    [Fact]
+    public void Reports_a_car_without_its_total_and_a_line_of_the_car_of_Gatineau_in_a_case_of_Ottawa()
+    {
+        CopyCars(
+            json => json.Replace("\"id\": \"car.total\"", "\"id\": \"car.registration-tax\""),
+            sheet => sheet.Replace("| `car.total` |", "| `car.registration-tax` |"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Cars}: lines: no line 'car.total': a household with a car gives what its cars cost.",
+            $"{Cars}: lines: line 'car.registration-tax' in a case of ottawa: it is a line of the car in Gatineau.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_line_of_the_cars_of_a_couple_given_to_one_of_its_adults()
+    {
+        CopyCars(
+            json => json.Replace("\"id\": \"car.total\"", "\"id\": \"adult-1.car.total\""),
+            sheet => sheet.Replace("| `car.total` |", "| `adult-1.car.total` |"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Cars}: lines[{LineIndexOf(Cars, "car.total")}].id: 'adult-1.car.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.",
+            $"{Cars}: lines: no line 'car.total': a household with a car gives what its cars cost.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_the_lines_of_the_transit_of_an_adult_without_transit_and_a_transit_without_its_total()
+    {
+        CopyTransit(json => json.Replace(TransitBlock, ""));
+
+        ErrorsOfCopy().ShouldBe([$"{Transit}: lines: lines transit.* for an adult without transit: they are computed on household.adults[0].transit."]);
+
+        CopyTransit(
+            json => json.Replace("\"id\": \"transit.total\"", "\"id\": \"car.total\""),
+            sheet => sheet.Replace("| `transit.total` |", "| `car.total` |"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Transit}: lines: lines car.* for a household without a car: they are computed on its cars, household.cars.",
+            $"{Transit}: lines: no line 'transit.total': an adult who takes transit to work gives what it costs.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_the_transit_of_an_adult_of_a_couple_without_its_lines_and_a_transit_of_the_couple_that_is_not_the_sum_of_its_adults()
+    {
+        CopyCars(json => SecondAdultWorkplace().Replace(json, "$0" + TransitBlock));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{Cars}: lines: no line 'adult-2.transit.total': an adult who takes transit to work gives what it costs.",
+            $"{Cars}: lines: no line 'transit.total': a couple whose adult takes transit to work gives the transit of the household, the sum of that of its adults.",
+        ]);
+
+        CopyCars(
+            json => SecondAdultWorkplace().Replace(json, "$0" + TransitBlock)
+                .Replace("\"id\": \"car.registration\"", "\"id\": \"transit.total\"")
+                .Replace("\"id\": \"car.drivers-licence\"", "\"id\": \"adult-2.transit.total\""),
+            sheet => sheet
+                .Replace("| `car.registration` |", "| `transit.total` |")
+                .Replace("| `car.drivers-licence` |", "| `adult-2.transit.total` |"));
+
+        ErrorsOfCopy().ShouldBe([$"{Cars}: lines: 'transit.total' is 0.00, not the sum of the 'transit.total' of the adults, 36.00."]);
     }
 
     [Fact]
@@ -633,7 +783,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         ErrorsOfCopy().ShouldBe(
         [
-            $"{Couple}: lines[{LineIndexOf(Couple, "sales-tax.total")}].id: 'adult-1.sales-tax.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*) and the sales taxes (sales-tax.*) are those of the household, without prefix.",
+            $"{Couple}: lines[{LineIndexOf(Couple, "sales-tax.total")}].id: 'adult-1.sales-tax.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.",
             $"{Couple}: lines: no line 'sales-tax.total': every case gives the sales taxes of its household on its basket.",
         ]);
     }
@@ -821,6 +971,14 @@ public sealed partial class ReferenceCasesTests : IDisposable
     [GeneratedRegex("\"capture\": \"(?<id>2026-11-2[45]-cra-[a-z0-9-]+-202[56])\"")]
     private static partial Regex FormCapture();
 
+    // The list of the cars of a household.
+    [GeneratedRegex("\"cars\": \\[.*?\\n    \\]", RegexOptions.Singleline)]
+    private static partial Regex CarList();
+
+    // The workplace of adult 2 of a couple of 85 000 $ and 55 000 $.
+    [GeneratedRegex("\"employmentIncome\": 55000.00,\\n        \"workplace\": \"ottawa\"")]
+    private static partial Regex SecondAdultWorkplace();
+
     // An explanation of a gap, with the comma that precedes it.
     [GeneratedRegex(",\\n\\s*\"explanation\": \"[^\"]*\"")]
     private static partial Regex Explanation();
@@ -884,6 +1042,20 @@ public sealed partial class ReferenceCasesTests : IDisposable
     {
         Write(Dwelling, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Dwelling)).ReplaceLineEndings("\n")));
         Write(DwellingWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, DwellingWorksheet)).ReplaceLineEndings("\n")));
+    }
+
+    // Copies the real single person who takes transit to work and its worksheet into the folder of the test, each changed by its function.
+    private void CopyTransit(Func<string, string>? json = null, Func<string, string>? sheet = null)
+    {
+        Write(Transit, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Transit)).ReplaceLineEndings("\n")));
+        Write(TransitWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, TransitWorksheet)).ReplaceLineEndings("\n")));
+    }
+
+    // Copies the real family with two cars and its worksheet into the folder of the test, each changed by its function.
+    private void CopyCars(Func<string, string>? json = null, Func<string, string>? sheet = null)
+    {
+        Write(Cars, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Cars)).ReplaceLineEndings("\n")));
+        Write(CarsWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, CarsWorksheet)).ReplaceLineEndings("\n")));
     }
 
     // The index of a line in the lines of a real case, as an error names it.
