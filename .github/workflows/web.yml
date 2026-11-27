@@ -29,7 +29,9 @@ defaults:
 
 jobs:
   site:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where Playwright 1.58 installs no Chromium.
+    # Move to the next image once the Playwright of web/ supports it.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
