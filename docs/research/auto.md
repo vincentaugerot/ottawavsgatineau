@@ -4,7 +4,7 @@
 
 Méthode : comme [`electricite-chauffage.md`](electricite-chauffage.md), chaque règle cite sa source du registre (`data/sources.json`), le texte exact copié du `text.txt` de sa capture (`data/captures/<id>/`) et le niveau d'interprétation de D3 (1 : lue telle quelle, 2 : dérivée par un calcul simple et écrit, 3 : règle interprétée d'un texte). Dans les tableaux, les cellules séparées par des tabulations sont écrites ici par des espaces. Tout est capturé par un agent, donc « À confirmer » jusqu'à la contre-vérification du mainteneur. Trois sources refusent l'outil (la SAAQ, l'ARSF de l'Ontario et l'AMF du Québec) : leur liste, une seule pour le mainteneur, est à la section 6.
 
-**Décision du mainteneur du 2026-11-26** : les quatre recommandations de la section 5, retenues telles quelles, dont la réponse proposée à la question ouverte 2. Les captures de la SAAQ et de l'ARSF (section 6) restent à faire par le mainteneur avant que 3.11 écrive leurs valeurs.
+**Décision du mainteneur du 2026-11-26** : les quatre recommandations de la section 5, retenues telles quelles, dont la réponse proposée à la question ouverte 2. Les captures de la SAAQ et de l'ARSF (section 6) ont été faites par le mainteneur le 2026-11-27 (`2026-11-27-saaq-contributions-assurance-texte`, `2026-11-27-fsra-prime-moyenne-texte`), et la tâche 3.11 a écrit les valeurs de la fin du document (son « Résultat » dans la feuille de route en donne la table).
 
 ## Résumé
 
@@ -51,7 +51,7 @@ Par an : 90 $ / 5 = 18 $ par titulaire (interprétation 2). Le permis se paie en
 
 Au Québec, la SAAQ perçoit chaque année, avec l'immatriculation et avec le permis, la contribution d'assurance qui finance le régime public du préjudice corporel (section 2). Sa page « Contributions d'assurance » donne le coût total de 2026 et ce qui le compose, mais **le site de la SAAQ présente une vérification anti-robot à l'outil** (Chromium et `--http`) : la page est à la liste du mainteneur (section 6), et ses textes ci-dessous, lus le 26 novembre 2026 lors d'un essai en `--http` qui l'a servie une fois, restent à citer depuis sa capture.
 
-**L'immatriculation.** Texte de la page de la SAAQ (`saaq-contributions-assurance`, à capturer) :
+**L'immatriculation.** Texte de la page de la SAAQ (`saaq-contributions-assurance`, capturé depuis par le mainteneur, `2026-11-27-saaq-contributions-assurance-texte`) :
 
 > « En 2026, le coût total pour le renouvellement de l'immatriculation d'un véhicule de promenade est de 217,41 $ ou de 247,41 $ (si vous résidez dans une municipalité desservie par le transport en commun), ou encore de 400,86 $ pour un résident du territoire de la Communauté métropolitaine de Montréal, qui doit payer une taxe sur l'immatriculation des véhicule de promenade (TIV). »
 > « Sur ces montants, une somme de 71,96 $ (incluant la taxe de vente de 9 % versée à Revenu Québec) est directement versée au Fonds d'assurance. »
@@ -75,7 +75,7 @@ Coût de l'immatriculation d'un véhicule de promenade à Gatineau en 2026, avan
 
 Le foyer de la comparaison n'a pas de nom : le mois de son renouvellement est inconnu, chaque mois également probable. Sur l'année civile 2026, quatre mois de renouvellement sur douze (septembre à décembre) tombent dans la période : la réduction attendue est 50 $ × 4/12 = 16,67 $ par véhicule (interprétation 3), et l'immatriculation 337,41 $ − 16,67 $ = 320,74 $. La feuille de route (travail E) dit de la compter « sur la période de juillet 2026 à juin 2027, au mois » : la période de la réduction est celle de septembre 2026 à août 2027, et l'année que la comparaison calcule pour le logement est l'année civile ; la décision 3 de la section 5 tranche. La justification de la source `finances-quebec-bulletin-2026-4-information-complementaire` dit qu'aucune valeur n'en est citée : 3.11 la met à jour en citant la réduction. Les véhicules électriques n'y ont pas droit ; la v1 suppose une auto à essence (section 3).
 
-**Le permis.** Texte de la page de la SAAQ (`saaq-contributions-assurance`, à capturer) :
+**Le permis.** Texte de la page de la SAAQ (`saaq-contributions-assurance`, capturé depuis par le mainteneur, `2026-11-27-saaq-contributions-assurance-texte`) :
 
 > « En 2026, le coût total pour le renouvellement d'un permis de conduire de la classe 5 (véhicule de promenade) est de 120,67 $ (à condition de ne pas avoir de points d'inaptitude inscrits dans son dossier!). »
 > « Sur ce montant de 120,67 $, une somme de 93,92 $ (incluant la taxe de vente de 9 % versée à Revenu Québec) représente la contribution d'assurance qui est directement versée au Fonds d'assurance. »
@@ -344,7 +344,7 @@ Fichiers proposés (noms à confirmer par 3.11), chaque valeur avec sa source, s
 | `data/2026/gatineau/fuel.json`, `$.gasolinePrice` | 170,3 ¢ le litre (1,703 $) | `regie-energie-essence-ordinaire-2026`, `2026-11-26-regie-energie-essence-ordinaire-2026` | 2 | 2026-12-31 |
 | `data/2026/federal/vehicle.json`, `$.fuelConsumption` | moyenne du Canada, L/100 km, voitures à essence, 2023 | RNCan, tableau des voitures du Canada, à capturer par 3.11 | 1 | |
 
-Ce qui reste écrit par 3.11 : la méthode `docs/methods/assurance-auto.md` et la forme d'une source D (`data/README.md`) ; la mise à jour de la justification de `finances-quebec-bulletin-2026-4-information-complementaire`, désormais citée ; la capture du tableau des voitures du Canada de RNCan. Une citation dont le texte court sur plusieurs lignes de la capture (la TIV du budget de Gatineau, la réduction de la taxe sur les carburants) se cite par sa ligne.
+**Écrit par 3.11 le 2026-11-27**, avec ces noms : `ontario/vehicle` (`plateRenewal`, `driversLicence.fee`, `driversLicence.validityYears`, `insurancePremium`, 2 218 $, la moyenne de l'Ontario en date de juin 2026), `quebec/vehicle` (`registration`, `driversLicence`, `registrationReduction.periods`, `insurancePremium`), `gatineau/vehicle` (`registrationTax`), `ottawa/fuel` et `gatineau/fuel` (`gasolinePricePerLitre`), `federal/vehicle` (`fuelConsumptionLitresPer100Kilometres`, 7,7 L/100 km, la moyenne du Canada de 2023, tableau 32 de RNCan). Ce que la recherche laissait à 3.11 : la méthode `docs/methods/assurance-auto.md` et la forme d'une source D (`data/README.md`) ; la mise à jour de la justification de `finances-quebec-bulletin-2026-4-information-complementaire`, désormais citée ; la capture du tableau des voitures du Canada de RNCan. Une citation dont le texte court sur plusieurs lignes de la capture (la TIV du budget de Gatineau, la réduction de la taxe sur les carburants) se cite par sa ligne.
 
 **Les oracles pour 3.13** : la SAAQ a un « Outil de calcul – permis de conduire », sur son site qui refuse l'outil : aucun parcours ne peut le relever. L'Ontario n'a pas de calculateur (ses droits sont fixes). Aucun calculateur public ne cote une prime ni le carburant. Les lignes de l'auto se vérifieront par leur feuille et leurs citations, comme le loyer et le panier, sauf un oracle trouvé alors (les transporteurs du transport en commun de 3.12 en ont peut-être).
 

@@ -96,7 +96,7 @@
       "title": "Soutenir les Québécois face à la hausse du coût de la vie : document explicatif",
       "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4_Information_complementaire.pdf",
       "authority": "A",
-      "authorityJustification": "Document explicatif du 25 mai 2026 du ministère des Finances du Québec, publié avec son bulletin d’information 2026-4 : il présente le versement spécial pour l’épicerie et l’énergie, ses montants par type de ménage et le crédit d’impôt pour la solidarité de juillet 2025 à juin 2026 qui y donne droit ; aucune valeur n’en est citée, il justifie d’écarter ce versement des cas (travail E de la phase 3).",
+      "authorityJustification": "Document explicatif du 25 mai 2026 du ministère des Finances du Québec, publié avec son bulletin d’information 2026-4 : il présente le versement spécial pour l’épicerie et l’énergie, ses montants par type de ménage et le crédit d’impôt pour la solidarité de juillet 2025 à juin 2026 qui y donne droit, ce qui justifie d’écarter ce versement des cas (travail E de la phase 3), et il annonce la réduction de 50 $ des renouvellements d’immatriculation des véhicules de promenade du 1er septembre 2026 au 31 août 2027, citée par data/2026/quebec/vehicle.json (tâche 3.11).",
       "language": "fr"
     },
     {
@@ -1257,7 +1257,7 @@
       "title": "Contributions d’assurance",
       "url": "https://saaq.gouv.qc.ca/accident-route/regime-public-assurance-automobile/contributions-assurance",
       "authority": "A",
-      "authorityJustification": "Page de la SAAQ, qui fixe et perçoit les contributions d’assurance et les droits du permis et de l’immatriculation : le coût total du permis de conduire de classe 5 et de l’immatriculation d’un véhicule de promenade en 2026, et ce qui les compose ; le site présente une vérification anti-robot à l’outil, et le mainteneur doit l’enregistrer en PDF.",
+      "authorityJustification": "Page de la SAAQ, qui fixe et perçoit les contributions d’assurance et les droits du permis et de l’immatriculation : le coût total du permis de conduire de classe 5 et de l’immatriculation d’un véhicule de promenade en 2026, et ce qui les compose ; le site présente une vérification anti-robot à l’outil, et le mainteneur l’a enregistrée en PDF depuis son navigateur (capture 2026-11-27-saaq-contributions-assurance-texte).",
       "language": "fr"
     },
     {
@@ -1315,12 +1315,21 @@
       "language": "fr"
     },
     {
+      "id": "rncan-bdce-voitures-canada",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur des transports, Canada, tableau 32 : Variables explicatives des voitures",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=tran&juris=ca&year=2023&rn=32&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc de voitures du Canada, leur distance moyenne annuelle et leur consommation moyenne de carburant sur route, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
       "id": "fsra-prime-moyenne-assurance-automobile",
       "publisher": "Autorité ontarienne de réglementation des services financiers",
       "title": "Votre prime moyenne d’assurance automobile",
       "url": "https://www.fsrao.ca/fr/pour-les-consommateurs/assurance-automobile/tarification-de-votre-assurance-automobile/votre-prime-moyenne",
       "authority": "B",
-      "authorityJustification": "Page de l’ARSF, organisme public qui approuve les tarifs des assureurs automobiles de l’Ontario sans fixer les primes : la prime moyenne d’assurance automobile de l’Ontario, toutes garanties comprises ; le site refuse l’outil de capture (403 à Chromium et en HTTP), et le mainteneur doit l’enregistrer en PDF.",
+      "authorityJustification": "Page de l’ARSF, organisme public qui approuve les tarifs des assureurs automobiles de l’Ontario sans fixer les primes : la prime moyenne d’assurance automobile de l’Ontario, toutes garanties comprises, que l’estimation estimation-assurance-auto-ottawa retient ; le site refuse l’outil de capture (403 à Chromium et en HTTP), et le mainteneur l’a enregistrée en PDF depuis son navigateur (capture 2026-11-27-fsra-prime-moyenne-texte).",
       "language": "fr"
     },
     {
@@ -1329,7 +1338,7 @@
       "title": "Rapport annuel : Tarification de l’assurance automobile 2025",
       "url": "https://lautorite.qc.ca/fileadmin/lautorite/grand_public/publications/organisation/rapports-annuels/autorite/Rapport-annuel-Tarification-assurance-automobile-2025.pdf",
       "authority": "B",
-      "authorityJustification": "Rapport de l’Autorité des marchés financiers, organisme public qui encadre les assureurs du Québec sans fixer leurs primes : l’évolution des primes d’assurance automobile des dommages matériels au Québec ; le site refuse l’outil de capture (403 à Chromium et en HTTP), et le mainteneur doit le télécharger.",
+      "authorityJustification": "Rapport de l’Autorité des marchés financiers, organisme public qui encadre les assureurs du Québec sans fixer leurs primes : l’évolution des primes d’assurance automobile des dommages matériels au Québec ; aucune valeur n’en est citée, la méthode docs/methods/assurance-auto.md retenant le GAA ; le site refuse l’outil de capture (403 à Chromium et en HTTP), et le mainteneur l’a téléchargé (capture 2026-11-27-amf-rapport-tarification-assurance-automobile-2025).",
       "language": "fr"
     },
     {
@@ -1366,6 +1375,24 @@
       "url": "https://gaa.qc.ca/fr/lassurance-auto-au-quebec/lassurance-pour-les-dommages-materiels/",
       "authority": "C",
       "authorityJustification": "Page du Groupement des assureurs automobiles, organisme privé qui tient le plan statistique des assureurs du Québec : la responsabilité civile minimale de 50 000 $ et les garanties facultatives ; aucune valeur n’en est citée.",
+      "language": "fr"
+    },
+    {
+      "id": "estimation-assurance-auto-ottawa",
+      "publisher": "Ottawa vs Gatineau",
+      "title": "Méthode : l’assurance automobile, estimation de la prime à Ottawa",
+      "url": "https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/assurance-auto.md",
+      "authority": "D",
+      "authorityJustification": "Notre estimation (docs/methods/assurance-auto.md) : aucun assureur ne publie la prime d’un foyer donné, et la comparaison prend pour chaque auto d’Ottawa la prime moyenne de l’Ontario, toutes garanties, que publie l’ARSF ; sa citation nomme la capture de cette moyenne.",
+      "language": "fr"
+    },
+    {
+      "id": "estimation-assurance-auto-gatineau",
+      "publisher": "Ottawa vs Gatineau",
+      "title": "Méthode : l’assurance automobile, estimation de la prime à Gatineau",
+      "url": "https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/assurance-auto.md",
+      "authority": "D",
+      "authorityJustification": "Notre estimation (docs/methods/assurance-auto.md) : aucun assureur ne publie la prime d’un foyer donné, et la comparaison prend pour chaque auto de Gatineau la prime moyenne des dommages matériels d’une voiture de tourisme au Québec que publie le GAA, le préjudice corporel étant payé à la SAAQ ; sa citation nomme la capture de cette moyenne.",
       "language": "fr"
     },
     {

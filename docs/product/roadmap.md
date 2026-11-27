@@ -2366,7 +2366,7 @@ HardSlice à l'épreuve : rien (recherche et documents). Le dire dans le résum�
 
 ### 3.11 Données 2026 : l'auto
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : les valeurs que 3.10 a listées, selon la décision du mainteneur sur l'assurance. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
 
@@ -2379,6 +2379,38 @@ Travail :
 Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; chaque prix courant a sa date de fin de validité ; le « Résultat » donne leur table.
 
 HardSlice à l'épreuve : comme 1.6.
+
+#### Résultat
+
+- **Six fichiers, 16 valeurs citées**, selon la décision du mainteneur du 2026-11-26 et la table de la fin de [`../research/auto.md`](../research/auto.md) :
+
+  | Fichier, chemin | Valeur | Source, capture | Interprétation | `validUntil` |
+  |---|---|---|---|---|
+  | `ontario/vehicle`, `$.plateRenewal` | 0 $ | `ontario-droits-permis-immatriculation`, `2026-11-26-ontario-droits-permis-immatriculation` | 1 | |
+  | `ontario/vehicle`, `$.driversLicence.fee` et `.validityYears` | 90 $, 5 ans | `ontario-renouveler-permis-conduire`, `2026-11-26-ontario-renouveler-permis-conduire` | 1 | |
+  | `ontario/vehicle`, `$.insurancePremium` | 2 218 $ (moyenne de l'Ontario, juin 2026) | `estimation-assurance-auto-ottawa` (D), `2026-11-27-fsra-prime-moyenne-texte` | 3 | 2026-12-31 |
+  | `quebec/vehicle`, `$.registration` | 247,41 $ | `saaq-contributions-assurance`, `2026-11-27-saaq-contributions-assurance-texte` | 3 (Gatineau desservie) | |
+  | `quebec/vehicle`, `$.driversLicence` | 50,23 $ par an | `saaq-contributions-assurance`, même capture | 3 (paiement annuel) | |
+  | `quebec/vehicle`, `$.registrationReduction.periods[0]` | 50 $, renouvellements de septembre 2026 à août 2027 | `finances-quebec-bulletin-2026-4-information-complementaire`, capture du même nom | 1 (bornes), 3 (montant, compté au mois) | |
+  | `quebec/vehicle`, `$.insurancePremium` | 1 067 $ (GAA, 2025, dommages matériels) | `estimation-assurance-auto-gatineau` (D), `2026-11-26-gaa-cout-voitures-tourisme` | 3 | 2026-12-31 |
+  | `gatineau/vehicle`, `$.registrationTax` | 90 $ | `gatineau-budget-2026`, `2026-11-26-gatineau-budget-2026` | 1 | |
+  | `ottawa/fuel`, `$.gasolinePricePerLitre` | 1,633 $ (moyenne de janvier à octobre 2026) | `statcan-prix-detail-essence`, `2026-11-26-statcan-essence-ottawa-2026` | 2 | 2026-12-31 |
+  | `gatineau/fuel`, `$.gasolinePricePerLitre` | 1,703 $ (Outaouais, moyenne cumulative) | `regie-energie-essence-ordinaire-2026`, `2026-11-26-regie-energie-essence-ordinaire-2026` | 2 | 2026-12-31 |
+  | `federal/vehicle`, `$.fuelConsumptionLitresPer100Kilometres` | 7,7 L/100 km (voitures à essence du Canada, 2023) | `rncan-bdce-voitures-canada`, `2026-11-26-rncan-bdce-voitures-canada` | 1 | |
+
+  Chaque prix courant (les deux primes, les deux prix de l'essence) porte `validUntil` au 2026-12-31 ; un droit fixé pour l'année n'en porte pas. La forme de chaque sujet est dans `data/README.md` (« L'auto et son carburant »).
+- **La première estimation D** : la méthode [`../methods/assurance-auto.md`](../methods/assurance-auto.md), deux sources D au registre (`estimation-assurance-auto-ottawa`, `estimation-assurance-auto-gatineau`, éditeur « Ottawa vs Gatineau », adresse la méthode sur GitHub), chacune citant la capture de la valeur retenue. Sa forme est écrite dans `data/README.md` (« Estimations ») et vérifiée par un nouveau test, `ReferenceDataTests` par `Estimates` (`EstimatesTests`, sept cas) : l'adresse d'une source D est une méthode de `docs/methods/` qui existe, et chaque citation qui la nomme est de niveau 3. L'ARSF publie aussi trois régions de l'Ontario (les « Autres zones urbaines », 2 131 $, où serait sans doute Ottawa) : la méthode garde la moyenne de la province, comme la décision, et le dit.
+- **Le registre** : 157 sources (trois nouvelles : `rncan-bdce-voitures-canada` et les deux sources D) ; les justifications de `finances-quebec-bulletin-2026-4-information-complementaire` (désormais citée pour la réduction), `saaq-contributions-assurance`, `fsra-prime-moyenne-assurance-automobile` et `amf-rapport-tarification-assurance-automobile-2025` (non citée) disent leur capture.
+- **Les captures du mainteneur** : il a fallu trois essais. Le premier PDF de la SAAQ était le rapport « Les contributions d'assurance proposées pour 2025-2027 », lié depuis la page ; les PDF suivants étaient des images (jsPDF, une extension du navigateur) sans texte, même si Aperçu y trouvait les montants par sa reconnaissance de texte. Les bons sont ceux imprimés en navigation privée, `2026-11-27-saaq-contributions-assurance-texte` et `2026-11-27-fsra-prime-moyenne-texte`. Les captures inutilisables restent sur `main` sans être citées (une capture ne se supprime pas) ; `tmp/saaq-web.pdf` et `.vscode/settings.json`, ajoutés à `main` pendant ces essais, ne sont pas de cette tâche.
+- `bash scripts/check.sh` : code 0 (2 615 tests unitaires, huit de plus pour les estimations ; 91 d'architecture ; 169 d'intégration).
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des données, un document et des tests, et le format a accepté chaque valeur (la réduction prend la forme des périodes d'effet).
+
+#### Ce qui change les tâches suivantes
+
+- 3.14 lit ces six fichiers dans le contrat du module `Transportation` : le permis de l'Ontario au cinquième par an et par titulaire ; l'immatriculation de Gatineau, `registration` plus `registrationTax`, moins la réduction comptée au mois de sa période qui tombe dans l'année (4/12 en 2026, 16,67 $ par auto) ; une prime par auto ; le carburant, kilométrage × `fuelConsumptionLitresPer100Kilometres` / 100 × `gasolinePricePerLitre`. Les primes s'affichent « À confirmer » tant que leur citation n'est pas contre-vérifiée, puis « Estimation ».
+- Une capture que le mainteneur fait depuis son navigateur se vérifie par son `text.txt`, pas par une recherche dans Aperçu : l'impression native du navigateur (Safari, Exporter au format PDF ; Chrome, « Enregistrer au format PDF », en navigation privée si une extension s'en mêle). Une tâche qui demande un téléchargement le dit dans sa liste.
+- Une estimation D suit la forme de `data/README.md` (« Estimations ») ; une estimation qui lirait plusieurs captures pour une seule valeur n'a pas encore de forme.
+- Une année de plus : relever la dernière prime de l'ARSF et du GAA, les prix de l'essence et les droits de l'année, chacun avec sa capture ; la réduction de 50 $ couvre aussi janvier à août 2027 (8/12 en 2027).
 
 ### 3.12 Données 2026 : le transport en commun et le télétravail
 

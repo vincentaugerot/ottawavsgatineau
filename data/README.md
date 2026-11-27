@@ -100,6 +100,29 @@ Un test (`ReferenceDataTests`, par `RentTables`) vérifie chaque fichier `rent` 
 
 Une catégorie du panier sans règle propre a le taux général de son côté.
 
+## L'auto et son carburant
+
+Écrits par la tâche 3.11, selon la décision du mainteneur du 2026-11-26 ([`docs/research/auto.md`](../docs/research/auto.md)), en dollars par auto, par titulaire ou par litre :
+
+- `ontario/vehicle` : `plateRenewal`, le droit annuel de la plaque d'une voiture de tourisme ; `driversLicence`, le droit de renouvellement du permis (`fee`) et sa durée en années (`validityYears`), dont le calcul compte la part d'une année ; `insurancePremium`, la prime estimée d'une auto (ci-dessous) ;
+- `quebec/vehicle` : `registration`, le coût total de l'immatriculation d'un véhicule de promenade dans une municipalité desservie par le transport en commun, contribution d'assurance de la SAAQ comprise ; `driversLicence`, le coût annuel d'un permis de classe 5 sans point d'inaptitude ; `registrationReduction`, la réduction de l'immatriculation, des périodes d'effet (`periods`, `amount`) bornées aux mois des renouvellements qu'elle touche, que le calcul compte au mois sur l'année du fichier ; `insurancePremium`, la prime estimée d'une auto ;
+- `gatineau/vehicle` : `registrationTax`, la taxe de la Ville sur l'immatriculation d'un véhicule de promenade ;
+- `<ville>/fuel` : `gasolinePricePerLitre`, le prix moyen de l'essence ordinaire, taxes comprises, en dollars par litre ;
+- `federal/vehicle` : `fuelConsumptionLitresPer100Kilometres`, la consommation moyenne sur route d'une voiture à essence, la même des deux côtés.
+
+La prime, le prix de l'essence et tout prix courant portent `validUntil` ; un droit fixé pour l'année n'en porte pas.
+
+## Estimations
+
+Une valeur qu'aucune source ne donne pour le foyer, et que la comparaison estime, cite une source d'autorité D, « notre estimation » (D3) :
+
+- la source D a pour adresse sa méthode dans le dépôt, `https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/<méthode>.md`, un fichier qui existe ; son éditeur est `Ottawa vs Gatineau` ;
+- une méthode a une source D par valeur estimée qui ne lit pas la même capture (une par côté pour l'assurance, `estimation-assurance-auto-ottawa` et `estimation-assurance-auto-gatineau`) ;
+- la citation d'une valeur estimée nomme la capture de la valeur publiée que la méthode retient et copie le texte qui la donne, comme toute citation : une citation n'a qu'une capture ;
+- son interprétation est de niveau 3, et sa justification dit la règle de la méthode.
+
+Un test (`ReferenceDataTests`, par `Estimates`) vérifie chaque source D : son adresse, sa méthode qui existe, et le niveau 3 de chaque citation qui la nomme. Une estimation qui lirait plusieurs captures pour une seule valeur n'a pas encore de forme : la tâche qui en a besoin l'écrit ici.
+
 ## Citation
 
 Chaque valeur citée porte sa citation (D3), avec exactement ces champs :

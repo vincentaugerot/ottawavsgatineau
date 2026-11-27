@@ -58,6 +58,17 @@ public sealed partial class ReferenceDataTests
             .Count(value => value.Value.Citation.Quote.EndsWith(" d", StringComparison.Ordinal)).ShouldBe(5);
     }
 
+    [Fact]
+    public void Every_estimate_of_the_reference_data_names_its_method_and_applies_its_rule()
+    {
+        var catalog = ReferenceCatalog.LoadEmbedded();
+
+        Estimates.ErrorsOf(catalog, Repository.Root).ShouldBeEmpty();
+        // The first estimates, the car insurance on each side (docs/methods/assurance-auto.md, task 3.11).
+        catalog.Sources.Where(source => source.Authority == SourceAuthority.D).Select(source => source.Id)
+            .ShouldBe(["estimation-assurance-auto-ottawa", "estimation-assurance-auto-gatineau"]);
+    }
+
     private static HashSet<string> Neighbourhoods(ReferenceDocument document) =>
         document.Values.Where(value => value.Path.StartsWith("$.neighbourhoods.", StringComparison.Ordinal))
             .Select(value => value.Path.Split('.')[2])

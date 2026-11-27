@@ -1,0 +1,84 @@
+{
+  "year": 2026,
+  "jurisdiction": "ontario",
+  "subject": "vehicle",
+  "plateRenewal": {
+    "value": 0,
+    "citation": {
+      "source": "ontario-droits-permis-immatriculation",
+      "quote": "Permis pour une voiture de tourisme ou une habitation motorisée, si le titulaire du permis n’est pas un résident du Nord de l’Ontario 120 $ 0 $",
+      "location": "Tableau « Frais de renouvellement de plaque d’immatriculation (validation) en vigueur le 13 mars 2022 », ligne des voitures de tourisme hors du Nord de l’Ontario, colonne « Frais actuels »",
+      "capture": "2026-11-26-ontario-droits-permis-immatriculation",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 1,
+        "justification": "Droit annuel de renouvellement de la plaque d’une voiture de tourisme d’un résident d’Ottawa, hors du Nord de l’Ontario, lu tel quel : 0 $ depuis le 13 mars 2022."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      }
+    }
+  },
+  "driversLicence": {
+    "fee": {
+      "value": 90,
+      "citation": {
+        "source": "ontario-renouveler-permis-conduire",
+        "quote": "Un permis de conduire valide pendant cinq ans coûte 90 $.",
+        "location": "Section des droits du renouvellement",
+        "capture": "2026-11-26-ontario-renouveler-permis-conduire",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Droit du renouvellement d’un permis de conduire de cinq ans, lu tel quel ; le calcul en compte le cinquième par an et par titulaire (18 $)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-27"
+        }
+      }
+    },
+    "validityYears": {
+      "value": 5,
+      "citation": {
+        "source": "ontario-renouveler-permis-conduire",
+        "quote": "Un permis de conduire de l’Ontario est valide pendant cinq ans.",
+        "location": "Introduction de la page",
+        "capture": "2026-11-26-ontario-renouveler-permis-conduire",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 1,
+          "justification": "Durée de validité du permis de conduire, lue telle quelle : une année établie porte un cinquième du droit de renouvellement."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-27"
+        }
+      }
+    }
+  },
+  "insurancePremium": {
+    "value": 2218,
+    "citation": {
+      "source": "estimation-assurance-auto-ottawa",
+      "quote": "Ontario 2 218 $ 2 164 $ 2 120 $ 2 006 $",
+      "location": "Tableau « Cotisations moyennes en Ontario », ligne « Ontario », colonne « En date de juin 2026 », page 1 du PDF enregistré par le mainteneur",
+      "capture": "2026-11-27-fsra-prime-moyenne-texte",
+      "recordedOn": "2026-11-27",
+      "interpretation": {
+        "level": 3,
+        "justification": "Notre estimation de la prime annuelle d’assurance automobile d’une auto à Ottawa : la prime moyenne de l’Ontario de l’ARSF en date de juin 2026, la dernière publiée, toutes garanties, sur tous les véhicules de tourisme privés assurés au cours des 12 derniers mois, telle quelle, la même pour chaque auto, sans correction par région, âge, dossier ou kilométrage (méthode docs/methods/assurance-auto.md)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      },
+      "validUntil": "2026-12-31"
+    }
+  }
+}

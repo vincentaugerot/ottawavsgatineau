@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-27-fsra-prime-moyenne-texte",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.fsrao.ca/fr/pour-les-consommateurs/assurance-automobile/tarification-de-votre-assurance-automobile/votre-prime-moyenne",
+  "finalUrl": null,
+  "capturedAt": "2026-11-27T09:15:51.845Z",
+  "httpStatus": null,
+  "title": "Votre prime moyenne | Autorité ontarienne de réglementation des services financiers",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 3,
+  "fileSha256": "0abb7bd8893bd91e3e403f511d62d236582d8a8b1837c9b6999ae3eb212db53e",
+  "textSha256": "79868bc989d8b1ea2b198d8bd93bf3627d529b5dd65d46e24513104cb9cbcc45",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "fsra-texte.pdf",
+    "modifiedAt": "2026-11-27T09:14:24.327Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": null
+  }
+}

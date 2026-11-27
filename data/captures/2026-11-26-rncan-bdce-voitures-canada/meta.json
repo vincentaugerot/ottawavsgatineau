@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-rncan-bdce-voitures-canada",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=tran&juris=ca&year=2023&rn=32&page=0",
+  "finalUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=tran&juris=ca&year=2023&rn=32&page=0",
+  "capturedAt": "2026-11-26T19:12:39.049Z",
+  "httpStatus": 200,
+  "title": "Secteur des transports Canada Tableau 32 : Variables explicatives des voitures | Ressources naturelles Canada",
+  "contentType": "text/html;charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "1eeeeaed2f6225acd60805f6cefb5b15ddd8d30374153f4dd17f7624cf0d9c32",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

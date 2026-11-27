@@ -1,0 +1,24 @@
+{
+  "year": 2026,
+  "jurisdiction": "federal",
+  "subject": "vehicle",
+  "fuelConsumptionLitresPer100Kilometres": {
+    "value": 7.7,
+    "citation": {
+      "source": "rncan-bdce-voitures-canada",
+      "quote": "Essence automobile1 9.1 8.3 8.1 8.0 8.0 7.9 7.9 7.8 7.8 7.7 7.7",
+      "location": "Tableau 32 « Variables explicatives des voitures », Canada, section « Consommation moyenne de carburant sur route des voitures (L/100 km) », ligne « Essence automobile », colonne 2023",
+      "capture": "2026-11-26-rncan-bdce-voitures-canada",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 1,
+        "justification": "Consommation moyenne sur route des voitures à essence du Canada en 2023, en litres aux 100 km, lue telle quelle : la même auto des deux côtés de la rivière (décision 2 du mainteneur du 2026-11-26, docs/research/auto.md)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      }
+    }
+  }
+}
