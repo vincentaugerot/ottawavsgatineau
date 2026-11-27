@@ -3,6 +3,7 @@ using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Domain.Transportation;
 
 namespace OttawaVsGatineau.Tests.Domain.Comparison;
 
@@ -175,5 +176,40 @@ public sealed class HouseholdTests
     {
         Should.Throw<DomainException>(() => new Household(2026, [new Adult(new Money(30000m))], [], new Money(18000m), new Dwelling(Bedrooms.Studio, null, null, false)))
             .Message.ShouldContain("rent of its neighbourhood");
+    }
+
+    [Fact]
+    public void Holds_its_cars_in_order_and_equals_only_a_household_with_the_same()
+    {
+        var adult = new Adult(new Money(85000m));
+        Car[] cars = [new(15000), new(8000)];
+
+        var household = new Household(2026, [adult], [], null, null, cars);
+
+        household.Cars.ShouldBe(cars);
+        household.ShouldBe(new Household(2026, [adult], [], null, null, [new Car(15000), new Car(8000)]));
+        household.GetHashCode().ShouldBe(new Household(2026, [adult], [], null, null, [new Car(15000), new Car(8000)]).GetHashCode());
+        household.ShouldNotBe(new Household(2026, [adult], [], null, null, [cars[1], cars[0]]));
+        household.ShouldNotBe(new Household(2026, [adult]));
+        new Household(2026, [adult]).Cars.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Refuses_more_than_two_cars_or_a_missing_one()
+    {
+        var adult = new Adult(new Money(85000m));
+
+        Should.Throw<DomainException>(() => new Household(2026, [adult], [], null, null, [new Car(1), new Car(2), new Car(3)])).Message.ShouldContain("at most 2 cars, not 3");
+        Should.Throw<DomainException>(() => new Household(2026, [adult], [], null, null, [null!])).Message.ShouldContain("missing");
+    }
+
+    [Fact]
+    public void Uses_public_transit_when_one_of_its_adults_does()
+    {
+        var walker = new Adult(new Money(85000m), Workplace.Ottawa);
+        var rider = new Adult(new Money(55000m), Workplace.Gatineau, new TransitCommute(0));
+
+        new Household(2026, [walker, rider]).UsesTransit.ShouldBeTrue();
+        new Household(2026, [walker]).UsesTransit.ShouldBeFalse();
     }
 }

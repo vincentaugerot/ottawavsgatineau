@@ -27,6 +27,12 @@ public sealed partial record LineItem
     // The line of the sales taxes on the household basket, always present (task 3.9).
     public const string SalesTax = "sales-tax";
 
+    // The line of the cars of the household, present only with a car (task 3.14).
+    public const string Car = "car";
+
+    // The line of the public transit of the adults, present only with an adult who goes to work by public transit (task 3.14).
+    public const string Transit = "transit";
+
     public LineItem(
         string id,
         string label,

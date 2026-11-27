@@ -5,10 +5,12 @@ using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Domain.Transportation;
 using OttawaVsGatineau.Tests.Domain.Benefits;
 using OttawaVsGatineau.Tests.Domain.Childcare;
 using OttawaVsGatineau.Tests.Domain.Housing;
 using OttawaVsGatineau.Tests.Domain.Sources;
+using OttawaVsGatineau.Tests.Domain.Transportation;
 using static OttawaVsGatineau.Tests.Domain.Comparison.ComparisonSamples;
 using static OttawaVsGatineau.Tests.Domain.Taxation.TaxationSamples;
 
@@ -321,12 +323,13 @@ public sealed class HouseholdBudgetTests
     [Fact]
     public void Refuses_missing_parameters()
     {
-        Should.Throw<DomainException>(() => new HouseholdBudget(null!, Childcare(), Benefits(), Housing(), Edition)).Message.ShouldContain("taxes and contributions");
-        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), null!, Benefits(), Housing(), Edition)).Message.ShouldContain("parameters of the childcare");
-        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), null!, Housing(), Edition)).Message.ShouldContain("parameters of the benefits");
-        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), null!, Edition)).Message.ShouldContain("parameters of the housing");
-        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), Housing(), null!)).Message.ShouldContain("edition");
-        new HouseholdBudget(Taxation(), Childcare(), Benefits(), Housing(), Edition).Year.ShouldBe(2026);
+        Should.Throw<DomainException>(() => new HouseholdBudget(null!, Childcare(), Benefits(), Housing(), Transportation(), Edition)).Message.ShouldContain("taxes and contributions");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), null!, Benefits(), Housing(), Transportation(), Edition)).Message.ShouldContain("parameters of the childcare");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), null!, Housing(), Transportation(), Edition)).Message.ShouldContain("parameters of the benefits");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), null!, Transportation(), Edition)).Message.ShouldContain("parameters of the housing");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), Housing(), null!, Edition)).Message.ShouldContain("parameters of the transportation");
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), Housing(), Transportation(), null!)).Message.ShouldContain("edition");
+        new HouseholdBudget(Taxation(), Childcare(), Benefits(), Housing(), Transportation(), Edition).Year.ShouldBe(2026);
     }
 
     [Fact]
@@ -553,6 +556,99 @@ public sealed class HouseholdBudgetTests
         result.Assumptions.ShouldContain(Assumption.Heating(true));
     }
 
+    // One car of 10 000 km on the parameters of the tests: in Ottawa 10 $ of plate, 20 $ of licence, 2 000 $ of insurance and 1 200 $ of
+    // gasoline, 3 230 $; in Gatineau 250 $ + 90 $ - 20 $ + 50 $ + 1 000 $ + 1 280 $, 2 650 $; paid after the sales taxes.
+    [Fact]
+    public void A_household_with_a_car_pays_the_line_car_after_the_sales_taxes_with_the_values_of_both_sides()
+    {
+        var household = new Household(2026, [new Adult(Dollars(30000m))], [], null, null, [new Car(10000)]);
+
+        var result = Budget().Compare(household, SourcesSamples.Today);
+
+        result.Lines.Select(line => line.Id).ShouldBe([LineItem.TaxesAndContributions, LineItem.Benefits, LineItem.SalesTax, LineItem.Car]);
+        var parameters = TransportationSamples.Parameters();
+        result.Lines[^1].ShouldBe(new LineItem(
+            LineItem.Car,
+            HouseholdBudget.CarLabel,
+            LineDirection.Paid,
+            Dollars(3230m),
+            Dollars(2650m),
+            new LineConfidence([OttawaCarValue, GatineauCarValue], SourcesSamples.Today),
+            parameters.OttawaCars(household.Cars, 1).Trace,
+            parameters.GatineauCars(household.Cars, 1).Trace));
+        var withoutCar = Budget().Compare(new Household(2026, [new Adult(Dollars(30000m))], []), SourcesSamples.Today);
+        result.OttawaRemaining.ShouldBe(withoutCar.OttawaRemaining - Dollars(3230m));
+        result.GatineauRemaining.ShouldBe(withoutCar.GatineauRemaining - Dollars(2650m));
+        result.Assumptions.Select(assumption => assumption.Id).TakeLast(4)
+            .ShouldBe(["car.insurance-estimate", "car.typical-vehicle", "car.registration-and-licence", "car.exclusions"]);
+        withoutCar.Assumptions.ShouldNotContain(assumption => assumption.Id.StartsWith("car.", StringComparison.Ordinal));
+    }
+
+    // Two cars and one adult: one licence, on the first car; two adults, one each.
+    [Fact]
+    public void A_household_has_a_licence_per_car_at_most_one_per_adult()
+    {
+        Car[] cars = [new(10000), new(10000)];
+
+        var alone = Budget().Compare(new Household(2026, [new Adult(Dollars(30000m))], [], null, null, cars), SourcesSamples.Today);
+        var couple = Budget().Compare(new Household(2026, [new Adult(Dollars(30000m)), new Adult(Dollars(20000m))], [], null, null, cars), SourcesSamples.Today);
+
+        alone.Lines.Single(line => line.Id == LineItem.Car).OttawaTrace.Step(OttawaCarsCost.DriversLicenceLine).Amount.ShouldBe(Dollars(20m));
+        couple.Lines.Single(line => line.Id == LineItem.Car).OttawaTrace.Step(OttawaCarsCost.DriversLicenceLine).Amount.ShouldBe(Dollars(40m));
+        couple.Lines.Single(line => line.Id == LineItem.Car).GatineauTrace.Step(OttawaCarsCost.DriversLicenceLine).Amount.ShouldBe(Dollars(100m));
+    }
+
+    // An adult whose office is in Ottawa, three days a week: in Ottawa on its side, the passes, 1 320 $, cheaper than its 312 fares, 1 404 $;
+    // in Gatineau across the river, half its fares at each network, 1 248 $, dearer than the passes of the STO, 1 200 $.
+    [Fact]
+    public void An_adult_who_goes_to_work_by_public_transit_pays_the_line_after_the_sales_taxes_on_its_side_or_across_the_river()
+    {
+        var household = new Household(2026, [new Adult(Dollars(30000m), Workplace.Ottawa, new TransitCommute(2))], []);
+
+        var result = Budget().Compare(household, SourcesSamples.Today);
+
+        result.Lines.Select(line => line.Id).ShouldBe([LineItem.TaxesAndContributions, LineItem.Benefits, LineItem.SalesTax, LineItem.Transit]);
+        result.Lines[^1].ShouldBe(new LineItem(
+            LineItem.Transit,
+            HouseholdBudget.TransitLabel,
+            LineDirection.Paid,
+            Dollars(1320m),
+            Dollars(1200m),
+            new LineConfidence([OttawaTransitValue, GatineauTransitValue], SourcesSamples.Today),
+            new AdultTransitCost(Dollars(1320m), Dollars(1404m)).Trace,
+            new AdultTransitCost(Dollars(1200m), Dollars(1248m)).Trace));
+        var withoutTransit = Budget().Compare(new Household(2026, [new Adult(Dollars(30000m), Workplace.Ottawa)], []), SourcesSamples.Today);
+        result.OttawaRemaining.ShouldBe(withoutTransit.OttawaRemaining - Dollars(1320m));
+        result.Assumptions.Select(assumption => assumption.Id).ShouldBe([.. withoutTransit.Assumptions.Select(assumption => assumption.Id), "transit.rule", "transit.telework"]);
+    }
+
+    // A couple whose adult 2 alone goes by public transit, to an office in Gatineau: its lines under adult-2., then the total of the couple.
+    [Fact]
+    public void In_a_couple_each_adult_who_goes_by_public_transit_has_its_lines_under_its_prefix()
+    {
+        var household = new Household(
+            2026, [new Adult(Dollars(30000m), Workplace.Ottawa), new Adult(Dollars(20000m), Workplace.Gatineau, new TransitCommute(5))], [], null, null, [new Car(10000)]);
+
+        var result = Budget().Compare(household, SourcesSamples.Today);
+
+        result.Lines.Select(line => line.Id).TakeLast(3).ShouldBe([LineItem.SalesTax, LineItem.Car, LineItem.Transit]);
+        var transit = result.Lines[^1];
+        transit.OttawaTrace.Steps.Select(step => step.LineId).ShouldBe(["adult-2.transit.passes", "adult-2.transit.fares", "adult-2.transit.total", "transit.total"]);
+        (transit.Ottawa, transit.Gatineau).ShouldBe((Money.Zero, Money.Zero));
+        result.Assumptions.Select(assumption => assumption.Id).TakeLast(6)
+            .ShouldBe(["car.insurance-estimate", "car.typical-vehicle", "car.registration-and-licence", "car.exclusions", "transit.rule", "transit.telework"]);
+    }
+
+    [Fact]
+    public void Refuses_the_transportation_of_another_year()
+    {
+        var network = new TransitNetwork([new TransitPeriod(TransportationSamples.Months(1, 12, 2027), Dollars(100m), Dollars(4m))]);
+        var other = new TransportationParameters(2027, TransportationSamples.OntarioFees(), TransportationSamples.QuebecFees(), 8m, 1.5m, 1.6m, network, network);
+
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), Housing(), ComparisonSamples.Transportation(other), Edition))
+            .Message.ShouldContain("not all of the year 2026");
+    }
+
     [Fact]
     public void A_dwelling_in_a_neighbourhood_pays_its_rent_and_says_its_name_and_a_fair_grade()
     {
@@ -587,7 +683,7 @@ public sealed class HouseholdBudgetTests
             new EnbridgeTariff([new EnbridgePeriod(HousingSamples.Months(1, 12, 2027), Dollars(25m), HousingSamples.Blocks(), 0.04m, 0.2m, 0m)], 40m),
             housing.GstRate, housing.HstRate, housing.QstRate);
 
-        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), ComparisonSamples.Housing(other), Edition));
+        Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), ComparisonSamples.Housing(other), Transportation(), Edition));
     }
 
     [Fact]
@@ -710,6 +806,7 @@ public sealed class HouseholdBudgetTests
             Childcare(),
             Benefits(benefits, ottawaBenefitsValues),
             Housing(),
+            Transportation(),
             edition ?? Edition);
 
     // What the budget reads of Taxation: valid parameters of 2026 and one cited value per situation, each replaced by the one given.
@@ -762,6 +859,8 @@ public sealed class HouseholdBudgetTests
 
     // What the budget reads of Housing: the parameters of the tests and one cited value per rent and per situation.
     private static CitedHousing Housing() => ComparisonSamples.Housing();
+
+    private static CitedTransportation Transportation() => ComparisonSamples.Transportation();
 
     // What the budget reads of Benefits: valid parameters of 2026 and one cited value per situation, each replaced by the one given.
     private static CitedBenefits Benefits(BenefitsParameters? benefits = null, CitedValue[]? ottawaBenefitsValues = null) =>

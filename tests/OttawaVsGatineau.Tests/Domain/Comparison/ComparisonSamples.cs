@@ -2,9 +2,11 @@ using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Domain.Transportation;
 using OttawaVsGatineau.Tests.Domain.Housing;
 using OttawaVsGatineau.Tests.Domain.Sources;
 using OttawaVsGatineau.Tests.Domain.Taxation;
+using OttawaVsGatineau.Tests.Domain.Transportation;
 
 namespace OttawaVsGatineau.Tests.Domain.Comparison;
 
@@ -48,6 +50,20 @@ internal static class ComparisonSamples
         var housing = parameters ?? HousingSamples.Parameters();
         return new(housing, Rents(housing), [OttawaElectricityValue], [OttawaNaturalGasValue], [GatineauElectricityValue], [GatineauHeatingValue]);
     }
+
+    // The cited value of the cars in Ottawa, in Gatineau, and of the fares of OC Transpo and of the STO, each of its own source, recorded on
+    // its own day.
+    public static readonly CitedValue OttawaCarValue = Cited("ontario-droits-permis-immatriculation", 30);
+
+    public static readonly CitedValue GatineauCarValue = Cited("saaq-contributions-assurance", 31);
+
+    public static readonly CitedValue OttawaTransitValue = Cited("ottawa-budget-adopte-2026", 32);
+
+    public static readonly CitedValue GatineauTransitValue = Cited("sto-grille-tarifaire-2026", 33);
+
+    // What the budget reads of Transportation: the parameters of the tests, and one cited value per line and side.
+    public static CitedTransportation Transportation(TransportationParameters? parameters = null) =>
+        new(parameters ?? TransportationSamples.Parameters(), [OttawaCarValue], [GatineauCarValue], [OttawaTransitValue], [GatineauTransitValue]);
 
     private static CitedValue Cited(string sourceId, int daysAgo) =>
         SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: sourceId, recordedOn: SourcesSamples.Today.AddDays(-daysAgo)));

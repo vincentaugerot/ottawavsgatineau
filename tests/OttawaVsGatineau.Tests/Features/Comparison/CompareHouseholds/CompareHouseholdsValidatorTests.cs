@@ -6,6 +6,7 @@ using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
+using OttawaVsGatineau.Features.Transportation;
 
 namespace OttawaVsGatineau.Tests.Features.Comparison.CompareHouseholds;
 
@@ -17,7 +18,7 @@ public sealed class CompareHouseholdsValidatorTests
     private static readonly HousingReference Housing = HousingReference.From(Catalog);
 
     private readonly CompareHouseholdsValidator _validator = new(
-        ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), Housing, Catalog.Edition),
+        ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), Housing, TransportationReference.From(Catalog), Catalog.Edition),
         Housing);
 
     [Theory]
@@ -244,5 +245,63 @@ public sealed class CompareHouseholdsValidatorTests
             .ShouldNotHaveValidationErrorFor(query => query.OttawaNeighbourhood);
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Bedrooms: "four", OttawaNeighbourhood: "nowhere"))
             .ShouldNotHaveValidationErrorFor(query => query.OttawaNeighbourhood);
+    }
+
+    [Fact]
+    public void Accepts_one_or_two_cars_and_public_transit_for_each_adult_with_its_workplace()
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(
+                2026, 85000m, "ottawa", SecondIncome: 55000m, SecondWorkplace: "gatineau",
+                Car: ["15000", "1"], TransitTeleworkDays: 0, SecondTransitTeleworkDays: 5))
+            .ShouldNotHaveAnyValidationErrors();
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Car: ["100000"])).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void Refuses_more_than_two_cars()
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Car: ["15000", "8000", "5000"]))
+            .ShouldHaveValidationErrorFor(query => query.Car)
+            .WithErrorMessage("'car' is given for at most 2 cars.");
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("100001")]
+    [InlineData("-5")]
+    [InlineData("15000.5")]
+    [InlineData("15 000")]
+    [InlineData("")]
+    public void Refuses_a_mileage_outside_the_bounds_naming_the_car_at_fault(string kilometres)
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Car: ["15000", kilometres]))
+            .ShouldHaveValidationErrorFor("Car[1]")
+            .WithErrorMessage("'car' must be the annual mileage of the car, a whole number of kilometres from 1 to 100000, such as 15000.");
+    }
+
+    [Fact]
+    public void Refuses_public_transit_without_the_workplace_of_its_adult()
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, TransitTeleworkDays: 2))
+            .ShouldHaveValidationErrorFor(query => query.TransitTeleworkDays)
+            .WithErrorMessage("'transitTeleworkDays' needs 'workplace': public transit goes to the office of the employer, on the side that the workplace gives.");
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, "ottawa", SecondIncome: 55000m, SecondTransitTeleworkDays: 2))
+            .ShouldHaveValidationErrorFor(query => query.SecondTransitTeleworkDays)
+            .WithErrorMessage("'secondTransitTeleworkDays' needs 'secondIncome' and 'secondWorkplace': public transit goes to the office of the employer of the second adult.");
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, "ottawa", SecondTransitTeleworkDays: 2))
+            .ShouldHaveValidationErrorFor(query => query.SecondTransitTeleworkDays);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(6)]
+    public void Refuses_telework_days_outside_0_to_5(int days)
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, "gatineau", TransitTeleworkDays: days))
+            .ShouldHaveValidationErrorFor(query => query.TransitTeleworkDays)
+            .WithErrorMessage("'transitTeleworkDays' must be the telework days per week of the first adult, from 0 to 5.");
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, "gatineau", SecondIncome: 55000m, SecondWorkplace: "ottawa", SecondTransitTeleworkDays: days))
+            .ShouldHaveValidationErrorFor(query => query.SecondTransitTeleworkDays)
+            .WithErrorMessage("'secondTransitTeleworkDays' must be the telework days per week of the second adult, from 0 to 5.");
     }
 }

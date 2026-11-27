@@ -143,6 +143,38 @@ internal sealed partial record ReferenceCase(
             : null;
     }
 
+    // The four households of the transportation of task 3.13, in the dwelling of the average of the city: the single adult who goes to
+    // work across the river by public transit, and the family with two cars.
+    public static TheoryData<string> Transport() =>
+    [
+        "ottawa-transport-commuter-55000", "ottawa-transport-family-85000-55000",
+        "gatineau-transport-commuter-55000", "gatineau-transport-family-85000-55000",
+    ];
+
+    // The prefixes of the lines of the transportation (task 3.13): the cars of the household and the public transit of an adult alone.
+    public static readonly string[] TransportPrefixes = ["car.", "transit."];
+
+    // The annual mileage of each car of the household of the case, in its order; none when the case gives no car.
+    public static IReadOnlyList<int> CarsOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return json.RootElement.GetProperty("household").TryGetProperty("cars", out var cars)
+            ? [.. cars.EnumerateArray().Select(car => car.GetProperty("annualKilometres").GetInt32())]
+            : [];
+    }
+
+    // The telework days per week of each adult of the household of the case who goes to work by public transit, adult 1 first, null for
+    // an adult who does not.
+    public static IReadOnlyList<int?> TransitOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return
+        [
+            .. json.RootElement.GetProperty("household").GetProperty("adults").EnumerateArray().Select(adult =>
+                adult.TryGetProperty("transit", out var transit) ? (int?)transit.GetProperty("teleworkDaysPerWeek").GetInt32() : null),
+        ];
+    }
+
     // The same case without its lines whose identifier starts with one of the prefixes.
     public ReferenceCase Except(params string[] prefixes) =>
         this with { Lines = [.. Lines.Where(line => !prefixes.Any(prefix => line.Id.StartsWith(prefix, StringComparison.Ordinal)))] };

@@ -11,6 +11,7 @@ using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
+using OttawaVsGatineau.Features.Transportation;
 using OttawaVsGatineau.Tests.Domain.Sources;
 using OttawaVsGatineau.Tests.Features.Taxation;
 
@@ -32,7 +33,7 @@ public sealed partial class BenefitsCasesTests
     private static readonly BenefitsReference Benefits = BenefitsReference.From(Catalog);
 
     private static readonly HouseholdBudget Budget =
-        ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), Benefits, HousingReference.From(Catalog), Catalog.Edition).Budget(2026);
+        ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), Benefits, HousingReference.From(Catalog), TransportationReference.From(Catalog), Catalog.Edition).Budget(2026);
 
     public static TheoryData<string> Cases()
     {

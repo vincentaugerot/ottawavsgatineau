@@ -161,6 +161,40 @@ public sealed partial record Assumption
         "sales-tax.children",
         "Les vêtements et chaussures des enfants de moins de 14 ans et les jouets du panier sont la dépense moyenne des ménages du même type au Canada, couples avec enfants ou ménages monoparentaux, quel que soit le nombre ou l'âge des enfants.");
 
+    // What the line "Auto" assumes (tasks 3.10 and 3.11; task 3.14), in the order the site shows them.
+
+    // The insurance premium, our estimate (decision of the maintainer of 2026-11-26, docs/methods/assurance-auto.md).
+    public static readonly Assumption CarInsuranceEstimate = new(
+        "car.insurance-estimate",
+        "L'assurance de chaque auto est notre estimation, la même pour chaque auto, sans correction selon le quartier, l'âge, le dossier du conducteur ni le kilométrage, aucun assureur ne publiant ses tarifs : à Ottawa, la prime moyenne de l'Ontario publiée par l'Autorité ontarienne de réglementation des services financiers, toutes garanties ; à Gatineau, la prime moyenne des dommages matériels d'une voiture de tourisme au Québec publiée par le Groupement des assureurs automobiles, le préjudice corporel y étant assuré par la SAAQ, payé avec l'immatriculation et le permis.");
+
+    // The car itself, its gasoline and its mileage (decision 2 of the maintainer of 2026-11-26; rule of task 3.12).
+    public static readonly Assumption TypicalCar = new(
+        "car.typical-vehicle",
+        "Chaque auto est une voiture de tourisme à essence, à la consommation moyenne sur route des voitures à essence du Canada de Ressources naturelles Canada, la même des deux côtés. Son kilométrage annuel est celui que le foyer donne, télétravail compris, le même des deux côtés. L'essence est au prix moyen de l'année, taxes comprises : à Ottawa, celui de Statistique Canada ; à Gatineau, celui de la région de l'Outaouais de la Régie de l'énergie, sans correction pour Gatineau, près de l'Ontario.");
+
+    // The registration and the driver's licence (decisions 3 and 4 of the maintainer of 2026-11-26).
+    public static readonly Assumption CarRegistrationAndLicence = new(
+        "car.registration-and-licence",
+        "Un permis de conduire par auto, au plus un par adulte, sans point d'inaptitude, dans une année établie et non l'année d'arrivée : en Ontario, le cinquième du permis de cinq ans, et le renouvellement de la plaque d'une voiture de tourisme, gratuit ; au Québec, le permis payé chaque année et l'immatriculation d'une municipalité desservie par le transport en commun, avec la taxe de la Ville de Gatineau. Une réduction de l'immatriculation du Québec est comptée au mois de sa période qui tombe dans l'année, chaque mois de renouvellement étant également probable.");
+
+    // What the line leaves out (task 3.10, question 4).
+    public static readonly Assumption CarExclusions = new(
+        "car.exclusions",
+        "Le poste ne compte pas l'achat de l'auto ni ses taxes, son financement, son entretien et ses pneus, le stationnement, les péages ni la vérification mécanique.");
+
+    // What the line "Transport en commun" assumes (rule proposed by task 3.12, docs/research/transport-en-commun.md, section 4).
+
+    // The fares of an adult who goes to work by public transit.
+    public static readonly Assumption TransitRule = new(
+        "transit.rule",
+        "Chaque adulte qui va au travail en transport en commun fait un aller-retour par jour au bureau, 5 jours moins ses jours de télétravail, 52 semaines par an, sans vacances ni jours fériés, au tarif adulte régulier payé par carte (Presto, porte-monnaie électronique de la STO), sans le prix des cartes. Il paie le moins cher de 12 laissez-passer mensuels du réseau de sa rive, valides sur OC Transpo comme à la STO, et de ses passages : tous à son réseau quand son bureau est sur sa rive, un à chaque réseau par aller-retour quand il est de l'autre côté de la rivière. Ses autres trajets ne sont pas comptés, ni le transport en commun des enfants.");
+
+    // What the telework changes (complement of D5; rule of task 3.12).
+    public static readonly Assumption TransitTelework = new(
+        "transit.telework",
+        "Les jours de télétravail ne changent ni l'impôt ni les cotisations, ni le kilométrage des autos : ils ne comptent que pour les trajets en transport en commun, selon une règle propre au simulateur, qu'aucune source ne fixe.");
+
     // The notes of the cash flow of an adult who works on the other side (task 2.5), in the order the site shows them.
 
     // The ten equal pays of the reference cases (data/reference-cases/README.md, commuter).

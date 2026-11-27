@@ -8,6 +8,7 @@ using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
+using OttawaVsGatineau.Features.Transportation;
 using OttawaVsGatineau.Tests.Domain.Sources;
 using OttawaVsGatineau.Tests.Features.Taxation;
 
@@ -36,7 +37,7 @@ public sealed class FamilyCasesTests
 
     private static readonly ChildcareReference Childcare = ChildcareReference.From(Catalog);
 
-    private static readonly HouseholdBudget Budget = ComparisonReference.From(Taxation, Childcare, BenefitsReference.From(Catalog), HousingReference.From(Catalog), Catalog.Edition).Budget(2026);
+    private static readonly HouseholdBudget Budget = ComparisonReference.From(Taxation, Childcare, BenefitsReference.From(Catalog), HousingReference.From(Catalog), TransportationReference.From(Catalog), Catalog.Edition).Budget(2026);
 
     private static readonly string[] Adults = ["adult-1.", "adult-2."];
 

@@ -4,12 +4,14 @@ using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Domain.Transportation;
 using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
+using OttawaVsGatineau.Features.Transportation;
 using OttawaVsGatineau.Tests.Domain.Sources;
 using OttawaVsGatineau.Tests.Features.Sources;
 using OttawaVsGatineau.Tests.Features.Taxation;
@@ -18,8 +20,9 @@ namespace OttawaVsGatineau.Tests.Features.Comparison;
 
 // The line "Taxes de vente" of the 48 reference cases (docs/architecture.md, D5; tasks 3.8, 3.9 and 3.13), compared by the household budget
 // of 2026 built from the real data of data/2026/ as the web project embeds them, each household as its case gives it, with its rent or
-// its dwelling: every line sales-tax.* exact to the cent on the side of the case, in its order, with the label of the README; the line
-// paid, last, on the same basket on both sides; the cited values it reads, exactly those that the lines of the case and of its pair on
+// its dwelling, its cars and the public transit of its adults (task 3.14): every line sales-tax.* exact to the cent on the side of the
+// case, in its order, with the label of the README; the line paid, last but the lines of the transportation, on the same basket on both
+// sides; the cited values it reads, exactly those that the lines of the case and of its pair on
 // the other side of the river cite; and what is left, the employment income less the lines paid plus the line received. No oracle
 // computes a basket (task 3.8): each line is checked by its worksheet. The expected amounts are read from the cases, never written here.
 public sealed class SalesTaxCasesTests
@@ -29,7 +32,7 @@ public sealed class SalesTaxCasesTests
     private static readonly TaxationReference Taxation = TaxationReference.From(Catalog);
 
     private static readonly HouseholdBudget Budget =
-        ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), Catalog.Edition).Budget(2026);
+        ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), TransportationReference.From(Catalog), Catalog.Edition).Budget(2026);
 
     public static TheoryData<string> Cases() =>
     [
@@ -69,7 +72,9 @@ public sealed class SalesTaxCasesTests
     [MemberData(nameof(Cases))]
     public void The_line_is_paid_last_on_the_same_basket_on_both_sides_and_its_gap_is_Gatineau_less_Ottawa(string caseId)
     {
-        var line = Compare(caseId).Lines[^1];
+        var lines = Compare(caseId).Lines;
+        var line = lines.Last(line => line.Id is not (LineItem.Car or LineItem.Transit));
+        lines.SkipWhile(other => other != line).Skip(1).ShouldAllBe(other => other.Id == LineItem.Car || other.Id == LineItem.Transit);
 
         (line.Id, line.Label, line.Direction).ShouldBe((LineItem.SalesTax, HouseholdBudget.SalesTaxLabel, LineDirection.Paid));
         line.Gap.ShouldBe(line.Gatineau - line.Ottawa);
@@ -109,7 +114,9 @@ public sealed class SalesTaxCasesTests
     {
         var result = Compare(caseId);
         var paid = ReferenceCase.Read(
-                caseId, "total.taxes-and-contributions", "childcare.total", OttawaHousingCost.RentLine, OttawaHousingCost.EnergyLine, OttawaSalesTax.TotalLine)
+                caseId,
+                "total.taxes-and-contributions", "childcare.total", OttawaHousingCost.RentLine, OttawaHousingCost.EnergyLine, OttawaSalesTax.TotalLine,
+                OttawaCarsCost.TotalLine, AdultTransitCost.TotalLine)
             .Lines.Sum(line => line.Amount);
         var received = ReferenceCase.Read(caseId, "benefits.total").Lines.Single().Amount;
 
@@ -160,16 +167,23 @@ public sealed class SalesTaxCasesTests
 
     private static ComparisonResult Compare(string caseId) => Budget.Compare(HouseholdOf(caseId), SourcesSamples.Today);
 
-    // The household of the case: its adults with their workplace, its children with their childcare, and its dwelling, in its
-    // neighbourhood on the side of the case and in the average of the city on the other, or else the annual rent of its assumption.
+    // The household of the case: its adults with their workplace and their public transit, its children with their childcare, its
+    // dwelling, in its neighbourhood on the side of the case and in the average of the city on the other, or else the annual rent of its
+    // assumption, and its cars.
     private static Household HouseholdOf(string caseId)
     {
         var dwelling = ReferenceCase.DwellingOf(caseId) is var (bedrooms, neighbourhood, heatingIncluded)
             ? new Dwelling(HousingNames.BedroomsOf(bedrooms)!.Value, IsOttawa(caseId) ? neighbourhood : null, IsOttawa(caseId) ? null : neighbourhood, heatingIncluded)
             : null;
+        var transit = ReferenceCase.TransitOf(caseId);
         return new Household(
             2026,
-            [.. ReferenceCase.AdultsOf(caseId).Select(adult => new Adult(adult.EmploymentIncome, ComparisonNames.WorkplaceOf(adult.Workplace)))],
+            [
+                .. ReferenceCase.AdultsOf(caseId).Select((adult, index) => new Adult(
+                    adult.EmploymentIncome,
+                    ComparisonNames.WorkplaceOf(adult.Workplace),
+                    transit[index] is { } days ? new TransitCommute(days) : null)),
+            ],
             [
                 .. ReferenceCase.ChildrenOf(caseId).Select(child => new Child(
                     child.Age,
@@ -178,6 +192,7 @@ public sealed class SalesTaxCasesTests
                         : null)),
             ],
             dwelling is null ? ReferenceCase.AnnualRentOf(caseId) : null,
-            dwelling);
+            dwelling,
+            [.. ReferenceCase.CarsOf(caseId).Select(kilometres => new Car(kilometres))]);
     }
 }

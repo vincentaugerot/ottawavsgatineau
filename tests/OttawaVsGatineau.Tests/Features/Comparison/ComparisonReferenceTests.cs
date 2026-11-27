@@ -7,7 +7,9 @@ using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
+using OttawaVsGatineau.Features.Transportation;
 using OttawaVsGatineau.Tests.Domain.Sources;
+using OttawaVsGatineau.Tests.Features.Housing;
 using OttawaVsGatineau.Tests.Features.Taxation;
 
 namespace OttawaVsGatineau.Tests.Features.Comparison;
@@ -23,7 +25,7 @@ public sealed class ComparisonReferenceTests
 
     private static readonly TaxationReference Taxation = TaxationReference.From(Catalog);
 
-    private static readonly ComparisonReference Reference = ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), Catalog.Edition);
+    private static readonly ComparisonReference Reference = ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), TransportationReference.From(Catalog), Catalog.Edition);
 
     [Fact]
     public void Covers_the_years_whose_seven_files_of_the_taxes_and_contributions_exist()
@@ -48,10 +50,10 @@ public sealed class ComparisonReferenceTests
             (TaxationFiles.IncomeTaxFile, TaxationFiles.IncomeTax()),
             (TaxationFiles.OntarioIncomeTaxFile, TaxationFiles.OntarioIncomeTax()));
 
-        ComparisonReference.From(TaxationReference.From(catalog), ChildcareReference.From(catalog), BenefitsReference.From(catalog), HousingReference.From(Catalog), catalog.Edition).Years.ShouldBeEmpty();
+        ComparisonReference.From(TaxationReference.From(catalog), ChildcareReference.From(catalog), BenefitsReference.From(catalog), HousingReference.From(Catalog), TransportationReference.From(Catalog), catalog.Edition).Years.ShouldBeEmpty();
 
         var all = TaxationFiles.AllFiles();
-        ComparisonReference.From(TaxationReference.From(all), ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), all.Edition).Years.ShouldBe([2026]);
+        ComparisonReference.From(TaxationReference.From(all), ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), TransportationReference.From(Catalog), all.Edition).Years.ShouldBe([2026]);
 
         // Without the withholding files of its cash flow, a year has no budget either: a comparison with a workplace needs them.
         var withoutWithholding = TaxationFiles.Catalog(
@@ -62,7 +64,20 @@ public sealed class ComparisonReferenceTests
             (TaxationFiles.QuebecIncomeTaxFile, TaxationFiles.QuebecIncomeTax()),
             (TaxationFiles.FederalSettlementFile, TaxationFiles.FederalSettlement()),
             (TaxationFiles.QuebecSettlementFile, TaxationFiles.QuebecSettlement()));
-        ComparisonReference.From(TaxationReference.From(withoutWithholding), ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), withoutWithholding.Edition).Years.ShouldBeEmpty();
+        ComparisonReference.From(TaxationReference.From(withoutWithholding), ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), TransportationReference.From(Catalog), withoutWithholding.Edition).Years.ShouldBeEmpty();
+    }
+
+    // Without one of the eight files of the transportation, a year has no budget either: a comparison with a car or public transit
+    // needs them.
+    [Theory]
+    [InlineData("data/2026/quebec/vehicle.json")]
+    [InlineData("data/2026/ottawa/transit.json")]
+    public void Covers_no_year_whose_reference_data_miss_a_file_of_the_transportation(string file)
+    {
+        var without = HousingData.Without(file);
+
+        ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), TransportationReference.From(without), Catalog.Edition)
+            .Years.ShouldBeEmpty();
     }
 
     [Theory]
