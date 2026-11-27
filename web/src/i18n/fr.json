@@ -8,7 +8,8 @@
   "nav": {
     "label": "Principale",
     "home": "Comparer",
-    "archetypes": "Foyers types"
+    "archetypes": "Foyers types",
+    "neighbourhoods": "Quartiers"
   },
   "footer": {
     "computedOn": "Calculé le",
@@ -50,6 +51,91 @@
       "sheet": "Lire la feuille du cas"
     },
     "others": "Les autres foyers types"
+  },
+  "neighbourhoods": {
+    "title": "Quartiers : le loyer, l’électricité et le transport à Ottawa et à Gatineau",
+    "description": "Les quartiers de l’Enquête sur les logements locatifs de la SCHL des deux côtés de la rivière : leurs loyers par nombre de chambres, l’électricité et le chauffage d’un logement, le transport en commun, et les quartiers qui se font face.",
+    "heading": "Quartiers",
+    "lead": "Les quartiers de l’Enquête sur les logements locatifs de la SCHL, dans les villes d’Ottawa et de Gatineau, et la moyenne de chaque ville : leurs loyers, l’électricité et le chauffage d’un logement, le transport en commun de leur réseau.",
+    "kicker": "Quartier",
+    "all": "Tous les quartiers",
+    "cityHeading": "{city} : la moyenne de la ville",
+    "cityLead": "La moyenne de tous les logements loués de la ville, celle que le simulateur prend sans quartier, puis chacun de ses quartiers.",
+    "neighbourhoodLead": "Un quartier de l’Enquête sur les logements locatifs de la SCHL, à {city}.",
+    "cityAverage": "La moyenne de la ville",
+    "cityAverageOf": "{city}, la moyenne de la ville",
+    "pageTitle": "{name}, {city} : loyer, électricité et transport",
+    "pageDescription": "{name}, à {city} : le loyer moyen de la SCHL par nombre de chambres, avec sa cote de fiabilité, l’électricité et le chauffage d’un logement et le transport en commun, chaque chiffre avec sa source.",
+    "cityTitle": "{city}, la moyenne de la ville : loyer, électricité et transport",
+    "cityDescription": "La moyenne de la ville de {city} : le loyer moyen de la SCHL par nombre de chambres, avec sa cote de fiabilité, l’électricité et le chauffage d’un logement et le transport en commun, puis chacun de ses quartiers.",
+    "open": "Ouvrir ce quartier dans le simulateur",
+    "openCity": "Ouvrir la moyenne de la ville dans le simulateur",
+    "openHelp": "Le simulateur reprend le foyer de cette page, paramètre pour paramètre : changez le revenu, le nombre de chambres, le quartier de l’autre côté.",
+    "rents": {
+      "heading": "Les loyers",
+      "lead": "Le loyer mensuel moyen que publie la SCHL pour chaque nombre de chambres, avec sa cote de fiabilité. Le simulateur le multiplie par douze.",
+      "caption": "Le loyer mensuel moyen par nombre de chambres",
+      "bedrooms": "Logement",
+      "monthly": "Loyer par mois",
+      "average": "Moyenne de la ville",
+      "grade": "Cote de la SCHL",
+      "confidence": "Confiance",
+      "notPublished": "Non publié",
+      "notPublishedHelp": "La SCHL ne publie pas ce loyer, faute d’un échantillon assez fiable : le simulateur ne l’estime pas, et propose la moyenne de la ville.",
+      "measures": "Ce que mesure la SCHL",
+      "gradesHeading": "Les cotes de fiabilité",
+      "gradesLead": "La SCHL donne à chaque loyer une lettre selon la précision de son échantillon, et ne publie pas un loyer trop peu fiable.",
+      "sources": "Les sources des loyers"
+    },
+    "grades": {
+      "a": "excellente",
+      "b": "très bonne",
+      "c": "bonne",
+      "d": "passable, à utiliser avec prudence"
+    },
+    "energy": {
+      "heading": "L’électricité et le chauffage",
+      "lead": "Ce que coûtent par an l’électricité et le chauffage d’un logement du quartier, tels que le simulateur les calcule pour le foyer de cette page. La consommation est celle de l’appartement moyen de la province : le montant est le même dans toute la ville, quel que soit le quartier.",
+      "cityLead": "Ce que coûtent par an l’électricité et le chauffage d’un logement de la ville, tels que le simulateur les calcule pour le foyer de cette page. La consommation est celle de l’appartement moyen de la province : le montant est le même dans toute la ville, quel que soit le quartier.",
+      "included": "Chauffage compris dans le loyer",
+      "excluded": "Chauffage non compris",
+      "perYear": "{amount} par an"
+    },
+    "transit": {
+      "heading": "Le transport en commun",
+      "lead": "Ce que coûte par an le transport en commun du réseau de la ville, tel que le simulateur le calcule pour le foyer de cette page : le même dans toute la ville."
+    },
+    "household": "Le foyer de cette page : {household}",
+    "detail": "Le calcul, ses hypothèses et ses sources",
+    "across": {
+      "heading": "En face, de l’autre côté de la rivière",
+      "lead": "{name}, à {city}, fait face à ce quartier sur les cartes de la SCHL.",
+      "link": "Comparer {ottawa} et {gatineau}"
+    },
+    "others": "Les autres quartiers de la ville",
+    "cityNeighbourhoods": "Les quartiers de la ville",
+    "list": {
+      "caption": "Les quartiers et leur loyer mensuel moyen, à {city}",
+      "neighbourhood": "Quartier",
+      "cityHeading": "{city}",
+      "legend": "Un point : la SCHL ne publie pas ce loyer, faute d’un échantillon assez fiable ; le simulateur ne l’estime pas. La lettre qui suit un loyer est sa cote de fiabilité."
+    },
+    "pairs": {
+      "heading": "Les quartiers qui se font face",
+      "lead": "Des paires d’un côté à l’autre de la rivière : j’habiterais ici à Ottawa, et en face ?",
+      "editorial": "Chaque paire est un choix éditorial du site, vérifié sur la carte des quartiers de la SCHL : deux quartiers dont les limites se touchent sur la rivière. Ce n’est pas une donnée citée.",
+      "kicker": "Quartiers face à face",
+      "pageHeading": "{ottawa} et {gatineau}",
+      "pageTitle": "{ottawa} à Ottawa, {gatineau} à Gatineau : les quartiers face à face",
+      "pageDescription": "{ottawa} à Ottawa et {gatineau} à Gatineau, de part et d’autre de la rivière : leurs loyers par nombre de chambres et ce qu’il reste à un foyer de chaque côté, chaque chiffre avec sa source.",
+      "open": "Ouvrir ces deux quartiers dans le simulateur",
+      "rentsLead": "Le loyer mensuel moyen de chaque quartier, et l’écart par an que le simulateur calcule pour chaque nombre de chambres que les deux publient.",
+      "rentsCaption": "Les loyers des deux quartiers par nombre de chambres",
+      "yearlyGap": "Écart par an",
+      "sheetLead": "Le foyer de cette page, le premier foyer type du simulateur, logé dans ces deux quartiers : ce qu’il lui reste de chaque côté, poste par poste.",
+      "neighbourhoodPages": "Les pages des deux quartiers"
+    },
+    "edition": "Données de l’édition {years}, empreinte {fingerprint}. Niveaux de confiance au {date}."
   },
   "simulator": {
     "skip": "Aller au simulateur",

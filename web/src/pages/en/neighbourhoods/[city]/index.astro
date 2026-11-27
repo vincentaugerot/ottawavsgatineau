@@ -1,0 +1,14 @@
+---
+// One page per city that the API serves, the average of its rents (task 4.8).
+import Place from "../../../../components/Place.astro";
+import { neighbourhoodData } from "../../../../neighbourhoods/data.ts";
+
+export async function getStaticPaths() {
+  const { cities } = await neighbourhoodData();
+  return cities.map((city) => ({ params: { city: city.city } }));
+}
+
+const { city } = Astro.params;
+---
+
+<Place locale="en" city={city} />

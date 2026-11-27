@@ -9,6 +9,7 @@ import type { Locale } from "./locales.ts";
 export const pages = {
   home: { fr: "/fr/", en: "/en/" },
   archetypes: { fr: "/fr/foyers-types/", en: "/en/household-types/" },
+  neighbourhoods: { fr: "/fr/quartiers/", en: "/en/neighbourhoods/" },
 } as const satisfies Record<string, Readonly<Record<Locale, string>>>;
 
 export type Page = keyof typeof pages;
@@ -23,4 +24,30 @@ export function pathOf(page: Page, locale: Locale): string {
  */
 export function archetypePathOf(code: string, locale: Locale): string {
   return `${pathOf("archetypes", locale)}${code}/`;
+}
+
+/**
+ * The page of the average of a city in a language, under the page that lists the neighbourhoods (task 4.8): the code of the city,
+ * as the API serves it (ottawa, gatineau), is its last segment.
+ */
+export function cityPathOf(city: string, locale: Locale): string {
+  return `${pathOf("neighbourhoods", locale)}${city}/`;
+}
+
+/** The page of one neighbourhood in a language, under the page of its city: its code, as GET /housing/neighbourhoods serves it. */
+export function neighbourhoodPathOf(city: string, code: string, locale: Locale): string {
+  return `${cityPathOf(city, locale)}${code}/`;
+}
+
+/** The segment of the pages of the neighbourhoods that face each other, in each language. */
+const pairSegment: Readonly<Record<Locale, string>> = { fr: "face-a-face", en: "face-to-face" };
+
+/** The page of a pair of neighbourhoods across the river in a language: the code of each, its city before it. */
+export function pairPathOf(ottawa: string, gatineau: string, locale: Locale): string {
+  return `${pathOf("neighbourhoods", locale)}${pairSegment[locale]}/${pairSlug(ottawa, gatineau)}/`;
+}
+
+/** The last segment of the page of a pair: ottawa-<code>-gatineau-<code>, readable and never two pairs alike. */
+export function pairSlug(ottawa: string, gatineau: string): string {
+  return `ottawa-${ottawa}-gatineau-${gatineau}`;
 }

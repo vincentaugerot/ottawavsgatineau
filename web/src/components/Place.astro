@@ -1,0 +1,166 @@
+---
+// The page of one neighbourhood, or of the average of a city (task 4.8, docs/design/maquette/quartier.html): its rents by number of
+// bedrooms, with their grade, their confidence, what the SCHL measures and their source, the average of the city beside those of a
+// neighbourhood; the electricity and the heating of a dwelling, its heating in the rent and not, and the public transit of its
+// network, as GET /comparisons computes them for the household of the page, the same in the whole city; the link to the simulator
+// with the household of the page; the neighbourhood across the river; the other neighbourhoods of the city. Every figure is a
+// response of the API at build time (D7, D8). The English page keeps its layout and says that its content comes after the launch.
+import "../styles/simulator.css";
+import "../styles/archetypes.css";
+import "../styles/neighbourhoods.css";
+import Layout from "../layouts/Layout.astro";
+import { neighbourhoodData } from "../neighbourhoods/data.ts";
+import {
+  lineOf,
+  placeMeta,
+  renderEdition,
+  renderNeighbourhoodList,
+  renderRentNotes,
+  renderRents,
+  renderSideLine,
+  type NeighbourhoodContext,
+} from "../neighbourhoods/render.ts";
+import { cityPathOf, locales, messagesOf, neighbourhoodPathOf, pairPathOf, pathOf, type Locale } from "../i18n/index.ts";
+import { published } from "../i18n/locales.ts";
+import { fill, householdText, type Side } from "../simulator/render.ts";
+
+interface Props {
+  readonly locale: Locale;
+  readonly city: string;
+  /** The code of its neighbourhood, or undefined for the average of the city. */
+  readonly code?: string | undefined;
+}
+
+const { locale, city, code } = Astro.props;
+const messages = messagesOf(locale);
+const n = messages.neighbourhoods;
+const data = await neighbourhoodData();
+const place = data.places.find((candidate) => candidate.city === city && candidate.neighbourhood?.code === code);
+const cityRents = data.cities.find((candidate) => candidate.city === city);
+if (place === undefined || cityRents === undefined) {
+  throw new Error(`GET /housing/neighbourhoods?year=${data.year}: no page « ${city}/${code ?? ""} », which Astro was asked to write.`);
+}
+const side: Side = place.city;
+const { neighbourhood, household } = place;
+const context: NeighbourhoodContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, n, locale };
+const meta = placeMeta(side, neighbourhood, context);
+const paths = Object.fromEntries(
+  locales.map((other) => [other, neighbourhood === undefined ? cityPathOf(city, other) : neighbourhoodPathOf(city, neighbourhood.code, other)]),
+) as Record<Locale, string>;
+const cityName = messages.simulator.cities[side];
+const heading = neighbourhood === undefined ? fill(n.cityHeading, { city: cityName }) : neighbourhood.name;
+const lead = neighbourhood === undefined ? n.cityLead : fill(n.neighbourhoodLead, { city: cityName });
+const rents = neighbourhood === undefined ? cityRents.rents : neighbourhood.rents;
+const heated = lineOf(household.heated, "electricity-and-heating");
+const unheated = lineOf(household.unheated, "electricity-and-heating");
+const transit = lineOf(household.heated, "transit");
+const across = neighbourhood?.across ? data.neighbourhoods.find((candidate) => candidate.city !== city && candidate.code === neighbourhood.across) : undefined;
+const others = data.neighbourhoods.filter((candidate) => candidate.city === city && candidate.code !== code);
+const householdSentence = fill(n.household, { household: householdText(household.heated, context) });
+---
+
+<Layout locale={locale} page="neighbourhoods" paths={paths} title={meta.title} description={meta.description}>
+  <section class="hero arch-hero" aria-labelledby="titre">
+    <div class="container">
+      <div>
+        <p class="kicker">
+          <a href={pathOf("neighbourhoods", locale)}>{n.all}</a>
+          {neighbourhood !== undefined && (
+            <>
+              <span aria-hidden="true"> / </span>
+              <a href={cityPathOf(city, locale)}>{fill(n.cityAverageOf, { city: cityName })}</a>
+            </>
+          )}
+        </p>
+        <h1 id="titre">{published[locale] ? heading : n.heading}</h1>
+        <p class="lead">{published[locale] ? lead : n.lead}</p>
+      </div>
+      {
+        published[locale] && (
+          <div class="arch-open">
+            <a class="btn btn--primary" href={`${pathOf("home", locale)}?${household.query}`} data-simulator-link>
+              {neighbourhood === undefined ? n.openCity : n.open}
+            </a>
+            <p class="help">{n.openHelp}</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+  {
+    published[locale] && (
+      <div class="container arch-page place-page">
+        <section class="place-rents" aria-labelledby="loyers-titre">
+          <h2 id="loyers-titre">{n.rents.heading}</h2>
+          <p class="lead">{n.rents.lead}</p>
+          <div class="sheet" set:html={renderRents(rents, cityRents.rents, context, neighbourhood !== undefined)} />
+          <Fragment set:html={renderRentNotes(rents, household.heated, context)} />
+        </section>
+
+        <p class="household place-household" data-household>{householdSentence}</p>
+
+        <section class="place-energy" aria-labelledby="energie-titre">
+          <h2 id="energie-titre">{n.energy.heading}</h2>
+          <p class="lead">{neighbourhood === undefined ? n.energy.cityLead : n.energy.lead}</p>
+          <div class="side-lines">
+            <Fragment set:html={renderSideLine(heated, side, n.energy.included, context, household.heated, "heating-included")} />
+            <Fragment set:html={renderSideLine(unheated, side, n.energy.excluded, context, household.unheated, "heating-excluded")} />
+          </div>
+        </section>
+
+        <section class="place-transit" aria-labelledby="transport-titre">
+          <h2 id="transport-titre">{n.transit.heading}</h2>
+          <p class="lead">{n.transit.lead}</p>
+          <div class="side-lines">
+            <Fragment set:html={renderSideLine(transit, side, transit.label, context, household.heated)} />
+          </div>
+        </section>
+
+        {
+          across !== undefined && neighbourhood !== undefined && (
+            <section class="place-across" aria-labelledby="en-face-titre">
+              <h2 id="en-face-titre">{n.across.heading}</h2>
+              <p class="lead">{fill(n.across.lead, { name: across.name, city: messages.simulator.cities[across.city as Side] })}</p>
+              <p>
+                <a
+                  class="btn"
+                  href={side === "ottawa" ? pairPathOf(neighbourhood.code, across.code, locale) : pairPathOf(across.code, neighbourhood.code, locale)}
+                  data-pair-link
+                >
+                  {side === "ottawa" ? fill(n.across.link, { ottawa: neighbourhood.name, gatineau: across.name }) : fill(n.across.link, { ottawa: across.name, gatineau: neighbourhood.name })}
+                </a>
+              </p>
+              <p class="help">{n.pairs.editorial}</p>
+            </section>
+          )
+        }
+
+        {
+          neighbourhood === undefined ? (
+            <section class="place-list" aria-labelledby="quartiers-titre">
+              <h2 id="quartiers-titre">{n.cityNeighbourhoods}</h2>
+              <div class="sheet" set:html={renderNeighbourhoodList(cityRents, others, context)} />
+              <p class="help">{n.list.legend}</p>
+            </section>
+          ) : (
+            <nav class="arch-others" aria-labelledby="autres-titre">
+              <h2 id="autres-titre">{n.others}</h2>
+              <ul>
+                <li>
+                  <a href={cityPathOf(city, locale)}>{fill(n.cityAverageOf, { city: cityName })}</a>
+                </li>
+                {others.map((other) => (
+                  <li>
+                    <a href={neighbourhoodPathOf(other.city, other.code, locale)}>{other.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+
+        <Fragment set:html={renderEdition(household.heated, context)} />
+      </div>
+    )
+  }
+</Layout>

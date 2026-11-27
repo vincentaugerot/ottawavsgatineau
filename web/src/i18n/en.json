@@ -8,7 +8,8 @@
   "nav": {
     "label": "Main",
     "home": "Compare",
-    "archetypes": "Household types"
+    "archetypes": "Household types",
+    "neighbourhoods": "Neighbourhoods"
   },
   "footer": {
     "computedOn": "Computed on",
@@ -50,6 +51,91 @@
       "sheet": "Read the worksheet of the case"
     },
     "others": "The other household types"
+  },
+  "neighbourhoods": {
+    "title": "Neighbourhoods: rent, electricity and transit in Ottawa and in Gatineau",
+    "description": "The English version of the neighbourhoods comes after the launch.",
+    "heading": "Neighbourhoods",
+    "lead": "The English version comes after the launch. The neighbourhoods are in French for now.",
+    "kicker": "Neighbourhood",
+    "all": "All the neighbourhoods",
+    "cityHeading": "{city}: the city average",
+    "cityLead": "The average of every rented dwelling of the city, the one the simulator takes without a neighbourhood, then each of its neighbourhoods.",
+    "neighbourhoodLead": "A neighbourhood of the Rental Market Survey of CMHC, in {city}.",
+    "cityAverage": "The city average",
+    "cityAverageOf": "{city}, the city average",
+    "pageTitle": "{name}, {city}: rent, electricity and transit",
+    "pageDescription": "The English version of the neighbourhoods comes after the launch.",
+    "cityTitle": "{city}, the city average: rent, electricity and transit",
+    "cityDescription": "The English version of the neighbourhoods comes after the launch.",
+    "open": "Open this neighbourhood in the simulator",
+    "openCity": "Open the city average in the simulator",
+    "openHelp": "The simulator takes the household of this page, parameter for parameter: change the income, the number of bedrooms, the neighbourhood across the river.",
+    "rents": {
+      "heading": "The rents",
+      "lead": "The average monthly rent that CMHC publishes for each number of bedrooms, with its reliability grade. The simulator multiplies it by twelve.",
+      "caption": "The average monthly rent by number of bedrooms",
+      "bedrooms": "Dwelling",
+      "monthly": "Rent per month",
+      "average": "City average",
+      "grade": "CMHC grade",
+      "confidence": "Confidence",
+      "notPublished": "Not published",
+      "notPublishedHelp": "CMHC does not publish this rent, its sample not being reliable enough: the simulator does not estimate it, and offers the city average.",
+      "measures": "What CMHC measures",
+      "gradesHeading": "The reliability grades",
+      "gradesLead": "CMHC gives each rent a letter for the precision of its sample, and does not publish a rent too unreliable.",
+      "sources": "The sources of the rents"
+    },
+    "grades": {
+      "a": "excellent",
+      "b": "very good",
+      "c": "good",
+      "d": "fair, use with caution"
+    },
+    "energy": {
+      "heading": "Electricity and heating",
+      "lead": "What the electricity and the heating of a dwelling of the neighbourhood cost per year, as the simulator computes them for the household of this page. The consumption is that of the average apartment of the province: the amount is the same in the whole city, whatever the neighbourhood.",
+      "cityLead": "What the electricity and the heating of a dwelling of the city cost per year, as the simulator computes them for the household of this page. The consumption is that of the average apartment of the province: the amount is the same in the whole city, whatever the neighbourhood.",
+      "included": "Heating included in the rent",
+      "excluded": "Heating not included",
+      "perYear": "{amount} per year"
+    },
+    "transit": {
+      "heading": "Public transit",
+      "lead": "What the public transit of the network of the city costs per year, as the simulator computes it for the household of this page: the same in the whole city."
+    },
+    "household": "The household of this page: {household}",
+    "detail": "The computation, its assumptions and its sources",
+    "across": {
+      "heading": "Across the river",
+      "lead": "{name}, in {city}, faces this neighbourhood on the maps of CMHC.",
+      "link": "Compare {ottawa} and {gatineau}"
+    },
+    "others": "The other neighbourhoods of the city",
+    "cityNeighbourhoods": "The neighbourhoods of the city",
+    "list": {
+      "caption": "The neighbourhoods and their average monthly rent, in {city}",
+      "neighbourhood": "Neighbourhood",
+      "cityHeading": "{city}",
+      "legend": "A dot: CMHC does not publish this rent, its sample not being reliable enough; the simulator does not estimate it. The letter after a rent is its reliability grade."
+    },
+    "pairs": {
+      "heading": "The neighbourhoods that face each other",
+      "lead": "Pairs from one side of the river to the other: if I lived here in Ottawa, what about across the river?",
+      "editorial": "Each pair is an editorial choice of the site, checked on the map of the neighbourhoods of CMHC: two neighbourhoods whose limits meet on the river. It is not a cited value.",
+      "kicker": "Neighbourhoods face to face",
+      "pageHeading": "{ottawa} and {gatineau}",
+      "pageTitle": "{ottawa} in Ottawa, {gatineau} in Gatineau: the neighbourhoods face to face",
+      "pageDescription": "The English version of the neighbourhoods comes after the launch.",
+      "open": "Open these two neighbourhoods in the simulator",
+      "rentsLead": "The average monthly rent of each neighbourhood, and the gap per year that the simulator computes for each number of bedrooms both publish.",
+      "rentsCaption": "The rents of the two neighbourhoods by number of bedrooms",
+      "yearlyGap": "Gap per year",
+      "sheetLead": "The household of this page, the first household type of the simulator, housed in these two neighbourhoods: what is left to it on each side, line by line.",
+      "neighbourhoodPages": "The pages of the two neighbourhoods"
+    },
+    "edition": "Data of the {years} edition, fingerprint {fingerprint}. Confidence levels as of {date}."
   },
   "simulator": {
     "skip": "Skip to the simulator",

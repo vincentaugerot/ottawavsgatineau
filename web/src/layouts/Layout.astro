@@ -39,6 +39,7 @@ const otherLocales = locales.filter((other) => other !== locale);
 const navigation: readonly { page: Page; label: string }[] = [
   { page: "home", label: t.nav.home },
   { page: "archetypes", label: t.nav.archetypes },
+  { page: "neighbourhoods", label: t.nav.neighbourhoods },
 ];
 
 const { year, edition, computedOn } = await siteEdition(buildApi);

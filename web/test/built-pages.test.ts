@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import en from "../src/i18n/en.json";
 import fr from "../src/i18n/fr.json";
-import { archetypePathOf, locales, messagesOf, pages, pathOf, type Locale, type Page } from "../src/i18n/index.ts";
+import { archetypePathOf, cityPathOf, locales, messagesOf, neighbourhoodPathOf, pages, pairPathOf, pathOf, type Locale, type Page } from "../src/i18n/index.ts";
 import { published } from "../src/i18n/locales.ts";
 
 // The em dash (U+2014), written by its code so that this file has none.
@@ -53,11 +53,40 @@ const archetypeCodes: readonly string[] = existsSync(fileOf(pathOf("archetypes",
   ? [...readFileSync(fileOf(pathOf("archetypes", "fr")), "utf8").matchAll(/data-archetype-row="([^"]+)"/g)].map((match) => match[1] ?? "")
   : [];
 
-/** Every page of the site in a language: those of `pages`, then one per household archetype. */
-function pathsIn(locale: Locale): { path: string; page: Page; code?: string }[] {
+const neighbourhoodsList = fileOf(pathOf("neighbourhoods", "fr"));
+const neighbourhoodsHtml = existsSync(neighbourhoodsList) ? readFileSync(neighbourhoodsList, "utf8") : "";
+
+/**
+ * The cities, the neighbourhoods and the pairs whose pages the build wrote: the tables and the pairs of the French list, in their
+ * order. The end-to-end tests check that they are those of GET /housing/cities and GET /housing/neighbourhoods, with the API at
+ * hand (e2e/neighbourhoods.spec.ts).
+ */
+const cityCodes: readonly string[] = [...neighbourhoodsHtml.matchAll(/data-city-list="([^"]+)"/g)].map((match) => match[1] ?? "");
+const neighbourhoodCodes: readonly { city: string; code: string }[] = [...neighbourhoodsHtml.matchAll(/data-city-list="([^"]+)"([\s\S]*?)<\/table>/g)].flatMap((table) =>
+  [...(table[2] ?? "").matchAll(/data-neighbourhood-row="([^"]+)"/g)].map((row) => ({ city: table[1] ?? "", code: row[1] ?? "" })),
+);
+const pairCodes: readonly { ottawa: string; gatineau: string }[] = [...neighbourhoodsHtml.matchAll(/data-pair="([^"/]+)\/([^"]+)"/g)].map((match) => ({
+  ottawa: match[1] ?? "",
+  gatineau: match[2] ?? "",
+}));
+
+/** A page of the site: its path in this language, its section, its path in every language, and whether it is under its section. */
+interface Entry {
+  readonly path: string;
+  readonly page: Page;
+  readonly pathIn: (locale: Locale) => string;
+  readonly nested: boolean;
+}
+
+/** Every page of the site in a language: those of `pages`, then one per household archetype, per city, per neighbourhood and per pair. */
+function pathsIn(locale: Locale): Entry[] {
+  const entry = (page: Page, pathIn: (other: Locale) => string, nested = true): Entry => ({ path: pathIn(locale), page, pathIn, nested });
   return [
-    ...(Object.keys(pages) as Page[]).map((page) => ({ path: pathOf(page, locale), page })),
-    ...archetypeCodes.map((code) => ({ path: archetypePathOf(code, locale), page: "archetypes" as const, code })),
+    ...(Object.keys(pages) as Page[]).map((page) => entry(page, (other) => pathOf(page, other), false)),
+    ...archetypeCodes.map((code) => entry("archetypes", (other) => archetypePathOf(code, other))),
+    ...cityCodes.map((city) => entry("neighbourhoods", (other) => cityPathOf(city, other))),
+    ...neighbourhoodCodes.map(({ city, code }) => entry("neighbourhoods", (other) => neighbourhoodPathOf(city, code, other))),
+    ...pairCodes.map(({ ottawa, gatineau }) => entry("neighbourhoods", (other) => pairPathOf(ottawa, gatineau, other))),
   ];
 }
 
@@ -75,6 +104,9 @@ beforeAll(() => {
 describe("the built site", () => {
   it("has every page in every language, and the root, nothing else", () => {
     expect(archetypeCodes.length).toBeGreaterThan(0);
+    expect(cityCodes).toEqual(["ottawa", "gatineau"]);
+    expect(neighbourhoodCodes.length).toBeGreaterThan(0);
+    expect(pairCodes.length).toBeGreaterThan(0);
     const expected = ["/", ...locales.flatMap((locale) => pathsIn(locale).map((entry) => entry.path))].map(fileOf).sort();
     expect(htmlFiles.sort()).toEqual(expected);
   });
@@ -142,7 +174,7 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
   const t = messagesOf(locale);
   const entries = pathsIn(locale);
   const paths = entries.map((entry) => entry.path);
-  const entryOf = (path: string): { path: string; page: Page; code?: string } => entries.find((entry) => entry.path === path) ?? { path, page: "home" };
+  const entryOf = (path: string): Entry => entries.find((entry) => entry.path === path) ?? { path, page: "home", pathIn: () => path, nested: false };
 
   it.each(paths)("%s: its language, its notice, its navigation and its footer", (path) => {
     const html = pageAt(path);
@@ -152,10 +184,10 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
     expect(html).toMatch(new RegExp(`<html lang="${t.lang}"`));
     expect(text).toContain(t.notice);
     expect(html).toMatch(new RegExp(`<nav aria-label="${t.nav.label}">`));
-    // Each page of the navigation, the current one marked: the page itself, or the section of an archetype.
-    const navigation: readonly [Page, string][] = [["home", t.nav.home], ["archetypes", t.nav.archetypes]];
+    // Each page of the navigation, the current one marked: the page itself, or the section of a page under it.
+    const navigation: readonly [Page, string][] = [["home", t.nav.home], ["archetypes", t.nav.archetypes], ["neighbourhoods", t.nav.neighbourhoods]];
     for (const [page, label] of navigation) {
-      const current = page !== entry.page ? "" : entry.code === undefined ? ' aria-current="page"' : ' aria-current="true"';
+      const current = page !== entry.page ? "" : entry.nested ? ' aria-current="true"' : ' aria-current="page"';
       expect(html).toContain(`<a href="${pathOf(page, locale)}"${current}>${label}</a>`);
     }
     expect(text).toContain(t.footer.disclaimer);
@@ -181,7 +213,7 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
     const html = pageAt(path);
     const links = attributesOf(html, "link");
     const entry = entryOf(path);
-    const pathIn = (other: Locale): string => (entry.code === undefined ? pathOf(entry.page, other) : archetypePathOf(entry.code, other));
+    const { pathIn } = entry;
 
     const canonical = links.find((link) => link.rel === "canonical")?.href ?? "";
     expect(new URL(canonical).pathname).toBe(path);
@@ -300,5 +332,82 @@ describe("the English pages of the household archetypes", () => {
     expect(textOf(html)).toContain(en.archetypes.lead);
     expect(html).not.toContain("data-line-row");
     expect(html).not.toContain("data-archetype-row");
+  });
+});
+
+describe("the French pages of the neighbourhoods", () => {
+  const money = "[0-9][0-9\\u00a0\\u202f]*\\u00a0\\$";
+  const cents = "[0-9][0-9\\u00a0\\u202f]*,[0-9]{2}\\u00a0\\$";
+  const n = fr.neighbourhoods;
+  const places = [
+    ...cityCodes.map((city) => ({ city, code: undefined, path: cityPathOf(city, "fr") })),
+    ...neighbourhoodCodes.map(({ city, code }) => ({ city, code, path: neighbourhoodPathOf(city, code, "fr") })),
+  ];
+  const facing = new Set(pairCodes.flatMap(({ ottawa, gatineau }) => [`ottawa/${ottawa}`, `gatineau/${gatineau}`]));
+
+  it("lists the pairs, then the average of each city and its neighbourhoods, each a link to its page", () => {
+    expect(neighbourhoodsHtml).toContain(`<title>${n.title}</title>`);
+    expect(textOf(neighbourhoodsHtml)).toContain(n.pairs.editorial);
+    for (const { ottawa, gatineau } of pairCodes) {
+      expect(neighbourhoodsHtml).toContain(`<a href="${pairPathOf(ottawa, gatineau, "fr")}">`);
+    }
+    for (const city of cityCodes) {
+      expect(neighbourhoodsHtml).toContain(`<a class="poste" href="${cityPathOf(city, "fr")}">${n.cityAverage}</a>`);
+    }
+    for (const { city, code } of neighbourhoodCodes) {
+      expect(neighbourhoodsHtml).toContain(`<a class="poste" href="${neighbourhoodPathOf(city, code, "fr")}">`);
+    }
+  });
+
+  it.each(places)("$path: its rents, what the SCHL measures, the energy and the transit of its household, the simulator", ({ city, code, path }) => {
+    const html = pageAt(path);
+    expect(html.match(/<tr[^>]*data-rent="/g)).toHaveLength(4);
+    expect(html).toMatch(new RegExp(`class="num rent-amount">${money}</td>`));
+    expect(html.includes("rent-average")).toBe(code !== undefined);
+    expect(html).toMatch(/<ul class="assumptions" data-rent-measures><li>/);
+    for (const variant of ["heating-included", "heating-excluded"]) {
+      expect(html).toMatch(new RegExp(`data-side-line="electricity-and-heating" data-variant="${variant}">[\\s\\S]*?data-amount>${cents}</span>`));
+    }
+    expect(html).toMatch(new RegExp(`data-side-line="transit">[\\s\\S]*?data-amount>${cents}</span>`));
+    const link = /<a class="btn btn--primary" href="([^"]+)" data-simulator-link>/.exec(html)?.[1] ?? "";
+    const query = new URLSearchParams(link.replace(/&amp;/g, "&").split("?")[1] ?? "");
+    expect(query.get("workplace")).toBe(city);
+    expect(query.get(`${city}Neighbourhood`)).toBe(code ?? null);
+    expect(query.get("heatingIncluded")).toBe("true");
+    expect(html.includes("data-pair-link")).toBe(code !== undefined && facing.has(`${city}/${code}`));
+    expect(html).toMatch(/data-result-edition>[^<]*<span class="num" title="[0-9a-f]{64}">[0-9a-f]{8}<\/span>/);
+  });
+
+  it.each(pairCodes)("the pair $ottawa / $gatineau: the editorial note, the rents and their gap, the sheet and the detail of every line", ({ ottawa, gatineau }) => {
+    const html = pageAt(pairPathOf(ottawa, gatineau, "fr"));
+    expect(textOf(html)).toContain(n.pairs.editorial);
+    expect(html.match(/<tr[^>]*data-rent="/g)).toHaveLength(4);
+    expect(html).toMatch(new RegExp(`data-rent-gap>[+−]?${money}</td>`));
+    const rows = [...html.matchAll(/data-line-row="([^"]+)"/g)].map((match) => match[1]);
+    expect([...html.matchAll(/data-line-detail="([^"]+)"/g)].map((match) => match[1])).toEqual(rows);
+    expect(rows).toContain("rent");
+    const link = /<a class="btn btn--primary" href="([^"]+)" data-simulator-link>/.exec(html)?.[1] ?? "";
+    const query = new URLSearchParams(link.replace(/&amp;/g, "&").split("?")[1] ?? "");
+    expect(query.get("ottawaNeighbourhood")).toBe(ottawa);
+    expect(query.get("gatineauNeighbourhood")).toBe(gatineau);
+    expect(html).toContain(`<a href="${neighbourhoodPathOf("ottawa", ottawa, "fr")}">`);
+    expect(html).toContain(`<a href="${neighbourhoodPathOf("gatineau", gatineau, "fr")}">`);
+  });
+});
+
+describe("the English pages of the neighbourhoods", () => {
+  const paths = [
+    pathOf("neighbourhoods", "en"),
+    ...cityCodes.map((city) => cityPathOf(city, "en")),
+    ...neighbourhoodCodes.map(({ city, code }) => neighbourhoodPathOf(city, code, "en")),
+    ...pairCodes.map(({ ottawa, gatineau }) => pairPathOf(ottawa, gatineau, "en")),
+  ];
+
+  it.each(paths)("%s: the layout alone until the launch", (path) => {
+    const html = pageAt(path);
+    expect(textOf(html)).toContain(en.neighbourhoods.lead);
+    expect(html).not.toContain("data-rent");
+    expect(html).not.toContain("data-line-row");
+    expect(html).not.toContain("data-city-list");
   });
 });

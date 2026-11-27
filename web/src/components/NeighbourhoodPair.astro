@@ -1,0 +1,121 @@
+---
+// The page of two neighbourhoods across the river (task 4.8, docs/design/maquette/quartiers-face-a-face.html): an editorial pair
+// that the API names (GET /housing/neighbourhoods, across), never a cited value, and the page says so. Their rents by number of
+// bedrooms, with the gap per year that GET /comparisons computes for each number both publish; then the household of the page, the
+// first household archetype of the API, in these two neighbourhoods: the sheet of the simulator and the detail of every line,
+// folded, as on the page of an archetype; the link to the simulator with both. Every figure is a response of the API at build time
+// (D7, D8). The English page keeps its layout and says that its content comes after the launch (D10).
+import "../styles/simulator.css";
+import "../styles/archetypes.css";
+import "../styles/neighbourhoods.css";
+import Layout from "../layouts/Layout.astro";
+import { lineAnchor, renderLineDetails, type ArchetypeContext } from "../archetypes/render.ts";
+import { neighbourhoodData } from "../neighbourhoods/data.ts";
+import { renderPairRents, type NeighbourhoodContext } from "../neighbourhoods/render.ts";
+import { locales, messagesOf, neighbourhoodPathOf, pairPathOf, pathOf, type Locale } from "../i18n/index.ts";
+import { published } from "../i18n/locales.ts";
+import { fill, renderAssumptionsSection, renderSheet } from "../simulator/render.ts";
+
+interface Props {
+  readonly locale: Locale;
+  readonly ottawa: string;
+  readonly gatineau: string;
+}
+
+const { locale, ottawa, gatineau } = Astro.props;
+const messages = messagesOf(locale);
+const n = messages.neighbourhoods;
+const data = await neighbourhoodData();
+const pair = data.pairs.find((candidate) => candidate.ottawa.code === ottawa && candidate.gatineau.code === gatineau);
+const [average] = data.cities;
+if (pair === undefined || average === undefined) {
+  throw new Error(`GET /housing/neighbourhoods?year=${data.year}: no pair « ${ottawa} / ${gatineau} », whose page Astro was asked to write.`);
+}
+const context: NeighbourhoodContext & ArchetypeContext = {
+  t: messages.simulator,
+  forms: messages.forms,
+  archetypes: data.archetypes,
+  neighbourhoods: data.neighbourhoods,
+  n,
+  a: messages.archetypes,
+  locale,
+};
+const names = { ottawa: pair.ottawa.name, gatineau: pair.gatineau.name };
+const paths = Object.fromEntries(locales.map((other) => [other, pairPathOf(ottawa, gatineau, other)])) as Record<Locale, string>;
+const view = { response: pair.response, query: pair.query, selected: "", side: "ottawa", fullTrace: false } as const;
+---
+
+<Layout locale={locale} page="neighbourhoods" paths={paths} title={fill(n.pairs.pageTitle, names)} description={fill(n.pairs.pageDescription, names)}>
+  <section class="hero arch-hero" aria-labelledby="titre">
+    <div class="container">
+      <div>
+        <p class="kicker"><a href={pathOf("neighbourhoods", locale)}>{n.all}</a><span aria-hidden="true"> / </span>{n.pairs.kicker}</p>
+        <h1 id="titre">{published[locale] ? fill(n.pairs.pageHeading, names) : n.heading}</h1>
+        <p class="lead">{published[locale] ? n.pairs.lead : n.lead}</p>
+      </div>
+      {
+        published[locale] && (
+          <div class="arch-open">
+            <a class="btn btn--primary" href={`${pathOf("home", locale)}?${pair.query}`} data-simulator-link>
+              {n.pairs.open}
+            </a>
+            <p class="help">{n.openHelp}</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+  {
+    published[locale] && (
+      <div class="container arch-page pair-page">
+        <p class="editorial" data-editorial>{n.pairs.editorial}</p>
+
+        <section class="place-rents" aria-labelledby="loyers-titre">
+          <h2 id="loyers-titre">{n.rents.heading}</h2>
+          <p class="lead">{n.pairs.rentsLead}</p>
+          <div class="sheet" set:html={renderPairRents(pair.ottawa, pair.gatineau, average.rents, pair.byBedrooms, context)} />
+        </section>
+
+        <section class="result-sheet" id="resultat" aria-labelledby="feuille">
+          <p class="lead pair-household">{n.pairs.sheetLead}</p>
+          <Fragment set:html={renderSheet(view, context, { heading: messages.home.heading, lineHref: (id) => `#${lineAnchor(id)}` })} />
+        </section>
+
+        <section class="arch-lines" aria-labelledby="postes-titre">
+          <h2 id="postes-titre">{messages.archetypes.linesHeading}</h2>
+          <p class="lead">{messages.archetypes.linesLead}</p>
+          <div class="line-details" set:html={renderLineDetails(pair.response, context)} />
+        </section>
+
+        <Fragment set:html={renderAssumptionsSection(pair.response, context)} />
+
+        <nav class="arch-others" aria-labelledby="pages-titre">
+          <h2 id="pages-titre">{n.pairs.neighbourhoodPages}</h2>
+          <ul>
+            <li>
+              <a href={neighbourhoodPathOf("ottawa", ottawa, locale)}>{pair.ottawa.name}</a>
+              <span class="arch-desc">{messages.simulator.cities.ottawa}</span>
+            </li>
+            <li>
+              <a href={neighbourhoodPathOf("gatineau", gatineau, locale)}>{pair.gatineau.name}</a>
+              <span class="arch-desc">{messages.simulator.cities.gatineau}</span>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    )
+  }
+</Layout>
+
+<script>
+  // A line of the sheet links to its detail: open it when the address names it, as the browser does not always.
+  const openNamed = (): void => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id === "" ? null : document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+    }
+  };
+  addEventListener("hashchange", openNamed);
+  openNamed();
+</script>

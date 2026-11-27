@@ -69,6 +69,29 @@ public static class HousingNames
         [(City.Gatineau, "riviere-gatineau")] = "Rivière-Gatineau/Les Rapides",
     };
 
+    // The neighbourhoods that face each other across the river (task 4.8), each pair the code of a neighbourhood of Ottawa and that of a
+    // neighbourhood of Gatineau: an editorial choice of the maintainer ("Avant de créer les tâches" of phase 4 in
+    // docs/product/roadmap.md), never a cited value, as the names above. Each pair was checked on the map of the neighbourhoods of the
+    // SCHL (docs/research/quartiers-voisins.md): two neighbourhoods whose limits meet on the river, the border of the provinces. A
+    // neighbourhood belongs to one pair at most, and a test checks that both publish a rent for one number of bedrooms at least. The
+    // maintainer chose these four on 2026-11-27, the two in the middle in place of two pairs of the roadmap that do not face each other.
+    public static readonly IReadOnlyList<(string Ottawa, string Gatineau)> AcrossPairs =
+    [
+        ("centre-ville", "centre-ville"),
+        ("westboro-nord", "lac-des-fees"),
+        ("new-edinburgh", "riviere-gatineau"),
+        ("orleans-est", "masson-angers"),
+    ];
+
+    // The code of the neighbourhood across the river from the neighbourhood of that code in that city, in its pair; null without one.
+    public static string? AcrossOf(City city, string code) =>
+        city switch
+        {
+            City.Ottawa => AcrossPairs.Where(pair => pair.Ottawa == code).Select(pair => pair.Gatineau).FirstOrDefault(),
+            City.Gatineau => AcrossPairs.Where(pair => pair.Gatineau == code).Select(pair => pair.Ottawa).FirstOrDefault(),
+            _ => null,
+        };
+
     // Every neighbourhood that has a name, by its city and its code.
     public static IReadOnlyCollection<(City City, string Code)> Named => [.. DisplayNames.Keys];
 

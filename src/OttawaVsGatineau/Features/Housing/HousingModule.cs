@@ -1,4 +1,5 @@
 using FluentValidation;
+using OttawaVsGatineau.Features.Housing.GetCities;
 using OttawaVsGatineau.Features.Housing.GetNeighbourhoods;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Shared.Http;
@@ -17,12 +18,15 @@ public static class HousingModule
     // The parameters of the housing are translated once, when the application starts (AddSingletonBuiltAtStart), from the reference
     // catalog of Sources, read from the provider: the order of the modules in Program.cs does not matter. Reference data that the domain
     // refuses throw a ReferenceDataException with their file and JSON path, and the application never starts. The comparison reads its
-    // contract (task 3.6), and GetNeighbourhoods lists the neighbourhoods of each side for the form of the site.
+    // contract (task 3.6), GetNeighbourhoods lists the neighbourhoods of each side for the form of the site, with their rents (task 4.8),
+    // and GetCities the average rents of each city (task 4.8).
     public static IServiceCollection AddHousingModule(this IServiceCollection services) =>
         services
             .AddSingletonBuiltAtStart(provider => HousingReference.From(provider.GetRequiredService<ReferenceCatalog>()))
             .AddScoped<IRequestHandler<GetNeighbourhoodsQuery, IReadOnlyList<NeighbourhoodDto>>, GetNeighbourhoodsHandler>()
-            .AddScoped<IValidator<GetNeighbourhoodsQuery>, GetNeighbourhoodsValidator>();
+            .AddScoped<IValidator<GetNeighbourhoodsQuery>, GetNeighbourhoodsValidator>()
+            .AddScoped<IRequestHandler<GetCitiesQuery, IReadOnlyList<CityDto>>, GetCitiesHandler>()
+            .AddScoped<IValidator<GetCitiesQuery>, GetCitiesValidator>();
 
     // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
     public static IEndpointRouteBuilder MapHousingModule(this IEndpointRouteBuilder endpoints)
@@ -31,6 +35,7 @@ public static class HousingModule
         // send (Shared/Http).
         var group = endpoints.MapGroup(Route).WithTags("Housing").RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy);
         GetNeighbourhoodsEndpoint.Map(group);
+        GetCitiesEndpoint.Map(group);
         return endpoints;
     }
 }

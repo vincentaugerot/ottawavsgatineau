@@ -19,7 +19,9 @@ const messages = messagesOf(locale);
 const t = messages.simulator;
 const api = buildApi();
 const archetypes = await api.require("/comparisons/archetypes", { year });
-const neighbourhoods = await api.require("/housing/neighbourhoods", { year });
+// The form reads the code, the name and the published bedrooms of each neighbourhood, not its rents (the pages of the
+// neighbourhoods show them, task 4.8): the island does not carry them.
+const neighbourhoods = (await api.require("/housing/neighbourhoods", { year })).map(({ city, code, name, bedrooms }) => ({ city, code, name, bedrooms, rents: [] }));
 const archetype = archetypes[0];
 if (archetype === undefined) {
   throw new Error(`GET /comparisons/archetypes?year=${year}: the API serves no household archetype, the simulator has none to show.`);

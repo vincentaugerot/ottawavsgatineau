@@ -13,5 +13,5 @@ export function messagesOf(locale: Locale): Messages {
   return messages[locale];
 }
 
-export { archetypePathOf, pages, pathOf, type Page } from "./pages.ts";
+export { archetypePathOf, cityPathOf, neighbourhoodPathOf, pages, pairPathOf, pairSlug, pathOf, type Page } from "./pages.ts";
 export { defaultLocale, locales, type Locale };

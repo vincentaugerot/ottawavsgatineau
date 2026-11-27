@@ -131,7 +131,7 @@ Le 27 novembre 2026, le mainteneur valide la maquette et retient toutes les reco
 
 ## Les pages des quartiers (tâche 4.8)
 
-Statut : maquette faite le 27 novembre 2026, au début de la tâche 4.8, en attente du mainteneur (« Questions pour le mainteneur »), avec la vérification des paires de quartiers voisins ([`../../research/quartiers-voisins.md`](../../research/quartiers-voisins.md)).
+Statut : maquette faite le 27 novembre 2026, au début de la tâche 4.8, avec la vérification des paires de quartiers voisins ([`../../research/quartiers-voisins.md`](../../research/quartiers-voisins.md)), validée par le mainteneur le 27 novembre 2026 avec toutes les recommandations ci-dessous (« Décision du mainteneur »).
 
 - Ouvrir `quartier.html` (le Centre-ville d'Ottawa), `quartiers-face-a-face.html` (les deux centres-villes) et `quartiers.html` (la page qui liste les quartiers et les paires). Styles : `quartier.css`, les styles du site construit (`web/src/styles/layout.css`, `simulator.css`, `archetypes.css` et le nouveau `neighbourhoods.css`), sans leurs polices, qui viennent ici de Google Fonts.
 - Rendus : [`rendus/quartier-premier-ecran-1440x900.png`](rendus/quartier-premier-ecran-1440x900.png), [`rendus/quartier-1440.png`](rendus/quartier-1440.png), [`rendus/quartier-375.png`](rendus/quartier-375.png), [`rendus/quartiers-face-a-face-1440.png`](rendus/quartiers-face-a-face-1440.png), [`rendus/quartiers-face-a-face-375.png`](rendus/quartiers-face-a-face-375.png), [`rendus/quartiers-1440.png`](rendus/quartiers-1440.png), [`rendus/quartiers-375.png`](rendus/quartiers-375.png).
@@ -163,4 +163,11 @@ Statut : maquette faite le 27 novembre 2026, au début de la tâche 4.8, en atte
 
 ### Décision du mainteneur
 
-À venir.
+Le 27 novembre 2026, le mainteneur valide la maquette et retient toutes les recommandations :
+
+1. Les paires : `centreVille` / `centreVille`, `westboroNord` / `lacDesFees`, `newEdinburgh` / `riviereGatineau` et `orleansEst` / `massonAngers`, les deux du milieu à la place de `westboroNord` / `lacDeschenes` et `basseVille` / `riviereGatineau`, qui ne tiennent pas sur la carte de la SCHL.
+2. Le foyer d'un quartier : `navetteur` à Ottawa, `cas-inverse` à Gatineau, pour le poste « Transport en commun ».
+3. L'électricité et le chauffage, chauffage compris et non compris, côte à côte, chacun avec son calcul replié.
+4. La page d'une paire : le tableau des loyers avec l'écart par an, puis la feuille complète du foyer `personne-seule` dans les deux quartiers.
+5. L'API : `NeighbourhoodDto.rents`, `GET /housing/cities` pour la moyenne de chaque ville, le champ optionnel `across` pour le quartier d'en face.
+6. Les adresses `/fr/quartiers/<ville>/<code>/` et `/fr/quartiers/face-a-face/ottawa-<code>-gatineau-<code>/`.

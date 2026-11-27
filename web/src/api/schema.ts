@@ -113,6 +113,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/housing/cities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    year?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CityDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/comparisons": {
         parameters: {
             query?: never;
@@ -312,6 +349,38 @@ export interface components {
             validUntil: null | string;
             confidence: string;
         };
+        CityDto: {
+            city: string;
+            rents: components["schemas"]["CityRentDto"][];
+        };
+        CityRentCitationDto: {
+            quote: string;
+            location: string;
+            /** Format: date */
+            recordedOn: string;
+            /** Format: int32 */
+            interpretation: number;
+            verification: string;
+            /** Format: date */
+            validUntil?: null | string;
+            confidence: string;
+        };
+        CityRentDto: {
+            bedrooms: string;
+            /** Format: double */
+            monthlyRent: number;
+            grade: string;
+            confidence: string;
+            source: components["schemas"]["CityRentSourceDto"];
+        };
+        CityRentSourceDto: {
+            id: string;
+            publisher: string;
+            title: string;
+            url: string;
+            authority: string;
+            citations: components["schemas"]["CityRentCitationDto"][];
+        };
         ComparisonDto: {
             /** Format: int32 */
             year: number;
@@ -397,6 +466,36 @@ export interface components {
             code: string;
             name: string;
             bedrooms: string[];
+            rents: components["schemas"]["NeighbourhoodRentDto"][];
+            across?: null | string;
+        };
+        NeighbourhoodRentCitationDto: {
+            quote: string;
+            location: string;
+            /** Format: date */
+            recordedOn: string;
+            /** Format: int32 */
+            interpretation: number;
+            verification: string;
+            /** Format: date */
+            validUntil?: null | string;
+            confidence: string;
+        };
+        NeighbourhoodRentDto: {
+            bedrooms: string;
+            /** Format: double */
+            monthlyRent: number;
+            grade: string;
+            confidence: string;
+            source: components["schemas"]["NeighbourhoodRentSourceDto"];
+        };
+        NeighbourhoodRentSourceDto: {
+            id: string;
+            publisher: string;
+            title: string;
+            url: string;
+            authority: string;
+            citations: components["schemas"]["NeighbourhoodRentCitationDto"][];
         };
         SidesDto: {
             /** Format: double */

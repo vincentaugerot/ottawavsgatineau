@@ -14,10 +14,10 @@ export const context: SimulatorContext = {
   forms: fr.forms,
   archetypes: [{ code: "navetteur", name: "Navetteur vers Ottawa", description: "Une personne qui travaille à Ottawa.", query, ottawaCase: "o", gatineauCase: "g" }],
   neighbourhoods: [
-    { city: "ottawa", code: "kanata", name: "Kanata", bedrooms: ["one-bedroom"] },
-    { city: "ottawa", code: "alta-vista", name: "Alta Vista", bedrooms: ["one-bedroom", "studio"] },
-    { city: "ottawa", code: "barrhaven", name: "Barrhaven", bedrooms: ["three-bedrooms-or-more"] },
-    { city: "gatineau", code: "hull", name: "Hull", bedrooms: ["one-bedroom"] },
+    { city: "ottawa", code: "kanata", name: "Kanata", bedrooms: ["one-bedroom"], rents: [] },
+    { city: "ottawa", code: "alta-vista", name: "Alta Vista", bedrooms: ["one-bedroom", "studio"], rents: [] },
+    { city: "ottawa", code: "barrhaven", name: "Barrhaven", bedrooms: ["three-bedrooms-or-more"], rents: [] },
+    { city: "gatineau", code: "hull", name: "Hull", bedrooms: ["one-bedroom"], rents: [] },
   ],
 };
 

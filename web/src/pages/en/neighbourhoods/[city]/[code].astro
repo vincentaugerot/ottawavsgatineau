@@ -1,0 +1,14 @@
+---
+// One page per neighbourhood that the API serves for the year of the site, no more, no less (task 4.8).
+import Place from "../../../../components/Place.astro";
+import { neighbourhoodData } from "../../../../neighbourhoods/data.ts";
+
+export async function getStaticPaths() {
+  const { neighbourhoods } = await neighbourhoodData();
+  return neighbourhoods.map((neighbourhood) => ({ params: { city: neighbourhood.city, code: neighbourhood.code } }));
+}
+
+const { city, code } = Astro.params;
+---
+
+<Place locale="en" city={city} code={code} />

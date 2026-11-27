@@ -2,7 +2,9 @@
 
 Écrit le 27 novembre 2026 par la tâche 4.8 de [`../product/roadmap.md`](../product/roadmap.md). La tâche propose quatre paires de quartiers voisins (`centreVille`/`centreVille`, `westboroNord`/`lacDeschenes`, `basseVille`/`riviereGatineau`, `orleansEst`/`massonAngers`) et demande de vérifier chacune sur les cartes des quartiers de la SCHL : deux quartiers dont les limites se font face, de part et d'autre de la rivière des Outaouais. Une paire est un choix éditorial du mainteneur, écrit dans le contrat du module `Housing` comme `HousingNames`, jamais une valeur citée : cette note ne cite donc rien au sens de D3, elle dit comment chaque paire a été vérifiée.
 
-**Statut** : deux paires tiennent, deux ne tiennent pas. La tâche s'arrête une fois avec les paires proposées à leur place (section 4) ; elle n'en choisit aucune d'elle-même. La décision du mainteneur s'écrira ici.
+**Statut** : deux paires tiennent, deux ne tiennent pas. La tâche s'est arrêtée une fois avec les paires proposées à leur place (section 4), sans en choisir aucune d'elle-même.
+
+**Décision du mainteneur, le 2026-11-27** : les deux paires proposées sont retenues. Les quatre paires sont `centreVille` / `centreVille`, `westboroNord` / `lacDesFees`, `newEdinburgh` / `riviereGatineau` et `orleansEst` / `massonAngers`, écrites dans `HousingNames.AcrossPairs` (section 5).
 
 ## 1. La carte
 
@@ -64,4 +66,4 @@ Les nombres de chambres que publient les deux quartiers de chaque paire, ceux do
 
 ## 5. Décision du mainteneur
 
-À venir.
+Le 27 novembre 2026, le mainteneur retient les deux paires proposées à la section 4, `westboroNord` / `lacDesFees` et `newEdinburgh` / `riviereGatineau`, à la place de `westboroNord` / `lacDeschenes` et `basseVille` / `riviereGatineau`. Les quatre paires sont écrites dans `src/OttawaVsGatineau/Features/Housing/HousingNames.cs` (`AcrossPairs`), servies par `GET /housing/neighbourhoods` (`across`) ; chaque page d'un quartier d'une paire et chaque page d'une paire disent qu'elle est un choix éditorial, jamais une donnée citée.

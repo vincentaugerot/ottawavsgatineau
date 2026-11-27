@@ -1,0 +1,15 @@
+---
+// One page per pair of neighbourhoods across the river that the API names, no more, no less (task 4.8).
+import NeighbourhoodPair from "../../../../components/NeighbourhoodPair.astro";
+import { neighbourhoodData } from "../../../../neighbourhoods/data.ts";
+import { pairSlug } from "../../../../i18n/index.ts";
+
+export async function getStaticPaths() {
+  const { pairs } = await neighbourhoodData();
+  return pairs.map(({ ottawa, gatineau }) => ({ params: { pair: pairSlug(ottawa.code, gatineau.code) }, props: { ottawa: ottawa.code, gatineau: gatineau.code } }));
+}
+
+const { ottawa, gatineau } = Astro.props;
+---
+
+<NeighbourhoodPair locale="fr" ottawa={ottawa} gatineau={gatineau} />

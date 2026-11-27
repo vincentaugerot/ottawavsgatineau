@@ -42,4 +42,18 @@ public sealed class HousingNamesTests
         HousingNames.Named.ShouldAllBe(named => Neighbourhood.IsCode(named.Code) && !string.IsNullOrWhiteSpace(HousingNames.DisplayNameOf(named.City, named.Code)));
         HousingNames.DisplayNameOf(City.Gatineau, "orleans-est").ShouldBeNull();
     }
+
+    [Fact]
+    public void Pairs_neighbourhoods_of_each_city_across_the_river_each_in_one_pair_at_most()
+    {
+        HousingNames.AcrossPairs.Count.ShouldBe(4);
+        HousingNames.AcrossPairs.ShouldAllBe(pair =>
+            HousingNames.DisplayNameOf(City.Ottawa, pair.Ottawa) != null && HousingNames.DisplayNameOf(City.Gatineau, pair.Gatineau) != null);
+        HousingNames.AcrossPairs.Select(pair => pair.Ottawa).ShouldBeUnique();
+        HousingNames.AcrossPairs.Select(pair => pair.Gatineau).ShouldBeUnique();
+        HousingNames.AcrossOf(City.Ottawa, "orleans-est").ShouldBe("masson-angers");
+        HousingNames.AcrossOf(City.Gatineau, "masson-angers").ShouldBe("orleans-est");
+        HousingNames.AcrossOf(City.Gatineau, "orleans-est").ShouldBeNull();
+        HousingNames.AcrossOf(City.Ottawa, "glebe").ShouldBeNull();
+    }
 }
