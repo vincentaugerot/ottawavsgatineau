@@ -1,0 +1,24 @@
+---
+// The root of the site leads to /fr/, the French home page: a static page cannot answer a redirect, so it refreshes to it
+// at once and links to it. The server of phase 5 (Caddy, D9) answers the root with a redirect before this page.
+import { defaultLocale, messagesOf, pathOf } from "../i18n/index.ts";
+
+const t = messagesOf(defaultLocale);
+const target = pathOf("home", defaultLocale);
+const site = Astro.site ?? new URL(Astro.url.origin);
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.siteName}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target, site).href} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+  </head>
+  <body>
+    <p><a href={target}>{t.siteName}</a></p>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+# Dependencies, the built site and the files Astro generates: never committed.
+node_modules/
+dist/
+.astro/

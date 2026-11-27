@@ -1,0 +1,33 @@
+{
+  "name": "@ottawavsgatineau/web",
+  "version": "0.1.0",
+  "description": "The public site of Ottawa vs Gatineau: static Astro pages, French first under /fr/, whose every figure comes from the API of the same commit.",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/with-api.ts astro dev",
+    "api:types": "node scripts/with-api.ts node scripts/api-types.ts",
+    "check": "astro check && tsc --noEmit",
+    "build": "node scripts/with-api.ts pnpm run build:site",
+    "build:site": "node scripts/api-types.ts --check && astro build",
+    "preview": "astro preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "5.3.0",
+    "@fontsource/hanken-grotesk": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.19.4",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "lang": "en-CA",
+  "languageName": "English",
+  "siteName": "Ottawa vs Gatineau",
+  "skipToContent": "Skip to content",
+  "notice": "Independent site, not affiliated with the governments of Canada, Ontario or Quebec, nor the cities of Ottawa and Gatineau.",
+  "wordmarkLabel": "Ottawa vs Gatineau, home",
+  "nav": {
+    "label": "Main",
+    "home": "Compare"
+  },
+  "footer": {
+    "computedOn": "Computed on",
+    "edition": "data of the edition",
+    "fingerprint": "fingerprint",
+    "yearsSeparator": " and ",
+    "disclaimer": "An estimate, not tax advice.",
+    "languages": "Languages"
+  },
+  "home": {
+    "title": "Ottawa vs Gatineau",
+    "description": "The English version of Ottawa vs Gatineau comes after the launch.",
+    "heading": "Ottawa vs Gatineau",
+    "lead": "The English version comes after the launch. The site is in French for now."
+  }
+}

@@ -1,0 +1,189 @@
+// The pages that pnpm build wrote in dist/: run after it (web/README.md). They are read as built, without the API.
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { beforeAll, describe, expect, it } from "vitest";
+import en from "../src/i18n/en.json";
+import fr from "../src/i18n/fr.json";
+import { locales, messagesOf, pages, pathOf } from "../src/i18n/index.ts";
+import { published } from "../src/i18n/locales.ts";
+
+// The em dash (U+2014), written by its code so that this file has none.
+const emDash = String.fromCharCode(0x2014);
+
+const dist = fileURLToPath(new URL("../dist/", import.meta.url));
+
+function filesOf(folder: string): string[] {
+  return readdirSync(folder).flatMap((name) => {
+    const path = join(folder, name);
+    return statSync(path).isDirectory() ? filesOf(path) : [path];
+  });
+}
+
+/** The file that serves a path of the site: a folder serves its index.html. */
+function fileOf(path: string): string {
+  const clean = decodeURIComponent(path.split(/[?#]/)[0] ?? "");
+  return join(dist, clean.endsWith("/") ? `${clean}index.html` : clean);
+}
+
+function pageAt(path: string): string {
+  return readFileSync(fileOf(path), "utf8");
+}
+
+/** The text of a page, without its tags, its entities of spaces read as spaces. */
+function textOf(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;| /g, " ")
+    .replace(/\s+/g, " ");
+}
+
+function attributesOf(html: string, tag: string): Record<string, string>[] {
+  return [...html.matchAll(new RegExp(`<${tag}\\b([^>]*)>`, "g"))].map((match) =>
+    Object.fromEntries([...(match[1] ?? "").matchAll(/([\w:-]+)(?:="([^"]*)")?/g)].map((attribute) => [attribute[1] ?? "", attribute[2] ?? ""])),
+  );
+}
+
+let files: string[] = [];
+let htmlFiles: string[] = [];
+
+beforeAll(() => {
+  if (!existsSync(dist)) {
+    throw new Error("dist/ does not exist: run pnpm build first, then pnpm test (web/README.md).");
+  }
+  files = filesOf(dist);
+  htmlFiles = files.filter((file) => file.endsWith(".html"));
+});
+
+describe("the built site", () => {
+  it("has every page in every language, and the root, nothing else", () => {
+    const expected = ["/", ...Object.values(pages).flatMap((paths) => locales.map((locale) => paths[locale]))].map(fileOf).sort();
+    expect(htmlFiles.sort()).toEqual(expected);
+  });
+
+  it("has no em dash anywhere, in its pages, its styles and its scripts", () => {
+    for (const file of files.filter((name) => /\.(html|css|js|json|xml|txt|svg)$/.test(name))) {
+      const content = readFileSync(file, "utf8");
+      expect(content.includes(emDash) || /&mdash;|&#8212;|&#x2014;/i.test(content), relative(dist, file)).toBe(false);
+    }
+  });
+
+  it("requests nothing from a third party: every resource is a file of the site", () => {
+    for (const file of htmlFiles) {
+      const html = readFileSync(file, "utf8");
+      const resources = [
+        ...attributesOf(html, "script").map((attributes) => attributes.src),
+        ...attributesOf(html, "img").map((attributes) => attributes.src),
+        ...attributesOf(html, "link").filter((attributes) => !["canonical", "alternate"].includes(attributes.rel ?? "")).map((attributes) => attributes.href),
+      ].filter((value): value is string => value !== undefined);
+      for (const resource of resources) {
+        expect(resource, relative(dist, file)).toMatch(/^\/(?!\/)/);
+        expect(existsSync(fileOf(resource)), `${relative(dist, file)}: ${resource}`).toBe(true);
+      }
+    }
+    for (const file of files.filter((name) => name.endsWith(".css"))) {
+      const css = readFileSync(file, "utf8");
+      expect(css, relative(dist, file)).not.toMatch(/url\(\s*["']?(https?:)?\/\//);
+      expect(css, relative(dist, file)).not.toMatch(/@import/);
+    }
+  });
+
+  it("serves its fonts, each one a file of the site", () => {
+    const css = files.filter((name) => name.endsWith(".css")).map((file) => readFileSync(file, "utf8")).join("\n");
+    for (const family of ["Hanken Grotesk", "Newsreader Variable", "IBM Plex Mono"]) {
+      expect(css).toContain(`font-family:${family}`);
+    }
+    const fonts = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map((match) => match[1] ?? "");
+    expect(fonts.length).toBeGreaterThan(0);
+    for (const font of fonts) {
+      expect(existsSync(fileOf(font)), font).toBe(true);
+    }
+  });
+
+  it("links only to pages it built", () => {
+    for (const file of htmlFiles) {
+      for (const { href } of attributesOf(readFileSync(file, "utf8"), "a")) {
+        if (href !== undefined && href.startsWith("/")) {
+          expect(existsSync(fileOf(href)), `${relative(dist, file)}: ${href}`).toBe(true);
+        }
+      }
+    }
+  });
+});
+
+describe("the root", () => {
+  it("leads to the French home page", () => {
+    const html = pageAt("/");
+    expect(html).toContain('<meta http-equiv="refresh" content="0; url=/fr/">');
+    expect(html).toContain('<a href="/fr/">');
+    expect(html).toContain('<meta name="robots" content="noindex">');
+  });
+});
+
+describe.each(locales)("the layout of every page in %s", (locale) => {
+  const t = messagesOf(locale);
+  const paths = Object.values(pages).map((byLocale) => byLocale[locale]);
+
+  it.each(paths)("%s: its language, its notice, its navigation and its footer", (path) => {
+    const html = pageAt(path);
+    const text = textOf(html);
+
+    expect(html).toMatch(new RegExp(`<html lang="${t.lang}"`));
+    expect(text).toContain(t.notice);
+    expect(html).toMatch(new RegExp(`<nav aria-label="${t.nav.label}">`));
+    expect(html).toContain(`<a href="${pathOf("home", locale)}" aria-current="page">${t.nav.home}</a>`);
+    expect(text).toContain(t.footer.disclaimer);
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html).toContain('<a class="skip" href="#contenu">');
+  });
+
+  it.each(paths)("%s: its edition and its year, read from the API", (path) => {
+    const html = pageAt(path);
+    const fingerprint = /<span class="num" title="([0-9a-f]{64})" data-fingerprint>([0-9a-f]{8})<\/span>/.exec(html);
+    expect(fingerprint, "the fingerprint of the edition").not.toBeNull();
+    expect(fingerprint?.[1]?.startsWith(fingerprint[2] ?? "-")).toBe(true);
+
+    const years = /<span data-years>([^<]+)<\/span>/.exec(html)?.[1] ?? "";
+    const year = /<span class="yr" data-year>(\d{4})<\/span>/.exec(html)?.[1];
+    expect(year, "the year of the wordmark").toBeDefined();
+    expect(years.split(t.footer.yearsSeparator)).toContain(year);
+
+    expect(html).toMatch(/<time datetime="\d{4}-\d{2}-\d{2}">[^<]+<\/time>/);
+  });
+
+  it.each(paths)("%s: its canonical address, and its alternates in every language", (path) => {
+    const html = pageAt(path);
+    const links = attributesOf(html, "link");
+    const page = (Object.keys(pages) as (keyof typeof pages)[]).find((key) => pages[key][locale] === path) ?? "home";
+
+    const canonical = links.find((link) => link.rel === "canonical")?.href ?? "";
+    expect(new URL(canonical).pathname).toBe(path);
+    for (const other of locales) {
+      const alternate = links.find((link) => link.rel === "alternate" && link.hreflang === messagesOf(other).lang);
+      expect(alternate, `hreflang ${messagesOf(other).lang}`).toBeDefined();
+      expect(new URL(alternate?.href ?? "").pathname).toBe(pathOf(page, other));
+    }
+    const xDefault = links.find((link) => link.rel === "alternate" && link.hreflang === "x-default");
+    expect(new URL(xDefault?.href ?? "").pathname).toBe(pathOf(page, "fr"));
+  });
+
+  it.each(paths)("%s: indexed only once its language is published", (path) => {
+    expect(pageAt(path).includes('<meta name="robots" content="noindex">')).toBe(!published[locale]);
+  });
+});
+
+describe("the French home page", () => {
+  it("has its title, its description and its heading, and only the layout: the simulator is task 4.6", () => {
+    const html = pageAt("/fr/");
+    expect(html).toContain(`<title>${fr.home.title}</title>`);
+    expect(html).toContain(`<meta name="description" content="${fr.home.description}">`);
+    expect(textOf(html)).toContain(fr.home.heading);
+    expect(html).not.toContain("<form");
+    expect(html).not.toContain("<script");
+  });
+
+  it("links to the English page in its footer", () => {
+    expect(pageAt("/fr/")).toContain(`<a href="/en/" hreflang="${en.lang}" lang="${en.lang}">${en.languageName}</a>`);
+  });
+});

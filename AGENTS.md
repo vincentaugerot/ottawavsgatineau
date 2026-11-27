@@ -20,6 +20,7 @@ OttawaVsGatineau is an ASP.NET Core API organized in vertical slices around a ri
 | `tests/OttawaVsGatineau.ArchitectureTests/` | Architecture tests of HS001, HS012 to HS014 and HS016 to HS018, on the compiled assemblies and the test sources. |
 | `docs/rules/` | One sheet per HardSlice rule: what it forbids and how to fix it. |
 | `data/` | Reference data: the registry `sources.json` and the files `<year>/<jurisdiction>/<subject>.json`, embedded in the web project and read by `ReferenceCatalog` at startup; the points beyond money `beyond-money/<year>.json`, embedded apart under the logical name `beyond-money/<year>.json` and read by `BeyondMoneyCatalog` at startup, outside the catalog and its edition (task 4.4); the captures and the reference cases, never embedded. Format in `data/README.md`, and of the reference cases in `data/reference-cases/README.md`, with their worksheets in `docs/reference-cases/<year>/`. |
+| `web/` | The public site (task 4.5, D8): Astro prerendered, TypeScript strict, pnpm by corepack, Node 24; French under `/fr/`, the structure of English under `/en/`, the root leading to `/fr/`. Its layout (`src/layouts/Layout.astro`, from `docs/design/maquette/`), its translation files (`src/i18n/`), the types of the API generated from `/openapi/v1.json` (`src/api/schema.ts`, `pnpm --dir web api:types`), its client of the API (`src/api/client.ts`, `API_URL` at build time, `PUBLIC_API_URL` in the browser) and the Canadian formats (`src/format/canadian.ts`). Its build starts the API of the same commit (`scripts/with-api.ts`). It writes no figure: every figure comes from the API. See `web/README.md` and "The site" below. |
 | `hardslice.json` | HardSlice configuration: the `slices` style, the `contracts` that classify entities, events, commands, queries and handlers, and the folders allowed in `Shared`. |
 | `.editorconfig` | Severity of the HardSlice analyzer rules. |
 | `Directory.Build.props` | Build settings of every project, including `HardSliceAnalysisMode`, set to `All`: every HardSlice analyzer rule is on. |
@@ -200,6 +201,22 @@ pnpm --dir tools/capture capture --url <url> --id <captureId> [--selector <css>]
 - It fails with exit code 1 on an unreachable URL, an HTTP status of 4xx or 5xx, a timeout or a selector that matches no visible element, and 2 on a wrong argument, writing nothing.
 - Capture the page that shows the value, French first (`/fr/` on canada.ca), and check that `text.txt` holds the quote before citing it. Text hidden on the page, such as a closed `<details>`, is not in `text.txt`: capture the page where it shows, or the PDF of the same document.
 - After a change of the tool, run `pnpm --dir tools/capture test` (offline, a local server and a generated PDF): `scripts/check.sh` does not run it.
+
+### The site
+
+The site of `web/` (D8) has its own documentation, in French: `web/README.md`. A task that touches `web/` runs its commands before its commit, besides `bash scripts/check.sh`, which does not run them (common rule 3 of `docs/product/roadmap.md`):
+
+```text
+corepack enable
+pnpm --dir web install --frozen-lockfile
+pnpm --dir web check
+pnpm --dir web build
+pnpm --dir web test
+```
+
+- `pnpm --dir web build` builds the API of the solution, starts it without a database on a free port (`web/scripts/with-api.ts`, or the API at `API_URL` when it is set), then builds the site against it; it fails while `web/src/api/schema.ts` is not the OpenAPI document of that API: a task that changes the API runs `pnpm --dir web api:types` and commits the file. `pnpm --dir web test` reads the pages built: run it after the build.
+- The site computes nothing and writes no amount, rate, date of validity nor confidence level (D7): a figure comes from the API, through `buildApi()` at build time or `browserApi()` in the browser, written with the formats of `web/src/format/canadian.ts`. A text goes in `web/src/i18n/fr.json` and `en.json`, the same keys, without a figure.
+- `.github/workflows/web.yml`, ours and not protected, runs the same commands on every push to `main` and every pull request, without deploying (phase 5).
 
 ### HardSlice preview
 

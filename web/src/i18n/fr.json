@@ -1,0 +1,26 @@
+{
+  "lang": "fr-CA",
+  "languageName": "Français",
+  "siteName": "Ottawa vs Gatineau",
+  "skipToContent": "Aller au contenu",
+  "notice": "Site indépendant, sans lien avec les gouvernements du Canada, de l’Ontario ou du Québec, ni les villes d’Ottawa et de Gatineau.",
+  "wordmarkLabel": "Ottawa vs Gatineau, accueil",
+  "nav": {
+    "label": "Principale",
+    "home": "Comparer"
+  },
+  "footer": {
+    "computedOn": "Calculé le",
+    "edition": "données de l’édition",
+    "fingerprint": "empreinte",
+    "yearsSeparator": " et ",
+    "disclaimer": "Estimation, pas un avis fiscal.",
+    "languages": "Langues"
+  },
+  "home": {
+    "title": "Ottawa vs Gatineau : ce qu’il vous reste de chaque côté",
+    "description": "Impôts, cotisations et dépenses d’un foyer à Ottawa et à Gatineau, poste par poste, chaque chiffre avec sa source et son niveau de confiance.",
+    "heading": "Ce qu’il vous reste à Ottawa et à Gatineau",
+    "lead": "Ottawa ou Gatineau, poste par poste, chaque chiffre avec sa source."
+  }
+}

@@ -1,0 +1,109 @@
+---
+// The common layout of every page (docs/design/maquette/): the notice of independence (spec, section 6), the bar with the
+// wordmark and the navigation, the main content, then the footer with the edition of the data, read from the API at build
+// time, and « Estimation, pas un avis fiscal ». The fonts are files of the site: no request to a third party.
+import "@fontsource/hanken-grotesk/latin-500.css";
+import "@fontsource/hanken-grotesk/latin-600.css";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "../styles/layout.css";
+import { buildApi } from "../api/address.ts";
+import { shortFingerprint, siteEdition } from "../api/edition.ts";
+import { formatDate } from "../format/canadian.ts";
+import { locales, messagesOf, pathOf, type Locale, type Page } from "../i18n/index.ts";
+import { published } from "../i18n/locales.ts";
+
+interface Props {
+  readonly locale: Locale;
+  readonly page: Page;
+  readonly title: string;
+  readonly description: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+const t = messagesOf(locale);
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(pathOf(page, locale), site);
+const alternates = locales.map((other) => ({
+  hreflang: messagesOf(other).lang,
+  href: new URL(pathOf(page, other), site).href,
+}));
+const xDefault = new URL(pathOf(page, "fr"), site).href;
+const otherLocales = locales.filter((other) => other !== locale);
+
+// The navigation links only to the pages that exist: each later task adds its own (src/i18n/index.ts).
+const navigation: readonly { page: Page; label: string }[] = [{ page: "home", label: t.nav.home }];
+
+const { year, edition, computedOn } = await siteEdition(buildApi);
+const homePath = pathOf("home", locale);
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!published[locale] && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical.href} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <meta name="color-scheme" content="light" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">{t.skipToContent}</a>
+    <div class="notice"><div class="container"><p>{t.notice}</p></div></div>
+
+    <header class="bar">
+      <div class="container">
+        <a class="wordmark" href={homePath} aria-label={t.wordmarkLabel}>{t.siteName}<span class="yr" data-year>{year}</span></a>
+        <nav aria-label={t.nav.label}>
+          <ul class="nav">
+            {
+              navigation.map((item) => (
+                <li>
+                  <a href={pathOf(item.page, locale)} aria-current={item.page === page ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="container">
+        <div>
+          <p class="close" data-edition>
+            {t.footer.computedOn} <time datetime={computedOn}>{formatDate(computedOn)}</time>, {t.footer.edition}{" "}
+            <span data-years>{edition.years.join(t.footer.yearsSeparator)}</span>, {t.footer.fingerprint}{" "}
+            <span class="num" title={edition.fingerprint} data-fingerprint>{shortFingerprint(edition.fingerprint)}</span>.
+          </p>
+          <p>{t.footer.disclaimer}</p>
+        </div>
+        <nav aria-labelledby="langues">
+          <h2 id="langues">{t.footer.languages}</h2>
+          <ul>
+            {
+              otherLocales.map((other) => (
+                <li>
+                  <a href={pathOf(page, other)} hreflang={messagesOf(other).lang} lang={messagesOf(other).lang}>
+                    {messagesOf(other).languageName}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
