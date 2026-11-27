@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-27-saaq-contributions-assurance",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://saaq.gouv.qc.ca/accident-route/regime-public-assurance-automobile/contributions-assurance",
+  "finalUrl": null,
+  "capturedAt": "2026-11-27T08:08:08.080Z",
+  "httpStatus": null,
+  "title": "Les contributions d’assurance proposées pour 2025-2027",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 32,
+  "fileSha256": "63cf90ecb692a120b409ed912891c00c033d2d1e1c33b956ff07a60b4988de67",
+  "textSha256": "2102f00fd921ea81004baa511edc5234e8fc0f8b2271040053cbefee6800fd03",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "saaq.pdf",
+    "modifiedAt": "2026-11-27T08:03:36.242Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": null
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-27-amf-rapport-tarification-assurance-automobile-2025",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://lautorite.qc.ca/fileadmin/lautorite/grand_public/publications/organisation/rapports-annuels/autorite/Rapport-annuel-Tarification-assurance-automobile-2025.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-11-27T08:08:30.385Z",
+  "httpStatus": null,
+  "title": "Rapport annuel sur la tarification en assurance automobile 2025",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 38,
+  "fileSha256": "43a66dcd9f85c9c596f05575bb57c191da477755466d1d4116510d2b64347036",
+  "textSha256": "1c4ff11457ff91105057396e72fe26b5d3f0cd192371cff55be5a2fa7d42c0e3",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "amf.pdf",
+    "modifiedAt": "2026-11-27T08:04:39.519Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": null
+  }
+}
