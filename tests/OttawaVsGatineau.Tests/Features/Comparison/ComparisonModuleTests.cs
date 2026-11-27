@@ -12,7 +12,7 @@ namespace OttawaVsGatineau.Tests.Features.Comparison;
 
 // The registration of the module: its household budgets built from the parameters of Taxation, of Childcare, of Benefits and of
 // Housing, of Transportation and the edition of the catalog of Sources when the server starts (it resolves its startup filters), whatever
-// the order of the seven modules.
+// the order of the seven modules, then its household archetypes from its budgets (task 4.2): eight services built at start.
 public sealed class ComparisonModuleTests
 {
     [Fact]
@@ -21,7 +21,8 @@ public sealed class ComparisonModuleTests
         var services = new ServiceCollection().AddComparisonModule().AddTransportationModule().AddHousingModule().AddBenefitsModule().AddChildcareModule().AddTaxationModule().AddSourcesModule().AddSingleton(TimeProvider.System);
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
-        provider.GetServices<IStartupFilter>().Count().ShouldBe(7);
+        provider.GetServices<IStartupFilter>().Count().ShouldBe(8);
+        provider.GetRequiredService<HouseholdArchetypes>().Years.ShouldBe([2026]);
 
         var reference = provider.GetRequiredService<ComparisonReference>();
         reference.Years.ShouldBe([2026]);

@@ -3,6 +3,7 @@ using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Comparison.CompareHouseholds;
+using OttawaVsGatineau.Features.Comparison.GetHouseholdArchetypes;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
 using OttawaVsGatineau.Features.Transportation;
@@ -20,6 +21,8 @@ public static class ComparisonModule
     // Handlers are registered by their contract only: endpoints reach them through IMediator, never directly.
     // The household budget of each year is built once, when the application starts (AddSingletonBuiltAtStart), from the parameters of
     // Taxation, those of Childcare, those of Benefits, those of Housing, those of Transportation and the edition of the catalog of Sources, read from the provider: the order of the modules in Program.cs does not matter.
+    // The household archetypes of each year (task 4.2) are built at start too, from the household budgets of the module, read from the
+    // provider, for each year that a comparison covers; GetHouseholdArchetypes lists them.
     public static IServiceCollection AddComparisonModule(this IServiceCollection services) =>
         services
             .AddSingletonBuiltAtStart(provider => ComparisonReference.From(
@@ -29,14 +32,18 @@ public static class ComparisonModule
                 provider.GetRequiredService<HousingReference>(),
                 provider.GetRequiredService<TransportationReference>(),
                 provider.GetRequiredService<ReferenceCatalog>().Edition))
+            .AddSingletonBuiltAtStart(provider => HouseholdArchetypes.From(provider.GetRequiredService<ComparisonReference>()))
             .AddScoped<IRequestHandler<CompareHouseholdsQuery, ComparisonDto>, CompareHouseholdsHandler>()
-            .AddScoped<IValidator<CompareHouseholdsQuery>, CompareHouseholdsValidator>();
+            .AddScoped<IValidator<CompareHouseholdsQuery>, CompareHouseholdsValidator>()
+            .AddScoped<IRequestHandler<GetHouseholdArchetypesQuery, IReadOnlyList<HouseholdArchetypeDto>>, GetHouseholdArchetypesHandler>()
+            .AddScoped<IValidator<GetHouseholdArchetypesQuery>, GetHouseholdArchetypesValidator>();
 
     // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
     public static IEndpointRouteBuilder MapComparisonModule(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup(Route);
         CompareHouseholdsEndpoint.Map(group);
+        GetHouseholdArchetypesEndpoint.Map(group);
         return endpoints;
     }
 }

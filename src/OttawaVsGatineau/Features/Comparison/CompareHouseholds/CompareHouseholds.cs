@@ -284,18 +284,7 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
 {
     public Task<ComparisonDto> Handle(CompareHouseholdsQuery query, CancellationToken cancellationToken)
     {
-        Adult[] adults =
-        [
-            new(new Money(query.Income!.Value), ComparisonNames.WorkplaceOf(query.Workplace), TransitOf(query.TransitTeleworkDays)),
-            .. query.SecondIncome is { } secondIncome
-                ? [new Adult(new Money(secondIncome), ComparisonNames.WorkplaceOf(query.SecondWorkplace), TransitOf(query.SecondTransitTeleworkDays))]
-                : Array.Empty<Adult>(),
-        ];
-        var dwelling = query.Bedrooms is { } bedrooms
-            ? new Dwelling(HousingNames.BedroomsOf(bedrooms)!.Value, query.OttawaNeighbourhood, query.GatineauNeighbourhood, query.HeatingIncluded ?? false)
-            : null;
-        var household = new Household(
-            query.Year!.Value, adults, (query.Child ?? []).Select(ChildOf), null, dwelling, (query.Car ?? []).Select(CarOf));
+        var household = HouseholdOf(query);
         var today = ConfidenceDay.Of(clock);
         var result = comparisons.Budget(household.Year).Compare(household, today);
 
@@ -348,6 +337,22 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             [.. cashFlow.Notes.Select(ToDto)]);
 
     private static AssumptionDto ToDto(Assumption assumption) => new(assumption.Id, assumption.Text);
+
+    // The household of a query that the validator accepted: the one that ComparisonNames.QueryOf writes as this query (task 4.2).
+    internal static Household HouseholdOf(CompareHouseholdsQuery query)
+    {
+        Adult[] adults =
+        [
+            new(new Money(query.Income!.Value), ComparisonNames.WorkplaceOf(query.Workplace), TransitOf(query.TransitTeleworkDays)),
+            .. query.SecondIncome is { } secondIncome
+                ? [new Adult(new Money(secondIncome), ComparisonNames.WorkplaceOf(query.SecondWorkplace), TransitOf(query.SecondTransitTeleworkDays))]
+                : Array.Empty<Adult>(),
+        ];
+        var dwelling = query.Bedrooms is { } bedrooms
+            ? new Dwelling(HousingNames.BedroomsOf(bedrooms)!.Value, query.OttawaNeighbourhood, query.GatineauNeighbourhood, query.HeatingIncluded ?? false)
+            : null;
+        return new Household(query.Year!.Value, adults, (query.Child ?? []).Select(ChildOf), null, dwelling, (query.Car ?? []).Select(CarOf));
+    }
 
     // What is wrong with a child of the query string, for the validator, or null when the handler can build it: up to three fields
     // separated by commas, the age, the days of care per week and the daily rate.
