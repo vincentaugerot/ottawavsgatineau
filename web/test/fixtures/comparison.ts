@@ -1,5 +1,6 @@
 // A response of GET /comparisons and the context of the simulator, written for the tests of the HTML that the site writes of a
-// response: the simulator (test/simulator/render.test.ts) and the pages of the household archetypes (test/archetypes/).
+// response: the simulator (test/simulator/render.test.ts), the pages of the household archetypes (test/archetypes/) and of the
+// neighbourhoods (test/neighbourhoods/).
 import type { Schemas } from "../../src/api/client.ts";
 import { messagesOf } from "../../src/i18n/index.ts";
 import type { SimulatorContext } from "../../src/simulator/render.ts";
@@ -19,7 +20,12 @@ export const context: SimulatorContext = {
     { city: "ottawa", code: "barrhaven", name: "Barrhaven", bedrooms: ["three-bedrooms-or-more"], rents: [] },
     { city: "gatineau", code: "hull", name: "Hull", bedrooms: ["one-bedroom"], rents: [] },
   ],
+  beyondMoney: { "housing.rent-source": { point: "rent-increases", title: "L’encadrement <des> loyers", href: "/fr/au-dela-de-l-argent/#rent-increases" } },
 };
+
+/** The assumption of the rent with its link to the point beyond money of the context, escaped. */
+export const rentAssumption =
+  '<li data-assumption="housing.rent-source">Une hypothèse du loyer. <a class="beyond-link" href="/fr/au-dela-de-l-argent/#rent-increases" data-beyond-money="rent-increases">Au-delà de l’argent : L’encadrement &#60;des&#62; loyers</a></li>';
 
 export const step = (lineId: string, amount: number, form: string | null = null, formLine: string | null = null): Step => ({ lineId, label: `Ligne ${lineId}`, form, formLine, amount });
 

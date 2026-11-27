@@ -4,6 +4,7 @@
 // result; the island (src/simulator/island.ts) then asks the API from the browser for the household of the address.
 import "../styles/simulator.css";
 import { buildApi } from "../api/address.ts";
+import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { messagesOf, type Locale } from "../i18n/index.ts";
 import { parseHousehold } from "../simulator/household.ts";
 import type { SimulatorData } from "../simulator/island.ts";
@@ -27,11 +28,12 @@ if (archetype === undefined) {
   throw new Error(`GET /comparisons/archetypes?year=${year}: the API serves no household archetype, the simulator has none to show.`);
 }
 const response = await api.require("/comparisons", archetype.query);
-const context: SimulatorContext = { t, forms: messages.forms, archetypes, neighbourhoods };
+const beyondMoney = await beyondMoneyLinksIn(locale);
+const context: SimulatorContext = { t, forms: messages.forms, archetypes, neighbourhoods, beyondMoney };
 const household = parseHousehold(archetype.query);
 const site = Astro.site ?? new URL(Astro.url.origin);
 const shareUrl = new URL(`${Astro.url.pathname}?${archetype.query}`, site).href;
-const data: SimulatorData = { locale, defaultQuery: archetype.query, archetypes, neighbourhoods };
+const data: SimulatorData = { locale, defaultQuery: archetype.query, archetypes, neighbourhoods, beyondMoney };
 // The data of the island, as JSON that no `</script>` can close.
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 ---

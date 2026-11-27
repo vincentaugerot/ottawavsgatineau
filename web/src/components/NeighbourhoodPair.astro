@@ -9,6 +9,7 @@ import "../styles/simulator.css";
 import "../styles/archetypes.css";
 import "../styles/neighbourhoods.css";
 import Layout from "../layouts/Layout.astro";
+import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { lineAnchor, renderLineDetails, type ArchetypeContext } from "../archetypes/render.ts";
 import { neighbourhoodData } from "../neighbourhoods/data.ts";
 import { renderPairRents, type NeighbourhoodContext } from "../neighbourhoods/render.ts";
@@ -36,6 +37,7 @@ const context: NeighbourhoodContext & ArchetypeContext = {
   forms: messages.forms,
   archetypes: data.archetypes,
   neighbourhoods: data.neighbourhoods,
+  beyondMoney: await beyondMoneyLinksIn(locale),
   n,
   a: messages.archetypes,
   locale,

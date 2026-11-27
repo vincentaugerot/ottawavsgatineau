@@ -65,7 +65,7 @@ describe("the page of an archetype", () => {
 
   it("shows the assumptions that the API names under each line, and its sources with the values read", () => {
     const taxes = html.slice(html.indexOf('id="poste-taxes-and-contributions"'), html.indexOf('id="poste-benefits"'));
-    expect(taxes).toContain("<li>Une hypothèse des impôts.</li>");
+    expect(taxes).toContain('<li data-assumption="workplace.ottawa">Une hypothèse des impôts.</li>');
     expect(taxes).not.toContain("Une hypothèse du loyer.");
     expect(taxes).toContain("Taux &#60;fédéraux&#62;");
     expect(taxes).toContain("<q>15 %</q>");

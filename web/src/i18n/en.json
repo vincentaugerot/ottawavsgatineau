@@ -9,7 +9,8 @@
     "label": "Main",
     "home": "Compare",
     "archetypes": "Household types",
-    "neighbourhoods": "Neighbourhoods"
+    "neighbourhoods": "Neighbourhoods",
+    "beyondMoney": "Beyond money"
   },
   "footer": {
     "computedOn": "Computed on",
@@ -136,6 +137,20 @@
       "neighbourhoodPages": "The pages of the two neighbourhoods"
     },
     "edition": "Data of the {years} edition, fingerprint {fingerprint}. Confidence levels as of {date}."
+  },
+  "beyondMoney": {
+    "title": "Beyond money: what changes between Ottawa and Gatineau",
+    "description": "The English version of beyond money comes after the launch.",
+    "heading": "Beyond money",
+    "lead": "The English version comes after the launch. The points beyond money are in French for now.",
+    "index": "The points",
+    "recordedOn": "Recorded on {date}.",
+    "bothSides": "On both sides",
+    "newcomer": "What it changes for a newcomer",
+    "citation": "The citation, its source and its level",
+    "citations": "The {count} citations, their sources and their level",
+    "justification": "Interpretation: {justification}",
+    "levelsOn": "The confidence level of each citation is that of {date}, computed by the API from the authority of its source, its interpretation and its verification."
   },
   "simulator": {
     "skip": "Skip to the simulator",
@@ -364,7 +379,8 @@
       "heading": "The assumptions of this calculation",
       "read": "Read the {count} assumptions"
     },
-    "edition": "Data of the edition {years}, fingerprint {fingerprint}. Confidence levels as of {date}."
+    "edition": "Data of the edition {years}, fingerprint {fingerprint}. Confidence levels as of {date}.",
+    "beyondMoney": "Beyond money: {title}"
   },
   "forms": {
     "t1": "T1",

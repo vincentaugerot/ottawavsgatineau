@@ -15,7 +15,7 @@ import {
   type NeighbourhoodContext,
   type Rent,
 } from "../../src/neighbourhoods/render.ts";
-import { context as simulatorContext, fr, response, source } from "../fixtures/comparison.ts";
+import { context as simulatorContext, fr, rentAssumption, response, source } from "../fixtures/comparison.ts";
 
 const context: NeighbourhoodContext = { ...simulatorContext, n: fr.neighbourhoods, locale: "fr" };
 
@@ -71,7 +71,7 @@ describe("the rents of a neighbourhood", () => {
 describe("what the SCHL measures and the sources of the rents", () => {
   it("shows the assumptions of the line « Loyer » as the API writes them, the grades, and each source once with every citation", () => {
     const html = renderRentNotes(centreVille.rents, response, context);
-    expect(html).toContain('<ul class="assumptions" data-rent-measures><li>Une hypothèse du loyer.</li></ul>');
+    expect(html).toContain(`<ul class="assumptions" data-rent-measures>${rentAssumption}</ul>`);
     expect(html).not.toContain("Une hypothèse des impôts.");
     expect(html.match(/<span class="grade-letter">/g)).toHaveLength(4);
     expect(rentSources(centreVille.rents)).toHaveLength(1);
@@ -90,7 +90,7 @@ describe("a line of the household of a page", () => {
     expect(html).toContain(`<span class="figure-big num" data-amount>${formatMoney(11138.72)}</span> par an`);
     expect(html).toContain('<details class="side-detail"><summary>');
     expect(html.match(/data-step="federal\.step-\d+"/g)).toHaveLength(11);
-    expect(html).toContain("<li>Une hypothèse des impôts.</li>");
+    expect(html).toContain('<li data-assumption="workplace.ottawa">Une hypothèse des impôts.</li>');
     expect(html).toContain(`<q>${source.citations[0]?.quote}</q>`);
     expect(html).not.toContain("quebec.tax");
   });

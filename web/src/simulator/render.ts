@@ -7,6 +7,7 @@
 // first (its totals), and which assumptions a line shows (those the API names under it).
 import type { Schemas } from "../api/client.ts";
 import { formatDate, formatMoney, formatNumber, formatSignedMoney } from "../format/canadian.ts";
+import type { BeyondMoneyLink } from "../beyond-money/links.ts";
 import type { Messages } from "../i18n/index.ts";
 import { errorsOf, fieldOf, normalizeQuery, type HouseholdState } from "./household.ts";
 
@@ -15,6 +16,7 @@ type Line = Schemas["LineItemDto"];
 type Step = Schemas["StepDto"];
 type Source = Schemas["LineSourceDto"];
 type Citation = Schemas["LineCitationDto"];
+type Assumption = Schemas["AssumptionDto"];
 type Errors = Readonly<Record<string, readonly string[]>>;
 
 export type Side = "ottawa" | "gatineau";
@@ -26,6 +28,8 @@ export interface SimulatorContext {
   readonly forms: Messages["forms"];
   readonly archetypes: readonly Schemas["HouseholdArchetypeDto"][];
   readonly neighbourhoods: readonly Schemas["NeighbourhoodDto"][];
+  /** The point beyond money that an assumption leads to, by the identifier of the assumption (src/beyond-money/links.ts, task 4.9). */
+  readonly beyondMoney: Readonly<Record<string, BeyondMoneyLink>>;
 }
 
 /** What the result shows of a response: the line whose detail is open, its side, and whether its whole trace is shown. */
@@ -538,6 +542,14 @@ export function renderTrace(trace: readonly Step[], caption: string, context: Si
   return `<table class="trace"><caption>${esc(caption)}</caption><thead><tr><th scope="col">${esc(t.step)}</th>${withForms ? `<th scope="col">${esc(t.form)}</th>` : ""}<th scope="col" class="num">${esc(t.amount)}</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
+/** An assumption of a response, with the link to the point beyond money it leads to, if any (task 4.9). */
+export function renderAssumption(assumption: Assumption, context: SimulatorContext): string {
+  const link = context.beyondMoney[assumption.id];
+  return `<li data-assumption="${esc(assumption.id)}">${esc(assumption.text)}${
+    link === undefined ? "" : ` <a class="beyond-link" href="${esc(link.href)}" data-beyond-money="${esc(link.point)}">${esc(fill(context.t.beyondMoney, { title: link.title }))}</a>`
+  }</li>`;
+}
+
 function renderCitation(citation: Citation, context: SimulatorContext): string {
   const t = context.t;
   const interpretation = interpretationKeys[citation.interpretation as 1 | 2 | 3];
@@ -610,7 +622,7 @@ ${more}
 <div class="detail-grid">
 <div class="block">
 <h3>${esc(t.assumptions)}</h3>
-<ul class="assumptions" data-line-assumptions>${assumptions.length === 0 ? `<li class="help">${esc(t.noAssumption)}</li>` : assumptions.map((assumption) => `<li>${esc(assumption.text)}</li>`).join("")}</ul>
+<ul class="assumptions" data-line-assumptions>${assumptions.length === 0 ? `<li class="help">${esc(t.noAssumption)}</li>` : assumptions.map((assumption) => renderAssumption(assumption, context)).join("")}</ul>
 </div>
 <div class="block">
 <h3>${esc(t.sources)}</h3>
@@ -666,7 +678,7 @@ export function renderAssumptionsSection(response: Comparison, context: Simulato
   });
   return `<section class="all-assumptions" aria-labelledby="hypotheses-titre">
 <h2 id="hypotheses-titre">${esc(t.assumptions.heading)}</h2>
-<details><summary>${esc(fill(t.assumptions.read, { count: formatNumber(response.assumptions.length) }))}</summary><ul class="assumptions" data-assumptions>${response.assumptions.map((assumption) => `<li>${esc(assumption.text)}</li>`).join("")}</ul></details>
+<details><summary>${esc(fill(t.assumptions.read, { count: formatNumber(response.assumptions.length) }))}</summary><ul class="assumptions" data-assumptions>${response.assumptions.map((assumption) => renderAssumption(assumption, context)).join("")}</ul></details>
 <p class="edition" data-result-edition>${edition}</p>
 </section>`;
 }

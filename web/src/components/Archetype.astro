@@ -7,6 +7,7 @@
 import "../styles/simulator.css";
 import "../styles/archetypes.css";
 import Layout from "../layouts/Layout.astro";
+import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { archetypeData } from "../archetypes/data.ts";
 import {
   archetypeMeta,
@@ -34,7 +35,7 @@ if (item === undefined) {
   throw new Error(`GET /comparisons/archetypes?year=${data.year}: no archetype « ${code} », whose page Astro was asked to write.`);
 }
 const { archetype, response } = item;
-const context: ArchetypeContext = { t: messages.simulator, forms: messages.forms, a: t, archetypes: data.archetypes.map((other) => other.archetype), neighbourhoods: data.neighbourhoods };
+const context: ArchetypeContext = { t: messages.simulator, forms: messages.forms, a: t, archetypes: data.archetypes.map((other) => other.archetype), neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale) };
 const meta = archetypeMeta(archetype, response, context);
 const paths = Object.fromEntries(locales.map((other) => [other, archetypePathOf(code, other)])) as Record<Locale, string>;
 const view = { response, query: archetype.query, selected: "", side: "ottawa", fullTrace: false } as const;

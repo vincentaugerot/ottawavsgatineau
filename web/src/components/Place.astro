@@ -9,6 +9,7 @@ import "../styles/simulator.css";
 import "../styles/archetypes.css";
 import "../styles/neighbourhoods.css";
 import Layout from "../layouts/Layout.astro";
+import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { neighbourhoodData } from "../neighbourhoods/data.ts";
 import {
   lineOf,
@@ -42,7 +43,7 @@ if (place === undefined || cityRents === undefined) {
 }
 const side: Side = place.city;
 const { neighbourhood, household } = place;
-const context: NeighbourhoodContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, n, locale };
+const context: NeighbourhoodContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale), n, locale };
 const meta = placeMeta(side, neighbourhood, context);
 const paths = Object.fromEntries(
   locales.map((other) => [other, neighbourhood === undefined ? cityPathOf(city, other) : neighbourhoodPathOf(city, neighbourhood.code, other)]),

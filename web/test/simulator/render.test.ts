@@ -13,7 +13,7 @@ import {
   sortedLines,
   traceSummary,
 } from "../../src/simulator/render.ts";
-import { context, query, response, step } from "../fixtures/comparison.ts";
+import { context, query, rentAssumption, response, step } from "../fixtures/comparison.ts";
 
 describe("the result", () => {
   const html = renderResult({ response, query, selected: "taxes-and-contributions", side: "ottawa", fullTrace: false }, context);
@@ -51,7 +51,7 @@ describe("the result", () => {
     const ottawa = /data-trace="ottawa">([\s\S]*?)<\/div>/.exec(html)?.[1] ?? "";
     expect([...ottawa.matchAll(/data-step="([^"]+)"/g)].map((match) => match[1])).toEqual(["total.taxes-and-contributions"]);
     expect(html).toContain("Voir toutes les lignes (12 à Ottawa, 1 à Gatineau)");
-    expect(/data-line-assumptions>([\s\S]*?)<\/ul>/.exec(html)?.[1]).toBe("<li>Une hypothèse des impôts.</li>");
+    expect(/data-line-assumptions>([\s\S]*?)<\/ul>/.exec(html)?.[1]).toBe('<li data-assumption="workplace.ottawa">Une hypothèse des impôts.</li>');
     expect(html).toContain("Taux &#60;fédéraux&#62;");
     expect(html).toContain("Les 2 valeurs lues");
     expect(text).toContain("relevée le 24 novembre 2026, lue telle quelle, capturée par un agent");
@@ -63,6 +63,13 @@ describe("the result", () => {
     expect(full).toContain("Voir les lignes qui comptent");
     expect(full).toContain("T1, annexe 8, partie 3, ligne 12");
     expect(full).toContain('aria-selected="true" tabindex="0" data-side="gatineau"');
+  });
+
+  it("links an assumption to the point beyond money it leads to, in the detail of its line and among all the assumptions", () => {
+    const rent = renderResult({ response, query, selected: "rent", side: "ottawa", fullTrace: false }, context);
+    expect(/data-line-assumptions>([\s\S]*?)<\/ul>/.exec(rent)?.[1]).toBe(rentAssumption);
+    expect(/data-assumptions>([\s\S]*?)<\/ul>/.exec(rent)?.[1]).toBe(`<li data-assumption="workplace.ottawa">Une hypothèse des impôts.</li>${rentAssumption}`);
+    expect(renderResult({ response, query, selected: "rent", side: "ottawa", fullTrace: false }, { ...context, beyondMoney: {} })).not.toContain("beyond-link");
   });
 
   it("says a line without an assumption of its own", () => {

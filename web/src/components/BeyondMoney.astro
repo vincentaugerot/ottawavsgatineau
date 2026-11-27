@@ -1,0 +1,40 @@
+---
+// The page « Au-delà de l'argent » (task 4.9, spec, section 5): what changes from one side of the river to the other without being an
+// amount of the calculation, each point of GET /sources/beyond-money in its section, whose anchor is its identifier, with the rule
+// of each side, what it changes for a newcomer, its date, and the citations of each rule with their source and their confidence,
+// as the API serves them at build time (D3, D7, D8). The assumptions of a comparison lead here (src/beyond-money/links.ts). The
+// English page keeps its layout and says that its content comes after the launch (D10).
+import "../styles/simulator.css";
+import "../styles/archetypes.css";
+import "../styles/beyond-money.css";
+import Layout from "../layouts/Layout.astro";
+import { buildApi } from "../api/address.ts";
+import { siteEdition } from "../api/edition.ts";
+import { beyondMoneyData } from "../beyond-money/data.ts";
+import { renderBeyondMoney, type BeyondMoneyContext } from "../beyond-money/render.ts";
+import { messagesOf, type Locale } from "../i18n/index.ts";
+import { published } from "../i18n/locales.ts";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const messages = messagesOf(locale);
+const b = messages.beyondMoney;
+const { points } = await beyondMoneyData();
+const { computedOn } = await siteEdition(buildApi);
+const context: BeyondMoneyContext = { t: messages.simulator, b };
+---
+
+<Layout locale={locale} page="beyondMoney" title={b.title} description={b.description}>
+  <section class="hero arch-hero" aria-labelledby="titre">
+    <div class="container">
+      <div>
+        <h1 id="titre">{b.heading}</h1>
+        <p class="lead">{b.lead}</p>
+      </div>
+    </div>
+  </section>
+  {published[locale] && <div class="container arch-page bm-page" data-beyond-money-page set:html={renderBeyondMoney(points, computedOn, context)} />}
+</Layout>

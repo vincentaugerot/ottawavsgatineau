@@ -3094,7 +3094,7 @@ HardSlice à l'épreuve : un champ ajouté au DTO d'une liste née de `--result 
 
 ### 4.9 La page « Au-delà de l'argent »
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : « Au-delà de l'argent » de la spec (section 5), sur les points de 3.15, servis par `GET /sources/beyond-money` (4.4).
 
@@ -3108,6 +3108,22 @@ Travail :
 Critères d'acceptation : la page et ses liens ; les commandes de `web/` et le check réussissent.
 
 HardSlice à l'épreuve : rien (front).
+
+#### Résultat
+
+- **La page** : `/fr/au-dela-de-l-argent/`, prérendue au build depuis `GET /sources/beyond-money?year=` de l'année du site, jamais depuis le fichier : l'index des points dans l'ordre de l'API, puis chaque point dans sa section, dont l'ancre est son identifiant (`#school-language`, `#rent-increases`...), avec son titre, sa date de relevé, la règle d'Ottawa et celle de Gatineau côte à côte à partir de 60rem (ou la règle des deux côtés seule, « Des deux côtés », pour `bridges-and-commute`), les citations de chaque règle repliées (`<details>`, « Les 3 citations, leurs sources et leur niveau ») avec, pour chacune, son texte exact, son emplacement, sa source (autorité, éditeur, titre et lien), sa grille (relevée le, interprétation, vérification, valable jusqu'au) et la justification de son interprétation, puis son niveau tel que l'API le sert ; enfin ce que le point change pour un nouvel arrivant, et le jour des niveaux (celui de la comparaison du build). Les 13 points et leurs 62 citations, toutes « À confirmer » aujourd'hui. Aucun îlot, aucun JavaScript. « Au-delà de l'argent » entre dans la navigation (quatre entrées : sous 60rem, elles passent à la ligne sans couper un libellé). 86 ko (15 ko compressée).
+- **L'anglais** : `/en/beyond-money/`, la mise en page seule, avec `noindex` et ses `hreflang` croisés.
+- **Les liens depuis le résultat** : `web/src/beyond-money/links.ts`, la table `assumptionPoints` (un choix du site, pas une valeur de l'API) : `housing.rent-source` vers `rent-increases`, `car.insurance-estimate` vers `car-insurance-regime`, `childcare.days` vers `childcare-scarcity` (les trois que la tâche nomme ; la garde passe par `childcare.days`, la seule hypothèse de la garde que donne tout foyer dont un enfant est gardé, quand `childcare.gatineau-daily-rate` n'apparaît qu'avec une place non subventionnée, qu'aucun foyer type n'a), plus deux que les textes appellent : `car.registration-and-licence` (« non l'année d'arrivée ») vers `driving-licence` et `transit.rule` (« ni le transport en commun des enfants ») vers `children-transit`. Chaque hypothèse de la table, partout où une réponse est affichée (le détail d'un poste et la liste des hypothèses du simulateur, au build et dans l'îlot ; le détail de chaque poste d'un foyer type et d'une paire ; ce que mesure la SCHL et les postes d'une page de quartier), porte le lien « Au-delà de l'argent : <titre du point> » vers son ancre, le titre lu dans l'API. Le build s'arrête sur un point de la table que l'API ne sert pas. Le rendu d'une hypothèse est une seule fonction (`renderAssumption`), et chaque `<li>` porte son identifiant (`data-assumption`).
+- **Les tests** : Vitest, 607 (24 de plus) : `test/beyond-money/render.test.ts` (l'index, la section et son ancre, les côtés ou les deux côtés, chaque citation avec sa source, sa grille et son niveau, l'échappement) et `links.test.ts` (la table, le lien de chaque langue, l'arrêt sur un point absent), le lien d'une hypothèse dans le rendu du simulateur ; `built-pages.test.ts` : la page dans chaque langue, la navigation, au moins treize points dont l'index suit les sections, chacun avec sa date, ses côtés, ses citations et leur niveau, et ce qu'il change ; le point de chaque hypothèse de la table ; sur les pages des foyers types, chaque hypothèse de la table liée à son point, et seulement elles ; et désormais l'ancre de chaque lien interne présente dans sa page. De bout en bout, `e2e/beyond-money.spec.ts` (7 tests par largeur, 52 en tout) : les treize points de `GET /sources/beyond-money` dans leur ordre, chacun avec son titre, sa date, ses règles, ce qu'il change, et chaque citation avec son texte, son emplacement, sa source, son autorité et son niveau tels que l'API les sert ; chaque point et chaque hypothèse de la table servis par l'API (les hypothèses lues dans `GET /comparisons` des foyers types) ; le lien de chaque hypothèse de la table, depuis la page d'un foyer type, mène à son point ; le simulateur, dans le navigateur, lie l'hypothèse de l'assurance auto ; l'anglais en mise en page seule ; axe, tous blocs ouverts ; aucun débordement à 375 px.
+- Check : `bash scripts/check.sh`, code 0 : 2 999 tests unitaires, 91 d'architecture, 247 d'intégration (aucun de plus : la tâche ne touche pas la solution). `pnpm --dir web install --frozen-lockfile`, `check`, `build`, `test` et `e2e` : code 0. Rien n'est lancé sur GitHub : rien n'est poussé.
+- HardSlice : rien (front) ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- **4.10** (Méthode et sources) : la page peut renvoyer à « Au-delà de l'argent » et à chaque point par `beyondMoneyPointHref` ; les citations des points ont la grille de celles des données, que la page Méthode explique.
+- **4.12** : le plan du site compte `/fr/au-dela-de-l-argent/` ; la page pèse 15 ko compressée, sans JavaScript. La barre a quatre entrées : une cinquième (la méthode) se teste à 375 px.
+- **Une année de plus** : le build lit les points de l'année du site, et s'arrête si `GET /sources/beyond-money` n'a pas son fichier (400) : `data/beyond-money/<année>.json` arrive avec les données de l'année.
+- **Une hypothèse de plus vers un point** : une ligne de `assumptionPoints`, sans autre changement ; le test de bout en bout exige qu'un foyer type la donne.
 
 ### 4.10 La page Méthode et sources
 

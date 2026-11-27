@@ -8,7 +8,7 @@ import type { Schemas } from "../api/client.ts";
 import { formatDate, formatMoney, formatSignedMoney } from "../format/canadian.ts";
 import type { Locale, Messages } from "../i18n/index.ts";
 import { cityPathOf, neighbourhoodPathOf, pairPathOf } from "../i18n/index.ts";
-import { escapeHtml as esc, fill, levelTag, renderSources, renderTrace, type Side, type SimulatorContext } from "../simulator/render.ts";
+import { escapeHtml as esc, fill, levelTag, renderAssumption, renderSources, renderTrace, type Side, type SimulatorContext } from "../simulator/render.ts";
 import type { City, Neighbourhood } from "./data.ts";
 
 type Comparison = Schemas["ComparisonDto"];
@@ -96,7 +96,7 @@ export function renderRentNotes(rents: readonly Rent[], response: Comparison, co
   return `<div class="detail-grid">
 <div class="block">
 <h3>${esc(t.measures)}</h3>
-<ul class="assumptions" data-rent-measures>${measures.map((assumption) => `<li>${esc(assumption.text)}</li>`).join("")}</ul>
+<ul class="assumptions" data-rent-measures>${measures.map((assumption) => renderAssumption(assumption, context)).join("")}</ul>
 <h3>${esc(t.gradesHeading)}</h3>
 <p class="help">${esc(t.gradesLead)}</p>
 <ul class="grades">${grades}</ul>
@@ -131,7 +131,7 @@ export function renderSideLine(line: Line, side: Side, heading: string, context:
 <details class="side-detail"><summary>${esc(context.n.detail)}</summary>
 ${renderTrace(line.trace[side], fill(t.trace, { city: context.t.cities[side] }), context)}
 <h4>${esc(t.assumptions)}</h4>
-<ul class="assumptions">${assumptions.map((assumption) => `<li>${esc(assumption.text)}</li>`).join("")}</ul>
+<ul class="assumptions">${assumptions.map((assumption) => renderAssumption(assumption, context)).join("")}</ul>
 <h4>${esc(t.sources)}</h4>
 ${renderSources(line.sources, t.sourcesCaption, context)}
 <p class="help">${esc(fill(t.oldest, { date: formatDate(line.confidence.oldestRecordedOn) }))} ${esc(t.authorities)}</p>

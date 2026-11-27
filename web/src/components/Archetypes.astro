@@ -5,6 +5,7 @@
 import "../styles/simulator.css";
 import "../styles/archetypes.css";
 import Layout from "../layouts/Layout.astro";
+import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { archetypeData } from "../archetypes/data.ts";
 import { renderArchetypeList, type ArchetypeContext } from "../archetypes/render.ts";
 import { archetypePathOf, messagesOf, type Locale } from "../i18n/index.ts";
@@ -18,7 +19,7 @@ const { locale } = Astro.props;
 const messages = messagesOf(locale);
 const t = messages.archetypes;
 const data = await archetypeData();
-const context: ArchetypeContext = { t: messages.simulator, forms: messages.forms, a: t, archetypes: data.archetypes.map((item) => item.archetype), neighbourhoods: data.neighbourhoods };
+const context: ArchetypeContext = { t: messages.simulator, forms: messages.forms, a: t, archetypes: data.archetypes.map((item) => item.archetype), neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale) };
 const items = data.archetypes.map((item) => ({ ...item, href: archetypePathOf(item.archetype.code, locale) }));
 ---
 

@@ -215,3 +215,6 @@
   .detail-head h2 { font-size: var(--text-xl); }
 }
 @media (prefers-reduced-motion: reduce) { .seg label, .switch [role="tab"] { transition: none; } }
+
+/* The link of an assumption to the point beyond money it leads to (task 4.9) */
+.assumptions .beyond-link { font-weight: 500; overflow-wrap: anywhere; }

@@ -34,6 +34,8 @@ export interface SimulatorData {
   readonly defaultQuery: string;
   readonly archetypes: readonly Schemas["HouseholdArchetypeDto"][];
   readonly neighbourhoods: readonly Schemas["NeighbourhoodDto"][];
+  /** The point beyond money that an assumption leads to, by assumption, in the language of the page (task 4.9). */
+  readonly beyondMoney: SimulatorContext["beyondMoney"];
 }
 
 type Errors = Readonly<Record<string, readonly string[]>>;
@@ -51,7 +53,7 @@ function required<T extends Element>(root: ParentNode, selector: string): T {
 export function startSimulator(root: HTMLElement): void {
   const data = JSON.parse(required<HTMLScriptElement>(root, "[data-simulator-data]").textContent ?? "{}") as SimulatorData;
   const messages = messagesOf(data.locale);
-  const context: SimulatorContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods };
+  const context: SimulatorContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, beyondMoney: data.beyondMoney };
   const t = context.t;
 
   const form = required<HTMLFormElement>(root, "[data-form]");

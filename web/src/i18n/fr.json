@@ -9,7 +9,8 @@
     "label": "Principale",
     "home": "Comparer",
     "archetypes": "Foyers types",
-    "neighbourhoods": "Quartiers"
+    "neighbourhoods": "Quartiers",
+    "beyondMoney": "Au-delà de l’argent"
   },
   "footer": {
     "computedOn": "Calculé le",
@@ -136,6 +137,20 @@
       "neighbourhoodPages": "Les pages des deux quartiers"
     },
     "edition": "Données de l’édition {years}, empreinte {fingerprint}. Niveaux de confiance au {date}."
+  },
+  "beyondMoney": {
+    "title": "Au-delà de l’argent : ce qui change entre Ottawa et Gatineau",
+    "description": "Ce qui change d’un côté de la rivière à l’autre sans être un montant : l’école, l’assurance maladie, les garderies, les loyers, l’auto, les ponts. Chaque règle avec ses sources et leur niveau de confiance.",
+    "heading": "Au-delà de l’argent",
+    "lead": "Ce qui change d’un côté de la rivière à l’autre sans être un montant du calcul : la règle de chaque côté, ce qu’elle change pour un nouvel arrivant, et ses sources avec le niveau de confiance de chacune. Aucun de ces points ne change ce qu’il reste au foyer dans le simulateur.",
+    "index": "Les points",
+    "recordedOn": "Relevé le {date}.",
+    "bothSides": "Des deux côtés",
+    "newcomer": "Ce que cela change pour un nouvel arrivant",
+    "citation": "La citation, sa source et son niveau",
+    "citations": "Les {count} citations, leurs sources et leur niveau",
+    "justification": "Interprétation : {justification}",
+    "levelsOn": "Le niveau de confiance de chaque citation est celui du {date}, calculé par l’API selon l’autorité de sa source, son interprétation et sa vérification."
   },
   "simulator": {
     "skip": "Aller au simulateur",
@@ -364,7 +379,8 @@
       "heading": "Les hypothèses de ce calcul",
       "read": "Lire les {count} hypothèses"
     },
-    "edition": "Données de l’édition {years}, empreinte {fingerprint}. Niveaux de confiance au {date}."
+    "edition": "Données de l’édition {years}, empreinte {fingerprint}. Niveaux de confiance au {date}.",
+    "beyondMoney": "Au-delà de l’argent : {title}"
   },
   "forms": {
     "t1": "T1",

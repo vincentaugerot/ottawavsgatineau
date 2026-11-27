@@ -9,6 +9,7 @@ import {
   escapeHtml as esc,
   fill,
   levelTag,
+  renderAssumption,
   renderSources,
   renderTrace,
   sides,
@@ -111,7 +112,7 @@ ${long ? `<details class="ld-all"><summary>${esc(more)}</summary>${traces(true)}
 <div class="detail-grid">
 <div class="block">
 <h3>${esc(t.assumptions)}</h3>
-<ul class="assumptions">${assumptions.length === 0 ? `<li class="help">${esc(t.noAssumption)}</li>` : assumptions.map((assumption) => `<li>${esc(assumption.text)}</li>`).join("")}</ul>
+<ul class="assumptions">${assumptions.length === 0 ? `<li class="help">${esc(t.noAssumption)}</li>` : assumptions.map((assumption) => renderAssumption(assumption, context)).join("")}</ul>
 </div>
 <div class="block">
 <h3>${esc(t.sources)}</h3>

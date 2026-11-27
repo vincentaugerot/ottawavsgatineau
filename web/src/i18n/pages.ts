@@ -10,6 +10,7 @@ export const pages = {
   home: { fr: "/fr/", en: "/en/" },
   archetypes: { fr: "/fr/foyers-types/", en: "/en/household-types/" },
   neighbourhoods: { fr: "/fr/quartiers/", en: "/en/neighbourhoods/" },
+  beyondMoney: { fr: "/fr/au-dela-de-l-argent/", en: "/en/beyond-money/" },
 } as const satisfies Record<string, Readonly<Record<Locale, string>>>;
 
 export type Page = keyof typeof pages;
@@ -50,4 +51,12 @@ export function pairPathOf(ottawa: string, gatineau: string, locale: Locale): st
 /** The last segment of the page of a pair: ottawa-<code>-gatineau-<code>, readable and never two pairs alike. */
 export function pairSlug(ottawa: string, gatineau: string): string {
   return `ottawa-${ottawa}-gatineau-${gatineau}`;
+}
+
+/**
+ * A point beyond money on its page (task 4.9): the identifier of the point, as GET /sources/beyond-money serves it, is the anchor
+ * of its section. The API decides which points exist, the page writes one section per point.
+ */
+export function beyondMoneyPointHref(pointId: string, locale: Locale): string {
+  return `${pathOf("beyondMoney", locale)}#${pointId}`;
 }

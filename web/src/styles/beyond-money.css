@@ -1,0 +1,45 @@
+/* The page « Au-delà de l'argent » (task 4.9), on simulator.css and archetypes.css, in the system of the mockup
+ * (docs/design/maquette/, « .beyond » of page.css): the index of the points, then one section per point, its title and its date,
+ * the rule of each side in two columns from 60rem, its citations folded, then what it changes for a newcomer. Mobile first, no
+ * card, no shadow: the rules of 1 and 2 px, the lighter sheet for what comes from the API, the magenta for the underlines. */
+
+.bm-page { gap: var(--space-xl); }
+
+/* The index */
+.bm-index { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-ink); }
+.bm-index ol { margin: var(--space-sm) 0 0; padding-left: var(--space-lg); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs) var(--gap-columns); }
+@media (min-width: 40rem) { .bm-index ol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 60rem) { .bm-index ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.bm-index li { font-size: var(--text-md); }
+.bm-index a { display: inline-block; padding-block: var(--space-2xs); }
+
+/* The points */
+.bm-points { display: grid; gap: 0; border-top: var(--rule-bar) solid var(--color-ink); }
+.bm-point { display: grid; gap: var(--space-lg); padding: var(--space-xl) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
+.bm-point:target { background: var(--color-sheet); padding-inline: var(--space-md); }
+.bm-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); }
+.bm-head h2 { font-size: var(--text-2xl); max-width: 30ch; }
+.bm-date { font-size: var(--text-sm); color: var(--color-muted); }
+.bm-sides { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+@media (min-width: 60rem) { .bm-sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); } .bm-sides--one { grid-template-columns: minmax(0, 1fr); } }
+.bm-side { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.bm-side h3 { font-size: var(--text-lg); }
+.bm-rule { max-width: 70ch; }
+.bm-side details.citations > summary { min-height: 44px; }
+.bm-citations li { font-size: var(--text-sm); }
+.bm-source { display: block; margin-top: var(--space-3xs); overflow-wrap: anywhere; }
+.bm-source abbr { text-decoration: none; font-family: var(--font-outlier); font-weight: 500; color: var(--color-ink); }
+.bm-source .src-pub { display: inline; }
+.bm-justification { display: block; color: var(--color-muted); }
+.bm-newcomer { padding: var(--space-md); background: var(--color-sheet); border-left: var(--rule-bar) solid var(--color-accent); }
+.bm-newcomer h3 { font-size: var(--text-md); }
+.bm-newcomer p { margin-top: var(--space-xs); max-width: 70ch; }
+.bm-levels { max-width: 70ch; }
+
+/* Below 60rem the bar wraps its navigation on a second row: a point reached by its anchor stays below it. */
+@media (max-width: 60rem) { .bm-point { scroll-margin-top: calc(2 * var(--bar-h) + var(--space-md)); } }
+
+@media (max-width: 40rem) {
+  .bm-head h2 { font-size: var(--text-xl); }
+  .bm-newcomer { padding: var(--space-sm); }
+}

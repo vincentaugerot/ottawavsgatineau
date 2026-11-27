@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import en from "../src/i18n/en.json";
 import fr from "../src/i18n/fr.json";
+import { assumptionPoints } from "../src/beyond-money/links.ts";
 import { archetypePathOf, cityPathOf, locales, messagesOf, neighbourhoodPathOf, pages, pairPathOf, pathOf, type Locale, type Page } from "../src/i18n/index.ts";
 import { published } from "../src/i18n/locales.ts";
 
@@ -150,11 +151,18 @@ describe("the built site", () => {
     }
   });
 
-  it("links only to pages it built", () => {
+  it("links only to pages it built, and to the anchors they have", () => {
     for (const file of htmlFiles) {
-      for (const { href } of attributesOf(readFileSync(file, "utf8"), "a")) {
-        if (href !== undefined && href.startsWith("/")) {
-          expect(existsSync(fileOf(href)), `${relative(dist, file)}: ${href}`).toBe(true);
+      const html = readFileSync(file, "utf8");
+      for (const { href } of attributesOf(html, "a")) {
+        if (href === undefined || !(href.startsWith("/") || href.startsWith("#"))) {
+          continue;
+        }
+        const [path, anchor] = href.split("#");
+        const target = path === "" ? html : existsSync(fileOf(path ?? "")) ? readFileSync(fileOf(path ?? ""), "utf8") : undefined;
+        expect(target !== undefined, `${relative(dist, file)}: ${href}`).toBe(true);
+        if (anchor !== undefined && anchor !== "" && target !== undefined) {
+          expect(target.includes(` id="${anchor}"`), `${relative(dist, file)}: ${href}`).toBe(true);
         }
       }
     }
@@ -185,7 +193,12 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
     expect(text).toContain(t.notice);
     expect(html).toMatch(new RegExp(`<nav aria-label="${t.nav.label}">`));
     // Each page of the navigation, the current one marked: the page itself, or the section of a page under it.
-    const navigation: readonly [Page, string][] = [["home", t.nav.home], ["archetypes", t.nav.archetypes], ["neighbourhoods", t.nav.neighbourhoods]];
+    const navigation: readonly [Page, string][] = [
+      ["home", t.nav.home],
+      ["archetypes", t.nav.archetypes],
+      ["neighbourhoods", t.nav.neighbourhoods],
+      ["beyondMoney", t.nav.beyondMoney],
+    ];
     for (const [page, label] of navigation) {
       const current = page !== entry.page ? "" : entry.nested ? ' aria-current="true"' : ' aria-current="page"';
       expect(html).toContain(`<a href="${pathOf(page, locale)}"${current}>${label}</a>`);
@@ -364,7 +377,8 @@ describe("the French pages of the neighbourhoods", () => {
     expect(html.match(/<tr[^>]*data-rent="/g)).toHaveLength(4);
     expect(html).toMatch(new RegExp(`class="num rent-amount">${money}</td>`));
     expect(html.includes("rent-average")).toBe(code !== undefined);
-    expect(html).toMatch(/<ul class="assumptions" data-rent-measures><li>/);
+    expect(html).toMatch(/<ul class="assumptions" data-rent-measures><li data-assumption="/);
+    expect(html).toContain(`data-beyond-money="rent-increases"`);
     for (const variant of ["heating-included", "heating-excluded"]) {
       expect(html).toMatch(new RegExp(`data-side-line="electricity-and-heating" data-variant="${variant}">[\\s\\S]*?data-amount>${cents}</span>`));
     }
@@ -409,5 +423,78 @@ describe("the English pages of the neighbourhoods", () => {
     expect(html).not.toContain("data-rent");
     expect(html).not.toContain("data-line-row");
     expect(html).not.toContain("data-city-list");
+  });
+});
+
+describe("the French page beyond money", () => {
+  const html = existsSync(fileOf(pathOf("beyondMoney", "fr"))) ? pageAt(pathOf("beyondMoney", "fr")) : "";
+  const points = [...html.matchAll(/<article class="bm-point" id="([^"]+)" data-point="\1"[^>]*>([\s\S]*?)<\/article>/g)].map((match) => ({
+    id: match[1] ?? "",
+    body: match[2] ?? "",
+  }));
+
+  it("has its title, its description, its heading and the day of its levels", () => {
+    expect(html).toContain(`<title>${fr.beyondMoney.title}</title>`);
+    expect(html).toContain(`<meta name="description" content="${fr.beyondMoney.description}">`);
+    expect(textOf(html)).toContain(fr.beyondMoney.lead);
+    expect(textOf(html)).toMatch(/Le niveau de confiance de chaque citation est celui du \d{1,2}(er)? [a-zéû]+ \d{4}, calculé par l’API/);
+  });
+
+  it("indexes every point, in the order of its sections, each a link to its anchor", () => {
+    // The thirteen points of 2026 (task 3.15): the end-to-end tests compare them to GET /sources/beyond-money.
+    expect(points.length).toBeGreaterThanOrEqual(13);
+    const index = /<nav class="bm-index"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? "";
+    expect([...index.matchAll(/<a href="#([^"]+)">/g)].map((match) => match[1])).toEqual(points.map((point) => point.id));
+  });
+
+  it("gives each point its date, the rule of each side or of both, its citations with a level each, and the newcomer", () => {
+    for (const { id, body } of points) {
+      expect(body, id).toMatch(/<p class="bm-date">Relevé le <time datetime="\d{4}-\d{2}-\d{2}">[^<]+<\/time>\.<\/p>/);
+      const sides = [...body.matchAll(/<section class="bm-side" data-side="([^"]+)"/g)].map((match) => match[1]);
+      expect([["ottawa", "gatineau"], ["bothSides"]], id).toContainEqual(sides);
+      expect(body.match(/<p class="bm-rule" data-rule>[^<]+<\/p>/g), id).toHaveLength(sides.length);
+      const citations = body.match(/<li data-citation>[\s\S]*?<\/li>/g) ?? [];
+      expect(citations.length, id).toBeGreaterThanOrEqual(sides.length);
+      for (const citation of citations) {
+        expect(citation, id).toMatch(/<q>[^<]+<\/q>/);
+        expect(citation, id).toMatch(/<abbr title="[^"]+" data-authority>[A-D]<\/abbr>/);
+        expect(citation, id).toMatch(/<span class="level level--(official|estimate|to-confirm)">[^<]+<\/span>/);
+      }
+      expect(body, id).toMatch(/<p data-newcomer>[^<]+<\/p>/);
+    }
+  });
+
+  it("is the point that each assumption of the table leads to", () => {
+    for (const point of Object.values(assumptionPoints)) {
+      expect(points.map((candidate) => candidate.id)).toContain(point);
+    }
+  });
+});
+
+describe("the links of the assumptions to the points beyond money", () => {
+  const families = archetypeCodes.map((code) => pageAt(archetypePathOf(code, "fr")));
+
+  it("lead from the pages of the archetypes to the point of each assumption of the table that they show", () => {
+    const seen = new Set<string>();
+    for (const html of families) {
+      for (const match of html.matchAll(/<li data-assumption="([^"]+)">[^<]*(<a class="beyond-link" href="([^"]+)" data-beyond-money="([^"]+)">)?/g)) {
+        const assumption = match[1] ?? "";
+        const point = (assumptionPoints as Readonly<Record<string, string>>)[assumption];
+        expect(match[4], assumption).toBe(point);
+        if (point !== undefined) {
+          expect(match[3]).toBe(`${pathOf("beyondMoney", "fr")}#${point}`);
+          seen.add(assumption);
+        }
+      }
+    }
+    expect([...seen].sort()).toEqual(Object.keys(assumptionPoints).sort());
+  });
+});
+
+describe("the English page beyond money", () => {
+  it("has the layout alone until the launch", () => {
+    const html = pageAt(pathOf("beyondMoney", "en"));
+    expect(textOf(html)).toContain(en.beyondMoney.lead);
+    expect(html).not.toContain("data-point");
   });
 });
