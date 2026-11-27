@@ -16,9 +16,9 @@
           "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-27"
         },
         "validUntil": "2026-12-31"
       }
@@ -36,9 +36,9 @@
           "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-27"
         },
         "validUntil": "2026-12-31"
       }
@@ -56,9 +56,9 @@
           "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-27"
         },
         "validUntil": "2026-12-31"
       }
@@ -76,9 +76,9 @@
           "justification": "Loyer moyen mensuel d’octobre 2025 de la ville entière (subdivision de recensement), appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-27"
         },
         "validUntil": "2026-12-31"
       }
@@ -99,9 +99,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -119,9 +119,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -139,9 +139,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « d » qui le suit est sa cote de fiabilité (passable, à utiliser avec prudence), écrite comme les autres selon la décision du mainteneur du 2026-11-26, et dite dans l’hypothèse du poste ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -161,9 +161,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -181,9 +181,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -203,9 +203,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -223,9 +223,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « d » qui le suit est sa cote de fiabilité (passable, à utiliser avec prudence), écrite comme les autres selon la décision du mainteneur du 2026-11-26, et dite dans l’hypothèse du poste ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -245,9 +245,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « d » qui le suit est sa cote de fiabilité (passable, à utiliser avec prudence), écrite comme les autres selon la décision du mainteneur du 2026-11-26, et dite dans l’hypothèse du poste ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -265,9 +265,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -285,9 +285,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -307,9 +307,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « Studio » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -327,9 +327,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -347,9 +347,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -367,9 +367,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -389,9 +389,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -409,9 +409,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -431,9 +431,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « a » qui le suit est sa cote de fiabilité (excellent) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -453,9 +453,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « c » qui le suit est sa cote de fiabilité (bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -475,9 +475,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 1 chambre » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -495,9 +495,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 2 chambres » ; la lettre « b » qui le suit est sa cote de fiabilité (très bon) ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
@@ -515,9 +515,9 @@
             "justification": "Loyer moyen mensuel d’octobre 2025 du quartier, appartements et maisons en rangée, lu tel quel dans le tableau de la SCHL, colonne « 3 chambres + » ; la lettre « d » qui le suit est sa cote de fiabilité (passable, à utiliser avec prudence), écrite comme les autres selon la décision du mainteneur du 2026-11-26, et dite dans l’hypothèse du poste ; prix courant de l’enquête d’octobre 2025, qui sert l’année 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-27"
           },
           "validUntil": "2026-12-31"
         }
