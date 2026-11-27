@@ -2685,7 +2685,7 @@ Tâches proposées le 2026-11-27 par la tâche 3.16, validées par le mainteneur
 
 ### 4.0 Taxes de vente : le niveau « Estimation » du poste
 
-- [ ] À faire. En premier, avant 4.1 (décision du mainteneur du 2026-11-27).
+- [x] Fait le 2026-11-27. En premier, avant 4.1 (décision du mainteneur du 2026-11-27).
 
 Contexte : le poste « Taxes de vente » (3.9) prend le niveau le plus bas de ses valeurs citées (D3) ; ses taux et ses règles sont d'autorité A, les parts du panier d'autorité B (Statistique Canada). Contre-vérifié, il s'afficherait « Officiel », alors que le panier est notre construction (interprétation 3, `docs/methods/panier.md`, « Ce qui reste à confirmer »). Décision du mainteneur : « Estimation », jamais « Officiel ».
 
@@ -2700,6 +2700,22 @@ Travail :
 Critères d'acceptation : aucune valeur ni ligne de cas changée (`git diff` sur `data/reference-cases/` vide, sauf si un cas écrit la confiance de ses lignes, alors seulement elle) ; le poste ne peut plus s'afficher « Officiel » ; le check réussit.
 
 HardSlice à l'épreuve : rien de neuf (données et tests). Le dire dans le résumé.
+
+#### Résultat
+
+- **La source** : `estimation-panier`, une seule source D au registre (`data/sources.json`, après les tableaux de Statistique Canada), sur la forme de celles de l'assurance : éditeur `Ottawa vs Gatineau`, titre « Méthode : le panier de consommation et ses taxes de vente, estimation des dépenses d'un foyer », adresse `docs/methods/panier.md`, sa justification d'autorité (notre estimation, le même panier des deux côtés, construit sur l'EDM, l'ECR et l'IPC ; chaque citation nomme la capture de son tableau). Une seule et non une par côté : les deux côtés lisent le même panier, donc les mêmes captures.
+- **Les citations** : les 213 citations de `data/2026/federal/household-spending.json` (187 dépenses des quintiles, 3 des types de ménage, 7 des aliments, 10 revenus des déciles, 6 de l'IPC) citent `estimation-panier`, chacune avec la capture de Statistique Canada qu'elle nommait déjà et sa citation inchangée ; leur interprétation passe de 1 à 3 (la règle de `data/README.md` pour une estimation, vérifiée par `Estimates`), sa justification préfixée par « Notre estimation du panier d'un foyer, sur la valeur de Statistique Canada que nomme sa capture : » suivie de la justification d'avant. Tout le fichier, et pas seulement les dépenses : le revenu des déciles et l'IPC servent à construire le panier, et chaque foyer lit l'IPC et les aliments, ce qui suffit à ce qu'aucun foyer ne puisse afficher « Officiel ». Les taux et les règles (`federal`, `ontario` et `quebec/sales-tax.json`, dont `taxableStoreFood` de l'ARC) gardent leurs sources A. Aucune valeur ne change (vérifié en comparant le fichier avant et après, hors de `source` et d'`interpretation`) ; `git diff` sur `data/reference-cases/` est vide. Les cinq sources B de Statistique Canada restent au registre, sans citation, leur justification disant que l'estimation en cite les valeurs.
+- **Les documents** : `docs/methods/panier.md` dit la décision du 2026-11-27 (en tête, à la section 11 et dans « Ce qui reste à confirmer » : « À confirmer » jusqu'à la revue, puis « Estimation », jamais « Officiel ») ; `data/README.md` (« Estimations ») dit qu'une estimation que les deux côtés lisent à l'identique a une seule source D, même quand ses valeurs lisent plusieurs captures.
+- **Les tests** : `TaxationReferenceTests` (1 de plus) : chaque valeur du fichier du panier cite `estimation-panier` (D, interprétation 3, une capture de Statistique Canada), toute autre valeur du poste une source A ; toutes revues, la confiance du poste est « Estimation », et « Officiel » sans le panier. `ReferenceDataTests` : les trois sources D du registre. Par HTTP, `CompareHouseholdsTests` : le poste de chaque paire de cas ne cite, hors des sources A, que `estimation-panier` ; sur un catalogue dont chaque citation est contre-vérifiée ou revue, le poste `sales-tax` est « Estimation » (et « Impôts et cotisations » « Officiel ») pour cinq foyers, seul, en couple, avec et sans enfants, du premier au dernier quintile (5 cas de plus). Aujourd'hui le poste reste « À confirmer », comme avant.
+- **Les réponses** : les 48 cas, avec et sans lieu de travail (58 requêtes distinctes), cinq 400 et `GET /housing/neighbourhoods`, comparées octet pour octet avant et après (au `traceId` près pour un 400) : identiques, hors des sources du poste `sales-tax` (`estimation-panier` à la place des tableaux de Statistique Canada) et de l'empreinte de l'édition (`edition.fingerprint`, qui suit tout changement de `data/`). La confiance du poste est identique aujourd'hui (« À confirmer », même date de relevé). `GET /sources` gagne la source `estimation-panier` et ses 213 citations, que perdent les cinq sources de Statistique Canada.
+- Check : `bash scripts/check.sh`, code 0 : 2 834 tests unitaires (1 de plus), 91 d'architecture, 190 d'intégration (5 de plus).
+- HardSlice : rien de neuf (données et tests) ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- Le site (4.6 et suivantes) : le poste « Taxes de vente » cite `estimation-panier`, d'autorité D, et non plus les tableaux de Statistique Canada ; le détail du poste mène à `docs/methods/panier.md` par l'adresse de la source, et chaque citation garde la capture de son tableau. Contre-vérifié et revu, le poste s'affichera « Estimation ».
+- Le mainteneur : la contre-vérification des 213 citations du panier est aussi une revue (interprétation 3) ; `GET /sources?status=captured` les liste parmi les interprétations 3, d'abord.
+- Une année de plus : son `household-spending.json` cite `estimation-panier` en interprétation 3, comme celui de 2026.
 
 ### 4.H HardSlice : mise à niveau et retrait des contournements (si une version paraît)
 

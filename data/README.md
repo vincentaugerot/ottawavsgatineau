@@ -145,7 +145,7 @@ Un test (`BeyondMoneyTests`, par `BeyondMoney`) vérifie chaque fichier de `data
 Une valeur qu'aucune source ne donne pour le foyer, et que la comparaison estime, cite une source d'autorité D, « notre estimation » (D3) :
 
 - la source D a pour adresse sa méthode dans le dépôt, `https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/<méthode>.md`, un fichier qui existe ; son éditeur est `Ottawa vs Gatineau` ;
-- une méthode a une source D par valeur estimée qui ne lit pas la même capture (une par côté pour l'assurance, `estimation-assurance-auto-ottawa` et `estimation-assurance-auto-gatineau`) ;
+- une méthode a une source D par valeur estimée qui ne lit pas la même capture (une par côté pour l'assurance, `estimation-assurance-auto-ottawa` et `estimation-assurance-auto-gatineau`) ; une estimation que les deux côtés lisent à l'identique a une seule source D, même quand ses valeurs lisent plusieurs captures, chacune la sienne (`estimation-panier`, le panier de `federal/household-spending.json`, sur cinq tableaux de Statistique Canada) ;
 - la citation d'une valeur estimée nomme la capture de la valeur publiée que la méthode retient et copie le texte qui la donne, comme toute citation : une citation n'a qu'une capture ;
 - son interprétation est de niveau 3, et sa justification dit la règle de la méthode.
 

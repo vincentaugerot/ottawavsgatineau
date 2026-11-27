@@ -1113,7 +1113,7 @@
       "title": "Dépenses des ménages selon le quintile de revenu du ménage, Canada, régions et provinces (tableau 11-10-0223-01)",
       "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100223-fra.zip",
       "authority": "B",
-      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie de l’Enquête sur les dépenses des ménages de 2023, par quintile de revenu avant impôt ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie de l’Enquête sur les dépenses des ménages de 2023, par quintile de revenu avant impôt ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface) ; l’estimation estimation-panier en cite les valeurs, chacune avec la capture de ce tableau.",
       "language": "fr"
     },
     {
@@ -1122,7 +1122,7 @@
       "title": "Dépenses des ménages selon le type de ménage (tableau 11-10-0224-01)",
       "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100224-fra.zip",
       "authority": "B",
-      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie de l’Enquête sur les dépenses des ménages de 2023, par type de ménage ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie de l’Enquête sur les dépenses des ménages de 2023, par type de ménage ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface) ; l’estimation estimation-panier en cite les valeurs, chacune avec la capture de ce tableau.",
       "language": "fr"
     },
     {
@@ -1131,7 +1131,7 @@
       "title": "Dépenses alimentaires détaillées, Canada, régions et provinces (tableau 11-10-0125-01)",
       "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100125-fra.zip",
       "authority": "B",
-      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie d’aliments de l’Enquête sur les dépenses des ménages de 2023 ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie d’aliments de l’Enquête sur les dépenses des ménages de 2023 ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface) ; l’estimation estimation-panier en cite les valeurs, chacune avec la capture de ce tableau.",
       "language": "fr"
     },
     {
@@ -1140,7 +1140,7 @@
       "title": "Limite supérieure du revenu, part du revenu et revenu moyen selon le type de famille économique et le décile de revenu (tableau 11-10-0192-01)",
       "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100192-fra.zip",
       "authority": "B",
-      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : le revenu moyen de chaque décile de l’Enquête canadienne sur le revenu ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : le revenu moyen de chaque décile de l’Enquête canadienne sur le revenu ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface) ; l’estimation estimation-panier en cite les valeurs, chacune avec la capture de ce tableau.",
       "language": "fr"
     },
     {
@@ -1149,7 +1149,16 @@
       "title": "Indice des prix à la consommation, moyenne annuelle, non désaisonnalisé (tableau 18-10-0005-01)",
       "url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100005-fra.zip",
       "authority": "B",
-      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : l’indice des prix à la consommation, moyenne de chaque année ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : l’indice des prix à la consommation, moyenne de chaque année ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface) ; l’estimation estimation-panier en cite les valeurs, chacune avec la capture de ce tableau.",
+      "language": "fr"
+    },
+    {
+      "id": "estimation-panier",
+      "publisher": "Ottawa vs Gatineau",
+      "title": "Méthode : le panier de consommation et ses taxes de vente, estimation des dépenses d’un foyer",
+      "url": "https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/panier.md",
+      "authority": "D",
+      "authorityJustification": "Notre estimation (docs/methods/panier.md) : aucune source ne publie le panier d’un foyer donné, et la comparaison construit le même des deux côtés depuis l’Enquête sur les dépenses des ménages de 2023 de Statistique Canada, situé par l’Enquête canadienne sur le revenu, composé selon le type de ménage et indexé par l’indice des prix à la consommation ; chaque citation nomme la capture du tableau de Statistique Canada dont elle copie la ligne.",
       "language": "fr"
     },
     {

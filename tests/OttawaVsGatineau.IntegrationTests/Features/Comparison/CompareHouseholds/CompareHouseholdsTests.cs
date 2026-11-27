@@ -324,6 +324,26 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         BenefitsOf(oneLeft).Confidence.Level.ShouldBe(ReferenceNames.Official);
     }
 
+    // The basket is our construction (docs/methods/panier.md), cited under the estimate estimation-panier (D, task 4.0): every value of
+    // every household reviewed, the line of the sales taxes is an estimate, never official, with or without children.
+    [Theory]
+    [InlineData("?year=2026&income=15000")]
+    [InlineData("?year=2026&income=85000")]
+    [InlineData("?year=2026&income=250000&secondIncome=125000")]
+    [InlineData("?year=2026&income=55000&child=3,5&child=8")]
+    [InlineData("?year=2026&income=85000&secondIncome=55000&child=1,5&child=10")]
+    public async Task The_line_of_the_sales_taxes_whose_values_are_all_reviewed_is_an_estimate_never_official(string queryString)
+    {
+        await using var app = new AppFactory(database);
+
+        var reviewed = await Get(app, queryString, Confirmed());
+
+        var line = reviewed.Lines.Single(line => line.Id == "sales-tax");
+        line.Confidence.Level.ShouldBe(ReferenceNames.Estimate);
+        TaxesOf(reviewed).Confidence.Level.ShouldBe(ReferenceNames.Official);
+        line.Sources.Where(source => source.Authority != "A").Select(source => source.Id).ShouldBe(["estimation-panier"]);
+    }
+
     // The families of task 2.13: without a workplace, each side assumes an employer of its province, as each case of the pair does.
     public static TheoryData<string> Families() =>
         ["single-parent-55000", "family-subsidized-85000-55000", "family-unsubsidized-85000-55000", "family-school-age-125000-0"];
@@ -449,7 +469,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         line.Ottawa.ShouldBe(SalesTaxTotal(ottawaCase));
         line.Gatineau.ShouldBe(SalesTaxTotal(gatineauCase));
         line.Gap.ShouldBe(line.Gatineau - line.Ottawa);
-        line.Sources.Select(source => source.Id).ShouldContain("statcan-ipc-annuel");
+        // The basket is our estimate (D, task 4.0), with the rates and rules of each side (A).
+        line.Sources.Where(source => source.Authority != "A").Select(source => (source.Id, source.Authority)).ShouldBe([("estimation-panier", "D")]);
         line.Confidence.Level.ShouldBe(ReferenceNames.ToConfirm);
         comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("sales-tax.basket");
         comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("sales-tax.where-bought");

@@ -247,6 +247,44 @@ public sealed class TaxationReferenceTests
         }
     }
 
+    // The basket is our construction (docs/methods/panier.md, task 4.0): each of its values cites the estimate estimation-panier (D),
+    // an interpreted rule, with the capture of Statistique Canada it copies, while the rates and rules of each side keep their sources
+    // A. Every value of the line reviewed by the maintainer, the line is an estimate, never official.
+    [Fact]
+    public void The_basket_is_our_estimate_and_the_rates_and_rules_of_each_side_keep_their_sources_A_so_the_reviewed_line_is_an_estimate()
+    {
+        var spending = Catalog.Document(2026, Jurisdiction.Federal, SalesTaxReference.SpendingSubject).Values.Select(value => value.Value).ToHashSet();
+        var read = Reference.SalesTaxBasketValues(2026).Select(value => value.Value)
+            .Concat(Reference.OttawaSalesTaxValues(2026))
+            .Concat(Reference.GatineauSalesTaxValues(2026))
+            .ToArray();
+
+        spending.Select(value => value.Citation.Source.Id).Distinct().ShouldBe(["estimation-panier"]);
+        spending.ShouldAllBe(value => value.Citation.Source.Authority == SourceAuthority.D
+            && value.Citation.Interpretation.Level == InterpretationLevel.Interpreted
+            && value.Citation.Capture.Contains("-statcan-", StringComparison.Ordinal));
+        read.Where(value => !spending.Contains(value)).ShouldAllBe(value => value.Citation.Source.Authority == SourceAuthority.A);
+
+        var today = new DateOnly(2026, 11, 27);
+        new LineConfidence(read.Select(value => Reviewed(value, today)), today).Level.ShouldBe(ConfidenceLevel.Estimate);
+        new LineConfidence(read.Where(value => !spending.Contains(value)).Select(value => Reviewed(value, today)), today).Level
+            .ShouldBe(ConfidenceLevel.Official);
+    }
+
+    private static CitedValue Reviewed(CitedValue value, DateOnly today)
+    {
+        var citation = value.Citation;
+        return new CitedValue(value.Value, new Citation(
+            citation.Source,
+            citation.Quote,
+            citation.Location,
+            citation.Capture,
+            citation.RecordedOn,
+            citation.Interpretation,
+            new Verification(VerificationStatus.Reviewed, Verifier.Maintainer, today),
+            citation.ValidUntil));
+    }
+
     [Fact]
     public void The_values_of_the_basket_belong_to_their_quintile_two_deciles_each_or_to_the_type_of_household_of_a_category_of_the_children()
     {

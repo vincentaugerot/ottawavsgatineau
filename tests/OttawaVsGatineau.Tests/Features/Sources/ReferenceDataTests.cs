@@ -64,9 +64,10 @@ public sealed partial class ReferenceDataTests
         var catalog = ReferenceCatalog.LoadEmbedded();
 
         Estimates.ErrorsOf(catalog, Repository.Root).ShouldBeEmpty();
-        // The first estimates, the car insurance on each side (docs/methods/assurance-auto.md, task 3.11).
+        // The household basket, the same on both sides (docs/methods/panier.md, task 4.0), and the car insurance on each side
+        // (docs/methods/assurance-auto.md, task 3.11).
         catalog.Sources.Where(source => source.Authority == SourceAuthority.D).Select(source => source.Id)
-            .ShouldBe(["estimation-assurance-auto-ottawa", "estimation-assurance-auto-gatineau"]);
+            .ShouldBe(["estimation-panier", "estimation-assurance-auto-ottawa", "estimation-assurance-auto-gatineau"]);
     }
 
     private static HashSet<string> Neighbourhoods(ReferenceDocument document) =>

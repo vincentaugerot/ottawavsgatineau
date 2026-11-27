@@ -4,6 +4,8 @@
 
 **Décision du mainteneur du 2026-11-26** : les huit recommandations de la section 9, retenues telles quelles.
 
+**Décision du mainteneur du 2026-11-27** (tâche 4.0 de la feuille de route) : le panier est notre estimation, jamais une mesure de Statistique Canada. Chacune de ses valeurs cite la source D `estimation-panier` du registre, dont l'adresse est ce document, avec la capture du tableau de Statistique Canada dont elle copie la ligne, et une interprétation 3 qui dit la règle de la méthode ; les taux et les règles des taxes gardent leurs sources A. Le poste « Taxes de vente » s'affiche donc « Estimation » une fois revu, jamais « Officiel ».
+
 **Statut : valeurs relevées le 2026-11-26** (section 11), chacune citée et capturée par l'outil, sans téléchargement du mainteneur : Statistique Canada par le client HTTP honnête de l'outil (`--http`, complément de D4 du 2026-11-26, section 1), les règles de la TVQ par le ministère des Finances du Québec à la place de Revenu Québec.
 
 ## 1. Ce qui refuse l'outil, et comment chaque source est capturée
@@ -170,7 +172,7 @@ Le mainteneur a retenu les huit recommandations le 2026-11-26 ; la décision 1 a
 
 ## 11. Les valeurs relevées
 
-- `data/2026/federal/household-spending.json` (nouveau sujet, le panier) : `consumerPriceIndex` (l'IPC de 2023, 2024 et 2025, `{ year, index }`), `incomeDeciles` (le revenu moyen de chaque décile de l'ECR, en dollars de 2024, `meanIncome`), `quintiles` (un groupe par quintile, du premier au cinquième, avec la dépense de chaque catégorie retenue de la section 6 ; une cellule supprimée s'omet), `householdTypes` (`coupleWithChildren` et `loneParent`, avec `childrensClothing` et `toys` quand ils sont publiés) et `storeFood` (`total`, les aliments achetés au magasin, et chaque catégorie taxable). Chaque valeur cite sa ligne entière du CSV, telle que servie.
+- `data/2026/federal/household-spending.json` (nouveau sujet, le panier) : `consumerPriceIndex` (l'IPC de 2023, 2024 et 2025, `{ year, index }`), `incomeDeciles` (le revenu moyen de chaque décile de l'ECR, en dollars de 2024, `meanIncome`), `quintiles` (un groupe par quintile, du premier au cinquième, avec la dépense de chaque catégorie retenue de la section 6 ; une cellule supprimée s'omet), `householdTypes` (`coupleWithChildren` et `loneParent`, avec `childrensClothing` et `toys` quand ils sont publiés) et `storeFood` (`total`, les aliments achetés au magasin, et chaque catégorie taxable). Chaque valeur cite sa ligne entière du CSV, telle que servie, sous la source D `estimation-panier` (tâche 4.0) et avec la capture de son tableau ; les sources B de Statistique Canada restent au registre, chacune nommée par sa capture.
 - `data/2026/federal/sales-tax.json` : `taxableStoreFood`, la part taxable (1) de chaque catégorie d'aliments taxable, sur l'exemple du guide RC4022.
 - `data/2026/ontario/sales-tax.json` : `pointOfSaleRebates`, le taux remis au point de vente (0,08) sur `books` et `childrensClothing`.
 - `data/2026/quebec/sales-tax.json` : `basketRates`, le taux de la TVQ des catégories qui s'écartent du taux général : `books` (0), et `otherPaperArticles` en deux périodes d'effet, au taux général du 1er janvier au 14 juillet 2026 puis à 0 du 15 juillet au 31 décembre.
@@ -179,4 +181,4 @@ Le mainteneur a retenu les huit recommandations le 2026-11-26 ; la décision 1 a
 ## Ce qui reste à confirmer
 
 - Chaque citation, contre-vérifiée par le mainteneur.
-- Le niveau affiché : le panier est d'autorité B, mais sa construction (la répartition de l'ECR pour l'EDM, la correspondance des catégories) est une interprétation 3 ; le poste restera « À confirmer » jusqu'à la revue du mainteneur, puis « Estimation » ou « Officiel » selon l'autorité de la source D que le mainteneur voudra pour la méthode (une source `D` du registre qui nomme ce document, si la méthode est jugée notre estimation plutôt qu'une mesure de Statistique Canada).
+- Le niveau affiché, décidé par le mainteneur le 2026-11-27 (tâche 4.0) : le poste est une estimation. Le panier est notre construction (la répartition de l'ECR pour l'EDM, la correspondance des catégories, la composition et l'indexation), cité sous la source D `estimation-panier` en interprétation 3 ; le poste reste « À confirmer » jusqu'à la contre-vérification et la revue du mainteneur, puis « Estimation », jamais « Officiel », même quand ses taux et ses règles, d'autorité A, sont contre-vérifiés.
