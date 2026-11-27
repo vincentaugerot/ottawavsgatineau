@@ -3251,7 +3251,7 @@ HardSlice à l'épreuve : rien (front).
 
 ### 4.13 Bilan de la phase 4 et détail de la phase 5
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : comme 3.16, pour la phase 4.
 
@@ -3265,10 +3265,329 @@ Critères d'acceptation : le bilan cite chaque entrée du journal des frictions 
 
 HardSlice à l'épreuve : le bilan lui-même.
 
+#### Résultat
+
+- **Bilan** : [`../research/phase-4.md`](../research/phase-4.md), en français, sur le modèle de celui de la phase 3. Ce que la chaîne a donné : 104 pages prérendues contre l'API du même commit (51 en français, leurs 51 en anglais en mise en page seule, la racine et la 404), six sortes de contenu (l'accueil et son simulateur, les foyers types, les quartiers et leurs paires, « au-delà de l'argent », la méthode, la politique de confidentialité) ; cinq slices de plus, dont la première commande, sur le premier agrégat et la première migration du projet (la liste d'attente) ; le document OpenAPI, CORS et deux limites de débit dans `Shared/Http` ; aucune donnée de calcul ajoutée (782 valeurs, dont 264 d'interprétation 3 depuis que le panier cite `estimation-panier`), 189 sources, 370 captures, 52 cas (quatre de plus), 124 relevés ; 3 068 tests unitaires, 91 d'architecture, 267 d'intégration, 959 tests Vitest, 158 de bout en bout, Lighthouse en mode mobile sur douze sortes de page, performance de 98 à 100. Rien n'est poussé ni en ligne ; aucune CI n'a encore tourné sur GitHub.
+- **Ce qui attend le mainteneur** : la contre-vérification, sans laquelle aucun poste ne se publie (spec, section 4), les 52 cas d'abord, ceux des foyers types en tête, puis les 264 interprétations 3 (les 213 du panier d'un bloc) ; sept décisions de la mise en ligne, reprises dans « Avant de créer les tâches » de la phase 5 (la règle de publication d'un poste, que le site n'applique pas encore ; l'année du lancement et une donnée de 2027 pas encore publiée ; les cas de 2027 ; la région de la base et l'évaluation de la Loi 25 ; Cloudflare Web Analytics, un script d'un tiers que les tests refusent ; ce qui précède l'API ; les licences et la question 4 de la spec) ; trois textes à relire (les noms et les descriptions des foyers types, dont aucune validation n'est écrite, le texte de consentement, la politique) ; le passage avec un vrai lecteur d'écran et le zoom à 200 %.
+- **Bilan HardSlice** : les 7 entrées du journal de la phase (numérotées 60 à 66 : une en 4.2, deux en 4.3, une en 4.4, une en 4.8, deux en 4.11), chacune citée et classée : aucune bloquante, 4 à corriger avant la prochaine version (le document OpenAPI faux par défaut, la limite de débit sans politique de repli, le 400 généré qui nomme la propriété et les DTO de citation répétés, rien pour garder les réponses publiées), 3 à mettre dans ses issues (la requête d'une slice réécrite depuis le domaine, `--route` relatif au groupe, une création qui ne révèle pas son doublon) ; six retours comptés sur leur première entrée (5, 8, 53, 58, 62, 63). Aucune version de HardSlice n'a paru depuis `0.3.0-preview.3` (NuGet.org le 2026-11-27) : aucune entrée des phases 1 à 3 n'a été corrigée entre-temps, quatre sont revenues, et les trois copies que ce dépôt peut retirer lui-même sont toujours là. Six demandes, dans l'ordre où elles soulageraient la phase 5, l'outil hors .NET vérifié par le check en tête.
+- **Phase 5 détaillée** ci-dessous, dix-sept tâches dans l'ordre des dépendances : la mise à niveau si une version paraît (5.H) ; la procédure de la mise à jour annuelle et son calendrier (5.1), puis ce qui garde 2026 et l'année du site pendant la mise à jour (5.2) ; les données de 2027 en six groupes (5.3 à 5.8), leurs cas en deux (5.9, 5.10), le calcul (5.11) et le site sur 2027 (5.12) ; la contre-vérification complète du mainteneur et la règle de publication (5.13) ; le déploiement sur Railway et les domaines, l'indexation fermée (5.14) ; le lancement (5.15) ; le bilan de la v1 (5.16). Aucune tâche SideHub créée.
+- `bash scripts/check.sh` : code 0 (3 068 tests unitaires, 91 d'architecture, 267 d'intégration), aucun code touché ; la tâche ne touche pas `web/`.
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des documents.
+
+#### Ce qui change les tâches suivantes
+
+- Avant de créer les tâches de la phase 5, le mainteneur les valide et prend les décisions de sa section « Avant de créer les tâches » : toutes sont des propositions, la règle de publication et le traitement d'une donnée de 2027 pas encore publiée d'abord.
+- « Phases suivantes » ne disait pas l'ordre : la phase 5 le donne, et deux tâches que le bilan propose passent avant les données de 2027 (5.1, 5.2). Les tâches de données ne se créent qu'une fois leurs documents parus, selon le calendrier de 5.1.
+- Une remarque du bilan qui change la forme de la phase : dès que le dernier fichier de 2027 existe, la comparaison couvre 2027, `GET /comparisons/archetypes?year=2027` répond, et le build du site passe sur 2027 et s'arrête sans `data/reference-cases/2027/` ni `data/beyond-money/2027.json` (4.9, 4.10) ; et chaque citation de 2027 alourdit la page de la méthode, qui lit toutes les années. La tâche 5.2 l'empêche avant toute donnée de 2027.
+- Les travaux A à D de la phase 3 restent hors de la file et passent avant la tâche suivante dès que leur document paraît, pendant la phase 5 aussi.
+
+## Phase 5 : mise à jour 2027 et lancement
+
+But : la première mise à jour annuelle, 2027, faite en suivant une procédure écrite pour les suivantes (D1, D10) : les 35 fichiers de données, « au-delà de l'argent » et les cas de référence de 2027, puis le calcul et le site sur 2027, l'API servant toujours 2026 ; la contre-vérification complète par le mainteneur, sans laquelle aucun poste ne se publie (spec, section 4) ; le déploiement de l'API et du site sur Railway et leurs domaines, l'indexation fermée (P4 à P6) ; puis le lancement public (P7). Ce qui change : chaque valeur se relit pour une année nouvelle, dans son document de 2027, sans qu'aucune soit indexée par un agent, et chaque réponse de 2026 reste identique ; puis le site sort du dépôt pour la première fois.
+
+Bilan de la phase 4 : [`../research/phase-4.md`](../research/phase-4.md).
+
+### Avant de créer les tâches
+
+Tâches proposées le 2026-11-27 par la tâche 4.13, à valider par le mainteneur, avec les décisions qu'elles demandent ; chaque décision est reprise dans la tâche qu'elle touche, avec la recommandation du bilan :
+
+- **HardSlice** : aucune version n'a paru depuis `0.3.0-preview.3` (NuGet.org, le 2026-11-27) ; 5.H n'est pas créée. Si une version paraît pendant la phase, elle devient une tâche, en tête de la file, comme 3.H.
+- **L'ordre de la file** : 5.1 et 5.2 d'abord, puis chaque tâche de données (5.3 à 5.8) une fois ses documents parus selon le calendrier de 5.1, dans cet ordre quand plusieurs le sont ; les cas (5.9, 5.10) après les données de leurs lignes ; puis 5.11 à 5.16. Proposition : le déploiement (5.14) ne dépend pas de 2027 et peut passer pendant que les données attendent leurs documents, dès que P4 à P6 sont faits, le site restant fermé (plus bas).
+- **Une donnée de 2027 pas encore publiée quand sa tâche passe** : les prix qui changent en cours d'année (les prix de la CEO du 1er novembre 2027, les trimestres d'Enbridge après le premier, le tarif D d'Hydro-Québec avant le 1er avril), les moyennes de l'année (l'essence), la part d'une période de versement des prestations qui tombe en 2028. Recommandation : la valeur publiée la plus récente, d'interprétation 3, sa justification disant qu'elle tient jusqu'à la publication suivante, comme les prix d'hiver de 2026 appliqués à l'été (3.3) ; puis un travail hors de la file, comme A à D, la recapture à sa publication. Autre choix : attendre la publication, et lancer plus tard.
+- **Les cas de 2027** : les 52 de 2026, refaits sur 2027 (recommandé : chaque chemin du calcul garde un cas, et la page de la méthode montre les cas de l'année du site), ou d'abord les dix des foyers types, le reste après le lancement.
+- **L'année du lancement** : 2027 (D10, spec, section 3), l'API servant toujours 2026 (une adresse partagée avec `year=2026` garde sa réponse) ; le site ne montre que l'année la plus récente complète.
+- **La règle de publication d'un poste** (spec, section 4 : un poste ne paraît que si ses cas de référence sont contre-vérifiés). Le site affiche aujourd'hui chaque poste. Recommandation : ne pas lancer tant que chaque cas de l'année du site n'est pas contre-vérifié, un test refusant l'ouverture de l'indexation sinon (5.13) ; cacher un poste changerait « ce qu'il reste », que le site afficherait faux.
+- **Le site déployé avant le lancement** : fermé par un mot de passe (`basic_auth` de Caddy, son empreinte dans une variable de Railway, jamais dans le dépôt), recommandé, puisque la spec ne publie aucun poste avant sa contre-vérification ; ou ouvert mais sans indexation, comme D9 le prévoyait.
+- **La base de production** (P4) : la région de l'instance chez Railway, et l'évaluation des facteurs relatifs à la vie privée qu'exige la loi québécoise pour une communication hors du Québec (4.11), avant la première inscription réelle ; la politique de confidentialité le dira.
+- **Cloudflare Web Analytics** (D9) : la politique le nomme, mais son script vient d'un tiers (`cloudflareinsights.com`), que les tests du site refusent sur chaque page. Le garder comme seule exception, écrite dans les tests et la politique, ou y renoncer.
+- **Ce qui précède l'API** : Cloudflare en mandataire devant `api.ottawavsgatineau.com`, ou le DNS seul. Il décide des mandataires que `UseForwardedHeaders` croit (4.3 : les seuls réels, jamais toutes les adresses) et du cache, qui devrait suivre `Origin`.
+- **Avant de rendre le dépôt public** (P7) : la question 4 de la spec (les conditions de reproduction des captures de pages officielles), les licences du code et des données, un `README.md` à la racine pour qui arrive sur le dépôt (vitrine de HardSlice).
+- **Les textes** : les noms et les descriptions des foyers types (4.2), le texte de consentement, version 1, et la politique de confidentialité, à valider ou corriger avant le déploiement (5.14) ; un texte de consentement corrigé est une version nouvelle.
+- **Les deux tâches que le bilan propose** (5.2) : garder les réponses de 2026 par un test et partager le lecteur d'une période d'effet, avant les données de 2027 ; avec la garde de l'année du site, qu'aucune décision n'avait prévue.
+
+### Ce que les phases 1 à 4 apprennent à toutes les tâches de la phase 5
+
+- **Jamais une valeur indexée par un agent, jamais une valeur de 2026 recopiée** : chaque valeur de 2027 se lit dans son document de 2027, capturé ce jour-là sous un identifiant nouveau (une capture ne se modifie jamais) ; le fichier de 2026 n'est qu'un squelette, et chaque citation de 2027 est `captured` par `agent`, relevée le jour de la tâche. Les mêmes chemins JSON qu'en 2026, sauf une règle qui change, dite dans le « Résultat » ; une valeur qui ne change pas d'une année à l'autre se cite quand même dans son document de 2027.
+- **Les sites qui refusent l'outil** sont connus (Revenu Québec, LégisQuébec et la RAMQ, la SAAQ, l'ARSF et l'AMF, OC Transpo et `ottawa.ca`, Rentals.ca et liv.rent ; Statistique Canada par `--http`) : chacun passe par une autre source officielle qui l'accepte, sinon par le mainteneur (`--file`, un PDF avec son texte), jamais par l'outil (D4 et ses compléments, « Résultat » de 3.11).
+- **Les prix courants** de 2027 portent `validUntil` au 2027-12-31 (D3) ; une estimation reste d'autorité D et d'interprétation 3 (`estimation-panier` pour le panier, 4.0 ; les deux primes d'assurance, 3.11).
+- **Les cas d'abord** (D5) : les feuilles et les relevés avant le code, jamais une valeur attendue changée ; une règle qui change en 2027 entre par ses cas, puis par son code. Les cas de 2027 reprennent les lignes des cas de 2027 du même foyer, comme ceux de 2026 (4.1).
+- **Quand la comparaison couvre 2027** : dès que son dernier fichier existe (les `Years` de chaque contrat), `GET /comparisons?year=2027` et `GET /comparisons/archetypes?year=2027` répondent ; un fichier de 2027 invalide arrête le démarrage de l'API dès qu'il est là, quelle que soit l'année des autres. Le site ne doit passer sur 2027 qu'avec ses cas et ses points (5.2).
+- **Les réponses de 2026 restent identiques**, hors de `edition.fingerprint`, qui suit tout changement de `data/` : le test de 5.2 le garde, au lieu du script refait à la main de 3.5 à 4.11.
+- **Le site** : une tâche qui change l'API lance `pnpm --dir web api:types` et les commandes de `web/` ; un code de formulaire nouveau dans une trace reçoit son nom dans `forms` (les formulaires de 2026 de C en apporteront) ; un préfixe de ligne nouveau, son entrée dans `web/src/method/postes.ts` ; une hypothèse nouvelle qui mène à un point, sa ligne dans `assumptionPoints` ; une page qui grossit, son budget (4.12). La page de la méthode est la plus proche de ses budgets.
+- **HardSlice** : rien de neuf n'est attendu du domaine si 2027 ne change aucune règle ; s'il en change une, les refus et les tests à écrire à la main de `--fields` (journal, entrées 53, 55, 58) et un champ ajouté à des paramètres existants (consigne de PB-126). Le déploiement n'a ni skill ni template : la tâche qui en souffre le note au journal. `hardslice.yml` est protégé : le déploiement va dans `web.yml` ou un workflow à nous.
+- **Les secrets** : la chaîne de connexion de production, le jeton de Railway et le mot de passe du site fermé vivent dans Railway et dans les secrets de GitHub, posés par le mainteneur ; jamais dans le dépôt, jamais dans un journal de CI.
+- **Écriture et forme** : comme la phase 4 (français canadien, aucun tiret cadratin, la mention d'indépendance, « Estimation, pas un avis fiscal »).
+- Le check de fin de phase 4 : 3 068 tests unitaires, 91 d'architecture, 267 d'intégration ; `pnpm --dir tools/capture test` : 114 tests ; `pnpm --dir web test` : 959, `pnpm --dir web e2e` : 158.
+
+### 5.H HardSlice : mise à niveau et retrait des contournements (si une version paraît)
+
+- [ ] Non créée : aucune version de HardSlice n'a paru depuis `0.3.0-preview.3`. Elle le devient, en tête de la file, si une version paraît pendant la phase.
+
+Contexte : comme 3.H et 4.H, pour la version qui répondrait aux bilans HardSlice des phases 3 et 4.
+
+À lire : comme 4.H, plus [`../research/phase-4.md`](../research/phase-4.md), section 3.
+
+Travail : celui de 4.H, sur la version parue, et les contournements des entrées 53 à 66 qu'elle rend inutiles, chacun retiré sans changer aucune réponse (le test des réponses de 5.2, s'il existe ; sinon les réponses de 4.11 comparées octet pour octet) : par exemple les transformateurs du document OpenAPI (61), le test de chaque endpoint sans limite de débit (62), les messages du 400 de l'année (63), le verrou par adresse (66).
+
+Critères d'acceptation et HardSlice à l'épreuve : ceux de 4.H.
+
+### 5.1 La procédure de la mise à jour annuelle
+
+- [ ] À faire.
+
+Contexte : D1 décrit la mise à jour annuelle en une phrase (copier `data/2026` vers `data/2027`, changer les valeurs avec leurs citations, ajouter les cas de 2027, faire passer le check), et D10 veut que 2027 prouve le processus avant le lancement. Ce qu'il faut savoir pour la faire est dispersé dans quatre bilans, `data/README.md` et une cinquantaine de « Résultat » : quels documents, quand ils paraissent, ce qui change dans l'année, ce qui refuse l'outil, ce que le code lit par année.
+
+À lire : `data/README.md`, `data/reference-cases/README.md`, `docs/sources/contre-verification.md`, `tools/capture/README.md` et `tools/capture/flows/`, les bilans des phases 1 à 4 (« Recapturer quand les documents paraîtront », « Pour 2027 »), les recherches de `docs/research/`, les `meta.json` des captures de 2026, `AGENTS.md` (« Capturing a source »), D1, D3 à D5 et D10.
+
+Travail :
+- `docs/sources/mise-a-jour-annuelle.md`, en français, la procédure d'une année N quelconque. Pour chacun des 35 fichiers et pour `data/beyond-money/<année>.json` : ses sources au registre, qui publie et quand (la date lue sur le document de 2026 ou dans sa capture, jamais devinée : « à relever » sinon), ce qui change dans l'année (les périodes d'effet, les trimestres), ses prix courants et leur `validUntil`, ses estimations D, le site qui refuse l'outil et la voie prise en 2026, la tâche de 2026 qui l'a relevé. Puis l'ordre (les sources et les captures, les fichiers, les points, les cas et leurs oracles, le code d'une règle qui change, le site), la décision du mainteneur pour une valeur pas encore publiée, ce que le code lit par année (les `Years` de chaque contrat, `HouseholdArchetypes`, l'année du site et ce que son build lit), ce que chaque tâche vérifie, et ce que le mainteneur contre-vérifie.
+- **Le calendrier de 2027** : la même table pour 2027, chaque document avec sa date de publication connue et son état le jour de la tâche (paru, avec son adresse ; attendu), groupé par tâche (5.3 à 5.8), pour que le mainteneur crée chacune au bon moment. Aucune valeur relevée.
+- **Une aide à la comparaison des années** : une commande ou un test qui liste, fichier par fichier, les chemins JSON d'une année absents de l'année d'avant et inversement, que chaque tâche de données explique dans son « Résultat » ; ses tests.
+- **Les parcours des oracles** (`tools/capture/flows/`) pour un cas d'une autre année : chacun lit l'année du cas (aujourd'hui, 2026 est écrit dans les parcours), et un calculateur qui n'offre pas encore l'année échoue en le disant plutôt que de relever une autre année ; leurs tests.
+- `AGENTS.md` et `data/README.md` renvoient à la procédure.
+
+Critères d'acceptation : la procédure et son calendrier de 2027, chaque document de 2027 avec son état ; l'aide à la comparaison et ses tests ; les parcours qui prennent l'année du cas, testés ; aucune valeur de `data/` changée ; `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (documents et outil), sauf l'endroit d'un test de données qui ne suit aucune slice (HS018), si l'aide est un test.
+
+### 5.2 Avant 2027 : les réponses de 2026 gardées, l'année du site, le lecteur d'une période
+
+- [ ] À faire. Proposée par le bilan de la phase 4 (« Ce que ce dépôt peut faire lui-même »), à valider.
+
+Contexte : chaque tâche de 2027 doit garder les réponses de 2026 identiques, ce que les tâches de 3.5 à 4.11 ont vérifié chacune par un script hors du dépôt (journal, entrée 64). Dès que le dernier fichier de 2027 existe, le build du site passe sur 2027 et s'arrête sans ses cas ni ses points (4.9, 4.10), et chaque citation de 2027 alourdit la page de la méthode, qui lit toutes les années de `GET /sources`. Le lecteur d'une période d'effet est recopié de `HousingReference` dans `TransportationReference` (entrée 56), et 2027 relira chaque période.
+
+À lire : le bilan de la phase 4 (section 3), les « Résultat » de 3.6, 3.14, 4.3, 4.8 et 4.10, `web/src/api/edition.ts`, `web/src/method/data.ts`, `ReferenceReader`, `HousingReference`, `TransportationReference`, `docs/rules/HS018.md`.
+
+Travail :
+- **Les réponses de 2026 gardées par un test** : un instantané des réponses des 52 cas, avec et sans lieu de travail, des cinq foyers types, de `GET /sources?year=2026`, `GET /housing/neighbourhoods`, `GET /housing/cities`, `GET /comparisons/archetypes`, `GET /sources/beyond-money`, `GET /waitlist/consent`, du document OpenAPI et d'une série de 400, comparé octet pour octet hors de `edition.fingerprint` et du `traceId` ; une commande qui le régénère, qu'une tâche qui change une réponse exprès lance et dit. Le test échoue sur un octet changé (essayé).
+- **L'année du site** : `web/src/api/edition.ts` choisit l'année la plus récente dont l'API sert les foyers types, dont `data/reference-cases/<année>/` existe et dont `GET /sources/beyond-money?year=` répond 200, sinon la précédente ; ses tests. Le site ne passe sur 2027 qu'avec 5.12.
+- **La page de la méthode** : les sources et les citations de l'année du site seulement (`GET /sources?year=`), pour qu'elle garde son poids quand 2027 arrive ; ses tests. Aujourd'hui, la page est la même.
+- **Le lecteur d'une période d'effet** dans `ReferenceReader` (contrat de `Sources`), à côté du type du domaine qu'il construit ; `HousingReference` et `TransportationReference` l'appellent, leur copie retirée ; ses tests.
+
+Critères d'acceptation : le test des réponses, qui passe et qui échoue sur un octet changé ; toutes les réponses identiques ; les pages du site identiques ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : un test de contrat des réponses (entrée 64) et son dossier (HS018) ; un lecteur partagé dans le contrat de `Sources`, lu par deux autres modules (HS012, entrée 56).
+
+### 5.3 Données 2027 : impôts et cotisations
+
+- [ ] À faire, une fois ses documents parus (calendrier de 5.1).
+
+Contexte : les dix fichiers des phases 1 et 2 (`federal/payroll.json`, `income-tax.json`, `settlement.json`, `withholding.json`, `ontario/income-tax.json`, `withholding.json`, `quebec/payroll.json`, `income-tax.json`, `settlement.json`, `withholding.json`) : les barèmes et les montants de 2027 indexés par chaque gouvernement, les taux et les maximums du RPC, du RRQ, de l'AE et du RQAP, les formules de retenue de janvier 2027 (T4127, TP-1015.F) et les seuils des acomptes et du transfert. Les formulaires de 2026 (travail C), s'ils ont paru, donnent les numéros de ligne.
+
+À lire : la procédure de 5.1 et son calendrier, les « Résultat » de 1.6 à 1.8, 2.2, 2.6 et 2.9 (les montants pour enfants sont dans les fichiers d'impôt), `docs/research/navetteur.md`, `data/README.md`.
+
+Travail :
+- `data/2027/<juridiction>/<sujet>.json` pour les dix fichiers, chaque valeur lue dans son document de 2027 et capturée, aux chemins de 2026 sauf une règle qui change ; les sources nouvelles au registre ; une valeur pas encore publiée selon la décision du mainteneur.
+- Le « Résultat » donne la table des valeurs (chemin, valeur de 2026, valeur de 2027, source, capture, interprétation), comme 1.6, et chaque écart de chemin que l'aide de 5.1 liste, avec sa raison.
+
+Critères d'acceptation : les dix fichiers, chaque valeur citée et capturée, chaque citation retrouvée dans sa capture par les tests ; chaque écart de chemin expliqué ; aucune valeur de 2026 changée, le test des réponses de 5.2 inchangé ; le check réussit.
+
+HardSlice à l'épreuve : rien (données). Une règle nouvelle de 2027 (un champ que le domaine ne lit pas) attend 5.11 : la tâche la dit, sans code.
+
+### 5.4 Données 2027 : la garde des enfants et les prestations
+
+- [ ] À faire, une fois ses documents parus (calendrier de 5.1).
+
+Contexte : les six fichiers de 2.9 à 2.11 (`federal/childcare.json`, `ontario/childcare.json`, `quebec/childcare.json`, `federal/benefits.json`, `ontario/benefits.json`, `quebec/benefits.json`). Les prestations de l'année 2027 se versent de juillet 2027 à juin 2028, comme celles de 2026 de juillet 2026 à juin 2027 (2.10, 2.11) : une part de leurs montants tombe dans une période que les documents de 2027 ne couvrent peut-être pas encore.
+
+À lire : la procédure de 5.1, les « Résultat » de 2.9 à 2.11, `data/README.md` (les périodes d'effet), les travaux A, B et D de la phase 3.
+
+Travail : comme 5.3, pour les six fichiers ; les périodes d'effet de chaque prestation sur la période de versement de 2027, une période qui manque selon la décision du mainteneur ; `$.familyAllowance` et l'ACT propre au Québec selon l'état des travaux A et B (servis en 2026, ils se relèvent ; sinon, ils restent hors du calcul, et l'hypothèse le dit).
+
+Critères d'acceptation : ceux de 5.3, pour les six fichiers, et chaque période de versement couverte ou son manque écrit.
+
+HardSlice à l'épreuve : rien (données).
+
+### 5.5 Données 2027 : le logement
+
+- [ ] À faire, une fois ses documents parus (calendrier de 5.1).
+
+Contexte : les sept fichiers de 3.2 et 3.3 (`ottawa/rent.json`, `gatineau/rent.json`, `ottawa/electricity.json`, `gatineau/electricity.json`, `ottawa/natural-gas.json`, `ottawa/energy-use.json`, `gatineau/energy-use.json`) : l'Enquête sur les logements locatifs de la SCHL d'octobre 2026 pour 2027 (spec, question 1), les prix de la CEO et d'Hydro Ottawa, le tarif D d'Hydro-Québec, les trimestres d'Enbridge, la consommation de RNCan la plus récente.
+
+À lire : la procédure de 5.1, `docs/research/loyers.md`, `electricite-chauffage.md` et `quartiers-voisins.md`, les « Résultat » de 3.2, 3.3 et 4.8, `HousingNames`.
+
+Travail : comme 5.3, pour les sept fichiers ; les 113 loyers avec leur cote et leur `validUntil` au 2027-12-31. Un quartier que la SCHL ne publie plus, ou dont le nom change, s'arrête avec l'écart (`sidehub-cli task blocker`) : sa clé, son nom affiché (`HousingNames`) et une paire d'une rive à l'autre (`AcrossPairs`) sont des choix du mainteneur.
+
+Critères d'acceptation : ceux de 5.3, pour les sept fichiers ; chaque quartier de 2026 retrouvé, ou l'arrêt.
+
+HardSlice à l'épreuve : rien (données).
+
+### 5.6 Données 2027 : les taxes de vente et le panier
+
+- [ ] À faire, une fois ses documents parus (calendrier de 5.1).
+
+Contexte : les quatre fichiers de 3.3, 3.7 et 4.0 (`federal/sales-tax.json`, `ontario/sales-tax.json`, `quebec/sales-tax.json`, `federal/household-spending.json`) : les taux et les règles de 2027, les dépenses de l'Enquête sur les dépenses des ménages la plus récente et l'IPC de l'année d'avant, qui situent le panier en dollars (`docs/methods/panier.md`).
+
+À lire : la procédure de 5.1, `docs/methods/panier.md`, les « Résultat » de 3.7, 3.9 et 4.0.
+
+Travail : comme 5.3, pour les quatre fichiers ; chaque valeur du panier cite `estimation-panier` en interprétation 3, avec la capture de son tableau de Statistique Canada (`--http`) ; une Enquête sur les dépenses des ménages nouvelle, si elle a paru, change le panier, et la méthode le dit.
+
+Critères d'acceptation : ceux de 5.3, pour les quatre fichiers.
+
+HardSlice à l'épreuve : rien (données).
+
+### 5.7 Données 2027 : l'auto et le transport en commun
+
+- [ ] À faire, une fois ses documents parus (calendrier de 5.1).
+
+Contexte : les huit fichiers de 3.11 et 3.12 (`ontario/vehicle.json`, `quebec/vehicle.json`, `gatineau/vehicle.json`, `federal/vehicle.json`, `ottawa/fuel.json`, `gatineau/fuel.json`, `ottawa/transit.json`, `gatineau/transit.json`) : les droits de l'Ontario et de la SAAQ de 2027, la taxe de la Ville de Gatineau, les primes moyennes de l'ARSF et du GAA (les deux estimations D, `docs/methods/assurance-auto.md`), les prix de l'essence, les tarifs de 2027 d'OC Transpo (le budget de la Ville d'Ottawa) et de la STO.
+
+À lire : la procédure de 5.1, `docs/research/auto.md` et `transport-en-commun.md`, `docs/methods/assurance-auto.md`, les « Résultat » de 3.11 et 3.12 (dont les trois essais des PDF du mainteneur).
+
+Travail : comme 5.3, pour les huit fichiers ; les primes et l'essence à `validUntil` au 2027-12-31 ; une moyenne d'essence qui n'a pas encore ses mois, selon la décision du mainteneur.
+
+Critères d'acceptation : ceux de 5.3, pour les huit fichiers.
+
+HardSlice à l'épreuve : rien (données).
+
+### 5.8 Données 2027 : au-delà de l'argent
+
+- [ ] À faire, une fois ses documents parus (calendrier de 5.1).
+
+Contexte : `data/beyond-money/2026.json` (3.15) tient treize points et 62 citations ; le site lit les points de son année et s'arrête sans eux (4.9).
+
+À lire : `docs/research/au-dela-de-l-argent.md`, `data/README.md` (« Au-delà de l'argent »), les « Résultat » de 3.15, 4.4 et 4.9, `web/src/beyond-money/links.ts`.
+
+Travail : `data/beyond-money/2027.json`, les treize points relevés de nouveau sur leurs documents de 2027 (les taux de hausse des loyers de chaque province, la RAMQ, la garde, l'assurance auto...), chaque citation capturée ; un point qui ne tient plus, ou un point nouveau, s'arrête pour la décision du mainteneur ; les mêmes identifiants, que `assumptionPoints` du site nomme.
+
+Critères d'acceptation : le fichier validé au démarrage et ses citations retrouvées dans leurs captures (`BeyondMoneyTests`) ; `GET /sources/beyond-money?year=2027` sert ses points ; le check réussit.
+
+HardSlice à l'épreuve : rien (données).
+
+### 5.9 Cas de référence et oracles 2027 : les foyers des phases 1 et 2
+
+- [ ] À faire, après 5.3 et 5.4.
+
+Contexte : les 36 cas des phases 1 et 2 (les personnes seules, les navetteurs et les cas inverses, les couples, les familles, le parent seul), refaits sur 2027 selon la décision du mainteneur, avec leurs feuilles et leurs relevés d'oracle (D5). Les calculateurs de l'ARC et de Finances Québec offrent 2027 à des dates que le calendrier de 5.1 donne.
+
+À lire : `data/reference-cases/README.md`, les feuilles de 2026 de chaque foyer, les « Résultat » de 1.9 à 1.11, 2.3, 2.7, 2.12 et 2.13, les parcours de `tools/capture/flows/` (5.1), la procédure de contre-vérification d'un cas.
+
+Travail : `data/reference-cases/2027/` et `docs/reference-cases/2027/`, chaque cas sur les données de 2027, ses lignes sous les identifiants stables du README, sa feuille sur les formulaires de 2026 s'ils ont paru (sinon ceux de 2025, et la feuille le dit) ; au moins un relevé d'oracle par cas, par les parcours sur l'année 2027 ; chaque écart de plus d'un dollar expliqué ; une erreur de feuille corrigée avant tout code.
+
+Critères d'acceptation : les cas et leurs feuilles, chacun avec ses relevés, aucun écart inexpliqué ; `pnpm --dir tools/capture test` et le check réussissent (les tests du calcul ne lisent pas encore 2027 : 5.11).
+
+HardSlice à l'épreuve : rien (cas).
+
+### 5.10 Cas de référence et oracles 2027 : le coût de la vie et les foyers types
+
+- [ ] À faire, après 5.5 à 5.7 et 5.9.
+
+Contexte : les seize cas des phases 3 et 4 (le logement, le transport, et les quatre de 4.1 qui complètent les foyers types), qui reprennent les lignes des cas de 5.9 ; leurs lignes du coût de la vie n'ont aucun oracle (3.4, 3.13, 4.1). Les dix cas des cinq foyers types en font partie.
+
+À lire : comme 5.9, plus les « Résultat » de 3.4, 3.8, 3.13 et 4.1.
+
+Travail : comme 5.9, pour les seize cas ; chaque ligne sans oracle se vérifie par sa feuille et ses citations, et la feuille le dit.
+
+Critères d'acceptation : ceux de 5.9 ; les cas des cinq foyers types présents.
+
+HardSlice à l'épreuve : rien (cas).
+
+### 5.11 Le calcul de 2027
+
+- [ ] À faire, après 5.3 à 5.10.
+
+Contexte : la comparaison couvre 2027 dès que ses fichiers existent ; ses cas disent si le calcul de 2026 donne celui de 2027. Une règle qui change en 2027 (une tranche de plus, un crédit nouveau, une prestation qui change de forme) entre par ses cas, puis par son code.
+
+À lire : les cas de 5.9 et 5.10, les écarts de chemin des tâches de données, le code des modules qu'ils touchent, `ComparisonReference`, `HouseholdArchetypes`, les skills `add-aggregate` et `add-module`.
+
+Travail :
+- Les tests du calcul et les tests par HTTP lisent les cas de chaque année (`ReferenceCase` par année) : chaque cas de 2027 exact au cent, de chaque côté, dans l'ordre du cas, et chaque relevé à un dollar près ; les foyers types de 2027, chacun contre ses deux cas.
+- Le code d'une règle qui change, s'il y en a : un champ de plus aux paramètres d'une année (consigne de PB-126), lu seulement par l'année qui l'a, avec ses tests ; jamais une valeur attendue changée, et un cas qui semble faux arrête la tâche.
+- Les réponses de 2026 identiques (le test de 5.2, hors de l'empreinte de l'édition) ; `web/src/api/schema.ts` régénéré si une réponse gagne un champ.
+
+Critères d'acceptation : chaque cas de 2027 exact au cent par les tests et par HTTP ; les réponses de 2026 identiques ; aucune valeur attendue changée ; les commandes de `web/` (le site reste sur 2026, 5.2) et le check réussissent.
+
+HardSlice à l'épreuve : une règle qui ne vaut que pour une année ; les refus de `--fields` et les tests générés (entrées 53, 55, 58) s'ils reviennent.
+
+### 5.12 Le site sur 2027
+
+- [ ] À faire, après 5.11.
+
+Contexte : le site montre l'année la plus récente complète (5.2) : avec les cas et les points de 2027, il passe sur 2027. Chaque page se construit déjà depuis l'API ; ce qui change est ce que 2027 apporte de neuf.
+
+À lire : `web/README.md`, les « Résultat » de 4.6 à 4.12, ce que 5.3 à 5.11 ont changé.
+
+Travail :
+- Le build sur 2027 : l'accueil et son foyer par défaut, les foyers types, les quartiers et leurs paires, « au-delà de l'argent », la méthode (les cas de 2027, leurs oracles et leurs écarts ; les sources et les citations de 2027) ; un formulaire nouveau d'une trace dans `forms`, un préfixe nouveau dans `postePrefixes`, une hypothèse nouvelle vers un point dans `assumptionPoints`.
+- Les budgets de chaque sorte de page (4.12) tenus, ou relevés avec leur raison ; la liste de contrôle à la main de `web/README.md` refaite sur les pages de 2027.
+
+Critères d'acceptation : chaque page sur 2027, ses chiffres ceux de l'API ; les sept commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+### 5.13 La contre-vérification complète et la règle de publication
+
+- [ ] À faire, après 5.12 ; la contre-vérification elle-même est celle du mainteneur (P3), hors de la file.
+
+Contexte : un poste ne paraît que si ses cas de référence sont contre-vérifiés (spec, section 4) ; seul le mainteneur contre-vérifie, avec codex (D3, D4), et un agent ne marque jamais une citation ni un cas. Le site n'applique pas encore la règle.
+
+À lire : `docs/sources/contre-verification.md`, la spec (section 4), la décision du mainteneur sur la règle de publication, `web/src/seo/indexing.ts`, `web/src/method/cases.ts`.
+
+Travail :
+- **La règle de publication**, selon la décision du mainteneur (recommandée : un test qui refuse l'ouverture de l'indexation tant qu'un cas de l'année du site n'est pas contre-vérifié, et qui nomme chaque cas) ; ses tests, dont un essai avec l'indexation ouverte et un cas `captured`.
+- **Ce qui reste**, le jour de la tâche : par poste, les cas de l'année du site et leur vérification ; les citations `captured`, les interprétations 3 sans revue et les citations contestées, lues dans l'API (`GET /sources?year=&status=`) ; écrit dans le « Résultat » avec les commandes qui le redonnent.
+
+Critères d'acceptation : la règle et ses tests ; aucun statut de vérification écrit par la tâche ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front et documents).
+
+### 5.14 Le déploiement sur Railway et les domaines, l'indexation fermée
+
+- [ ] À faire, après P4, P5 et P6 (ou plus tôt, si le mainteneur l'avance : elle ne dépend pas de 2027).
+
+Contexte : D9 (un service API, l'image .NET de la solution, toujours allumé ; un service front, Caddy, qui sert les fichiers construits ; Cloudflare comme registraire et DNS ; `api.ottawavsgatineau.com` ; `gatineauvsottawa.com` redirigé en 301 en gardant le chemin) et ce que la phase 4 en a appris : la compression des réponses (4.6a), la page 404 servie avec son statut, la racine redirigée, les fichiers compressés (4.12), `PUBLIC_API_URL` et `Cors:AllowedOrigins` (4.6, 4.11), `UseForwardedHeaders` avec les seuls mandataires réels (4.3), la migration appliquée avant la mise en ligne (4.11). Rien n'existe : aucune image, aucune configuration de serveur, aucun déploiement.
+
+À lire : D2 et D9, les « Ce qui change les tâches suivantes » de 4.3, 4.6, 4.6a, 4.11 et 4.12, `web/README.md`, `.github/workflows/web.yml`, `AGENTS.md` (« Running the API », « Changing the database »), le skill `use-railway` s'il est installé, la documentation de Railway et de Caddy.
+
+Travail :
+- **L'API** : son image (un `Dockerfile` de la solution, .NET 10, les données embarquées), sa configuration de production (les origines du site dans `Cors:AllowedOrigins`, les limites de débit, `UseForwardedHeaders` dans `Shared/Http` avec les mandataires de la décision du mainteneur, la compression des réponses, la chaîne de connexion lue d'une variable de Railway), son déploiement par l'intégration GitHub de Railway après la CI ; ses tests (une adresse transmise par un mandataire connu, et par un autre).
+- **Le site** : le service Caddy (`Caddyfile` : les fichiers de `dist/`, compressés ; `/404.html` avec le statut 404 à toute adresse inconnue ; `/` vers `/fr/` ; des en-têtes de cache pour `_astro/` ; les en-têtes de sécurité, dont une politique de contenu qui permet l'API ; le mot de passe avant le lancement, selon la décision) ; `web.yml` le construit (`PUBLIC_API_URL`, `SITE_URL`) et le déploie sur `main` après ses vérifications (`railway up`, le jeton `RAILWAY_TOKEN` de P5) ; un build planifié chaque jour, pour que les niveaux du jour des pages prérendues suivent la date (`validUntil`).
+- **Ce que fait le mainteneur**, écrit pas à pas dans `docs/operations/deploiement.md` (en français) : les enregistrements DNS et la redirection chez Cloudflare, la variable de la chaîne de connexion, `dotnet ef database update` sur la base de production (la migration `AddWaitlistSignups`), le mot de passe du site fermé, `vie-privee@ottawavsgatineau.com` qui répond (P6).
+- **La politique de confidentialité** à jour des décisions (la région de la base, Cloudflare Web Analytics).
+- **Une vérification après chaque déploiement** : un script qui lit le site et l'API sur leurs domaines (chaque sorte de page, la 404 et son statut, les redirections, CORS depuis l'origine du site, un 400 de `POST /waitlist` sans écriture, `noindex` et `robots.txt` qui refuse tout).
+
+Critères d'acceptation : l'API et le site servis sur leurs domaines en HTTPS, la vérification après déploiement réussie, l'indexation fermée sur le domaine ; aucun secret dans le dépôt ni dans un journal de CI ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : le déploiement d'une solution générée, qu'aucun skill ne couvre (son image, `UseForwardedHeaders` dans `Shared/Http`, la migration de production appliquée à la main) : le noter au journal s'il gêne.
+
+### 5.15 Le lancement
+
+- [ ] À faire, après 5.13, 5.14, la contre-vérification complète (P3) et P7.
+
+Contexte : la règle de publication de 5.13 satisfaite, le dépôt prêt à devenir public (P7 : la question 4 de la spec, les licences), le site déployé et fermé. Le lancement l'ouvre (4.12, D9).
+
+À lire : `web/README.md` (« Référencement »), `web/src/seo/indexing.ts`, la spec (sections 6 et 7), le « Résultat » de 5.13 et de 5.14.
+
+Travail :
+- **L'indexation ouverte en un commit** : `indexingOpen` à `true`, les deux tests qui l'exigeaient fermée, `robots.txt` qui nomme le plan du site, les pages françaises sans `noindex`, l'audit `is-crawlable` exigé par Lighthouse ; le mot de passe du site retiré.
+- **Le dépôt public** : un `README.md` à la racine (le produit, comment vérifier un chiffre, la vitrine de HardSlice, les commandes), les licences de la décision, la réponse à la question 4 dans la spec.
+- **Après le déploiement** : la vérification de 5.14 sur le site ouvert (le plan du site, `robots.txt`, `noindex` absent des pages françaises, présent sur l'anglais) ; ce que fait le mainteneur (rendre le dépôt public, protéger `main` avec les vérifications requises, soumettre le plan du site aux moteurs de recherche, P7).
+
+Critères d'acceptation : le site indexable sur son domaine, chaque poste publié avec ses cas contre-vérifiés ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : la branche protégée, `hardslice.yml` et `web.yml` requis, et l'étiquette `hardslice-approved` sur un dépôt public.
+
+### 5.16 Bilan de la phase 5 et de la v1, et détail de la phase 6
+
+- [ ] À faire.
+
+Contexte : comme 4.13, pour la phase 5, et la fin de la v1.
+
+À lire : ce fichier en entier (les « Résultat »), `docs/research/phase-1.md` à `phase-4.md`, `docs/sources/mise-a-jour-annuelle.md`, `docs/hardslice-friction.md`, `docs/architecture.md`, `docs/product/spec.md`.
+
+Travail :
+- `docs/research/phase-5.md`, sur le modèle de `phase-4.md` : ce que la mise à jour de 2027 a donné (les valeurs qui ont changé, les règles nouvelles, les écarts entre 2026 et 2027 des foyers types), ce que la procédure a appris et ce qu'elle doit changer pour 2028, le déploiement et le lancement ; un bilan HardSlice qui reprend chaque entrée du journal de la phase 5, la classe, et dit lesquelles des phases 1 à 4 HardSlice a corrigées entre-temps.
+- La procédure de 5.1 corrigée de ce que 2027 a appris.
+- Détailler la phase 6 dans ce fichier, au même niveau : l'anglais d'abord (D10), puis ce que les retours décideront (le rapport détaillé, les scénarios enregistrés, les propriétaires), et la mise à jour de 2028 sur la procédure. Ne créer aucune tâche SideHub.
+
+Critères d'acceptation : le bilan cite chaque entrée du journal des frictions de la phase 5 ; la phase 6 est détaillée ; le check réussit.
+
+HardSlice à l'épreuve : le bilan lui-même.
+
 ## Phases suivantes
 
 2. **Couples, familles et navetteur.** Détaillée plus haut (« Phase 2 : couples, familles et navetteur »).
 3. **Coût de la vie.** Détaillée plus haut (« Phase 3 : coût de la vie »).
 4. **Site en français.** Détaillée plus haut (« Phase 4 : site en français »).
-5. **Mise à jour 2027 et lancement.** Les données et les cas de référence 2027, première mise à jour annuelle, en suivant une procédure écrite pour les suivantes ; la contre-vérification complète par le mainteneur ; le déploiement sur Railway et les domaines (prérequis P5 et P6), d'abord sans indexation ; puis le lancement public (prérequis P7).
+5. **Mise à jour 2027 et lancement.** Détaillée plus haut (« Phase 5 : mise à jour 2027 et lancement »).
 6. **Après la v1.** L'anglais, puis, selon les retours : le rapport détaillé, les scénarios enregistrés, les propriétaires.
