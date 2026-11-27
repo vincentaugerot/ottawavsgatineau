@@ -1,0 +1,203 @@
+{
+  "year": 2026,
+  "jurisdiction": "gatineau",
+  "subject": "transit",
+  "periods": [
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "sto-grille-tarifaire-2026",
+            "quote": "En vigueur du 1er janvier au 31 décembre.* Tarifs 2026",
+            "location": "Grille des tarifs 2026 (une page), pied de page ; le texte du PDF coupe la phrase sur quatre lignes",
+            "capture": "2026-11-27-sto-grille-tarifs-2026",
+            "recordedOn": "2026-11-27",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs 2026 sont en vigueur du 1er janvier au 31 décembre : la période commence en 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-27"
+            }
+          }
+        },
+        "month": {
+          "value": 1,
+          "citation": {
+            "source": "sto-grille-tarifaire-2026",
+            "quote": "En vigueur du 1er janvier au 31 décembre.* Tarifs 2026",
+            "location": "Grille des tarifs 2026 (une page), pied de page ; le texte du PDF coupe la phrase sur quatre lignes",
+            "capture": "2026-11-27-sto-grille-tarifs-2026",
+            "recordedOn": "2026-11-27",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs 2026 sont en vigueur à partir du 1er janvier : le premier mois de la période est janvier."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-27"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "sto-grille-tarifaire-2026",
+            "quote": "En vigueur du 1er janvier au 31 décembre.* Tarifs 2026",
+            "location": "Grille des tarifs 2026 (une page), pied de page ; le texte du PDF coupe la phrase sur quatre lignes",
+            "capture": "2026-11-27-sto-grille-tarifs-2026",
+            "recordedOn": "2026-11-27",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs 2026 sont en vigueur jusqu'au 31 décembre : la période finit en 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-27"
+            }
+          }
+        },
+        "month": {
+          "value": 12,
+          "citation": {
+            "source": "sto-grille-tarifaire-2026",
+            "quote": "En vigueur du 1er janvier au 31 décembre.* Tarifs 2026",
+            "location": "Grille des tarifs 2026 (une page), pied de page ; le texte du PDF coupe la phrase sur quatre lignes",
+            "capture": "2026-11-27-sto-grille-tarifs-2026",
+            "recordedOn": "2026-11-27",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs 2026 sont en vigueur jusqu'au 31 décembre : le dernier mois de la période est décembre."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-27"
+            }
+          }
+        }
+      },
+      "adultMonthlyPass": {
+        "value": 116.5,
+        "citation": {
+          "source": "sto-tarifs-reguliers",
+          "quote": "Abonnement mensuel 116,50$ par mois Déplacements illimités, du premier au dernier jour du mois.",
+          "location": "Page « Tarifs réguliers », section « Abonnement mensuel »",
+          "capture": "2026-11-27-sto-tarifs-reguliers",
+          "recordedOn": "2026-11-27",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix de l'abonnement mensuel au tarif régulier, valable du premier au dernier jour d'un mois, lu tel quel ; la page le dit valide sur le réseau d'OC Transpo."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-27"
+          }
+        }
+      },
+      "adultSingleFare": {
+        "value": 4,
+        "citation": {
+          "source": "sto-tarifs-reguliers",
+          "quote": "Porte-monnaie électronique (PME) 4,00 $ par passage",
+          "location": "Page « Tarifs réguliers », section « Porte-monnaie électronique (PME) »",
+          "capture": "2026-11-27-sto-tarifs-reguliers",
+          "recordedOn": "2026-11-27",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix d'un passage au tarif régulier payé par le porte-monnaie électronique de la carte Multi, lu tel quel ; il donne une correspondance de deux heures sur OC Transpo et l'O-Train quand la première validation se fait dans un autobus de la STO."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-27"
+          }
+        }
+      },
+      "studentMonthlyPass": {
+        "value": 71,
+        "citation": {
+          "source": "sto-tarifs-etudiants",
+          "quote": "Abonnement mensuel (20 ans et moins) 71,00 $ par mois",
+          "location": "Page « Tarifs étudiants », section « Abonnement mensuel (20 ans et moins) »",
+          "capture": "2026-11-27-sto-tarifs-etudiants",
+          "recordedOn": "2026-11-27",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix de l'abonnement mensuel d'un étudiant à temps complet de 20 ans et moins, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-27"
+          }
+        }
+      },
+      "studentSingleFare": {
+        "value": 2.8,
+        "citation": {
+          "source": "sto-tarifs-etudiants",
+          "quote": "2,80$ par passage (20 ans et moins)",
+          "location": "Page « Tarifs étudiants », section « Porte-monnaie électronique (PME) »",
+          "capture": "2026-11-27-sto-tarifs-etudiants",
+          "recordedOn": "2026-11-27",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix d'un passage d'un étudiant de 20 ans et moins payé par le porte-monnaie électronique, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-27"
+          }
+        }
+      }
+    }
+  ],
+  "childFreeUpToAge": {
+    "value": 12,
+    "citation": {
+      "source": "sto-grille-tarifaire-2026",
+      "quote": "En tout temps, les enfants de 12 ans et moins voyagent gratuitement sur l’ensemble de notre réseau, lorsqu’ils sont accompagnés d’une personne qui paie son passage.",
+      "location": "Grille des tarifs 2026 (une page), encadré « Transport adapté » et « Familles et enfants » ; la phrase court sur trois lignes du texte",
+      "capture": "2026-11-27-sto-grille-tarifs-2026",
+      "recordedOn": "2026-11-27",
+      "interpretation": {
+        "level": 3,
+        "justification": "Un enfant de 12 ans et moins voyage gratuitement quand il est accompagné d'une personne qui paie son passage : la comparaison suppose l'enfant accompagné ; seul, il paie le tarif étudiant."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      }
+    }
+  },
+  "studentUpToAge": {
+    "value": 20,
+    "citation": {
+      "source": "sto-tarifs-etudiants",
+      "quote": "Abonnement mensuel (20 ans et moins) 71,00 $ par mois",
+      "location": "Page « Tarifs étudiants », section « Abonnement mensuel (20 ans et moins) »",
+      "capture": "2026-11-27-sto-tarifs-etudiants",
+      "recordedOn": "2026-11-27",
+      "interpretation": {
+        "level": 1,
+        "justification": "Le tarif étudiant vaut jusqu'à 20 ans, pour un étudiant à temps complet."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      }
+    }
+  }
+}

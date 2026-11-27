@@ -20,5 +20,270 @@
         "on": "2026-11-26"
       }
     }
+  },
+  "basketRates": {
+    "books": {
+      "value": 0,
+      "citation": {
+        "source": "finances-quebec-depenses-fiscales-2025",
+        "quote": "De façon générale, les livres ne sont pas assujettis à la TVQ.",
+        "location": "Mesure 3.1.1.4 « Livres », section « Description », page C.380",
+        "capture": "2026-11-26-finances-quebec-depenses-fiscales-2025-livres",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 3,
+          "justification": "Taux de la TVQ des livres, nul : la mesure les détaxe (« Détaxation », « Harmonisation avec le fédéral : Non »), la TPS s’applique ; la catégorie de l’EDM compte aussi les livres numériques (docs/methods/panier.md, section 6)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "otherPaperArticles": {
+      "periods": [
+        {
+          "effectiveFrom": {
+            "year": {
+              "value": 2026,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 2,
+                  "justification": "Avant la détaxation, la TVQ s’applique au taux général : la première période commence avec l’année du fichier, 2026."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            },
+            "month": {
+              "value": 1,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 2,
+                  "justification": "La première période commence en janvier, le premier mois de l’année du fichier."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            }
+          },
+          "effectiveUntil": {
+            "year": {
+              "value": 2026,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 1,
+                  "justification": "La détaxation vise les fournitures effectuées après le 14 juillet 2026 : la TVQ s’applique jusqu’en 2026."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            },
+            "month": {
+              "value": 7,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 2,
+                  "justification": "La TVQ s’applique encore aux fournitures du 14 juillet 2026 : le dernier mois taxé est juillet."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            },
+            "day": {
+              "value": 14,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 2,
+                  "justification": "La détaxation vise les fournitures effectuées après le 14 juillet 2026 : le dernier jour taxé est le 14."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            }
+          },
+          "rate": {
+            "value": 0.09975,
+            "citation": {
+              "source": "arc-taux-tps-tvh",
+              "quote": "Québec 5 % 9,975 %",
+              "location": "Tableau « Taux de TPS/TVH et de TVP », ligne « Québec », colonne « TVP »",
+              "capture": "2026-11-26-arc-taux-tps-tvh",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 1,
+                "justification": "Taux de la TVQ, lu tel quel et écrit en fraction, qui s’applique aux autres articles en papier avant leur détaxation."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        },
+        {
+          "effectiveFrom": {
+            "year": {
+              "value": 2026,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 1,
+                  "justification": "La détaxation vise les fournitures effectuées après le 14 juillet 2026 : elle commence en 2026."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            },
+            "month": {
+              "value": 7,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 2,
+                  "justification": "La détaxation commence le lendemain du 14 juillet 2026 : son premier mois est juillet."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            },
+            "day": {
+              "value": 15,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 2,
+                  "justification": "La détaxation vise les fournitures effectuées après le 14 juillet 2026 : son premier jour est le 15."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            }
+          },
+          "effectiveUntil": {
+            "year": {
+              "value": 2026,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 2,
+                  "justification": "La détaxation n’a pas de fin annoncée : la période finit avec l’année du fichier, 2026."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            },
+            "month": {
+              "value": 12,
+              "citation": {
+                "source": "finances-quebec-bulletin-2026-4",
+                "quote": "Ces modifications s’appliqueront à l’égard des fournitures effectuées après le 14 juillet 2026.",
+                "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+                "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+                "recordedOn": "2026-11-26",
+                "interpretation": {
+                  "level": 2,
+                  "justification": "La détaxation n’a pas de fin annoncée : la période finit en décembre, le dernier mois de l’année du fichier."
+                },
+                "verification": {
+                  "status": "captured",
+                  "by": "agent",
+                  "on": "2026-11-26"
+                }
+              }
+            }
+          },
+          "rate": {
+            "value": 0,
+            "citation": {
+              "source": "finances-quebec-bulletin-2026-4",
+              "quote": "seront détaxés dans le régime de la TVQ : ⎯ le papier hygiénique; ⎯ les mouchoirs en papier.",
+              "location": "Section 2, « Détaxation de certains produits d’hygiène » et « Date d’application », pages 9 et 10",
+              "capture": "2026-11-26-finances-quebec-bulletin-2026-4",
+              "recordedOn": "2026-11-26",
+              "interpretation": {
+                "level": 3,
+                "justification": "Taux de la TVQ des autres articles en papier après le 14 juillet 2026, nul : le bulletin détaxe le papier hygiénique et les mouchoirs en papier, que la catégorie « Autres articles en papier » de l’EDM compte avec d’autres articles, comme l’essuie-tout, qui restent taxables (docs/methods/panier.md, section 6)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-26"
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

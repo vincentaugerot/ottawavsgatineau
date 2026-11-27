@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-quebec-places-garde-outaouais",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/famille/publications-adm/Developpement-places/07-outaouais-developpement-places.pdf",
+  "finalUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/famille/publications-adm/Developpement-places/07-outaouais-developpement-places.pdf",
+  "capturedAt": "2026-11-27T10:59:22.135Z",
+  "httpStatus": 200,
+  "title": "Nombre de services de garde éducatifs à l'enfance et de places offertes Outaouais",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 1,
+  "fileSha256": "55c2ef8ab24526c3ef57ae8e6ebc2342277463eb29491acf8d7defd362231905",
+  "textSha256": "a638741ca572c1145468744d120e711419af2b5de9c81fb546b74f4dec5ac1c5",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

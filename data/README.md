@@ -11,9 +11,10 @@ data/
   <année>/<juridiction>/<sujet>.json  valeurs citées, embarquées (data/2026/federal/income-tax.json)
   captures/<captureId>/              preuve de chaque citation (tools/capture), jamais embarquée
   reference-cases/<année>/           cas de référence (D5), jamais embarqués ; format dans reference-cases/README.md
+  beyond-money/<année>.json          points « au-delà de l'argent », jamais embarqués ; format plus bas
 ```
 
-Le projet web embarque `data/**/*.json` sauf `data/captures/` et `data/reference-cases/`, chacun sous son chemin dans le dépôt (`data/sources.json`). Tout autre fichier JSON de `data/` doit suivre le chemin `data/<année>/<juridiction>/<sujet>.json` :
+Le projet web embarque `data/**/*.json` sauf `data/captures/`, `data/reference-cases/` et `data/beyond-money/`, chacun sous son chemin dans le dépôt (`data/sources.json`). Tout autre fichier JSON de `data/` doit suivre le chemin `data/<année>/<juridiction>/<sujet>.json` :
 
 - `<année>` : l'année d'imposition, quatre chiffres (`2026`) ;
 - `<juridiction>` : `federal`, `ontario`, `quebec`, `ottawa` ou `gatineau` ;
@@ -57,7 +58,7 @@ La forme des valeurs d'un sujet (leurs noms, leurs groupes, leurs listes) est fi
 - une liste qui va avec les tranches d'un autre fichier, comme les constantes des formules de retenue (`withholding`), a un élément par tranche, dans le même ordre ;
 - un taux qui baisse par paliers à l'intérieur d'une tranche est un groupe `{ "upTo": ..., "rate": ..., "reductionPerStep": ..., "stepSize": ... }` : `rate` vaut au plancher de la tranche, et baisse de `reductionPerStep` pour chaque palier de `stepSize` dollars, ou partie de palier, au-dessus du plancher (le crédit de l'Ontario pour frais de garde, `ontario/childcare` `$.childcareTaxCredit.rates`) ; une tranche à taux fixe n'a que `upTo` et `rate` ;
 - une fraction qui n'a pas d'écriture décimale exacte, comme les deux tiers, est un groupe de deux valeurs citées, `{ "numerator": ..., "denominator": ... }` (`federal/childcare` `$.childcareExpenseDeduction.earnedIncomeLimit`) ;
-- des montants qui changent en cours de période, comme ceux d'une prestation versée de juillet à juin et indexée au 1er janvier, sont une liste `periods` d'un groupe par **période d'effet** (D6) : chaque groupe a `effectiveFrom` et `effectiveUntil`, son premier et son dernier mois, deux groupes `{ "year": ..., "month": ... }` de valeurs citées (le mois de 1 à 12), puis les montants de la période. Les périodes sont dans l'ordre, chacune commence le mois qui suit la fin de la précédente, et le calcul répartit chaque montant au mois sur la partie de sa période qui tombe dans la période de versement (`quebec/benefits` `$.familyAllowance.periods`). Une valeur qui ne change pas pendant la période, comme un taux, reste hors de la liste. Un test (`ReferenceDataTests`) vérifie cette forme dans tous les fichiers ; le module qui traduit le fichier vérifie que ses périodes couvrent ce que le calcul demande.
+- des montants qui changent en cours de période, comme ceux d'une prestation versée de juillet à juin et indexée au 1er janvier, sont une liste `periods` d'un groupe par **période d'effet** (D6) : chaque groupe a `effectiveFrom` et `effectiveUntil`, son premier et son dernier mois, deux groupes `{ "year": ..., "month": ... }` de valeurs citées (le mois de 1 à 12), puis les montants de la période. Une borne peut aussi nommer son jour, `{ "year": ..., "month": ..., "day": ... }`, pour un changement qui prend effet en cours de mois (la TVQ détaxée le 15 juillet 2026, [`docs/methods/panier.md`](../docs/methods/panier.md)) : sans jour, une période commence le premier jour de son premier mois et finit le dernier jour de son dernier mois ; seul un sujet dont le module lit le jour l'écrit. Les périodes sont dans l'ordre, chacune commence le jour qui suit la fin de la précédente (le mois qui suit, sans jour), et le calcul répartit chaque montant au mois sur la partie de sa période qui tombe dans la période de versement (`quebec/benefits` `$.familyAllowance.periods`). Une valeur qui ne change pas pendant la période, comme un taux, reste hors de la liste. Un test (`ReferenceDataTests`) vérifie cette forme dans tous les fichiers ; le module qui traduit le fichier vérifie que ses périodes couvrent ce que le calcul demande.
 
 ## Loyers et quartiers : `data/<année>/<ville>/rent.json`
 
@@ -87,7 +88,68 @@ Un test (`ReferenceDataTests`, par `RentTables`) vérifie chaque fichier `rent` 
 - `gatineau/electricity` : `firstBlockDailyKwh` (la tranche du tarif D, en kWh par jour) et `periods` (`dailyAccessFee` par jour, `firstBlockPrice`, `remainingPrice`) ;
 - `ottawa/natural-gas` : `periods` (`monthlyCustomerCharge`, `deliveryBlocks`, des tranches `{ "upTo": ..., "price": ... }` en m³ par mois dont la dernière n'a pas de `upTo`, `transportationCharge`, `commodityCharge`, `costAdjustment`) et `heatingValueMegajoulesPerCubicMetre` ;
 - `<ville>/energy-use` : `apartmentAverage`, la consommation d'un appartement de la province en GJ par an, par utilisation finale (`spaceHeating`, `waterHeating`, `appliances`, `lighting`, `spaceCooling`) ;
-- `federal/sales-tax` (`gstRate`), `ontario/sales-tax` (`hstRate`) et `quebec/sales-tax` (`qstRate`), que la tâche 3.7 complète de son panier.
+- `federal/sales-tax` (`gstRate`), `ontario/sales-tax` (`hstRate`) et `quebec/sales-tax` (`qstRate`), que la tâche 3.7 complète des règles de son panier (ci-dessous).
+
+## Le panier et ses taxes de vente
+
+Écrits par la tâche 3.7, selon la méthode de [`docs/methods/panier.md`](../docs/methods/panier.md) (décision du mainteneur du 2026-11-26), qui dit comment le calcul les lit.
+
+- `federal/household-spending`, le panier de l'Enquête sur les dépenses des ménages de 2023 au Canada (Statistique Canada, autorité B), en dollars par an : `consumerPriceIndex`, une liste de groupes `{ "year": ..., "index": ... }` (l'IPC d'ensemble, moyenne annuelle) d'années qui se suivent, lue par sa place (tâche 3.9) : la première est l'année de l'enquête, celle des dollars du panier publié et du revenu de référence ; la deuxième, celle des dollars de `incomeDeciles` ; la dernière, celle des dollars du panier calculé, l'année qui précède le fichier ; l'année de chaque groupe ne fait que nommer son indice et ne compte pas dans la confiance ; `incomeDeciles`, dix groupes `{ "meanIncome": ... }` du premier au dixième décile (le revenu total moyen de l'Enquête canadienne sur le revenu, en dollars constants de 2024) ; `quintiles`, cinq groupes du premier au cinquième quintile, chacun avec la dépense moyenne par ménage de chaque catégorie du panier (une cellule supprimée par Statistique Canada, `F`, s'omet, jamais estimée) ; `householdTypes` (`coupleWithChildren`, `loneParent`) avec les catégories des enfants (`childrensClothing`, `toys`) ; `storeFood`, le `total` des aliments achetés au magasin et chaque catégorie d'aliments taxable. La citation d'une valeur copie sa ligne entière du CSV de Statistique Canada, telle que la capture la garde (`tools/capture --http --csv-where`).
+- `federal/sales-tax` `$.taxableStoreFood` : la part taxable (1, toute la catégorie) de chaque catégorie d'aliments de `storeFood` qui est taxable ; les autres aliments sont détaxés des deux côtés.
+- `ontario/sales-tax` `$.pointOfSaleRebates` : le taux remis au point de vente sur une catégorie du panier, la partie provinciale de la TVH (`books`, `childrensClothing`).
+- `quebec/sales-tax` `$.basketRates` : le taux de la TVQ d'une catégorie du panier qui s'écarte de `qstRate`, une valeur citée (`books`) ou des périodes d'effet bornées au jour (`otherPaperArticles`, détaxé le 15 juillet 2026).
+
+Une catégorie du panier sans règle propre a le taux général de son côté.
+
+## L'auto et son carburant
+
+Écrits par la tâche 3.11, selon la décision du mainteneur du 2026-11-26 ([`docs/research/auto.md`](../docs/research/auto.md)), en dollars par auto, par titulaire ou par litre :
+
+- `ontario/vehicle` : `plateRenewal`, le droit annuel de la plaque d'une voiture de tourisme ; `driversLicence`, le droit de renouvellement du permis (`fee`) et sa durée en années (`validityYears`), dont le calcul compte la part d'une année ; `insurancePremium`, la prime estimée d'une auto (ci-dessous) ;
+- `quebec/vehicle` : `registration`, le coût total de l'immatriculation d'un véhicule de promenade dans une municipalité desservie par le transport en commun, contribution d'assurance de la SAAQ comprise ; `driversLicence`, le coût annuel d'un permis de classe 5 sans point d'inaptitude ; `registrationReduction`, la réduction de l'immatriculation, des périodes d'effet (`periods`, `amount`) bornées aux mois des renouvellements qu'elle touche, que le calcul compte au mois sur l'année du fichier ; `insurancePremium`, la prime estimée d'une auto ;
+- `gatineau/vehicle` : `registrationTax`, la taxe de la Ville sur l'immatriculation d'un véhicule de promenade ;
+- `<ville>/fuel` : `gasolinePricePerLitre`, le prix moyen de l'essence ordinaire, taxes comprises, en dollars par litre ;
+- `federal/vehicle` : `fuelConsumptionLitresPer100Kilometres`, la consommation moyenne sur route d'une voiture à essence, la même des deux côtés.
+
+La prime, le prix de l'essence et tout prix courant portent `validUntil` ; un droit fixé pour l'année n'en porte pas.
+
+## Le transport en commun
+
+Écrit par la tâche 3.12 ([`docs/research/transport-en-commun.md`](../docs/research/transport-en-commun.md), qui donne la règle proposée du poste). Un fichier par réseau, `ottawa/transit` (OC Transpo, tarifs du budget adopté de la Ville d'Ottawa) et `gatineau/transit` (STO), en dollars :
+
+- `periods` : les tarifs par période d'effet, une seule en 2026 (janvier à décembre), sans `validUntil`, comme un tarif d'électricité : `adultMonthlyPass`, le laissez-passer mensuel au tarif adulte régulier (à Ottawa, aussi le maximum d'un mois de passages payés par carte) ; `adultSingleFare`, un passage adulte payé par carte (Ottawa) ou par le porte-monnaie électronique (Gatineau) ; à Ottawa, `preTeenSingleFare`, le passage d'un préadolescent ; à Gatineau, `studentMonthlyPass` et `studentSingleFare`, les tarifs d'un étudiant à temps complet ;
+- les âges, hors des périodes : `childFreeUpToAge`, l'âge le plus élevé du passage gratuit d'un enfant (à Gatineau, accompagné d'une personne qui paie) ; à Ottawa, `preTeenUpToAge`, la fin du tarif des préadolescents, le tarif adulte valant au-delà ; à Gatineau, `studentUpToAge`, la fin du tarif étudiant.
+
+Ce qui vaut entre les deux réseaux (un abonnement accepté sur les deux, un passage payé au réseau où il commence) est une règle, sans valeur : elle est citée dans la recherche. Les valeurs des enfants ne servent au calcul que si le transport des enfants est compté (la spec ne compte que celui des adultes).
+
+## Au-delà de l'argent : `data/beyond-money/<année>.json`
+
+Écrit par la tâche 3.15 ([`docs/research/au-dela-de-l-argent.md`](../docs/research/au-dela-de-l-argent.md)) : ce qui change d'un côté de la rivière à l'autre sans être un montant du calcul (la langue de l'école, le délai de carence de l'assurance maladie, l'encadrement des loyers...), pour la page « Au-delà de l'argent » du site (spec, section 5). Ce n'est pas une donnée du calcul : le fichier est du texte, que le format des fichiers du catalogue refuse. Il est donc hors du catalogue, comme les cas de référence : jamais embarqué, ni lu par l'API, ni compté dans l'édition. La phase 4 décide comment le site le lit (au build, depuis le dépôt).
+
+Un fichier par année, `data/beyond-money/<année>.json`, un objet de deux champs, `year` (l'année du nom du fichier, un nombre) et `points`, la liste des points, au moins un. Chaque point a exactement ces champs :
+
+| Champ | Contenu |
+|---|---|
+| `id` | identifiant unique dans le fichier, des mots en minuscules et chiffres séparés par un tiret (`school-language`) ; le site peut en faire l'ancre ou l'URL du point |
+| `title` | le titre du point, en français |
+| `recordedOn` | la date du relevé du point, `aaaa-mm-jj` |
+| `ottawa` et `gatineau`, ou `bothSides` | la règle de chaque côté, ou une règle qui vaut des deux côtés (les ponts), seule |
+| `newcomer` | ce que la règle change pour un foyer qui arrive, en français |
+
+Chaque côté (`ottawa`, `gatineau`, `bothSides`) a exactement deux champs : `rule`, la règle écrite par nous en une ou deux phrases, et `citations`, la liste de ses citations, au moins une. Une citation a les champs d'une [citation](#citation) des fichiers de données, mêmes règles : sa source au registre, sa `quote` dans le `text.txt` de sa capture, son interprétation (1 pour une règle lue telle quelle, 3 pour une règle qu'on en déduit, avec sa justification), sa vérification (un agent n'écrit que `captured`), et `validUntil` pour un chiffre qui vieillit. Aucun texte n'a de tiret cadratin. Les textes `rule` et `newcomer` ne disent que ce que leurs citations prouvent ; un point qu'aucune source capturée ne prouve n'entre pas, et la recherche dit pourquoi.
+
+Un test (`BeyondMoneyTests`, par `BeyondMoney`) vérifie chaque fichier de `data/beyond-money/` : son nom et son année, chaque champ connu et présent, l'identifiant unique, un côté de chaque côté ou `bothSides` seul, chaque citation construite comme le domaine la construit (`Citation`, `Interpretation`, `Verification`), sa source au registre, sa capture intacte et sa citation dans son texte ; il vérifie aussi que le catalogue ne lit aucun de ces fichiers.
+
+## Estimations
+
+Une valeur qu'aucune source ne donne pour le foyer, et que la comparaison estime, cite une source d'autorité D, « notre estimation » (D3) :
+
+- la source D a pour adresse sa méthode dans le dépôt, `https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/<méthode>.md`, un fichier qui existe ; son éditeur est `Ottawa vs Gatineau` ;
+- une méthode a une source D par valeur estimée qui ne lit pas la même capture (une par côté pour l'assurance, `estimation-assurance-auto-ottawa` et `estimation-assurance-auto-gatineau`) ;
+- la citation d'une valeur estimée nomme la capture de la valeur publiée que la méthode retient et copie le texte qui la donne, comme toute citation : une citation n'a qu'une capture ;
+- son interprétation est de niveau 3, et sa justification dit la règle de la méthode.
+
+Un test (`ReferenceDataTests`, par `Estimates`) vérifie chaque source D : son adresse, sa méthode qui existe, et le niveau 3 de chaque citation qui la nomme. Une estimation qui lirait plusieurs captures pour une seule valeur n'a pas encore de forme : la tâche qui en a besoin l'écrit ici.
 
 ## Citation
 
@@ -213,7 +275,7 @@ La comparaison est exacte, à une normalisation près : toute suite d'espaces de
 `ReferenceCatalog.Edition` donne les années présentes et l'empreinte SHA-256 des fichiers embarqués : l'empreinte de la liste que `sha256sum` écrit pour eux, triés par chemin. La même commande la recalcule depuis la racine d'un clone :
 
 ```text
-find data -name '*.json' -not -path 'data/captures/*' -not -path 'data/reference-cases/*' | LC_ALL=C sort | xargs sha256sum | sha256sum
+find data -name '*.json' -not -path 'data/captures/*' -not -path 'data/reference-cases/*' -not -path 'data/beyond-money/*' | LC_ALL=C sort | xargs sha256sum | sha256sum
 ```
 
 ## Lire les données dans le code

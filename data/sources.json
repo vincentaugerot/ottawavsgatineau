@@ -87,7 +87,7 @@
       "title": "Bulletin d’information 2026-4, Introduction de mesures fiscales pour soutenir les Québécois face à la hausse du coût de la vie et harmonisation avec certaines mesures fiscales fédérales annoncées dans la Mise à jour économique du printemps de 2026",
       "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4.pdf",
       "authority": "A",
-      "authorityJustification": "Bulletin d’information du 25 mai 2026 du ministère des Finances du Québec, qui conçoit la politique fiscale du Québec et y annonce les mesures fiscales que la législation reprendra : il instaure le versement spécial pour l’épicerie et l’énergie et en fixe le montant, les conditions d’admissibilité et la date de versement ; aucune valeur n’en est citée, il justifie d’écarter ce versement des cas (travail E de la phase 3).",
+      "authorityJustification": "Bulletin d’information du 25 mai 2026 du ministère des Finances du Québec, qui conçoit la politique fiscale du Québec et y annonce les mesures fiscales que la législation reprendra : il instaure le versement spécial pour l’épicerie et l’énergie et en fixe le montant, les conditions d’admissibilité et la date de versement ; il justifie d’écarter ce versement des cas (travail E de la phase 3), et il annonce la détaxation dans le régime de la TVQ, au 15 juillet 2026, de certains aliments et du papier hygiénique et des mouchoirs en papier (tâche 3.7).",
       "language": "fr"
     },
     {
@@ -96,7 +96,7 @@
       "title": "Soutenir les Québécois face à la hausse du coût de la vie : document explicatif",
       "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4_Information_complementaire.pdf",
       "authority": "A",
-      "authorityJustification": "Document explicatif du 25 mai 2026 du ministère des Finances du Québec, publié avec son bulletin d’information 2026-4 : il présente le versement spécial pour l’épicerie et l’énergie, ses montants par type de ménage et le crédit d’impôt pour la solidarité de juillet 2025 à juin 2026 qui y donne droit ; aucune valeur n’en est citée, il justifie d’écarter ce versement des cas (travail E de la phase 3).",
+      "authorityJustification": "Document explicatif du 25 mai 2026 du ministère des Finances du Québec, publié avec son bulletin d’information 2026-4 : il présente le versement spécial pour l’épicerie et l’énergie, ses montants par type de ménage et le crédit d’impôt pour la solidarité de juillet 2025 à juin 2026 qui y donne droit, ce qui justifie d’écarter ce versement des cas (travail E de la phase 3), et il annonce la réduction de 50 $ des renouvellements d’immatriculation des véhicules de promenade du 1er septembre 2026 au 31 août 2027, citée par data/2026/quebec/vehicle.json (tâche 3.11).",
       "language": "fr"
     },
     {
@@ -1088,6 +1088,609 @@
       "authority": "A",
       "authorityJustification": "Décision de la Commission de l’énergie de l’Ontario, qui fixe les tarifs d’Enbridge Gas : le barème du tarif 1 (zone EGD) et l’avenant d’ajustement du coût du gaz en vigueur le 1er juillet 2026.",
       "language": "en"
+    },
+    {
+      "id": "cra-rc4022",
+      "publisher": "Agence du revenu du Canada",
+      "title": "RC4022, Renseignements généraux sur la TPS/TVH pour les inscrits",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4022/renseignements-generaux-tps-tvh-inscrits.html",
+      "authority": "A",
+      "authorityJustification": "Guide de l’Agence du revenu du Canada, qui administre la TPS et la TVH : il donne des exemples de fournitures taxables, détaxées et exonérées, que la TVH de l’Ontario suit.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-remises-point-de-vente",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "TVH : Remises au point de vente de l’Ontario",
+      "url": "https://www.ontario.ca/fr/document/taxe-de-vente-harmonisee-tvh/tvh-remises-au-point-de-vente-de-lontario",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe la partie provinciale de la TVH et ses remises au point de vente : le taux remis et les articles qui y donnent droit.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-edm-quintiles-2023",
+      "publisher": "Statistique Canada",
+      "title": "Dépenses des ménages selon le quintile de revenu du ménage, Canada, régions et provinces (tableau 11-10-0223-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100223-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie de l’Enquête sur les dépenses des ménages de 2023, par quintile de revenu avant impôt ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-edm-types-menage-2023",
+      "publisher": "Statistique Canada",
+      "title": "Dépenses des ménages selon le type de ménage (tableau 11-10-0224-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100224-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie de l’Enquête sur les dépenses des ménages de 2023, par type de ménage ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-edm-aliments-2023",
+      "publisher": "Statistique Canada",
+      "title": "Dépenses alimentaires détaillées, Canada, régions et provinces (tableau 11-10-0125-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100125-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de chaque catégorie d’aliments de l’Enquête sur les dépenses des ménages de 2023 ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-ecr-deciles-2023",
+      "publisher": "Statistique Canada",
+      "title": "Limite supérieure du revenu, part du revenu et revenu moyen selon le type de famille économique et le décile de revenu (tableau 11-10-0192-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100192-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : le revenu moyen de chaque décile de l’Enquête canadienne sur le revenu ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-ipc-annuel",
+      "publisher": "Statistique Canada",
+      "title": "Indice des prix à la consommation, moyenne annuelle, non désaisonnalisé (tableau 18-10-0005-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100005-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : l’indice des prix à la consommation, moyenne de chaque année ; l’archive CSV officielle en français, que l’outil télécharge en HTTP (le visualiseur du tableau refuse Chromium sans interface).",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-droits-permis-immatriculation",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Droits des permis de conduire et des certificats d’immatriculation",
+      "url": "https://www.ontario.ca/fr/page/droits-des-permis-de-conduire-et-des-certificats-dimmatriculation",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe par règlement les droits du permis de conduire et de l’immatriculation : le droit de renouvellement du permis et celui de la plaque d’un véhicule de tourisme, ramené à 0 $ depuis le 13 mars 2022, et le renouvellement automatique de la plaque.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-renouveler-permis-conduire",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Renouveler votre permis de conduire",
+      "url": "https://www.ontario.ca/fr/page/renouveler-permis-de-conduire",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui délivre le permis de conduire : sa durée de validité de cinq ans et le droit qu’en coûte le renouvellement.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-immatriculer-vehicule",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Immatriculer un véhicule : certificat et plaque d’immatriculation",
+      "url": "https://www.ontario.ca/fr/page/immatriculer-un-vehicule-certificat-et-plaque-dimmatriculation",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui immatricule les véhicules : les droits du certificat et de la plaque qu’un nouvel arrivant paie à la première immatriculation.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-vehicule-exterieur",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Immatriculer un véhicule provenant de l’extérieur de l’Ontario",
+      "url": "https://www.ontario.ca/fr/page/immatriculer-un-vehicule-provenant-de-lexterieur-de-lontario",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui immatricule les véhicules : ce qu’exige l’immatriculation d’un véhicule venu d’une autre province, dont le certificat de sécurité et la taxe de vente au détail d’un véhicule acheté d’un particulier ; aucune valeur n’en est citée, elle justifie la note sur le nouvel arrivant.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-echange-permis",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Échange d’un permis de conduire non délivré par la province de l’Ontario",
+      "url": "https://www.ontario.ca/fr/page/echange-dun-permis-de-conduire-non-delivre-par-la-province-de-lontario",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui délivre le permis de conduire : l’échange du permis d’une autre province par un nouvel arrivant ; aucune valeur n’en est citée, elle justifie la note sur le nouvel arrivant.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-taxe-essence",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Taxe sur l’essence",
+      "url": "https://www.ontario.ca/fr/document/taxe-sur-lessence",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement de l’Ontario, qui fixe et perçoit la taxe sur l’essence : son taux par litre d’essence sans plomb, compris dans le prix affiché à la pompe.",
+      "language": "fr"
+    },
+    {
+      "id": "finances-canada-suspension-accise-carburant-2026",
+      "publisher": "Ministère des Finances du Canada",
+      "title": "Suspension temporaire de la taxe d’accise fédérale sur le carburant",
+      "url": "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/04/suspension-temporaire-de-la-taxe-daccise-federale-sur-le-carburant.html",
+      "authority": "A",
+      "authorityJustification": "Communiqué d’avril 2026 du ministère des Finances du Canada, qui conçoit la taxe d’accise fédérale : son taux de 10 cents le litre d’essence, intégré au prix à la pompe, et sa suspension du 20 avril au 7 septembre 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "canada-prolongation-accise-carburant-2026",
+      "publisher": "Gouvernement du Canada",
+      "title": "Le gouvernement du Canada prolonge l’allègement de la taxe d’accise fédérale sur l’essence, le combustible diesel et les carburants d’aviation",
+      "url": "https://www.canada.ca/fr/sante-canada/nouvelles/2026/09/le-gouvernement-du-canada-prolonge-lallegement-de-la-taxe-daccise-federale-sur-lessence-le-combustible-diesel-et-les-carburants-daviation-pour-les-.html",
+      "authority": "A",
+      "authorityJustification": "Communiqué du 9 septembre 2026 du gouvernement du Canada, publié sur canada.ca : la prolongation de la suspension de la taxe d’accise fédérale sur l’essence jusqu’au 31 janvier 2027, puis 5 cents le litre jusqu’au 31 mars 2027 et 10 cents à partir du 1er avril 2027.",
+      "language": "fr"
+    },
+    {
+      "id": "gatineau-budget-2026",
+      "publisher": "Ville de Gatineau",
+      "title": "Budget 2026",
+      "url": "https://www.gatineau.ca/docs/guichet_municipal/administration_municipale/budget/budget_2026/budget.fr-CA.pdf",
+      "authority": "A",
+      "authorityJustification": "Document budgétaire de la Ville de Gatineau, qui impose par règlement la taxe sur l’immatriculation des véhicules de promenade de ses résidents, perçue par la SAAQ : son montant de 90 $ en 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "gazette-quebec-2024-contributions-assurance",
+      "publisher": "Éditeur officiel du Québec",
+      "title": "Gazette officielle du Québec, partie 2, 16 octobre 2024 : Règlement modifiant le Règlement sur les contributions d’assurance",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2024F/84258.pdf",
+      "authority": "A",
+      "authorityJustification": "Règlement de la Société de l’assurance automobile du Québec, publié à la Gazette officielle : les contributions d’assurance annuelles du permis de conduire et de l’immatriculation de 2025 à 2027, et leur indexation.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-saaq-permis-2026",
+      "publisher": "Société de l’assurance automobile du Québec",
+      "title": "Permis de conduire : 462 M$ en économie pour les Québécois en 2026",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/permis-de-conduire-462-m-en-economie-pour-les-quebecois-en-2026-67165",
+      "authority": "A",
+      "authorityJustification": "Communiqué du 20 novembre 2025 de la SAAQ, qui fixe les contributions d’assurance, publié sur quebec.ca : la réduction de 75 % de la contribution d’assurance du permis de conduire des classes 5 et 6 en 2026 ; le site de la SAAQ refuse l’outil de capture.",
+      "language": "fr"
+    },
+    {
+      "id": "saaq-contributions-assurance",
+      "publisher": "Société de l’assurance automobile du Québec",
+      "title": "Contributions d’assurance",
+      "url": "https://saaq.gouv.qc.ca/accident-route/regime-public-assurance-automobile/contributions-assurance",
+      "authority": "A",
+      "authorityJustification": "Page de la SAAQ, qui fixe et perçoit les contributions d’assurance et les droits du permis et de l’immatriculation : le coût total du permis de conduire de classe 5 et de l’immatriculation d’un véhicule de promenade en 2026, et ce qui les compose ; le site présente une vérification anti-robot à l’outil, et le mainteneur l’a enregistrée en PDF depuis son navigateur (capture 2026-11-27-saaq-contributions-assurance-texte).",
+      "language": "fr"
+    },
+    {
+      "id": "regie-energie-essence-ordinaire-2026",
+      "publisher": "Régie de l’énergie du Québec",
+      "title": "Prix moyen de l’essence ordinaire par région administrative, 2026",
+      "url": "https://www.regie-energie.qc.ca/storage/app/media/consommateurs/informations-pratiques/prix-petrole/Tableaux/region-administrative/ordinaire/prix-moyen/ordinaire_moyen2026.pdf",
+      "authority": "B",
+      "authorityJustification": "Tableau de la Régie de l’énergie, organisme public qui relève les prix de l’essence au Québec sans les fixer : le prix moyen de l’essence ordinaire, taxes comprises, par semaine et par mois, de chaque région administrative, dont l’Outaouais.",
+      "language": "fr"
+    },
+    {
+      "id": "regie-energie-rapport-petrole-2025",
+      "publisher": "Régie de l’énergie du Québec",
+      "title": "Rapport annuel sur l’évolution du marché au détail d’essence ou de carburant diesel au 31 décembre 2025",
+      "url": "https://www.regie-energie.qc.ca/storage/app/media/PP/rapport-annuel-au-ministre-pp-2025-20260130.pdf",
+      "authority": "B",
+      "authorityJustification": "Rapport du 30 janvier 2026 de la Régie de l’énergie, organisme public qui relève les prix de l’essence au Québec sans les fixer : le prix mensuel moyen de l’essence ordinaire de 2025 par sous-région de l’Outaouais, dont Gatineau à moins de 15 km de l’Ontario.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-prix-detail-essence",
+      "publisher": "Statistique Canada",
+      "title": "Prix de détail moyens mensuels de l’essence et du mazout selon la région géographique (tableau 18-10-0001-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100001-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : le prix de détail moyen mensuel de l’essence ordinaire en libre-service, taxes comprises, de la partie ontarienne d’Ottawa-Gatineau ; l’archive CSV officielle en français, que l’outil télécharge en HTTP.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-edm-provinces-2023",
+      "publisher": "Statistique Canada",
+      "title": "Dépenses des ménages, Canada, régions et provinces (tableau 11-10-0222-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100222-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne par ménage de 2023 en primes d’assurance de véhicules, en frais d’immatriculation et en essence, au Québec et en Ontario ; l’archive CSV officielle en français, que l’outil télécharge en HTTP.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-voitures-quebec",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur des transports, Québec, tableau 21 : Variables explicatives des voitures",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=tran&juris=qc&year=2023&rn=21&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc de voitures du Québec, leur distance moyenne annuelle et leur consommation moyenne de carburant sur route, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-voitures-ontario",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur des transports, Ontario, tableau 21 : Variables explicatives des voitures",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=tran&juris=on&year=2023&rn=21&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc de voitures de l’Ontario, leur distance moyenne annuelle et leur consommation moyenne de carburant sur route, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-voitures-canada",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur des transports, Canada, tableau 32 : Variables explicatives des voitures",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=tran&juris=ca&year=2023&rn=32&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc de voitures du Canada, leur distance moyenne annuelle et leur consommation moyenne de carburant sur route, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "fsra-prime-moyenne-assurance-automobile",
+      "publisher": "Autorité ontarienne de réglementation des services financiers",
+      "title": "Votre prime moyenne d’assurance automobile",
+      "url": "https://www.fsrao.ca/fr/pour-les-consommateurs/assurance-automobile/tarification-de-votre-assurance-automobile/votre-prime-moyenne",
+      "authority": "B",
+      "authorityJustification": "Page de l’ARSF, organisme public qui approuve les tarifs des assureurs automobiles de l’Ontario sans fixer les primes : la prime moyenne d’assurance automobile de l’Ontario, toutes garanties comprises, que l’estimation estimation-assurance-auto-ottawa retient ; le site refuse l’outil de capture (403 à Chromium et en HTTP), et le mainteneur l’a enregistrée en PDF depuis son navigateur (capture 2026-11-27-fsra-prime-moyenne-texte).",
+      "language": "fr"
+    },
+    {
+      "id": "amf-rapport-tarification-assurance-automobile-2025",
+      "publisher": "Autorité des marchés financiers",
+      "title": "Rapport annuel : Tarification de l’assurance automobile 2025",
+      "url": "https://lautorite.qc.ca/fileadmin/lautorite/grand_public/publications/organisation/rapports-annuels/autorite/Rapport-annuel-Tarification-assurance-automobile-2025.pdf",
+      "authority": "B",
+      "authorityJustification": "Rapport de l’Autorité des marchés financiers, organisme public qui encadre les assureurs du Québec sans fixer leurs primes : l’évolution des primes d’assurance automobile des dommages matériels au Québec ; aucune valeur n’en est citée, la méthode docs/methods/assurance-auto.md retenant le GAA ; le site refuse l’outil de capture (403 à Chromium et en HTTP), et le mainteneur l’a téléchargé (capture 2026-11-27-amf-rapport-tarification-assurance-automobile-2025).",
+      "language": "fr"
+    },
+    {
+      "id": "gaa-cout-voitures-tourisme",
+      "publisher": "Groupement des assureurs automobiles",
+      "title": "Coût de l’assurance pour les voitures de tourisme",
+      "url": "https://gaa.qc.ca/fr/statistiques/cout-de-l-assurance-automobile/cout-de-l-assurance-pour-les-voitures-de-tourisme/",
+      "authority": "C",
+      "authorityJustification": "Page du Groupement des assureurs automobiles, organisme privé à qui la Loi sur l’assurance automobile confie le plan statistique des assureurs du Québec : la prime moyenne d’assurance des dommages matériels d’une voiture de tourisme en 2025, et par garantie ; source privée reconnue, qui ne fixe aucune prime.",
+      "language": "fr"
+    },
+    {
+      "id": "gaa-tarification-regions",
+      "publisher": "Groupement des assureurs automobiles",
+      "title": "Critères de tarification : selon les régions",
+      "url": "https://gaa.qc.ca/fr/statistiques/criteres-de-tarification/selon-les-regions/",
+      "authority": "C",
+      "authorityJustification": "Page du Groupement des assureurs automobiles, organisme privé qui tient le plan statistique des assureurs du Québec : la prime moyenne de toutes les localisations en 2025, sans tableau par région ; aucune valeur n’en est citée, elle justifie de prendre la moyenne du Québec.",
+      "language": "fr"
+    },
+    {
+      "id": "gaa-regime-mixte",
+      "publisher": "Groupement des assureurs automobiles",
+      "title": "Le régime mixte d’assurance auto du Québec",
+      "url": "https://gaa.qc.ca/fr/lassurance-auto-au-quebec/le-regime-mixte-d-assurance-auto-du-quebec/",
+      "authority": "C",
+      "authorityJustification": "Page du Groupement des assureurs automobiles, organisme privé qui tient le plan statistique des assureurs du Québec : le partage entre les dommages corporels, couverts par la SAAQ, et les dommages matériels, couverts par les assureurs privés ; aucune valeur n’en est citée.",
+      "language": "fr"
+    },
+    {
+      "id": "gaa-dommages-materiels",
+      "publisher": "Groupement des assureurs automobiles",
+      "title": "L’assurance pour les dommages matériels",
+      "url": "https://gaa.qc.ca/fr/lassurance-auto-au-quebec/lassurance-pour-les-dommages-materiels/",
+      "authority": "C",
+      "authorityJustification": "Page du Groupement des assureurs automobiles, organisme privé qui tient le plan statistique des assureurs du Québec : la responsabilité civile minimale de 50 000 $ et les garanties facultatives ; aucune valeur n’en est citée.",
+      "language": "fr"
+    },
+    {
+      "id": "estimation-assurance-auto-ottawa",
+      "publisher": "Ottawa vs Gatineau",
+      "title": "Méthode : l’assurance automobile, estimation de la prime à Ottawa",
+      "url": "https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/assurance-auto.md",
+      "authority": "D",
+      "authorityJustification": "Notre estimation (docs/methods/assurance-auto.md) : aucun assureur ne publie la prime d’un foyer donné, et la comparaison prend pour chaque auto d’Ottawa la prime moyenne de l’Ontario, toutes garanties, que publie l’ARSF ; sa citation nomme la capture de cette moyenne.",
+      "language": "fr"
+    },
+    {
+      "id": "estimation-assurance-auto-gatineau",
+      "publisher": "Ottawa vs Gatineau",
+      "title": "Méthode : l’assurance automobile, estimation de la prime à Gatineau",
+      "url": "https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/assurance-auto.md",
+      "authority": "D",
+      "authorityJustification": "Notre estimation (docs/methods/assurance-auto.md) : aucun assureur ne publie la prime d’un foyer donné, et la comparaison prend pour chaque auto de Gatineau la prime moyenne des dommages matériels d’une voiture de tourisme au Québec que publie le GAA, le préjudice corporel étant payé à la SAAQ ; sa citation nomme la capture de cette moyenne.",
+      "language": "fr"
+    },
+    {
+      "id": "bac-modifications-assurance-ontario-2026",
+      "publisher": "Bureau d’assurance du Canada",
+      "title": "Modifications de l’assurance automobile en Ontario",
+      "url": "https://bac.ibc.ca/enjeux-et-lobbyisme/assurance-automobile/modifications-de-l-assurance-automobile-en-ontario",
+      "authority": "C",
+      "authorityJustification": "Page du Bureau d’assurance du Canada, association privée des assureurs de dommages, source privée reconnue : les indemnités d’accident légales de l’Ontario qui deviennent facultatives au 1er juillet 2026 ; aucune valeur n’en est citée.",
+      "language": "fr"
+    },
+    {
+      "id": "bac-assurance-obligatoire",
+      "publisher": "Bureau d’assurance du Canada",
+      "title": "Exigences relatives à l’assurance automobile obligatoire",
+      "url": "https://bac.ibc.ca/principes-de-base-de-l-assurance/assurance-automobile/types-d-assurance-automobile/exigences-relatives-a-l-assurance-automobile-obligatoire",
+      "authority": "C",
+      "authorityJustification": "Page du Bureau d’assurance du Canada, association privée des assureurs de dommages, source privée reconnue : qui assure quoi au Québec, entre l’assureur public et les assureurs privés, et en Ontario ; aucune valeur n’en est citée.",
+      "language": "fr"
+    },
+    {
+      "id": "ottawa-budget-adopte-2026",
+      "publisher": "Ville d’Ottawa",
+      "title": "Budget adopté 2026",
+      "url": "https://documents.ottawa.ca/sites/default/files/2026%20Adopted%20Budget%20Book%20French%20Condensed.pdf",
+      "authority": "A",
+      "authorityJustification": "Budget de la Ville d’Ottawa adopté par le Conseil le 10 décembre 2025 : la Ville fixe les tarifs d’OC Transpo, son service de transport en commun, dont le tableau « Service de transport en commun – Frais d'utilisation » donne les tarifs de 2026 et leur date d’entrée en vigueur ; le site d’OC Transpo refuse l’outil de capture (HTTP 403).",
+      "language": "fr"
+    },
+    {
+      "id": "sto-grille-tarifaire-2026",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Tarifs 2026",
+      "url": "https://www.sto.ca/site/assets/files/2177/n_grille_complete_tarifs_2026_web_-_fr.pdf",
+      "authority": "A",
+      "authorityJustification": "Grille des tarifs de la STO, qui fixe les tarifs de son réseau : les titres de 2026 et leur période de validité, du 1er janvier au 31 décembre.",
+      "language": "fr"
+    },
+    {
+      "id": "sto-tarifs-reguliers",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Tarifs réguliers",
+      "url": "https://www.sto.ca/tarifs/grille/reguliers/",
+      "authority": "A",
+      "authorityJustification": "Page de la STO, qui fixe les tarifs de son réseau : l’abonnement mensuel et le porte-monnaie électronique au tarif régulier, et ce que chacun permet sur le réseau d’OC Transpo.",
+      "language": "fr"
+    },
+    {
+      "id": "sto-tarifs-etudiants",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Tarifs étudiants",
+      "url": "https://www.sto.ca/tarifs/grille/etudiants/",
+      "authority": "A",
+      "authorityJustification": "Page de la STO, qui fixe les tarifs de son réseau : l’abonnement mensuel et le porte-monnaie électronique des étudiants de 20 ans et moins.",
+      "language": "fr"
+    },
+    {
+      "id": "sto-voyager-avec-oc-transpo",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Voyager avec OC Transpo",
+      "url": "https://www.sto.ca/infos-pratiques/services-complementaires/voyager-avec-oc-transpo/",
+      "authority": "A",
+      "authorityJustification": "Page de la STO, partie à l’entente avec OC Transpo : les titres de la STO acceptés ou refusés sur le réseau d’OC Transpo et les titres d’OC Transpo acceptés ou refusés sur le sien ; aucune valeur n’en est citée, elle fonde la règle du passage d’une rive à l’autre (docs/research/transport-en-commun.md).",
+      "language": "fr"
+    },
+    {
+      "id": "sto-programme-fidelite",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Programme FIDÉLITÉ",
+      "url": "https://www.sto.ca/tarifs/programme-fidelite/",
+      "authority": "A",
+      "authorityJustification": "Page de la STO sur son abonnement annuel : l’adhésion est fermée et le programme n’est pas reconduit en 2027 ; aucune valeur n’en est citée, elle écarte l’abonnement annuel pour un nouvel arrivant.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-admission-conseils-scolaires",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "5. Admission dans les conseils scolaires et renseignements sur les programmes et les cours offerts",
+      "url": "https://www.ontario.ca/fr/document/les-ecoles-de-lontario-de-la-maternelle-et-du-jardin-denfants-la-12e-annee/admission-dans-conseils-scolaires-et-renseignements",
+      "authority": "A",
+      "authorityJustification": "Chapitre du document « Les écoles de l’Ontario, de la maternelle et du jardin d’enfants à la 12e année : Politiques et programmes » du ministère de l’Éducation de l’Ontario, qui fixe les conditions d’admission dans les conseils scolaires de langue anglaise et de langue française.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-admissibilite-enseignement-anglais",
+      "publisher": "Gouvernement du Québec",
+      "title": "Admissibilité à l’enseignement en anglais",
+      "url": "https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/accompagnement-soutien-eleves/admissibilite-enseignement-anglais/a-propos",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du ministère de l’Éducation, qui applique la Charte de la langue française à l’enseignement et délivre les déclarations d’admissibilité à l’enseignement en anglais.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-maternelle-jardin-enfants",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Maternelle et jardin d’enfants",
+      "url": "https://www.ontario.ca/fr/page/maternelle-et-jardin-denfants",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère de l’Éducation de l’Ontario, qui fixe le programme de la maternelle et du jardin d’enfants et l’âge de la fréquentation scolaire obligatoire.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-maternelle-4-ans",
+      "publisher": "Gouvernement du Québec",
+      "title": "Maternelle 4 ans",
+      "url": "https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/maternelle",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du ministère de l’Éducation, qui déploie la maternelle 4 ans et en fixe l’âge d’admission.",
+      "language": "fr"
+    },
+    {
+      "id": "ottawa-plan-services-garde-2025-2029",
+      "publisher": "Ville d’Ottawa",
+      "title": "Le Plan de système de services de garde d’enfants et de la petite enfance 2025-2029",
+      "url": "https://documents.ottawa.ca/sites/default/files/CS-SystemPlan2025-2029_FR.pdf",
+      "authority": "B",
+      "authorityJustification": "Plan de la Ville d’Ottawa, gestionnaire du système de services de garde de la ville, qui tient le registre et la liste d’attente et mesure la demande de places, sans fixer le nombre de places du système pancanadien.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-statistiques-services-garde",
+      "publisher": "Gouvernement du Québec",
+      "title": "Statistiques sur le réseau des services de garde éducatifs à l’enfance",
+      "url": "https://www.quebec.ca/gouvernement/politiques-orientations/plan-action-reseau-services-garde/statistiques",
+      "authority": "B",
+      "authorityJustification": "Page Québec.ca du ministère de la Famille, qui publie le nombre d’enfants en attente au guichet unique par région : une mesure de la demande, que le ministère ne fixe pas.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-places-garde-outaouais",
+      "publisher": "Gouvernement du Québec",
+      "title": "Nombre de services de garde éducatifs à l’enfance et de places offertes : Outaouais",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/famille/publications-adm/Developpement-places/07-outaouais-developpement-places.pdf",
+      "authority": "B",
+      "authorityJustification": "Tableau mensuel du ministère de la Famille, tiré de ses données des permis, qui compte les places offertes de l’Outaouais par type de service : une mesure de l’offre à une date.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-inscrire-assurance-sante",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "S’inscrire à l’Assurance-santé de l’Ontario et obtenir une carte Santé",
+      "url": "https://www.ontario.ca/fr/page/sinscrire-lassurance-sante-de-lontario-et-obtenir-une-carte-sante",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère de la Santé de l’Ontario, qui administre l’Assurance-santé de l’Ontario et en fixe les conditions d’admissibilité.",
+      "language": "fr"
+    },
+    {
+      "id": "cdpdj-delai-carence-sante-2013",
+      "publisher": "Commission des droits de la personne et des droits de la jeunesse",
+      "title": "La conformité du délai de carence imposé par la Loi sur l’assurance maladie du Québec avec les dispositions de la Charte des droits et libertés de la personne",
+      "url": "https://cdpdj.qc.ca/storage/app/media/publications/delai_carence_sante.pdf",
+      "authority": "B",
+      "authorityJustification": "Analyse juridique adoptée par la Commission en mai 2013, un organisme public qui décrit la règle de la Loi sur l’assurance maladie et de son règlement sans la fixer ; la RAMQ, qui l’applique, refuse l’outil de capture.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-loi-2021-chapitre-23",
+      "publisher": "Éditeur officiel du Québec",
+      "title": "Loi concernant principalement l’admissibilité au régime d’assurance maladie et au régime général d’assurance médicaments de certains enfants dont les parents ont un statut migratoire précaire et modifiant la Loi concernant les soins de fin de vie (2021, chapitre 23)",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2021F/75557.pdf",
+      "authority": "A",
+      "authorityJustification": "Loi sanctionnée le 11 juin 2021, publiée à la Gazette officielle du Québec : le texte qui change la règle.",
+      "language": "fr"
+    },
+    {
+      "id": "ircc-soins-sante-systeme-universel",
+      "publisher": "Immigration, Réfugiés et Citoyenneté Canada",
+      "title": "Soins de santé au Canada : Obtenir l’accès au système de soins de santé universel",
+      "url": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/setablir-canada/soins-sante/systeme-universel.html",
+      "authority": "B",
+      "authorityJustification": "Page du ministère fédéral de l’Immigration, qui décrit aux nouveaux arrivants les régimes provinciaux d’assurance maladie sans en fixer les règles.",
+      "language": "fr"
+    },
+    {
+      "id": "sante-canada-couverture-fonds-publics",
+      "publisher": "Santé Canada",
+      "title": "Comment fonctionne la couverture de soins de santé financés par l’État",
+      "url": "https://www.canada.ca/fr/sante-canada/services/systeme-soins-sante/systeme-sante-canadien-assurance-sante/loi-canadienne-sante/comment-fonctionne-couverture-finances-fonds-publics.html",
+      "authority": "B",
+      "authorityJustification": "Page de Santé Canada, qui applique la Loi canadienne sur la santé et décrit la couverture d’une personne qui change de province, que les régimes provinciaux fixent.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-assurance-sante-plus",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Infos sur l’Assurance-santé Plus",
+      "url": "https://www.ontario.ca/fr/page/infos-sur-lassurance-sante-plus",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère de la Santé de l’Ontario, qui administre l’Assurance-santé Plus et en fixe l’admissibilité.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-medicaments-ordonnance",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Obtenez une prise en charge pour vos médicaments d’ordonnance",
+      "url": "https://www.ontario.ca/fr/page/obtenez-une-prise-en-charge-pour-vos-medicaments-dordonnance",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère de la Santé de l’Ontario, qui administre le Programme de médicaments de l’Ontario et en fixe l’admissibilité.",
+      "language": "fr"
+    },
+    {
+      "id": "ramq-ajustement-tarifs-assurance-medicaments-2026",
+      "publisher": "Régie de l’assurance maladie du Québec",
+      "title": "Ajustement des tarifs pour les personnes couvertes par le régime public d’assurance médicaments",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/ajustement-des-tarifs-pour-les-personnes-couvertes-par-le-regime-public-dassurance-medicaments-71515",
+      "authority": "A",
+      "authorityJustification": "Communiqué du 30 juin 2026 de la RAMQ, qui administre le régime public d’assurance médicaments et en fixe la prime, publié sur Québec.ca.",
+      "language": "fr"
+    },
+    {
+      "id": "edsc-ae-maternite-parentales-montant",
+      "publisher": "Emploi et Développement social Canada",
+      "title": "Combien vous pourriez recevoir : Prestations de maternité, d’adoption et parentales de l’assurance-emploi",
+      "url": "https://www.canada.ca/fr/services/prestations/ae/assurance-emploi-maternite-parentales/montant-prestation.html",
+      "authority": "A",
+      "authorityJustification": "Page de canada.ca du ministère fédéral qui administre l’assurance-emploi, avec Service Canada : elle fixe les taux, les maximums et les semaines des prestations de l’année.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-rqap-choix-regime",
+      "publisher": "Gouvernement du Québec",
+      "title": "Choix du régime et types de prestations du Régime québécois d’assurance parentale pour une grossesse ou une naissance",
+      "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/grossesse-parentalite/aide-financiere-prestations/regime-quebecois-assurance-parentale/grossesse-naissance/choix-regime",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du Régime québécois d’assurance parentale, qui verse les prestations et en fixe les semaines et les taux de remplacement.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-memoire-reglement-permis-2024",
+      "publisher": "Ministère des Transports et de la Mobilité durable",
+      "title": "Mémoire au Conseil des ministres : Règlement modifiant le Règlement sur les permis (partie accessible au public)",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/gouvernement/MCE/dossiers-soumis-conseil-ministres/24-25/2024-0186_memoire.pdf",
+      "authority": "A",
+      "authorityJustification": "Mémoire du 4 novembre 2024 de la ministre des Transports, responsable du Code de la sécurité routière, qui en résume la règle ; le site de la SAAQ et LégisQuébec refusent l’outil.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-conduite-hivernale",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Conduite hivernale",
+      "url": "https://www.ontario.ca/fr/page/conduite-hivernale",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère des Transports de l’Ontario, qui fixe les règles de la route et dit ce qu’il recommande pour l’hiver.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-pneus-hiver",
+      "publisher": "Gouvernement du Québec",
+      "title": "Obligations liées aux pneus d’hiver",
+      "url": "https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du gouvernement du Québec, qui fixe l’obligation des pneus d’hiver du Code de la sécurité routière, sa période et son amende.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-services-gouvernementaux-francais",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Services gouvernementaux en français",
+      "url": "https://www.ontario.ca/fr/page/services-gouvernementaux-en-francais",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du gouvernement de l’Ontario, qui applique la Loi sur les services en français et liste les régions désignées du Règlement de l’Ontario 272/25.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-utilisation-autre-langue",
+      "publisher": "Gouvernement du Québec",
+      "title": "Utilisation d’une autre langue que le français par l’administration publique",
+      "url": "https://www.quebec.ca/culture/langue-francaise/portrait-francais-quebec/a-propos-francais/utilisation-autre-langue",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du gouvernement du Québec, qui applique la Charte de la langue française à l’administration publique et en dit les exceptions.",
+      "language": "fr"
+    },
+    {
+      "id": "spac-ponts-passages-rcn",
+      "publisher": "Services publics et Approvisionnement Canada",
+      "title": "Ponts et passages dans la région de la capitale nationale",
+      "url": "https://www.canada.ca/fr/services-publics-approvisionnement/services/infrastructure-immeubles/ponts-quais-barrages/ponts-passages-rcn.html",
+      "authority": "A",
+      "authorityJustification": "Page du ministère fédéral qui possède et entretient les ponts entre Ottawa et Gatineau, avec la Commission de la capitale nationale.",
+      "language": "fr"
+    },
+    {
+      "id": "spac-pont-macdonald-cartier",
+      "publisher": "Services publics et Approvisionnement Canada",
+      "title": "Pont Macdonald-Cartier",
+      "url": "https://www.canada.ca/fr/services-publics-approvisionnement/services/infrastructure-immeubles/ponts-quais-barrages/pont-macdonald-cartier.html",
+      "authority": "A",
+      "authorityJustification": "Page du ministère fédéral qui exploite le pont et en conduit les travaux.",
+      "language": "fr"
+    },
+    {
+      "id": "spac-pont-alexandra-remplacement",
+      "publisher": "Services publics et Approvisionnement Canada",
+      "title": "Pont Alexandra : projet de remplacement",
+      "url": "https://www.canada.ca/fr/services-publics-approvisionnement/services/infrastructure-immeubles/ponts-quais-barrages/pont-alexandra/projet-remplacement.html",
+      "authority": "A",
+      "authorityJustification": "Page du ministère fédéral qui exploite le pont actuel et a conduit le projet de son remplacement jusqu’au 2 novembre 2026, date de son transfert à Logement, Infrastructures et Collectivités Canada.",
+      "language": "fr"
     }
   ]
 }

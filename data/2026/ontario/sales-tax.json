@@ -20,5 +20,45 @@
         "on": "2026-11-26"
       }
     }
+  },
+  "pointOfSaleRebates": {
+    "books": {
+      "value": 0.08,
+      "citation": {
+        "source": "ontario-remises-point-de-vente",
+        "quote": "remise au point de vente de la partie provinciale de 8 % de la TVH sur des articles particuliers, notamment : les livres",
+        "location": "Section « Autres remises au point de vente », premier paragraphe et sa liste",
+        "capture": "2026-11-26-ontario-remises-point-de-vente",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 3,
+          "justification": "Taux remis au point de vente sur les livres, la partie provinciale de 8 % de la TVH, écrit en fraction ; la catégorie « Livres et livres numériques » de l’EDM compte aussi les livres numériques, que la remise ne vise pas (docs/methods/panier.md, section 6)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    },
+    "childrensClothing": {
+      "value": 0.08,
+      "citation": {
+        "source": "ontario-remises-point-de-vente",
+        "quote": "remise au point de vente de la partie provinciale de 8 % de la TVH sur des articles particuliers, notamment : les livres les vêtements et chaussures pour enfants",
+        "location": "Section « Autres remises au point de vente », premier paragraphe et sa liste",
+        "capture": "2026-11-26-ontario-remises-point-de-vente",
+        "recordedOn": "2026-11-26",
+        "interpretation": {
+          "level": 3,
+          "justification": "Taux remis au point de vente sur les vêtements et chaussures pour enfants, la partie provinciale de 8 % de la TVH, écrit en fraction ; l’EDM les compte jusqu’à 14 ans, la remise selon la taille (docs/methods/panier.md, section 6)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-26"
+        }
+      }
+    }
   }
 }

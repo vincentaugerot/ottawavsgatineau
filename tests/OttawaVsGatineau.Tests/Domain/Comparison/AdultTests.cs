@@ -1,6 +1,7 @@
 using OttawaVsGatineau.Domain;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Domain.Transportation;
 
 namespace OttawaVsGatineau.Tests.Domain.Comparison;
 
@@ -49,5 +50,23 @@ public sealed class AdultTests
     public void Refuses_a_workplace_that_is_neither_ottawa_nor_gatineau()
     {
         Should.Throw<DomainException>(() => new Adult(new Money(85000m), (Workplace)3)).Message.ShouldContain("neither Ottawa nor Gatineau");
+    }
+
+    [Fact]
+    public void Holds_its_public_transit_and_equals_only_an_adult_with_the_same()
+    {
+        var adult = new Adult(new Money(55000m), Workplace.Ottawa, new TransitCommute(2));
+
+        adult.Transit.ShouldBe(new TransitCommute(2));
+        adult.ShouldBe(new Adult(new Money(55000m), Workplace.Ottawa, new TransitCommute(2)));
+        adult.ShouldNotBe(new Adult(new Money(55000m), Workplace.Ottawa, new TransitCommute(3)));
+        adult.ShouldNotBe(new Adult(new Money(55000m), Workplace.Ottawa));
+        new Adult(new Money(55000m), Workplace.Ottawa).Transit.ShouldBeNull();
+    }
+
+    [Fact]
+    public void Refuses_public_transit_without_a_workplace()
+    {
+        Should.Throw<DomainException>(() => new Adult(new Money(55000m), null, new TransitCommute(2))).Message.ShouldContain("needs its workplace");
     }
 }

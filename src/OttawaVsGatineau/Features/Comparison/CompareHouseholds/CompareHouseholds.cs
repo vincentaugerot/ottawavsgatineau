@@ -6,6 +6,7 @@ using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Domain.Transportation;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Shared.Messaging;
@@ -37,10 +38,17 @@ namespace OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 // average of the city.
 // HeatingIncluded, from the query string, optional, needing Bedrooms: whether the rent includes the heating of the premises and of
 // the water, false without it.
-// Flat parameters, one per field of each adult and of the dwelling, keep the household in a URL that the site shares as it is
-// (docs/product/spec.md, section 5): ?year=2026&income=85000&workplace=ottawa&secondIncome=55000&secondWorkplace=gatineau&child=1,5
-// &child=3,5,54&bedrooms=three-bedrooms-or-more&ottawaNeighbourhood=orleans-est&gatineauNeighbourhood=le-plateau&heatingIncluded=false.
-// The URL of a household without dwelling stays the same, and a 400 names the field at fault.
+// Car, from the query string, optional and repeated (task 3.14): one car of the household each, in the order given, at most two, its
+// annual mileage in whole kilometres, telework included, from 1 to 100 000: car=15000&car=8000. With one, the comparison has the line
+// "Auto". A car at fault is answered with 400 under car[<index>], from 0.
+// TransitTeleworkDays, from the query string, optional (task 3.14): adult 1 goes to work by public transit, with that many telework days
+// per week, 0 to 5; it needs Workplace, the side of its office. With it, the comparison has the line "Transport en commun".
+// SecondTransitTeleworkDays, from the query string, optional: the same for adult 2, which needs SecondIncome and SecondWorkplace.
+// Flat parameters, one per field of each adult and of the dwelling, and one token repeated per child and per car, keep the household in a
+// URL that the site shares as it is (docs/product/spec.md, section 5): ?year=2026&income=85000&workplace=ottawa&secondIncome=55000
+// &secondWorkplace=gatineau&child=1,5&child=3,5,54&bedrooms=three-bedrooms-or-more&ottawaNeighbourhood=orleans-est
+// &gatineauNeighbourhood=le-plateau&heatingIncluded=false&car=15000&car=8000&transitTeleworkDays=2&secondTransitTeleworkDays=0.
+// The URL of a household without dwelling, car or public transit stays the same, and a 400 names the field at fault.
 public sealed record CompareHouseholdsQuery(
     int? Year,
     decimal? Income,
@@ -51,11 +59,15 @@ public sealed record CompareHouseholdsQuery(
     string? Bedrooms = null,
     string? OttawaNeighbourhood = null,
     string? GatineauNeighbourhood = null,
-    bool? HeatingIncluded = null) : IQuery<ComparisonDto>;
+    bool? HeatingIncluded = null,
+    string[]? Car = null,
+    int? TransitTeleworkDays = null,
+    int? SecondTransitTeleworkDays = null) : IQuery<ComparisonDto>;
 
-// Values only. The gross income of the household, that of its adults, and each adult with its income and its workplace (null without
-// one), each child with its age and its childcare (none without children), its dwelling (left out of the response without one, so
-// that the response of a household without dwelling stays that of phase 2), each line on both sides with its gap (Gatineau less
+// Values only. The gross income of the household, that of its adults, and each adult with its income, its workplace (null without
+// one) and its public transit (left out without it), each child with its age and its childcare (none without children), its dwelling
+// (left out of the response without one, so that the response of a household without dwelling stays that of phase 2), its cars (left
+// out without one, so that the response of a household without car stays that of task 3.9), each line on both sides with its gap (Gatineau less
 // Ottawa), what is left per year and per month on each side (the gross income less the lines paid plus the lines received), the assumptions the comparison makes about the household, the cash flow of each adult who works on the other side of one of its residences (none
 // without a workplace), the edition of the reference data, and the day the confidence levels were computed on.
 public sealed record ComparisonDto(
@@ -64,6 +76,7 @@ public sealed record ComparisonDto(
     IReadOnlyList<AdultDto> Adults,
     IReadOnlyList<ChildDto> Children,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DwellingDto? Dwelling,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<CarDto>? Cars,
     IReadOnlyList<LineItemDto> Lines,
     SidesDto Remaining,
     SidesDto MonthlyRemaining,
@@ -73,8 +86,19 @@ public sealed record ComparisonDto(
     DateOnly ConfidenceOn);
 
 // An adult of the household: its number, 1 or 2, which prefixes its lines in the trace of a couple (adult-1., adult-2.), its gross
-// annual employment income, and the city of its employer (ottawa or gatineau, null without one).
-public sealed record AdultDto(int Number, decimal EmploymentIncome, string? Workplace);
+// annual employment income, the city of its employer (ottawa or gatineau, null without one), and how it goes to work by public transit
+// (left out when it does not, so that the response of a household without public transit stays that of task 3.9).
+public sealed record AdultDto(
+    int Number,
+    decimal EmploymentIncome,
+    string? Workplace,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] TransitDto? Transit = null);
+
+// An adult who goes to work by public transit: its telework days per week.
+public sealed record TransitDto(int TeleworkDaysPerWeek);
+
+// A car of the household: its number, from 1 in the order given, and its annual mileage, in kilometres.
+public sealed record CarDto(int Number, int AnnualKilometres);
 
 // A child of the household: its number, from 1 in the order given, its age at December 31, and its childcare (null when it is not in
 // care).
@@ -142,7 +166,9 @@ public sealed record EditionDto(IReadOnlyList<int> Years, string Fingerprint);
 // child of 0 to 5 years only, and the daily rate of a place that is not subsidized, in dollars and cents, above zero and at most the
 // maximum of a place, then the dwelling, when given: its number of bedrooms among the codes of HousingNames, and each neighbourhood and
 // the heating only with it, each neighbourhood a neighbourhood of its city in the reference data of the year that publishes a rent for
-// that number of bedrooms. The rules of the household itself stay in the domain.
+// that number of bedrooms, then the cars, when given: at most two, each a whole number of kilometres from 1 to the maximum of a car, and
+// the telework days of each adult who goes to work by public transit, 0 to 5, each with the workplace of its adult, adult 2 with its
+// income. The rules of the household itself stay in the domain.
 internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHouseholdsQuery>
 {
     public CompareHouseholdsValidator(ComparisonReference comparisons, HousingReference housing)
@@ -198,6 +224,29 @@ internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHous
             .Must((query, _) => query.Bedrooms is not null)
             .When(query => query.HeatingIncluded is not null)
             .WithMessage("'heatingIncluded' needs 'bedrooms': the heating comes with the dwelling.");
+        RuleFor(query => query.Car)
+            .Must(cars => cars!.Length <= Household.MaximumCars)
+            .WithMessage($"'car' is given for at most {Household.MaximumCars} cars.")
+            .When(query => query.Car is not null);
+        RuleForEach(query => query.Car).Custom((token, context) =>
+        {
+            if (CompareHouseholdsHandler.CarErrorOf(token) is { } error)
+                context.AddFailure(error);
+        });
+        RuleFor(query => query.TransitTeleworkDays)
+            .Cascade(CascadeMode.Stop)
+            .Must((query, _) => query.Workplace is not null)
+            .WithMessage("'transitTeleworkDays' needs 'workplace': public transit goes to the office of the employer, on the side that the workplace gives.")
+            .InclusiveBetween(0, TransitCommute.WorkingDaysPerWeek)
+            .WithMessage($"'transitTeleworkDays' must be the telework days per week of the first adult, from 0 to {TransitCommute.WorkingDaysPerWeek}.")
+            .When(query => query.TransitTeleworkDays is not null);
+        RuleFor(query => query.SecondTransitTeleworkDays)
+            .Cascade(CascadeMode.Stop)
+            .Must((query, _) => query.SecondIncome is not null && query.SecondWorkplace is not null)
+            .WithMessage("'secondTransitTeleworkDays' needs 'secondIncome' and 'secondWorkplace': public transit goes to the office of the employer of the second adult.")
+            .InclusiveBetween(0, TransitCommute.WorkingDaysPerWeek)
+            .WithMessage($"'secondTransitTeleworkDays' must be the telework days per week of the second adult, from 0 to {TransitCommute.WorkingDaysPerWeek}.")
+            .When(query => query.SecondTransitTeleworkDays is not null);
     }
 
     // A neighbourhood of that city given with the number of bedrooms, that the reference data of the year know and that publishes a rent
@@ -237,13 +286,16 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
     {
         Adult[] adults =
         [
-            new(new Money(query.Income!.Value), ComparisonNames.WorkplaceOf(query.Workplace)),
-            .. query.SecondIncome is { } secondIncome ? [new Adult(new Money(secondIncome), ComparisonNames.WorkplaceOf(query.SecondWorkplace))] : Array.Empty<Adult>(),
+            new(new Money(query.Income!.Value), ComparisonNames.WorkplaceOf(query.Workplace), TransitOf(query.TransitTeleworkDays)),
+            .. query.SecondIncome is { } secondIncome
+                ? [new Adult(new Money(secondIncome), ComparisonNames.WorkplaceOf(query.SecondWorkplace), TransitOf(query.SecondTransitTeleworkDays))]
+                : Array.Empty<Adult>(),
         ];
         var dwelling = query.Bedrooms is { } bedrooms
             ? new Dwelling(HousingNames.BedroomsOf(bedrooms)!.Value, query.OttawaNeighbourhood, query.GatineauNeighbourhood, query.HeatingIncluded ?? false)
             : null;
-        var household = new Household(query.Year!.Value, adults, (query.Child ?? []).Select(ChildOf), null, dwelling);
+        var household = new Household(
+            query.Year!.Value, adults, (query.Child ?? []).Select(ChildOf), null, dwelling, (query.Car ?? []).Select(CarOf));
         var today = ConfidenceDay.Of(clock);
         var result = comparisons.Budget(household.Year).Compare(household, today);
 
@@ -251,7 +303,10 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             household.Year,
             result.GrossIncome.Amount,
             [.. household.Adults.Select((adult, index) => new AdultDto(
-                index + 1, adult.EmploymentIncome.Amount, adult.Workplace is { } workplace ? ComparisonNames.NameOf(workplace) : null))],
+                index + 1,
+                adult.EmploymentIncome.Amount,
+                adult.Workplace is { } workplace ? ComparisonNames.NameOf(workplace) : null,
+                adult.Transit is { } transit ? new TransitDto(transit.TeleworkDaysPerWeek) : null))],
             [.. household.Children.Select((child, index) => new ChildDto(
                 index + 1,
                 child.Age,
@@ -259,6 +314,7 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             household.Dwelling is { } home
                 ? new DwellingDto(HousingNames.NameOf(home.Bedrooms), home.OttawaNeighbourhood, home.GatineauNeighbourhood, home.HeatingIncluded)
                 : null,
+            household.Cars.Count == 0 ? null : [.. household.Cars.Select((car, index) => new CarDto(index + 1, car.AnnualKilometres))],
             [.. result.Lines.Select(ToDto)],
             new SidesDto(result.OttawaRemaining.Amount, result.GatineauRemaining.Amount, result.RemainingGap.Amount),
             new SidesDto(result.OttawaMonthlyRemaining.Amount, result.GatineauMonthlyRemaining.Amount, result.MonthlyRemainingGap.Amount),
@@ -316,6 +372,19 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
         return null;
     }
 
+    // What is wrong with a car of the query string, for the validator, or null when the handler can build it: its annual mileage, a whole
+    // number of kilometres from 1 to the maximum of a car.
+    internal static string? CarErrorOf(string? token) =>
+        int.TryParse(token, NumberStyles.None, CultureInfo.InvariantCulture, out var kilometres) && kilometres is >= 1 and <= Domain.Transportation.Car.MaximumAnnualKilometres
+            ? null
+            : $"'car' must be the annual mileage of the car, a whole number of kilometres from 1 to {Domain.Transportation.Car.MaximumAnnualKilometres}, such as 15000.";
+
+    // The car of a token that the validator accepted.
+    private static Car CarOf(string token) => new(int.Parse(token, NumberStyles.None, CultureInfo.InvariantCulture));
+
+    // The public transit of an adult with those telework days, none without them.
+    private static TransitCommute? TransitOf(int? teleworkDays) => teleworkDays is { } days ? new TransitCommute(days) : null;
+
     // The child of a token that the validator accepted.
     private static Child ChildOf(string token)
     {
@@ -343,7 +412,8 @@ internal static class CompareHouseholdsEndpoint
 {
     // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026&income=85000&workplace=ottawa, and
     // for a couple &secondIncome=55000&secondWorkplace=gatineau, for each child &child=3,5,54, and for a dwelling
-    // &bedrooms=one-bedroom&ottawaNeighbourhood=orleans-est&gatineauNeighbourhood=le-plateau&heatingIncluded=true.
+    // &bedrooms=one-bedroom&ottawaNeighbourhood=orleans-est&gatineauNeighbourhood=le-plateau&heatingIncluded=true, for each car
+    // &car=15000, and for the public transit of each adult &transitTeleworkDays=2&secondTransitTeleworkDays=0.
     public static void Map(RouteGroupBuilder group) =>
         group.MapGet("/", async ([AsParameters] CompareHouseholdsQuery query, IMediator mediator, CancellationToken cancellationToken) =>
             TypedResults.Ok(await mediator.Send(query, cancellationToken)));

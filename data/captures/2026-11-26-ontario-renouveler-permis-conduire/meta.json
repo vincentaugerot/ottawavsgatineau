@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-ontario-renouveler-permis-conduire",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/page/renouveler-permis-de-conduire",
+  "finalUrl": "https://www.ontario.ca/fr/page/renouveler-permis-de-conduire",
+  "capturedAt": "2026-11-26T18:17:33.705Z",
+  "httpStatus": 200,
+  "title": "Renouveler un permis de conduire | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "7d5ed90c8ceab1ff03ed3cdd9ff9f164d4f522a474c6226cc63541a222cf0990",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

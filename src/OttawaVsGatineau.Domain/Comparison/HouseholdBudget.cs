@@ -3,6 +3,7 @@ using OttawaVsGatineau.Domain.Childcare;
 using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Domain.Transportation;
 
 namespace OttawaVsGatineau.Domain.Comparison;
 
@@ -24,7 +25,9 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // computed once its income taxes give the net income of each adult, after the deduction for child care expenses. A household with a
 // dwelling (task 3.6) has two lines more, paid, after them: "Loyer", the rent of its neighbourhood on each side, which the Ontario
 // energy and property tax credit reads, and "Électricité et chauffage", the bills of the year of its electricity and, when its rent does
-// not include the heating, of its heating. Pure: it reads no clock, the day of the confidence comes as a parameter (HS010).
+// not include the heating, of its heating. Every household has a last line "Taxes de vente" (task 3.9), paid: the HST in Ottawa, the GST
+// and the QST in Gatineau, on the same estimated basket of the household, placed by the employment income of its adults. Pure: it reads
+// no clock, the day of the confidence comes as a parameter (HS010).
 public sealed class HouseholdBudget
 {
     public const string TaxesAndContributionsLabel = "Impôts et cotisations";
@@ -37,6 +40,12 @@ public sealed class HouseholdBudget
 
     public const string EnergyLabel = "Électricité et chauffage";
 
+    public const string SalesTaxLabel = "Taxes de vente";
+
+    public const string CarLabel = "Auto";
+
+    public const string TransitLabel = "Transport en commun";
+
     // The pays of the year of the cash flow, those of the reference cases (data/reference-cases/README.md, commuter).
     public const int PayPeriods = 10;
 
@@ -48,20 +57,24 @@ public sealed class HouseholdBudget
 
     private readonly CitedHousing _housing;
 
+    private readonly CitedTransportation _transportation;
+
     // What the budget reads of each module for one year (task 3.5): the parameters of the taxes and contributions of Taxation, of the
-    // childcare of Childcare, of the benefits of Benefits and of the housing of Housing (task 3.6), each with the cited values that its
-    // lines read, and the edition of the reference data of Sources, which holds the same year. A new part of the computation adds a
+    // childcare of Childcare, of the benefits of Benefits, of the housing of Housing (task 3.6) and of the transportation of
+    // Transportation (task 3.14), each with the cited values that its lines read, and the edition of the reference data of Sources, which holds the same year. A new part of the computation adds a
     // field to the value object of its module, or one value object more for a new module, and this constructor keeps its shape.
-    public HouseholdBudget(CitedTaxation taxation, CitedChildcare childcare, CitedBenefits benefits, CitedHousing housing, ReferenceEdition edition)
+    public HouseholdBudget(
+        CitedTaxation taxation, CitedChildcare childcare, CitedBenefits benefits, CitedHousing housing, CitedTransportation transportation, ReferenceEdition edition)
     {
         _taxation = taxation ?? throw new DomainException("A household budget needs the parameters of the taxes and contributions.");
         _childcare = childcare ?? throw new DomainException("A household budget needs the parameters of the childcare.");
         _benefits = benefits ?? throw new DomainException("A household budget needs the parameters of the benefits.");
         _housing = housing ?? throw new DomainException("A household budget needs the parameters of the housing.");
+        _transportation = transportation ?? throw new DomainException("A household budget needs the parameters of the transportation.");
         Edition = edition ?? throw new DomainException("A household budget needs the edition of its reference data.");
 
         Year = taxation.Parameters.Year;
-        if (childcare.Parameters.Year != Year || benefits.Parameters.Year != Year || housing.Parameters.Year != Year)
+        if (childcare.Parameters.Year != Year || benefits.Parameters.Year != Year || housing.Parameters.Year != Year || transportation.Parameters.Year != Year)
             throw new DomainException($"The parameters of a household budget are not all of the year {Year}.");
         if (!edition.Years.Contains(Year))
             throw new DomainException($"The edition of the reference data of a household budget has no year {Year}.");
@@ -153,6 +166,9 @@ public sealed class HouseholdBudget
                 today),
             benefits,
             .. HousingLines(household, today),
+            SalesTaxLine(household, today),
+            .. CarLines(household, today),
+            .. TransitLines(household, today),
         ];
         CashFlow? cashFlow = adult.Workplace switch
         {
@@ -167,6 +183,9 @@ public sealed class HouseholdBudget
             .. ChildcareAssumptions(household),
             .. BenefitsAssumptions(household),
             .. HousingAssumptions(household),
+            .. SalesTaxAssumptions(household),
+            .. CarAssumptions(household),
+            .. TransitAssumptions(household),
         ];
         return new ComparisonResult(household, lines, assumptions, Edition, cashFlow is null ? [] : [cashFlow]);
     }
@@ -208,6 +227,9 @@ public sealed class HouseholdBudget
             .. ChildcareAssumptions(household),
             .. BenefitsAssumptions(household),
             .. HousingAssumptions(household),
+            .. SalesTaxAssumptions(household),
+            .. CarAssumptions(household),
+            .. TransitAssumptions(household),
         ];
         var benefits = BenefitsLine(
             household,
@@ -222,7 +244,13 @@ public sealed class HouseholdBudget
             today);
         LineItem[] lines =
         [
-            taxesAndContributions, .. ChildcareLines(household, ottawa.Childcare, gatineau.Childcare, today), benefits, .. HousingLines(household, today),
+            taxesAndContributions,
+            .. ChildcareLines(household, ottawa.Childcare, gatineau.Childcare, today),
+            benefits,
+            .. HousingLines(household, today),
+            SalesTaxLine(household, today),
+            .. CarLines(household, today),
+            .. TransitLines(household, today),
         ];
         return new ComparisonResult(household, lines, assumptions, Edition, cashFlows.OfType<CashFlow>());
     }
@@ -365,6 +393,115 @@ public sealed class HouseholdBudget
             Assumption.OntarioTieredPlan,
         ];
     }
+
+    // The line "Taxes de vente" of a household, paid: the HST in Ottawa, the GST and the QST in Gatineau, on the same basket, placed by
+    // the employment income of its adults and by its type; its confidence on the cited values of that basket and the rates of each side.
+    private LineItem SalesTaxLine(Household household, DateOnly today)
+    {
+        var income = household.Adults.Aggregate(Money.Zero, (total, adult) => total + adult.EmploymentIncome);
+        var ottawa = Taxes.SalesTax.InOttawa(income, BasketHouseholdOf(household));
+        var gatineau = Taxes.SalesTax.InGatineau(income, BasketHouseholdOf(household));
+        CitedValue[] values =
+        [
+            .. _taxation.BasketValuesOf(ottawa.Basket),
+            .. _taxation.OttawaSalesTaxValues,
+            .. _taxation.GatineauSalesTaxValues,
+        ];
+        return new LineItem(
+            LineItem.SalesTax,
+            SalesTaxLabel,
+            LineDirection.Paid,
+            ottawa.Total,
+            gatineau.Total,
+            new LineConfidence([.. values.Distinct()], today),
+            ottawa.Trace,
+            gatineau.Trace);
+    }
+
+    // What the comparison assumes of the sales taxes of a household: the estimated basket, what it leaves out, where it is bought and
+    // the rules of each side, and, with children, the categories of the children.
+    private IEnumerable<Assumption> SalesTaxAssumptions(Household household)
+    {
+        var paperPeriods = Taxes.SalesTax.Quebec.OtherPaperArticlesQst;
+        return
+        [
+            Assumption.SalesTaxBasket(Taxes.SalesTax.Spending.SurveyPriceIndex.Year, Taxes.SalesTax.Spending.BasketPriceIndex.Year),
+            Assumption.SalesTaxExclusions,
+            Assumption.SalesTaxWhereBought(
+                Taxes.SalesTax.Ontario.HstRate.Fraction,
+                Taxes.SalesTax.Ontario.ChildrensClothingRebate.Fraction,
+                paperPeriods.FirstOrDefault(period => period.From > new DateOnly(Year, 1, 1) && period.Rate.Fraction == 0m)?.From),
+            .. household.HasChildren ? [Assumption.SalesTaxChildren] : Array.Empty<Assumption>(),
+        ];
+    }
+
+    // The line "Auto" of a household with a car, none without one: what its cars cost on each side, a driver's licence per car and at most
+    // one per adult, with the confidence of the values that each side reads.
+    private IEnumerable<LineItem> CarLines(Household household, DateOnly today)
+    {
+        if (household.Cars.Count == 0)
+            return [];
+
+        var ottawa = _transportation.Parameters.OttawaCars(household.Cars, household.Adults.Count);
+        var gatineau = _transportation.Parameters.GatineauCars(household.Cars, household.Adults.Count);
+        return
+        [
+            new LineItem(
+                LineItem.Car,
+                CarLabel,
+                LineDirection.Paid,
+                ottawa.Total,
+                gatineau.Total,
+                new LineConfidence([.. _transportation.OttawaCarValues.Concat(_transportation.GatineauCarValues).Distinct()], today),
+                ottawa.Trace,
+                gatineau.Trace),
+        ];
+    }
+
+    // The line "Transport en commun" of a household with an adult who goes to work by public transit, none otherwise: on each side, each
+    // such adult with its office on its side or across the river, with the confidence of the fares of both networks, which the adult
+    // reads on the side where its office is across the river.
+    private IEnumerable<LineItem> TransitLines(Household household, DateOnly today)
+    {
+        if (!household.UsesTransit)
+            return [];
+
+        var parameters = _transportation.Parameters;
+        var ottawa = new HouseholdTransitCost(household.Adults.Select(adult =>
+            adult.Transit is { } commute ? parameters.OttawaTransitOf(commute, adult.Workplace == Workplace.Gatineau) : null));
+        var gatineau = new HouseholdTransitCost(household.Adults.Select(adult =>
+            adult.Transit is { } commute ? parameters.GatineauTransitOf(commute, adult.Workplace == Workplace.Ottawa) : null));
+        return
+        [
+            new LineItem(
+                LineItem.Transit,
+                TransitLabel,
+                LineDirection.Paid,
+                ottawa.Total,
+                gatineau.Total,
+                new LineConfidence([.. _transportation.OttawaTransitValues.Concat(_transportation.GatineauTransitValues).Distinct()], today),
+                ottawa.Trace,
+                gatineau.Trace),
+        ];
+    }
+
+    // What the comparison assumes of the cars of a household, none without one: the estimated insurance, the typical car and its
+    // gasoline, the registration and the driver's licences, and what the line leaves out.
+    private static IEnumerable<Assumption> CarAssumptions(Household household) =>
+        household.Cars.Count == 0
+            ? []
+            : [Assumption.CarInsuranceEstimate, Assumption.TypicalCar, Assumption.CarRegistrationAndLicence, Assumption.CarExclusions];
+
+    // What the comparison assumes of the public transit of a household, none without an adult who goes to work by it: the rule of its
+    // fares, and what the telework changes.
+    private static IEnumerable<Assumption> TransitAssumptions(Household household) =>
+        household.UsesTransit ? [Assumption.TransitRule, Assumption.TransitTelework] : [];
+
+    // The type of household whose spending on the categories of the children the basket reads.
+    private static BasketHousehold BasketHouseholdOf(Household household) =>
+        !household.HasChildren ? BasketHousehold.WithoutChildren
+        : household.IsCouple ? BasketHousehold.CoupleWithChildren
+        : BasketHousehold.LoneParent;
 
     // Where the dwelling is in that city, as the assumption of the rent says it: the name of its neighbourhood, or the average of the
     // city.

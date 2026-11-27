@@ -1,0 +1,47 @@
+{
+  "id": "2026-11-26-statcan-edm-aliments-2023",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100125-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100125-fra.zip",
+  "capturedAt": "2026-11-26T16:47:23.752Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "51463e064d939c9eec9ea95af5ae3bd171d3a23b8e4787c9e474f7bfe81d6c89",
+  "textSha256": "f8bec9952f901e147e76a4673b41707bb0341256d454501b1072d9332861a6bb",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.9.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "11100125.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2023"
+        ]
+      },
+      {
+        "column": "GÉO",
+        "values": [
+          "Canada"
+        ]
+      }
+    ],
+    "csvRows": 257
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": null
+  }
+}

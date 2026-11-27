@@ -1862,7 +1862,7 @@ Tâches proposées le 2026-11-25 par la tâche 2.16, validées par le mainteneur
 - **HardSlice** : `0.3.0-preview.3` a paru avant la phase ; la tâche 3.H l'a mise à niveau et a retiré les contournements qu'elle rend inutiles (fait le 2026-11-26).
 - **L'ordre de la file** : E, 3.5, puis 3.1, 3.2, 3.3, 3.4 et 3.6, le logement de bout en bout. 3.5 passe avant 3.1 : elle ne dépend d'aucune donnée, la consigne de `0.3.0-preview.3` en donne la forme, et 3.6 et 3.9 ajoutent alors leurs paramètres à un service déjà groupé. 3.7 et la suite entrent dans la file après 3.6, quand 3.3 aura dit ce que la facture d'électricité compte des taxes.
 - **La source des loyers** (spec, question 1) : tranchée par le mainteneur le 2026-11-26, à la fin de 3.1, sur sa recommandation ([`../research/loyers.md`](../research/loyers.md)) : le loyer moyen de l'Enquête sur les logements locatifs de la SCHL, sans correction, par quartier du portail de la SCHL dans la ville (25 à Ottawa, 9 à Gatineau) et par nombre de chambres, et la ville entière par sa subdivision de recensement ; pour 2026, l'enquête d'octobre 2025. Le loyer ne change pas selon que le chauffage est compris ; les cellules de cote « d » s'écrivent, et l'hypothèse le dit.
-- **L'assurance auto** (spec, question 2) : tranchée par le mainteneur à la fin de 3.10, sur sa recommandation.
+- **L'assurance auto** (spec, question 2) : tranchée par le mainteneur le 2026-11-26, à la fin de 3.10, sur sa recommandation ([`../research/auto.md`](../research/auto.md)) : une estimation D par auto et par côté, la prime moyenne de la province publiée par l'ARSF (Ottawa, toutes garanties) et par le GAA (Gatineau, 1 067 $ en 2025, dommages matériels, le préjudice corporel payé à la SAAQ avec l'immatriculation et le permis), la même pour chaque auto, `validUntil` au 2026-12-31.
 - **Les cas du coût de la vie** : de nouveaux cas pour le logement (3.4) et pour le transport (3.13) ; les taxes de vente ajoutées aux 36 cas existants et aux cas du logement (3.8), comme les prestations en 2.12, puisque le panier dépend du revenu et de la famille. Les 36 cas gardent le loyer de 18 000 $ de leur hypothèse ; le CIOCEIF d'un cas du logement lit le loyer de son quartier. Pour le logement, deux quartiers par côté, la moyenne de la ville et un quartier au loyer au-dessus, et non trois : un loyer n'a pas d'oracle, et le quartier ne change que la ligne du loyer et, côté Ottawa, le CIOCEIF (3.4). Les cas du transport de 3.13 sont retenus tels qu'ils sont proposés.
 - **La forme de `HouseholdBudget`** : grouper ses 33 paramètres, sans changer aucun résultat, avant que le logement et le transport en ajoutent (3.5, en tête de la file).
 - **La liste des quartiers** : retenue. `GetNeighbourhoods`, une slice de `Housing` qui rend les quartiers et leurs codes pour le formulaire du site, générée avec `hardslice-query --result computed-many` (3.6).
@@ -2222,7 +2222,7 @@ HardSlice à l'épreuve : un troisième module né d'`add-module` pendant ce pro
 
 ### 3.7 Méthode et données 2026 : les taxes de vente sur un panier estimé
 
-- [ ] À faire.
+- [x] Fait le 2026-11-26.
 
 Contexte : le poste « Taxes de vente » de la spec : la TVH à Ottawa, la TPS et la TVQ à Gatineau, sur un même panier de consommation estimé, avec sa méthode (D3 : une estimation D a sa méthode écrite dans `docs/methods/`). Les taux sont d'autorité A ; le panier se mesure (Statistique Canada, B) ou s'estime. D6 range les taxes de vente dans `Taxation`. Le crédit pour la TPS/TVH, devenu l'ACEBE, est déjà dans les prestations (2.15).
 
@@ -2237,9 +2237,27 @@ Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; la méthode 
 
 HardSlice à l'épreuve : comme 1.6.
 
+#### Résultat
+
+- **La méthode** : `docs/methods/panier.md`, les huit recommandations retenues telles quelles par le mainteneur le 2026-11-26. Le panier est celui de l'Enquête sur les dépenses des ménages de 2023 (Statistique Canada, B) au Canada, le même des deux côtés ; le foyer se situe par son revenu d'emploi brut, ramené en dollars de 2023 par l'IPC, entre les revenus moyens des quintiles de l'Enquête canadienne sur le revenu (la moyenne de leurs deux déciles), et chaque catégorie s'interpole entre les deux quintiles qui l'encadrent, tenue au premier en dessous et au cinquième au-dessus ; les vêtements des enfants et les jouets viennent du type de ménage pour un foyer avec enfants, et valent 0 sans enfant ; la part taxable des aliments achetés au magasin vient du tableau détaillé des aliments (6,19 % en 2023) ; une cellule supprimée reste dans sa catégorie mère, jamais estimée ; le panier se ramène en dollars de 2025 par l'IPC. Sur les valeurs relevées, par quintile et sans indexation, Gatineau paie de 255 $ à 818 $ de plus par an qu'Ottawa.
+- **Ce que chaque autre poste compte déjà, et que le panier écarte** : le loyer et ce que paie le locataire de son logement (« Loyer », 3.6, exonéré) ; l'électricité, le gaz naturel et les autres combustibles du logement (« Électricité et chauffage », 3.3 et 3.6, qui comptent déjà leur TVH, leur TPS et leur TVQ) ; la garde des enfants (« Garde des enfants », 2.14, exonérée) ; tout le transport privé, l'achat, l'entretien, l'essence, l'assurance et l'immatriculation du véhicule (« Auto », 3.10 à 3.14, dont la recherche dira ce qu'elle compte de leurs taxes) ; le transport en commun municipal (3.12, exonéré) ; le crédit pour la TPS/TVH devenu l'Allocation canadienne pour l'épicerie et les besoins essentiels (« Allocations et crédits remboursables », 2.15) ; les impôts et les cotisations (« Impôts et cotisations »). Hors du panier aussi : les voyages, dont la taxe dépend du lieu du voyage, les dépenses d'un propriétaire, l'assurance-vie et les dons.
+- **Les valeurs**, chacune citée et capturée (`docs/methods/panier.md`, section 11) : le nouveau sujet `federal/household-spending` (l'IPC de 2023 à 2025, les dix déciles de l'ECR, la dépense de chacune des 38 catégories du panier dans chaque quintile, 187 valeurs, les catégories des enfants de deux types de ménage, les aliments taxables), et les règles du panier dans les trois `sales-tax.json` : `federal` `$.taxableStoreFood` (les boissons gazeuses sucrées, les confiseries et les croustilles, sur l'exemple du guide RC4022), `ontario` `$.pointOfSaleRebates` (la partie provinciale de 8 % remise sur les livres et les vêtements pour enfants), `quebec` `$.basketRates` (les livres sans TVQ, les autres articles en papier sans TVQ à partir du 15 juillet 2026). Sept sources nouvelles au registre (`cra-rc4022`, `ontario-remises-point-de-vente` et cinq tableaux de Statistique Canada), et la justification du bulletin 2026-4, désormais cité, complétée.
+- **Le jour d'une période d'effet** (décision 8) : une borne de période s'écrit aussi `{ year, month, day }` (`data/README.md`), et `EffectivePeriods` vérifie que chaque jour existe dans son mois et que chaque période commence le jour qui suit la précédente (six tests de plus).
+- **Les captures, sans téléchargement du mainteneur** : Statistique Canada refuse Chromium sans interface mais sert ses archives CSV officielles à un client HTTP ordinaire. L'outil de capture gagne `--http` (version 0.9.0 : un User-Agent qui nomme l'outil et son dépôt, jamais celui d'un navigateur ; l'empreinte du fichier tel que servi), `--zip-entry` et `--csv-where` (l'en-tête et les lignes citées d'un tableau, chacune telle que servie), avec 19 tests de plus, et un 403 de Chromium propose `--http` ; complément de D4 du 2026-11-26 dans `docs/architecture.md`. Revenu Québec, qui refuse aussi ce client, est remplacé par le rapport « Dépenses fiscales, édition 2025 » du ministère des Finances du Québec, qui décrit la détaxation des livres et des couches pour la TVQ seulement.
+- Check : 2 272 tests unitaires (6 de plus), 91 d'architecture, 146 d'intégration ; les 114 tests de l'outil de capture.
+- HardSlice : aucune entrée nouvelle au journal (des données, une méthode et l'outil de capture, sans code de l'application hors d'un test des données).
+
+#### Ce qui change les tâches suivantes
+
+- 3.8 (cas des taxes de vente) : chaque ligne se calcule par la section 7 de la méthode, sur `federal/household-spending` et les règles des trois `sales-tax.json` ; une catégorie du panier sans règle propre a le taux général de son côté. Aucun oracle officiel : la feuille de chaque cas le dit et montre le calcul. Les cas de familles prennent les catégories des enfants de leur type de ménage (un adulte : `loneParent`, où les jouets sont supprimés et restent dans le matériel de loisirs).
+- 3.9 (`Taxation`) : la traduction lit le nouveau sujet et les nouveaux groupes des `sales-tax.json` ; `HousingReference` lit toujours les seuls taux généraux, et ses tests ne changent pas. La TVQ des autres articles en papier est la première période bornée au jour qu'un module lit : sa traduction prend le jour (sans jour, le premier ou le dernier du mois), et le prorata de 2026 est de 195 jours sur 365. Les quatre catégories mères qui retirent leurs filles et les deux catégories des enfants sont des règles du domaine, écrites dans la méthode (section 7), pas dans les données.
+- 3.10 à 3.14 (l'auto) : le panier n'a aucune dépense du transport privé, ni ses taxes ; ce poste dit ce qu'il compte de l'achat, de l'entretien, de l'essence et de leurs taxes.
+- Une année de plus : l'EDM est biennale (la prochaine, 2025) ; d'ici là, le panier de 2023 se ramène à l'année par l'IPC de la dernière année complète, une capture nouvelle de `18100005-fra.zip` chaque année.
+- Une source qui refuse Chromium mais sert un client HTTP se capture avec `--http` ; un site qui refuse les deux (Revenu Québec, LégisQuébec, la RAMQ) se cite par une autre source officielle, sinon par le téléchargement du mainteneur (`--file`).
+
 ### 3.8 Cas de référence 2026 : les taxes de vente
 
-- [ ] À faire.
+- [x] Fait le 2026-11-26.
 
 Contexte : le panier dépend du revenu et de la famille, comme les prestations : ses lignes s'ajoutent aux 36 cas existants et aux cas du logement de 3.4, comme 2.12 l'a fait pour les prestations (proposition, « Avant de créer les tâches »).
 
@@ -2254,9 +2272,26 @@ Critères d'acceptation : chaque cas a ses lignes de taxes de vente, chacune cou
 
 HardSlice à l'épreuve : rien (documents et cas).
 
+#### Résultat
+
+- **Identifiants** : 10 identifiants `sales-tax.*` dans la table de `data/reference-cases/README.md`, avec leurs quatre colonnes de formulaire (« aucun : méthode du panier », aucun formulaire du contribuable ne calcule une taxe de vente), et une section « Lignes des taxes de vente » qui donne leur signe : des montants payés, positifs ou nuls, `sales-tax.total` se retranchant de ce qu'il reste. Des deux côtés : `sales-tax.reference-income` (le revenu d'emploi brut des adultes × IPC 2023 ÷ IPC 2025, arrondi au cent), le panier en dollars de 2025, une ligne par traitement de la méthode (`sales-tax.basket.general`, `.childrens-clothing`, `.books`, `.other-paper-articles`) et `sales-tax.basket.total` ; puis `sales-tax.hst` à Ottawa, `sales-tax.gst` et `sales-tax.qst` à Gatineau, selon la province de résidence (le cas inverse suit Ottawa, le navetteur Gatineau), et `sales-tax.total`. Ottawa a 8 lignes, Gatineau 9. Sans préfixe dans un couple : le panier est celui du foyer, situé par le revenu des deux adultes.
+- **Le calcul** (section 7 de la méthode, sans rien y changer) : chaque catégorie interpolée sans arrondi entre les deux quintiles qui encadrent le revenu de référence (le poids sur les revenus moyens de l'ECR en dollars de 2023, jamais arrondi) ; chaque ligne du panier, la somme exacte de ses catégories × 164,2 ÷ 157,1, arrondie une fois au cent ; chaque taxe sur les lignes arrondies du panier, arrondie une fois au cent : la TVH, 13 % du général et des articles en papier plus 5 % (13 % − 8 %) des vêtements pour enfants et des livres ; la TPS, 5 % du total ; la TVQ, 9,975 % du général et des vêtements pour enfants, 0 sur les livres, et 9,975 % × 195 ÷ 365 sur les articles en papier. Lectures de la méthode, écrites dans chaque feuille : le revenu de référence est une ligne arrondie au cent que la suite lit ; les jouets d'un quintile où ceux du type de ménage sont supprimés (le parent seul) gardent la valeur du quintile, dans le matériel de loisirs, au même traitement ; un couple avec enfants dont les jouets du quintile sont supprimés (le quatrième, que tous les couples avec enfants touchent) les garde dans le matériel de loisirs, et l'interpolation se fait entre 313 $ et 0 ; l'enfant de 14 ans de `family-school-age` compte comme les autres (la méthode ne lit que le type de ménage, hypothèse affichée).
+- **Cas** : les 44 cas (les 36 et les 8 du logement) gagnent leurs lignes, 374 en tout, et une partie « Taxes de vente » à leur feuille : données et hypothèses (revenu, position, interpolation, composition, aliments, exclusions, traitements, arrondi), le tableau du panier catégorie par catégorie (36 catégories, dont la part taxable des aliments achetés au magasin), le tableau des lignes, et l'absence d'oracle. `git diff` sur les cas ne montre que des ajouts, plus la `verification` : chacun repasse à `captured` par `agent` le 2026-11-26, avec une note qui nomme les lignes ajoutées et garde la note précédente.
+- **Montants**, le même panier des deux côtés pour le même foyer (panier, TVH d'Ottawa, TPS et TVQ de Gatineau) : personne seule ou navetteur, 30 000 $ : 14 886,65 $, 1 929,85 $, 2 213,98 $ ; 55 000 $ : 20 064,89 $, 2 602,42 $, 2 987,62 $ ; 85 000 $ (et le couple 85 000 et 0 $) : 24 260,26 $, 3 145,36 $, 3 613,73 $ ; 125 000 $ : 28 913,76 $, 3 747,88 $, 4 304,28 $ ; 250 000 $ : 39 508,42 $, 5 121,74 $, 5 882,94 $. Couples : 55 000 et 55 000 $, 27 194,35 $, 3 525,25 $, 4 049,26 $ ; 125 000 et 12 000 $, 30 244,41 $, 3 920,20 $, 4 501,72 $ ; navetteurs 85 000 et 55 000 $, 30 490,36 $, 3 952,10 $, 4 538,39 $. Familles : parent seul, 20 529,94 $, 2 626,00 $, 3 057,27 $ ; 85 000 et 55 000 $ avec deux enfants (garde subventionnée ou non, et les quatre cas du logement), 31 297,07 $, 3 993,26 $, 4 659,19 $ ; 125 000 et 0 $ avec deux enfants d'âge scolaire, 29 782,75 $, 3 797,13 $, 4 434,41 $. Gatineau paie de 284,13 $ (30 000 $) à 761,20 $ (250 000 $) de plus par an. Le logement ne change pas le panier, qui écarte le loyer et l'énergie.
+- **Les oracles** : aucun. Aucun calculateur officiel ne calcule les taxes d'un panier ; la calculatrice de la TPS/TVH de l'ARC, la page même dont le tableau des taux est cité (`arc-taux-tps-tvh`), ne fait que multiplier un montant saisi par le taux d'une province : la relever comparerait un produit de cette feuille à lui-même, sans rien vérifier de la méthode. Elle n'est pas relevée, et chaque feuille le dit ; chaque ligne se vérifie par sa feuille, la méthode et les citations de ses données. Aucun parcours de `tools/capture` changé.
+- **Tests** : `ReferenceCasesTests` exige `sales-tax.total` dans chaque cas et les taxes de son côté, refuse celles de l'autre côté et une ligne `adult-<n>.sales-tax.*` (3 tests de plus) ; les tests du calcul (`HousingCasesTests`) et les tests par HTTP (`CompareHouseholdsTests`, `CompareHouseholdsDwellingTests`) ignorent les lignes `sales-tax.*` (`ReferenceCase.SalesTaxPrefix`) jusqu'à 3.9. `bash scripts/check.sh` : code 0 (2 275 tests unitaires, 91 d'architecture, 146 d'intégration).
+- HardSlice : rien à l'épreuve (des cas, leurs feuilles et les tests de leur format) ; aucune entrée ajoutée au journal des frictions.
+
+#### Ce qui change les tâches suivantes
+
+- 3.9 : `Taxation` calcule ces lignes, avec ces identifiants, dans cet ordre, sur la trace du poste « Taxes de vente », et la comparaison les sert ; retirer alors le filtre `SalesTaxPrefix` de `HousingCasesTests` et ceux de `CompareHouseholdsTests` et `CompareHouseholdsDwellingTests`. Les règles d'arrondi sont celles de la partie « Taxes de vente » des feuilles : le revenu de référence arrondi au cent avant l'interpolation, les catégories jamais arrondies, chaque ligne du panier arrondie une fois, chaque taxe sur les lignes arrondies. Le tableau du panier de chaque feuille donne la valeur de chaque catégorie dans chaque quintile : la trace n'a pas de ligne par catégorie (une étape de trace par traitement suffit au cas), mais le test peut la vérifier par catégorie depuis la feuille si 3.9 le veut.
+- 3.9 : les données que chaque ligne cite (`data` des cas) sont celles que le poste lit, et donc la liste de ses valeurs citées pour la confiance : les valeurs de deux quintiles seulement, ceux qui encadrent le foyer.
+- 3.13 : les cas du transport gagnent les lignes `sales-tax.*` de leur foyer, par la même méthode.
+- Une année de plus : les cas de 2027 refont leur panier sur l'IPC de 2026 (`18100005-fra.zip`), sans changer la méthode.
+
 ### 3.9 Taxation : les taxes de vente
 
-- [ ] À faire.
+- [x] Fait le 2026-11-26.
 
 Contexte : le poste « Taxes de vente » de tous les cas (3.8), le premier poste fait d'une estimation (D3 : « Estimation » une fois contre-vérifié, jamais « Officiel »).
 
@@ -2271,9 +2306,27 @@ Critères d'acceptation : les lignes des taxes de vente de tous les cas exactes 
 
 HardSlice à l'épreuve : un poste de plus dans un module existant, sur des sujets nouveaux ; la croissance du service du domaine après 3.5.
 
+#### Résultat
+
+- **Les tests d'abord** : `SalesTaxCasesTests` (tests unitaires, `tests/OttawaVsGatineau.Tests/Features/Comparison/`) compare les 44 cas par le budget de 2026 construit sur les vraies données : chaque ligne `sales-tax.*` au cent du côté du cas, dans l'ordre du cas, avec le libellé de la table du README (coupé avant son explication) ; le poste payé, dernier, sur le même panier des deux côtés ; ce qu'il reste, le revenu brut moins les postes payés plus le poste reçu ; les hypothèses ; et la confiance, sur exactement les valeurs que citent les lignes du cas et de son pendant de l'autre côté de la rivière. Par HTTP, `CompareHouseholdsTests` sert le poste des 36 cas (une théorie sur les 23 paires) et `CompareHouseholdsDwellingTests` les 8 cas du logement, chaque ligne au cent. Les 44 cas sont exacts au cent à la première exécution du domaine ; aucune valeur attendue changée.
+- **Le domaine** (`Taxation`, 13 objets valeur générés avec `hardslice-value-object --fields`, et à la main, selon D6, les trois énumérations `BasketCategory`, ses 38 catégories dans l'ordre des clés du fichier, `BasketHousehold` et `BasketTreatment`, et le service statique `BasketCategories`, les règles de la section 7 de la méthode) : `PriceIndex`, `CategorySpending`, `SpendingQuintile` (ses deux déciles et ses catégories, chaque fille sous sa mère), `StoreFoodCategory` et `StoreFood` (la part taxable des aliments achetés au magasin), `HouseholdSpending` (ses cinq quintiles aux revenus moyens croissants, la dépense des types de ménage sur les catégories des enfants, et `BasketOf`, le panier d'un foyer : le revenu de référence arrondi au cent, l'interpolation sans arrondi entre les deux quintiles qui l'encadrent, le premier ou le dernier seul en dehors, chaque ligne arrondie une fois), `SalesTaxBasket` (ses quatre lignes par traitement, ses quintiles, sa trace), `SalesTaxPeriod` (une période bornée au jour), `OntarioSalesTaxRates` et `QuebecSalesTaxRates` (les taux et leurs règles, la TVQ des autres articles en papier au prorata des jours de chaque période), `OttawaSalesTax` et `GatineauSalesTax` (les taxes d'une année et leur trace), `SalesTaxParameters` (l'année, le panier en dollars de l'année d'avant, des périodes qui couvrent l'année). `TaxationParameters` gagne sa douzième partie, `SalesTax` ; le constructeur de `HouseholdBudget` ne change pas.
+- **La traduction** (contrat de `Taxation`, construite au démarrage par `AddTaxationModule`) : `SalesTaxReference` traduit `federal/household-spending.json` et les trois `sales-tax.json`, chaque erreur de chaque fichier à la fois avec son fichier et son chemin ; une catégorie inconnue est refusée ; l'IPC est lu par sa place (la première année, celle de l'enquête ; la deuxième, celle des dollars des déciles ; la dernière, l'année qui précède le fichier), écrit dans `data/README.md` ; une borne sans jour est le premier ou le dernier jour de son mois. `TaxationReference` donne `SalesTax(year)`, `SalesTaxYears` (les années du fichier des dépenses, qui exige les trois `sales-tax.json`, et l'absence de l'un arrête le démarrage avec son chemin), `SalesTaxBasketValues` (chaque valeur citée du panier avec son quintile, ou son type de ménage et sa catégorie des enfants, `BasketValue`), `OttawaSalesTaxValues` et `GatineauSalesTaxValues`. Les années de l'IPC, et l'année d'une borne avec son mois quand elle ne nomme pas son jour, sont lues mais ne comptent pas dans la confiance, comme les cas de 3.8 les citent.
+- **Les nouveaux sujets dans `TaxationReferenceTests`** : trois tests, entre `A_family_adds_the_amounts...` et `Gives_every_parameter...`, sur la liste `SalesTaxFiles` des quatre fichiers : `Every_value_of_the_four_files_of_the_sales_taxes_gives_the_confidence...` (chaque valeur, sauf les années et mois qui ne font que nommer une date), `The_values_of_the_basket_belong_to_their_quintile...` et `The_sales_taxes_cover_the_years...` ; `Gives_every_parameter...` compare aussi `SalesTax`. Le test des dix fichiers (`Every_value_of_the_ten_files...`) reste sur les dix. La traduction elle-même a ses tests dans `SalesTaxReferenceTests`, sur les fichiers de `TaxationFiles`, qui gagne les quatre fichiers (`AllFiles` aussi), à l'échantillon de `SalesTaxSamples`.
+- **Le poste** (`Comparison`) : `HouseholdBudget` ajoute à chaque foyer, en dernier, « Taxes de vente » (`sales-tax`), payé : la TVH à Ottawa, la TPS et la TVQ à Gatineau, sur le panier situé par le revenu d'emploi brut de ses adultes et par son type (sans enfants, couple avec enfants, parent seul). Sa confiance porte sur les valeurs que ce panier lit (`CitedTaxation.BasketValuesOf` : celles de tout panier, des quintiles qu'il interpole et de son type sur les catégories des enfants qu'il en prend, `CitedBasketValue.IsReadBy`) et sur les taux de chaque côté ; « À confirmer » aujourd'hui, toutes les citations étant capturées. Ses hypothèses, après celles du logement : `sales-tax.basket` (le panier estimé et sa méthode), `sales-tax.exclusions` (ce qu'il écarte), `sales-tax.where-bought` (où il est acheté et les règles de chaque côté, dont le 15 juillet 2026 des articles en papier, lu des données) et, avec des enfants, `sales-tax.children`.
+- **Tests** : les filtres `SalesTaxPrefix` retirés de `HousingCasesTests`, `CompareHouseholdsTests` et `CompareHouseholdsDwellingTests` ; ce qu'il reste retranche `sales-tax.total` dans tous les tests qui le recomposent ; les listes de postes et d'hypothèses gagnent les leurs. `bash scripts/check.sh` : code 0 (2 607 tests unitaires, 91 d'architecture, 169 d'intégration).
+- HardSlice : une entrée ajoutée au journal des frictions (les tests générés de 13 objets valeur réécrits autour d'un échantillon partagé, `SalesTaxSamples`) ; trois frictions revenues, comptées sur leur première entrée : un champ requis d'un type du domaine que le gabarit ne refuse pas, des valeurs citées qu'un calcul choisit à côté des paramètres d'un module (`CitedBasketValue`), et une période d'effet bornée au jour que celle de `Housing`, au mois, ne porte pas (`SalesTaxPeriod`).
+
+#### Ce qui change les tâches suivantes
+
+- 3.10 à 3.14 (transport) : « Taxes de vente » est le dernier poste ; un poste du transport se place selon la spec, et les tests qui lisent le dernier poste (`SalesTaxCasesTests`, `HousingCasesTests`, `HouseholdBudgetTests`) le suivent. Le panier écarte déjà l'auto, son carburant et son entretien, et le transport en commun : leurs taxes vont dans leur poste, comme l'électricité. Le module `Transportation` ajoute un `Cited<Module>` à `HouseholdBudget`, comme 3.6.
+- 3.13 : les cas du transport gagnent les lignes `sales-tax.*` de leur foyer, et `SalesTaxCasesTests` les lit tous (le nombre de cas qu'il attend, 44, change avec eux).
+- Une année de plus : un `household-spending.json` de 2027 exige ses trois `sales-tax.json`, et la comparaison ne couvre une année que si ses quatre fichiers existent ; les périodes de la TVQ des articles en papier doivent couvrir toute l'année.
+- Le site : le poste, ses hypothèses et ses sources s'affichent comme les autres ; la trace donne le revenu de référence et les lignes du panier, en dollars de l'année d'avant.
+
+
 ### 3.10 Recherche : l'auto
 
-- [ ] À faire.
+- [x] Fait le 2026-11-26.
 
 Contexte : le poste « Auto » de la spec : à Ottawa, l'immatriculation, le permis, l'assurance estimée et le carburant ; à Gatineau, l'immatriculation avec la contribution d'assurance de la SAAQ, le permis, l'assurance estimée et le carburant. Le foyer a 0, 1 ou 2 autos et leur kilométrage annuel (spec, section 3). La spec (question ouverte 2) laisse à cette recherche l'estimation de l'assurance, faute de tarif public des assureurs privés. La tâche établit les règles et capture leurs sources ; elle n'écrit ni donnée de calcul ni code.
 
@@ -2292,9 +2345,28 @@ Critères d'acceptation : chaque mécanisme a sa citation capturée, ou dit pour
 
 HardSlice à l'épreuve : rien (recherche et documents). Le dire dans le résumé.
 
+#### Résultat
+
+- [`../research/auto.md`](../research/auto.md), question par question, chaque règle avec sa source, son texte exact, sa capture et son niveau d'interprétation. 24 captures et 26 sources au registre, dont trois que l'outil ne peut pas capturer (la SAAQ, une vérification anti-robot ; l'ARSF et l'AMF, HTTP 403), listées une seule fois pour le mainteneur dans la section 6 du document, avec leurs commandes `--file`.
+- **L'immatriculation et le permis** : à Ottawa, 0 $ pour la plaque d'une voiture de tourisme depuis le 13 mars 2022, renouvelée automatiquement, et 90 $ le permis de cinq ans (18 $ par an) ; à Gatineau, 247,41 $ l'immatriculation d'un véhicule de promenade en 2026 (municipalité desservie par le transport en commun, dont 71,96 $ de contribution d'assurance), plus la taxe sur l'immatriculation de la Ville, 90 $ (budget 2026), moins la réduction de 50 $ des renouvellements du 1er septembre 2026 au 31 août 2027, et 50,23 $ le permis de classe 5 sans point, payé chaque année (contribution réduite de 75 % en 2026). Les montants de la SAAQ attendent sa capture par le mainteneur. Le nouvel arrivant : une note (Ontario sourcé ; Québec « À confirmer », site de la SAAQ).
+- **L'assurance** : les deux régimes (Québec mixte, le préjudice corporel à la SAAQ ; Ontario privé, des indemnités d'accident facultatives depuis le 1er juillet 2026) ; les sources candidates (ARSF, GAA, AMF, Statistique Canada par ménage, GISA payant, BAC sans prime) ; la recommandation retenue (plus haut, « Avant de créer les tâches »).
+- **Le carburant** : Ottawa 163,3 ¢ le litre (Statistique Canada, tableau 18-10-0001, moyenne de janvier à octobre 2026), Gatineau 170,3 ¢ (Régie de l'énergie, moyenne cumulative de l'Outaouais sur les mêmes mois ; Gatineau près de l'Ontario a payé 4 ¢ de moins que la région en 2025), `validUntil` au 2026-12-31 ; la consommation sur route des voitures à essence de RNCan en 2023 (8,1 L/100 km au Québec, 7,5 en Ontario) ; le prix à la pompe comprend l'accise fédérale (suspendue du 20 avril 2026 au 31 janvier 2027), la taxe provinciale (9,0 ¢ en Ontario, 19,2 ¢ au Québec réduite près de l'Ontario) et la TVH ou la TPS et la TVQ.
+- **Ce que le poste ne compte pas** : l'achat et ses taxes, le financement, l'entretien et les pneus, le stationnement, les péages, la vérification mécanique ; une hypothèse du poste le dit.
+- **Décision du mainteneur du 2026-11-26** : les quatre recommandations de la section 5, retenues telles quelles : (1) l'assurance en estimation D par auto et par côté, sur l'ARSF et le GAA, `validUntil` au 2026-12-31 ; (2) le carburant de l'Outaouais tel quel pour Gatineau, une seule consommation des deux côtés, celle des voitures à essence du Canada de RNCan ; (3) la réduction de 50 $ comptée au mois sur l'année civile, 4/12 en 2026 (16,67 $ par auto), et non sur juillet 2026 à juin 2027 comme le disait le travail E ; (4) un permis par auto, au plus un par adulte, sans point d'inaptitude. La réponse proposée à la question ouverte 2 est dans la section 5 du document ; la spec n'est pas modifiée.
+- `bash scripts/check.sh` : code 0 (2 607 tests unitaires, 91 d'architecture, 169 d'intégration), aucun code touché.
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des documents et des captures.
+
+#### Ce qui change les tâches suivantes
+
+- 3.11 commence par les captures du mainteneur de la section 6 de `auto.md` (la SAAQ et l'ARSF ; l'AMF facultative) : sans elles, les montants de la SAAQ et la prime d'Ottawa ne s'écrivent pas, et la tâche s'arrête une fois avec `sidehub-cli task blocker`.
+- 3.11 écrit la méthode `docs/methods/assurance-auto.md`, la première estimation D, et choisit sa forme dans `data/README.md` : une source D par côté, dont la citation nomme la capture de la valeur retenue (ARSF ou GAA). Elle capture le tableau des voitures du Canada de RNCan pour la consommation, met à jour la justification de `finances-quebec-bulletin-2026-4-information-complementaire`, désormais citée, et suit la table des valeurs de la fin de `auto.md`.
+- La réduction de 50 $ suit l'année civile de la comparaison (4/12 en 2026), comme les tarifs d'électricité répartis au mois : la phrase du travail E qui dit juillet 2026 à juin 2027 est remplacée par cette décision.
+- 3.13 : aucun oracle de l'auto ne se relève (le calculateur de permis de la SAAQ est sur un site qui refuse l'outil, l'Ontario n'en a pas, aucun calculateur ne cote une prime) ; ses lignes se vérifient par leur feuille et leurs citations. Les cas proposés reprennent le logement de `*-housing-single-city-average-55000` et `*-housing-family-city-average-85000-55000`.
+- 3.14 : le poste suppose une voiture à essence, sans dossier de conducteur ; ses hypothèses disent la prime moyenne provinciale, le préjudice corporel payé à la SAAQ à Gatineau, le prix de l'Outaouais pour Gatineau et ce que le poste ne compte pas.
+
 ### 3.11 Données 2026 : l'auto
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : les valeurs que 3.10 a listées, selon la décision du mainteneur sur l'assurance. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
 
@@ -2308,9 +2380,41 @@ Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; chaque prix 
 
 HardSlice à l'épreuve : comme 1.6.
 
+#### Résultat
+
+- **Six fichiers, 16 valeurs citées**, selon la décision du mainteneur du 2026-11-26 et la table de la fin de [`../research/auto.md`](../research/auto.md) :
+
+  | Fichier, chemin | Valeur | Source, capture | Interprétation | `validUntil` |
+  |---|---|---|---|---|
+  | `ontario/vehicle`, `$.plateRenewal` | 0 $ | `ontario-droits-permis-immatriculation`, `2026-11-26-ontario-droits-permis-immatriculation` | 1 | |
+  | `ontario/vehicle`, `$.driversLicence.fee` et `.validityYears` | 90 $, 5 ans | `ontario-renouveler-permis-conduire`, `2026-11-26-ontario-renouveler-permis-conduire` | 1 | |
+  | `ontario/vehicle`, `$.insurancePremium` | 2 218 $ (moyenne de l'Ontario, juin 2026) | `estimation-assurance-auto-ottawa` (D), `2026-11-27-fsra-prime-moyenne-texte` | 3 | 2026-12-31 |
+  | `quebec/vehicle`, `$.registration` | 247,41 $ | `saaq-contributions-assurance`, `2026-11-27-saaq-contributions-assurance-texte` | 3 (Gatineau desservie) | |
+  | `quebec/vehicle`, `$.driversLicence` | 50,23 $ par an | `saaq-contributions-assurance`, même capture | 3 (paiement annuel) | |
+  | `quebec/vehicle`, `$.registrationReduction.periods[0]` | 50 $, renouvellements de septembre 2026 à août 2027 | `finances-quebec-bulletin-2026-4-information-complementaire`, capture du même nom | 1 (bornes), 3 (montant, compté au mois) | |
+  | `quebec/vehicle`, `$.insurancePremium` | 1 067 $ (GAA, 2025, dommages matériels) | `estimation-assurance-auto-gatineau` (D), `2026-11-26-gaa-cout-voitures-tourisme` | 3 | 2026-12-31 |
+  | `gatineau/vehicle`, `$.registrationTax` | 90 $ | `gatineau-budget-2026`, `2026-11-26-gatineau-budget-2026` | 1 | |
+  | `ottawa/fuel`, `$.gasolinePricePerLitre` | 1,633 $ (moyenne de janvier à octobre 2026) | `statcan-prix-detail-essence`, `2026-11-26-statcan-essence-ottawa-2026` | 2 | 2026-12-31 |
+  | `gatineau/fuel`, `$.gasolinePricePerLitre` | 1,703 $ (Outaouais, moyenne cumulative) | `regie-energie-essence-ordinaire-2026`, `2026-11-26-regie-energie-essence-ordinaire-2026` | 2 | 2026-12-31 |
+  | `federal/vehicle`, `$.fuelConsumptionLitresPer100Kilometres` | 7,7 L/100 km (voitures à essence du Canada, 2023) | `rncan-bdce-voitures-canada`, `2026-11-26-rncan-bdce-voitures-canada` | 1 | |
+
+  Chaque prix courant (les deux primes, les deux prix de l'essence) porte `validUntil` au 2026-12-31 ; un droit fixé pour l'année n'en porte pas. La forme de chaque sujet est dans `data/README.md` (« L'auto et son carburant »).
+- **La première estimation D** : la méthode [`../methods/assurance-auto.md`](../methods/assurance-auto.md), deux sources D au registre (`estimation-assurance-auto-ottawa`, `estimation-assurance-auto-gatineau`, éditeur « Ottawa vs Gatineau », adresse la méthode sur GitHub), chacune citant la capture de la valeur retenue. Sa forme est écrite dans `data/README.md` (« Estimations ») et vérifiée par un nouveau test, `ReferenceDataTests` par `Estimates` (`EstimatesTests`, sept cas) : l'adresse d'une source D est une méthode de `docs/methods/` qui existe, et chaque citation qui la nomme est de niveau 3. L'ARSF publie aussi trois régions de l'Ontario (les « Autres zones urbaines », 2 131 $, où serait sans doute Ottawa) : la méthode garde la moyenne de la province, comme la décision, et le dit.
+- **Le registre** : 157 sources (trois nouvelles : `rncan-bdce-voitures-canada` et les deux sources D) ; les justifications de `finances-quebec-bulletin-2026-4-information-complementaire` (désormais citée pour la réduction), `saaq-contributions-assurance`, `fsra-prime-moyenne-assurance-automobile` et `amf-rapport-tarification-assurance-automobile-2025` (non citée) disent leur capture.
+- **Les captures du mainteneur** : il a fallu trois essais. Le premier PDF de la SAAQ était le rapport « Les contributions d'assurance proposées pour 2025-2027 », lié depuis la page ; les PDF suivants étaient des images (jsPDF, une extension du navigateur) sans texte, même si Aperçu y trouvait les montants par sa reconnaissance de texte. Les bons sont ceux imprimés en navigation privée, `2026-11-27-saaq-contributions-assurance-texte` et `2026-11-27-fsra-prime-moyenne-texte`. Les captures inutilisables restent sur `main` sans être citées (une capture ne se supprime pas) ; `tmp/saaq-web.pdf` et `.vscode/settings.json`, ajoutés à `main` pendant ces essais, ne sont pas de cette tâche.
+- `bash scripts/check.sh` : code 0 (2 615 tests unitaires, huit de plus pour les estimations ; 91 d'architecture ; 169 d'intégration).
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des données, un document et des tests, et le format a accepté chaque valeur (la réduction prend la forme des périodes d'effet).
+
+#### Ce qui change les tâches suivantes
+
+- 3.14 lit ces six fichiers dans le contrat du module `Transportation` : le permis de l'Ontario au cinquième par an et par titulaire ; l'immatriculation de Gatineau, `registration` plus `registrationTax`, moins la réduction comptée au mois de sa période qui tombe dans l'année (4/12 en 2026, 16,67 $ par auto) ; une prime par auto ; le carburant, kilométrage × `fuelConsumptionLitresPer100Kilometres` / 100 × `gasolinePricePerLitre`. Les primes s'affichent « À confirmer » tant que leur citation n'est pas contre-vérifiée, puis « Estimation ».
+- Une capture que le mainteneur fait depuis son navigateur se vérifie par son `text.txt`, pas par une recherche dans Aperçu : l'impression native du navigateur (Safari, Exporter au format PDF ; Chrome, « Enregistrer au format PDF », en navigation privée si une extension s'en mêle). Une tâche qui demande un téléchargement le dit dans sa liste.
+- Une estimation D suit la forme de `data/README.md` (« Estimations ») ; une estimation qui lirait plusieurs captures pour une seule valeur n'a pas encore de forme.
+- Une année de plus : relever la dernière prime de l'ARSF et du GAA, les prix de l'essence et les droits de l'année, chacun avec sa capture ; la réduction de 50 $ couvre aussi janvier à août 2027 (8/12 en 2027).
+
 ### 3.12 Données 2026 : le transport en commun et le télétravail
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : le poste « Transport en commun » de la spec : OC Transpo et le passage vers Gatineau, la STO et le passage vers Ottawa. Les jours de télétravail de chaque adulte ne changent ni l'impôt ni les cotisations (complément de D5) : ils comptent pour les trajets. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
 
@@ -2325,9 +2429,44 @@ Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; le « Résul
 
 HardSlice à l'épreuve : comme 1.6.
 
+#### Résultat
+
+- **Deux fichiers, 19 valeurs citées**, sans recherche préalable (la tâche l'a faite : [`../research/transport-en-commun.md`](../research/transport-en-commun.md), sources, textes exacts, captures et règle). La forme est dans `data/README.md` (« Le transport en commun ») : les tarifs dans une période d'effet, de janvier à décembre 2026, sans `validUntil` ; les âges hors des périodes.
+
+  | Fichier, chemin | Valeur | Source, capture | Interprétation |
+  |---|---|---|---|
+  | `ottawa/transit`, `$.periods[0].effectiveFrom`, `.effectiveUntil` | janvier à décembre 2026 | `ottawa-budget-adopte-2026`, `2026-11-27-ottawa-budget-adopte-2026-page-411` | 1 (début, « 1 janv. 2026 ») ; 3 (fin, le « Tarif en $ de 2026 ») |
+  | `ottawa/transit`, `$.periods[0].adultMonthlyPass` | 138,50 $ (aussi le maximum mensuel des passages payés par carte) | même source, page 411 | 1 |
+  | `ottawa/transit`, `$.periods[0].adultSingleFare` | 4,10 $ (payé par carte) | même source, `...-page-412` | 1 |
+  | `ottawa/transit`, `$.periods[0].preTeenSingleFare`, `$.preTeenUpToAge` | 2,05 $, de 11 à 12 ans | même source, page 412 | 1 |
+  | `ottawa/transit`, `$.childFreeUpToAge` | 10 ans (gratuit de 0 à 10 ans) | même source, page 412 | 1 |
+  | `gatineau/transit`, `$.periods[0].effectiveFrom`, `.effectiveUntil` | janvier à décembre 2026 (« En vigueur du 1er janvier au 31 décembre ») | `sto-grille-tarifaire-2026`, `2026-11-27-sto-grille-tarifs-2026` | 1 |
+  | `gatineau/transit`, `$.periods[0].adultMonthlyPass` | 116,50 $ | `sto-tarifs-reguliers`, `2026-11-27-sto-tarifs-reguliers` | 1 |
+  | `gatineau/transit`, `$.periods[0].adultSingleFare` | 4,00 $ (porte-monnaie électronique) | même source et capture | 1 |
+  | `gatineau/transit`, `$.periods[0].studentMonthlyPass`, `.studentSingleFare`, `$.studentUpToAge` | 71,00 $, 2,80 $, jusqu'à 20 ans | `sto-tarifs-etudiants`, `2026-11-27-sto-tarifs-etudiants` | 1 |
+  | `gatineau/transit`, `$.childFreeUpToAge` | 12 ans (accompagné d'une personne qui paie) | `sto-grille-tarifaire-2026`, même capture | 3 (l'enfant supposé accompagné) |
+
+  Aucune valeur ne reste « À confirmer » par manque de source ; chacune l'est par sa vérification, tant que le mainteneur ne l'a pas contre-vérifiée.
+- **OC Transpo refuse l'outil** (`octranspo.com` et `ottawa.ca`, HTTP 403 à Chromium comme à `--http`) : ses tarifs viennent du budget adopté le 10 décembre 2025 par le Conseil de la Ville d'Ottawa, qui les fixe, sur `documents.ottawa.ca`, qui sert l'outil (PDF de 416 pages, pages 1, 411, 412 et 413 capturées par `--pdf-page`, la même empreinte de fichier). Aucune capture du mainteneur n'a été nécessaire.
+- **Entre les deux réseaux** (page de la STO « Voyager avec OC Transpo », partie à l'entente) : un abonnement mensuel de l'un vaut sur l'autre et sur l'O-Train sans supplément ; un passage se paie au réseau où il commence, sa correspondance vaut sur l'autre (deux heures pour le PME de la STO), et ni le PME ni le portefeuille Presto ne commencent un trajet sur l'autre réseau. L'abonnement annuel FIDÉLITÉ de la STO (12 × 104,85 $) est fermé aux nouvelles adhésions et ne sera pas reconduit en 2027 : écarté.
+- **La règle proposée, une hypothèse à faire valider par le mainteneur** :
+  - **Transport en commun d'un adulte** : ses jours au bureau, 5 moins ses jours de télétravail, chacun un aller-retour, soit 2 × jours × 52 passages par an. Sur sa rive (son lieu de travail du même côté, ou absent) : le moins cher de 12 laissez-passer de son réseau et de ses passages au tarif adulte (à Ottawa, c'est le maximum mensuel de Presto). D'une rive à l'autre : le moins cher de 12 laissez-passer du réseau de sa rive, valides sur les deux, et de la moitié de ses passages à chaque réseau. Cinq jours de télétravail : rien. Exemples par an : 5 jours au bureau, 1 662,00 $ à Ottawa et 1 398,00 $ à Gatineau, sur sa rive comme d'une rive à l'autre (le laissez-passer) ; 3 jours, 1 279,20 $ et 1 248,00 $ sur sa rive, 1 263,60 $ d'une rive à l'autre des deux côtés ; le laissez-passer devient le moins cher à partir de 4 jours.
+  - **Ce qu'elle suppose** : le tarif adulte régulier ; les trajets au travail seulement ; 52 semaines au bureau, sans vacances ni jours fériés ; des passages payés par carte ou au PME, sans le prix des cartes ; un bureau desservi par OC Transpo ou la STO ; le titre du réseau de sa rive. **Question au mainteneur** : un adulte d'Ottawa qui travaille à Gatineau peut-il prendre l'abonnement de la STO, moins cher et valide sur OC Transpo (1 398,00 $ au lieu de 1 662,00 $ à 5 jours) ? Aucune page capturée ne dit s'il vaut pour un trajet qui reste à Ottawa.
+  - **Télétravail et auto** : le foyer donne le kilométrage annuel de chaque auto télétravail compris ; les jours de télétravail ne le changent pas, et le même kilométrage vaut des deux côtés : aucune source ne donne la distance d'un trajet, et un kilométrage calculé serait une valeur inventée.
+  - **Les enfants** : la spec ne compte que le transport en commun des adultes ; ce qu'un enfant paie est relevé dans les fichiers (à Ottawa, gratuit jusqu'à 10 ans, 2,05 $ à 11 et 12 ans, le tarif adulte ensuite, et le passage gratuit des 11 à 18 ans hors des heures de classe à compter du 1er juillet 2026, une note sans prix ; à Gatineau, gratuit jusqu'à 12 ans accompagné, puis le tarif étudiant jusqu'à 20 ans) et n'entre au calcul que sur décision du mainteneur.
+- **Le registre** : 163 sources (six nouvelles, toutes d'autorité A : `ottawa-budget-adopte-2026`, `sto-grille-tarifaire-2026`, `sto-tarifs-reguliers`, `sto-tarifs-etudiants`, et `sto-voyager-avec-oc-transpo` et `sto-programme-fidelite`, qui fondent la règle sans valeur citée). Neuf captures.
+- `bash scripts/check.sh` : code 0 (2 615 tests unitaires, 91 d'architecture, 169 d'intégration) ; le catalogue charge les deux fichiers, chaque citation est dans sa capture et la période est bien formée (`EffectivePeriods`).
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des données et des documents, et le format a accepté chaque valeur (les tarifs prennent la forme des périodes d'effet, les âges des valeurs citées).
+
+#### Ce qui change les tâches suivantes
+
+- 3.13 : aucun oracle des transporteurs (aucun calculateur de tarif trouvé, le site d'OC Transpo refuse l'outil) ; les lignes du transport en commun se vérifient par leur feuille et leurs citations. Le cas de la personne seule de 55 000 $ qui travaille de l'autre côté trois jours par semaine donne, selon la règle proposée, 1 263,60 $ des deux côtés ; le foyer gagne, pour chaque adulte, s'il va au travail en transport en commun et ses jours de télétravail.
+- 3.14 lit `ottawa/transit` et `gatineau/transit` dans le contrat de `Transportation` : la période qui couvre chaque mois de l'année, `adultMonthlyPass` et `adultSingleFare` de chaque réseau, selon la règle ci-dessus et la réponse du mainteneur à sa question ; les valeurs des enfants ne sont lues que s'il décide de compter leur transport. Ses hypothèses disent ce que la règle suppose. Le kilométrage d'une auto ne dépend pas du télétravail.
+- Une année de plus : relever le budget adopté de la Ville d'Ottawa et la grille de la STO de l'année, chacun avec sa capture ; une baisse ou une hausse en cours d'année ajoute une période.
+
 ### 3.13 Cas de référence et oracles 2026 : l'auto et le transport en commun
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : la vérité contre laquelle le calcul du transport sera testé (D5).
 
@@ -2342,9 +2481,30 @@ Critères d'acceptation : les cas et leurs feuilles, chacun avec au moins un rel
 
 HardSlice à l'épreuve : rien (outillage et documents).
 
+#### Résultat
+
+- **Le format** (`data/reference-cases/README.md`) : `household.cars`, facultatif, les autos du foyer, une liste de 0, 1 ou 2 `{ "annualKilometres": <km> }` (un nombre entier de kilomètres, positif, télétravail compris), présente dans les cas du transport et seulement dans eux, vide pour un foyer sans auto ; pour un adulte, `transit`, facultatif, `{ "teleworkDaysPerWeek": <0 à 5> }`, présent pour un adulte qui va au travail en transport en commun, et seulement pour lui, qui a un lieu de travail, dans un cas du transport. Les jours de télétravail ne sont donnés qu'avec le transport en commun : aucune autre ligne ne les lit (complément de D5, règle de 3.12). Une partie « Lignes du transport » : les lignes `car.*` sont celles du foyer, sans préfixe dans un couple, présentes si et seulement si le foyer a une auto, chacune la somme sur les autos du montant d'une auto arrondi une fois au cent ; les lignes `transit.*` sont celles d'un adulte, préfixées `adult-<n>.` dans un couple, qui a alors en plus `transit.total` sans préfixe, la somme de celles de ses adultes, comme `total.*`. 10 identifiants de plus dans la table : `car.registration`, `car.registration-tax` et `car.registration-reduction` (Gatineau seulement, la réduction positive et retranchée du total), `car.drivers-licence`, `car.insurance`, `car.fuel`, `car.total`, `transit.passes`, `transit.fares`, `transit.total`.
+- **Les refus** (`ReferenceCasesTests`, 9 tests de plus, sur une copie d'un cas réel) : plus de deux autos et un kilométrage qui n'est pas un nombre entier positif ; un transport en commun aux jours de télétravail hors de 0 à 5, hors d'un cas du transport ou d'un adulte sans lieu de travail ; des lignes `car.*` sans auto, une auto sans `car.total`, une ligne de l'auto de Gatineau dans un cas d'Ottawa, une ligne de l'auto d'un couple préfixée d'un adulte ; des lignes `transit.*` d'un adulte sans transport en commun, un transport en commun sans `transit.total`, celui d'un adulte d'un couple sans ses lignes ni le `transit.total` du couple, et un `transit.total` du couple qui n'est pas la somme de ceux de ses adultes ; et la présence des quatre cas.
+- **Quatre cas**, chacun avec sa feuille (`docs/reference-cases/2026/`), nommés `<côté>-transport-<foyer>-<revenus>`, dans le logement de 3.4 à la moyenne de la ville, comme le proposait 3.10 :
+  - `ottawa-transport-commuter-55000` et `gatineau-transport-commuter-55000` : la personne seule de 55 000 $, sans auto, dont l'employeur est de l'autre côté (le cas inverse à Ottawa, le navetteur à Gatineau), qui va au bureau en transport en commun trois jours par semaine et télétravaille les deux autres, dans un logement d'une chambre, chauffage compris. Ils reprennent ligne à ligne l'impôt, les cotisations, les retenues, le solde, les acomptes, les prestations et les taxes de vente de `ottawa-commuter-55000` et de `gatineau-commuter-55000`, et le logement de `*-housing-single-city-average-55000` ; à Ottawa, le CIOCEIF au loyer du logement (237,52 $, `benefits.total` 513,87 $) est celui de `ottawa-housing-single-city-average-55000`, puisque le cas inverse a le même revenu net (54 485,00 $) et les mêmes prestations que `ottawa-single-55000`. Selon la règle proposée de 3.12 : 312 passages, la moitié à chaque réseau, `transit.fares` 1 263,60 $ (639,60 $ à OC Transpo, 624,00 $ à la STO), moins que 12 laissez-passer de sa rive (`transit.passes` 1 662,00 $ à Ottawa, 1 398,00 $ à Gatineau) : `transit.total` 1 263,60 $ des deux côtés. La question au mainteneur de 3.12 (l'abonnement de la STO pour un résident d'Ottawa) ne change pas ces cas : à trois jours au bureau, les passages coûtent moins que les laissez-passer des deux réseaux.
+  - `ottawa-transport-family-85000-55000` et `gatineau-transport-family-85000-55000` : la famille de `*-housing-family-city-average-85000-55000`, dont ils reprennent toutes les lignes, avec deux autos de 15 000 km et de 8 000 km, sans transport en commun. À Ottawa : plaques 0,00 $, deux permis à 18,00 $ par an (36,00 $), deux primes de 2 218 $ (4 436,00 $), carburant 2 892,05 $ (1 886,12 $ et 1 005,93 $, à 7,7 L/100 km et 1,633 $ le litre), `car.total` 7 364,05 $. À Gatineau : immatriculations 494,82 $, taxe de la Ville 180,00 $, réduction 33,34 $ (16,67 $ par auto, 4/12 de 50 $), deux permis 100,46 $, deux primes de 1 067 $ (2 134,00 $), carburant 3 016,02 $ (1 966,97 $ et 1 049,05 $ à 1,703 $ le litre), `car.total` 5 891,96 $ : 1 472,09 $ de moins qu'à Ottawa.
+- **Lectures du format, écrites dans les feuilles** : chaque ligne de l'auto est la somme sur les autos du montant d'une auto arrondi une fois au cent, la moitié vers le haut (le carburant de 15 000 km tombe sur un demi-cent exact des deux côtés, 1 886,115 $ et 1 966,965 $ ; un arrondi au pair donnerait 1 966,96 $ à Gatineau) ; la réduction s'arrondit par auto (33,34 $ et non 33,33 $), comme la décision 3 l'écrit ; un permis par auto, au plus un par adulte, soit le plus petit du nombre d'autos et du nombre d'adultes ; un aller-retour d'une rive à l'autre paie un passage à chaque réseau, l'aller au réseau de sa rive, le retour à l'autre.
+- **Les oracles** : 8 relevés du 2026-11-27, pris sur les nouveaux cas par les parcours existants (`cra-pdoc`, `taxtips-ontario` et `cra-cfbc` pour le cas inverse d'Ottawa ; `cra-pdoc` et `finances-quebec-revenu-disponible` pour le navetteur de Gatineau ; `taxtips-ontario` et `cra-cfbc` pour la famille d'Ottawa ; `finances-quebec-revenu-disponible` pour celle de Gatineau), aucun parcours étendu : ils ne lisent ni les autos ni le transport en commun, qui ne changent aucun impôt ni aucune prestation. Leurs `amounts.json` sont, montant par montant, ceux des relevés des cas repris : leurs écarts et leurs explications sont les mêmes. Aucun écart inexpliqué.
+- **Les lignes sans oracle**, dites dans chaque feuille : l'auto (le calculateur de permis de la SAAQ est sur un site qui refuse l'outil, l'Ontario n'en a pas, aucun calculateur ne cote une prime ni le carburant) ; le transport en commun (ni OC Transpo ni la STO ne publient de calculateur de tarif, et le site d'OC Transpo refuse l'outil). Chacune se vérifie par sa feuille et les citations de ses données.
+- **Vérifié par le code existant** : les lignes reprises des quatre cas (impôt, cotisations, trésorerie, prestations, logement, et leurs relevés à un dollar) passent les tests de `HousingCasesTests` lancés sur eux à part, sans les lignes du transport ; `SalesTaxCasesTests`, qui lit tous les cas, en couvre 48, les quatre nouveaux compris.
+- `git diff` sur les cas existants et leurs feuilles : vide. `pnpm --dir tools/capture test` : 114 tests réussis. `bash scripts/check.sh` : code 0 (2 644 tests unitaires, 29 de plus ; 91 d'architecture ; 169 d'intégration).
+- HardSlice : rien à l'épreuve (des cas, leurs feuilles et les tests de leur format) ; aucune entrée ajoutée au journal des frictions.
+
+#### Ce qui change les tâches suivantes
+
+- **3.14** : les tests du module `Transportation` partent des quatre cas, par `household.cars` et `household.adults[].transit`, et de leurs lignes `car.*` et `transit.*`, dans l'ordre des cas (après `sales-tax.*`) ; ajouter alors les quatre cas aux listes de `ReferenceCase` que les tests du calcul lisent (ils passent déjà les tests du logement, des prestations et de la trésorerie, hors des lignes du transport), et `car.total` et `transit.total` aux lignes payées de ce qu'il reste dans `SalesTaxCasesTests` et les tests par HTTP. Les règles de calcul à suivre sont celles des feuilles : chaque auto calculée à part, chaque montant d'une auto arrondi une fois au cent, la moitié vers le haut (`Money.RoundedToCentHalfUp`, jamais un arrondi au pair : le carburant de 15 000 km à Gatineau le distingue), puis la somme ; la réduction de Gatineau au mois de sa période dans l'année, par auto ; le permis au plus petit des autos et des adultes ; le transport en commun d'un adulte selon la règle de 3.12, d'une rive à l'autre la moitié des passages à chaque réseau.
+- **3.14** : la forme de `GET /comparisons` reste à choisir ; celle des cas (une liste d'autos, et le transport en commun lié à un adulte, ses jours de télétravail avec lui) en est une proposition. Les deux postes ne sont présents que quand le foyer a une auto ou un adulte en transport en commun : un foyer sans eux garde la réponse de 3.9.
+- **Le mainteneur** : la règle du transport en commun de 3.12 reste une hypothèse à valider ; si elle change, les lignes `transit.*` des deux cas du navetteur changent avec elle, par une tâche qui le dit.
+- **2027** : les cas du transport de 2027 reprennent leurs lignes des cas de 2027 du même foyer, sous de nouveaux relevés, et refont l'auto et le transport en commun sur les droits, les primes, les prix et les tarifs de l'année.
+
 ### 3.14 Transportation : l'auto et le transport en commun
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : les postes « Auto » et « Transport en commun » des cas de 3.13.
 
@@ -2361,9 +2521,28 @@ Critères d'acceptation : les lignes du transport des cas de 3.13 exactes au cen
 
 HardSlice à l'épreuve : un quatrième module né d'`add-module` ; une liste dans la chaîne de requête et des paramètres liés à un adulte (entrées de 2.8 et 2.14) ; des listes dans des value objects nés de `--fields` (entrées de 2.5 à 2.15).
 
+#### Résultat
+
+- **Le module** : `Transportation`, né d'`add-module` (`dotnet new hardslice-module --name Transportation --route transportation`), sans slice, enregistré dans `Program.cs` après `Housing` et ajouté à la carte d'`AGENTS.md`. Son contrat : `TransportationReference`, la traduction des huit fichiers de l'année (les quatre `vehicle.json` de 3.11, l'Ontario, le Québec, Gatineau et le fédéral, les deux `fuel.json` et les deux `transit.json` de 3.12), construite au démarrage par `AddSingletonBuiltAtStart` depuis le catalogue du fournisseur, chaque erreur de chaque fichier à la fois avec son fichier et son chemin JSON (des périodes qui ne couvrent pas l'année comprises), une année sans l'un des huit fichiers sans paramètres. Il garde les valeurs citées qu'il lit, par poste et par côté. Les tarifs des enfants ne sont jamais lus : le mainteneur n'a pas décidé de compter leur transport (3.12).
+- **Le domaine**, 14 value objects nés de `hardslice-value-object --fields` (module `Transportation`) : l'auto (`Car`, son kilométrage annuel, de 1 à 100 000 km, et son carburant, kilométrage × consommation / 100 × prix, arrondi une fois la moitié vers le haut) ; le transport en commun d'un adulte (`TransitCommute`, ses jours de télétravail de 0 à 5, 2 × (5 − télétravail) × 52 passages) ; les droits et la prime de chaque côté (`OntarioVehicleFees` : la plaque, le permis au cinquième par an, la prime ; `QuebecVehicleFees` : l'immatriculation, la taxe de la Ville, les réductions de la contribution d'assurance par périodes d'effet, `RegistrationReduction`, comptées au mois de leur période dans l'année et arrondies par auto, le permis et la prime) ; l'année de chaque auto et des autos du foyer avec leur trace `car.*` (`OttawaCarYear`, `GatineauCarYear`, `OttawaCarsCost`, `GatineauCarsCost`) ; les tarifs adultes de chaque réseau par périodes d'effet (`TransitPeriod`, `TransitNetwork`, sur `EffectivePeriod` de `Housing`) ; l'année d'un adulte (`AdultTransitCost`, le moins cher des 12 laissez-passer et des passages, sa trace `transit.*`) et du foyer (`HouseholdTransitCost`, chaque adulte d'un couple sous `adult-<n>.`, puis le `transit.total` du couple) ; les paramètres d'une année (`TransportationParameters`). Chaque calcul suit les feuilles de 3.13 : chaque auto à part, chaque montant arrondi une fois puis sommé, un permis par auto au plus un par adulte.
+- **Le foyer** : `Household` gagne ses autos (`IEnumerable<Car>?`, en dernier paramètre, au plus deux) ; chaque `Adult` son transport en commun (`TransitCommute?`, en dernier paramètre), refusé sans lieu de travail. Le kilométrage d'une auto ne dépend pas du télétravail et vaut des deux côtés (règle de 3.12).
+- **La forme de l'URL** : `car` répété, un kilométrage annuel par auto, comme `child` (`&car=15000&car=8000`) ; `transitTeleworkDays` et `secondTransitTeleworkDays`, les jours de télétravail de l'adulte 1 et de l'adulte 2 qui vont au bureau en transport en commun, liés chacun à son adulte comme `secondWorkplace` (`&transitTeleworkDays=2`). Pourquoi : `[AsParameters]` ne lie que des scalaires et des listes de chaînes, et un 400 nomme ainsi le champ fautif (`car`, `car[1]`, `transitTeleworkDays`, `secondTransitTeleworkDays`) ; le site garde le foyer dans une URL partageable et courte, l'adulte 2 sous le même préfixe `second` que ses autres champs ; le paramètre donné fait naître le transport en commun de son adulte, sans booléen de plus, et zéro jour de télétravail se dit `0` ; l'URL d'un foyer sans auto ni transport en commun ne change pas. Validés (`CompareHouseholdsValidator`) : plus de deux autos (400 sous `car`) ; un kilométrage qui n'est pas un nombre entier de 1 à 100 000 (400 sous `car[<index>]`) ; des jours de télétravail sans le lieu de travail de leur adulte (`workplace`, ou `secondIncome` et `secondWorkplace`) ou hors de 0 à 5. Le transport en commun sans lieu de travail est refusé, comme la tâche le demande, alors que la règle de 3.12 lisait un lieu absent comme la rive de l'adulte : un bureau sans côté n'a pas de réseau sûr, et le site demande le lieu de travail avec le transport. La réponse renvoie `cars` (le numéro et le kilométrage de chaque auto) et le `transit` de chaque adulte, omis sans eux.
+- **Les deux postes**, payés, présents seulement quand le foyer en a, après « Taxes de vente » (les postes nouveaux viennent après les postes existants, et l'ordre des lignes des cas de 3.13 les y met) : `car`, « Auto », et `transit`, « Transport en commun ». La confiance de chacun est celle de toutes les valeurs citées des deux côtés (pour l'auto, les fichiers du véhicule, la consommation et le prix de l'essence ; pour le transport en commun, les périodes et les tarifs adultes des deux réseaux, que lit un adulte dont le bureau est de l'autre côté) : l'auto s'affiche « À confirmer » tant que les primes ne sont pas contre-vérifiées. Leurs traces reprennent les lignes des cas, sans formulaire. Six hypothèses de plus, après celles des taxes de vente : `car.insurance-estimate` (la prime moyenne de chaque province, la même par auto, le préjudice corporel payé à la SAAQ à Gatineau), `car.typical-vehicle` (une voiture de tourisme à essence, sa consommation moyenne, le kilométrage donné, les prix moyens de l'année, celui de l'Outaouais pour Gatineau), `car.registration-and-licence` (un permis par auto au plus un par adulte, la plaque gratuite en Ontario, la taxe de la Ville et la réduction comptée au mois), `car.exclusions` (ni l'achat, ni l'entretien, ni le stationnement) ; `transit.rule` (la règle de 3.12 : un aller-retour par jour au bureau, 52 semaines, le tarif adulte par carte, le moins cher des laissez-passer de sa rive et des passages, la moitié à chaque réseau d'une rive à l'autre) et `transit.telework` (le télétravail ne change que les trajets). La question de 3.12 au mainteneur (l'abonnement de la STO pour un adulte d'Ottawa) reste ouverte : l'adulte prend le laissez-passer de son réseau.
+- **`HouseholdBudget`** gagne un paramètre, comme 3.6 le prévoyait : `HouseholdBudget(CitedTaxation, CitedChildcare, CitedBenefits, CitedHousing, CitedTransportation, ReferenceEdition)`. `CitedTransportation` (né de `--fields`, module `Comparison`) tient `TransportationParameters` et les quatre listes de valeurs citées, chacune non vide. `ComparisonReference` le construit depuis `TransportationReference`, et ses années sont aussi celles des huit fichiers du transport.
+- **Les cas** : les lignes `car.*` et `transit.*` des quatre cas de 3.13 exactes au cent, dans l'ordre du cas, avec le libellé du README (`TransportCasesTests`), toutes leurs autres lignes inchangées, ce qui reste, la confiance de chaque poste et chaque lecture d'oracle à un dollar près ou expliquée dans le cas ; par HTTP aussi (`CompareHouseholdsTransportTests`), avec les 400 de chaque champ. `SalesTaxCasesTests` donne aux 48 cas leurs autos et leur transport en commun, et compte `car.total` et `transit.total` dans ce qui reste. Aucune valeur attendue changée. Sans ces champs : les réponses des 48 cas, avec et sans lieu de travail (51 requêtes distinctes), cinq 400, `GET /sources` et `GET /housing/neighbourhoods`, 60 réponses, comparées octet pour octet avant et après (au `traceId` près pour un 400) : identiques.
+- Check : `bash scripts/check.sh`, code 0 : 2 815 tests unitaires (171 de plus), 91 d'architecture, 185 d'intégration (16 de plus).
+- HardSlice : une entrée nouvelle au journal (le contrat généré par `hardslice-module` commence par une ligne vide, et une option pour un service construit au démarrage) ; sept entrées revenues ici le notent : le champ requis d'un type du domaine non refusé, la troisième forme d'un service du domaine (`CitedTransportation`), les périodes d'effet (un troisième cas, le lecteur d'une période recopié de `HousingReference`), le champ de la réponse omis sans lui, les tests générés réécrits autour d'un échantillon partagé (`TransportationSamples`), le paramètre répété (`car`, le second cas réel qu'attendait l'arbitrage 30) et les paramètres liés d'un adulte (la consigne de PB-126 a suffi).
+
+#### Ce qui change les tâches suivantes
+
+- 3.15 et 3.16 : la comparaison compte maintenant tous les postes en argent de la spec. « Taxes de vente » n'est plus le dernier poste d'un foyer qui a une auto ou un adulte en transport en commun : un test qui lit le dernier poste cherche celui de son identifiant.
+- Le site (`web/`, phase 4) : le formulaire offre une ou deux autos par leur kilométrage annuel et, pour chaque adulte qui a un lieu de travail, le transport en commun et ses jours de télétravail ; il les garde dans l'URL par `car` (répété), `transitTeleworkDays` et `secondTransitTeleworkDays`. Le poste « Auto » s'affiche « À confirmer » tant que les primes de 3.11 ne sont pas contre-vérifiées.
+- Le mainteneur : une réponse à la question de 3.12 (l'abonnement de la STO pour un adulte d'Ottawa qui travaille à Gatineau), une décision de compter le transport des enfants, ou un changement de la règle du télétravail changent le seul `TransportationParameters.OttawaTransitOf` (ou `GatineauTransitOf`), les lignes `transit.*` des deux cas du navetteur et l'hypothèse `transit.rule`, par une tâche qui le dit.
+- Une année de plus : ses huit fichiers du transport, sinon la comparaison ne couvre pas l'année ; une réduction de l'immatriculation ou un tarif qui change en cours d'année ajoute une période.
+
 ### 3.15 Recherche : au-delà de l'argent
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : la page « Au-delà de l'argent » de la spec (section 5) : ce qui change sans être un montant, chaque point sourcé. Par exemple la langue de l'école, le délai de carence de l'assurance maladie du Québec pour un nouvel arrivant, l'encadrement des loyers, le régime d'assurance auto, la rareté des places en garderie subventionnée, les ponts et le trajet. Ces points ne servent pas au calcul, et le format de `data/` n'accepte que des nombres. Les recherches de 3.1 et 3.10 en ont relevé une part.
 
@@ -2377,9 +2556,25 @@ Critères d'acceptation : chaque point a sa citation capturée, ou il est écart
 
 HardSlice à l'épreuve : rien (recherche et documents), sauf si la forme choisie touche le catalogue. Le dire dans le résumé.
 
+#### Résultat
+
+- **La recherche** : `docs/research/au-dela-de-l-argent.md`, 13 points, chacun avec la règle de chaque côté, ses citations (source au registre, texte exact, capture, niveau d'interprétation), ce qu'il change pour un nouvel arrivant et sa date : la langue de l'école, l'âge d'entrée à l'école, la rareté des places en garderie, le délai de carence de l'assurance maladie, l'assurance médicaments, le congé parental, l'encadrement des loyers (la section 4 de `loyers.md`), le régime d'assurance auto, le permis d'un nouvel arrivant, les pneus d'hiver, la langue des services publics, les ponts et le trajet (une règle des deux côtés), le transport en commun des enfants. 24 captures nouvelles du 2026-11-27 et 25 sources nouvelles au registre (188 en tout), plus les captures de 3.1, 3.10 et 3.12 qu'ils réutilisent ; toutes « captured » par l'agent. Cinq citations sont d'interprétation 3, que le mainteneur revoit (listées dans la recherche).
+- **Les points écartés**, avec ce qui a été cherché : l'écart chiffré entre le loyer moyen et le loyer d'un nouvel arrivant (une mesure dérivée de sources non capturées et qui se contredisent, pas une règle), la page de la RAMQ (refuse l'outil : le délai de carence se cite par l'analyse de la CDPDJ de 2013, la loi de 2021 et deux pages fédérales), l'attente à Gatineau après le 31 mai 2025 (non publiée), `ottawa.ca` et la politique de bilinguisme de la Ville (403), le partage des emplois fédéraux (PDF de la CCN en 403), les péages (aucune source), les démarches de la SAAQ (refuse l'outil), le médecin de famille et la francisation (non cherchés, proposés pour une recherche suivante).
+- **La forme choisie : un fichier de points cités**, `data/beyond-money/2026.json`, documenté dans `data/README.md` (« Au-delà de l'argent ») : un point par sujet, son identifiant, son titre, sa date, `ottawa` et `gatineau` (ou `bothSides`), chacun sa règle et ses citations au format des données, et `newcomer`. Pourquoi : le site affiche chaque point avec ses sources et sa confiance, comme un poste ; un fichier se lit au build sans analyser du Markdown, et ses citations se contre-vérifient par la même procédure que les données. Il est hors du catalogue, qui refuse un texte : exclu de l'embarquement du projet web (`OttawaVsGatineau.csproj`), des fichiers que relisent les tests (`Repository.EmbeddedDataFiles`, `RepositoryData`) et de la commande de l'empreinte de l'édition. L'API ne le lit pas, et l'édition ne change pas.
+- **Le test** : `BeyondMoneyTests` (18 tests, par `BeyondMoney`) vérifie chaque fichier de `data/beyond-money/` : son nom et son année, chaque champ connu et présent, l'identifiant unique en kebab-case, les côtés, chaque citation construite par le domaine (`Citation`, `Interpretation`, `Verification`), sa source au registre, sa capture intacte et sa citation dans son texte (le lecteur de `CapturedCitations`, rendu partagé), aucun tiret cadratin ; et que le catalogue ne lit aucun de ces fichiers. Chaque refus est testé sur un fichier écrit par le test.
+- Check : `bash scripts/check.sh`, code 0 : 2 833 tests unitaires (18 de plus), 91 d'architecture, 185 d'intégration.
+- HardSlice : rien n'a été mis à l'épreuve (aucun template, aucune règle) ; la forme touche l'embarquement du catalogue, qui est du code de l'application. Aucune entrée nouvelle au journal.
+
+#### Ce qui change les tâches suivantes
+
+- 3.16 : le bilan compte cette recherche et ce fichier ; le détail de la phase 4 prévoit la page « Au-delà de l'argent », qui lit `data/beyond-money/<année>.json` au build (comment, la phase 4 le décide), affiche chaque point avec ses sources et le niveau de chaque citation (`Citation.ConfidenceOn`), et peut renvoyer à un point depuis une hypothèse de la comparaison par son identifiant.
+- Le mainteneur : contre-vérifier les citations du fichier comme celles des données, et revoir les cinq interprétations 3. S'il veut la règle de la RAMQ elle-même plutôt que l'analyse de la CDPDJ, il imprime la page en PDF et l'enregistre par `--file` (la commande est dans la recherche) ; ce n'est pas un blocage.
+- Une année de plus : un fichier `data/beyond-money/<année>.json` relevé de nouveau (les chiffres datés, le taux légal, les pourcentages du TAL, les prestations parentales, la prime de l'assurance médicaments, les travaux des ponts), que le test vérifie sans changement.
+- Un nouveau dossier de `data/` hors du catalogue s'exclut à quatre endroits : le `.csproj`, `Repository.EmbeddedDataFiles`, `RepositoryData` des tests d'intégration et la commande de l'empreinte de `data/README.md`.
+
 ### 3.16 Bilan de la phase 3 et détail de la phase 4
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : comme 2.16, pour la phase 3.
 
@@ -2392,6 +2587,22 @@ Travail :
 Critères d'acceptation : le bilan cite chaque entrée du journal des frictions de la phase 3 ; la phase 4 est détaillée ; le check réussit.
 
 HardSlice à l'épreuve : le bilan lui-même.
+
+#### Résultat
+
+- **Bilan** : [`../research/phase-3.md`](../research/phase-3.md), en français, sur le modèle de ceux des phases 1 et 2. Ce que la chaîne a donné : 508 valeurs citées de plus, toutes dans dix-neuf fichiers nouveaux, les premiers des juridictions municipales (782 en tout dans trente-cinq fichiers : 673 d'interprétation 1, 58 d'interprétation 2, 51 d'interprétation 3), dont 117 prix courants à `validUntil` 2026-12-31 (113 loyers, deux primes, deux prix de l'essence) ; 188 sources au registre (82), dont les deux premières d'autorité D ; 352 captures (218 : 110 de sources et 24 relevés de plus) ; 12 cas de plus (48 en tout, 4 674 lignes, 179 identifiants), tous exacts au cent par `GET /comparisons`, 112 relevés, 1 771 comparaisons, 189 écarts de plus d'un dollar tous expliqués ; aucune ligne du coût de la vie n'a d'oracle. Ce que donnent les cas : avec un logement, chaque foyer de la phase garde plus à Gatineau (de 1 490,36 $ à 6 337,44 $ par an), le loyer de la SCHL y étant de 2 844 $ à 9 108 $ moins cher ; sans logement, chaque paire garde plus à Ottawa, et les taxes de vente creusent l'écart (Gatineau paie de 284,13 $ à 761,20 $ de plus).
+- **Ce qui attend le mainteneur** : la contre-vérification, les prix courants d'abord, avant qu'ils ne redeviennent « À confirmer » le 1er janvier 2027 (les 113 loyers tiennent dans quatre captures de la SCHL) ; les 28 interprétations 3 de la phase en quatre groupes (l'énergie, le panier, l'auto, le transport en commun) et les six d'« au-delà de l'argent » ; les douze cas de la phase, dont les lignes du coût de la vie ne se vérifient que par leur feuille ; trois décisions en suspens (la règle du transport en commun de 3.12 et sa question, la question 2 de la spec à écrire, le niveau du poste « Taxes de vente », qui s'afficherait « Officiel » une fois revu) ; les documents de 2027 à recapturer.
+- **Bilan HardSlice** : les 8 entrées du journal de la phase (numérotées 52 à 59 à la suite des phases 1 et 2 : deux en 3.H, une en 3.5, trois en 3.6, une en 3.9, une en 3.14), chacune citée et classée : aucune bloquante, 5 à corriger avant la prochaine version (la mise à niveau qui refuse un fichier non suivi, le champ requis d'un type du domaine et l'énumération que `--fields` ne refusent pas, les périodes d'effet, les tests générés réécrits autour d'un échantillon), 3 à mettre dans ses issues ; et les retours comptés sur leur première entrée (l'entrée 53 dans chaque tâche de calcul). Des 26 entrées de la phase 2, `0.3.0-preview.3` en a corrigé 24 en tout ou en partie, et neuf contournements ont été retirés (cinq en 3.H, quatre en 3.5) ; des 25 de la phase 1, sept ont été complétées, quatre restent ouvertes (PostgreSQL, l'outbox, l'outil hors .NET, le hook des ressources embarquées), et deux copies attendent ce dépôt, pas HardSlice. Six demandes, dans l'ordre où elles soulageraient la phase 4, dont le check d'un outil hors .NET que `web/` rend pressant. Aucune version de HardSlice n'a paru depuis `0.3.0-preview.3`.
+- **Phase 4 détaillée** ci-dessous, quatorze tâches dans l'ordre des dépendances : la mise à niveau si une version paraît (4.H), les foyers types (leurs cas manquants, puis `GetHouseholdArchetypes` : 4.1 et 4.2), l'API du site (OpenAPI, CORS et limite de débit, « au-delà de l'argent » servi : 4.3 et 4.4), le front (le socle Astro, le simulateur, les pages des foyers types, des quartiers, d'« au-delà de l'argent » et de la méthode : 4.5 à 4.10), la liste d'attente et la politique de confidentialité (4.11), l'accessibilité, la performance et le référencement (4.12), le bilan (4.13). Aucune tâche SideHub créée.
+- `bash scripts/check.sh` : code 0 (2 833 tests unitaires, 91 d'architecture, 185 d'intégration), aucun code touché.
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des documents.
+
+#### Ce qui change les tâches suivantes
+
+- Avant de créer les tâches de la phase 4, le mainteneur les valide et prend les décisions de sa section « Avant de créer les tâches » : les cinq foyers types et leurs cas sont une proposition, comme la lecture d'« au-delà de l'argent » par une slice.
+- « Phases suivantes » disait `GetHouseholdArchetypes` écrite à la main sur la forme de `hardslice-query --result many` (exception de D6) : depuis 3.H, elle naît de `--result computed-many` (4.2), comme le complément de D6 du 2026-11-26 le dit.
+- Une personne seule en transport en commun a toujours un lieu de travail (3.14) : un foyer type d'une personne seule en transport en commun est donc un navetteur ou un cas inverse d'un côté ; le foyer type « personne seule » n'en a pas (4.1, 4.2).
+- Les travaux A à D de la phase 3 restent hors de la file et passent avant la tâche suivante dès que leur document paraît, pendant la phase 4 aussi.
 
 ### Les travaux qui attendent une publication ou une décision
 
@@ -2418,10 +2629,303 @@ Hors de l'ordre de la file : chacun devient une tâche quand son document paraî
   - Le versement n'appelle plus de travail : aucune hypothèse dans la réponse (comme en phase 2), ni ligne dans un cas.
   - Le même bulletin annonce deux mesures qui touchent la phase 3, et ses captures servent déjà : la détaxation à la TVQ de certains aliments et produits d'hygiène à compter du 15 juillet 2026 (section 2 du bulletin, pages 8 et 9), que le panier des taxes de vente (3.7 et 3.8) doit suivre ; et la réduction de 50 $ des droits d'immatriculation des véhicules de promenade renouvelés du 1er septembre 2026 au 31 août 2027 (document explicatif, section 3), que les coûts de l'auto côté Gatineau (3.10 et la suite) doivent compter sur la période de juillet 2026 à juin 2027, au mois si elle ne la couvre pas tout entière. Chacune se cite à son tour depuis ces captures, qu'aucune citation ne nomme encore.
 
+## Phase 4 : site en français
+
+But : le site public de la v1, en français, construit et vérifié en local et en CI, sans être encore déployé (phase 5) : les foyers types d'abord, dans l'API, puis le front Astro de `web/` (le simulateur, son résultat et le détail de chaque poste, les pages des foyers types, des quartiers, d'« au-delà de l'argent » et de la méthode), avec la structure de l'anglais ; la liste d'attente et sa politique de confidentialité ; l'accessibilité, la performance sur mobile et le référencement. Ce qui change : la phase n'ajoute aucune donnée de calcul, et chaque chiffre affiché vient de l'API du même commit (D7, D8) : le site ne calcule rien, n'écrit aucun montant ni aucun niveau de confiance, et un chiffre que l'API ne donne pas n'est pas sur le site.
+
+Bilan de la phase 3 : [`../research/phase-3.md`](../research/phase-3.md).
+
+### Avant de créer les tâches
+
+Tâches proposées le 2026-11-27 par la tâche 3.16, à valider par le mainteneur. Décisions à prendre, chacune reprise dans la tâche qu'elle touche :
+
+- **HardSlice** : si une version répond au bilan HardSlice de la phase 3 (section 3 de `../research/phase-3.md`) avant le début de la phase, la tâche 4.H, en premier, met le dépôt à niveau comme 3.H. Sinon, aucune.
+- **Les foyers types** (proposition, 4.1 et 4.2) : cinq, chacun un foyer comparé des deux côtés par une seule requête de `GET /comparisons`, chaque côté vérifié par un cas de référence. Un foyer type complet a un logement, des autos et le transport de la phase 3 quand il en a l'usage (décision du 2026-11-24). Une contrainte de l'API : le transport en commun d'un adulte exige son lieu de travail, et le lieu de travail vaut pour les deux côtés (3.14) ; un foyer type en transport en commun est donc, d'un côté, un navetteur ou un cas inverse.
+
+  | Code | Foyer | Cas d'Ottawa | Cas de Gatineau |
+  |---|---|---|---|
+  | `personne-seule` | 55 000 $, une chambre à la moyenne de la ville, chauffage compris, sans lieu de travail, sans auto ni transport en commun | `ottawa-housing-single-city-average-55000` | `gatineau-housing-single-city-average-55000` |
+  | `couple-sans-enfant` | 55 000 $ et 55 000 $, deux chambres à la moyenne de la ville, chauffage non compris, sans lieu de travail, une auto de 15 000 km | à créer (4.1) | à créer (4.1) |
+  | `famille-garderie` | 85 000 $ et 55 000 $, deux enfants de 1 et 3 ans en garde subventionnée, trois chambres à la moyenne de la ville, chauffage non compris, deux autos de 15 000 et 8 000 km | `ottawa-transport-family-85000-55000` | `gatineau-transport-family-85000-55000` |
+  | `navetteur` | 55 000 $, employeur à Ottawa, en transport en commun trois jours par semaine, une chambre à la moyenne, chauffage compris | à créer (4.1) : sur sa rive | `gatineau-transport-commuter-55000` |
+  | `cas-inverse` | 55 000 $, employeur à Gatineau, le même foyer | `ottawa-transport-commuter-55000` | à créer (4.1) : sur sa rive |
+
+  Les deux cas « sur sa rive » exercent aussi un chemin du calcul de 3.14 qu'aucun cas ne couvre : le transport en commun d'un adulte dont le bureau est du côté où il vit. Le nom affiché et la description de chaque foyer type sont des textes, pas des valeurs citées : ils vont dans le contrat de `Comparison`, comme les noms des quartiers dans celui de `Housing` (`HousingNames`), et le mainteneur les valide.
+- **La lecture d'« au-delà de l'argent »** (recommandation, 4.4 et 4.9) : une slice de `Sources`, `GetBeyondMoney` (`GET /sources/beyond-money?year=`, générée avec `hardslice-query --result computed-many`), qui sert chaque point avec le niveau de chaque citation calculé par le domaine (`Citation.ConfidenceOn`, D3). Le fichier reste hors du catalogue et de l'empreinte de l'édition. L'autre choix, le site qui lit le fichier au build et affiche la vérification telle qu'elle est écrite, ferait écrire un niveau ailleurs que dans le domaine, ce que D3 refuse.
+- **Les quartiers voisins** (4.8) : la spec veut « des comparaisons de quartiers voisins », et aucune source ne dit quels quartiers le sont. Une liste de paires choisie par le mainteneur (un choix éditorial, pas une valeur citée), ou aucune comparaison de quartiers en v1.
+- **La politique de confidentialité** (4.11) : la personne responsable de la protection des renseignements personnels (Loi 25) et son adresse de contact, que le mainteneur donne ; un agent ne les écrit jamais de lui-même.
+- **La maquette** : ses quatre questions ouvertes (`../design/maquette/README.md`), et s'il veut maquetter un foyer type, un quartier et la page Méthode avant 4.7 à 4.10.
+- **Les questions laissées par la phase 3** (bilan, section 2) : la règle du transport en commun de 3.12 et sa question, la question 2 de la spec à écrire, le niveau du poste « Taxes de vente ». Aucune tâche de la phase n'en dépend, mais le site affiche ce que l'API sert : une réponse change ses pages au build suivant.
+- **Rien ne se publie** : le déploiement, les domaines et l'indexation sont la phase 5 (P5, P6). Le site se construit en local et en CI.
+
+### Ce que les phases 1 à 3 apprennent à toutes les tâches de la phase 4
+
+- **Chaque chiffre vient de l'API du même commit** : au build pour les pages prérendues, dans le navigateur pour le simulateur (D8). Ne jamais copier `docs/design/maquette/data.js`, ni écrire un montant, un taux, une date de validité ou un niveau de confiance dans `web/`. Le niveau s'affiche tel que l'API le sert : « À confirmer » partout aujourd'hui, et pour les prix courants après le 2026-12-31 même contre-vérifiés.
+- **L'URL du simulateur est la requête de `GET /comparisons`**, paramètre pour paramètre : `year`, `income`, `workplace`, `secondIncome`, `secondWorkplace`, `child` (répété, `age[,jours[,tarif]]`), `bedrooms`, `ottawaNeighbourhood`, `gatineauNeighbourhood`, `heatingIncluded`, `car` (répété), `transitTeleworkDays`, `secondTransitTeleworkDays`. Les codes sont ceux de `ComparisonNames` et de `HousingNames` ; les quartiers et leurs nombres de chambres publiés, ceux de `GET /housing/neighbourhoods`. Le site n'a aucune règle de validation que l'API n'a pas : il affiche les 400 de l'API par champ (`child[1]`, `car[0]`, `ottawaNeighbourhood`).
+- **La réponse** : `adults` (avec `transit`), `children`, `dwelling`, `cars`, `lines` (chacune avec `direction`, ses montants, son écart, sa confiance, ses sources et sa trace), `remaining` et `monthlyRemaining`, `cashFlows`, `assumptions`, `edition`. Les champs `dwelling`, `cars` et `adults[].transit` sont omis sans eux ; `lines` vient dans l'ordre du calcul, et le site le trie par écart (spec, section 5).
+- **Une tâche qui change l'API** garde les réponses existantes identiques : celles des 48 cas (52 après 4.1), avec et sans lieu de travail, et de `GET /sources` et `GET /housing/neighbourhoods`, comparées octet pour octet avant et après (au `traceId` près pour un 400), comme de 3.5 à 3.14. Un nouveau paramètre ou un nouveau champ suit les formes de la phase 3 (des scalaires plats et facultatifs, un jeton répété, des codes vérifiés par le validateur, un champ omis quand il est absent).
+- **Les commandes de `web/`** : la tâche 4.5 les écrit dans `web/README.md` et dans `AGENTS.md` (qui n'est pas protégé), et chaque tâche qui touche `web/` les lance avant son commit (règle commune 3). `bash scripts/check.sh` ne les lance pas (journal des frictions, l'outil hors .NET) : une tâche qui en souffre le note sur cette entrée.
+- **HardSlice** : la phase écrit le premier agrégat du projet, sa première migration, sa première commande et son premier index unique (4.11, skills `add-module`, `add-aggregate`, `add-slice` ; « Changing the database » d'`AGENTS.md`) ; la politique de CORS et la limite de débit vont dans `Shared/Http`, jamais dans un module (`docs/rules/HS015.md`) ; un paquet de l'application a sa version dans `Directory.Packages.props` et sa `PackageReference` dans le projet qui l'utilise (`AGENTS.md`, fin de « Forbidden ») ; une liste sans agrégat naît de `--result computed-many`. `hardslice-value-object --fields` ne refuse ni un champ requis d'un type du domaine absent ni une énumération non définie, et ses tests se réécrivent sur un échantillon partagé du module (journal, entrées de 3.H, 3.6 et 3.9) : écrire ces refus à la main, avec leurs tests.
+- **Écriture et forme** : français canadien (« 1 234 $ » avec une espace insécable, « 18 h 42 », « 27 novembre 2026 ») ; aucun tiret cadratin, dans les pages aussi ; la mention d'indépendance sur chaque page, aucun logo ni nom d'un organisme public en guise de marque (spec, section 6) ; « Estimation, pas un avis fiscal » ; aucun témoin de suivi, aucune publicité, aucune ressource d'un tiers qui suive le visiteur ; WCAG 2.1 AA et mobile d'abord dès la première page, très peu de JavaScript hors du simulateur (spec, section 7).
+- **Un texte sourcé** va dans `data/beyond-money/<année>.json`, au format de 3.15, jamais dans une page ; une page qui a besoin d'un chiffre le prend dans l'API.
+- **Les travaux A à D de la phase 3** passent avant la tâche suivante dès que leur document paraît : le site affiche alors leurs lignes au build suivant, sans tâche du front.
+- Le check de fin de phase 3 : 2 833 tests unitaires, 91 d'architecture, 185 d'intégration ; `pnpm --dir tools/capture test` : 114 tests.
+
+### 4.H HardSlice : mise à niveau et retrait des contournements (si une version paraît)
+
+- [ ] À faire, seulement si une version de HardSlice paraît avant 4.1.
+
+Contexte : comme 3.H, pour la version qui répondrait au bilan HardSlice de la phase 3.
+
+À lire : `AGENTS.md` (Forbidden), la section de la version dans `../hardslice/CHANGELOG.md` et les statuts de ses tickets dans `../hardslice/docs/design/product-backlog.md` (les lire, ne jamais les modifier), `docs/hardslice-friction.md`, puis, après la mise à niveau, les skills qu'elle réécrit.
+
+Travail :
+1. **La mise à niveau, seule dans son commit**, comme 3.H : depuis un arbre sans changement (un fichier non suivi d'un autre outil mis de côté le temps de la mise à niveau, journal), `dotnet tool update hardslice.tool --local --version <version>`, `dotnet hardslice upgrade`, puis la ligne `dotnet new install` qu'il imprime. Un conflit dans un fichier protégé arrête la tâche. Puis `bash scripts/check.sh`, et un commit `build: upgrade HardSlice to <version>` qui liste chaque fichier protégé changé.
+2. **Les contournements que la version rend inutiles**, chacun retiré sans changer aucune réponse (les 48 cas et `GET /sources`, `GET /housing/neighbourhoods` comparés octet pour octet) : par exemple les refus écrits à la main d'un champ requis ou d'une énumération, si le template les génère.
+3. **`AGENTS.md`, `docs/architecture.md` et ce fichier** : la version, et ce que les tâches de la phase reprennent.
+4. **Le journal des frictions** : le statut de chaque entrée, avec le ticket qui la ferme et le contournement retiré, ou pourquoi elle reste ouverte ; une entrée nouvelle pour chaque friction de la mise à niveau.
+
+Critères d'acceptation : `Directory.HardSlice.props` et `.config/dotnet-tools.json` à la version, la mise à niveau dans un commit à elle, aucun fichier protégé édité à la main ; les réponses identiques ; aucune valeur attendue changée ; chaque entrée du journal a son statut à jour ; le check réussit.
+
+HardSlice à l'épreuve : la mise à niveau elle-même.
+
+### 4.1 Cas de référence 2026 : les côtés manquants des foyers types
+
+- [ ] À faire.
+
+Contexte : quatre des cinq foyers types proposés n'ont pas de cas d'un côté ou des deux (« Avant de créer les tâches ») : le couple sans enfant dans un logement, avec une auto, des deux côtés ; et la personne seule qui va au bureau en transport en commun sur sa rive, des deux côtés. Les lignes de l'auto, du logement et du transport en commun se calculent déjà (3.6, 3.14) : ces cas vérifient le code existant, sans en changer.
+
+À lire : `data/reference-cases/README.md`, les feuilles de 2.7, 3.4 et 3.13, les données de 3.2, 3.11 et 3.12, `docs/research/transport-en-commun.md` (la règle), `tools/capture/flows/`, `docs/architecture.md` (D5).
+
+Travail :
+- Quatre cas, chacun avec sa feuille, nommés selon le README (par exemple `<côté>-transport-couple-55000-55000` et `<côté>-transport-single-55000`) :
+  - le couple de 55 000 $ et 55 000 $, dans un logement de deux chambres à la moyenne de la ville (1 918 $ par mois à Ottawa, 1 450 $ à Gatineau), chauffage non compris, avec une auto de 15 000 km, sans lieu de travail ; il reprend ligne à ligne les lignes de `<côté>-couple-55000-55000` (taxes de vente comprises, que le logement ne change pas), sauf celles que le loyer change (le CIOCEIF à Ottawa) ;
+  - la personne seule de 55 000 $ dont l'employeur est de son côté, qui va au bureau en transport en commun trois jours par semaine, dans le logement de `<côté>-housing-single-city-average-55000` ; elle reprend les lignes de `<côté>-single-55000` et de ce cas du logement, et ajoute ses lignes `transit.*` selon la règle de 3.12 sur sa rive (312 passages, le moins cher de 12 laissez-passer de son réseau et de ses passages).
+- Chaque cas dit ce qu'il reprend, dans son « Foyer » et sa note de vérification. Au moins un relevé d'oracle par cas, par les parcours existants ; une ligne sans oracle se vérifie par sa feuille et ses citations, et la feuille le dit. Chaque écart de plus d'un dollar s'explique ; une erreur de feuille se corrige avant tout code, en le disant.
+- Ajouter les quatre cas aux listes de cas que lisent les tests du calcul et les tests par HTTP (`TransportCasesTests`, `SalesTaxCasesTests`, `CompareHouseholdsTransportTests` ou leurs voisins) : ils passent sans changer le code. Sinon, la feuille ou le code a tort : la tâche s'arrête avec l'écart, sans changer ni une valeur attendue ni le calcul.
+
+Critères d'acceptation : les quatre cas et leurs feuilles, chacun avec au moins un relevé d'oracle, chaque ligne couverte par une comparaison d'oracle ou par l'explication de son absence, aucun écart inexpliqué ; les quatre cas exacts au cent par les tests et par HTTP, sans changement du calcul ; `git diff` sur les cas existants vide ; `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (des cas, leurs feuilles et les listes des tests).
+
+### 4.2 Comparison : les foyers types (`GetHouseholdArchetypes`)
+
+- [ ] À faire.
+
+Contexte : les pages « Foyers types » de la spec (section 5) et la page d'accueil du simulateur partent d'un foyer type, que l'API donne avec la requête de `GET /comparisons` qui le calcule (D6, « Phases suivantes »). Chaque foyer type est relié aux cas qui vérifient ses deux côtés (4.1).
+
+À lire : le code de `Comparison` (`Household`, `ComparisonNames`, `ComparisonReference`, `CompareHouseholds` et son validateur), les cas de 4.1 et ceux qu'ils complètent, les skills `add-slice`, `add-aggregate` et `add-module`, `docs/architecture.md` (D6 et ses compléments).
+
+Travail :
+- Les foyers types retenus par le mainteneur, chacun avec son code, son `Household` de l'année, la requête de `GET /comparisons` qui le donne et les identifiants des cas de ses deux côtés : un value object du domaine de `Comparison` né de `hardslice-value-object --fields`, et la liste de l'année dans le contrat de `Comparison`, construite au démarrage par `AddSingletonBuiltAtStart` pour chaque année que la comparaison couvre (ou la forme qu'`add-aggregate` et `add-module` donnent, justifiée dans le « Résultat ») ; le nom affiché et la description de chaque foyer type dans le contrat, avec le test qui rapproche chaque code de son nom.
+- La requête de chaque foyer type ne s'écrit pas à la main : elle se construit depuis son `Household` par une seule fonction du contrat, que le test relit par le validateur et le handler de `CompareHouseholds` (la requête redonne le même foyer).
+- `GetHouseholdArchetypes` (`GET /comparisons/archetypes?year=`), générée avec `hardslice-query --module Comparison --name GetHouseholdArchetypes --route archetypes --result computed-many --parameters Year:int --dto HouseholdArchetypeDto` : chaque foyer type avec son code, son nom, sa description, sa requête et ses cas, sans son résultat (le site appelle `GET /comparisons` avec sa requête) ; une année que la comparaison ne couvre pas répond 400.
+- Les tests : chaque foyer type, par HTTP, donne de chaque côté les lignes de son cas au cent, dans l'ordre du cas ; aucune réponse existante ne change.
+
+Critères d'acceptation : les foyers types retenus, chacun exact au cent contre ses deux cas par HTTP ; les réponses existantes identiques ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : une troisième liste née de `--result computed-many` (après `GetSources` et `GetNeighbourhoods`), une route à côté de `/` sur le groupe d'un module existant, un service de contrat construit au démarrage depuis le contrat de son propre module ; les refus de `--fields` (entrées de 3.H et 3.6) et les tests générés (entrée de 3.9) s'ils reviennent.
+
+### 4.3 API : le document OpenAPI, CORS et la limite de débit
+
+- [ ] À faire.
+
+Contexte : D7 prévoit que l'OpenAPI de .NET 10 décrive l'API et que le front en génère ses types TypeScript ; l'API n'en sert pas encore (`Program.cs`). Le simulateur appelle l'API depuis le navigateur, d'une autre origine que la sienne : il lui faut une politique de CORS. Les endpoints publics, et bientôt `POST /waitlist`, demandent une limite de débit. `AGENTS.md` range l'une et l'autre dans `Shared/Http`.
+
+À lire : `AGENTS.md` (`Shared/Http`, Forbidden), `docs/rules/HS015.md` (où une politique s'applique), `docs/rules/HS017.md`, `Program.cs`, `docs/architecture.md` (D7, D9).
+
+Travail :
+- Le document OpenAPI : le paquet `Microsoft.AspNetCore.OpenApi` (sa version dans `Directory.Packages.props`, sa `PackageReference` dans le projet web), `AddOpenApi` et `MapOpenApi`, chaque endpoint avec ses paramètres et ses réponses (celles que `TypedResults` déclarent). Un test qui vérifie que le document décrit `GET /comparisons` et tous ses paramètres, `GET /sources` et `GET /housing/neighbourhoods`.
+- La politique de CORS dans `Shared/Http` : les origines permises lues de la configuration (le serveur de développement du site ; les domaines de la phase 5 plus tard), les seules méthodes et en-têtes servis ; ses tests (une origine permise, une refusée).
+- La limite de débit dans `Shared/Http`, appliquée là où `HS015.md` le dit : une politique par adresse, configurable, qui répond 429 ; ses tests.
+- Aucune réponse ne change, hors des en-têtes de CORS : les réponses existantes comparées octet pour octet avant et après.
+
+Critères d'acceptation : le document OpenAPI servi et testé ; CORS et la limite de débit dans `Shared/Http`, testés ; les réponses identiques ; le check réussit.
+
+HardSlice à l'épreuve : `Shared/Http` pour une politique transverse (HS015, HS017), un paquet de l'application, les tests d'intégration d'un middleware sous `AppFactory`.
+
+### 4.4 Sources : « Au-delà de l'argent » servi par l'API
+
+- [ ] À faire, si le mainteneur retient la slice (« Avant de créer les tâches »).
+
+Contexte : `data/beyond-money/2026.json` (3.15) est hors du catalogue, que l'API ne lit pas ; le site doit afficher le niveau de chaque citation, que seul le domaine calcule (D3, `Citation.ConfidenceOn`).
+
+À lire : le « Résultat » de 3.15, `data/README.md` (« Au-delà de l'argent »), `BeyondMoneyTests` et `BeyondMoney`, le contrat de `Sources` (`ReferenceCatalog`, `ConfidenceDay`, `ReferenceNames`), les skills `add-module` et `add-slice`.
+
+Travail :
+- Embarquer `data/beyond-money/*.json` sous un nom logique à lui, toujours hors du catalogue et de l'empreinte de l'édition (les quatre endroits que 3.15 a nommés, ajustés) ; le lire et le valider au démarrage dans le contrat de `Sources` (`AddSingletonBuiltAtStart`), par les règles que vérifie `BeyondMoneyTests` (une donnée invalide arrête le démarrage avec son fichier et son chemin JSON) ; la vérification des captures reste dans les tests, les captures n'étant pas embarquées.
+- `GetBeyondMoney` (`GET /sources/beyond-money?year=`), générée avec `hardslice-query --result computed-many --dto BeyondMoneyPointDto` : chaque point avec son titre, sa date, la règle de chaque côté (ou des deux), ce qu'il change pour un nouvel arrivant, et chaque citation avec sa source, son texte, son emplacement, sa capture et son niveau du jour à Ottawa ; une année sans fichier répond 400.
+- Les tests, et les réponses existantes identiques.
+
+Critères d'acceptation : les treize points servis avec le niveau de chaque citation ; l'édition inchangée ; les réponses existantes identiques ; le check réussit.
+
+HardSlice à l'épreuve : un store chargé au démarrage qui n'est pas celui du catalogue, dans le contrat du module qui possède les données ; une quatrième liste née de `--result computed-many`.
+
+### 4.5 Le front : le socle Astro de `web/`
+
+- [ ] À faire.
+
+Contexte : D8 (Astro prérendu, `/fr/` d'abord, la structure de `/en/` dès le départ), la maquette (`docs/design/maquette/`, son `README.md` et son « Pour l'agent de la phase 4 »), la spec (sections 5 à 7). Rien de `web/` n'existe.
+
+À lire : `docs/design/maquette/README.md`, `tokens.css`, `base.css` et `page.css`, `docs/product/spec.md` (sections 5 à 7), `docs/architecture.md` (D7 à D10), le document OpenAPI de 4.3.
+
+Travail :
+- `web/` : Astro, TypeScript strict, pnpm par corepack, Node 24 ; les routes sous `/fr/`, la structure de `/en/` (routes, fichiers de traduction, `hreflang`) sans contenu ; la racine qui mène à `/fr/`.
+- La mise en page commune, depuis la maquette : la bande de la mention d'indépendance, la navigation, le pied de page (l'édition des données lue dans l'API, « Estimation, pas un avis fiscal ») ; `tokens.css` comme jeu de variables ; les polices servies par le site, sans requête à un tiers.
+- Les types TypeScript générés du document OpenAPI par un script de `web/`, et un client de l'API utilisé au build et dans le navigateur, son adresse par une variable d'environnement. Au build, l'API du même commit, lancée par un script (elle démarre sans base, D2).
+- Les formats canadiens (montants, dates, heures, pourcentages), chacun avec ses tests ; un test qui refuse un tiret cadratin dans les pages construites.
+- Les commandes de vérification (par exemple `pnpm --dir web install --frozen-lockfile`, `pnpm --dir web check`, `pnpm --dir web test`, `pnpm --dir web build`), écrites dans `web/README.md` et dans `AGENTS.md` ; `.github/workflows/web.yml` (à nous, non protégé) lance l'API du commit, construit le site et ses tests, sans déployer (phase 5).
+- Une page d'accueil qui n'a que la mise en page : le simulateur est 4.6.
+
+Critères d'acceptation : le site se construit et ses tests réussissent, en local et dans `web.yml` ; `/fr/` a la mise en page, `/en/` sa structure ; aucun chiffre écrit dans `web/` ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : l'outil hors .NET (journal, entrée de 1.2) : le check ne lance pas les commandes de `web/`, et le hook de fin de tour lance la vérification .NET après un tour qui n'a touché que `web/`. Le noter sur cette entrée s'il gêne.
+
+### 4.6 Le simulateur et son résultat (page d'accueil)
+
+- [ ] À faire.
+
+Contexte : la page d'accueil de la spec (section 5) : un formulaire court, le résultat sur la même page, le détail de chaque poste, l'URL qui contient le foyer ; la feuille de résultat et le détail d'un poste de la maquette.
+
+À lire : comme 4.5, plus la réponse de `GET /comparisons` (les « Résultat » de 2.5, 2.8, 2.14, 3.6, 3.9 et 3.14 pour chaque champ), `GET /housing/neighbourhoods`, `GET /comparisons/archetypes`.
+
+Travail :
+- Le formulaire, mobile d'abord, des valeurs par défaut pour le reste (un foyer type) : un ou deux adultes (revenu, lieu de travail), les enfants (âge, jours de garde, place subventionnée ou non, tarif journalier d'une place qui ne l'est pas), le logement (nombre de chambres, un quartier de chaque côté parmi ceux qui publient ce nombre de chambres, ou la moyenne de la ville, chauffage compris), les autos (0 à 2, kilométrage), le transport en commun de chaque adulte qui a un lieu de travail (ses jours de télétravail). Un revenu libre, pas cinq boutons.
+- L'URL : la requête de `GET /comparisons`, paramètre pour paramètre ; une URL ouverte remplit le formulaire ; chaque 400 de l'API s'affiche à côté de son champ.
+- Le résultat : ce qu'il reste par an et par mois de chaque côté, l'écart, puis les postes du plus gros écart au plus petit, chacun avec son sens, ses montants et son niveau de confiance ; le détail d'un poste (sa trace de chaque côté, ses hypothèses, ses sources avec leur date et leur grille) ; la trésorerie de chaque adulte qui travaille de l'autre côté, à part ; les hypothèses de la réponse ; l'édition.
+- L'îlot appelle l'API depuis le navigateur (CORS de 4.3) ; la page prérendue montre au build le foyer type par défaut.
+- Les tests : l'URL, le formulaire et la requête aller et retour ; le rendu de la réponse ; de bout en bout (Playwright, sur l'API locale), chaque foyer type et un 400 ; l'accessibilité de la page (axe).
+
+Critères d'acceptation : chaque foyer type ouvert par son URL affiche les chiffres de `GET /comparisons` ; une URL partagée redonne le même foyer ; les 400 s'affichent par champ ; la page tient sur 375 px ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front). Un champ que la page demande et que l'API ne donne pas s'ajoute par une tâche de l'API, jamais par un calcul du site.
+
+### 4.7 Les pages des foyers types
+
+- [ ] À faire.
+
+Contexte : « Foyers types » de la spec (section 5) : une page chacun, avec ses chiffres calculés par l'API au build (D8).
+
+À lire : comme 4.6, plus `GET /comparisons/archetypes` (4.2).
+
+Travail :
+- Une page par foyer type (par exemple `/fr/foyers-types/<code>/`), prérendue au build depuis `GET /comparisons/archetypes` et `GET /comparisons` : le foyer en mots, ce qu'il reste de chaque côté, les postes et leur confiance, le détail de chaque poste comme au simulateur, les cas de référence qui le vérifient, et le lien vers le simulateur avec son URL.
+- Une page qui les liste ; le titre et la description de chaque page pour le référencement.
+- Les tests : chaque page a les chiffres de la réponse de l'API au build, et une page par foyer type de l'API, ni plus ni moins.
+
+Critères d'acceptation : une page par foyer type, ses chiffres ceux de l'API ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+### 4.8 Les pages des quartiers
+
+- [ ] À faire.
+
+Contexte : « Quartiers » de la spec (section 5) : une page par quartier des deux villes (loyer, électricité, transport), et des comparaisons de quartiers voisins (décision du mainteneur, « Avant de créer les tâches »). `GET /housing/neighbourhoods` donne les quartiers et leurs nombres de chambres publiés, pas leurs loyers.
+
+À lire : comme 4.6, plus `HousingReference`, `HousingNames`, `GetNeighbourhoods`, `docs/research/loyers.md` (ce que mesure la SCHL, les cotes).
+
+Travail :
+- Les loyers d'un quartier dans l'API : `NeighbourhoodDto` gagne chaque loyer publié avec sa cote de la SCHL, sa confiance et sa source, ses champs actuels inchangés (ou la forme qu'`add-slice` donne, justifiée dans le « Résultat »), avec ses tests ; la moyenne de chaque ville aussi.
+- Une page par quartier et par moyenne de ville (par exemple `/fr/quartiers/<ville>/<code>/`) : ses loyers par nombre de chambres, avec leur cote et ce que mesure la SCHL ; l'électricité et le chauffage d'un logement du quartier, chauffage compris ou non, tels que `GET /comparisons` les calcule pour le foyer de la page (le même dans toute la ville, la page le dit) ; le transport en commun de son réseau ; le lien vers le simulateur avec ce quartier.
+- Les comparaisons de quartiers voisins, sur la liste du mainteneur s'il en donne une.
+- Les tests : une page par quartier de l'API, chaque chiffre celui de l'API.
+
+Critères d'acceptation : une page par quartier des deux villes et par moyenne de ville ; les réponses existantes de l'API identiques, hors du champ ajouté ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : un champ ajouté au DTO d'une liste née de `--result computed-many`.
+
+### 4.9 La page « Au-delà de l'argent »
+
+- [ ] À faire.
+
+Contexte : « Au-delà de l'argent » de la spec (section 5), sur les points de 3.15, servis par `GET /sources/beyond-money` (4.4).
+
+À lire : `docs/research/au-dela-de-l-argent.md`, le « Résultat » de 3.15 et de 4.4.
+
+Travail :
+- La page, prérendue au build : chaque point avec la règle de chaque côté, ce qu'il change pour un nouvel arrivant, sa date, et ses sources avec le niveau de chaque citation ; une ancre par identifiant de point.
+- Les liens depuis le résultat : une hypothèse de la comparaison qui renvoie à un point (le loyer de la SCHL et l'encadrement des loyers, l'assurance auto et son régime, la garde et la rareté des places), par une table de `web/` dont un test vérifie que chaque hypothèse et chaque point existent dans l'API.
+- Les tests : treize points, chacun avec ses citations et leurs niveaux tels que l'API les sert.
+
+Critères d'acceptation : la page et ses liens ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+### 4.10 La page Méthode et sources
+
+- [ ] À faire.
+
+Contexte : « Méthode et sources » de la spec (section 5) : la grille de confiance, chaque source avec son autorité, chaque poste avec ses cas de référence, l'édition des données. D8 la génère depuis `GET /sources`.
+
+À lire : `docs/architecture.md` (D3 à D5), `GET /sources`, `data/reference-cases/README.md`, `docs/methods/`.
+
+Travail :
+- La grille de confiance (autorité, interprétation, vérification, et le niveau qui en découle), expliquée ; chaque source de `GET /sources` avec son autorité, ses citations et leur niveau ; les méthodes des estimations et du panier.
+- Chaque poste avec ses cas de référence et leurs oracles, lus au build dans `data/reference-cases/` (des fichiers de données, sans calcul), et ce qu'aucun oracle ne vérifie (les lignes du coût de la vie) ; l'édition (année et empreinte).
+- Ce que le site ne couvre pas (spec, sections 6 et 8), et « Estimation, pas un avis fiscal ».
+- Les tests : chaque source de l'API sur la page, chaque cas relié à son poste.
+
+Critères d'acceptation : la page ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+### 4.11 Waitlist : la liste d'attente et la politique de confidentialité
+
+- [ ] À faire.
+
+Contexte : la liste d'attente du rapport détaillé (spec, section 5 ; D2, D6) : un courriel, la langue, un consentement explicite (case non cochée, texte versionné), aucun courriel envoyé en v1 (journal, l'outbox absente). Le premier agrégat du projet, sa première migration et sa première commande.
+
+À lire : `AGENTS.md` (« Adding a first module », « Adding a slice », « Changing the database »), les skills `add-module`, `add-aggregate` et `add-slice`, `docs/architecture.md` (D2, D6, D9, D11), la spec (sections 5 et 6), le « Résultat » de 4.3 (CORS, limite de débit).
+
+Travail :
+- `add-module` : module `Waitlist` (route `/waitlist`) ; `add-aggregate` : `WaitlistSignup` (le courriel, la langue, la version du texte de consentement, l'instant reçu par `TimeProvider`, HS010), ses règles dans l'agrégat, sa configuration EF Core et sa migration, relue avant d'être gardée.
+- `add-slice` : `JoinWaitlist` (`POST /waitlist`), générée avec `hardslice-command --module Waitlist --name JoinWaitlist --parameters Email:string,Language:string,ConsentVersion:string --route waitlist`, son validateur (le format du courriel, une langue connue, une version de consentement que le contrat du module connaît), son handler, la limite de débit de 4.3. Un courriel déjà inscrit : la tâche choisit et justifie la réponse, sans révéler à un tiers qu'une adresse est inscrite (l'index unique et son 409, ou une réponse identique).
+- Le site : le formulaire (courriel, langue, case de consentement non cochée, le texte de sa version), sa réponse, et la page de la politique de confidentialité (LPRPDE, Loi 25 : ce qui est recueilli et pourquoi, la conservation, les droits, la personne responsable et son contact donnés par le mainteneur).
+- Les tests : l'agrégat et ses règles, le validateur et ses 400, la commande par HTTP sur le PostgreSQL de Testcontainers, la limite de débit ; le formulaire du site. L'API démarre et calcule toujours sans base joignable (D2).
+
+Critères d'acceptation : l'inscription enregistrée avec son consentement, aucun courriel envoyé ; la migration appliquée par les tests d'intégration, le modèle sans changement manquant ; la politique publiée sur le site avec la personne responsable que le mainteneur a donnée ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : le premier agrégat, la première migration, la première commande et son validateur, le premier index unique et sa réponse (`add-aggregate`, `add-slice`), une limite de débit sur un endpoint, et le courriel qu'aucun mécanisme n'envoie (journal, l'outbox).
+
+### 4.12 Accessibilité, performance et référencement
+
+- [ ] À faire.
+
+Contexte : les exigences transverses de la spec (section 7) : WCAG 2.1 AA, mobile d'abord et rapide, très peu de JavaScript hors du simulateur, une URL propre par page, titres et descriptions, plan du site, données structurées ; `hreflang` prévu pour l'anglais.
+
+À lire : la spec (section 7), les pages de 4.5 à 4.11, `docs/architecture.md` (D8, D9).
+
+Travail :
+- L'accessibilité de chaque sorte de page : axe dans les tests de `web/`, et une liste de contrôle à la main écrite dans `web/README.md` (clavier, focus visible, contrastes du thème, libellés du formulaire, tableaux lus par un lecteur d'écran, mouvement réduit) ; chaque défaut corrigé.
+- La performance sur mobile : un budget par sorte de page (le poids du JavaScript, de la page et des polices, et une mesure Lighthouse en mode mobile), vérifié en CI.
+- Le référencement : une URL propre par page, son titre et sa description, le plan du site, les adresses canoniques, `hreflang` vers la structure de `/en/`, des données structurées là où elles s'appliquent, une page 404. L'indexation reste fermée jusqu'à la phase 5 (D9).
+- Les tests de chacun dans `web/` et `web.yml`.
+
+Critères d'acceptation : aucune erreur d'axe, les budgets tenus, le plan du site et les métadonnées de chaque page ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+### 4.13 Bilan de la phase 4 et détail de la phase 5
+
+- [ ] À faire.
+
+Contexte : comme 3.16, pour la phase 4.
+
+À lire : ce fichier en entier (les « Résultat »), `docs/research/phase-1.md` à `phase-3.md`, `docs/hardslice-friction.md`, `docs/architecture.md`, `docs/product/spec.md`, `web/README.md`.
+
+Travail :
+- `docs/research/phase-4.md` (en français), sur le modèle de `phase-3.md` : ce que la chaîne a donné (le site, ses pages, ses vérifications), ce qui attend le mainteneur (la contre-vérification, sans laquelle aucun poste ne se publie, et les décisions de la mise en ligne), et un bilan HardSlice qui reprend chaque entrée du journal des frictions de la phase 4, la classe, et dit lesquelles des phases 1 à 3 HardSlice a corrigées entre-temps.
+- Détailler la phase 5 dans ce fichier, au même niveau, dans l'ordre des dépendances : la procédure de la mise à jour annuelle, puis les données et les cas de 2027, la contre-vérification complète, le déploiement sur Railway et les domaines sans indexation (P5, P6), puis le lancement (P7). Ne créer aucune tâche SideHub.
+
+Critères d'acceptation : le bilan cite chaque entrée du journal des frictions de la phase 4 ; la phase 5 est détaillée ; le check réussit.
+
+HardSlice à l'épreuve : le bilan lui-même.
+
 ## Phases suivantes
 
 2. **Couples, familles et navetteur.** Détaillée plus haut (« Phase 2 : couples, familles et navetteur »).
 3. **Coût de la vie.** Détaillée plus haut (« Phase 3 : coût de la vie »).
-4. **Site en français.** Les foyers types d'abord, retirés de la phase 2 (décision du mainteneur du 2026-11-24 : un foyer type complet a un logement, des autos et le transport de la phase 3) : dans le domaine de `Comparison`, chacun relié aux cas de référence qui le vérifient, et la slice `GetHouseholdArchetypes` écrite à la main sur la forme de `hardslice-query --result many` (exception D6), qui donne la chaîne de requête de `GET /comparisons` de chacun. Puis le front Astro dans `web/` (simulateur, résultat, détail de chaque poste, pages des foyers types et des quartiers, « au-delà de l'argent », Méthode et sources), avec la structure de l'anglais ; la liste d'attente (module `Waitlist`, premier agrégat et première migration, prérequis P4) et la politique de confidentialité ; accessibilité et performance sur mobile. Le front part de la maquette [`../design/maquette/`](../design/maquette/README.md) (accueil et résultat, 2026-11-25), sauf décision contraire du mainteneur notée dans son `README.md`.
+4. **Site en français.** Détaillée plus haut (« Phase 4 : site en français »).
 5. **Mise à jour 2027 et lancement.** Les données et les cas de référence 2027, première mise à jour annuelle, en suivant une procédure écrite pour les suivantes ; la contre-vérification complète par le mainteneur ; le déploiement sur Railway et les domaines (prérequis P5 et P6), d'abord sans indexation ; puis le lancement public (prérequis P7).
 6. **Après la v1.** L'anglais, puis, selon les retours : le rapport détaillé, les scénarios enregistrés, les propriétaires.

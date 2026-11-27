@@ -11,6 +11,7 @@ using OttawaVsGatineau.Features.Comparison;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
+using OttawaVsGatineau.Features.Transportation;
 using OttawaVsGatineau.Tests.Domain.Sources;
 using OttawaVsGatineau.Tests.Features.Taxation;
 
@@ -32,7 +33,7 @@ public sealed partial class BenefitsCasesTests
     private static readonly BenefitsReference Benefits = BenefitsReference.From(Catalog);
 
     private static readonly HouseholdBudget Budget =
-        ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), Benefits, HousingReference.From(Catalog), Catalog.Edition).Budget(2026);
+        ComparisonReference.From(TaxationReference.From(Catalog), ChildcareReference.From(Catalog), Benefits, HousingReference.From(Catalog), TransportationReference.From(Catalog), Catalog.Edition).Budget(2026);
 
     public static TheoryData<string> Cases()
     {
@@ -83,7 +84,7 @@ public sealed partial class BenefitsCasesTests
     public void What_is_left_is_the_employment_income_less_the_lines_paid_plus_the_line_received(string caseId)
     {
         var result = Compare(caseId);
-        var paid = ReferenceCase.Read(caseId, "total.taxes-and-contributions", "childcare.total").Lines.Sum(line => line.Amount);
+        var paid = ReferenceCase.Read(caseId, "total.taxes-and-contributions", "childcare.total", OttawaSalesTax.TotalLine).Lines.Sum(line => line.Amount);
         var received = ReferenceCase.Read(caseId, OttawaBenefits.TotalLine).Lines.Single().Amount;
 
         (IsOttawa(caseId) ? result.OttawaRemaining : result.GatineauRemaining).ShouldBe(new Money(result.GrossIncome.Amount - paid + received), caseId);

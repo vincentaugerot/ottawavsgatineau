@@ -1,0 +1,66 @@
+{
+  "id": "2026-11-26-statcan-ecr-deciles-2023",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100192-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100192-fra.zip",
+  "capturedAt": "2026-11-26T16:47:27.059Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "a25ef728469db9cf8e85cf04751d71deb5ed0d91b743fdace8eef39b41e54447",
+  "textSha256": "aa6572b8d9d8700dcfff1c0fa188ae76710d8d52d14e56b0b43e672b9dad877d",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.9.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "11100192.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2023"
+        ]
+      },
+      {
+        "column": "GÉO",
+        "values": [
+          "Canada"
+        ]
+      },
+      {
+        "column": "Type de famille économique",
+        "values": [
+          "Familles économiques et personnes hors famille économique"
+        ]
+      },
+      {
+        "column": "Concept de revenu",
+        "values": [
+          "Revenu total"
+        ]
+      },
+      {
+        "column": "Statistiques",
+        "values": [
+          "Limite supérieure du revenu",
+          "Revenu moyen"
+        ]
+      }
+    ],
+    "csvRows": 20
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": null
+  }
+}

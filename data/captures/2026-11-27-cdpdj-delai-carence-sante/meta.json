@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-cdpdj-delai-carence-sante",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://cdpdj.qc.ca/storage/app/media/publications/delai_carence_sante.pdf",
+  "finalUrl": "https://www.cdpdj.qc.ca/storage/app/media/publications/delai_carence_sante.pdf",
+  "capturedAt": "2026-11-27T10:57:09.903Z",
+  "httpStatus": 200,
+  "title": "La conformité du délai de carence imposé par la Loi sur l’assurance maladie du Québec avec les dispositions de la Charte des droits et libertés de la personne",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 41,
+  "fileSha256": "fbceb5d3590ab32cb8aa6e03ebd97822a46e852df3e63c57065bc35a5c85ae4b",
+  "textSha256": "ca847c3e881de7f04cf98dbb28b86c7aeda1c3f576168ac6aff53a5521a9aa68",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

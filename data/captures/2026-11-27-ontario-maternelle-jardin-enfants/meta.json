@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-ontario-maternelle-jardin-enfants",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/page/maternelle-et-jardin-denfants",
+  "finalUrl": "https://www.ontario.ca/fr/page/maternelle-et-jardin-denfants",
+  "capturedAt": "2026-11-27T11:04:12.937Z",
+  "httpStatus": 200,
+  "title": "Maternelle et jardin d’enfants | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "52b927117c6b405caa9ef0eb3f84daedc957e90ea1130782517a886622524728",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

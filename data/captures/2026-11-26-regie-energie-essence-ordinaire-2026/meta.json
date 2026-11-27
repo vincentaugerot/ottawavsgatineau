@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-regie-energie-essence-ordinaire-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.regie-energie.qc.ca/storage/app/media/consommateurs/informations-pratiques/prix-petrole/Tableaux/region-administrative/ordinaire/prix-moyen/ordinaire_moyen2026.pdf",
+  "finalUrl": "https://www.regie-energie.qc.ca/storage/app/media/consommateurs/informations-pratiques/prix-petrole/Tableaux/region-administrative/ordinaire/prix-moyen/ordinaire_moyen2026.pdf",
+  "capturedAt": "2026-11-26T18:18:36.185Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 6,
+  "pdfPageCount": 6,
+  "fileSha256": "ab2b6ba0bb612bacffe7bfddc898e892fc08c8bba8bae891f1f25f325b04f49e",
+  "textSha256": "035ad665c9637edfeacd2d8b73eee7ffb2496690eb6788036d3de48f41593a2c",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

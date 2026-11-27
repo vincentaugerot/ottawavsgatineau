@@ -126,6 +126,10 @@ internal sealed partial record ReferenceCase(
     // The prefixes of the lines of the housing (task 3.4): the rent, the bills of electricity and of natural gas, and their total.
     public static readonly string[] HousingPrefixes = ["housing.", "electricity.", "natural-gas."];
 
+    // The prefix of the sales taxes of the household on its basket (sales-tax.*, task 3.8), without the prefix of an adult in a couple,
+    // which task 3.9 computes on the line "Taxes de vente" (SalesTaxCasesTests).
+    public const string SalesTaxPrefix = "sales-tax.";
+
     // The dwelling of the household of the case (task 3.4): the code of its number of bedrooms, the code of its neighbourhood on the side
     // of the case (null for the average of the city), and whether its rent includes the heating; null when the case gives none.
     public static (string Bedrooms, string? Neighbourhood, bool HeatingIncluded)? DwellingOf(string id)
@@ -137,6 +141,38 @@ internal sealed partial record ReferenceCase(
                 dwelling.TryGetProperty("neighbourhood", out var neighbourhood) ? neighbourhood.GetString() : null,
                 dwelling.GetProperty("heatingIncluded").GetBoolean())
             : null;
+    }
+
+    // The four households of the transportation of task 3.13, in the dwelling of the average of the city: the single adult who goes to
+    // work across the river by public transit, and the family with two cars.
+    public static TheoryData<string> Transport() =>
+    [
+        "ottawa-transport-commuter-55000", "ottawa-transport-family-85000-55000",
+        "gatineau-transport-commuter-55000", "gatineau-transport-family-85000-55000",
+    ];
+
+    // The prefixes of the lines of the transportation (task 3.13): the cars of the household and the public transit of an adult alone.
+    public static readonly string[] TransportPrefixes = ["car.", "transit."];
+
+    // The annual mileage of each car of the household of the case, in its order; none when the case gives no car.
+    public static IReadOnlyList<int> CarsOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return json.RootElement.GetProperty("household").TryGetProperty("cars", out var cars)
+            ? [.. cars.EnumerateArray().Select(car => car.GetProperty("annualKilometres").GetInt32())]
+            : [];
+    }
+
+    // The telework days per week of each adult of the household of the case who goes to work by public transit, adult 1 first, null for
+    // an adult who does not.
+    public static IReadOnlyList<int?> TransitOf(string id)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+        return
+        [
+            .. json.RootElement.GetProperty("household").GetProperty("adults").EnumerateArray().Select(adult =>
+                adult.TryGetProperty("transit", out var transit) ? (int?)transit.GetProperty("teleworkDaysPerWeek").GetInt32() : null),
+        ];
     }
 
     // The same case without its lines whose identifier starts with one of the prefixes.

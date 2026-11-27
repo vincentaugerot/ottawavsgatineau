@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-sto-grille-tarifs-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.sto.ca/site/assets/files/2177/n_grille_complete_tarifs_2026_web_-_fr.pdf",
+  "finalUrl": "https://www.sto.ca/site/assets/files/2177/n_grille_complete_tarifs_2026_web_-_fr.pdf",
+  "capturedAt": "2026-11-27T09:51:18.951Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 1,
+  "fileSha256": "6c9631695cae3d8e5ea3445889c632e247d76524db9a8f7c944d0b66b8a72f11",
+  "textSha256": "b7496bd8df6677ba0801b580ddb7239b79015216a5118d33d6727cbdea7a7448",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

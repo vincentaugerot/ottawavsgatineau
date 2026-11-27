@@ -1,6 +1,7 @@
 using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Domain.Taxation;
+using OttawaVsGatineau.Domain.Transportation;
 
 namespace OttawaVsGatineau.Domain.Comparison;
 
@@ -13,8 +14,9 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // /comparisons gives none (decision of the maintainer, task 2.10); the reference cases without a dwelling give theirs. Its rented
 // dwelling is optional too (task 3.6): its number of bedrooms, its neighbourhood on each side or the average of the city, and whether
 // its rent includes the heating; with it, the rent of each side is that of its neighbourhood, which the Ontario energy and property tax
-// credit reads in Ottawa, and the household gives no annual rent of its own. The other fields of the spec (the cars) come with the lines
-// that need them.
+// credit reads in Ottawa, and the household gives no annual rent of its own. Its cars, none, one or two (task 3.14), each with its annual
+// mileage, the same on both sides: with one, the comparison has the line "Auto"; with an adult who goes to work by public transit
+// (Adult.Transit), the line "Transport en commun".
 public sealed record Household
 {
     // The most adults of a household: a couple.
@@ -22,6 +24,9 @@ public sealed record Household
 
     // The most children of a household that the simulator compares.
     public const int MaximumChildren = 10;
+
+    // The most cars of a household (docs/product/spec.md, section 3).
+    public const int MaximumCars = 2;
 
     // A household of one adult, who lives alone.
     public Household(int year, Money employmentIncome, Workplace? workplace = null)
@@ -36,8 +41,10 @@ public sealed record Household
     }
 
     // A household of one adult, or of two adults who are a couple, adult 1 first, and its children, in the order given, and its annual
-    // rent, null when it is not known, or its dwelling, null without one, whose neighbourhood gives the rent.
-    public Household(int year, IEnumerable<Adult> adults, IEnumerable<Child> children, Money? annualRent = null, Dwelling? dwelling = null)
+    // rent, null when it is not known, or its dwelling, null without one, whose neighbourhood gives the rent, and its cars, none without
+    // them.
+    public Household(
+        int year, IEnumerable<Adult> adults, IEnumerable<Child> children, Money? annualRent = null, Dwelling? dwelling = null, IEnumerable<Car>? cars = null)
     {
         if (year is < ReferenceEdition.FirstYear or > ReferenceEdition.LastYear)
             throw new DomainException($"The year {year} of a household is not between {ReferenceEdition.FirstYear} and {ReferenceEdition.LastYear}.");
@@ -58,7 +65,14 @@ public sealed record Household
         if (annualRent is not null && dwelling is not null)
             throw new DomainException($"A household with a dwelling pays the rent of its neighbourhood: it gives no annual rent of its own, not {annualRent}.");
 
+        var allCars = cars?.ToArray() ?? [];
+        if (allCars.Length > MaximumCars)
+            throw new DomainException($"A household has at most {MaximumCars} cars, not {allCars.Length}.");
+        if (allCars.Any(car => car is null))
+            throw new DomainException("A car of a household is missing.");
+
         Year = year;
+        Cars = Array.AsReadOnly(allCars);
         Adults = Array.AsReadOnly(all);
         Children = Array.AsReadOnly(allChildren);
         AnnualRent = annualRent;
@@ -81,6 +95,12 @@ public sealed record Household
     // The rented dwelling of the household, whose neighbourhood gives the rent of each side; null without one.
     public Dwelling? Dwelling { get; }
 
+    // The cars of the household, in the order given; none without them.
+    public IReadOnlyList<Car> Cars { get; }
+
+    // Whether an adult of the household goes to work by public transit.
+    public bool UsesTransit => Adults.Any(adult => adult.Transit is not null);
+
     // Whether the household is a couple, two adults.
     public bool IsCouple => Adults.Count == MaximumAdults;
 
@@ -98,7 +118,7 @@ public sealed record Household
 
     public bool Equals(Household? other) =>
         other is not null && Year == other.Year && Adults.SequenceEqual(other.Adults) && Children.SequenceEqual(other.Children)
-        && AnnualRent == other.AnnualRent && Dwelling == other.Dwelling;
+        && AnnualRent == other.AnnualRent && Dwelling == other.Dwelling && Cars.SequenceEqual(other.Cars);
 
     public override int GetHashCode()
     {
@@ -110,6 +130,8 @@ public sealed record Household
             hash.Add(adult);
         foreach (var child in Children)
             hash.Add(child);
+        foreach (var car in Cars)
+            hash.Add(car);
         return hash.ToHashCode();
     }
 }

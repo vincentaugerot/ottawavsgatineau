@@ -15,6 +15,8 @@ namespace OttawaVsGatineau.Features.Taxation;
 // commuter, data/<year>/quebec/withholding.json for the reverse case, each with the other files it reads. The parameters of a couple
 // (task 2.8) are translated for each year whose federal and Ontario income tax files both exist, from $.spouseAmount of each, and so are
 // the amounts for the children (task 2.14), from $.eligibleDependantAmount of each and $.taxReduction.dependantChildAmount of Ontario.
+// The sales taxes on the household basket (task 3.9) are translated for each year whose data/<year>/federal/household-spending.json
+// exists, with the three sales-tax.json of that year, which it needs (SalesTaxReference).
 public sealed class TaxationReference
 {
     private readonly IReadOnlyDictionary<int, Translated<FederalPayrollParameters>> _federalPayroll;
@@ -39,6 +41,8 @@ public sealed class TaxationReference
 
     private readonly IReadOnlyDictionary<int, Translated<DependantTranslation>> _dependants;
 
+    private readonly IReadOnlyDictionary<int, Translated<SalesTaxTranslation>> _salesTax;
+
     private TaxationReference(
         IReadOnlyDictionary<int, Translated<FederalPayrollParameters>> federalPayroll,
         IReadOnlyDictionary<int, Translated<QuebecPayrollParameters>> quebecPayroll,
@@ -50,7 +54,8 @@ public sealed class TaxationReference
         IReadOnlyDictionary<int, Translated<QuebecCommuterCashFlowParameters>> quebecCommuterCashFlow,
         IReadOnlyDictionary<int, Translated<OntarioCommuterCashFlowParameters>> ontarioCommuterCashFlow,
         IReadOnlyDictionary<int, Translated<CoupleTranslation>> couple,
-        IReadOnlyDictionary<int, Translated<DependantTranslation>> dependants)
+        IReadOnlyDictionary<int, Translated<DependantTranslation>> dependants,
+        IReadOnlyDictionary<int, Translated<SalesTaxTranslation>> salesTax)
     {
         _federalPayroll = federalPayroll;
         _quebecPayroll = quebecPayroll;
@@ -63,6 +68,7 @@ public sealed class TaxationReference
         _ontarioCommuterCashFlow = ontarioCommuterCashFlow;
         _couple = couple;
         _dependants = dependants;
+        _salesTax = salesTax;
     }
 
     // The years whose federal payroll file exists, ascending.
@@ -135,6 +141,26 @@ public sealed class TaxationReference
     // tax reduction for each dependent child.
     public IReadOnlyList<CitedValue> OntarioChildrenValues(int year) => FindDependants(year).OntarioChild;
 
+    // The years whose sales taxes on the household basket were translated (the household spending and the three sales tax files, task
+    // 3.9), ascending.
+    public IReadOnlyList<int> SalesTaxYears => [.. _salesTax.Keys.Order()];
+
+    // The sales taxes on the household basket of that year: the basket of data/<year>/federal/household-spending.json and the rates and
+    // rules of the three sales-tax.json.
+    public SalesTaxParameters SalesTax(int year) => FindSalesTax(year).Parameters;
+
+    // The cited values of the household basket of that year, each with the quintile or the type of household it belongs to: a household
+    // reads those of every basket, of the two quintiles that frame its income and of its type on the categories of the children it takes
+    // from it. A KeyNotFoundException that names the file when it is missing.
+    public IReadOnlyList<BasketValue> SalesTaxBasketValues(int year) => FindSalesTax(year).Basket;
+
+    // The cited values that the sales taxes of Ottawa read in that year: the HST and its point-of-sale rebates.
+    public IReadOnlyList<CitedValue> OttawaSalesTaxValues(int year) => FindSalesTax(year).Ottawa;
+
+    // The cited values that the sales taxes of Gatineau read in that year: the GST, the QST, that of the books, and the rates of the QST
+    // of the other paper articles with the month and the day of each bound of their periods that names its day.
+    public IReadOnlyList<CitedValue> GatineauSalesTaxValues(int year) => FindSalesTax(year).Gatineau;
+
     // What the cash flow of the commuter of Gatineau reads: the withholdings of its employer in Ontario and its settlement, translated
     // with data/<year>/ontario/withholding.json.
     public QuebecCommuterCashFlowParameters QuebecCommuterCashFlow(int year) =>
@@ -203,9 +229,9 @@ public sealed class TaxationReference
         Find(_quebecIncomeTax, year, Jurisdiction.Quebec, IncomeTaxReference.Subject).Parameters;
 
     // Every parameter of the taxes and contributions of that year (task 3.5): those of the payroll, of the income taxes, of the cash flow
-    // of each commuter, of a couple and of the dependants, which the household budget of the year holds. A KeyNotFoundException that
-    // names the file when one of them is missing: a year of TaxesAndContributionsYears, CommuterCashFlowYears, CoupleYears and
-    // DependantYears has them all.
+    // of each commuter, of a couple and of the dependants, and the sales taxes (task 3.9), which the household budget of the year holds. A
+    // KeyNotFoundException that names the file when one of them is missing: a year of TaxesAndContributionsYears, CommuterCashFlowYears,
+    // CoupleYears, DependantYears and SalesTaxYears has them all.
     public TaxationParameters Parameters(int year) => new(
         year,
         FederalPayroll(year),
@@ -218,7 +244,8 @@ public sealed class TaxationReference
         QuebecCommuterCashFlow(year),
         OntarioCommuterCashFlow(year),
         Couple(year),
-        Dependants(year));
+        Dependants(year),
+        SalesTax(year));
 
     // The cited values that the taxes and contributions of a resident of Ontario, employee outside Quebec, read in that year, whose
     // citations give the confidence of their line: those of the federal payroll, of the federal income tax but the rate of the Quebec
@@ -306,12 +333,15 @@ public sealed class TaxationReference
             errors,
             year => catalog.FindDocument(year, Jurisdiction.Ontario, IncomeTaxReference.Subject) is not null);
 
+        var salesTax = Translate(
+            catalog, Jurisdiction.Federal, SalesTaxReference.SpendingSubject, (spending, read) => SalesTax(catalog, spending, read), errors);
+
         // The payroll of the commuters reads the payroll files too, as the Quebec payroll reads $.ei of the federal file: an error there
         // is reported once.
         return errors.Count == 0
             ? new TaxationReference(
                 federalPayroll, quebecPayroll, federalIncomeTax, ontarioIncomeTax, quebecIncomeTax, quebecCommuterPayroll, ontarioCommuterPayroll,
-                quebecCommuterCashFlow, ontarioCommuterCashFlow, couple, dependants)
+                quebecCommuterCashFlow, ontarioCommuterCashFlow, couple, dependants, salesTax)
             : throw new ReferenceDataException([.. errors.Distinct(StringComparer.Ordinal)]);
     }
 
@@ -398,6 +428,28 @@ public sealed class TaxationReference
             [.. ontarioChildRead.Select(value => value.Value)]);
     }
 
+    // The sales taxes of the year of the household spending file, which also needs the three sales tax files of that year, with the
+    // cited values that the basket and each side read.
+    private static SalesTaxTranslation SalesTax(ReferenceCatalog catalog, ReferenceDocument spending, ICollection<ReferenceValue> read)
+    {
+        const string what = "the sales taxes on the household basket";
+        var basket = new List<BasketValue>();
+        var ottawa = new List<ReferenceValue>();
+        var gatineau = new List<ReferenceValue>();
+        var parameters = SalesTaxReference.Parameters(
+            spending,
+            Required(catalog, spending, Jurisdiction.Federal, SalesTaxReference.Subject, what),
+            Required(catalog, spending, Jurisdiction.Ontario, SalesTaxReference.Subject, what),
+            Required(catalog, spending, Jurisdiction.Quebec, SalesTaxReference.Subject, what),
+            basket,
+            ottawa,
+            gatineau,
+            read);
+        return new SalesTaxTranslation(parameters, basket, [.. ottawa.Select(value => value.Value)], [.. gatineau.Select(value => value.Value)]);
+    }
+
+    private SalesTaxTranslation FindSalesTax(int year) => Find(_salesTax, year, Jurisdiction.Federal, SalesTaxReference.SpendingSubject).Parameters;
+
     private DependantTranslation FindDependants(int year) => Find(_dependants, year, Jurisdiction.Federal, IncomeTaxReference.Subject).Parameters;
 
     // The file of the year of that document that a translation needs, or a ReferenceDataException that names it.
@@ -462,6 +514,13 @@ public sealed class TaxationReference
         IReadOnlyList<CitedValue> Federal,
         IReadOnlyList<CitedValue> OntarioEligibleDependant,
         IReadOnlyList<CitedValue> OntarioChild);
+
+    // The sales taxes of a year and the cited values that its basket and each side read.
+    private sealed record SalesTaxTranslation(
+        SalesTaxParameters Parameters,
+        IReadOnlyList<BasketValue> Basket,
+        IReadOnlyList<CitedValue> Ottawa,
+        IReadOnlyList<CitedValue> Gatineau);
 
     private sealed record Translated<T>(T Parameters, IReadOnlyList<ReferenceValue> Read)
     {

@@ -1,0 +1,62 @@
+{
+  "id": "2026-11-26-statcan-essence-ottawa-2026",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/18100001-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/18100001-fra.zip",
+  "capturedAt": "2026-11-26T18:19:30.481Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "9867aab3ac70998dae7fe7d028a46fb2939c21d84d02071d623e3cc40cc35fe9",
+  "textSha256": "84f2a7164e6cb654e6e9fb1138e4b995d0360255951c643d4a4b3ee19eca6993",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.9.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "18100001.csv",
+    "csvWhere": [
+      {
+        "column": "GÉO",
+        "values": [
+          "Ottawa-Gatineau, partie ontarienne, Ontario/Quebec"
+        ]
+      },
+      {
+        "column": "Type de carburant",
+        "values": [
+          "Essence ordinaire sans plomb aux stations libre-service"
+        ]
+      },
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10"
+        ]
+      }
+    ],
+    "csvRows": 10
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": null
+  }
+}

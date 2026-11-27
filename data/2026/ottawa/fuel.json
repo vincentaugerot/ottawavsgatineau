@@ -1,0 +1,25 @@
+{
+  "year": 2026,
+  "jurisdiction": "ottawa",
+  "subject": "fuel",
+  "gasolinePricePerLitre": {
+    "value": 1.633,
+    "citation": {
+      "source": "statcan-prix-detail-essence",
+      "quote": "\"2026-10\";\"Ottawa-Gatineau, partie ontarienne, Ontario/Quebec\";\"2011S050535505\";\"Essence ordinaire sans plomb aux stations libre-service\";\"Cents par litre\";\"57\";\"unités\";\"0\";\"v735097\";\"8.2\";\"172.8\";\"\";\"\";\"\";\"1\"",
+      "location": "Tableau 18-10-0001-01, Ottawa-Gatineau, partie ontarienne, essence ordinaire sans plomb aux stations libre-service, lignes de 2026-01 à 2026-10, colonne « VALEUR », en cents par litre ; la citation est la dernière de ces lignes",
+      "capture": "2026-11-26-statcan-essence-ottawa-2026",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 2,
+        "justification": "Prix moyen de l’essence ordinaire à Ottawa en 2026, taxes comprises, en dollars par litre : la moyenne des dix mois publiés de janvier à octobre 2026 (126,3, 131,5, 161,0, 176,0, 186,2, 164,7, 170,8, 165,0, 178,4 et 172,8 ¢, soit 1 632,7 / 10 = 163,27 ¢), arrondie au dixième de cent, 163,3 ¢ (décision 2 du mainteneur du 2026-11-26, docs/research/auto.md)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      },
+      "validUntil": "2026-12-31"
+    }
+  }
+}

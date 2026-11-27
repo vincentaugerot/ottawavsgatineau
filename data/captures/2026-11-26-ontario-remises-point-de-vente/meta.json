@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-ontario-remises-point-de-vente",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/document/taxe-de-vente-harmonisee-tvh/tvh-remises-au-point-de-vente-de-lontario",
+  "finalUrl": "https://www.ontario.ca/fr/document/taxe-de-vente-harmonisee-tvh/tvh-remises-au-point-de-vente-de-lontario",
+  "capturedAt": "2026-11-26T16:09:21.707Z",
+  "httpStatus": 200,
+  "title": "TVH : Remises au point de vente de l’Ontario | Taxe de vente harmonisée | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "6f3ebaa821da6f7423596133a30cbaba76baedbffebf92a4b3396298c2fffcb6",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

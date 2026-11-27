@@ -11,7 +11,8 @@ namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.CompareHousehold
 
 // GET /comparisons with a dwelling (task 3.6), on the real reference data: each of the eight households in a dwelling of task 3.4, its
 // dwelling in the query string, the lines "Loyer" and "Électricité et chauffage" exact to the cent on the side of its case, its taxes
-// unchanged and its benefits with the Ontario energy and property tax credit on the rent of its neighbourhood; the dwelling echoed in the
+// unchanged and its benefits with the Ontario energy and property tax credit on the rent of its neighbourhood, then its sales taxes
+// exact to the cent, last (task 3.9); the dwelling echoed in the
 // response and absent from it without one; and the 400 that names each field of the dwelling at fault. The expected amounts are read
 // from the cases, never written here.
 public sealed class CompareHouseholdsDwellingTests(PostgresDatabase database)
@@ -37,7 +38,7 @@ public sealed class CompareHouseholdsDwellingTests(PostgresDatabase database)
         var comparison = await Get(app, queryString);
 
         comparison.Dwelling.ShouldBe(dwelling);
-        comparison.Lines.Select(line => line.Id).TakeLast(2).ShouldBe(["rent", "electricity-and-heating"]);
+        comparison.Lines.Select(line => line.Id).TakeLast(3).ShouldBe(["rent", "electricity-and-heating", "sales-tax"]);
         var rent = comparison.Lines.Single(line => line.Id == "rent");
         var energy = comparison.Lines.Single(line => line.Id == "electricity-and-heating");
         rent.Label.ShouldBe("Loyer");
@@ -57,7 +58,7 @@ public sealed class CompareHouseholdsDwellingTests(PostgresDatabase database)
         (ottawa ? comparison.Remaining.Ottawa : comparison.Remaining.Gatineau)
             .ShouldBe(comparison.GrossIncome - paid + (ottawa ? received.Ottawa : received.Gatineau));
         comparison.Assumptions.Select(assumption => assumption.Id).ShouldNotContain("benefits.ontario-energy-property-rent");
-        comparison.Assumptions.Select(assumption => assumption.Id).TakeLast(5).ShouldBe(
+        comparison.Assumptions.Select(assumption => assumption.Id).Where(id => id.StartsWith("housing.", StringComparison.Ordinal)).ShouldBe(
             ["housing.rent-source", "housing.rent-not-estimated", "housing.heating", "housing.energy-use", "housing.ontario-tiered-plan"]);
     }
 
@@ -71,7 +72,7 @@ public sealed class CompareHouseholdsDwellingTests(PostgresDatabase database)
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         var json = JsonNode.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken))!.AsObject();
         json.ContainsKey("dwelling").ShouldBeFalse();
-        json["lines"]!.AsArray().Select(line => (string)line!["id"]!).ShouldBe(["taxes-and-contributions", "benefits"]);
+        json["lines"]!.AsArray().Select(line => (string)line!["id"]!).ShouldBe(["taxes-and-contributions", "benefits", "sales-tax"]);
         json["assumptions"]!.AsArray().Select(assumption => (string)assumption!["id"]!).ShouldContain("benefits.ontario-energy-property-rent");
     }
 

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-spac-pont-alexandra-remplacement",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/services-publics-approvisionnement/services/infrastructure-immeubles/ponts-quais-barrages/pont-alexandra/projet-remplacement.html",
+  "finalUrl": "https://www.canada.ca/fr/services-publics-approvisionnement/services/infrastructure-immeubles/ponts-quais-barrages/pont-alexandra/projet-remplacement.html",
+  "capturedAt": "2026-11-27T11:01:35.440Z",
+  "httpStatus": 200,
+  "title": "Pont Alexandra : projet de remplacement - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "51065464da50e4d4f9ac93f5b1a48d135648ed105686e84e959ad1cb61bcb12b",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

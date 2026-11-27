@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-gazette-loi-2021-c23",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2021F/75557.pdf",
+  "finalUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2021F/75557.pdf",
+  "capturedAt": "2026-11-27T10:57:06.090Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 13,
+  "fileSha256": "f1870689694544826fa8a54be46c26ba4bb3d9b63622d8640c692b09bfcd459c",
+  "textSha256": "8258ddfac8e80d312a9b1bc5559d10427c6d1c63221084c884fc047130108716",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

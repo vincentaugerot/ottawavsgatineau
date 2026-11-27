@@ -1,0 +1,24 @@
+{
+  "year": 2026,
+  "jurisdiction": "gatineau",
+  "subject": "vehicle",
+  "registrationTax": {
+    "value": 90,
+    "citation": {
+      "source": "gatineau-budget-2026",
+      "quote": "Société de transport de l’Outaouais (STO) de 4 % et la taxe sur l’immatriculation à 90 $.",
+      "location": "Page 5 du PDF, « Budget 2026 », paragraphe du transport en commun ; la phrase commence à la ligne précédente (« La Ville poursuivra son soutien au transport en commun en augmentant sa quote-part versée à la »)",
+      "capture": "2026-11-26-gatineau-budget-2026",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 1,
+        "justification": "Taxe annuelle de la Ville de Gatineau sur l’immatriculation d’un véhicule de promenade de ses résidents en 2026, lue telle quelle ; la SAAQ la perçoit avec l’immatriculation."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      }
+    }
+  }
+}

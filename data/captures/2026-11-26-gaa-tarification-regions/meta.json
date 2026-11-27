@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-26-gaa-tarification-regions",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://gaa.qc.ca/fr/statistiques/criteres-de-tarification/selon-les-regions/",
+  "finalUrl": "https://gaa.qc.ca/fr/statistiques/criteres-de-tarification/selon-les-regions/",
+  "capturedAt": "2026-11-26T18:18:54.588Z",
+  "httpStatus": 200,
+  "title": "Selon les régions - GAA",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "1691bc559775084cf4c7bf84858a4ca7352e1f7cd6e2d9f3199fdf92cbfa5bb0",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

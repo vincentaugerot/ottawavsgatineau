@@ -197,10 +197,10 @@ internal static class TaxationSamples
 
     public static FederalPayrollParameters FederalPayroll() => new(2026, Cpp(), Ei());
 
-    // The taxes and contributions of a year of the tests, every part above (task 3.5).
+    // The taxes and contributions of a year of the tests, every part above (task 3.5) and the sales taxes of SalesTaxSamples (task 3.9).
     public static TaxationParameters Parameters() => new(
         2026, FederalPayroll(), FederalIncomeTax(), OntarioIncomeTax(), QuebecPayroll(), QuebecIncomeTax(), QuebecCommuterPayroll(),
-        OntarioCommuterPayroll(), QuebecCommuterCashFlow(), OntarioCommuterCashFlow(), Couple(), Dependants());
+        OntarioCommuterPayroll(), QuebecCommuterCashFlow(), OntarioCommuterCashFlow(), Couple(), Dependants(), SalesTaxSamples.Parameters());
 
     public static ComputationStep Step(string lineId, decimal amount) =>
         new(lineId, $"Libellé de {lineId}", "t1", "ligne 1", Dollars(amount));

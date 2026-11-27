@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-quebec-admissibilite-enseignement-anglais",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/accompagnement-soutien-eleves/admissibilite-enseignement-anglais/a-propos",
+  "finalUrl": "https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/accompagnement-soutien-eleves/admissibilite-enseignement-anglais/a-propos",
+  "capturedAt": "2026-11-27T10:55:54.566Z",
+  "httpStatus": 200,
+  "title": "Admissibilité à l’enseignement en anglais | Gouvernement du Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "a8ce617c470d698f0e566b792ea6f4430bade528f33902dd468f41f1cb0d41e0",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

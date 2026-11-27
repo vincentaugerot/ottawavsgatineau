@@ -138,6 +138,63 @@ public sealed partial record Assumption
         "housing.ontario-tiered-plan",
         "À Ottawa, l'électricité suit le plan par paliers de la grille tarifaire réglementée de la Commission de l'énergie de l'Ontario ; le plan par défaut est selon l'heure de consommation, et le foyer peut choisir. Les pertes en ligne s'appliquent aux seuls frais d'électricité, les frais par kWh de la livraison et les frais réglementaires à la consommation mesurée, et la remise de l'Ontario pour l'électricité se retranche avant la TVH.");
 
+    // The basket of the line "Taxes de vente" (docs/methods/panier.md, sections 4 and 8; task 3.9): an estimate, the same on both sides,
+    // placed by the employment income of the adults, in dollars of the year before the household.
+    public static Assumption SalesTaxBasket(int surveyYear, int basketYear) => new(
+        "sales-tax.basket",
+        $"Les taxes de vente se calculent sur un panier estimé, le même des deux côtés de la rivière, et non sur les achats réels du foyer : la dépense moyenne d'un ménage du Canada au même revenu, selon l'Enquête sur les dépenses des ménages de {surveyYear} de Statistique Canada, ramenée en dollars de {basketYear} par l'indice des prix à la consommation d'ensemble. Le foyer se situe par le revenu d'emploi brut de ses adultes, sans ses prestations, entre les revenus moyens des quintiles de l'Enquête canadienne sur le revenu. La différence entre les deux côtés ne vient que des taxes, pas des habitudes d'achat d'une province.");
+
+    // What the basket leaves out (docs/methods/panier.md, sections 3 and 8): what another line counts, what is taxed where it is bought,
+    // and what is zero-rated or exempt on both sides.
+    public static readonly Assumption SalesTaxExclusions = new(
+        "sales-tax.exclusions",
+        "Le panier écarte ce que comptent les autres postes : le loyer, l'électricité et le chauffage, la garde des enfants, l'auto, son essence et son entretien, le transport en commun ; et aussi les voyages, taxés au lieu du voyage, les impôts et cotisations, l'assurance-vie et les dons. Les achats détaxés ou exonérés des deux côtés n'y changent rien : les produits alimentaires de base (seules les boissons gazeuses sucrées, les confiseries et les croustilles des aliments achetés au magasin sont taxées), les médicaments sur ordonnance, les services de santé et l'enseignement. La taxe sur les primes d'assurance du Québec et la taxe de vente au détail de l'Ontario sur certaines primes ne sont pas comptées.");
+
+    // Where the basket is bought and the rules of each side (docs/methods/panier.md, section 6): the HST and its point-of-sale rebates in
+    // Ottawa, the GST and the QST in Gatineau, without QST on the books, nor on the other paper articles from the day they are zero-rated.
+    public static Assumption SalesTaxWhereBought(decimal hstRate, decimal rebate, DateOnly? paperArticlesFrom) => new(
+        "sales-tax.where-bought",
+        $"Tout le panier est acheté dans la province de résidence, rien en ligne d'un vendeur d'ailleurs ni de l'autre côté de la rivière. À Ottawa, la TVH de {Percent(hstRate)} %, dont la partie provinciale de {Percent(rebate)} % est remise au point de vente sur les livres et sur les vêtements et chaussures pour enfants. À Gatineau, la TPS et la TVQ, sans TVQ sur les livres{(paperArticlesFrom is { } from ? $", ni sur le papier hygiénique et les mouchoirs à partir du {(from.Day == 1 ? "1er" : from.Day.ToString(CultureInfo.InvariantCulture))} {MonthName(from.Month)} {from.Year}" : "")}. Une caisse arrondit la taxe de chaque achat : l'écart se compte en cents.");
+
+    // The categories of the children of a household with children (docs/methods/panier.md, sections 5 and 8).
+    public static readonly Assumption SalesTaxChildren = new(
+        "sales-tax.children",
+        "Les vêtements et chaussures des enfants de moins de 14 ans et les jouets du panier sont la dépense moyenne des ménages du même type au Canada, couples avec enfants ou ménages monoparentaux, quel que soit le nombre ou l'âge des enfants.");
+
+    // What the line "Auto" assumes (tasks 3.10 and 3.11; task 3.14), in the order the site shows them.
+
+    // The insurance premium, our estimate (decision of the maintainer of 2026-11-26, docs/methods/assurance-auto.md).
+    public static readonly Assumption CarInsuranceEstimate = new(
+        "car.insurance-estimate",
+        "L'assurance de chaque auto est notre estimation, la même pour chaque auto, sans correction selon le quartier, l'âge, le dossier du conducteur ni le kilométrage, aucun assureur ne publiant ses tarifs : à Ottawa, la prime moyenne de l'Ontario publiée par l'Autorité ontarienne de réglementation des services financiers, toutes garanties ; à Gatineau, la prime moyenne des dommages matériels d'une voiture de tourisme au Québec publiée par le Groupement des assureurs automobiles, le préjudice corporel y étant assuré par la SAAQ, payé avec l'immatriculation et le permis.");
+
+    // The car itself, its gasoline and its mileage (decision 2 of the maintainer of 2026-11-26; rule of task 3.12).
+    public static readonly Assumption TypicalCar = new(
+        "car.typical-vehicle",
+        "Chaque auto est une voiture de tourisme à essence, à la consommation moyenne sur route des voitures à essence du Canada de Ressources naturelles Canada, la même des deux côtés. Son kilométrage annuel est celui que le foyer donne, télétravail compris, le même des deux côtés. L'essence est au prix moyen de l'année, taxes comprises : à Ottawa, celui de Statistique Canada ; à Gatineau, celui de la région de l'Outaouais de la Régie de l'énergie, sans correction pour Gatineau, près de l'Ontario.");
+
+    // The registration and the driver's licence (decisions 3 and 4 of the maintainer of 2026-11-26).
+    public static readonly Assumption CarRegistrationAndLicence = new(
+        "car.registration-and-licence",
+        "Un permis de conduire par auto, au plus un par adulte, sans point d'inaptitude, dans une année établie et non l'année d'arrivée : en Ontario, le cinquième du permis de cinq ans, et le renouvellement de la plaque d'une voiture de tourisme, gratuit ; au Québec, le permis payé chaque année et l'immatriculation d'une municipalité desservie par le transport en commun, avec la taxe de la Ville de Gatineau. Une réduction de l'immatriculation du Québec est comptée au mois de sa période qui tombe dans l'année, chaque mois de renouvellement étant également probable.");
+
+    // What the line leaves out (task 3.10, question 4).
+    public static readonly Assumption CarExclusions = new(
+        "car.exclusions",
+        "Le poste ne compte pas l'achat de l'auto ni ses taxes, son financement, son entretien et ses pneus, le stationnement, les péages ni la vérification mécanique.");
+
+    // What the line "Transport en commun" assumes (rule proposed by task 3.12, docs/research/transport-en-commun.md, section 4).
+
+    // The fares of an adult who goes to work by public transit.
+    public static readonly Assumption TransitRule = new(
+        "transit.rule",
+        "Chaque adulte qui va au travail en transport en commun fait un aller-retour par jour au bureau, 5 jours moins ses jours de télétravail, 52 semaines par an, sans vacances ni jours fériés, au tarif adulte régulier payé par carte (Presto, porte-monnaie électronique de la STO), sans le prix des cartes. Il paie le moins cher de 12 laissez-passer mensuels du réseau de sa rive, valides sur OC Transpo comme à la STO, et de ses passages : tous à son réseau quand son bureau est sur sa rive, un à chaque réseau par aller-retour quand il est de l'autre côté de la rivière. Ses autres trajets ne sont pas comptés, ni le transport en commun des enfants.");
+
+    // What the telework changes (complement of D5; rule of task 3.12).
+    public static readonly Assumption TransitTelework = new(
+        "transit.telework",
+        "Les jours de télétravail ne changent ni l'impôt ni les cotisations, ni le kilométrage des autos : ils ne comptent que pour les trajets en transport en commun, selon une règle propre au simulateur, qu'aucune source ne fixe.");
+
     // The notes of the cash flow of an adult who works on the other side (task 2.5), in the order the site shows them.
 
     // The ten equal pays of the reference cases (data/reference-cases/README.md, commuter).
@@ -173,6 +230,10 @@ public sealed partial record Assumption
 
     private static readonly string[] MonthNames =
         ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+    // A rate as a percentage in the French format, such as 9,975 for 0.09975.
+    private static string Percent(decimal fraction) =>
+        (fraction * 100m).ToString("0.###", new NumberFormatInfo { NumberDecimalSeparator = "," });
 
     private static string MonthName(int month) =>
         month is >= 1 and <= 12 ? MonthNames[month - 1] : throw new DomainException($"The month {month} is not a month of the year.");

@@ -7,7 +7,8 @@ namespace OttawaVsGatineau.Tests.Features.Taxation;
 
 // The cited values that the taxes and contributions of each side read, for an employer on its side or on the other (task 2.4), and
 // those that the cash flow of the commuter and of the reverse case read (task 2.5), on the real data of data/2026/ as the web project
-// embeds them, those that a couple adds (task 2.8), those that the children add (task 2.14), and the years whose files exist.
+// embeds them, those that a couple adds (task 2.8), those that the children add (task 2.14), those of the sales taxes on the household
+// basket (task 3.9, the tests after A_family_adds_the_amounts...), and the years whose files exist.
 public sealed class TaxationReferenceTests
 {
     private static readonly ReferenceCatalog Catalog = ReferenceCatalog.LoadEmbedded();
@@ -216,6 +217,72 @@ public sealed class TaxationReferenceTests
         Should.Throw<KeyNotFoundException>(() => Reference.Dependants(2025)).Message.ShouldContain("data/2025/federal/income-tax.json");
     }
 
+    // The four files of the sales taxes on the household basket (task 3.9).
+    private static readonly (Jurisdiction, string)[] SalesTaxFiles =
+    [
+        (Jurisdiction.Federal, SalesTaxReference.SpendingSubject),
+        (Jurisdiction.Federal, SalesTaxReference.Subject),
+        (Jurisdiction.Ontario, SalesTaxReference.Subject),
+        (Jurisdiction.Quebec, SalesTaxReference.Subject),
+    ];
+
+    [Fact]
+    public void Every_value_of_the_four_files_of_the_sales_taxes_gives_the_confidence_of_the_basket_or_of_a_side_but_the_years_and_months_that_only_name_a_date()
+    {
+        var read = Reference.SalesTaxBasketValues(2026).Select(value => value.Value)
+            .Concat(Reference.OttawaSalesTaxValues(2026))
+            .Concat(Reference.GatineauSalesTaxValues(2026))
+            .ToHashSet();
+
+        foreach (var (jurisdiction, subject) in SalesTaxFiles)
+        {
+            var document = Catalog.Document(2026, jurisdiction, subject);
+            foreach (var value in document.Values)
+            {
+                if (OnlyNamesADate(document, value.Path))
+                    read.ShouldNotContain(value.Value, $"{jurisdiction} {subject}: {value.Path}");
+                else
+                    read.ShouldContain(value.Value, $"{jurisdiction} {subject}: {value.Path}");
+            }
+        }
+    }
+
+    [Fact]
+    public void The_values_of_the_basket_belong_to_their_quintile_two_deciles_each_or_to_the_type_of_household_of_a_category_of_the_children()
+    {
+        var spending = Catalog.Document(2026, Jurisdiction.Federal, SalesTaxReference.SpendingSubject);
+        var values = Reference.SalesTaxBasketValues(2026);
+
+        values.Single(value => value.Value == spending.Value("$.incomeDeciles[4].meanIncome") && value.Quintile is not null).Quintile.ShouldBe(3);
+        values.Single(value => value.Value == spending.Value("$.incomeDeciles[5].meanIncome") && value.Quintile is not null).Quintile.ShouldBe(3);
+        values.Where(value => value.Household is not null).Select(value => (value.Household, value.Category)).ShouldBe(
+        [
+            (BasketHousehold.CoupleWithChildren, BasketCategory.ChildrensClothing),
+            (BasketHousehold.CoupleWithChildren, BasketCategory.Toys),
+            (BasketHousehold.LoneParent, BasketCategory.ChildrensClothing),
+        ]);
+        values.Count(value => value.Quintile is null && value.Household is null).ShouldBe(3 + 7 + 6);
+        Reference.OttawaSalesTaxValues(2026).Count.ShouldBe(3);
+    }
+
+    [Fact]
+    public void The_sales_taxes_cover_the_years_whose_household_spending_file_exists_and_need_the_three_sales_tax_files()
+    {
+        Reference.SalesTaxYears.ShouldBe([2026]);
+        Reference.SalesTax(2026).Spending.BasketPriceIndex.Year.ShouldBe(2025);
+        TaxationReference.From(TaxationFiles.AllFiles()).SalesTaxYears.ShouldBe([2026]);
+        TaxationReference.From(TaxationFiles.Catalog((TaxationFiles.PayrollFile, TaxationFiles.Payroll()))).SalesTaxYears.ShouldBeEmpty();
+        Should.Throw<KeyNotFoundException>(() => Reference.SalesTax(2025)).Message.ShouldContain("data/2025/federal/household-spending.json");
+        Should.Throw<KeyNotFoundException>(() => Reference.GatineauSalesTaxValues(2025)).Message.ShouldContain("data/2025/federal/household-spending.json");
+
+        var withoutQuebec = TaxationFiles.Catalog(
+            (TaxationFiles.HouseholdSpendingFile, TaxationFiles.HouseholdSpending()),
+            (TaxationFiles.FederalSalesTaxFile, TaxationFiles.FederalSalesTax()),
+            (TaxationFiles.OntarioSalesTaxFile, TaxationFiles.OntarioSalesTax()));
+        Should.Throw<ReferenceDataException>(() => TaxationReference.From(withoutQuebec)).Errors.ShouldBe(
+            [$"{TaxationFiles.HouseholdSpendingFile}: the sales taxes on the household basket read {TaxationFiles.QuebecSalesTaxFile}, which is missing."]);
+    }
+
     [Fact]
     public void Gives_every_parameter_of_the_taxes_and_contributions_of_a_year_in_one_value_object()
     {
@@ -233,7 +300,8 @@ public sealed class TaxationReferenceTests
             Reference.QuebecCommuterCashFlow(2026),
             Reference.OntarioCommuterCashFlow(2026),
             Reference.Couple(2026),
-            Reference.Dependants(2026)));
+            Reference.Dependants(2026),
+            Reference.SalesTax(2026)));
         Should.Throw<KeyNotFoundException>(() => Reference.Parameters(2025)).Message.ShouldContain("data/2025/federal/payroll.json");
     }
 
@@ -317,6 +385,14 @@ public sealed class TaxationReferenceTests
 
         read.ShouldBe(ValuesOf(Jurisdiction.Federal, IncomeTaxReference.Subject), ignoreOrder: true);
     }
+
+    // Whether a value of the sales taxes only names a date and gives no confidence: the year of a price index, and the year of a bound of
+    // a period, with its month when the bound does not name its day (task 3.8).
+    private static bool OnlyNamesADate(ReferenceDocument document, string path) =>
+        (path.StartsWith(SalesTaxReference.ConsumerPriceIndex, StringComparison.Ordinal) && path.EndsWith(".year", StringComparison.Ordinal))
+        || (path.Contains(".effective", StringComparison.Ordinal)
+            && (path.EndsWith(".year", StringComparison.Ordinal)
+                || (path.EndsWith(".month", StringComparison.Ordinal) && document.FindValue(path[..^".month".Length] + ".day") is null)));
 
     private static CitedValue[] Distinct(CitedValue[] values) => [.. values.Distinct()];
 

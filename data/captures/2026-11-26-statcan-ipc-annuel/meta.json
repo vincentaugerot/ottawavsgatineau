@@ -1,0 +1,55 @@
+{
+  "id": "2026-11-26-statcan-ipc-annuel",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/18100005-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/18100005-fra.zip",
+  "capturedAt": "2026-11-26T16:47:32.040Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "5c64f4ef5b3be4661a9dd059a0da3bb7e508b2134ddc556b532cb94e5bfa6166",
+  "textSha256": "c83efe3e5c5711c5fa58086a7f45dd21051bc691561389f509332fa62eec9417",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.9.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "18100005.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      {
+        "column": "GÉO",
+        "values": [
+          "Canada"
+        ]
+      },
+      {
+        "column": "Produits et groupes de produits",
+        "values": [
+          "Ensemble"
+        ]
+      }
+    ],
+    "csvRows": 3
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": null
+  }
+}

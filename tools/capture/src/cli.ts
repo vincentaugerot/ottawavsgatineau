@@ -17,6 +17,12 @@ Options:
   --url <url>             Absolute http or https URL of the page or PDF.
   --file <path>           A PDF downloaded by hand from --url, for a source that refuses headless Chromium:
                           nothing is fetched, the file is recorded as a manual download.
+  --http                  Fetch the source with a plain HTTP client, under the honest User-Agent of the tool, instead of
+                          headless Chromium: for a site that serves that client but refuses the browser. No screenshot.
+                          Reads a page, a PDF, a CSV, or a CSV in a ZIP archive.
+  --zip-entry <name>      With --http, the file of a ZIP archive whose text is kept, when the archive holds several.
+  --csv-where <col>=<v>   With --http, keep only the rows of the CSV whose column <col> is <v>, with its header line, each
+                          line as served. Repeat it: the values of one column are alternatives, the columns must all match.
   --id <captureId>        <yyyy-mm-dd>-<publisher>-<subject>, such as 2026-11-25-cra-taux-federaux.
   --flow <name>           A scripted run of a calculator of tools/capture/flows/: ${FLOWS.map((flow) => flow.name).join(', ')}.
                           --url then defaults to the official URL of the calculator.
@@ -50,6 +56,9 @@ async function main(argv: readonly string[]): Promise<number> {
         timeout: { type: 'string' },
         locale: { type: 'string' },
         file: { type: 'string' },
+        http: { type: 'boolean' },
+        'zip-entry': { type: 'string' },
+        'csv-where': { type: 'string', multiple: true },
         flow: { type: 'string' },
         case: { type: 'string' },
         adult: { type: 'string' },
@@ -106,10 +115,23 @@ async function main(argv: readonly string[]): Promise<number> {
       timeoutMs: timeout === undefined ? undefined : timeout * 1000,
       locale: values.locale,
       file: values.file === undefined ? undefined : resolve(base, values.file),
+      http: values.http === true ? true : undefined,
+      zipEntry: values['zip-entry'],
+      csvWhere: values['csv-where'],
       flow,
     });
     console.log(`Captured ${meta.requestedUrl} into ${directory}`);
-    if (meta.downloadedFile !== null) {
+    if (meta.request !== undefined) {
+      console.log(`  plain HTTP    ${meta.request.userAgent}`);
+      console.log(`  final URL     ${meta.finalUrl}`);
+      console.log(`  HTTP status   ${meta.httpStatus}`);
+      if (meta.request.zipEntry !== null) {
+        console.log(`  zip entry     ${meta.request.zipEntry}`);
+      }
+      if (meta.request.csvRows !== null) {
+        console.log(`  CSV rows      ${meta.request.csvRows} kept, with the header`);
+      }
+    } else if (meta.downloadedFile !== null) {
       console.log(`  manual download  ${meta.downloadedFile.name}, modified at ${meta.downloadedFile.modifiedAt}`);
     } else {
       console.log(`  final URL     ${meta.finalUrl}`);
@@ -124,7 +146,8 @@ async function main(argv: readonly string[]): Promise<number> {
       console.log(`  flow          ${meta.flow.name}, case ${meta.flow.case}${of}, ${meta.flow.pages} result page(s), amounts in amounts.json`);
     }
     if (meta.fileSha256 !== null) {
-      console.log(`  file SHA-256  ${meta.fileSha256} (${meta.pdfPageCount} pages, text of ${meta.pdfPage === null ? 'every page' : `page ${meta.pdfPage}`})`);
+      const of = meta.kind === 'pdf' ? ` (${meta.pdfPageCount} pages, text of ${meta.pdfPage === null ? 'every page' : `page ${meta.pdfPage}`})` : ` (${meta.kind}, as served)`;
+      console.log(`  file SHA-256  ${meta.fileSha256}${of}`);
     }
     return 0;
   } catch (error) {

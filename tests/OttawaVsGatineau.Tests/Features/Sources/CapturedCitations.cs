@@ -33,7 +33,9 @@ internal static class CapturedCitations
         return errors;
     }
 
-    private static (string? Text, string? Error) Read(string capturesFolder, string id)
+    // The text of a capture of data/captures/, or why it cannot prove a quote: no capture of that id, a meta.json that names
+    // another one, or a text.txt edited since its capture (the points beyond money read their captures here too, BeyondMoney).
+    public static (string? Text, string? Error) Read(string capturesFolder, string id)
     {
         var folder = Path.Combine(capturesFolder, id);
         var textFile = Path.Combine(folder, "text.txt");

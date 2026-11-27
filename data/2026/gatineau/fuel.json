@@ -1,0 +1,25 @@
+{
+  "year": 2026,
+  "jurisdiction": "gatineau",
+  "subject": "fuel",
+  "gasolinePricePerLitre": {
+    "value": 1.703,
+    "citation": {
+      "source": "regie-energie-essence-ordinaire-2026",
+      "quote": "133,4 136,1 164,4 181,9 192,0 169,8 178,3 176,7 187,8 182,9 170,3",
+      "location": "Page 6 du PDF, « MENSUEL2026 », mis à jour le 2026-11-02, septième ligne de chiffres (« 7. Outaouais »), colonne « Moyenne cumulative », en cents par litre",
+      "capture": "2026-11-26-regie-energie-essence-ordinaire-2026",
+      "recordedOn": "2026-11-26",
+      "interpretation": {
+        "level": 2,
+        "justification": "Prix moyen de l’essence ordinaire de l’Outaouais de janvier à octobre 2026, taxes comprises, en dollars par litre : la moyenne cumulative de la région, 170,3 ¢ ; le texte du PDF sépare les noms des régions de leurs chiffres, et la septième ligne est celle de la septième région, l’Outaouais, prise telle quelle pour Gatineau, sans correction de l’écart de Gatineau près de l’Ontario (décision 2 du mainteneur du 2026-11-26, docs/research/auto.md)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      },
+      "validUntil": "2026-12-31"
+    }
+  }
+}
