@@ -26,7 +26,7 @@ Ce que seul le mainteneur peut faire. Aucune tâche de la phase 1 n'en dépend ;
 - [ ] **P3. Contre-vérifier les citations avec codex**, au fil des tâches 1.6 à 1.11, selon la procédure que la tâche 1.5 écrit (`docs/sources/contre-verification.md`), et revoir les interprétations 3. Ne bloque pas la file : bloque la publication d'un poste (spec, section 4).
 - [ ] **P4. Base de données** (avant la phase 4) : créer la base `ottawavsgatineau` et un rôle à elle dans le PostgreSQL `pgvector` du projet Railway `side-hub`, activer son proxy TCP public, garder la chaîne de connexion pour le service API.
 - [ ] **P5. Projet Railway `ottawavsgatineau`** (avant la phase 5) : le créer, le relier au dépôt GitHub, créer un jeton de projet et le mettre dans les secrets GitHub Actions (`RAILWAY_TOKEN`).
-- [ ] **P6. Domaines** (avant la phase 5) : vérifier la disponibilité puis acheter `ottawavsgatineau.com` et `gatineauvsottawa.com` chez Cloudflare ; activer Cloudflare Web Analytics.
+- [ ] **P6. Domaines** (avant la phase 5) : vérifier la disponibilité puis acheter `ottawavsgatineau.com` et `gatineauvsottawa.com` chez Cloudflare ; activer Cloudflare Web Analytics ; créer l'adresse `vie-privee@ottawavsgatineau.com` de la politique de confidentialité (4.11), par exemple un routage de courriel de Cloudflare vers la boîte du mainteneur.
 - [ ] **P7. Avant le lancement** : vérifier les conditions de reproduction des captures de pages officielles dans un dépôt public (spec, question 4), rendre le dépôt public, protéger la branche `main` (checks requis).
 - [ ] **P8. Plus tard** : vérifier l'éligibilité au `.ca` (présence au Canada exigée par l'ACEI).
 - [ ] **P9. Facultatif, côté HardSlice** : un template de query qui calcule sans agrégat stocké (voir `../hardslice-friction.md`). Les tâches s'en passent, et l'utiliseront s'il existe.
@@ -2637,10 +2637,14 @@ Bilan de la phase 3 : [`../research/phase-3.md`](../research/phase-3.md).
 
 ### Avant de créer les tâches
 
-Tâches proposées le 2026-11-27 par la tâche 3.16, à valider par le mainteneur. Décisions à prendre, chacune reprise dans la tâche qu'elle touche :
+Tâches proposées le 2026-11-27 par la tâche 3.16, validées par le mainteneur le 2026-11-27, avec une tâche de plus (4.0). Décisions prises, chacune reprise dans la tâche qu'elle touche :
 
-- **HardSlice** : si une version répond au bilan HardSlice de la phase 3 (section 3 de `../research/phase-3.md`) avant le début de la phase, la tâche 4.H, en premier, met le dépôt à niveau comme 3.H. Sinon, aucune.
-- **Les foyers types** (proposition, 4.1 et 4.2) : cinq, chacun un foyer comparé des deux côtés par une seule requête de `GET /comparisons`, chaque côté vérifié par un cas de référence. Un foyer type complet a un logement, des autos et le transport de la phase 3 quand il en a l'usage (décision du 2026-11-24). Une contrainte de l'API : le transport en commun d'un adulte exige son lieu de travail, et le lieu de travail vaut pour les deux côtés (3.14) ; un foyer type en transport en commun est donc, d'un côté, un navetteur ou un cas inverse.
+- **HardSlice** : aucune version n'a paru depuis `0.3.0-preview.3` ; la tâche 4.H n'est pas créée. Si une version paraît pendant la phase, elle devient une tâche, en tête de la file, comme 3.H.
+- **L'ordre de la file** : 4.0, puis 4.1 à 4.13, l'une après l'autre.
+- **Le niveau du poste « Taxes de vente »** (bilan de la phase 3, section 2) : « Estimation », jamais « Officiel ». Les taux et les règles sont d'autorité A, mais le panier est notre construction sur l'Enquête sur les dépenses des ménages (interprétation 3) : contre-vérifié, il ne doit pas s'afficher « Officiel ». Les parts du panier citent une source D de la méthode `docs/methods/panier.md`, sur la forme de l'assurance (`estimation-assurance-auto-ottawa`, `data/README.md`), la même capture de Statistique Canada nommée par leur citation (4.0).
+- **La règle du transport en commun** (3.12) : validée telle qu'elle est, l'hypothèse `transit.rule` inchangée. Chaque adulte achète les titres du réseau de sa rive : aucune page capturée ne dit que l'abonnement de la STO vaut pour un trajet qui reste à Ottawa. Le transport en commun des enfants n'est pas compté en v1, et l'hypothèse le dit déjà. Aucune tâche.
+- **La question 2 de la spec** : écrite le 2026-11-27 avec la décision du 2026-11-26 (3.10). Aucune tâche.
+- **Les foyers types** (4.1 et 4.2) : les cinq de la table ci-dessous, retenus tels qu'ils sont proposés, chacun un foyer comparé des deux côtés par une seule requête de `GET /comparisons`, chaque côté vérifié par un cas de référence. Un foyer type complet a un logement, des autos et le transport de la phase 3 quand il en a l'usage (décision du 2026-11-24). Une contrainte de l'API : le transport en commun d'un adulte exige son lieu de travail, et le lieu de travail vaut pour les deux côtés (3.14) ; un foyer type en transport en commun est donc, d'un côté, un navetteur ou un cas inverse. Leur nom affiché et leur description, proposés par 4.2, sont validés par le mainteneur à la revue de la tâche.
 
   | Code | Foyer | Cas d'Ottawa | Cas de Gatineau |
   |---|---|---|---|
@@ -2650,12 +2654,20 @@ Tâches proposées le 2026-11-27 par la tâche 3.16, à valider par le mainteneu
   | `navetteur` | 55 000 $, employeur à Ottawa, en transport en commun trois jours par semaine, une chambre à la moyenne, chauffage compris | à créer (4.1) : sur sa rive | `gatineau-transport-commuter-55000` |
   | `cas-inverse` | 55 000 $, employeur à Gatineau, le même foyer | `ottawa-transport-commuter-55000` | à créer (4.1) : sur sa rive |
 
-  Les deux cas « sur sa rive » exercent aussi un chemin du calcul de 3.14 qu'aucun cas ne couvre : le transport en commun d'un adulte dont le bureau est du côté où il vit. Le nom affiché et la description de chaque foyer type sont des textes, pas des valeurs citées : ils vont dans le contrat de `Comparison`, comme les noms des quartiers dans celui de `Housing` (`HousingNames`), et le mainteneur les valide.
-- **La lecture d'« au-delà de l'argent »** (recommandation, 4.4 et 4.9) : une slice de `Sources`, `GetBeyondMoney` (`GET /sources/beyond-money?year=`, générée avec `hardslice-query --result computed-many`), qui sert chaque point avec le niveau de chaque citation calculé par le domaine (`Citation.ConfidenceOn`, D3). Le fichier reste hors du catalogue et de l'empreinte de l'édition. L'autre choix, le site qui lit le fichier au build et affiche la vérification telle qu'elle est écrite, ferait écrire un niveau ailleurs que dans le domaine, ce que D3 refuse.
-- **Les quartiers voisins** (4.8) : la spec veut « des comparaisons de quartiers voisins », et aucune source ne dit quels quartiers le sont. Une liste de paires choisie par le mainteneur (un choix éditorial, pas une valeur citée), ou aucune comparaison de quartiers en v1.
-- **La politique de confidentialité** (4.11) : la personne responsable de la protection des renseignements personnels (Loi 25) et son adresse de contact, que le mainteneur donne ; un agent ne les écrit jamais de lui-même.
-- **La maquette** : ses quatre questions ouvertes (`../design/maquette/README.md`), et s'il veut maquetter un foyer type, un quartier et la page Méthode avant 4.7 à 4.10.
-- **Les questions laissées par la phase 3** (bilan, section 2) : la règle du transport en commun de 3.12 et sa question, la question 2 de la spec à écrire, le niveau du poste « Taxes de vente ». Aucune tâche de la phase n'en dépend, mais le site affiche ce que l'API sert : une réponse change ses pages au build suivant.
+  Les deux cas « sur sa rive » exercent aussi un chemin du calcul de 3.14 qu'aucun cas ne couvre : le transport en commun d'un adulte dont le bureau est du côté où il vit. Le nom affiché et la description de chaque foyer type sont des textes, pas des valeurs citées : ils vont dans le contrat de `Comparison`, comme les noms des quartiers dans celui de `Housing` (`HousingNames`).
+- **La lecture d'« au-delà de l'argent »** (4.4 et 4.9) : retenue, une slice de `Sources`, `GetBeyondMoney` (`GET /sources/beyond-money?year=`, générée avec `hardslice-query --result computed-many`), qui sert chaque point avec le niveau de chaque citation calculé par le domaine (`Citation.ConfidenceOn`, D3). Le fichier reste hors du catalogue et de l'empreinte de l'édition. Le site ne lit jamais le fichier lui-même : il afficherait un niveau écrit ailleurs que dans le domaine, ce que D3 refuse.
+- **Les quartiers voisins** (4.8) : des paires d'une rive à l'autre, la comparaison que le produit sert (« j'habiterais ici à Ottawa, et en face ? »), choisies par le mainteneur. C'est un choix éditorial, pas une valeur citée, et la page le dit. Les quatre paires, codes de `GET /housing/neighbourhoods` :
+
+  | Ottawa | Gatineau |
+  |---|---|
+  | `centreVille` | `centreVille` |
+  | `westboroNord` | `lacDeschenes` |
+  | `basseVille` | `riviereGatineau` |
+  | `orleansEst` | `massonAngers` |
+
+  4.8 vérifie chaque paire sur les cartes des zones de la SCHL (`docs/research/loyers.md`) : deux zones qui se font face de part et d'autre de la rivière. Une paire qui ne se fait pas face, ou dont un quartier ne publie aucun loyer, arrête la tâche une fois (`sidehub-cli task blocker`) avec la paire proposée à la place ; la tâche n'en choisit jamais une d'elle-même.
+- **La politique de confidentialité** (4.11) : la personne responsable de la protection des renseignements personnels (Loi 25) est Vincent Augerot, mainteneur du site ; l'adresse de contact est `vie-privee@ottawavsgatineau.com`, une adresse du domaine que la phase 5 achète (P6) et qui doit répondre avant le lancement (P7). Jamais une adresse personnelle sur le site.
+- **La maquette** (`../design/maquette/README.md`, « Questions ouvertes », décisions écrites là) : tous les postes sont calculés depuis la phase 3, et le résultat n'affiche que les postes qui s'appliquent au foyer, une ligne « Non compté » nommant les autres et pourquoi (« Auto : aucune déclarée ») ; le titre nomme les deux villes (« Ce qu'il vous reste à Ottawa et à Gatineau ») ; le revenu est un champ libre, les cinq revenus des cas en suggestions. Le formulaire complet du simulateur (un ou deux adultes et leur lieu de travail, les enfants et leur garde, le logement, les autos, le transport en commun et le télétravail), sur mobile d'abord, est maquetté au début de 4.6, puis une page de foyer type au début de 4.7 et une page de quartier au début de 4.8, chacune dans `docs/design/maquette/` sur le système visuel de la maquette ; la page Méthode reprend ce système sans maquette.
 - **Rien ne se publie** : le déploiement, les domaines et l'indexation sont la phase 5 (P5, P6). Le site se construit en local et en CI.
 
 ### Ce que les phases 1 à 3 apprennent à toutes les tâches de la phase 4
@@ -2671,9 +2683,27 @@ Tâches proposées le 2026-11-27 par la tâche 3.16, à valider par le mainteneu
 - **Les travaux A à D de la phase 3** passent avant la tâche suivante dès que leur document paraît : le site affiche alors leurs lignes au build suivant, sans tâche du front.
 - Le check de fin de phase 3 : 2 833 tests unitaires, 91 d'architecture, 185 d'intégration ; `pnpm --dir tools/capture test` : 114 tests.
 
+### 4.0 Taxes de vente : le niveau « Estimation » du poste
+
+- [ ] À faire. En premier, avant 4.1 (décision du mainteneur du 2026-11-27).
+
+Contexte : le poste « Taxes de vente » (3.9) prend le niveau le plus bas de ses valeurs citées (D3) ; ses taux et ses règles sont d'autorité A, les parts du panier d'autorité B (Statistique Canada). Contre-vérifié, il s'afficherait « Officiel », alors que le panier est notre construction (interprétation 3, `docs/methods/panier.md`, « Ce qui reste à confirmer »). Décision du mainteneur : « Estimation », jamais « Officiel ».
+
+À lire : `docs/methods/panier.md`, `docs/methods/assurance-auto.md` et les deux sources D de l'assurance (`data/sources.json`), `data/README.md` (une source D par méthode, la citation qui nomme la capture de la valeur retenue), les « Résultat » de 3.7, 3.9 et 3.11, `docs/architecture.md` (D3).
+
+Travail :
+- Une source d'autorité D au registre pour la méthode du panier (par exemple `estimation-panier`), sur la forme des sources de l'assurance : son éditeur, son titre, l'URL de `docs/methods/panier.md`, sa justification d'autorité. Une par côté si les deux côtés ne lisent pas la même capture (`data/README.md`).
+- Les parts du panier citent cette source, chacune avec la capture de Statistique Canada qu'elle nomme déjà ; les taux et les règles gardent leurs sources A. Aucune valeur ne change.
+- `docs/methods/panier.md` : « Ce qui reste à confirmer » dit la décision (le poste est une estimation, « Estimation » une fois revu).
+- Les tests : la confiance du poste `sales-tax` est celle d'une estimation D, par les tests et par HTTP ; toutes les autres réponses identiques, octet pour octet, hors de la confiance et des sources du poste.
+
+Critères d'acceptation : aucune valeur ni ligne de cas changée (`git diff` sur `data/reference-cases/` vide, sauf si un cas écrit la confiance de ses lignes, alors seulement elle) ; le poste ne peut plus s'afficher « Officiel » ; le check réussit.
+
+HardSlice à l'épreuve : rien de neuf (données et tests). Le dire dans le résumé.
+
 ### 4.H HardSlice : mise à niveau et retrait des contournements (si une version paraît)
 
-- [ ] À faire, seulement si une version de HardSlice paraît avant 4.1.
+- [ ] Non créée : aucune version de HardSlice n'a paru (décision du mainteneur du 2026-11-27). Elle le devient, en tête de la file, si une version paraît pendant la phase.
 
 Contexte : comme 3.H, pour la version qui répondrait au bilan HardSlice de la phase 3.
 
@@ -2746,7 +2776,7 @@ HardSlice à l'épreuve : `Shared/Http` pour une politique transverse (HS015, HS
 
 ### 4.4 Sources : « Au-delà de l'argent » servi par l'API
 
-- [ ] À faire, si le mainteneur retient la slice (« Avant de créer les tâches »).
+- [ ] À faire (slice retenue par le mainteneur le 2026-11-27, « Avant de créer les tâches »).
 
 Contexte : `data/beyond-money/2026.json` (3.15) est hors du catalogue, que l'API ne lit pas ; le site doit afficher le niveau de chaque citation, que seul le domaine calcule (D3, `Citation.ConfidenceOn`).
 
@@ -2790,6 +2820,7 @@ Contexte : la page d'accueil de la spec (section 5) : un formulaire court, le r�
 À lire : comme 4.5, plus la réponse de `GET /comparisons` (les « Résultat » de 2.5, 2.8, 2.14, 3.6, 3.9 et 3.14 pour chaque champ), `GET /housing/neighbourhoods`, `GET /comparisons/archetypes`.
 
 Travail :
+- D'abord, la maquette de ce formulaire complet, à 375 px puis à 1 440 px dans `docs/design/maquette/`, sur le système visuel de la maquette (`tokens.css`, `page.css`) et avec de vraies réponses de l'API, comme la première ; puis un arrêt, une seule fois (`sidehub-cli task blocker`), pour que le mainteneur la valide ou la corrige (décision du mainteneur du 2026-11-27). Sa décision s'écrit dans `docs/design/maquette/README.md`.
 - Le formulaire, mobile d'abord, des valeurs par défaut pour le reste (un foyer type) : un ou deux adultes (revenu, lieu de travail), les enfants (âge, jours de garde, place subventionnée ou non, tarif journalier d'une place qui ne l'est pas), le logement (nombre de chambres, un quartier de chaque côté parmi ceux qui publient ce nombre de chambres, ou la moyenne de la ville, chauffage compris), les autos (0 à 2, kilométrage), le transport en commun de chaque adulte qui a un lieu de travail (ses jours de télétravail). Un revenu libre, pas cinq boutons.
 - L'URL : la requête de `GET /comparisons`, paramètre pour paramètre ; une URL ouverte remplit le formulaire ; chaque 400 de l'API s'affiche à côté de son champ.
 - Le résultat : ce qu'il reste par an et par mois de chaque côté, l'écart, puis les postes du plus gros écart au plus petit, chacun avec son sens, ses montants et son niveau de confiance ; le détail d'un poste (sa trace de chaque côté, ses hypothèses, ses sources avec leur date et leur grille) ; la trésorerie de chaque adulte qui travaille de l'autre côté, à part ; les hypothèses de la réponse ; l'édition.
@@ -2809,6 +2840,7 @@ Contexte : « Foyers types » de la spec (section 5) : une page chacun, avec ses
 À lire : comme 4.6, plus `GET /comparisons/archetypes` (4.2).
 
 Travail :
+- D'abord, la maquette de la page d'un foyer type (`famille-garderie`) dans `docs/design/maquette/`, sur le système visuel de la maquette (`tokens.css`, `page.css`) et avec de vraies réponses de l'API, comme la première ; puis un arrêt, une seule fois (`sidehub-cli task blocker`), pour que le mainteneur la valide ou la corrige (décision du mainteneur du 2026-11-27). Sa décision s'écrit dans `docs/design/maquette/README.md`.
 - Une page par foyer type (par exemple `/fr/foyers-types/<code>/`), prérendue au build depuis `GET /comparisons/archetypes` et `GET /comparisons` : le foyer en mots, ce qu'il reste de chaque côté, les postes et leur confiance, le détail de chaque poste comme au simulateur, les cas de référence qui le vérifient, et le lien vers le simulateur avec son URL.
 - Une page qui les liste ; le titre et la description de chaque page pour le référencement.
 - Les tests : chaque page a les chiffres de la réponse de l'API au build, et une page par foyer type de l'API, ni plus ni moins.
@@ -2826,9 +2858,10 @@ Contexte : « Quartiers » de la spec (section 5) : une page par quartier des de
 À lire : comme 4.6, plus `HousingReference`, `HousingNames`, `GetNeighbourhoods`, `docs/research/loyers.md` (ce que mesure la SCHL, les cotes).
 
 Travail :
+- D'abord, la maquette de la page d'un quartier et d'une paire de quartiers voisins dans `docs/design/maquette/`, sur le système visuel de la maquette (`tokens.css`, `page.css`) et avec de vraies réponses de l'API, comme la première ; puis un arrêt, une seule fois (`sidehub-cli task blocker`), pour que le mainteneur la valide ou la corrige (décision du mainteneur du 2026-11-27). Sa décision s'écrit dans `docs/design/maquette/README.md`.
 - Les loyers d'un quartier dans l'API : `NeighbourhoodDto` gagne chaque loyer publié avec sa cote de la SCHL, sa confiance et sa source, ses champs actuels inchangés (ou la forme qu'`add-slice` donne, justifiée dans le « Résultat »), avec ses tests ; la moyenne de chaque ville aussi.
 - Une page par quartier et par moyenne de ville (par exemple `/fr/quartiers/<ville>/<code>/`) : ses loyers par nombre de chambres, avec leur cote et ce que mesure la SCHL ; l'électricité et le chauffage d'un logement du quartier, chauffage compris ou non, tels que `GET /comparisons` les calcule pour le foyer de la page (le même dans toute la ville, la page le dit) ; le transport en commun de son réseau ; le lien vers le simulateur avec ce quartier.
-- Les comparaisons de quartiers voisins, sur la liste du mainteneur s'il en donne une.
+- Les comparaisons de quartiers voisins : les quatre paires d'une rive à l'autre de « Avant de créer les tâches » (`centreVille` et `centreVille`, `westboroNord` et `lacDeschenes`, `basseVille` et `riviereGatineau`, `orleansEst` et `massonAngers`), chacune vérifiée d'abord sur les cartes des zones de la SCHL (deux zones qui se font face) ; une paire qui ne tient pas arrête la tâche une fois avec la paire proposée à la place. Leur liste est un choix éditorial du mainteneur, écrit dans le contrat de `Housing` comme les noms des quartiers (`HousingNames`), et la page le dit : jamais une valeur citée.
 - Les tests : une page par quartier de l'API, chaque chiffre celui de l'API.
 
 Critères d'acceptation : une page par quartier des deux villes et par moyenne de ville ; les réponses existantes de l'API identiques, hors du champ ajouté ; les commandes de `web/` et le check réussissent.
@@ -2881,7 +2914,7 @@ Contexte : la liste d'attente du rapport détaillé (spec, section 5 ; D2, D6) :
 Travail :
 - `add-module` : module `Waitlist` (route `/waitlist`) ; `add-aggregate` : `WaitlistSignup` (le courriel, la langue, la version du texte de consentement, l'instant reçu par `TimeProvider`, HS010), ses règles dans l'agrégat, sa configuration EF Core et sa migration, relue avant d'être gardée.
 - `add-slice` : `JoinWaitlist` (`POST /waitlist`), générée avec `hardslice-command --module Waitlist --name JoinWaitlist --parameters Email:string,Language:string,ConsentVersion:string --route waitlist`, son validateur (le format du courriel, une langue connue, une version de consentement que le contrat du module connaît), son handler, la limite de débit de 4.3. Un courriel déjà inscrit : la tâche choisit et justifie la réponse, sans révéler à un tiers qu'une adresse est inscrite (l'index unique et son 409, ou une réponse identique).
-- Le site : le formulaire (courriel, langue, case de consentement non cochée, le texte de sa version), sa réponse, et la page de la politique de confidentialité (LPRPDE, Loi 25 : ce qui est recueilli et pourquoi, la conservation, les droits, la personne responsable et son contact donnés par le mainteneur).
+- Le site : le formulaire (courriel, langue, case de consentement non cochée, le texte de sa version), sa réponse, et la page de la politique de confidentialité (LPRPDE, Loi 25 : ce qui est recueilli et pourquoi, la conservation, les droits, la personne responsable, Vincent Augerot, et son contact, `vie-privee@ottawavsgatineau.com`, décidés par le mainteneur le 2026-11-27).
 - Les tests : l'agrégat et ses règles, le validateur et ses 400, la commande par HTTP sur le PostgreSQL de Testcontainers, la limite de débit ; le formulaire du site. L'API démarre et calcule toujours sans base joignable (D2).
 
 Critères d'acceptation : l'inscription enregistrée avec son consentement, aucun courriel envoyé ; la migration appliquée par les tests d'intégration, le modèle sans changement manquant ; la politique publiée sur le site avec la personne responsable que le mainteneur a donnée ; les commandes de `web/` et le check réussissent.

@@ -31,12 +31,14 @@ Thème Hallmark « Almanac », ton éditorial (registre d'un ouvrage de référe
 - `base.css` : les règles de base de Hallmark (focus visible, débordement, mouvement réduit). `page.css` : la page, avec en tête le tampon Hallmark (choix, exceptions notées).
 - Mobile : sous 40rem, les tableaux passent en blocs empilés (libellé, puis Ottawa, Gatineau, écart).
 
-## Questions ouvertes
+## Questions tranchées
 
-1. Garder dans le résultat les postes pas encore calculés (sans montant, avec leur phase), ou n'afficher que les postes calculés ?
-2. Le titre « Ce qu'il vous reste, de chaque côté » doit-il nommer Ottawa et Gatineau ?
-3. Un champ libre pour le revenu à la place des cinq boutons.
-4. Les écrans suivants à maquetter : un foyer type, la page Méthode et sources, un quartier.
+Décisions du mainteneur du 2026-11-27, à la validation de la phase 4 (« Avant de créer les tâches » de sa section de [`../../product/roadmap.md`](../../product/roadmap.md)) :
+
+1. Les postes pas encore calculés : la question n'a plus d'objet, tous les postes sont calculés depuis la phase 3. Le résultat n'affiche que les postes qui s'appliquent au foyer, et une ligne « Non compté » nomme les autres et pourquoi (« Auto : aucune déclarée »).
+2. Le titre nomme les deux villes : « Ce qu'il vous reste à Ottawa et à Gatineau ».
+3. Le revenu est un champ libre ; les cinq revenus des cas de référence restent en suggestions.
+4. Les écrans suivants : le formulaire complet du simulateur (un ou deux adultes et leur lieu de travail, les enfants et leur garde, le logement, les autos, le transport en commun et le télétravail), mobile d'abord, au début de la tâche 4.6 ; une page de foyer type au début de 4.7 ; une page de quartier et d'une paire de quartiers voisins au début de 4.8. Chacun dans ce dossier, sur ce système visuel et avec de vraies réponses de l'API, validé par le mainteneur avant la suite de sa tâche ; sa décision s'écrit ici. La page Méthode et sources reprend ce système sans maquette.
 
 ## Pour l'agent de la phase 4
 
