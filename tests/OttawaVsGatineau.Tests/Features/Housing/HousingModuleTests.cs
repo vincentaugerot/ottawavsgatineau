@@ -15,7 +15,7 @@ public sealed class HousingModuleTests
         var services = new ServiceCollection().AddHousingModule().AddSourcesModule().AddSingleton(TimeProvider.System);
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
-        provider.GetServices<IStartupFilter>().Count().ShouldBe(2);
+        provider.GetServices<IStartupFilter>().Count().ShouldBe(3);
 
         provider.GetRequiredService<HousingReference>().Years.ShouldBe([2026]);
     }

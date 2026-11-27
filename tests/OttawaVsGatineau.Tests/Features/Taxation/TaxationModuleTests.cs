@@ -15,7 +15,7 @@ public sealed class TaxationModuleTests
         var services = new ServiceCollection().AddTaxationModule().AddSourcesModule().AddSingleton(TimeProvider.System);
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
-        provider.GetServices<IStartupFilter>().Count().ShouldBe(2);
+        provider.GetServices<IStartupFilter>().Count().ShouldBe(3);
 
         provider.GetRequiredService<TaxationReference>().FederalPayrollYears.ShouldBe([2026]);
     }

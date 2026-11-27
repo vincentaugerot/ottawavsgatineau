@@ -19,13 +19,18 @@
 
   <!-- The reference data (docs/architecture.md, D1; format in data/README.md), embedded under their path in the repository, such
        as data/2026/federal/income-tax.json, and read by ReferenceCatalog at startup. The captures and the reference cases are
-       proofs and tests, never read by the application, and the points beyond money (data/beyond-money/) are text for the site,
-       outside the calculation. -->
+       proofs and tests, never read by the application. The points beyond money (data/beyond-money/) are text for the site, outside
+       the calculation: embedded under a logical name of their own, beyond-money/<year>.json, outside the prefix data/ that
+       ReferenceCatalog reads, so that they stay out of the catalog and of the fingerprint of the edition, and read by
+       BeyondMoneyCatalog at startup (task 4.4). -->
   <ItemGroup>
     <EmbeddedResource Include="../../data/**/*.json"
                       Exclude="../../data/captures/**;../../data/reference-cases/**;../../data/beyond-money/**"
                       LogicalName="data/%(RecursiveDir)%(Filename)%(Extension)"
                       Link="data/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../data/beyond-money/*.json"
+                      LogicalName="beyond-money/%(Filename)%(Extension)"
+                      Link="data/beyond-money/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

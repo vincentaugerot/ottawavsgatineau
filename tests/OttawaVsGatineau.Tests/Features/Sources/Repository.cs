@@ -9,8 +9,9 @@ internal static class Repository
 
     public static string Captures => Path.Combine(Root, "data", "captures");
 
-    // The JSON files of data/ that the web project embeds, by their path in the repository: data/**/*.json, the captures, the
-    // reference cases and the points beyond money left out.
+    // The JSON files of data/ that the catalog reads, embedded under their path in the repository: data/**/*.json, the captures, the
+    // reference cases and the points beyond money left out (the web project embeds those under a logical name of their own,
+    // BeyondMoney.FilesOf, task 4.4).
     public static Dictionary<string, byte[]> EmbeddedDataFiles() =>
         Directory.EnumerateFiles(Data, "*.json", SearchOption.AllDirectories)
             .Select(file => Path.GetRelativePath(Root, file).Replace('\\', '/'))

@@ -256,14 +256,17 @@ public sealed class GetSourcesTests(PostgresDatabase database)
         sources.Sum(source => source.Citations.Count).ShouldBe(catalog.Documents.Sum(document => document.Values.Count));
     }
 
-    // The parameters of Taxation and of Childcare and the household budgets of the real data. AddTaxationModule, AddChildcareModule and
-    // AddComparisonModule build theirs from the catalog of the provider when the application starts, and the catalog of the tests, which
-    // holds only the brackets of the federal income tax, is no valid input for them: the instance keeps those of the real data.
+    // The parameters of Taxation and of Childcare, the household budgets and the points beyond money of the real data. AddTaxationModule,
+    // AddChildcareModule, AddComparisonModule and AddSourcesModule build theirs from the catalog of the provider when the application
+    // starts, and the catalog of the tests, which holds only the brackets of the federal income tax and three sources, is no valid input
+    // for them: the instance keeps those of the real data.
     private static readonly ReferenceCatalog Embedded = ReferenceCatalog.LoadEmbedded();
 
     private static readonly TaxationReference Taxation = TaxationReference.From(Embedded);
 
     private static readonly ChildcareReference Childcare = ChildcareReference.From(Embedded);
+
+    private static readonly BeyondMoneyCatalog BeyondMoney = BeyondMoneyCatalog.LoadEmbedded(Embedded);
 
     private static readonly ComparisonReference Comparisons = ComparisonReference.From(Taxation, Childcare, BenefitsReference.From(Embedded), HousingReference.From(Embedded), TransportationReference.From(Embedded), Embedded.Edition);
 
@@ -275,6 +278,7 @@ public sealed class GetSourcesTests(PostgresDatabase database)
             services.AddSingleton(Taxation);
             services.AddSingleton(Childcare);
             services.AddSingleton(Comparisons);
+            services.AddSingleton(BeyondMoney);
             services.AddSingleton<TimeProvider>(new FakeTimeProvider(now));
         }));
 

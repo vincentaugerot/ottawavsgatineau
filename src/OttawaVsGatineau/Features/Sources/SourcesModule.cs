@@ -1,4 +1,5 @@
 using FluentValidation;
+using OttawaVsGatineau.Features.Sources.GetBeyondMoney;
 using OttawaVsGatineau.Features.Sources.GetSources;
 using OttawaVsGatineau.Shared.Http;
 using OttawaVsGatineau.Shared.Messaging;
@@ -15,12 +16,16 @@ public static class SourcesModule
     // Handlers are registered by their contract only: endpoints reach them through IMediator, never directly.
     // The reference catalog is read once, when the application starts and before its first request (AddSingletonBuiltAtStart):
     // invalid reference data throw a ReferenceDataException that lists every error with its file and JSON path, and the application
-    // never starts on them.
+    // never starts on them. The points beyond money are a store of their own, outside the catalog and its edition, whose citations name
+    // the sources of the catalog of the provider: read and checked when the application starts too (task 4.4).
     public static IServiceCollection AddSourcesModule(this IServiceCollection services) =>
         services
             .AddSingletonBuiltAtStart(_ => ReferenceCatalog.LoadEmbedded())
+            .AddSingletonBuiltAtStart(provider => BeyondMoneyCatalog.LoadEmbedded(provider.GetRequiredService<ReferenceCatalog>()))
             .AddScoped<IRequestHandler<GetSourcesQuery, IReadOnlyList<SourceDto>>, GetSourcesHandler>()
-            .AddScoped<IValidator<GetSourcesQuery>, GetSourcesValidator>();
+            .AddScoped<IValidator<GetSourcesQuery>, GetSourcesValidator>()
+            .AddScoped<IRequestHandler<GetBeyondMoneyQuery, IReadOnlyList<BeyondMoneyPointDto>>, GetBeyondMoneyHandler>()
+            .AddScoped<IValidator<GetBeyondMoneyQuery>, GetBeyondMoneyValidator>();
 
     // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
     public static IEndpointRouteBuilder MapSourcesModule(this IEndpointRouteBuilder endpoints)
@@ -29,6 +34,7 @@ public static class SourcesModule
         // send (Shared/Http).
         var group = endpoints.MapGroup(Route).WithTags("Sources").RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy);
         GetSourcesEndpoint.Map(group);
+        GetBeyondMoneyEndpoint.Map(group);
         return endpoints;
     }
 }

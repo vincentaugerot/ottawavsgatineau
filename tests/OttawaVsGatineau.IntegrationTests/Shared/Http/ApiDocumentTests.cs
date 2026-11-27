@@ -55,6 +55,24 @@ public sealed class ApiDocumentTests(PostgresDatabase database)
         Schema(document, "AdultDto")["required"]!.AsArray().Select(name => name!.GetValue<string>()).ShouldNotContain("transit");
     }
 
+    // GET /sources/beyond-money (task 4.4): a point leaves out the sides it has not, a citation its last day without one, a
+    // verification its note without one.
+    [Fact]
+    public async Task Leaves_optional_the_sides_of_a_point_beyond_money_and_what_a_citation_omits()
+    {
+        var document = await DocumentAsync();
+
+        var point = Operation(document, SourcesModule.Route + "/beyond-money");
+        ParameterNames(point).ShouldBe(["year"]);
+        ResponseSchema(point).ShouldBe("#/components/schemas/BeyondMoneyPointDto");
+        Required(document, "BeyondMoneyPointDto").ShouldBe(["id", "title", "recordedOn", "newcomer"]);
+        Required(document, "BeyondMoneyCitationDto").ShouldBe(["source", "quote", "location", "capture", "recordedOn", "interpretation", "verification", "confidence"]);
+        Required(document, "BeyondMoneyVerificationDto").ShouldBe(["status", "by", "on"]);
+    }
+
+    private static List<string> Required(JsonNode document, string schema) =>
+        [.. Schema(document, schema)["required"]!.AsArray().Select(name => name!.GetValue<string>())];
+
     [Fact]
     public async Task Describes_GET_sources_GET_housing_neighbourhoods_and_GET_comparisons_archetypes()
     {

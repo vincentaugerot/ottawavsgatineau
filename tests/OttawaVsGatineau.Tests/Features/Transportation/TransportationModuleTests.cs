@@ -16,7 +16,7 @@ public sealed class TransportationModuleTests
         var services = new ServiceCollection().AddTransportationModule().AddSourcesModule().AddSingleton(TimeProvider.System);
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
 
-        provider.GetServices<IStartupFilter>().Count().ShouldBe(2);
+        provider.GetServices<IStartupFilter>().Count().ShouldBe(3);
 
         provider.GetRequiredService<TransportationReference>().Years.ShouldBe([2026]);
     }

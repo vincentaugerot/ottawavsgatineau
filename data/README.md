@@ -11,10 +11,10 @@ data/
   <année>/<juridiction>/<sujet>.json  valeurs citées, embarquées (data/2026/federal/income-tax.json)
   captures/<captureId>/              preuve de chaque citation (tools/capture), jamais embarquée
   reference-cases/<année>/           cas de référence (D5), jamais embarqués ; format dans reference-cases/README.md
-  beyond-money/<année>.json          points « au-delà de l'argent », jamais embarqués ; format plus bas
+  beyond-money/<année>.json          points « au-delà de l'argent », embarqués à part du catalogue ; format plus bas
 ```
 
-Le projet web embarque `data/**/*.json` sauf `data/captures/`, `data/reference-cases/` et `data/beyond-money/`, chacun sous son chemin dans le dépôt (`data/sources.json`). Tout autre fichier JSON de `data/` doit suivre le chemin `data/<année>/<juridiction>/<sujet>.json` :
+Le catalogue (`ReferenceCatalog`) lit `data/**/*.json` sauf `data/captures/`, `data/reference-cases/` et `data/beyond-money/`, que le projet web embarque chacun sous son chemin dans le dépôt (`data/sources.json`). Le projet embarque aussi `data/beyond-money/<année>.json`, sous un nom logique à lui, `beyond-money/<année>.json`, hors du préfixe `data/` que lit le catalogue (plus bas). Tout autre fichier JSON de `data/` doit suivre le chemin `data/<année>/<juridiction>/<sujet>.json` :
 
 - `<année>` : l'année d'imposition, quatre chiffres (`2026`) ;
 - `<juridiction>` : `federal`, `ontario`, `quebec`, `ottawa` ou `gatineau` ;
@@ -124,7 +124,7 @@ Ce qui vaut entre les deux réseaux (un abonnement accepté sur les deux, un pas
 
 ## Au-delà de l'argent : `data/beyond-money/<année>.json`
 
-Écrit par la tâche 3.15 ([`docs/research/au-dela-de-l-argent.md`](../docs/research/au-dela-de-l-argent.md)) : ce qui change d'un côté de la rivière à l'autre sans être un montant du calcul (la langue de l'école, le délai de carence de l'assurance maladie, l'encadrement des loyers...), pour la page « Au-delà de l'argent » du site (spec, section 5). Ce n'est pas une donnée du calcul : le fichier est du texte, que le format des fichiers du catalogue refuse. Il est donc hors du catalogue, comme les cas de référence : jamais embarqué, ni lu par l'API, ni compté dans l'édition. La phase 4 décide comment le site le lit (au build, depuis le dépôt).
+Écrit par la tâche 3.15 ([`docs/research/au-dela-de-l-argent.md`](../docs/research/au-dela-de-l-argent.md)) : ce qui change d'un côté de la rivière à l'autre sans être un montant du calcul (la langue de l'école, le délai de carence de l'assurance maladie, l'encadrement des loyers...), pour la page « Au-delà de l'argent » du site (spec, section 5). Ce n'est pas une donnée du calcul : le fichier est du texte, que le format des fichiers du catalogue refuse. Il est donc hors du catalogue et de l'édition. Depuis la tâche 4.4, l'API le sert : le projet web l'embarque sous un nom logique à lui (`beyond-money/<année>.json`, jamais sous `data/`, le préfixe que lit le catalogue), `BeyondMoneyCatalog` (contrat de `Sources`) le lit et le valide au démarrage, une donnée invalide arrêtant le démarrage avec son fichier et son chemin JSON, et `GET /sources/beyond-money?year=` sert chaque point avec le niveau de chaque citation, calculé par le domaine (`Citation.ConfidenceOn`, D3) au jour d'Ottawa. Le site ne lit jamais le fichier lui-même.
 
 Un fichier par année, `data/beyond-money/<année>.json`, un objet de deux champs, `year` (l'année du nom du fichier, un nombre) et `points`, la liste des points, au moins un. Chaque point a exactement ces champs :
 
@@ -138,7 +138,7 @@ Un fichier par année, `data/beyond-money/<année>.json`, un objet de deux champ
 
 Chaque côté (`ottawa`, `gatineau`, `bothSides`) a exactement deux champs : `rule`, la règle écrite par nous en une ou deux phrases, et `citations`, la liste de ses citations, au moins une. Une citation a les champs d'une [citation](#citation) des fichiers de données, mêmes règles : sa source au registre, sa `quote` dans le `text.txt` de sa capture, son interprétation (1 pour une règle lue telle quelle, 3 pour une règle qu'on en déduit, avec sa justification), sa vérification (un agent n'écrit que `captured`), et `validUntil` pour un chiffre qui vieillit. Aucun texte n'a de tiret cadratin. Les textes `rule` et `newcomer` ne disent que ce que leurs citations prouvent ; un point qu'aucune source capturée ne prouve n'entre pas, et la recherche dit pourquoi.
 
-Un test (`BeyondMoneyTests`, par `BeyondMoney`) vérifie chaque fichier de `data/beyond-money/` : son nom et son année, chaque champ connu et présent, l'identifiant unique, un côté de chaque côté ou `bothSides` seul, chaque citation construite comme le domaine la construit (`Citation`, `Interpretation`, `Verification`), sa source au registre, sa capture intacte et sa citation dans son texte ; il vérifie aussi que le catalogue ne lit aucun de ces fichiers.
+Au démarrage, `BeyondMoneyCatalog` vérifie chaque fichier : son nom et son année, chaque champ connu et présent, l'identifiant unique, un côté de chaque côté ou `bothSides` seul, chaque point, chaque règle et chaque citation construits par le domaine (`BeyondMoneyPoint`, `BeyondMoneyRule`, `Citation`, `Interpretation`, `Verification`), la source de chaque citation au registre du catalogue, aucun tiret cadratin. Les captures n'étant pas embarquées, un test (`BeyondMoneyTests`, par `BeyondMoney`) relit les fichiers du dépôt par les mêmes règles, puis vérifie que la capture de chaque citation est intacte et que sa citation est dans son texte ; il vérifie aussi que le catalogue ne lit aucun de ces fichiers.
 
 ## Estimations
 
@@ -272,7 +272,7 @@ La comparaison est exacte, à une normalisation près : toute suite d'espaces de
 
 ## Édition
 
-`ReferenceCatalog.Edition` donne les années présentes et l'empreinte SHA-256 des fichiers embarqués : l'empreinte de la liste que `sha256sum` écrit pour eux, triés par chemin. La même commande la recalcule depuis la racine d'un clone :
+`ReferenceCatalog.Edition` donne les années présentes et l'empreinte SHA-256 des fichiers du catalogue (les points « au-delà de l'argent », embarqués à part, n'y entrent pas) : l'empreinte de la liste que `sha256sum` écrit pour eux, triés par chemin. La même commande la recalcule depuis la racine d'un clone :
 
 ```text
 find data -name '*.json' -not -path 'data/captures/*' -not -path 'data/reference-cases/*' -not -path 'data/beyond-money/*' | LC_ALL=C sort | xargs sha256sum | sha256sum
