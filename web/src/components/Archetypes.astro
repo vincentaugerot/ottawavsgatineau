@@ -1,0 +1,42 @@
+---
+// The page that lists the household archetypes (task 4.7): each with its name and its description, served by the API, what is
+// left to it per year on each side and the gap, computed by the API at build time, and the link to its page. The English page
+// keeps its layout and says that its content comes after the launch (D10).
+import "../styles/simulator.css";
+import "../styles/archetypes.css";
+import Layout from "../layouts/Layout.astro";
+import { archetypeData } from "../archetypes/data.ts";
+import { renderArchetypeList, type ArchetypeContext } from "../archetypes/render.ts";
+import { archetypePathOf, messagesOf, type Locale } from "../i18n/index.ts";
+import { published } from "../i18n/locales.ts";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const messages = messagesOf(locale);
+const t = messages.archetypes;
+const data = await archetypeData();
+const context: ArchetypeContext = { t: messages.simulator, forms: messages.forms, a: t, archetypes: data.archetypes.map((item) => item.archetype), neighbourhoods: data.neighbourhoods };
+const items = data.archetypes.map((item) => ({ ...item, href: archetypePathOf(item.archetype.code, locale) }));
+---
+
+<Layout locale={locale} page="archetypes" title={t.title} description={t.description}>
+  <section class="hero arch-hero" aria-labelledby="titre">
+    <div class="container">
+      <div>
+        <h1 id="titre">{t.heading}</h1>
+        <p class="lead">{t.lead}</p>
+      </div>
+    </div>
+  </section>
+  {
+    published[locale] && (
+      <div class="container arch-page">
+        <section class="sheet arch-sheet" aria-labelledby="titre" data-archetype-list set:html={renderArchetypeList(items, context)} />
+        <p class="help arch-note">{messages.simulator.result.note}</p>
+      </div>
+    )
+  }
+</Layout>

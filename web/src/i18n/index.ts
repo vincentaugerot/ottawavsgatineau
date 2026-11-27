@@ -13,18 +13,5 @@ export function messagesOf(locale: Locale): Messages {
   return messages[locale];
 }
 
-/**
- * The pages of the site and their path in each language. A page that a later task builds adds its entry here, with its path in
- * each language, then its link to the navigation (Layout.astro): the navigation never links to a page not built.
- */
-export const pages = {
-  home: { fr: "/fr/", en: "/en/" },
-} as const satisfies Record<string, Readonly<Record<Locale, string>>>;
-
-export type Page = keyof typeof pages;
-
-export function pathOf(page: Page, locale: Locale): string {
-  return pages[page][locale];
-}
-
+export { archetypePathOf, pages, pathOf, type Page } from "./pages.ts";
 export { defaultLocale, locales, type Locale };

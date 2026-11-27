@@ -7,7 +7,8 @@
   "wordmarkSuffix": ", accueil",
   "nav": {
     "label": "Principale",
-    "home": "Comparer"
+    "home": "Comparer",
+    "archetypes": "Foyers types"
   },
   "footer": {
     "computedOn": "Calculé le",
@@ -22,6 +23,33 @@
     "description": "Impôts, cotisations et dépenses d’un foyer à Ottawa et à Gatineau, poste par poste, chaque chiffre avec sa source et son niveau de confiance.",
     "heading": "Ce qu’il vous reste à Ottawa et à Gatineau",
     "lead": "Décrivez votre foyer : le calcul se fait des deux côtés de la rivière, poste par poste, chaque chiffre avec sa source."
+  },
+  "archetypes": {
+    "title": "Foyers types : ce qu’il reste à Ottawa et à Gatineau",
+    "description": "Des foyers calculés des deux côtés de la rivière, poste par poste, chaque chiffre avec sa source, chaque côté vérifié par un cas de référence.",
+    "heading": "Foyers types",
+    "lead": "Des foyers calculés des deux côtés de la rivière, poste par poste. Chaque côté est un cas de référence : calculé à la main, ligne par ligne, puis comparé aux calculateurs officiels.",
+    "caption": "Les foyers types et ce qu’il leur reste par an",
+    "household": "Foyer",
+    "remaining": "Il reste, par an",
+    "pageTitle": "{name} : ce qu’il reste à Ottawa et à Gatineau",
+    "pageDescription": "{name} : il reste {ottawa} par an à Ottawa et {gatineau} à Gatineau. Chaque poste avec son calcul, sa source et son niveau de confiance.",
+    "kicker": "Foyer type",
+    "all": "Tous les foyers types",
+    "householdHeading": "Le foyer",
+    "open": "Ouvrir ce foyer dans le simulateur",
+    "openHelp": "Le simulateur reprend ce foyer, paramètre pour paramètre : changez un revenu, un enfant, le logement ou les autos.",
+    "linesHeading": "Le détail de chaque poste",
+    "linesLead": "Du plus gros écart au plus petit : le calcul de chaque côté, ligne par ligne, avec son formulaire, puis les hypothèses et les sources du poste.",
+    "gap": "Écart : {gap}",
+    "cases": {
+      "heading": "Les cas de référence qui le vérifient",
+      "lead": "Chaque côté de ce foyer est un cas de référence : sa feuille refait le calcul à la main, ligne par ligne, avec les formulaires officiels, et les tests de l’API le refont au cent.",
+      "ottawa": "Le cas d’Ottawa",
+      "gatineau": "Le cas de Gatineau",
+      "sheet": "Lire la feuille du cas"
+    },
+    "others": "Les autres foyers types"
   },
   "simulator": {
     "skip": "Aller au simulateur",

@@ -7,7 +7,8 @@
   "wordmarkSuffix": ", home",
   "nav": {
     "label": "Main",
-    "home": "Compare"
+    "home": "Compare",
+    "archetypes": "Household types"
   },
   "footer": {
     "computedOn": "Computed on",
@@ -22,6 +23,33 @@
     "description": "The English version of Ottawa vs Gatineau comes after the launch.",
     "heading": "Ottawa vs Gatineau",
     "lead": "The English version comes after the launch. The site is in French for now."
+  },
+  "archetypes": {
+    "title": "Household types: what is left in Ottawa and in Gatineau",
+    "description": "The English version of the household types comes after the launch.",
+    "heading": "Household types",
+    "lead": "The English version comes after the launch. The household types are in French for now.",
+    "caption": "The household types and what they have left per year",
+    "household": "Household",
+    "remaining": "Left, per year",
+    "pageTitle": "{name}: what is left in Ottawa and in Gatineau",
+    "pageDescription": "{name}: {ottawa} left per year in Ottawa and {gatineau} in Gatineau. Each line with its computation, its source and its confidence level.",
+    "kicker": "Household type",
+    "all": "All the household types",
+    "householdHeading": "The household",
+    "open": "Open this household in the simulator",
+    "openHelp": "The simulator takes this household, parameter for parameter: change an income, a child, the dwelling or the cars.",
+    "linesHeading": "The detail of each line",
+    "linesLead": "From the largest gap to the smallest: the computation on each side, step by step, with its form, then the assumptions and the sources of the line.",
+    "gap": "Gap: {gap}",
+    "cases": {
+      "heading": "The reference cases that check it",
+      "lead": "Each side of this household is a reference case: its worksheet redoes the computation by hand, step by step, with the official forms, and the tests of the API redo it to the cent.",
+      "ottawa": "The Ottawa case",
+      "gatineau": "The Gatineau case",
+      "sheet": "Read the worksheet of the case"
+    },
+    "others": "The other household types"
   },
   "simulator": {
     "skip": "Skip to the simulator",

@@ -3016,7 +3016,7 @@ HardSlice à l'épreuve : rien (front). Un champ que la page demande et que l'AP
 
 ### 4.7 Les pages des foyers types
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27. Maquette faite et validée le 2026-11-27, avec toutes ses recommandations (`../design/maquette/README.md`, « La page d'un foyer type (tâche 4.7) », « Décision du mainteneur »).
 
 Contexte : « Foyers types » de la spec (section 5) : une page chacun, avec ses chiffres calculés par l'API au build (D8).
 
@@ -3031,6 +3031,26 @@ Travail :
 Critères d'acceptation : une page par foyer type, ses chiffres ceux de l'API ; les commandes de `web/` et le check réussissent.
 
 HardSlice à l'épreuve : rien (front).
+
+#### Résultat
+
+- **La maquette** : `docs/design/maquette/foyer-type.html` (`famille-garderie`) et `foyers-types.html`, les pages que `web/` construit sur l'API du commit (édition `bef07c6e`), à 375 et à 1 440 px (commit 1d931ff) ; validée par le mainteneur le 2026-11-27 avec ses six recommandations : le détail de chaque poste en blocs repliés sans îlot, le premier ouvert ; les valeurs lues de chaque source gardées ; chaque cas lié à sa feuille dans le dépôt GitHub, public au lancement ; les textes du simulateur sur la feuille ; la liste avec ce qu'il reste de chaque côté et l'écart ; l'anglais en mise en page seule.
+- **Les pages** : `/fr/foyers-types/`, la liste des foyers types dans l'ordre de l'API (le nom, lien vers sa page, la description, ce qu'il reste par an à Ottawa et à Gatineau et l'écart, en dollars entiers), puis une page par foyer type que `GET /comparisons/archetypes` sert pour l'année du site, ni plus ni moins (`[code].astro`, `getStaticPaths`) : `/fr/foyers-types/<code>/`. Sur chacune : le nom et la description de l'API, le bouton « Ouvrir ce foyer dans le simulateur » vers `/fr/?<query>` ; la feuille du simulateur (« Ce qu'il vous reste à Ottawa et à Gatineau »), chaque poste un lien vers son détail ; le détail de chaque poste, du plus gros écart au plus petit, un bloc replié (`<details>`) dont le résumé dit le sens, l'écart et le niveau, le premier ouvert, les traces des deux côtés côte à côte à partir de 60rem (les lignes qui comptent d'abord pour une trace de plus de dix lignes, puis toutes), les hypothèses du poste et ses sources avec leurs valeurs lues ; la trésorerie à part pour le navetteur et le cas inverse ; les deux cas de référence, chacun avec sa feuille (`https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/reference-cases/<année>/<cas>.md`) ; les hypothèses et l'édition ; les autres foyers types. Le seul JavaScript de la page : quelques lignes qui ouvrent le bloc qu'un lien de la feuille nomme.
+- **Le référencement** : le titre d'une page de foyer type, « <nom> : ce qu'il reste à Ottawa et à Gatineau » ; sa description, « <nom> : il reste <montant> par an à Ottawa et <montant> à Gatineau. Chaque poste avec son calcul, sa source et son niveau de confiance. », les montants de la réponse au build ; ceux de la liste dans `fr.json`. « Foyers types » entre dans la navigation, `aria-current="true"` sur la page d'un foyer.
+- **L'anglais** : `/en/household-types/` et `/en/household-types/<code>/`, la mise en page seule, avec `noindex`, leurs `hreflang` croisés avec le français (`Layout.astro` reçoit `paths` pour une page qui n'est pas un chemin de `pages`).
+- **Le code** : `src/archetypes/data.ts` (les foyers types et leurs comparaisons, lus une fois par build), `render.ts` (la liste, le détail de chaque poste, les cas, le titre et la description), `src/components/Archetypes.astro` et `Archetype.astro`, `src/styles/archetypes.css` ; `src/simulator/render.ts` expose la feuille (`renderSheet`, ses postes en liens avec `lineHref`), la trésorerie (`renderCashSection`) et les hypothèses (`renderAssumptionsSection`), le simulateur inchangé ; les chemins des pages passent dans `src/i18n/pages.ts`, sans les textes, que les tests de bout en bout importent (Node n'importe un JSON qu'avec un attribut d'import).
+- **Le poids** : de 236 ko (28 ko compressée, `personne-seule`) à 357 ko (42 ko compressée, `famille-garderie`) par page de foyer type, dont 221 ko de valeurs lues pour `famille-garderie` ; la liste 7 ko (2 ko compressée). Les styles du simulateur et des foyers types : 28 ko et 6 ko.
+- **Les tests** : Vitest, 152 (`test/archetypes/render.test.ts`, 9 : la liste, l'ordre des postes et le premier ouvert, le résumé de chaque poste, les traces courtes et longues, les hypothèses et les sources, la feuille en liens, les feuilles des cas, le simulateur, le titre et la description ; `built-pages.test.ts` : chaque page de foyer type dans chaque langue, et seulement elles, la navigation, `hreflang`, les chiffres et les liens de chaque page) ; la réponse de test du rendu passe dans `test/fixtures/comparison.ts`. De bout en bout, `e2e/archetypes.spec.ts` (5 tests par largeur, 26 en tout avec ceux du simulateur) : une page par foyer type de `GET /comparisons/archetypes`, ni plus ni moins, en français et en anglais, et la liste dans son ordre avec ses chiffres ; chaque page avec les chiffres de `GET /comparisons` de sa requête (ce qu'il reste, chaque poste, chaque ligne de chaque trace au cent, les sources et les valeurs lues, la trésorerie, les hypothèses, l'édition, les cas, le lien du simulateur, le titre et la description), qui tient dans sa largeur ; un lien de la feuille ouvre son bloc, et le bouton ouvre le simulateur sur le même foyer ; axe, la liste et deux pages tous blocs ouverts.
+- Check : `bash scripts/check.sh`, code 0 : 2 995 tests unitaires, 91 d'architecture, 242 d'intégration (aucun de plus : la tâche ne touche pas la solution). `pnpm --dir web install --frozen-lockfile`, `check`, `build`, `test` et `e2e` : code 0. Rien n'est lancé sur GitHub : rien n'est poussé.
+- HardSlice : rien (front) ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- **4.8** (quartiers) : une page par élément d'une liste de l'API suit les pages des foyers types : un `[code].astro` dont `getStaticPaths` lit l'API, son chemin sous celui de sa liste dans `src/i18n/pages.ts`, `paths` donné à `Layout.astro`, ses chiffres lus une fois par build (`src/archetypes/data.ts`), et un test de bout en bout qui compare les dossiers construits à la liste de l'API.
+- **4.10** (Méthode et sources) : les cas de référence ont déjà leur lien vers leur feuille dans le dépôt (`referenceCaseUrl`), à reprendre pour « chaque poste avec ses cas de référence ».
+- **4.12** : les pages de foyers types pèsent de 28 à 42 ko compressées, les valeurs lues en majorité (décision du mainteneur : gardées) ; le budget part de là. Le plan du site compte la liste et une page par foyer type.
+- **La phase 5** : le dépôt GitHub est public au lancement, puisque les pages lient les feuilles des cas.
+
 
 ### 4.8 Les pages des quartiers
 

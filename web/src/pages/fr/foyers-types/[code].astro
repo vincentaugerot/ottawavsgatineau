@@ -1,0 +1,14 @@
+---
+// One page per household archetype that the API serves for the year of the site, no more, no less (task 4.7).
+import Archetype from "../../../components/Archetype.astro";
+import { archetypeData } from "../../../archetypes/data.ts";
+
+export async function getStaticPaths() {
+  const { archetypes } = await archetypeData();
+  return archetypes.map(({ archetype }) => ({ params: { code: archetype.code } }));
+}
+
+const { code } = Astro.params;
+---
+
+<Archetype locale="fr" code={code} />

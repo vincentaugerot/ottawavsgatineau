@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import en from "../src/i18n/en.json";
 import fr from "../src/i18n/fr.json";
-import { locales, messagesOf, pages, pathOf } from "../src/i18n/index.ts";
+import { archetypePathOf, locales, messagesOf, pages, pathOf, type Locale, type Page } from "../src/i18n/index.ts";
 import { published } from "../src/i18n/locales.ts";
 
 // The em dash (U+2014), written by its code so that this file has none.
@@ -45,6 +45,22 @@ function attributesOf(html: string, tag: string): Record<string, string>[] {
   );
 }
 
+/**
+ * The codes of the household archetypes whose pages the build wrote: the rows of the French list, in their order. The end-to-end
+ * tests check that they are those of GET /comparisons/archetypes, with the API at hand (e2e/archetypes.spec.ts).
+ */
+const archetypeCodes: readonly string[] = existsSync(fileOf(pathOf("archetypes", "fr")))
+  ? [...readFileSync(fileOf(pathOf("archetypes", "fr")), "utf8").matchAll(/data-archetype-row="([^"]+)"/g)].map((match) => match[1] ?? "")
+  : [];
+
+/** Every page of the site in a language: those of `pages`, then one per household archetype. */
+function pathsIn(locale: Locale): { path: string; page: Page; code?: string }[] {
+  return [
+    ...(Object.keys(pages) as Page[]).map((page) => ({ path: pathOf(page, locale), page })),
+    ...archetypeCodes.map((code) => ({ path: archetypePathOf(code, locale), page: "archetypes" as const, code })),
+  ];
+}
+
 let files: string[] = [];
 let htmlFiles: string[] = [];
 
@@ -58,7 +74,8 @@ beforeAll(() => {
 
 describe("the built site", () => {
   it("has every page in every language, and the root, nothing else", () => {
-    const expected = ["/", ...Object.values(pages).flatMap((paths) => locales.map((locale) => paths[locale]))].map(fileOf).sort();
+    expect(archetypeCodes.length).toBeGreaterThan(0);
+    const expected = ["/", ...locales.flatMap((locale) => pathsIn(locale).map((entry) => entry.path))].map(fileOf).sort();
     expect(htmlFiles.sort()).toEqual(expected);
   });
 
@@ -123,16 +140,24 @@ describe("the root", () => {
 
 describe.each(locales)("the layout of every page in %s", (locale) => {
   const t = messagesOf(locale);
-  const paths = Object.values(pages).map((byLocale) => byLocale[locale]);
+  const entries = pathsIn(locale);
+  const paths = entries.map((entry) => entry.path);
+  const entryOf = (path: string): { path: string; page: Page; code?: string } => entries.find((entry) => entry.path === path) ?? { path, page: "home" };
 
   it.each(paths)("%s: its language, its notice, its navigation and its footer", (path) => {
     const html = pageAt(path);
     const text = textOf(html);
+    const entry = entryOf(path);
 
     expect(html).toMatch(new RegExp(`<html lang="${t.lang}"`));
     expect(text).toContain(t.notice);
     expect(html).toMatch(new RegExp(`<nav aria-label="${t.nav.label}">`));
-    expect(html).toContain(`<a href="${pathOf("home", locale)}" aria-current="page">${t.nav.home}</a>`);
+    // Each page of the navigation, the current one marked: the page itself, or the section of an archetype.
+    const navigation: readonly [Page, string][] = [["home", t.nav.home], ["archetypes", t.nav.archetypes]];
+    for (const [page, label] of navigation) {
+      const current = page !== entry.page ? "" : entry.code === undefined ? ' aria-current="page"' : ' aria-current="true"';
+      expect(html).toContain(`<a href="${pathOf(page, locale)}"${current}>${label}</a>`);
+    }
     expect(text).toContain(t.footer.disclaimer);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html).toContain('<a class="skip" href="#contenu">');
@@ -155,17 +180,18 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
   it.each(paths)("%s: its canonical address, and its alternates in every language", (path) => {
     const html = pageAt(path);
     const links = attributesOf(html, "link");
-    const page = (Object.keys(pages) as (keyof typeof pages)[]).find((key) => pages[key][locale] === path) ?? "home";
+    const entry = entryOf(path);
+    const pathIn = (other: Locale): string => (entry.code === undefined ? pathOf(entry.page, other) : archetypePathOf(entry.code, other));
 
     const canonical = links.find((link) => link.rel === "canonical")?.href ?? "";
     expect(new URL(canonical).pathname).toBe(path);
     for (const other of locales) {
       const alternate = links.find((link) => link.rel === "alternate" && link.hreflang === messagesOf(other).lang);
       expect(alternate, `hreflang ${messagesOf(other).lang}`).toBeDefined();
-      expect(new URL(alternate?.href ?? "").pathname).toBe(pathOf(page, other));
+      expect(new URL(alternate?.href ?? "").pathname).toBe(pathIn(other));
     }
     const xDefault = links.find((link) => link.rel === "alternate" && link.hreflang === "x-default");
-    expect(new URL(xDefault?.href ?? "").pathname).toBe(pathOf(page, "fr"));
+    expect(new URL(xDefault?.href ?? "").pathname).toBe(pathIn("fr"));
   });
 
   it.each(paths)("%s: indexed only once its language is published", (path) => {
@@ -218,5 +244,61 @@ describe("the English home page", () => {
     expect(html).not.toContain("<form");
     expect(html).not.toContain("data-simulator");
     expect(textOf(html)).toContain(en.home.lead);
+  });
+});
+
+describe("the French pages of the household archetypes", () => {
+  const money = "−?[0-9][0-9 ]* \\$";
+
+  it("lists every archetype, each with its page and what is left to it on each side", () => {
+    const html = pageAt(pathOf("archetypes", "fr"));
+    expect(html).toContain(`<title>${fr.archetypes.title}</title>`);
+    expect(html).toContain(`<meta name="description" content="${fr.archetypes.description}">`);
+    for (const code of archetypeCodes) {
+      expect(html).toContain(`<a class="poste" href="${archetypePathOf(code, "fr")}">`);
+    }
+    for (const side of ["ottawa", "gatineau", "gap"]) {
+      expect(html.match(new RegExp(`data-list-remaining="${side}">[+]?${money}</td>`, "g"))).toHaveLength(archetypeCodes.length);
+    }
+  });
+
+  it.each(archetypeCodes)("%s: its title and its description, with what is left on each side", (code) => {
+    const html = pageAt(archetypePathOf(code, "fr"));
+    expect(html).toMatch(new RegExp(`<title>[^<]+ : ce qu’il reste à Ottawa et à Gatineau</title>`));
+    expect(html).toMatch(new RegExp(`<meta name="description" content="[^"]+ : il reste ${money} par an à Ottawa et ${money} à Gatineau\\.`));
+  });
+
+  it.each(archetypeCodes)("%s: its sheet, the detail of every line, the simulator, its cases, the assumptions and the others", (code) => {
+    const html = pageAt(archetypePathOf(code, "fr"));
+    for (const side of ["ottawa", "gatineau"]) {
+      expect(html).toMatch(new RegExp(`data-remaining="${side}">${money}</span>`));
+    }
+    const rows = [...html.matchAll(/data-line-row="([^"]+)"/g)].map((match) => match[1]);
+    const details = [...html.matchAll(/data-line-detail="([^"]+)"/g)].map((match) => match[1]);
+    expect(rows.length).toBeGreaterThanOrEqual(3);
+    expect(details).toEqual(rows);
+    for (const id of rows) {
+      expect(html).toContain(`<a class="poste" href="#poste-${id}">`);
+    }
+    expect(html.match(/<details class="line-detail"[^>]* open>/g)).toHaveLength(1);
+    expect(html).not.toContain("<form");
+    expect(html).not.toContain("data-simulator-data");
+    expect(html).toMatch(/<a class="btn btn--primary" href="\/fr\/\?year=\d{4}&amp;income=[^"]+" data-simulator-link>/);
+    expect(html.match(/<li data-case="(ottawa|gatineau)">/g)).toHaveLength(2);
+    expect(html).toMatch(/href="https:\/\/github\.com\/vincentaugerot\/ottawavsgatineau\/blob\/main\/docs\/reference-cases\/\d{4}\/ottawa-[a-z0-9-]+\.md"/);
+    expect(html).toMatch(/href="https:\/\/github\.com\/vincentaugerot\/ottawavsgatineau\/blob\/main\/docs\/reference-cases\/\d{4}\/gatineau-[a-z0-9-]+\.md"/);
+    expect(html).toMatch(/data-result-edition>[^<]*<span class="num" title="[0-9a-f]{64}">[0-9a-f]{8}<\/span>/);
+    for (const other of archetypeCodes.filter((candidate) => candidate !== code)) {
+      expect(html).toContain(`<a href="${archetypePathOf(other, "fr")}">`);
+    }
+  });
+});
+
+describe("the English pages of the household archetypes", () => {
+  it.each([pathOf("archetypes", "en"), ...archetypeCodes.map((code) => archetypePathOf(code, "en"))])("%s: the layout alone until the launch", (path) => {
+    const html = pageAt(path);
+    expect(textOf(html)).toContain(en.archetypes.lead);
+    expect(html).not.toContain("data-line-row");
+    expect(html).not.toContain("data-archetype-row");
   });
 });

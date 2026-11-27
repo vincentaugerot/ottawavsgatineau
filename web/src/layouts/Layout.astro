@@ -19,21 +19,27 @@ interface Props {
   readonly page: Page;
   readonly title: string;
   readonly description: string;
+  /** The path of this page in each language, for a page that is not one path of `pages`, such as that of an archetype. */
+  readonly paths?: Readonly<Record<Locale, string>>;
 }
 
-const { locale, page, title, description } = Astro.props;
+const { locale, page, title, description, paths } = Astro.props;
+const pathIn = (other: Locale): string => paths?.[other] ?? pathOf(page, other);
 const t = messagesOf(locale);
 const site = Astro.site ?? new URL(Astro.url.origin);
-const canonical = new URL(pathOf(page, locale), site);
+const canonical = new URL(pathIn(locale), site);
 const alternates = locales.map((other) => ({
   hreflang: messagesOf(other).lang,
-  href: new URL(pathOf(page, other), site).href,
+  href: new URL(pathIn(other), site).href,
 }));
-const xDefault = new URL(pathOf(page, "fr"), site).href;
+const xDefault = new URL(pathIn("fr"), site).href;
 const otherLocales = locales.filter((other) => other !== locale);
 
 // The navigation links only to the pages that exist: each later task adds its own (src/i18n/index.ts).
-const navigation: readonly { page: Page; label: string }[] = [{ page: "home", label: t.nav.home }];
+const navigation: readonly { page: Page; label: string }[] = [
+  { page: "home", label: t.nav.home },
+  { page: "archetypes", label: t.nav.archetypes },
+];
 
 const { year, edition, computedOn } = await siteEdition(buildApi);
 const homePath = pathOf("home", locale);
@@ -64,7 +70,7 @@ const homePath = pathOf("home", locale);
             {
               navigation.map((item) => (
                 <li>
-                  <a href={pathOf(item.page, locale)} aria-current={item.page === page ? "page" : undefined}>
+                  <a href={pathOf(item.page, locale)} aria-current={item.page !== page ? undefined : paths === undefined ? "page" : "true"}>
                     {item.label}
                   </a>
                 </li>
@@ -95,7 +101,7 @@ const homePath = pathOf("home", locale);
             {
               otherLocales.map((other) => (
                 <li>
-                  <a href={pathOf(page, other)} hreflang={messagesOf(other).lang} lang={messagesOf(other).lang}>
+                  <a href={pathIn(other)} hreflang={messagesOf(other).lang} lang={messagesOf(other).lang}>
                     {messagesOf(other).languageName}
                   </a>
                 </li>

@@ -92,7 +92,7 @@ Le 27 novembre 2026, le mainteneur valide la maquette et retient toutes les reco
 
 ## La page d'un foyer type (tâche 4.7)
 
-Statut : maquette faite le 27 novembre 2026, au début de la tâche 4.7, en attente de la validation du mainteneur.
+Statut : maquette faite le 27 novembre 2026, au début de la tâche 4.7, validée par le mainteneur le 27 novembre 2026 avec toutes les recommandations ci-dessous (« Décision du mainteneur »).
 
 - Ouvrir `foyer-type.html` (le foyer type `famille-garderie`) et `foyers-types.html` (la page qui liste les foyers types). Styles : `foyer-type.css`, les styles du site construit (`web/src/styles/layout.css`, `simulator.css` et `archetypes.css`, eux-mêmes repris de `tokens.css`, `page.css` et `simulateur.css`), sans leurs polices, qui viennent ici de Google Fonts.
 - Rendus : [`rendus/foyer-type-premier-ecran-1440x900.png`](rendus/foyer-type-premier-ecran-1440x900.png), [`rendus/foyer-type-1440.png`](rendus/foyer-type-1440.png), [`rendus/foyer-type-375.png`](rendus/foyer-type-375.png), [`rendus/foyers-types-1440.png`](rendus/foyers-types-1440.png), [`rendus/foyers-types-375.png`](rendus/foyers-types-375.png).
@@ -117,3 +117,14 @@ Statut : maquette faite le 27 novembre 2026, au début de la tâche 4.7, en atte
 4. **Le titre de la feuille** : « Ce qu'il vous reste à Ottawa et à Gatineau », et « Il vous reste » de chaque côté, les textes du simulateur (le lecteur se met à la place du foyer). Sinon : « Ce qu'il reste à ce foyer », des textes propres à ces pages. Recommandation : les textes du simulateur.
 5. **La liste** : ce qu'il reste à chaque foyer et l'écart, sans les postes, dans l'ordre de l'API. À confirmer.
 6. **L'anglais** : `/en/household-types/` et `/en/household-types/<code>/` existent avec la mise en page seule et `noindex`, comme `/en/`, jusqu'après le lancement.
+
+### Décision du mainteneur
+
+Le 27 novembre 2026, le mainteneur valide la maquette et retient toutes les recommandations :
+
+1. Le détail de chaque poste en blocs repliés, sans îlot, le premier (le plus gros écart) ouvert.
+2. Les valeurs lues de chaque source restent sur la page, comme au simulateur ; la tâche 4.12 fixe le budget de poids.
+3. Chaque cas de référence mène à sa feuille dans le dépôt GitHub, public au lancement.
+4. La feuille reprend les textes du simulateur (« Ce qu'il vous reste à Ottawa et à Gatineau », « Il vous reste »).
+5. La liste montre ce qu'il reste à chaque foyer de chaque côté et l'écart, dans l'ordre de l'API.
+6. L'anglais : `/en/household-types/` et une page par foyer type, la mise en page seule et `noindex`, jusqu'après le lancement.

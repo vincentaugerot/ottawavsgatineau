@@ -379,7 +379,7 @@ export function renderArchetypes(context: SimulatorContext, query: string): stri
 
 // The result.
 
-function levelTag(context: SimulatorContext, level: string): string {
+export function levelTag(context: SimulatorContext, level: string): string {
   const name = (context.t.levels as Readonly<Record<string, string>>)[level] ?? level;
   return `<span class="level level--${esc(level)}">${esc(name)}</span>`;
 }
@@ -448,11 +448,20 @@ function moneyCell(label: string, amount: number | undefined, signed = false): s
   return `<td data-label="${esc(label)}" class="num">${text}</td>`;
 }
 
-function renderSheet(view: ResultView, context: SimulatorContext): string {
+/** How the sheet names its lines: buttons that open their detail (the simulator), or links to it (a page without island). */
+export interface SheetOptions {
+  /** The address of the detail of each line, on a page whose details are all written: its lines are then links. */
+  readonly lineHref?: (lineId: string) => string;
+  /** The heading of the sheet, when it is not the name of the archetype of the query. */
+  readonly heading?: string;
+}
+
+export function renderSheet(view: ResultView, context: SimulatorContext, options: SheetOptions = {}): string {
   const { response } = view;
   const t = context.t.result;
   const cities = context.t.cities;
-  const heading = archetypeOf(context, view.query)?.name ?? t.heading;
+  const heading = options.heading ?? archetypeOf(context, view.query)?.name ?? t.heading;
+  const lineHref = options.lineHref;
   const gap = response.remaining.gap;
   const verdict =
     gap === 0
@@ -470,9 +479,13 @@ function renderSheet(view: ResultView, context: SimulatorContext): string {
 </div>`;
   const rows = sortedLines(response.lines)
     .map((line) => {
-      const selected = line.id === view.selected;
+      const selected = lineHref === undefined && line.id === view.selected;
+      const name =
+        lineHref === undefined
+          ? `<button type="button" class="poste" data-line="${esc(line.id)}" aria-controls="detail" aria-pressed="${selected}">${esc(line.label)}</button>`
+          : `<a class="poste" href="${esc(lineHref(line.id))}">${esc(line.label)}</a>`;
       return `<tr class="${selected ? "is-selected" : ""}" data-line-row="${esc(line.id)}">
-<th scope="row"><button type="button" class="poste" data-line="${esc(line.id)}" aria-controls="detail" aria-pressed="${selected}">${esc(line.label)}</button><span class="dir dir--${esc(line.direction)}">${esc((context.t.directions as Readonly<Record<string, string>>)[line.direction] ?? line.direction)}</span></th>
+<th scope="row">${name}<span class="dir dir--${esc(line.direction)}">${esc((context.t.directions as Readonly<Record<string, string>>)[line.direction] ?? line.direction)}</span></th>
 ${moneyCell(cities.ottawa, line.ottawa)}${moneyCell(cities.gatineau, line.gatineau)}${moneyCell(t.gap, line.gap, true)}<td data-label="${esc(t.confidence)}">${levelTag(context, line.confidence.level)}</td>
 </tr>`;
     })
@@ -497,7 +510,7 @@ ${missing.length === 0 ? "" : `<p class="not-counted" data-not-counted><strong>$
 </div>`;
 }
 
-function formName(context: SimulatorContext, step: Step): string {
+export function formName(context: SimulatorContext, step: Step): string {
   if (step.form === null) {
     return "";
   }
@@ -607,7 +620,7 @@ ${renderSources(line.sources, t.sourcesCaption, context)}
 </div>`;
 }
 
-function renderCashFlows(response: Comparison, context: SimulatorContext): string {
+export function renderCashFlows(response: Comparison, context: SimulatorContext): string {
   const t = context.t.cash;
   return response.cashFlows
     .map((cashFlow) => {
@@ -629,34 +642,43 @@ ${renderTrace(cashFlow.trace, fill(t.caption, { side }), context, false)}
     .join("\n");
 }
 
-/** The result of a response: the sheet, the detail of its selected line, the cash flow apart, the assumptions and the edition. */
-export function renderResult(view: ResultView, context: SimulatorContext): string {
-  const { response } = view;
+/** The cash flow of each adult who works on the other side, apart: nothing without one. */
+export function renderCashSection(response: Comparison, context: SimulatorContext): string {
+  const t = context.t.cash;
+  if (response.cashFlows.length === 0) {
+    return "";
+  }
+  return `<section class="cash" id="tresorerie" aria-labelledby="tresorerie-titre">
+<p class="kicker">${esc(t.kicker)}</p>
+<h2 id="tresorerie-titre">${esc(t.heading)}</h2>
+<p class="lead">${esc(t.lead)}</p>
+${renderCashFlows(response, context)}
+</section>`;
+}
+
+/** The assumptions of a response, folded, then its edition. */
+export function renderAssumptionsSection(response: Comparison, context: SimulatorContext): string {
   const t = context.t;
   const edition = fill(esc(t.edition), {
     years: esc(response.edition.years.join(", ")),
     fingerprint: `<span class="num" title="${esc(response.edition.fingerprint)}">${esc(response.edition.fingerprint.slice(0, 8))}</span>`,
     date: esc(formatDate(response.confidenceOn)),
   });
+  return `<section class="all-assumptions" aria-labelledby="hypotheses-titre">
+<h2 id="hypotheses-titre">${esc(t.assumptions.heading)}</h2>
+<details><summary>${esc(fill(t.assumptions.read, { count: formatNumber(response.assumptions.length) }))}</summary><ul class="assumptions" data-assumptions>${response.assumptions.map((assumption) => `<li>${esc(assumption.text)}</li>`).join("")}</ul></details>
+<p class="edition" data-result-edition>${edition}</p>
+</section>`;
+}
+
+/** The result of a response: the sheet, the detail of its selected line, the cash flow apart, the assumptions and the edition. */
+export function renderResult(view: ResultView, context: SimulatorContext): string {
   return `<section class="result-sheet" id="resultat" aria-labelledby="feuille" tabindex="-1">
 ${renderSheet(view, context)}
 </section>
 <section class="detail" id="detail" aria-labelledby="detail-titre">
 ${renderDetail(view, context)}
 </section>
-${
-  response.cashFlows.length === 0
-    ? ""
-    : `<section class="cash" id="tresorerie" aria-labelledby="tresorerie-titre">
-<p class="kicker">${esc(t.cash.kicker)}</p>
-<h2 id="tresorerie-titre">${esc(t.cash.heading)}</h2>
-<p class="lead">${esc(t.cash.lead)}</p>
-${renderCashFlows(response, context)}
-</section>`
-}
-<section class="all-assumptions" aria-labelledby="hypotheses-titre">
-<h2 id="hypotheses-titre">${esc(t.assumptions.heading)}</h2>
-<details><summary>${esc(fill(t.assumptions.read, { count: formatNumber(response.assumptions.length) }))}</summary><ul class="assumptions" data-assumptions>${response.assumptions.map((assumption) => `<li>${esc(assumption.text)}</li>`).join("")}</ul></details>
-<p class="edition" data-result-edition>${edition}</p>
-</section>`;
+${renderCashSection(view.response, context)}
+${renderAssumptionsSection(view.response, context)}`;
 }
