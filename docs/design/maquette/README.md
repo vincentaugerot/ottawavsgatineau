@@ -46,7 +46,7 @@ Partir de cette maquette pour le front, sauf décision contraire du mainteneur n
 
 ## Le simulateur complet (tâche 4.6)
 
-Statut : maquette faite le 27 novembre 2026, au début de la tâche 4.6, en attente de la validation du mainteneur (un seul arrêt, décision du 2026-11-27). Sa décision s'écrit ci-dessous, à « Décision du mainteneur ».
+Statut : maquette faite le 27 novembre 2026, au début de la tâche 4.6, validée par le mainteneur le 27 novembre 2026 avec toutes les recommandations ci-dessous (« Décision du mainteneur »).
 
 - Ouvrir `simulateur.html` (servi par un serveur local, par exemple `python3 -m http.server` dans ce dossier, pour que l'adresse porte la requête). Styles : `page.css` puis `simulateur.css`, sur `tokens.css` ; script : `simulateur.js`.
 - Rendus : [`rendus/simulateur-375.png`](rendus/simulateur-375.png) et [`rendus/simulateur-1440.png`](rendus/simulateur-1440.png) (le foyer par défaut, « Personne seule »), [`rendus/simulateur-premier-ecran-1440x900.png`](rendus/simulateur-premier-ecran-1440x900.png), [`rendus/simulateur-famille-375.png`](rendus/simulateur-famille-375.png) (un couple, deux enfants en garde, deux autos), [`rendus/simulateur-navetteur-1440.png`](rendus/simulateur-navetteur-1440.png) (le détail des impôts et la trésorerie du navetteur), [`rendus/simulateur-400-375.png`](rendus/simulateur-400-375.png) (un 400 de l'API, par champ).
@@ -83,4 +83,9 @@ Recommandation : une tâche de l'API, avant la suite de 4.6, pour les questions 
 
 ### Décision du mainteneur
 
-À venir.
+Le 27 novembre 2026, le mainteneur valide la maquette et retient toutes les recommandations :
+
+1. Les questions 1, 3 et 4 passent par une tâche de l'API, avant la suite de 4.6 : la tâche 4.6a de la feuille de route (les messages des 400 de `GET /comparisons` en français, un 400 par champ pour un paramètre illisible, les postes de chaque hypothèse, les citations de chaque source d'un poste).
+2. Les noms des formulaires vont dans les textes du site, seule exception au test des chiffres, avec un test qui exige un nom pour chaque code des réponses des foyers types.
+3. Les cinq revenus en suggestions sont remplacés par les boutons des foyers types, dont la requête vient de l'API (la décision 3 de « Questions tranchées » est corrigée d'autant).
+4. Les choix de forme de la question 6 sont retenus tels que la maquette les montre : « Personne seule » par défaut, le formulaire à gauche et le résultat à droite sur grand écran, le détail d'un poste sous la feuille, la garde de 0 à 5 ans, l'écart d'un poste reçu tel que l'API le donne.

@@ -49,7 +49,7 @@ public sealed class CompareHouseholdsValidatorTests
     {
         _validator.TestValidate(new CompareHouseholdsQuery(year, 85000m))
             .ShouldHaveValidationErrorFor(query => query.Year)
-            .WithErrorMessage("'year' must be a year of the reference data: 2026.");
+            .WithErrorMessage("L'année doit être une année des données de référence : 2026.");
     }
 
     [Theory]
@@ -65,7 +65,7 @@ public sealed class CompareHouseholdsValidatorTests
     {
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000.005m))
             .ShouldHaveValidationErrorFor(query => query.Income)
-            .WithErrorMessage("'income' must be in dollars and cents, with two decimals at most.");
+            .WithErrorMessage("Le revenu d'emploi brut s'écrit en dollars et en cents, deux décimales au plus.");
     }
 
     [Theory]
@@ -88,7 +88,7 @@ public sealed class CompareHouseholdsValidatorTests
     {
         var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, workplace));
 
-        result.ShouldHaveValidationErrorFor(query => query.Workplace).WithErrorMessage("'workplace' must be the city of the employer: ottawa or gatineau.");
+        result.ShouldHaveValidationErrorFor(query => query.Workplace).WithErrorMessage("Le lieu de travail doit être la ville de l'employeur, l'un de ces codes : ottawa, gatineau.");
         result.Errors.Count.ShouldBe(1);
     }
 
@@ -118,7 +118,7 @@ public sealed class CompareHouseholdsValidatorTests
     {
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, null, 55000.005m))
             .ShouldHaveValidationErrorFor(query => query.SecondIncome)
-            .WithErrorMessage("'secondIncome' must be in dollars and cents, with two decimals at most.");
+            .WithErrorMessage("Le revenu d'emploi brut s'écrit en dollars et en cents, deux décimales au plus.");
     }
 
     // The fields of the second adult are linked: its workplace without its income is refused, and the error names the workplace.
@@ -130,7 +130,7 @@ public sealed class CompareHouseholdsValidatorTests
         var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, null, null, secondWorkplace));
 
         result.ShouldHaveValidationErrorFor(query => query.SecondWorkplace)
-            .WithErrorMessage("'secondWorkplace' needs 'secondIncome': the workplace of the second adult comes with its income.");
+            .WithErrorMessage("Le lieu de travail du deuxième adulte vient avec son revenu : donnez d'abord son revenu d'emploi brut.");
         result.Errors.Count.ShouldBe(1);
     }
 
@@ -143,7 +143,7 @@ public sealed class CompareHouseholdsValidatorTests
         var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, null, 55000m, secondWorkplace));
 
         result.ShouldHaveValidationErrorFor(query => query.SecondWorkplace)
-            .WithErrorMessage("'secondWorkplace' must be the city of the employer of the second adult: ottawa or gatineau.");
+            .WithErrorMessage("Le lieu de travail doit être la ville de l'employeur, l'un de ces codes : ottawa, gatineau.");
         result.Errors.Count.ShouldBe(1);
     }
 
@@ -160,17 +160,17 @@ public sealed class CompareHouseholdsValidatorTests
     }
 
     [Theory]
-    [InlineData("18", "The age of a child must be between 0 and 17.")]
-    [InlineData("-1", "'child' must be the age of the child, then for a child in care its days per week, then for a place that is not subsidized its daily rate, separated by commas, such as 3,5,54.")]
-    [InlineData("", "'child' must be the age of the child, then for a child in care its days per week, then for a place that is not subsidized its daily rate, separated by commas, such as 3,5,54.")]
-    [InlineData("3,5,54,1", "'child' must be the age of the child, then for a child in care its days per week, then for a place that is not subsidized its daily rate, separated by commas, such as 3,5,54.")]
-    [InlineData("6,5", "Only a child of 0 to 5 years has days of care: a child of 6 goes to school.")]
-    [InlineData("12,3,40", "Only a child of 0 to 5 years has days of care: a child of 12 goes to school.")]
-    [InlineData("3,0", "The days of care of a child must be a whole number between 1 and 5 per week.")]
-    [InlineData("3,6", "The days of care of a child must be a whole number between 1 and 5 per week.")]
-    [InlineData("3,5,0", "The daily rate of a place must be in dollars and cents, above 0 and at most 1000.")]
-    [InlineData("3,5,54.255", "The daily rate of a place must be in dollars and cents, above 0 and at most 1000.")]
-    [InlineData("3,5,1000.01", "The daily rate of a place must be in dollars and cents, above 0 and at most 1000.")]
+    [InlineData("18", "L'âge d'un enfant au 31 décembre va de 0 à 17 ans.")]
+    [InlineData("-1", "Un enfant s'écrit par son âge, puis, s'il est en garde, ses jours par semaine, puis, pour une place non subventionnée, son tarif journalier, séparés par des virgules, comme 3,5,54.")]
+    [InlineData("", "Un enfant s'écrit par son âge, puis, s'il est en garde, ses jours par semaine, puis, pour une place non subventionnée, son tarif journalier, séparés par des virgules, comme 3,5,54.")]
+    [InlineData("3,5,54,1", "Un enfant s'écrit par son âge, puis, s'il est en garde, ses jours par semaine, puis, pour une place non subventionnée, son tarif journalier, séparés par des virgules, comme 3,5,54.")]
+    [InlineData("6,5", "Seul un enfant de 0 à 5 ans a des jours de garde : à 6 ans, il va à l'école.")]
+    [InlineData("12,3,40", "Seul un enfant de 0 à 5 ans a des jours de garde : à 12 ans, il va à l'école.")]
+    [InlineData("3,0", "Les jours de garde d'un enfant vont de 1 à 5 par semaine, en nombre entier.")]
+    [InlineData("3,6", "Les jours de garde d'un enfant vont de 1 à 5 par semaine, en nombre entier.")]
+    [InlineData("3,5,0", "Le tarif journalier d'une place s'écrit en dollars et en cents, plus de 0 $ et au plus 1\u00a0000 $.")]
+    [InlineData("3,5,54.255", "Le tarif journalier d'une place s'écrit en dollars et en cents, plus de 0 $ et au plus 1\u00a0000 $.")]
+    [InlineData("3,5,1000.01", "Le tarif journalier d'une place s'écrit en dollars et en cents, plus de 0 $ et au plus 1\u00a0000 $.")]
     public void Refuses_a_child_at_fault_and_names_it_by_its_index(string child, string message)
     {
         var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Child: ["3,5", child]));
@@ -184,7 +184,7 @@ public sealed class CompareHouseholdsValidatorTests
     {
         var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Child: [.. Enumerable.Repeat("8", 11)]));
 
-        result.ShouldHaveValidationErrorFor(query => query.Child).WithErrorMessage("'child' is given for at most 10 children.");
+        result.ShouldHaveValidationErrorFor(query => query.Child).WithErrorMessage("Le foyer compte au plus 10 enfants.");
         result.Errors.Count.ShouldBe(1);
     }
 
@@ -206,7 +206,7 @@ public sealed class CompareHouseholdsValidatorTests
     {
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Bedrooms: bedrooms))
             .ShouldHaveValidationErrorFor(query => query.Bedrooms)
-            .WithErrorMessage("'bedrooms' must be the number of bedrooms of the dwelling: studio, one-bedroom, two-bedrooms, three-bedrooms-or-more.");
+            .WithErrorMessage("Le nombre de chambres du logement doit être l'un de ces codes : studio, one-bedroom, two-bedrooms, three-bedrooms-or-more.");
     }
 
     [Fact]
@@ -214,9 +214,9 @@ public sealed class CompareHouseholdsValidatorTests
     {
         var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, OttawaNeighbourhood: "kanata", GatineauNeighbourhood: "le-plateau", HeatingIncluded: true));
 
-        result.ShouldHaveValidationErrorFor(query => query.OttawaNeighbourhood).WithErrorMessage("'ottawaNeighbourhood' needs 'bedrooms': the neighbourhood comes with the dwelling.");
-        result.ShouldHaveValidationErrorFor(query => query.GatineauNeighbourhood).WithErrorMessage("'gatineauNeighbourhood' needs 'bedrooms': the neighbourhood comes with the dwelling.");
-        result.ShouldHaveValidationErrorFor(query => query.HeatingIncluded).WithErrorMessage("'heatingIncluded' needs 'bedrooms': the heating comes with the dwelling.");
+        result.ShouldHaveValidationErrorFor(query => query.OttawaNeighbourhood).WithErrorMessage("Le quartier vient avec le logement : donnez d'abord son nombre de chambres.");
+        result.ShouldHaveValidationErrorFor(query => query.GatineauNeighbourhood).WithErrorMessage("Le quartier vient avec le logement : donnez d'abord son nombre de chambres.");
+        result.ShouldHaveValidationErrorFor(query => query.HeatingIncluded).WithErrorMessage("Le chauffage vient avec le logement : donnez d'abord son nombre de chambres.");
     }
 
     [Fact]
@@ -225,9 +225,9 @@ public sealed class CompareHouseholdsValidatorTests
         var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Bedrooms: "one-bedroom", OttawaNeighbourhood: "le-plateau", GatineauNeighbourhood: "hull"));
 
         result.Errors.Single(error => error.PropertyName == nameof(CompareHouseholdsQuery.OttawaNeighbourhood)).ErrorMessage
-            .ShouldStartWith("'ottawaNeighbourhood' must be the code of a neighbourhood of ottawa in 2026 (GET /housing/neighbourhoods): alta-vista, ");
+            .ShouldStartWith("Ce quartier n'est pas un quartier d'Ottawa en 2026 (GET /housing/neighbourhoods), l'un de ces codes : alta-vista, ");
         result.Errors.Single(error => error.PropertyName == nameof(CompareHouseholdsQuery.GatineauNeighbourhood)).ErrorMessage
-            .ShouldContain("of gatineau in 2026 (GET /housing/neighbourhoods): centre-ville, ");
+            .ShouldContain("de Gatineau en 2026 (GET /housing/neighbourhoods), l'un de ces codes : centre-ville, ");
     }
 
     [Fact]
@@ -235,7 +235,7 @@ public sealed class CompareHouseholdsValidatorTests
     {
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Bedrooms: "studio", OttawaNeighbourhood: "barrhaven"))
             .ShouldHaveValidationErrorFor(query => query.OttawaNeighbourhood)
-            .WithErrorMessage("'ottawaNeighbourhood': the SCHL publishes no rent of studio in barrhaven, only of three-bedrooms-or-more: choose another neighbourhood, or the average of the city without one.");
+            .WithErrorMessage("La SCHL ne publie aucun loyer de studio pour Barrhaven/Nepean (zones rurales), seulement de trois chambres ou plus : choisissez un autre quartier, ou la moyenne de la ville.");
     }
 
     [Fact]
@@ -262,7 +262,7 @@ public sealed class CompareHouseholdsValidatorTests
     {
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Car: ["15000", "8000", "5000"]))
             .ShouldHaveValidationErrorFor(query => query.Car)
-            .WithErrorMessage("'car' is given for at most 2 cars.");
+            .WithErrorMessage("Le foyer compte au plus 2 autos.");
     }
 
     [Theory]
@@ -276,7 +276,7 @@ public sealed class CompareHouseholdsValidatorTests
     {
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Car: ["15000", kilometres]))
             .ShouldHaveValidationErrorFor("Car[1]")
-            .WithErrorMessage("'car' must be the annual mileage of the car, a whole number of kilometres from 1 to 100000, such as 15000.");
+            .WithErrorMessage("Le kilométrage annuel d'une auto est un nombre entier de kilomètres, de 1 à 100\u00a0000 km.");
     }
 
     [Fact]
@@ -284,10 +284,10 @@ public sealed class CompareHouseholdsValidatorTests
     {
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, TransitTeleworkDays: 2))
             .ShouldHaveValidationErrorFor(query => query.TransitTeleworkDays)
-            .WithErrorMessage("'transitTeleworkDays' needs 'workplace': public transit goes to the office of the employer, on the side that the workplace gives.");
+            .WithErrorMessage("Le transport en commun mène au bureau de l'employeur : donnez d'abord le lieu de travail.");
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, "ottawa", SecondIncome: 55000m, SecondTransitTeleworkDays: 2))
             .ShouldHaveValidationErrorFor(query => query.SecondTransitTeleworkDays)
-            .WithErrorMessage("'secondTransitTeleworkDays' needs 'secondIncome' and 'secondWorkplace': public transit goes to the office of the employer of the second adult.");
+            .WithErrorMessage("Le transport en commun du deuxième adulte mène au bureau de son employeur : donnez d'abord son revenu et son lieu de travail.");
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, "ottawa", SecondTransitTeleworkDays: 2))
             .ShouldHaveValidationErrorFor(query => query.SecondTransitTeleworkDays);
     }
@@ -299,9 +299,9 @@ public sealed class CompareHouseholdsValidatorTests
     {
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, "gatineau", TransitTeleworkDays: days))
             .ShouldHaveValidationErrorFor(query => query.TransitTeleworkDays)
-            .WithErrorMessage("'transitTeleworkDays' must be the telework days per week of the first adult, from 0 to 5.");
+            .WithErrorMessage("Les jours de télétravail vont de 0 à 5 par semaine.");
         _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, "gatineau", SecondIncome: 55000m, SecondWorkplace: "ottawa", SecondTransitTeleworkDays: days))
             .ShouldHaveValidationErrorFor(query => query.SecondTransitTeleworkDays)
-            .WithErrorMessage("'secondTransitTeleworkDays' must be the telework days per week of the second adult, from 0 to 5.");
+            .WithErrorMessage("Les jours de télétravail vont de 0 à 5 par semaine.");
     }
 }

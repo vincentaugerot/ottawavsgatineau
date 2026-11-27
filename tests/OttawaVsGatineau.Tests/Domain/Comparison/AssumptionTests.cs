@@ -93,6 +93,59 @@ public sealed class AssumptionTests
         Should.Throw<DomainException>(() => Create(ValidId, "Une phrase. ")).Message.ShouldContain("starts or ends with a space");
     }
 
+    [Fact]
+    public void Names_the_lines_it_concerns_in_its_order_and_equals_only_another_that_names_the_same()
+    {
+        var assumption = new Assumption(ValidId, ValidText, LineItem.Childcare, LineItem.TaxesAndContributions);
+
+        assumption.Lines.ShouldBe([LineItem.Childcare, LineItem.TaxesAndContributions]);
+        assumption.ShouldBe(new Assumption(ValidId, ValidText, LineItem.Childcare, LineItem.TaxesAndContributions));
+        assumption.GetHashCode().ShouldBe(new Assumption(ValidId, ValidText, LineItem.Childcare, LineItem.TaxesAndContributions).GetHashCode());
+        assumption.ShouldNotBe(new Assumption(ValidId, ValidText, LineItem.TaxesAndContributions, LineItem.Childcare));
+        assumption.ShouldNotBe(Valid());
+        Valid().Lines.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Refuses_missing_lines_a_line_that_is_not_an_identifier_and_the_same_line_twice()
+    {
+        Should.Throw<DomainException>(() => new Assumption(ValidId, ValidText, null!)).Message.ShouldContain("needs the list of the lines");
+        Should.Throw<DomainException>(() => new Assumption(ValidId, ValidText, "Loyer")).Message.ShouldContain("concerns a line whose identifier");
+        Should.Throw<DomainException>(() => new Assumption(ValidId, ValidText, [null!])).Message.ShouldContain("concerns a line whose identifier");
+        Should.Throw<DomainException>(() => new Assumption(ValidId, ValidText, LineItem.Rent, LineItem.Rent)).Message.ShouldContain("names the same line twice");
+    }
+
+    [Fact]
+    public void Each_assumption_about_the_household_names_the_lines_it_concerns_and_each_note_of_the_cash_flow_none()
+    {
+        Assumption.EmployerOnEachSide.Lines.ShouldBe([LineItem.TaxesAndContributions]);
+        Assumption.EmployerOnEachSideOf(2).Lines.ShouldBe([LineItem.TaxesAndContributions]);
+        Assumption.CoupleClaims.Lines.ShouldBe([LineItem.TaxesAndContributions]);
+        Assumption.SingleParentClaims.Lines.ShouldBe([LineItem.TaxesAndContributions]);
+        Assumption.CoupleChildrenClaims.Lines.ShouldBe([LineItem.TaxesAndContributions]);
+        Assumption.ChildcareDays(2026, 5).Lines.ShouldBe([LineItem.Childcare, LineItem.TaxesAndContributions]);
+        Assumption.OttawaCappedFee(new OttawaVsGatineau.Domain.Taxation.Money(10m)).Lines.ShouldBe([LineItem.Childcare]);
+        Assumption.GatineauDailyRate.Lines.ShouldBe([LineItem.Childcare]);
+        Assumption[] benefits =
+        [
+            Assumption.BenefitsPaymentPeriod(2026), Assumption.OntarioEnergyPropertyWithoutRent, Assumption.SolidarityHousing(2026),
+            Assumption.NoQuebecWorkersBenefit(2026), Assumption.GroceriesSupplementNotAdopted, Assumption.ChildAges(2026, 6, 30),
+            Assumption.FamilyAllowanceNotYet,
+        ];
+        benefits.ShouldAllBe(assumption => assumption.Lines.SequenceEqual(new[] { LineItem.Benefits }));
+        Assumption.RentSource(2026, "a", "a", "b", "b").Lines.ShouldBe([LineItem.Rent]);
+        Assumption.RentNotEstimated.Lines.ShouldBe([LineItem.Rent]);
+        new[] { Assumption.Heating(true), Assumption.Heating(false), Assumption.EnergyUse, Assumption.OntarioTieredPlan }
+            .ShouldAllBe(assumption => assumption.Lines.SequenceEqual(new[] { LineItem.Energy }));
+        new[] { Assumption.SalesTaxBasket(2023, 2025), Assumption.SalesTaxExclusions, Assumption.SalesTaxWhereBought(0.13m, 0.08m, null), Assumption.SalesTaxChildren }
+            .ShouldAllBe(assumption => assumption.Lines.SequenceEqual(new[] { LineItem.SalesTax }));
+        new[] { Assumption.CarInsuranceEstimate, Assumption.TypicalCar, Assumption.CarRegistrationAndLicence, Assumption.CarExclusions }
+            .ShouldAllBe(assumption => assumption.Lines.SequenceEqual(new[] { LineItem.Car }));
+        new[] { Assumption.TransitRule, Assumption.TransitTelework }.ShouldAllBe(assumption => assumption.Lines.SequenceEqual(new[] { LineItem.Transit }));
+        new[] { Assumption.EqualPays(10), Assumption.NoAdditionalWithholding, Assumption.EstablishedSituation, Assumption.FirstYear, Assumption.QuebecTaxTransfer(0.45m), Assumption.InterprovincialIndicator }
+            .ShouldAllBe(assumption => assumption.Lines.Count == 0);
+    }
+
     // A valid Assumption, built anew at each call from the valid value of each field below.
     private static Assumption Valid() => Create(ValidId, ValidText);
 

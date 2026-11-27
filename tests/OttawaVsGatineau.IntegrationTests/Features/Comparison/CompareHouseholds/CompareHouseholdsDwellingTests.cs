@@ -121,7 +121,7 @@ public sealed class CompareHouseholdsDwellingTests(PostgresDatabase database)
         var problem = await response.Content.ReadFromJsonAsync<HttpValidationProblemDetails>(TestContext.Current.CancellationToken);
         problem.ShouldNotBeNull();
         problem.Errors["ottawaNeighbourhood"].ShouldBe(
-            ["'ottawaNeighbourhood': the SCHL publishes no rent of studio in orleans-est, only of one-bedroom, two-bedrooms, three-bedrooms-or-more: choose another neighbourhood, or the average of the city without one."]);
+            ["La SCHL ne publie aucun loyer de studio pour Orléans Est/Ottawa (zones rurales Est), seulement d'une chambre, de deux chambres et de trois chambres ou plus : choisissez un autre quartier, ou la moyenne de la ville."]);
     }
 
     private static async Task<ComparisonDto> Get(AppFactory app, string queryString)

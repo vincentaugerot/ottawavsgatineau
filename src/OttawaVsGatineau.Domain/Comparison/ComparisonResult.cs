@@ -33,6 +33,12 @@ public sealed record ComparisonResult
             throw new DomainException("An assumption of a comparison result is missing.");
         if (made.GroupBy(assumption => assumption.Id, StringComparer.Ordinal).FirstOrDefault(group => group.Count() > 1) is { } twice)
             throw new DomainException($"The assumption {twice.Key} appears twice in a comparison result.");
+        // Each assumption about the household concerns at least one line of the result, which the site shows it under (task 4.6a).
+        if (made.FirstOrDefault(assumption => assumption.Lines.Count == 0) is { } unattached)
+            throw new DomainException($"The assumption {unattached.Id} names no line of the comparison: only a note of the cash flow concerns none.");
+        if (made.SelectMany(assumption => assumption.Lines.Select(line => (assumption.Id, Line: line)))
+                .FirstOrDefault(pair => all.All(line => line.Id != pair.Line)) is { Id: not null } stray)
+            throw new DomainException($"The assumption {stray.Id} concerns the line {stray.Line}, which the comparison does not have.");
         Edition = edition ?? throw new DomainException("A comparison result needs the edition of the reference data it was computed on.");
         if (!edition.Years.Contains(household.Year))
             throw new DomainException($"The edition of the reference data has no year {household.Year}, the year of the household.");

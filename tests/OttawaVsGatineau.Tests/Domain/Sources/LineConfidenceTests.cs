@@ -72,6 +72,21 @@ public sealed class LineConfidenceTests
     }
 
     [Fact]
+    public void Lists_each_citation_its_values_read_once_ordered_by_source_then_by_day()
+    {
+        var older = Value(sourceId: "cra-t4127", recordedDaysAgo: 40);
+        var newer = Value(sourceId: "cra-t4127", recordedDaysAgo: 10);
+        var other = Value(sourceId: "revenu-quebec-tp1015");
+
+        var line = new LineConfidence([other, newer, older, newer], Today);
+
+        line.Citations.ShouldBe([older.Citation, newer.Citation, other.Citation]);
+        line.CitationsOf(other.Citation.Source).ShouldBe([other.Citation]);
+        line.CitationsOf(newer.Citation.Source).ShouldBe([older.Citation, newer.Citation]);
+        Should.Throw<DomainException>(() => line.CitationsOf(null!));
+    }
+
+    [Fact]
     public void Judges_its_values_on_the_day_given()
     {
         var expiring = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(validUntil: Today));
@@ -89,6 +104,7 @@ public sealed class LineConfidenceTests
         first.ShouldBe(second);
         first.GetHashCode().ShouldBe(second.GetHashCode());
         first.ShouldNotBe(new LineConfidence([Value()], Today));
+        new LineConfidence([Value()], Today).ShouldNotBe(new LineConfidence([Value(recordedDaysAgo: 30), Value(recordedDaysAgo: 31)], Today));
     }
 
     [Fact]

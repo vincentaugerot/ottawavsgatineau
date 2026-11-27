@@ -131,8 +131,22 @@ public sealed record LineItemDto(
 
 public sealed record LineConfidenceDto(string Level, DateOnly OldestRecordedOn);
 
-// A source of the registry (data/sources.json) that a line cites; GET /sources lists its citations.
-public sealed record LineSourceDto(string Id, string Publisher, string Title, string Url, string Authority);
+// A source of the registry (data/sources.json) that a line cites, and the citations of it that the line reads (task 4.6a), each once;
+// GET /sources lists all its citations.
+public sealed record LineSourceDto(string Id, string Publisher, string Title, string Url, string Authority, IReadOnlyList<LineCitationDto> Citations);
+
+// A citation that a line reads (docs/architecture.md, D3): the exact text it quotes and its location in the source, the day it was
+// recorded, its interpretation (1, read as is, to 3, a rule interpreted) and the status of its verification (captured, counter-checked,
+// reviewed or disputed), the last day it holds for a current price (left out for a value of a tax year, which never ages), and the level
+// it shows on the day of the response.
+public sealed record LineCitationDto(
+    string Quote,
+    string Location,
+    DateOnly RecordedOn,
+    int Interpretation,
+    string Verification,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DateOnly? ValidUntil,
+    string Confidence);
 
 // The steps of the calculation on each side, under the line identifiers of the reference cases (data/reference-cases/README.md).
 public sealed record TraceDto(IReadOnlyList<StepDto> Ottawa, IReadOnlyList<StepDto> Gatineau);
@@ -154,8 +168,12 @@ public sealed record CashFlowDto(
     IReadOnlyList<AssumptionDto> Notes);
 
 // An assumption about the household, such as the employer of each side without a workplace, or a note of the cash flow: its stable
-// identifier and its sentence.
-public sealed record AssumptionDto(string Id, string Text);
+// identifier, its sentence, and the identifiers of the lines it concerns (task 4.6a), left out for a note of the cash flow, which
+// concerns none.
+public sealed record AssumptionDto(
+    string Id,
+    string Text,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? Lines = null);
 
 // The edition of the reference data: the tax years present and the SHA-256 fingerprint of the embedded files.
 public sealed record EditionDto(IReadOnlyList<int> Years, string Fingerprint);
@@ -168,42 +186,48 @@ public sealed record EditionDto(IReadOnlyList<int> Years, string Fingerprint);
 // the heating only with it, each neighbourhood a neighbourhood of its city in the reference data of the year that publishes a rent for
 // that number of bedrooms, then the cars, when given: at most two, each a whole number of kilometres from 1 to the maximum of a car, and
 // the telework days of each adult who goes to work by public transit, 0 to 5, each with the workplace of its adult, adult 2 with its
-// income. The rules of the household itself stay in the domain.
+// income. The rules of the household itself stay in the domain. Its messages are in French, written for the person who fills the form
+// of the site, which shows each one next to its field (task 4.6a); the field that a message is under names the parameter.
 internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHouseholdsQuery>
 {
     public CompareHouseholdsValidator(ComparisonReference comparisons, HousingReference housing)
     {
+        var years = string.Join(", ", comparisons.Years);
         RuleFor(query => query.Year)
             .Cascade(CascadeMode.Stop)
             .NotNull()
+            .WithMessage($"L'année du calcul manque : une année des données de référence, {years}.")
             .Must(year => comparisons.Years.Contains(year!.Value))
-            .WithMessage($"'year' must be a year of the reference data: {string.Join(", ", comparisons.Years)}.");
+            .WithMessage($"L'année doit être une année des données de référence : {years}.");
         RuleFor(query => query.Income)
             .Cascade(CascadeMode.Stop)
             .NotNull()
+            .WithMessage("Le revenu d'emploi brut manque.")
             .InclusiveBetween(Money.Zero.Amount, Adult.MaximumEmploymentIncome.Amount)
+            .WithMessage(IncomeRange)
             .Must(income => decimal.Round(income!.Value, 2) == income.Value)
-            .WithMessage("'income' must be in dollars and cents, with two decimals at most.");
+            .WithMessage(IncomeCents);
         RuleFor(query => query.Workplace)
             .Must(workplace => ComparisonNames.WorkplaceOf(workplace) is not null)
             .When(query => query.Workplace is not null)
-            .WithMessage($"'workplace' must be the city of the employer: {string.Join(" or ", ComparisonNames.Workplaces)}.");
+            .WithMessage(WorkplaceCodes);
         RuleFor(query => query.SecondIncome)
             .Cascade(CascadeMode.Stop)
             .InclusiveBetween(Money.Zero.Amount, Adult.MaximumEmploymentIncome.Amount)
+            .WithMessage(IncomeRange)
             .Must(income => decimal.Round(income!.Value, 2) == income.Value)
-            .WithMessage("'secondIncome' must be in dollars and cents, with two decimals at most.")
+            .WithMessage(IncomeCents)
             .When(query => query.SecondIncome is not null);
         RuleFor(query => query.SecondWorkplace)
             .Cascade(CascadeMode.Stop)
             .Must((query, _) => query.SecondIncome is not null)
-            .WithMessage("'secondWorkplace' needs 'secondIncome': the workplace of the second adult comes with its income.")
+            .WithMessage("Le lieu de travail du deuxième adulte vient avec son revenu : donnez d'abord son revenu d'emploi brut.")
             .Must(workplace => ComparisonNames.WorkplaceOf(workplace) is not null)
-            .WithMessage($"'secondWorkplace' must be the city of the employer of the second adult: {string.Join(" or ", ComparisonNames.Workplaces)}.")
+            .WithMessage(WorkplaceCodes)
             .When(query => query.SecondWorkplace is not null);
         RuleFor(query => query.Child)
             .Must(children => children!.Length <= Household.MaximumChildren)
-            .WithMessage($"'child' is given for at most {Household.MaximumChildren} children.")
+            .WithMessage($"Le foyer compte au plus {Household.MaximumChildren} enfants.")
             .When(query => query.Child is not null);
         RuleForEach(query => query.Child).Custom((token, context) =>
         {
@@ -213,20 +237,20 @@ internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHous
         RuleFor(query => query.Bedrooms)
             .Must(bedrooms => HousingNames.BedroomsOf(bedrooms) is not null)
             .When(query => query.Bedrooms is not null)
-            .WithMessage($"'bedrooms' must be the number of bedrooms of the dwelling: {string.Join(", ", HousingNames.AllBedrooms)}.");
+            .WithMessage($"Le nombre de chambres du logement doit être l'un de ces codes : {string.Join(", ", HousingNames.AllBedrooms)}.");
         RuleFor(query => query.OttawaNeighbourhood)
-            .Custom((code, context) => NeighbourhoodRule(housing, context, City.Ottawa, code, "ottawaNeighbourhood"))
+            .Custom((code, context) => NeighbourhoodRule(housing, context, City.Ottawa, code))
             .When(query => query.OttawaNeighbourhood is not null);
         RuleFor(query => query.GatineauNeighbourhood)
-            .Custom((code, context) => NeighbourhoodRule(housing, context, City.Gatineau, code, "gatineauNeighbourhood"))
+            .Custom((code, context) => NeighbourhoodRule(housing, context, City.Gatineau, code))
             .When(query => query.GatineauNeighbourhood is not null);
         RuleFor(query => query.HeatingIncluded)
             .Must((query, _) => query.Bedrooms is not null)
             .When(query => query.HeatingIncluded is not null)
-            .WithMessage("'heatingIncluded' needs 'bedrooms': the heating comes with the dwelling.");
+            .WithMessage("Le chauffage vient avec le logement : donnez d'abord son nombre de chambres.");
         RuleFor(query => query.Car)
             .Must(cars => cars!.Length <= Household.MaximumCars)
-            .WithMessage($"'car' is given for at most {Household.MaximumCars} cars.")
+            .WithMessage($"Le foyer compte au plus {Household.MaximumCars} autos.")
             .When(query => query.Car is not null);
         RuleForEach(query => query.Car).Custom((token, context) =>
         {
@@ -236,27 +260,38 @@ internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHous
         RuleFor(query => query.TransitTeleworkDays)
             .Cascade(CascadeMode.Stop)
             .Must((query, _) => query.Workplace is not null)
-            .WithMessage("'transitTeleworkDays' needs 'workplace': public transit goes to the office of the employer, on the side that the workplace gives.")
+            .WithMessage("Le transport en commun mène au bureau de l'employeur : donnez d'abord le lieu de travail.")
             .InclusiveBetween(0, TransitCommute.WorkingDaysPerWeek)
-            .WithMessage($"'transitTeleworkDays' must be the telework days per week of the first adult, from 0 to {TransitCommute.WorkingDaysPerWeek}.")
+            .WithMessage(TeleworkRange)
             .When(query => query.TransitTeleworkDays is not null);
         RuleFor(query => query.SecondTransitTeleworkDays)
             .Cascade(CascadeMode.Stop)
             .Must((query, _) => query.SecondIncome is not null && query.SecondWorkplace is not null)
-            .WithMessage("'secondTransitTeleworkDays' needs 'secondIncome' and 'secondWorkplace': public transit goes to the office of the employer of the second adult.")
+            .WithMessage("Le transport en commun du deuxième adulte mène au bureau de son employeur : donnez d'abord son revenu et son lieu de travail.")
             .InclusiveBetween(0, TransitCommute.WorkingDaysPerWeek)
-            .WithMessage($"'secondTransitTeleworkDays' must be the telework days per week of the second adult, from 0 to {TransitCommute.WorkingDaysPerWeek}.")
+            .WithMessage(TeleworkRange)
             .When(query => query.SecondTransitTeleworkDays is not null);
     }
 
+    private static readonly string IncomeRange =
+        $"Le revenu d'emploi brut doit être un montant de 0 à {CompareHouseholdsHandler.Figure(Adult.MaximumEmploymentIncome.Amount)} $ par an.";
+
+    private const string IncomeCents = "Le revenu d'emploi brut s'écrit en dollars et en cents, deux décimales au plus.";
+
+    private static readonly string WorkplaceCodes =
+        $"Le lieu de travail doit être la ville de l'employeur, l'un de ces codes : {string.Join(", ", ComparisonNames.Workplaces)}.";
+
+    private static readonly string TeleworkRange =
+        $"Les jours de télétravail vont de 0 à {TransitCommute.WorkingDaysPerWeek} par semaine.";
+
     // A neighbourhood of that city given with the number of bedrooms, that the reference data of the year know and that publishes a rent
     // for it. Without a year or a number of bedrooms that the other rules accept, only the need of the number of bedrooms is checked.
-    private static void NeighbourhoodRule(HousingReference housing, ValidationContext<CompareHouseholdsQuery> context, City city, string? code, string field)
+    private static void NeighbourhoodRule(HousingReference housing, ValidationContext<CompareHouseholdsQuery> context, City city, string? code)
     {
         var query = context.InstanceToValidate;
         if (query.Bedrooms is null)
         {
-            context.AddFailure($"'{field}' needs 'bedrooms': the neighbourhood comes with the dwelling.");
+            context.AddFailure("Le quartier vient avec le logement : donnez d'abord son nombre de chambres.");
             return;
         }
 
@@ -267,14 +302,29 @@ internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHous
         if (code is null || rents.Find(code) is not { } neighbourhood)
         {
             context.AddFailure(
-                $"'{field}' must be the code of a neighbourhood of {HousingNames.NameOf(city)} in {year} (GET /housing/neighbourhoods): {string.Join(", ", rents.Neighbourhoods.Select(rent => rent.Neighbourhood.Code))}.");
+                $"Ce quartier n'est pas un quartier {CityName(city)} en {year} (GET /housing/neighbourhoods), l'un de ces codes : {string.Join(", ", rents.Neighbourhoods.Select(rent => rent.Neighbourhood.Code))}.");
             return;
         }
 
         if (neighbourhood.Rents.For(bedrooms) is null)
             context.AddFailure(
-                $"'{field}': the SCHL publishes no rent of {query.Bedrooms} in {code}, only of {string.Join(", ", neighbourhood.Rents.Published.Select(HousingNames.NameOf))}: choose another neighbourhood, or the average of the city without one.");
+                $"La SCHL ne publie aucun loyer {BedroomsName(bedrooms)} pour {HousingNames.DisplayNameOf(city, code) ?? code}, seulement {Listed([.. neighbourhood.Rents.Published.Select(BedroomsName)])} : choisissez un autre quartier, ou la moyenne de la ville.");
     }
+
+    // Words joined by commas, the last by « et »: d'une chambre, de deux chambres et de trois chambres ou plus.
+    private static string Listed(string[] words) =>
+        words.Length < 2 ? string.Join("", words) : $"{string.Join(", ", words[..^1])} et {words[^1]}";
+
+    private static string CityName(City city) => city == City.Ottawa ? "d'Ottawa" : "de Gatineau";
+
+    private static string BedroomsName(Bedrooms bedrooms) =>
+        bedrooms switch
+        {
+            Bedrooms.Studio => "de studio",
+            Bedrooms.OneBedroom => "d'une chambre",
+            Bedrooms.TwoBedrooms => "de deux chambres",
+            _ => "de trois chambres ou plus",
+        };
 }
 
 // Computes the comparison on the household budget of the year, loaded at startup: no database, no tracking, no write. The confidence
@@ -304,16 +354,16 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
                 ? new DwellingDto(HousingNames.NameOf(home.Bedrooms), home.OttawaNeighbourhood, home.GatineauNeighbourhood, home.HeatingIncluded)
                 : null,
             household.Cars.Count == 0 ? null : [.. household.Cars.Select((car, index) => new CarDto(index + 1, car.AnnualKilometres))],
-            [.. result.Lines.Select(ToDto)],
+            [.. result.Lines.Select(line => ToDto(line, today))],
             new SidesDto(result.OttawaRemaining.Amount, result.GatineauRemaining.Amount, result.RemainingGap.Amount),
             new SidesDto(result.OttawaMonthlyRemaining.Amount, result.GatineauMonthlyRemaining.Amount, result.MonthlyRemainingGap.Amount),
             [.. result.Assumptions.Select(ToDto)],
-            [.. result.CashFlows.Select(ToDto)],
+            [.. result.CashFlows.Select(cashFlow => ToDto(cashFlow, today))],
             new EditionDto(result.Edition.Years, result.Edition.Fingerprint),
             today));
     }
 
-    private static LineItemDto ToDto(LineItem line) =>
+    private static LineItemDto ToDto(LineItem line, DateOnly today) =>
         new(
             line.Id,
             line.Label,
@@ -322,21 +372,22 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             line.Gatineau.Amount,
             line.Gap.Amount,
             new LineConfidenceDto(ReferenceNames.NameOf(line.Confidence.Level), line.Confidence.OldestRecordedOn),
-            [.. line.Sources.Select(ToDto)],
+            [.. line.Sources.Select(source => ToDto(source, line.Confidence, today))],
             new TraceDto(ToDto(line.OttawaTrace), ToDto(line.GatineauTrace)));
 
-    private static CashFlowDto ToDto(CashFlow cashFlow) =>
+    private static CashFlowDto ToDto(CashFlow cashFlow, DateOnly today) =>
         new(
             cashFlow.Adult,
             cashFlow.Residence == Province.Quebec ? ComparisonNames.Gatineau : ComparisonNames.Ottawa,
             ToDto(cashFlow.Trace),
             new LineConfidenceDto(ReferenceNames.NameOf(cashFlow.Confidence.Level), cashFlow.Confidence.OldestRecordedOn),
-            [.. cashFlow.Sources.Select(ToDto)],
+            [.. cashFlow.Sources.Select(source => ToDto(source, cashFlow.Confidence, today))],
             cashFlow.InstalmentDueDates,
             cashFlow.BalanceDueDate,
             [.. cashFlow.Notes.Select(ToDto)]);
 
-    private static AssumptionDto ToDto(Assumption assumption) => new(assumption.Id, assumption.Text);
+    private static AssumptionDto ToDto(Assumption assumption) =>
+        new(assumption.Id, assumption.Text, assumption.Lines.Count == 0 ? null : assumption.Lines);
 
     // The household of a query that the validator accepted: the one that ComparisonNames.QueryOf writes as this query (task 4.2).
     internal static Household HouseholdOf(CompareHouseholdsQuery query)
@@ -360,20 +411,20 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
     {
         var fields = (token ?? "").Split(',');
         if (fields.Length > 3 || !int.TryParse(fields[0], NumberStyles.None, CultureInfo.InvariantCulture, out var age))
-            return "'child' must be the age of the child, then for a child in care its days per week, then for a place that is not subsidized its daily rate, separated by commas, such as 3,5,54.";
+            return "Un enfant s'écrit par son âge, puis, s'il est en garde, ses jours par semaine, puis, pour une place non subventionnée, son tarif journalier, séparés par des virgules, comme 3,5,54.";
         if (age > Domain.Comparison.Child.OldestAge)
-            return $"The age of a child must be between 0 and {Domain.Comparison.Child.OldestAge}.";
+            return $"L'âge d'un enfant au 31 décembre va de 0 à {Domain.Comparison.Child.OldestAge} ans.";
         if (fields.Length == 1)
             return null;
         if (age > ChildcareNeed.OldestChild)
-            return $"Only a child of 0 to {ChildcareNeed.OldestChild} years has days of care: a child of {age} goes to school.";
+            return $"Seul un enfant de 0 à {ChildcareNeed.OldestChild} ans a des jours de garde : à {age} ans, il va à l'école.";
         if (!int.TryParse(fields[1], NumberStyles.None, CultureInfo.InvariantCulture, out var days) || days is < 1 or > ChildcareNeed.MostDaysPerWeek)
-            return $"The days of care of a child must be a whole number between 1 and {ChildcareNeed.MostDaysPerWeek} per week.";
+            return $"Les jours de garde d'un enfant vont de 1 à {ChildcareNeed.MostDaysPerWeek} par semaine, en nombre entier.";
         if (fields.Length == 2)
             return null;
         if (!decimal.TryParse(fields[2], NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var rate)
             || rate <= 0m || rate > ChildcareNeed.MaximumDailyRate.Amount || decimal.Round(rate, 2) != rate)
-            return $"The daily rate of a place must be in dollars and cents, above 0 and at most {ChildcareNeed.MaximumDailyRate.Amount}.";
+            return $"Le tarif journalier d'une place s'écrit en dollars et en cents, plus de 0 $ et au plus {Figure(ChildcareNeed.MaximumDailyRate.Amount)} $.";
         return null;
     }
 
@@ -382,7 +433,11 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
     internal static string? CarErrorOf(string? token) =>
         int.TryParse(token, NumberStyles.None, CultureInfo.InvariantCulture, out var kilometres) && kilometres is >= 1 and <= Domain.Transportation.Car.MaximumAnnualKilometres
             ? null
-            : $"'car' must be the annual mileage of the car, a whole number of kilometres from 1 to {Domain.Transportation.Car.MaximumAnnualKilometres}, such as 15000.";
+            : $"Le kilométrage annuel d'une auto est un nombre entier de kilomètres, de 1 à {Figure(Domain.Transportation.Car.MaximumAnnualKilometres)} km.";
+
+    // A whole number as the messages of the validator write it, in the French format of the site: 1 000 000, with non-breaking spaces.
+    internal static string Figure(decimal number) =>
+        number.ToString("#,0", new NumberFormatInfo { NumberGroupSeparator = "\u00a0", NumberGroupSizes = [3] });
 
     // The car of a token that the validator accepted.
     private static Car CarOf(string token) => new(int.Parse(token, NumberStyles.None, CultureInfo.InvariantCulture));
@@ -406,8 +461,21 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
         });
     }
 
-    private static LineSourceDto ToDto(Source source) =>
-        new(source.Id, source.Publisher, source.Title, source.Url.OriginalString, ReferenceNames.NameOf(source.Authority));
+    private static LineSourceDto ToDto(Source source, LineConfidence confidence, DateOnly today) =>
+        new(
+            source.Id,
+            source.Publisher,
+            source.Title,
+            source.Url.OriginalString,
+            ReferenceNames.NameOf(source.Authority),
+            [.. confidence.CitationsOf(source).Select(citation => new LineCitationDto(
+                citation.Quote,
+                citation.Location,
+                citation.RecordedOn,
+                (int)citation.Interpretation.Level,
+                ReferenceNames.NameOf(citation.Verification.Status),
+                citation.ValidUntil,
+                ReferenceNames.NameOf(citation.ConfidenceOn(today))))]);
 
     private static StepDto[] ToDto(ComputationTrace trace) =>
         [.. trace.Steps.Select(step => new StepDto(step.LineId, step.Label, step.Form, step.FormLine, step.Amount.Amount))];

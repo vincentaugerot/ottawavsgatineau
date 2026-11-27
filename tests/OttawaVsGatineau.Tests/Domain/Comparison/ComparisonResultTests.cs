@@ -68,7 +68,7 @@ public sealed class ComparisonResultTests
     [Fact]
     public void Holds_the_assumptions_it_makes_in_their_order_and_equals_only_a_result_with_the_same()
     {
-        var other = new Assumption("household.other", "Une autre hypothèse.");
+        var other = new Assumption("household.other", "Une autre hypothèse.", LineItem.TaxesAndContributions);
         var result = new ComparisonResult(Household(), [Line()], [Assumption.EmployerOnEachSide, other], Edition);
 
         result.Assumptions.ShouldBe([Assumption.EmployerOnEachSide, other]);
@@ -84,6 +84,16 @@ public sealed class ComparisonResultTests
         Should.Throw<DomainException>(() => new ComparisonResult(Household(), [Line()], [null!], Edition));
         Should.Throw<DomainException>(() => new ComparisonResult(Household(), [Line()], [Assumption.EmployerOnEachSide, Assumption.EmployerOnEachSide], Edition))
             .Message.ShouldContain("workplace.employer-on-each-side appears twice");
+    }
+
+    [Fact]
+    public void Refuses_an_assumption_that_names_no_line_or_a_line_it_does_not_have()
+    {
+        Should.Throw<DomainException>(() => new ComparisonResult(Household(), [Line()], [new Assumption("household.note", "Une note.")], Edition))
+            .Message.ShouldContain("household.note names no line");
+        Should.Throw<DomainException>(() => new ComparisonResult(Household(), [Line()], [Assumption.TransitRule], Edition))
+            .Message.ShouldContain("transit.rule concerns the line transit, which the comparison does not have");
+        new ComparisonResult(Household(), [Line(), Line(id: LineItem.Transit)], [Assumption.TransitRule], Edition).Assumptions.ShouldBe([Assumption.TransitRule]);
     }
 
     [Fact]

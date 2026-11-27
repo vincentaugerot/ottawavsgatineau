@@ -285,9 +285,24 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
             .Select(value => value.Citation.Source)
             .DistinctBy(source => source.Id)
             .OrderBy(source => source.Id, StringComparer.Ordinal)
-            .Select(source => new LineSourceDto(source.Id, source.Publisher, source.Title, source.Url.OriginalString, ReferenceNames.NameOf(source.Authority)));
-        line.Sources.ShouldBe(cited);
+            .Select(source => (source.Id, source.Publisher, source.Title, source.Url.OriginalString, ReferenceNames.NameOf(source.Authority)));
+        line.Sources.Select(source => (source.Id, source.Publisher, source.Title, source.Url, source.Authority)).ShouldBe(cited);
         line.Sources.ShouldNotBeEmpty();
+        // Each source with the citations of it that the line reads, each once (task 4.6a).
+        foreach (var source in line.Sources)
+        {
+            var expected = values
+                .Select(value => value.Citation)
+                .Where(citation => citation.Source.Id == source.Id)
+                .Distinct()
+                .OrderBy(citation => citation.Location, StringComparer.Ordinal)
+                .ThenBy(citation => citation.RecordedOn)
+                .ThenBy(citation => citation.Quote, StringComparer.Ordinal)
+                .Select(citation => new LineCitationDto(
+                    citation.Quote, citation.Location, citation.RecordedOn, (int)citation.Interpretation.Level,
+                    ReferenceNames.NameOf(citation.Verification.Status), citation.ValidUntil, ReferenceNames.NameOf(citation.ConfidenceOn(Today))));
+            source.Citations.ShouldBe(expected);
+        }
         // Every value of data/2026/ is captured by an agent and waits for the cross-check of the maintainer.
         line.Confidence.Level.ShouldBe(ReferenceNames.ToConfirm);
         line.Confidence.OldestRecordedOn.ShouldBe(values.Min(value => value.Citation.RecordedOn));
@@ -548,18 +563,90 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         problem.Errors.Keys.ShouldBe([field]);
     }
 
+    // A filter that does not read as its type is answered under its field, as the validator names it, so that the site shows it next
+    // to that field (task 4.6a).
     [Theory]
-    [InlineData("?year=abc&income=85000", "Year")]
-    [InlineData("?year=2026&income=abc", "Income")]
-    [InlineData("?year=2026&income=85000&secondIncome=abc", "SecondIncome")]
-    public async Task Rejects_a_filter_that_is_not_a_number_when_it_binds_the_request(string queryString, string field)
+    [InlineData("?year=abc&income=85000", "year", "« abc » n'est pas un nombre entier.")]
+    [InlineData("?year=2026&income=abc", "income", "« abc » n'est pas un montant : écrivez des chiffres, avec un point avant les cents, comme 55000 ou 55000.50.")]
+    [InlineData("?year=2026&income=85000&secondIncome=abc", "secondIncome", "« abc » n'est pas un montant : écrivez des chiffres, avec un point avant les cents, comme 55000 ou 55000.50.")]
+    [InlineData("?year=2026&income=85000&bedrooms=studio&heatingIncluded=oui", "heatingIncluded", "« oui » n'est ni true ni false.")]
+    [InlineData("?year=2026&income=85000&workplace=ottawa&transitTeleworkDays=1.5", "transitTeleworkDays", "« 1.5 » n'est pas un nombre entier.")]
+    public async Task Rejects_a_filter_that_is_not_a_number_when_it_binds_the_request_under_its_field(string queryString, string field, string message)
     {
         await using var app = new AppFactory(database);
 
-        var response = await app.CreateClient().GetAsync(Route + queryString, TestContext.Current.CancellationToken);
+        var problem = await Rejected(app, queryString);
 
-        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
-        (await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken)).ShouldContain(field);
+        problem.Errors.Keys.ShouldBe([field]);
+        problem.Errors[field].ShouldBe([message]);
+    }
+
+    // The messages of the validator are in French, for the person who fills the form of the site (task 4.6a).
+    [Fact]
+    public async Task Writes_each_validation_message_in_french_under_its_field()
+    {
+        await using var app = new AppFactory(database);
+
+        var problem = await Rejected(app, "?year=2026&income=1000000.01&child=2,5,0&car=150000&bedrooms=studio&ottawaNeighbourhood=barrhaven");
+
+        problem.Errors["income"].ShouldBe(["Le revenu d'emploi brut doit être un montant de 0 à 1\u00a0000\u00a0000 $ par an."]);
+        problem.Errors["child[0]"].ShouldBe(["Le tarif journalier d'une place s'écrit en dollars et en cents, plus de 0 $ et au plus 1\u00a0000 $."]);
+        problem.Errors["car[0]"].ShouldBe(["Le kilométrage annuel d'une auto est un nombre entier de kilomètres, de 1 à 100\u00a0000 km."]);
+        problem.Errors["ottawaNeighbourhood"].ShouldBe(
+            ["La SCHL ne publie aucun loyer de studio pour Barrhaven/Nepean (zones rurales), seulement de trois chambres ou plus : choisissez un autre quartier, ou la moyenne de la ville."]);
+    }
+
+    // Each assumption about the household names the lines it concerns, each a line of the response, and each note of a cash flow none
+    // (task 4.6a): the site shows an assumption in the detail of each of its lines.
+    [Theory]
+    [InlineData("?year=2026&income=85000")]
+    [InlineData("?year=2026&income=85000&secondIncome=55000&child=1,5&child=3,5,54&bedrooms=three-bedrooms-or-more&heatingIncluded=false&car=15000&car=8000")]
+    [InlineData("?year=2026&income=55000&workplace=ottawa&bedrooms=one-bedroom&heatingIncluded=true&transitTeleworkDays=2")]
+    [InlineData("?year=2026&income=55000&child=3,5")]
+    public async Task Names_under_each_assumption_the_lines_it_concerns_and_under_no_note_of_the_cash_flow(string queryString)
+    {
+        await using var app = new AppFactory(database);
+
+        var comparison = await Get(app, queryString);
+
+        var lines = comparison.Lines.Select(line => line.Id).ToArray();
+        comparison.Assumptions.ShouldNotBeEmpty();
+        comparison.Assumptions.ShouldAllBe(assumption => assumption.Lines != null && assumption.Lines.Count > 0 && assumption.Lines.All(line => lines.Contains(line)));
+        comparison.Assumptions.Single(assumption => assumption.Id == "sales-tax.basket").Lines.ShouldBe(["sales-tax"]);
+        comparison.CashFlows.SelectMany(cashFlow => cashFlow.Notes).ShouldAllBe(note => note.Lines == null);
+    }
+
+    // Each source of a line lists the citations of it that the line reads (task 4.6a): the line shows the weakest of their levels and the
+    // oldest of their days, and with every value cross-checked, each citation says so (a current price past its last day, such as a rent
+    // on the day of these tests, stays to confirm).
+    [Fact]
+    public async Task Lists_under_each_source_of_a_line_the_citations_it_reads_with_their_day_and_their_grid()
+    {
+        await using var app = new AppFactory(database);
+        var queryString = "?year=2026&income=55000&workplace=ottawa&bedrooms=one-bedroom&heatingIncluded=true&transitTeleworkDays=2&car=15000";
+
+        var captured = await Get(app, queryString);
+        var confirmed = await Get(app, queryString, Confirmed());
+
+        foreach (var line in captured.Lines)
+        {
+            var citations = line.Sources.SelectMany(source => source.Citations).ToArray();
+            line.Sources.ShouldAllBe(source => source.Citations.Count > 0);
+            citations.ShouldAllBe(citation => citation.Verification == "captured" && citation.Confidence == ReferenceNames.ToConfirm);
+            citations.ShouldAllBe(citation => citation.Interpretation >= 1 && citation.Interpretation <= 3 && citation.Quote.Length > 0 && citation.Location.Length > 0);
+            line.Confidence.OldestRecordedOn.ShouldBe(citations.Min(citation => citation.RecordedOn));
+        }
+
+        foreach (var line in confirmed.Lines)
+        {
+            var levels = line.Sources.SelectMany(source => source.Citations).Select(citation => citation.Confidence).Distinct().ToArray();
+            line.Confidence.Level.ShouldBe(
+                levels.Contains(ReferenceNames.ToConfirm) ? ReferenceNames.ToConfirm : levels.Contains(ReferenceNames.Estimate) ? ReferenceNames.Estimate : ReferenceNames.Official);
+            line.Sources.SelectMany(source => source.Citations).ShouldAllBe(citation => citation.Verification != "captured");
+        }
+
+        captured.CashFlows.ShouldHaveSingleItem().Sources.ShouldAllBe(source => source.Citations.Count > 0);
+        captured.Lines.Single(line => line.Id == "rent").Sources.SelectMany(source => source.Citations).ShouldContain(citation => citation.ValidUntil != null);
     }
 
     private static async Task<ComparisonDto> Get(AppFactory app, string queryString, ReferenceCatalog? catalog = null)

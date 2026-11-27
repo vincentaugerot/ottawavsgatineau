@@ -24,6 +24,9 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 });
 // The clock handlers inject instead of reading DateTime.UtcNow (HS010); the host does not register it.
 builder.Services.AddSingleton(TimeProvider.System);
+// A request that ASP.NET Core cannot read throws in every environment, not only in Development, so that BadRequestExceptionHandler
+// answers it with problem details that name the field at fault, such as income=abc (task 4.6a), instead of a 400 without a body.
+builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
 builder.Services.AddExceptionHandler<BadRequestExceptionHandler>();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 builder.Services.AddExceptionHandler<DomainExceptionHandler>();

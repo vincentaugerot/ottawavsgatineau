@@ -214,6 +214,7 @@ export interface components {
         AssumptionDto: {
             id: string;
             text: string;
+            lines?: null | string[];
         };
         BeyondMoneyCitationDto: {
             source: components["schemas"]["BeyondMoneySourceDto"];
@@ -352,6 +353,18 @@ export interface components {
             level: number;
             justification: string;
         };
+        LineCitationDto: {
+            quote: string;
+            location: string;
+            /** Format: date */
+            recordedOn: string;
+            /** Format: int32 */
+            interpretation: number;
+            verification: string;
+            /** Format: date */
+            validUntil?: null | string;
+            confidence: string;
+        };
         LineConfidenceDto: {
             level: string;
             /** Format: date */
@@ -377,6 +390,7 @@ export interface components {
             title: string;
             url: string;
             authority: string;
+            citations: components["schemas"]["LineCitationDto"][];
         };
         NeighbourhoodDto: {
             city: string;

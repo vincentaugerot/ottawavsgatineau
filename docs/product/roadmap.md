@@ -2941,9 +2941,38 @@ HardSlice à l'épreuve : l'outil hors .NET (journal, entrée de 1.2) : le check
 - **Le build** envoie trois requêtes à l'API pour l'édition (une de plus par année plus récente sans foyers types), puis celles de ses pages ; `with-api.ts` relève la limite de débit de l'API qu'il lance, mais pas celle d'une API donnée par `API_URL`.
 - **4.12** ajoute axe, les budgets, le plan du site, la page 404 et les données structurées aux tests de `built-pages.test.ts` ou à côté, et lève le `noindex` de la racine si le serveur de la phase 5 ne redirige pas.
 
+### 4.6a Comparison : ce que le simulateur demande à l'API
+
+- [x] Fait le 2026-11-27. Tâche ajoutée le 2026-11-27 par la décision du mainteneur sur la maquette du simulateur (`../design/maquette/README.md`, « Le simulateur complet », questions 1, 3 et 4), avant la suite de 4.6.
+
+Contexte : la maquette de 4.6 montre trois choses que la page demande et que `GET /comparisons` ne donne pas ; la règle de 4.6 les ajoute par une tâche de l'API, jamais par un calcul du site.
+
+Travail :
+- Les messages des 400 de `GET /comparisons` en français, écrits pour la personne qui remplit le formulaire, et un 400 par champ pour un paramètre qui ne se lit pas (`income=abc`, qui répondait un 400 sans corps).
+- Les postes que touche chaque hypothèse.
+- Les citations de chaque source d'un poste : sa date, son interprétation, sa vérification, son niveau.
+- Les réponses de 200 existantes identiques, aux nouveaux champs près ; `web/src/api/schema.ts` régénéré.
+
+#### Résultat
+
+- **Les messages** : chaque règle du validateur de `CompareHouseholds` écrit son message en français, sans nom de paramètre (le champ du 400 le nomme), les nombres au format du site (« Le revenu d'emploi brut doit être un montant de 0 à 1 000 000 $ par an. », « La SCHL ne publie aucun loyer de studio pour Orléans Est/Ottawa (zones rurales Est), seulement d'une chambre, de deux chambres et de trois chambres ou plus : choisissez un autre quartier, ou la moyenne de la ville. »). Les validateurs des autres slices, que seul le build lit, restent en anglais.
+- **Un paramètre illisible** : `Program.cs` met `RouteHandlerOptions.ThrowOnBadRequest` dans tous les environnements, et `BadRequestExceptionHandler` (`Shared/Http`) répond à l'échec de lecture d'un paramètre de la requête par un problème de validation sous son champ, en français (`{"errors":{"income":["« abc » n'est pas un montant : écrivez des chiffres, avec un point avant les cents, comme 55000 ou 55000.50."]}}`), un seul champ à la fois, le premier qu'ASP.NET Core ne lit pas ; les autres requêtes illisibles gardent leur réponse.
+- **Les postes d'une hypothèse** : `Assumption` porte `Lines`, les identifiants des postes qu'elle touche (`LineItem`), chaque hypothèse du foyer au moins un, chaque note de la trésorerie aucun ; `ComparisonResult` refuse une hypothèse sans poste ou qui nomme un poste absent. La réponse : `assumptions[].lines`, omis pour une note. Par exemple `childcare.days` touche la garde et les impôts (la limite de la déduction), `housing.heating` l'électricité et le chauffage.
+- **Les citations d'un poste** : `LineConfidence` garde les citations de ses valeurs, chacune une fois, par source puis par emplacement (`Citations`, `CitationsOf`). La réponse : `lines[].sources[].citations` et `cashFlows[].sources[].citations`, chacune avec `quote`, `location`, `recordedOn`, `interpretation` (1 à 3), `verification` (`captured`, `counter-checked`, `reviewed`, `disputed`, nouveau dans `ReferenceNames`), `validUntil` (omis pour une valeur d'une année d'imposition) et `confidence`, le niveau du jour calculé par le domaine. Le niveau d'un poste reste le plus faible de ses citations, sa date la plus ancienne (testé).
+- **Les réponses existantes** : 82 requêtes relevées avant et après (les cinq foyers types, des revenus de 0 à 1 000 000 $ avec et sans lieu de travail, des couples, des enfants, des logements, des autos, du transport en commun, `GET /sources`, `GET /housing/neighbourhoods`, `GET /comparisons/archetypes`, `GET /sources/beyond-money`) : 5 identiques octet pour octet, les 77 comparaisons identiques une fois retirés `citations` et `lines`. Leur taille brute triple ou quadruple (le foyer `famille-garderie` passe de 81 à 255 ko, 452 citations ; de 22 à 33 ko compressées pour les foyers types mesurés).
+- `web/src/api/schema.ts` régénéré (`LineCitationDto`, `citations`, `lines`).
+- Check : `bash scripts/check.sh`, code 0 : 2 991 tests unitaires, 91 d'architecture, 241 d'intégration. `pnpm --dir web check`, `build` et `test` : code 0.
+- HardSlice : rien de nouveau ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- **4.6** : le site affiche le message de l'API sous son champ tel quel, sans texte à lui ; il montre les hypothèses d'un poste par `assumptions[].lines`, et ses sources avec leurs citations (date, interprétation, vérification, niveau), sans calcul.
+- **La phase 5** : le serveur compresse les réponses de l'API (gzip ou brotli), plus lourdes depuis cette tâche.
+- Une tâche qui ajoute une hypothèse lui donne ses postes ; un nouveau message du validateur s'écrit en français.
+
 ### 4.6 Le simulateur et son résultat (page d'accueil)
 
-- [ ] À faire.
+- [ ] À faire. Maquette faite et validée le 2026-11-27, avec toutes ses recommandations (`../design/maquette/README.md`, « Décision du mainteneur ») ; ce que l'API devait ajouter est la tâche 4.6a.
 
 Contexte : la page d'accueil de la spec (section 5) : un formulaire court, le résultat sur la même page, le détail de chaque poste, l'URL qui contient le foyer ; la feuille de résultat et le détail d'un poste de la maquette.
 

@@ -19,12 +19,39 @@ public sealed class ExceptionHandlersTests
     {
         var unreadable = new BadHttpRequestException("Failed to read the body.", StatusCodes.Status400BadRequest, new JsonException("A date and time must be an ISO 8601 string with its offset."));
 
-        var (handled, status, problem) = await Handle(services => new BadRequestExceptionHandler(services.GetRequiredService<IProblemDetailsService>()), unreadable);
+        var (handled, status, problem) = await Handle(BadRequestHandler, unreadable);
 
         handled.ShouldBeTrue();
         status.ShouldBe(StatusCodes.Status400BadRequest);
         problem.GetProperty("title").GetString().ShouldBe("The request could not be read.");
         problem.GetProperty("detail").GetString().ShouldBe("A date and time must be an ISO 8601 string with its offset.");
+    }
+
+    [Theory]
+    [InlineData("Nullable<decimal> Income", "abc", "income", "« abc » n'est pas un montant : écrivez des chiffres, avec un point avant les cents, comme 55000 ou 55000.50.")]
+    [InlineData("Nullable<int> TransitTeleworkDays", "1.5", "transitTeleworkDays", "« 1.5 » n'est pas un nombre entier.")]
+    [InlineData("Nullable<bool> HeatingIncluded", "oui", "heatingIncluded", "« oui » n'est ni true ni false.")]
+    [InlineData("Nullable<DateOnly> From", "hier", "from", "« hier » ne se lit pas.")]
+    public async Task Answers_a_parameter_that_does_not_read_as_its_type_with_400_under_its_field(string parameter, string value, string field, string message)
+    {
+        var unreadable = new BadHttpRequestException($"Failed to bind parameter \"{parameter}\" from \"{value}\".", StatusCodes.Status400BadRequest);
+
+        var (handled, status, problem) = await Handle(BadRequestHandler, unreadable);
+
+        handled.ShouldBeTrue();
+        status.ShouldBe(StatusCodes.Status400BadRequest);
+        problem.GetProperty("errors").EnumerateObject().Select(error => error.Name).ShouldBe([field]);
+        problem.GetProperty("errors").GetProperty(field).EnumerateArray().Select(error => error.GetString()).ShouldBe([message]);
+    }
+
+    [Fact]
+    public async Task Shortens_an_unreadable_value_too_long_to_repeat()
+    {
+        var unreadable = new BadHttpRequestException($"Failed to bind parameter \"Nullable<int> Year\" from \"{new string('9', 60)}\".", StatusCodes.Status400BadRequest);
+
+        var (_, _, problem) = await Handle(BadRequestHandler, unreadable);
+
+        problem.GetProperty("errors").GetProperty("year")[0].GetString().ShouldBe($"« {new string('9', 40)}… » n'est pas un nombre entier.");
     }
 
     [Fact]
@@ -63,12 +90,15 @@ public sealed class ExceptionHandlersTests
     {
         var other = new InvalidOperationException("Not an answer of the HTTP pipeline.");
 
-        (await Handle(services => new BadRequestExceptionHandler(services.GetRequiredService<IProblemDetailsService>()), other)).Handled.ShouldBeFalse();
+        (await Handle(BadRequestHandler, other)).Handled.ShouldBeFalse();
         (await Handle(
             services => new ValidationExceptionHandler(services.GetRequiredService<IProblemDetailsService>(), services.GetRequiredService<IOptions<JsonOptions>>()),
             other)).Handled.ShouldBeFalse();
         (await Handle(DomainHandler, other)).Handled.ShouldBeFalse();
     }
+
+    private static BadRequestExceptionHandler BadRequestHandler(IServiceProvider services) =>
+        new(services.GetRequiredService<IProblemDetailsService>(), services.GetRequiredService<IOptions<JsonOptions>>());
 
     private static DomainExceptionHandler DomainHandler(IServiceProvider services) => new(services.GetRequiredService<IProblemDetailsService>());
 
