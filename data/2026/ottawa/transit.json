@@ -1,0 +1,184 @@
+{
+  "year": 2026,
+  "jurisdiction": "ottawa",
+  "subject": "transit",
+  "periods": [
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "Laissez-passer mensuel pour adulte et maximum mensuel pour les tarifs payés par carte de crédit ou de débit, ou acquitté au moyen du portefeuille électronique 34 x tarif de base 0,25 $ 135,00 138,50 2,6% 1 janv. 2026",
+            "location": "Page 411 du PDF (page 392 du budget), « Service de transport en commun – Frais d'utilisation », section « OC Transpo - Tarifs des usagers », ligne du laissez-passer mensuel pour adulte ; la ligne court sur trois lignes du texte, colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-27-ottawa-budget-adopte-2026-page-411",
+            "recordedOn": "2026-11-27",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de 2026 entrent en vigueur le 1er janvier 2026 : la période commence en 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-27"
+            }
+          }
+        },
+        "month": {
+          "value": 1,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "Laissez-passer mensuel pour adulte et maximum mensuel pour les tarifs payés par carte de crédit ou de débit, ou acquitté au moyen du portefeuille électronique 34 x tarif de base 0,25 $ 135,00 138,50 2,6% 1 janv. 2026",
+            "location": "Page 411 du PDF (page 392 du budget), « Service de transport en commun – Frais d'utilisation », section « OC Transpo - Tarifs des usagers », ligne du laissez-passer mensuel pour adulte ; la ligne court sur trois lignes du texte, colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-27-ottawa-budget-adopte-2026-page-411",
+            "recordedOn": "2026-11-27",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de 2026 entrent en vigueur le 1er janvier 2026 : le premier mois de la période est janvier."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-27"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "Laissez-passer mensuel pour adulte et maximum mensuel pour les tarifs payés par carte de crédit ou de débit, ou acquitté au moyen du portefeuille électronique 34 x tarif de base 0,25 $ 135,00 138,50 2,6% 1 janv. 2026",
+            "location": "Page 411 du PDF (page 392 du budget), « Service de transport en commun – Frais d'utilisation », section « OC Transpo - Tarifs des usagers », ligne du laissez-passer mensuel pour adulte ; la ligne court sur trois lignes du texte, colonne « Tarif en $ de 2026 »",
+            "capture": "2026-11-27-ottawa-budget-adopte-2026-page-411",
+            "recordedOn": "2026-11-27",
+            "interpretation": {
+              "level": 3,
+              "justification": "Le budget fixe le tarif de l'année 2026, en vigueur du 1er janvier 2026 jusqu'au tarif que fixera le budget de 2027 : la période finit en 2026, ce que le tableau ne dit pas en toutes lettres."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-27"
+            }
+          }
+        },
+        "month": {
+          "value": 12,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "Laissez-passer mensuel pour adulte et maximum mensuel pour les tarifs payés par carte de crédit ou de débit, ou acquitté au moyen du portefeuille électronique 34 x tarif de base 0,25 $ 135,00 138,50 2,6% 1 janv. 2026",
+            "location": "Page 411 du PDF (page 392 du budget), « Service de transport en commun – Frais d'utilisation », section « OC Transpo - Tarifs des usagers », ligne du laissez-passer mensuel pour adulte ; la ligne court sur trois lignes du texte, colonne « Tarif en $ de 2026 »",
+            "capture": "2026-11-27-ottawa-budget-adopte-2026-page-411",
+            "recordedOn": "2026-11-27",
+            "interpretation": {
+              "level": 3,
+              "justification": "Le budget fixe le tarif de l'année 2026 ; la période finit en décembre, le budget de 2027 fixant les tarifs suivants, ce que le tableau ne dit pas en toutes lettres."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-27"
+            }
+          }
+        }
+      },
+      "adultMonthlyPass": {
+        "value": 138.5,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "Laissez-passer mensuel pour adulte et maximum mensuel pour les tarifs payés par carte de crédit ou de débit, ou acquitté au moyen du portefeuille électronique 34 x tarif de base 0,25 $ 135,00 138,50 2,6% 1 janv. 2026",
+          "location": "Page 411 du PDF (page 392 du budget), « Service de transport en commun – Frais d'utilisation », section « OC Transpo - Tarifs des usagers », ligne du laissez-passer mensuel pour adulte ; la ligne court sur trois lignes du texte, colonne « Tarif en $ de 2026 »",
+          "capture": "2026-11-27-ottawa-budget-adopte-2026-page-411",
+          "recordedOn": "2026-11-27",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix du laissez-passer mensuel pour adulte en 2026, lu tel quel ; le même montant est le maximum d'un mois de passages payés par carte ou par le portefeuille électronique."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-27"
+          }
+        }
+      },
+      "adultSingleFare": {
+        "value": 4.1,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "Tarif pour passage unique adulte (payé par carte) [6] 1 x tarif de base 0,05 $ 4,00 4,10 2,5% 1 janv. 2026",
+          "location": "Page 412 du PDF (page 393 du budget), « Tarifs pour passage unique », ligne du passage unique adulte payé par carte, colonne « Tarif en $ de 2026 »",
+          "capture": "2026-11-27-ottawa-budget-adopte-2026-page-412",
+          "recordedOn": "2026-11-27",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix d'un passage unique adulte payé par carte (portefeuille électronique Presto, carte de crédit ou de débit) en 2026, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-27"
+          }
+        }
+      },
+      "preTeenSingleFare": {
+        "value": 2.05,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "Tarif pour passage unique pour les préadolescents (11- 12 ans) (acquitté au moyen du portefeuille électronique) [7] rabais de 50 % 0,05 $ 2,00 2,05 2,5% 1 janv. 2026",
+          "location": "Page 412 du PDF (page 393 du budget), « Tarifs pour passage unique », ligne des préadolescents ; la ligne court sur trois lignes du texte, l'âge coupé après « 11- », colonne « Tarif en $ de 2026 »",
+          "capture": "2026-11-27-ottawa-budget-adopte-2026-page-412",
+          "recordedOn": "2026-11-27",
+          "interpretation": {
+            "level": 1,
+            "justification": "Prix d'un passage unique d'un préadolescent de 11 ou 12 ans, payé par le portefeuille électronique, en 2026, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-27"
+          }
+        }
+      }
+    }
+  ],
+  "childFreeUpToAge": {
+    "value": 10,
+    "citation": {
+      "source": "ottawa-budget-adopte-2026",
+      "quote": "Tarif pour passage unique enfant (0 à 10 ans) [9] rabais de 100 % - gratuit gratuit - -",
+      "location": "Page 412 du PDF (page 393 du budget), « Tarifs pour passage unique », ligne des enfants de 0 à 10 ans",
+      "capture": "2026-11-27-ottawa-budget-adopte-2026-page-412",
+      "recordedOn": "2026-11-27",
+      "interpretation": {
+        "level": 1,
+        "justification": "Un enfant de 0 à 10 ans voyage gratuitement (rabais de 100 %) : l'âge le plus élevé du passage gratuit est 10 ans."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      }
+    }
+  },
+  "preTeenUpToAge": {
+    "value": 12,
+    "citation": {
+      "source": "ottawa-budget-adopte-2026",
+      "quote": "Tarif pour passage unique pour les préadolescents (11- 12 ans) (acquitté au moyen du portefeuille électronique) [7] rabais de 50 % 0,05 $ 2,00 2,05 2,5% 1 janv. 2026",
+      "location": "Page 412 du PDF (page 393 du budget), « Tarifs pour passage unique », ligne des préadolescents ; la ligne court sur trois lignes du texte, l'âge coupé après « 11- »",
+      "capture": "2026-11-27-ottawa-budget-adopte-2026-page-412",
+      "recordedOn": "2026-11-27",
+      "interpretation": {
+        "level": 1,
+        "justification": "Le tarif des préadolescents vaut de 11 à 12 ans : au-delà, un jeune paie le tarif adulte, le tableau n'ayant aucun autre tarif selon l'âge avant les aînés."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-27"
+      }
+    }
+  }
+}

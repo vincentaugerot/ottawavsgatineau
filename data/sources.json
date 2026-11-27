@@ -1412,6 +1412,60 @@
       "authority": "C",
       "authorityJustification": "Page du Bureau d’assurance du Canada, association privée des assureurs de dommages, source privée reconnue : qui assure quoi au Québec, entre l’assureur public et les assureurs privés, et en Ontario ; aucune valeur n’en est citée.",
       "language": "fr"
+    },
+    {
+      "id": "ottawa-budget-adopte-2026",
+      "publisher": "Ville d’Ottawa",
+      "title": "Budget adopté 2026",
+      "url": "https://documents.ottawa.ca/sites/default/files/2026%20Adopted%20Budget%20Book%20French%20Condensed.pdf",
+      "authority": "A",
+      "authorityJustification": "Budget de la Ville d’Ottawa adopté par le Conseil le 10 décembre 2025 : la Ville fixe les tarifs d’OC Transpo, son service de transport en commun, dont le tableau « Service de transport en commun – Frais d'utilisation » donne les tarifs de 2026 et leur date d’entrée en vigueur ; le site d’OC Transpo refuse l’outil de capture (HTTP 403).",
+      "language": "fr"
+    },
+    {
+      "id": "sto-grille-tarifaire-2026",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Tarifs 2026",
+      "url": "https://www.sto.ca/site/assets/files/2177/n_grille_complete_tarifs_2026_web_-_fr.pdf",
+      "authority": "A",
+      "authorityJustification": "Grille des tarifs de la STO, qui fixe les tarifs de son réseau : les titres de 2026 et leur période de validité, du 1er janvier au 31 décembre.",
+      "language": "fr"
+    },
+    {
+      "id": "sto-tarifs-reguliers",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Tarifs réguliers",
+      "url": "https://www.sto.ca/tarifs/grille/reguliers/",
+      "authority": "A",
+      "authorityJustification": "Page de la STO, qui fixe les tarifs de son réseau : l’abonnement mensuel et le porte-monnaie électronique au tarif régulier, et ce que chacun permet sur le réseau d’OC Transpo.",
+      "language": "fr"
+    },
+    {
+      "id": "sto-tarifs-etudiants",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Tarifs étudiants",
+      "url": "https://www.sto.ca/tarifs/grille/etudiants/",
+      "authority": "A",
+      "authorityJustification": "Page de la STO, qui fixe les tarifs de son réseau : l’abonnement mensuel et le porte-monnaie électronique des étudiants de 20 ans et moins.",
+      "language": "fr"
+    },
+    {
+      "id": "sto-voyager-avec-oc-transpo",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Voyager avec OC Transpo",
+      "url": "https://www.sto.ca/infos-pratiques/services-complementaires/voyager-avec-oc-transpo/",
+      "authority": "A",
+      "authorityJustification": "Page de la STO, partie à l’entente avec OC Transpo : les titres de la STO acceptés ou refusés sur le réseau d’OC Transpo et les titres d’OC Transpo acceptés ou refusés sur le sien ; aucune valeur n’en est citée, elle fonde la règle du passage d’une rive à l’autre (docs/research/transport-en-commun.md).",
+      "language": "fr"
+    },
+    {
+      "id": "sto-programme-fidelite",
+      "publisher": "Société de transport de l’Outaouais",
+      "title": "Programme FIDÉLITÉ",
+      "url": "https://www.sto.ca/tarifs/programme-fidelite/",
+      "authority": "A",
+      "authorityJustification": "Page de la STO sur son abonnement annuel : l’adhésion est fermée et le programme n’est pas reconduit en 2027 ; aucune valeur n’en est citée, elle écarte l’abonnement annuel pour un nouvel arrivant.",
+      "language": "fr"
     }
   ]
 }

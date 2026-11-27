@@ -2414,7 +2414,7 @@ HardSlice à l'épreuve : comme 1.6.
 
 ### 3.12 Données 2026 : le transport en commun et le télétravail
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : le poste « Transport en commun » de la spec : OC Transpo et le passage vers Gatineau, la STO et le passage vers Ottawa. Les jours de télétravail de chaque adulte ne changent ni l'impôt ni les cotisations (complément de D5) : ils comptent pour les trajets. La tâche relève, cite et capture ; elle n'écrit aucun calcul.
 
@@ -2428,6 +2428,41 @@ Travail :
 Critères d'acceptation : ceux de la tâche 1.6, pour ces valeurs ; le « Résultat » donne leur table et la règle proposée du télétravail.
 
 HardSlice à l'épreuve : comme 1.6.
+
+#### Résultat
+
+- **Deux fichiers, 19 valeurs citées**, sans recherche préalable (la tâche l'a faite : [`../research/transport-en-commun.md`](../research/transport-en-commun.md), sources, textes exacts, captures et règle). La forme est dans `data/README.md` (« Le transport en commun ») : les tarifs dans une période d'effet, de janvier à décembre 2026, sans `validUntil` ; les âges hors des périodes.
+
+  | Fichier, chemin | Valeur | Source, capture | Interprétation |
+  |---|---|---|---|
+  | `ottawa/transit`, `$.periods[0].effectiveFrom`, `.effectiveUntil` | janvier à décembre 2026 | `ottawa-budget-adopte-2026`, `2026-11-27-ottawa-budget-adopte-2026-page-411` | 1 (début, « 1 janv. 2026 ») ; 3 (fin, le « Tarif en $ de 2026 ») |
+  | `ottawa/transit`, `$.periods[0].adultMonthlyPass` | 138,50 $ (aussi le maximum mensuel des passages payés par carte) | même source, page 411 | 1 |
+  | `ottawa/transit`, `$.periods[0].adultSingleFare` | 4,10 $ (payé par carte) | même source, `...-page-412` | 1 |
+  | `ottawa/transit`, `$.periods[0].preTeenSingleFare`, `$.preTeenUpToAge` | 2,05 $, de 11 à 12 ans | même source, page 412 | 1 |
+  | `ottawa/transit`, `$.childFreeUpToAge` | 10 ans (gratuit de 0 à 10 ans) | même source, page 412 | 1 |
+  | `gatineau/transit`, `$.periods[0].effectiveFrom`, `.effectiveUntil` | janvier à décembre 2026 (« En vigueur du 1er janvier au 31 décembre ») | `sto-grille-tarifaire-2026`, `2026-11-27-sto-grille-tarifs-2026` | 1 |
+  | `gatineau/transit`, `$.periods[0].adultMonthlyPass` | 116,50 $ | `sto-tarifs-reguliers`, `2026-11-27-sto-tarifs-reguliers` | 1 |
+  | `gatineau/transit`, `$.periods[0].adultSingleFare` | 4,00 $ (porte-monnaie électronique) | même source et capture | 1 |
+  | `gatineau/transit`, `$.periods[0].studentMonthlyPass`, `.studentSingleFare`, `$.studentUpToAge` | 71,00 $, 2,80 $, jusqu'à 20 ans | `sto-tarifs-etudiants`, `2026-11-27-sto-tarifs-etudiants` | 1 |
+  | `gatineau/transit`, `$.childFreeUpToAge` | 12 ans (accompagné d'une personne qui paie) | `sto-grille-tarifaire-2026`, même capture | 3 (l'enfant supposé accompagné) |
+
+  Aucune valeur ne reste « À confirmer » par manque de source ; chacune l'est par sa vérification, tant que le mainteneur ne l'a pas contre-vérifiée.
+- **OC Transpo refuse l'outil** (`octranspo.com` et `ottawa.ca`, HTTP 403 à Chromium comme à `--http`) : ses tarifs viennent du budget adopté le 10 décembre 2025 par le Conseil de la Ville d'Ottawa, qui les fixe, sur `documents.ottawa.ca`, qui sert l'outil (PDF de 416 pages, pages 1, 411, 412 et 413 capturées par `--pdf-page`, la même empreinte de fichier). Aucune capture du mainteneur n'a été nécessaire.
+- **Entre les deux réseaux** (page de la STO « Voyager avec OC Transpo », partie à l'entente) : un abonnement mensuel de l'un vaut sur l'autre et sur l'O-Train sans supplément ; un passage se paie au réseau où il commence, sa correspondance vaut sur l'autre (deux heures pour le PME de la STO), et ni le PME ni le portefeuille Presto ne commencent un trajet sur l'autre réseau. L'abonnement annuel FIDÉLITÉ de la STO (12 × 104,85 $) est fermé aux nouvelles adhésions et ne sera pas reconduit en 2027 : écarté.
+- **La règle proposée, une hypothèse à faire valider par le mainteneur** :
+  - **Transport en commun d'un adulte** : ses jours au bureau, 5 moins ses jours de télétravail, chacun un aller-retour, soit 2 × jours × 52 passages par an. Sur sa rive (son lieu de travail du même côté, ou absent) : le moins cher de 12 laissez-passer de son réseau et de ses passages au tarif adulte (à Ottawa, c'est le maximum mensuel de Presto). D'une rive à l'autre : le moins cher de 12 laissez-passer du réseau de sa rive, valides sur les deux, et de la moitié de ses passages à chaque réseau. Cinq jours de télétravail : rien. Exemples par an : 5 jours au bureau, 1 662,00 $ à Ottawa et 1 398,00 $ à Gatineau, sur sa rive comme d'une rive à l'autre (le laissez-passer) ; 3 jours, 1 279,20 $ et 1 248,00 $ sur sa rive, 1 263,60 $ d'une rive à l'autre des deux côtés ; le laissez-passer devient le moins cher à partir de 4 jours.
+  - **Ce qu'elle suppose** : le tarif adulte régulier ; les trajets au travail seulement ; 52 semaines au bureau, sans vacances ni jours fériés ; des passages payés par carte ou au PME, sans le prix des cartes ; un bureau desservi par OC Transpo ou la STO ; le titre du réseau de sa rive. **Question au mainteneur** : un adulte d'Ottawa qui travaille à Gatineau peut-il prendre l'abonnement de la STO, moins cher et valide sur OC Transpo (1 398,00 $ au lieu de 1 662,00 $ à 5 jours) ? Aucune page capturée ne dit s'il vaut pour un trajet qui reste à Ottawa.
+  - **Télétravail et auto** : le foyer donne le kilométrage annuel de chaque auto télétravail compris ; les jours de télétravail ne le changent pas, et le même kilométrage vaut des deux côtés : aucune source ne donne la distance d'un trajet, et un kilométrage calculé serait une valeur inventée.
+  - **Les enfants** : la spec ne compte que le transport en commun des adultes ; ce qu'un enfant paie est relevé dans les fichiers (à Ottawa, gratuit jusqu'à 10 ans, 2,05 $ à 11 et 12 ans, le tarif adulte ensuite, et le passage gratuit des 11 à 18 ans hors des heures de classe à compter du 1er juillet 2026, une note sans prix ; à Gatineau, gratuit jusqu'à 12 ans accompagné, puis le tarif étudiant jusqu'à 20 ans) et n'entre au calcul que sur décision du mainteneur.
+- **Le registre** : 163 sources (six nouvelles, toutes d'autorité A : `ottawa-budget-adopte-2026`, `sto-grille-tarifaire-2026`, `sto-tarifs-reguliers`, `sto-tarifs-etudiants`, et `sto-voyager-avec-oc-transpo` et `sto-programme-fidelite`, qui fondent la règle sans valeur citée). Neuf captures.
+- `bash scripts/check.sh` : code 0 (2 615 tests unitaires, 91 d'architecture, 169 d'intégration) ; le catalogue charge les deux fichiers, chaque citation est dans sa capture et la période est bien formée (`EffectivePeriods`).
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des données et des documents, et le format a accepté chaque valeur (les tarifs prennent la forme des périodes d'effet, les âges des valeurs citées).
+
+#### Ce qui change les tâches suivantes
+
+- 3.13 : aucun oracle des transporteurs (aucun calculateur de tarif trouvé, le site d'OC Transpo refuse l'outil) ; les lignes du transport en commun se vérifient par leur feuille et leurs citations. Le cas de la personne seule de 55 000 $ qui travaille de l'autre côté trois jours par semaine donne, selon la règle proposée, 1 263,60 $ des deux côtés ; le foyer gagne, pour chaque adulte, s'il va au travail en transport en commun et ses jours de télétravail.
+- 3.14 lit `ottawa/transit` et `gatineau/transit` dans le contrat de `Transportation` : la période qui couvre chaque mois de l'année, `adultMonthlyPass` et `adultSingleFare` de chaque réseau, selon la règle ci-dessus et la réponse du mainteneur à sa question ; les valeurs des enfants ne sont lues que s'il décide de compter leur transport. Ses hypothèses disent ce que la règle suppose. Le kilométrage d'une auto ne dépend pas du télétravail.
+- Une année de plus : relever le budget adopté de la Ville d'Ottawa et la grille de la STO de l'année, chacun avec sa capture ; une baisse ou une hausse en cours d'année ajoute une période.
 
 ### 3.13 Cas de référence et oracles 2026 : l'auto et le transport en commun
 

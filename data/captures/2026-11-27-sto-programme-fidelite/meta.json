@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-sto-programme-fidelite",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.sto.ca/tarifs/programme-fidelite/",
+  "finalUrl": "https://www.sto.ca/tarifs/programme-fidelite/",
+  "capturedAt": "2026-11-27T09:51:37.637Z",
+  "httpStatus": 200,
+  "title": "Programme FIDÉLITÉ | STO",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "e3a063c3fb7f9455777c20a6df875343cef203ab44f6f38253b9f92631ebe438",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

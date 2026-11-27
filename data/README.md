@@ -112,6 +112,15 @@ Une catégorie du panier sans règle propre a le taux général de son côté.
 
 La prime, le prix de l'essence et tout prix courant portent `validUntil` ; un droit fixé pour l'année n'en porte pas.
 
+## Le transport en commun
+
+Écrit par la tâche 3.12 ([`docs/research/transport-en-commun.md`](../docs/research/transport-en-commun.md), qui donne la règle proposée du poste). Un fichier par réseau, `ottawa/transit` (OC Transpo, tarifs du budget adopté de la Ville d'Ottawa) et `gatineau/transit` (STO), en dollars :
+
+- `periods` : les tarifs par période d'effet, une seule en 2026 (janvier à décembre), sans `validUntil`, comme un tarif d'électricité : `adultMonthlyPass`, le laissez-passer mensuel au tarif adulte régulier (à Ottawa, aussi le maximum d'un mois de passages payés par carte) ; `adultSingleFare`, un passage adulte payé par carte (Ottawa) ou par le porte-monnaie électronique (Gatineau) ; à Ottawa, `preTeenSingleFare`, le passage d'un préadolescent ; à Gatineau, `studentMonthlyPass` et `studentSingleFare`, les tarifs d'un étudiant à temps complet ;
+- les âges, hors des périodes : `childFreeUpToAge`, l'âge le plus élevé du passage gratuit d'un enfant (à Gatineau, accompagné d'une personne qui paie) ; à Ottawa, `preTeenUpToAge`, la fin du tarif des préadolescents, le tarif adulte valant au-delà ; à Gatineau, `studentUpToAge`, la fin du tarif étudiant.
+
+Ce qui vaut entre les deux réseaux (un abonnement accepté sur les deux, un passage payé au réseau où il commence) est une règle, sans valeur : elle est citée dans la recherche. Les valeurs des enfants ne servent au calcul que si le transport des enfants est compté (la spec ne compte que celui des adultes).
+
 ## Estimations
 
 Une valeur qu'aucune source ne donne pour le foyer, et que la comparaison estime, cite une source d'autorité D, « notre estimation » (D3) :

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-sto-tarifs-etudiants",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.sto.ca/tarifs/grille/etudiants/",
+  "finalUrl": "https://www.sto.ca/tarifs/grille/etudiants/",
+  "capturedAt": "2026-11-27T09:51:28.410Z",
+  "httpStatus": 200,
+  "title": "Tarifs étudiants | STO",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "6f8f53374d23feeee093c6467a087bac53f222cf5b2103e15d283f66bb306163",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
