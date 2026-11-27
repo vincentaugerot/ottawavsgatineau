@@ -11,6 +11,7 @@ export const pages = {
   archetypes: { fr: "/fr/foyers-types/", en: "/en/household-types/" },
   neighbourhoods: { fr: "/fr/quartiers/", en: "/en/neighbourhoods/" },
   beyondMoney: { fr: "/fr/au-dela-de-l-argent/", en: "/en/beyond-money/" },
+  method: { fr: "/fr/methode/", en: "/en/method/" },
 } as const satisfies Record<string, Readonly<Record<Locale, string>>>;
 
 export type Page = keyof typeof pages;

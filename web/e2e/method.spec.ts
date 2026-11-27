@@ -1,0 +1,122 @@
+// The page Méthode et sources from end to end (task 4.10): the site served as built, the API of the same commit, a browser. Every
+// source of GET /sources on the page, with its authority, its document and each citation with its text and its level as the API
+// serves them; the line items named as GET /comparisons names them; each case of an archetype linked to it; the edition of the
+// comparisons; and the page accessible and within its width.
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import type { Schemas } from "../src/api/client.ts";
+import { archetypePathOf, pathOf } from "../src/i18n/pages.ts";
+import { cashFlow, postes } from "../src/method/postes.ts";
+
+type Source = Schemas["SourceDto"];
+type Archetype = Schemas["HouseholdArchetypeDto"];
+type Comparison = Schemas["ComparisonDto"];
+
+const api = process.env.API_URL ?? "";
+const en = JSON.parse(readFileSync(new URL("../src/i18n/en.json", import.meta.url), "utf8")) as { method: { lead: string } };
+
+async function fromApi<T>(path: string): Promise<T> {
+  const response = await fetch(new URL(path, api));
+  expect(response.status, path).toBe(200);
+  return (await response.json()) as T;
+}
+
+/** The year of the site, read from its wordmark on the page. */
+async function open(page: Page): Promise<number> {
+  await page.goto(pathOf("method", "fr"));
+  return Number(await page.locator("[data-year]").textContent());
+}
+
+test("shows every source of the API, with its authority, its document and each citation with its text and its level as served", async ({ page }) => {
+  test.setTimeout(120_000);
+  await open(page);
+  const sources = await fromApi<Source[]>("/sources");
+  expect(sources.length).toBeGreaterThan(0);
+  // What the page writes of each source, read at once in the browser: 782 citations in 2026, too many for one locator each.
+  const shown = await page.locator("[data-source]").evaluateAll((articles) =>
+    articles.map((article) => ({
+      id: article.getAttribute("data-source"),
+      authority: article.querySelector("h4 [data-authority]")?.textContent,
+      title: article.querySelector("h4 a")?.textContent,
+      url: article.querySelector("h4 a")?.getAttribute("href"),
+      publisher: article.querySelector(".src-pub")?.textContent,
+      citations: [...article.querySelectorAll("[data-citation]")].map((citation) => ({
+        quote: citation.querySelector("q")?.textContent,
+        level: [...(citation.querySelector(".level")?.classList ?? [])].find((name) => name.startsWith("level--"))?.slice("level--".length),
+      })),
+    })),
+  );
+  const authorities = ["A", "B", "C", "D"];
+  const expected = [...sources]
+    .sort((first, second) => authorities.indexOf(first.authority) - authorities.indexOf(second.authority))
+    .map((source) => ({
+      id: source.id,
+      authority: source.authority,
+      title: source.title,
+      url: source.url,
+      publisher: source.publisher,
+      citations: source.citations.map((citation) => ({ quote: citation.quote, level: citation.confidence })),
+    }));
+  expect(shown).toEqual(expected);
+});
+
+test("names each line item as the comparisons do, and links the cases of each archetype to its page", async ({ page }) => {
+  test.setTimeout(120_000);
+  const year = await open(page);
+  const archetypes = await fromApi<Archetype[]>(`/comparisons/archetypes?year=${year}`);
+  const labels = new Map<string, string>();
+  for (const archetype of archetypes) {
+    const comparison = await fromApi<Comparison>(`/comparisons?${archetype.query}`);
+    for (const line of comparison.lines) {
+      labels.set(line.id, line.label);
+    }
+  }
+  await expect(page.locator("[data-poste]")).toHaveCount(postes.length);
+  for (const poste of postes.filter((candidate) => candidate !== cashFlow)) {
+    await expect(page.locator(`[data-poste="${poste}"] > h3`)).toHaveText(labels.get(poste) ?? "-");
+  }
+  for (const archetype of archetypes) {
+    for (const caseId of [archetype.ottawaCase, archetype.gatineauCase]) {
+      const item = page.locator(`[data-poste="taxes-and-contributions"] [data-reference-case="${caseId}"]`);
+      await expect(item.locator(`a[data-archetype="${archetype.code}"]`)).toHaveAttribute("href", archetypePathOf(archetype.code, "fr"));
+    }
+  }
+});
+
+test("gives the edition of the comparisons: their years and their whole fingerprint", async ({ page }) => {
+  const year = await open(page);
+  const [first] = await fromApi<Archetype[]>(`/comparisons/archetypes?year=${year}`);
+  const comparison = await fromApi<Comparison>(`/comparisons?${first?.query ?? ""}`);
+  await expect(page.locator("[data-edition-fingerprint]")).toHaveText(comparison.edition.fingerprint);
+  await expect(page.locator("[data-edition-years]")).toHaveText(comparison.edition.years.join(", "));
+});
+
+test("leads from the oracle of a case to its source", async ({ page }) => {
+  await open(page);
+  const link = page.locator('[data-poste="taxes-and-contributions"] [data-oracle="cra-cdrp"] > a').first();
+  await expect(link).toHaveAttribute("href", "#source-cra-cdrp");
+  await link.click();
+  await expect(page.locator("#source-cra-cdrp")).toBeInViewport();
+});
+
+test("has the English page, its layout alone until the launch", async ({ page }) => {
+  await page.goto(pathOf("method", "en"));
+  await expect(page.locator(".lead")).toHaveText(en.method.lead);
+  await expect(page.locator("[data-poste]")).toHaveCount(0);
+});
+
+test("is accessible (axe), every block open", async ({ page }) => {
+  test.setTimeout(240_000);
+  await open(page);
+  await page.locator("details").evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.slice(0, 5).map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
+});
+
+test("holds in its width, every block open", async ({ page }) => {
+  await open(page);
+  await page.locator("details").evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

@@ -1,0 +1,46 @@
+---
+// The page Méthode et sources (task 4.10, spec, section 5): the grid of confidence explained, each line item with its reference
+// cases and their oracles, read from data/reference-cases/ at build time, the methods of the estimates, the edition of the data,
+// what the site does not cover, then every source of GET /sources with its authority, what cites it and each of its citations
+// with its level as the API computed it (D3, D5, D8). No island, no script. The English page keeps its layout and says that its
+// content comes after the launch (D10).
+import "../styles/simulator.css";
+import "../styles/archetypes.css";
+import "../styles/beyond-money.css";
+import "../styles/method.css";
+import Layout from "../layouts/Layout.astro";
+import { archetypePathOf, beyondMoneyPointHref, messagesOf, pathOf, type Locale } from "../i18n/index.ts";
+import { published } from "../i18n/locales.ts";
+import { methodData } from "../method/data.ts";
+import { renderMethod, type MethodContext } from "../method/render.ts";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const messages = messagesOf(locale);
+const m = messages.method;
+const html = published[locale]
+  ? renderMethod(await methodData(), {
+      t: messages.simulator,
+      m,
+      archetypeHref: (code) => archetypePathOf(code, locale),
+      pointHref: (id) => beyondMoneyPointHref(id, locale),
+      neighbourhoodsHref: pathOf("neighbourhoods", locale),
+      beyondMoneyHref: pathOf("beyondMoney", locale),
+    } satisfies MethodContext)
+  : "";
+---
+
+<Layout locale={locale} page="method" title={m.title} description={m.description}>
+  <section class="hero arch-hero" aria-labelledby="titre">
+    <div class="container">
+      <div>
+        <h1 id="titre">{m.heading}</h1>
+        <p class="lead">{m.lead}</p>
+      </div>
+    </div>
+  </section>
+  {published[locale] && <div class="container arch-page bm-page mt-page" data-method-page set:html={html} />}
+</Layout>

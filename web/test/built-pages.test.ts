@@ -6,6 +6,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import en from "../src/i18n/en.json";
 import fr from "../src/i18n/fr.json";
 import { assumptionPoints } from "../src/beyond-money/links.ts";
+import { readReferenceCases } from "../src/method/cases.ts";
+import { cashFlow, posteOf, postes } from "../src/method/postes.ts";
 import { archetypePathOf, cityPathOf, locales, messagesOf, neighbourhoodPathOf, pages, pairPathOf, pathOf, type Locale, type Page } from "../src/i18n/index.ts";
 import { published } from "../src/i18n/locales.ts";
 
@@ -198,6 +200,7 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
       ["archetypes", t.nav.archetypes],
       ["neighbourhoods", t.nav.neighbourhoods],
       ["beyondMoney", t.nav.beyondMoney],
+      ["method", t.nav.method],
     ];
     for (const [page, label] of navigation) {
       const current = page !== entry.page ? "" : entry.nested ? ' aria-current="true"' : ' aria-current="page"';
@@ -496,5 +499,96 @@ describe("the English page beyond money", () => {
     const html = pageAt(pathOf("beyondMoney", "en"));
     expect(textOf(html)).toContain(en.beyondMoney.lead);
     expect(html).not.toContain("data-point");
+  });
+});
+
+describe("the French page Méthode et sources", () => {
+  const html = existsSync(fileOf(pathOf("method", "fr"))) ? pageAt(pathOf("method", "fr")) : "";
+  const year = Number(/<span class="yr" data-year>(\d{4})<\/span>/.exec(html)?.[1]);
+  const postesOnPage = [...html.matchAll(/<article class="mt-poste" id="poste-([^"]+)" data-poste="\1"[^>]*>([\s\S]*?)<\/article>/g)].map((match) => ({
+    poste: match[1] ?? "",
+    body: match[2] ?? "",
+  }));
+
+  it("has its title, its description, its heading and the index of its sections", () => {
+    expect(html).toContain(`<title>${fr.method.title}</title>`);
+    expect(html).toContain(`<meta name="description" content="${fr.method.description}">`);
+    expect(textOf(html)).toContain(fr.method.lead);
+    const index = /<nav class="bm-index mt-index"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? "";
+    const anchors = [...index.matchAll(/<a href="#([^"]+)">/g)].map((match) => match[1] ?? "");
+    expect(anchors).toEqual(["grille", "postes", "methodes", "edition", "hors-champ", "sources"]);
+    for (const anchor of anchors) {
+      expect(html).toContain(`<section class="mt-section" id="${anchor}"`);
+    }
+  });
+
+  it("explains the grid, and counts the citations of the day by level", () => {
+    for (const letter of ["A", "B", "C", "D"]) {
+      expect(html).toMatch(new RegExp(`<dt><abbr title="[^"]+" data-authority>${letter}</abbr>`));
+    }
+    expect(textOf(html)).toMatch(/Au \d{1,2}(er)? [a-zéû]+ \d{4}, l’API compte [\d ]+ valeurs citées dans les données du calcul : /);
+  });
+
+  it("links each reference case of the year to each line item whose lines it has, and only to them", () => {
+    const cases = readReferenceCases(year);
+    expect(postesOnPage.map((item) => item.poste)).toEqual(postes);
+    for (const { poste, body } of postesOnPage) {
+      const expected = cases.filter((item) => item.lines.some((line) => posteOf(line.id) === poste)).map((item) => item.id);
+      expect(expected.length, poste).toBeGreaterThan(0);
+      expect([...body.matchAll(/data-reference-case="([^"]+)"/g)].map((match) => match[1]), poste).toEqual(expected);
+      for (const id of expected) {
+        expect(body).toContain(`href="https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/reference-cases/${year}/${id}.md" rel="noreferrer" data-worksheet>`);
+      }
+    }
+  });
+
+  it("says that no oracle checks the lines of the cost of living, and names the oracles of the others", () => {
+    const withoutOracle = ["rent", "electricity-and-heating", "sales-tax", "car", "transit"];
+    for (const { poste, body } of postesOnPage) {
+      expect(body.includes("data-no-oracle"), poste).toBe(withoutOracle.includes(poste));
+      expect(body.includes('class="mt-oracle"'), poste).toBe(!withoutOracle.includes(poste));
+    }
+    expect(postesOnPage.find((item) => item.poste === cashFlow)?.body).toContain('data-oracle="cra-cdrp"');
+  });
+
+  it("links the cases of each archetype to its page", () => {
+    for (const code of archetypeCodes) {
+      expect(html).toContain(`<a href="${archetypePathOf(code, "fr")}" data-archetype="${code}">`);
+    }
+  });
+
+  it("gives the whole fingerprint of the edition, the one of the footer", () => {
+    const fingerprint = /<span class="num" title="([0-9a-f]{64})" data-fingerprint>/.exec(html)?.[1] ?? "-";
+    expect(html).toContain(`data-edition-fingerprint>${fingerprint}</code>`);
+    expect(html).toContain(`<dd data-edition-year>${year}</dd>`);
+  });
+
+  it("says what the site does not cover, and that it is an estimate, not tax advice", () => {
+    for (const item of Object.values(fr.method.notCovered.items)) {
+      expect(textOf(html)).toContain(item);
+    }
+    expect(html).toContain(`<strong>${fr.method.notCovered.disclaimer}</strong>`);
+  });
+
+  it("lists every source by authority, each with what cites it and a level for each citation", () => {
+    const sources = [...html.matchAll(/<article class="mt-source" id="source-([^"]+)" data-source="\1"[^>]*>([\s\S]*?)<\/article>/g)];
+    // The sources of the registry of 2026 (task 4.0): the end-to-end tests compare them to GET /sources.
+    expect(sources.length).toBeGreaterThanOrEqual(189);
+    for (const [, id, body = ""] of sources) {
+      expect(body, id).toMatch(/<h4 id="[^"]+"><abbr title="[^"]+" data-authority>[A-D]<\/abbr> <a href="https?:[^"]+" rel="noreferrer">/);
+      expect(body, id).toMatch(/<p class="mt-uses" data-uses>[^<]+/);
+      for (const citation of body.match(/<li data-citation>[\s\S]*?<\/li>/g) ?? []) {
+        expect(citation, id).toMatch(/<q>[^<]+<\/q>/);
+        expect(citation, id).toMatch(/<span class="level level--(official|estimate|to-confirm)">[^<]+<\/span>/);
+      }
+    }
+  });
+});
+
+describe("the English page Méthode et sources", () => {
+  it("has the layout alone until the launch", () => {
+    const html = pageAt(pathOf("method", "en"));
+    expect(textOf(html)).toContain(en.method.lead);
+    expect(html).not.toContain("data-poste");
   });
 });

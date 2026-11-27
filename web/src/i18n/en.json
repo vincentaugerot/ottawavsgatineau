@@ -10,7 +10,8 @@
     "home": "Compare",
     "archetypes": "Household types",
     "neighbourhoods": "Neighbourhoods",
-    "beyondMoney": "Beyond money"
+    "beyondMoney": "Beyond money",
+    "method": "Method and sources"
   },
   "footer": {
     "computedOn": "Computed on",
@@ -151,6 +152,134 @@
     "citations": "The {count} citations, their sources and their level",
     "justification": "Interpretation: {justification}",
     "levelsOn": "The confidence level of each citation is that of {date}, computed by the API from the authority of its source, its interpretation and its verification."
+  },
+  "method": {
+    "title": "Method and sources: where each figure of Ottawa vs Gatineau comes from",
+    "description": "The grid of confidence, each source with its authority, its citations and their level, each line item with its reference cases and their oracles, the edition of the data and what the site does not cover.",
+    "heading": "Method and sources",
+    "lead": "The English version comes after the launch. The method and the sources are in French for now.",
+    "index": "On this page",
+    "separator": ", ",
+    "grid": {
+      "heading": "The grid of confidence",
+      "lead": "The confidence of a value has three measures, set by us and each justified in one sentence. The level shown follows from them: the API computes it, nobody writes it by hand.",
+      "authority": "The authority of the source",
+      "authorityLead": "Set once per source, in the registry of the sources.",
+      "authorities": {
+        "A": "The body that sets the value: a law, a regulation, a schedule or a form of the Canada Revenue Agency or of Revenu Québec, a rate schedule, a decision of the Ontario Energy Board.",
+        "B": "A public body that measures the value without setting it, such as the Canada Mortgage and Housing Corporation or Statistics Canada.",
+        "C": "A recognized private source, such as a well-known tax calculator or an industry report.",
+        "D": "Our own estimate, when nobody publishes the value for a household: its method is written in the repository."
+      },
+      "interpretation": "The interpretation",
+      "interpretationLead": "On each citation: how the value reads in its source.",
+      "interpretations": {
+        "one": "The value is read as it is in the quoted text: a rate, a threshold, a fare.",
+        "two": "It is derived by a simple, written calculation: a proration, a monthly amount made yearly, a published indexation.",
+        "three": "It is a rule interpreted from a text, such as the treatment of a resident of Gatineau who works in Ottawa: it needs the review of the maintainer."
+      },
+      "verification": "The verification",
+      "verificationLead": "On each citation: who recorded it, and who read it again.",
+      "verifications": {
+        "captured": "Recorded by an agent with the capture tool of the repository, which keeps the page or the document, its text and its fingerprint.",
+        "counter-checked": "Found again by the maintainer from the source, without starting from the first capture.",
+        "reviewed": "An interpreted rule, read and accepted by the maintainer.",
+        "disputed": "The maintainer did not find it again: it waits for a new capture."
+      },
+      "level": "The level shown",
+      "levels": {
+        "to-confirm": "The citation is not counter-checked yet, or it is disputed, or it is an interpreted rule without review, or a current price whose date of validity has passed.",
+        "official": "Otherwise, for a source that sets or measures the value (authority A or B).",
+        "estimate": "Otherwise, for a private source or our estimate (authority C or D)."
+      },
+      "line": "A line item of the result takes the lowest level of its values (Official, then Estimate, then To confirm) and the oldest day of record. The values of a tax year do not age; a current price, such as a rent, gasoline or an insurance premium, has a date of validity.",
+      "today": "On {date}, the API counts {count} cited values in the data of the calculation: {levels}.",
+      "todayLevel": "{count} at the level « {level} »",
+      "procedure": "The procedure of counter-checking of the maintainer"
+    },
+    "postes": {
+      "heading": "Each line item and its reference cases",
+      "lead": "Each calculation starts from reference cases written by hand before the code: a household, a worksheet line by line on the official forms, and its expected amounts to the cent. When an official calculator exists, it serves as an oracle: its amounts are recorded with the capture tool and compared with those of the case, and a gap over a dollar has its explanation. The tests of the calculation compare each line of each case to the cent.",
+      "summary": "{cases} reference cases of {year}, {comparisons} amounts compared with {oracles} calculators.",
+      "format": "The format of the reference cases and the identifiers of their lines",
+      "indexLabel": "The line items",
+      "cases": "{count} reference cases have lines of this line item.",
+      "caseOne": "One reference case has lines of this line item.",
+      "noOracle": "No oracle checks this line item: no official calculator computes it for a household. Each line is checked by the worksheet of its case and by the citations of its values, which give their source and their capture.",
+      "neighbourhoods": "The rents of each neighbourhood, their reliability grade and their source",
+      "cashFlow": "It is not a line item of the result: the cash flow of whoever works on the other side of the river does not change what is left in the year, but its lines are in the cases of the commuter and of the reverse case.",
+      "lines": "{count} lines of the line item",
+      "lineOne": "One line of the line item",
+      "verification": "Verification: {status}, on {date}",
+      "sheet": "Its worksheet",
+      "archetype": "Household type: {name}",
+      "oracle": "{count} amounts compared",
+      "oracleOne": "one amount compared",
+      "explained": "The {count} gaps that the case explains",
+      "explainedOne": "The gap that the case explains",
+      "withinDollar": "An amount compared without explanation is within a dollar of its oracle, as the tests of the cases require; the worksheet of each case gives each of its amounts.",
+      "capture": "its record, capture {capture}",
+      "adult": "the income of adult {n}",
+      "counterChecked": "record redone by the maintainer on {date}",
+      "comparison": "oracle {oracle}, case {expected}, gap {gap}",
+      "explanation": "Explanation of the gap: {explanation}",
+      "noCaseOracle": "No oracle compares the lines of this line item for this case: they are checked by its worksheet."
+    },
+    "methods": {
+      "heading": "The methods of the estimates",
+      "lead": "A value that nobody publishes for a household is our estimate ({authority}, authority D): its method is written in the repository, and each value it gives cites the public data it reads, with its capture. The basket of the sales taxes is the same on both sides of the river; the car insurance is an average premium, not that of the household.",
+      "values": "The {count} values it gives, and their level",
+      "valueOne": "The value it gives, and its level"
+    },
+    "edition": {
+      "heading": "The edition of the data",
+      "lead": "The reference data are files of the repository, one per year, jurisdiction and subject, validated when the API starts. Their fingerprint changes with the smallest byte changed: two pages of the same fingerprint read the same data. The footer of each page gives its first eight characters.",
+      "year": "Year of the site",
+      "years": "Years of the data",
+      "fingerprint": "Fingerprint",
+      "short": "(« {short} » in the footer of the pages)",
+      "computedOn": "Computed on",
+      "recompute": "Compute the fingerprint again from a copy of the repository"
+    },
+    "notCovered": {
+      "heading": "What the site does not cover",
+      "lead": "The site compares a household of tenant employees who live all year long on one side of the river. It does not count:",
+      "items": {
+        "owners": "owners: the purchase, the land transfer tax, the property tax;",
+        "incomes": "the self-employed, investment income, retirees and students;",
+        "arrival": "the year of arrival, a partial residence, and the waiting period of health insurance in dollars (beyond money describes it);",
+        "municipalities": "the other municipalities of the region, such as Chelsea, Cantley or Rockland;",
+        "advice": "personal tax or financial advice: the site estimates, it does not advise;",
+        "report": "the detailed report, accounts and saved scenarios: the waitlist of the report sends no email;",
+        "english": "English, which comes after the launch."
+      },
+      "disclaimer": "An estimate, not tax advice.",
+      "disclaimerText": "Each amount is that of a household described by its assumptions, computed on the published rules and rates of the year. Your actual tax, benefits and expenses depend on your situation: confirm them with the Canada Revenue Agency, Revenu Québec or a professional. The site is independent, without advertising or tracking cookies.",
+      "beyondMoney": "What changes without being an amount: beyond money"
+    },
+    "sources": {
+      "heading": "The sources",
+      "lead": "The {count} sources of the registry, by authority: their publisher, their document, why they have this authority, what cites them, and each value the calculation reads from them, with its exact text, its grid and its level on {date}.",
+      "group": "Authority {authority}: {name}",
+      "groupCount": "{count} sources",
+      "groupOne": "One source",
+      "authority": "Its authority: {justification}",
+      "usedBy": "Cited by {uses}.",
+      "usesSeparator": "; ",
+      "values": "{count} values of the calculation",
+      "valueOne": "one value of the calculation",
+      "forms": "the forms of {count} reference cases",
+      "formOne": "the forms of one reference case",
+      "oracles": "the oracles of {count} reference cases",
+      "oracleOne": "the oracles of one reference case",
+      "points": "beyond money:",
+      "unused": "In the registry without a citation: no value of the calculation, no reference case and no point beyond money cites it today. It documents a research of the repository.",
+      "citations": "The {count} cited values, their grid and their level",
+      "citationOne": "The cited value, its grid and its level",
+      "value": "value read {value}",
+      "justification": "Interpretation: {justification}",
+      "capture": "Its capture: {capture}"
+    }
   },
   "simulator": {
     "skip": "Skip to the simulator",

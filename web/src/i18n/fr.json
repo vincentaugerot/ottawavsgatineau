@@ -10,7 +10,8 @@
     "home": "Comparer",
     "archetypes": "Foyers types",
     "neighbourhoods": "Quartiers",
-    "beyondMoney": "Au-delà de l’argent"
+    "beyondMoney": "Au-delà de l’argent",
+    "method": "Méthode et sources"
   },
   "footer": {
     "computedOn": "Calculé le",
@@ -151,6 +152,134 @@
     "citations": "Les {count} citations, leurs sources et leur niveau",
     "justification": "Interprétation : {justification}",
     "levelsOn": "Le niveau de confiance de chaque citation est celui du {date}, calculé par l’API selon l’autorité de sa source, son interprétation et sa vérification."
+  },
+  "method": {
+    "title": "Méthode et sources : d’où vient chaque chiffre d’Ottawa vs Gatineau",
+    "description": "La grille de confiance, chaque source avec son autorité, ses citations et leur niveau, chaque poste avec ses cas de référence et leurs oracles, l’édition des données et ce que le site ne couvre pas.",
+    "heading": "Méthode et sources",
+    "lead": "Chaque chiffre du site vient d’une valeur citée : sa source, le texte exact, son emplacement, la date du relevé et la capture gardée dans le dépôt. Cette page dit comment on juge chaque valeur, comment chaque poste se vérifie, et d’où vient chaque source.",
+    "index": "Sur cette page",
+    "separator": ", ",
+    "grid": {
+      "heading": "La grille de confiance",
+      "lead": "La confiance d’une valeur se décompose en trois mesures, fixées par nous et justifiées chacune en une phrase. Le niveau affiché en découle : l’API le calcule, personne ne l’écrit à la main.",
+      "authority": "L’autorité de la source",
+      "authorityLead": "Fixée une fois par source, au registre des sources.",
+      "authorities": {
+        "A": "L’organisme qui fixe la valeur : une loi, un règlement, un barème ou un formulaire de l’Agence du revenu du Canada ou de Revenu Québec, une grille tarifaire, une décision de la Commission de l’énergie de l’Ontario.",
+        "B": "Un organisme public qui mesure la valeur sans la fixer, comme la Société canadienne d’hypothèques et de logement ou Statistique Canada.",
+        "C": "Une source privée reconnue, comme un calculateur d’impôt réputé ou un rapport de l’industrie.",
+        "D": "Notre propre estimation, quand personne ne publie la valeur pour un foyer : sa méthode est écrite dans le dépôt."
+      },
+      "interpretation": "L’interprétation",
+      "interpretationLead": "Sur chaque citation : comment la valeur se lit dans sa source.",
+      "interpretations": {
+        "one": "La valeur est lue telle quelle dans le texte cité : un taux, un seuil, un tarif.",
+        "two": "Elle est dérivée par un calcul simple et écrit : une proratisation, un montant mensuel ramené à l’année, une indexation publiée.",
+        "three": "C’est une règle interprétée d’un texte, comme le traitement du résident de Gatineau qui travaille à Ottawa : elle demande la revue du mainteneur."
+      },
+      "verification": "La vérification",
+      "verificationLead": "Sur chaque citation : qui l’a relevée, et qui l’a relue.",
+      "verifications": {
+        "captured": "Relevée par un agent avec l’outil de capture du dépôt, qui garde la page ou le document, son texte et son empreinte.",
+        "counter-checked": "Retrouvée par le mainteneur depuis la source, sans partir de la première capture.",
+        "reviewed": "Une règle interprétée, lue et acceptée par le mainteneur.",
+        "disputed": "Le mainteneur ne l’a pas retrouvée en contre-vérifiant : elle attend une nouvelle capture."
+      },
+      "level": "Le niveau affiché",
+      "levels": {
+        "to-confirm": "La citation n’est pas encore contre-vérifiée, ou elle est contestée, ou c’est une règle interprétée sans revue, ou un prix courant dont la date de validité est passée.",
+        "official": "Sinon, pour une source qui fixe ou mesure la valeur (autorité A ou B).",
+        "estimate": "Sinon, pour une source privée ou notre estimation (autorité C ou D)."
+      },
+      "line": "Un poste du résultat prend le niveau le plus faible de ses valeurs (Officiel, puis Estimation, puis À confirmer) et la date de relevé la plus ancienne. Les valeurs d’une année d’imposition ne vieillissent pas ; un prix courant, comme un loyer, l’essence ou une prime d’assurance, porte une date de validité.",
+      "today": "Au {date}, l’API compte {count} valeurs citées dans les données du calcul : {levels}.",
+      "todayLevel": "{count} au niveau « {level} »",
+      "procedure": "La procédure de contre-vérification du mainteneur"
+    },
+    "postes": {
+      "heading": "Chaque poste et ses cas de référence",
+      "lead": "Chaque calcul part de cas de référence écrits à la main avant le code : un foyer, une feuille de calcul ligne à ligne sur les formulaires officiels, et ses montants attendus au cent. Quand un calculateur officiel existe, il sert d’oracle : ses montants sont relevés avec l’outil de capture et comparés à ceux du cas, et un écart de plus d’un dollar a son explication. Les tests du calcul comparent chaque ligne de chaque cas au cent.",
+      "summary": "{cases} cas de référence de {year}, {comparisons} montants comparés à {oracles} calculateurs.",
+      "format": "Le format des cas de référence et les identifiants de leurs lignes",
+      "indexLabel": "Les postes",
+      "cases": "{count} cas de référence ont des lignes de ce poste.",
+      "caseOne": "Un cas de référence a des lignes de ce poste.",
+      "noOracle": "Aucun oracle ne vérifie ce poste : aucun calculateur officiel ne le calcule pour un foyer. Chaque ligne se vérifie par la feuille de calcul de son cas et par les citations de ses valeurs, qui disent leur source et leur capture.",
+      "neighbourhoods": "Les loyers de chaque quartier, leur cote de fiabilité et leur source",
+      "cashFlow": "Ce n’est pas un poste du résultat : la trésorerie de qui travaille de l’autre côté de la rivière ne change pas ce qu’il reste dans l’année, mais ses lignes sont dans les cas du navetteur et du cas inverse.",
+      "lines": "{count} lignes du poste",
+      "lineOne": "Une ligne du poste",
+      "verification": "Vérification : {status}, le {date}",
+      "sheet": "Sa feuille de calcul",
+      "archetype": "Foyer type : {name}",
+      "oracle": "{count} montants comparés",
+      "oracleOne": "un montant comparé",
+      "explained": "Les {count} écarts que le cas explique",
+      "explainedOne": "L’écart que le cas explique",
+      "withinDollar": "Un montant comparé sans explication est à un dollar près de son oracle, ce que les tests des cas exigent ; la feuille de calcul de chaque cas donne chacun de ses montants.",
+      "capture": "son relevé, capture {capture}",
+      "adult": "le revenu de l’adulte {n}",
+      "counterChecked": "relevé refait par le mainteneur le {date}",
+      "comparison": "oracle {oracle}, cas {expected}, écart {gap}",
+      "explanation": "Explication de l’écart : {explanation}",
+      "noCaseOracle": "Aucun oracle ne compare les lignes de ce poste pour ce cas : elles se vérifient par sa feuille de calcul."
+    },
+    "methods": {
+      "heading": "Les méthodes des estimations",
+      "lead": "Une valeur que personne ne publie pour un foyer est notre estimation ({authority}, autorité D) : sa méthode est écrite dans le dépôt, et chaque valeur qu’elle donne cite la donnée publique qu’elle lit, avec sa capture. Le panier des taxes de vente est le même des deux côtés de la rivière ; l’assurance auto est une prime moyenne, pas celle du foyer.",
+      "values": "Les {count} valeurs qu’elle donne, et leur niveau",
+      "valueOne": "La valeur qu’elle donne, et son niveau"
+    },
+    "edition": {
+      "heading": "L’édition des données",
+      "lead": "Les données de référence sont des fichiers du dépôt, un par année, juridiction et sujet, validés au démarrage de l’API. Leur empreinte change au moindre octet changé : deux pages de la même empreinte lisent les mêmes données. Le pied de chaque page en donne les huit premiers caractères.",
+      "year": "Année du site",
+      "years": "Années des données",
+      "fingerprint": "Empreinte",
+      "short": "(« {short} » au pied des pages)",
+      "computedOn": "Calculé le",
+      "recompute": "Recalculer l’empreinte depuis une copie du dépôt"
+    },
+    "notCovered": {
+      "heading": "Ce que le site ne couvre pas",
+      "lead": "Le site compare un foyer de salariés locataires qui vit toute l’année d’un côté de la rivière. Il ne compte pas :",
+      "items": {
+        "owners": "les propriétaires : l’achat, la taxe de bienvenue et les droits de cession immobilière, l’impôt foncier ;",
+        "incomes": "les travailleurs autonomes, les revenus de placement, les retraités et les étudiants ;",
+        "arrival": "l’année d’arrivée, une résidence partielle, et le délai de carence de l’assurance maladie en dollars (au-delà de l’argent le décrit) ;",
+        "municipalities": "les autres municipalités de la région, comme Chelsea, Cantley ou Rockland ;",
+        "advice": "un conseil fiscal ou financier personnalisé : le site estime, il ne conseille pas ;",
+        "report": "le rapport détaillé, les comptes et les scénarios enregistrés : la liste d’attente du rapport n’envoie aucun courriel ;",
+        "english": "l’anglais, qui vient après le lancement."
+      },
+      "disclaimer": "Estimation, pas un avis fiscal.",
+      "disclaimerText": "Chaque montant est celui d’un foyer type décrit par ses hypothèses, calculé sur les règles et les tarifs publiés de l’année. Votre impôt, vos prestations et vos dépenses réels dépendent de votre situation : confirmez-les auprès de l’Agence du revenu du Canada, de Revenu Québec ou d’un professionnel. Le site est indépendant, sans publicité ni témoin de suivi.",
+      "beyondMoney": "Ce qui change sans être un montant : au-delà de l’argent"
+    },
+    "sources": {
+      "heading": "Les sources",
+      "lead": "Les {count} sources du registre, par autorité : leur éditeur, leur document, pourquoi elles ont cette autorité, ce qui les cite, et chaque valeur que le calcul en lit, avec son texte exact, sa grille et son niveau au {date}.",
+      "group": "Autorité {authority} : {name}",
+      "groupCount": "{count} sources",
+      "groupOne": "Une source",
+      "authority": "Son autorité : {justification}",
+      "usedBy": "Citée par {uses}.",
+      "usesSeparator": " ; ",
+      "values": "{count} valeurs du calcul",
+      "valueOne": "une valeur du calcul",
+      "forms": "les formulaires de {count} cas de référence",
+      "formOne": "les formulaires d’un cas de référence",
+      "oracles": "les oracles de {count} cas de référence",
+      "oracleOne": "les oracles d’un cas de référence",
+      "points": "au-delà de l’argent :",
+      "unused": "Au registre sans citation : ni une valeur du calcul, ni un cas de référence, ni un point d’au-delà de l’argent ne la cite aujourd’hui. Elle documente une recherche du dépôt.",
+      "citations": "Les {count} valeurs citées, leur grille et leur niveau",
+      "citationOne": "La valeur citée, sa grille et son niveau",
+      "value": "valeur lue {value}",
+      "justification": "Interprétation : {justification}",
+      "capture": "Sa capture : {capture}"
+    }
   },
   "simulator": {
     "skip": "Aller au simulateur",
