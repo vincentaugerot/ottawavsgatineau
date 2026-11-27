@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ottawa vs Gatineau : ce qu’il vous reste à Ottawa et à Gatineau</title>
+<meta name="description" content="Maquette du simulateur complet : le foyer, son résultat, le détail de chaque poste et la trésorerie, sur de vraies réponses de l’API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="simulateur.css">
+</head>
+<body>
+
+<a class="skip" href="#foyer">Aller au simulateur</a>
+<div class="notice"><div class="container"><p>Site indépendant, sans lien avec les gouvernements du Canada, de l’Ontario ou du Québec, ni les villes d’Ottawa et de Gatineau.</p></div></div>
+
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="#top" aria-label="Ottawa vs Gatineau, accueil">Ottawa vs Gatineau<span class="yr">2026</span></a>
+    <nav aria-label="Principale">
+      <ul class="nav">
+        <li><a href="#top" aria-current="page">Comparer</a></li>
+        <li><a href="#foyers-types">Foyers types</a></li>
+        <li><a href="#top">Au-delà de l’argent</a></li>
+        <li><a href="#top">Méthode et sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="sim-hero" aria-labelledby="titre">
+  <div class="container">
+    <h1 id="titre">Ce qu’il vous reste à Ottawa et à Gatineau</h1>
+    <p class="lead">Décrivez votre foyer&nbsp;: le calcul se fait des deux côtés de la rivière, poste par poste, chaque chiffre avec sa source.</p>
+  </div>
+</section>
+
+<div class="container sim-layout">
+
+  <section class="sim-form-col" id="foyer" aria-labelledby="foyer-titre">
+    <h2 id="foyer-titre" class="visually-hidden">Votre foyer</h2>
+
+    <div class="start" id="foyers-types">
+      <p class="start-title" id="start-title">Partir d’un foyer type</p>
+      <ul class="chips" aria-labelledby="start-title" data-archetypes></ul>
+      <p class="mock">Maquette&nbsp;: <button type="button" class="linkish" data-example400>montrer un 400 de l’API</button>.</p>
+    </div>
+
+    <form class="full" novalidate data-form aria-labelledby="foyer-titre">
+      <div class="errors" data-errors tabindex="-1" hidden></div>
+      <div data-fields></div>
+      <div class="submit">
+        <button class="btn btn--primary" type="submit">Comparer</button>
+        <p class="status" role="status" data-status></p>
+      </div>
+      <div class="share">
+        <label for="lien">Le lien de ce foyer</label>
+        <div class="share-row">
+          <input id="lien" type="text" readonly data-share>
+          <button type="button" class="btn" data-copy>Copier</button>
+        </div>
+        <p class="help">L’adresse contient le foyer, paramètre pour paramètre&nbsp;: elle redonne le même calcul.</p>
+      </div>
+    </form>
+  </section>
+
+  <div class="sim-result-col" data-result aria-live="off">
+
+    <section class="result-sheet" id="resultat" aria-labelledby="feuille">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="feuille" data-heading></h2>
+          <p data-year></p>
+        </div>
+        <p class="household" data-household></p>
+        <div class="sides">
+          <div class="side">
+            <h3>Ottawa <small>Ontario</small></h3>
+            <p class="left">Il vous reste, par an</p>
+            <span class="figure-big" data-ro></span>
+            <p class="month"><span class="num" data-mo></span> par mois</p>
+          </div>
+          <div class="side">
+            <h3>Gatineau <small>Québec</small></h3>
+            <p class="left">Il vous reste, par an</p>
+            <span class="figure-big" data-rg></span>
+            <p class="month"><span class="num" data-mg></span> par mois</p>
+          </div>
+        </div>
+        <p class="verdict" data-verdict></p>
+
+        <table class="lines lines--sim">
+          <caption class="visually-hidden">Les postes, du plus gros écart au plus petit</caption>
+          <thead>
+            <tr><th scope="col">Poste</th><th scope="col" class="num">Ottawa</th><th scope="col" class="num">Gatineau</th><th scope="col" class="num">Écart</th><th scope="col">Confiance</th></tr>
+          </thead>
+          <tbody data-lines></tbody>
+          <tfoot data-total></tfoot>
+        </table>
+        <p class="not-counted" data-not-counted></p>
+        <p class="note">Écart&nbsp;: Gatineau moins Ottawa, sur le montant du poste. Un poste payé plus cher à Gatineau a un écart positif, un poste reçu plus élevé à Gatineau aussi. Estimation, pas un avis fiscal.</p>
+      </div>
+    </section>
+
+    <section class="detail" id="detail" aria-labelledby="detail-titre">
+      <div class="detail-head">
+        <p class="kicker">Le détail du poste</p>
+        <h2 id="detail-titre" tabindex="-1" data-detail-title></h2>
+        <p class="detail-level" data-detail-level></p>
+      </div>
+      <div class="sheet switch" data-switch>
+        <div role="tablist" aria-label="Côté">
+          <button type="button" role="tab" id="t-o" aria-controls="p-o" aria-selected="true">Ottawa</button>
+          <button type="button" role="tab" id="t-g" aria-controls="p-g" aria-selected="false" tabindex="-1">Gatineau</button>
+        </div>
+        <div role="tabpanel" id="p-o" aria-labelledby="t-o" data-trace="ottawa"></div>
+        <div role="tabpanel" id="p-g" aria-labelledby="t-g" data-trace="gatineau" hidden></div>
+        <button type="button" class="btn trace-more" aria-expanded="false" data-more hidden></button>
+      </div>
+
+      <div class="detail-grid">
+        <div class="block">
+          <h3>Les hypothèses du poste</h3>
+          <ul class="assumptions" data-line-assumptions></ul>
+        </div>
+        <div class="block">
+          <h3>Les sources du poste</h3>
+          <table class="sources sources--sim">
+            <caption class="visually-hidden">Les sources du poste et leur autorité</caption>
+            <thead><tr><th scope="col">Autorité</th><th scope="col">Document</th></tr></thead>
+            <tbody data-line-sources></tbody>
+          </table>
+          <p class="help" data-line-date></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cash" id="tresorerie" aria-labelledby="tresorerie-titre" data-cash-section>
+      <p class="kicker">À part</p>
+      <h2 id="tresorerie-titre">La trésorerie de qui travaille de l’autre côté</h2>
+      <p class="lead">Les retenues sur la paie, les acomptes et le solde de chaque déclaration. Elle change le moment où l’argent sort, jamais ce qu’il vous reste.</p>
+      <div data-cash></div>
+    </section>
+
+    <section class="all-assumptions" aria-labelledby="hypotheses-titre">
+      <h2 id="hypotheses-titre">Les hypothèses de ce calcul</h2>
+      <details>
+        <summary data-assumptions-summary>Lire les hypothèses</summary>
+        <ul class="assumptions" data-assumptions></ul>
+      </details>
+      <p class="edition" data-edition></p>
+    </section>
+
+  </div>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div>
+      <p class="close" data-foot></p>
+      <p>Estimation, pas un avis fiscal.</p>
+    </div>
+    <ul>
+      <li><a href="#top">Méthode et sources</a></li>
+      <li><a href="#top">Confidentialité</a></li>
+      <li><a href="#top">English</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="simulateur-data.js"></script>
+<script src="simulateur.js"></script>
+</body>
+</html>
