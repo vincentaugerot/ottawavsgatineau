@@ -2574,7 +2574,7 @@ HardSlice à l'épreuve : rien (recherche et documents), sauf si la forme choisi
 
 ### 3.16 Bilan de la phase 3 et détail de la phase 4
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : comme 2.16, pour la phase 3.
 
@@ -2587,6 +2587,22 @@ Travail :
 Critères d'acceptation : le bilan cite chaque entrée du journal des frictions de la phase 3 ; la phase 4 est détaillée ; le check réussit.
 
 HardSlice à l'épreuve : le bilan lui-même.
+
+#### Résultat
+
+- **Bilan** : [`../research/phase-3.md`](../research/phase-3.md), en français, sur le modèle de ceux des phases 1 et 2. Ce que la chaîne a donné : 508 valeurs citées de plus, toutes dans dix-neuf fichiers nouveaux, les premiers des juridictions municipales (782 en tout dans trente-cinq fichiers : 673 d'interprétation 1, 58 d'interprétation 2, 51 d'interprétation 3), dont 117 prix courants à `validUntil` 2026-12-31 (113 loyers, deux primes, deux prix de l'essence) ; 188 sources au registre (82), dont les deux premières d'autorité D ; 352 captures (218 : 110 de sources et 24 relevés de plus) ; 12 cas de plus (48 en tout, 4 674 lignes, 179 identifiants), tous exacts au cent par `GET /comparisons`, 112 relevés, 1 771 comparaisons, 189 écarts de plus d'un dollar tous expliqués ; aucune ligne du coût de la vie n'a d'oracle. Ce que donnent les cas : avec un logement, chaque foyer de la phase garde plus à Gatineau (de 1 490,36 $ à 6 337,44 $ par an), le loyer de la SCHL y étant de 2 844 $ à 9 108 $ moins cher ; sans logement, chaque paire garde plus à Ottawa, et les taxes de vente creusent l'écart (Gatineau paie de 284,13 $ à 761,20 $ de plus).
+- **Ce qui attend le mainteneur** : la contre-vérification, les prix courants d'abord, avant qu'ils ne redeviennent « À confirmer » le 1er janvier 2027 (les 113 loyers tiennent dans quatre captures de la SCHL) ; les 28 interprétations 3 de la phase en quatre groupes (l'énergie, le panier, l'auto, le transport en commun) et les six d'« au-delà de l'argent » ; les douze cas de la phase, dont les lignes du coût de la vie ne se vérifient que par leur feuille ; trois décisions en suspens (la règle du transport en commun de 3.12 et sa question, la question 2 de la spec à écrire, le niveau du poste « Taxes de vente », qui s'afficherait « Officiel » une fois revu) ; les documents de 2027 à recapturer.
+- **Bilan HardSlice** : les 8 entrées du journal de la phase (numérotées 52 à 59 à la suite des phases 1 et 2 : deux en 3.H, une en 3.5, trois en 3.6, une en 3.9, une en 3.14), chacune citée et classée : aucune bloquante, 5 à corriger avant la prochaine version (la mise à niveau qui refuse un fichier non suivi, le champ requis d'un type du domaine et l'énumération que `--fields` ne refusent pas, les périodes d'effet, les tests générés réécrits autour d'un échantillon), 3 à mettre dans ses issues ; et les retours comptés sur leur première entrée (l'entrée 53 dans chaque tâche de calcul). Des 26 entrées de la phase 2, `0.3.0-preview.3` en a corrigé 24 en tout ou en partie, et neuf contournements ont été retirés (cinq en 3.H, quatre en 3.5) ; des 25 de la phase 1, sept ont été complétées, quatre restent ouvertes (PostgreSQL, l'outbox, l'outil hors .NET, le hook des ressources embarquées), et deux copies attendent ce dépôt, pas HardSlice. Six demandes, dans l'ordre où elles soulageraient la phase 4, dont le check d'un outil hors .NET que `web/` rend pressant. Aucune version de HardSlice n'a paru depuis `0.3.0-preview.3`.
+- **Phase 4 détaillée** ci-dessous, quatorze tâches dans l'ordre des dépendances : la mise à niveau si une version paraît (4.H), les foyers types (leurs cas manquants, puis `GetHouseholdArchetypes` : 4.1 et 4.2), l'API du site (OpenAPI, CORS et limite de débit, « au-delà de l'argent » servi : 4.3 et 4.4), le front (le socle Astro, le simulateur, les pages des foyers types, des quartiers, d'« au-delà de l'argent » et de la méthode : 4.5 à 4.10), la liste d'attente et la politique de confidentialité (4.11), l'accessibilité, la performance et le référencement (4.12), le bilan (4.13). Aucune tâche SideHub créée.
+- `bash scripts/check.sh` : code 0 (2 833 tests unitaires, 91 d'architecture, 185 d'intégration), aucun code touché.
+- HardSlice : aucune entrée ajoutée au journal des frictions ; la tâche n'a écrit que des documents.
+
+#### Ce qui change les tâches suivantes
+
+- Avant de créer les tâches de la phase 4, le mainteneur les valide et prend les décisions de sa section « Avant de créer les tâches » : les cinq foyers types et leurs cas sont une proposition, comme la lecture d'« au-delà de l'argent » par une slice.
+- « Phases suivantes » disait `GetHouseholdArchetypes` écrite à la main sur la forme de `hardslice-query --result many` (exception de D6) : depuis 3.H, elle naît de `--result computed-many` (4.2), comme le complément de D6 du 2026-11-26 le dit.
+- Une personne seule en transport en commun a toujours un lieu de travail (3.14) : un foyer type d'une personne seule en transport en commun est donc un navetteur ou un cas inverse d'un côté ; le foyer type « personne seule » n'en a pas (4.1, 4.2).
+- Les travaux A à D de la phase 3 restent hors de la file et passent avant la tâche suivante dès que leur document paraît, pendant la phase 4 aussi.
 
 ### Les travaux qui attendent une publication ou une décision
 
@@ -2613,10 +2629,303 @@ Hors de l'ordre de la file : chacun devient une tâche quand son document paraî
   - Le versement n'appelle plus de travail : aucune hypothèse dans la réponse (comme en phase 2), ni ligne dans un cas.
   - Le même bulletin annonce deux mesures qui touchent la phase 3, et ses captures servent déjà : la détaxation à la TVQ de certains aliments et produits d'hygiène à compter du 15 juillet 2026 (section 2 du bulletin, pages 8 et 9), que le panier des taxes de vente (3.7 et 3.8) doit suivre ; et la réduction de 50 $ des droits d'immatriculation des véhicules de promenade renouvelés du 1er septembre 2026 au 31 août 2027 (document explicatif, section 3), que les coûts de l'auto côté Gatineau (3.10 et la suite) doivent compter sur la période de juillet 2026 à juin 2027, au mois si elle ne la couvre pas tout entière. Chacune se cite à son tour depuis ces captures, qu'aucune citation ne nomme encore.
 
+## Phase 4 : site en français
+
+But : le site public de la v1, en français, construit et vérifié en local et en CI, sans être encore déployé (phase 5) : les foyers types d'abord, dans l'API, puis le front Astro de `web/` (le simulateur, son résultat et le détail de chaque poste, les pages des foyers types, des quartiers, d'« au-delà de l'argent » et de la méthode), avec la structure de l'anglais ; la liste d'attente et sa politique de confidentialité ; l'accessibilité, la performance sur mobile et le référencement. Ce qui change : la phase n'ajoute aucune donnée de calcul, et chaque chiffre affiché vient de l'API du même commit (D7, D8) : le site ne calcule rien, n'écrit aucun montant ni aucun niveau de confiance, et un chiffre que l'API ne donne pas n'est pas sur le site.
+
+Bilan de la phase 3 : [`../research/phase-3.md`](../research/phase-3.md).
+
+### Avant de créer les tâches
+
+Tâches proposées le 2026-11-27 par la tâche 3.16, à valider par le mainteneur. Décisions à prendre, chacune reprise dans la tâche qu'elle touche :
+
+- **HardSlice** : si une version répond au bilan HardSlice de la phase 3 (section 3 de `../research/phase-3.md`) avant le début de la phase, la tâche 4.H, en premier, met le dépôt à niveau comme 3.H. Sinon, aucune.
+- **Les foyers types** (proposition, 4.1 et 4.2) : cinq, chacun un foyer comparé des deux côtés par une seule requête de `GET /comparisons`, chaque côté vérifié par un cas de référence. Un foyer type complet a un logement, des autos et le transport de la phase 3 quand il en a l'usage (décision du 2026-11-24). Une contrainte de l'API : le transport en commun d'un adulte exige son lieu de travail, et le lieu de travail vaut pour les deux côtés (3.14) ; un foyer type en transport en commun est donc, d'un côté, un navetteur ou un cas inverse.
+
+  | Code | Foyer | Cas d'Ottawa | Cas de Gatineau |
+  |---|---|---|---|
+  | `personne-seule` | 55 000 $, une chambre à la moyenne de la ville, chauffage compris, sans lieu de travail, sans auto ni transport en commun | `ottawa-housing-single-city-average-55000` | `gatineau-housing-single-city-average-55000` |
+  | `couple-sans-enfant` | 55 000 $ et 55 000 $, deux chambres à la moyenne de la ville, chauffage non compris, sans lieu de travail, une auto de 15 000 km | à créer (4.1) | à créer (4.1) |
+  | `famille-garderie` | 85 000 $ et 55 000 $, deux enfants de 1 et 3 ans en garde subventionnée, trois chambres à la moyenne de la ville, chauffage non compris, deux autos de 15 000 et 8 000 km | `ottawa-transport-family-85000-55000` | `gatineau-transport-family-85000-55000` |
+  | `navetteur` | 55 000 $, employeur à Ottawa, en transport en commun trois jours par semaine, une chambre à la moyenne, chauffage compris | à créer (4.1) : sur sa rive | `gatineau-transport-commuter-55000` |
+  | `cas-inverse` | 55 000 $, employeur à Gatineau, le même foyer | `ottawa-transport-commuter-55000` | à créer (4.1) : sur sa rive |
+
+  Les deux cas « sur sa rive » exercent aussi un chemin du calcul de 3.14 qu'aucun cas ne couvre : le transport en commun d'un adulte dont le bureau est du côté où il vit. Le nom affiché et la description de chaque foyer type sont des textes, pas des valeurs citées : ils vont dans le contrat de `Comparison`, comme les noms des quartiers dans celui de `Housing` (`HousingNames`), et le mainteneur les valide.
+- **La lecture d'« au-delà de l'argent »** (recommandation, 4.4 et 4.9) : une slice de `Sources`, `GetBeyondMoney` (`GET /sources/beyond-money?year=`, générée avec `hardslice-query --result computed-many`), qui sert chaque point avec le niveau de chaque citation calculé par le domaine (`Citation.ConfidenceOn`, D3). Le fichier reste hors du catalogue et de l'empreinte de l'édition. L'autre choix, le site qui lit le fichier au build et affiche la vérification telle qu'elle est écrite, ferait écrire un niveau ailleurs que dans le domaine, ce que D3 refuse.
+- **Les quartiers voisins** (4.8) : la spec veut « des comparaisons de quartiers voisins », et aucune source ne dit quels quartiers le sont. Une liste de paires choisie par le mainteneur (un choix éditorial, pas une valeur citée), ou aucune comparaison de quartiers en v1.
+- **La politique de confidentialité** (4.11) : la personne responsable de la protection des renseignements personnels (Loi 25) et son adresse de contact, que le mainteneur donne ; un agent ne les écrit jamais de lui-même.
+- **La maquette** : ses quatre questions ouvertes (`../design/maquette/README.md`), et s'il veut maquetter un foyer type, un quartier et la page Méthode avant 4.7 à 4.10.
+- **Les questions laissées par la phase 3** (bilan, section 2) : la règle du transport en commun de 3.12 et sa question, la question 2 de la spec à écrire, le niveau du poste « Taxes de vente ». Aucune tâche de la phase n'en dépend, mais le site affiche ce que l'API sert : une réponse change ses pages au build suivant.
+- **Rien ne se publie** : le déploiement, les domaines et l'indexation sont la phase 5 (P5, P6). Le site se construit en local et en CI.
+
+### Ce que les phases 1 à 3 apprennent à toutes les tâches de la phase 4
+
+- **Chaque chiffre vient de l'API du même commit** : au build pour les pages prérendues, dans le navigateur pour le simulateur (D8). Ne jamais copier `docs/design/maquette/data.js`, ni écrire un montant, un taux, une date de validité ou un niveau de confiance dans `web/`. Le niveau s'affiche tel que l'API le sert : « À confirmer » partout aujourd'hui, et pour les prix courants après le 2026-12-31 même contre-vérifiés.
+- **L'URL du simulateur est la requête de `GET /comparisons`**, paramètre pour paramètre : `year`, `income`, `workplace`, `secondIncome`, `secondWorkplace`, `child` (répété, `age[,jours[,tarif]]`), `bedrooms`, `ottawaNeighbourhood`, `gatineauNeighbourhood`, `heatingIncluded`, `car` (répété), `transitTeleworkDays`, `secondTransitTeleworkDays`. Les codes sont ceux de `ComparisonNames` et de `HousingNames` ; les quartiers et leurs nombres de chambres publiés, ceux de `GET /housing/neighbourhoods`. Le site n'a aucune règle de validation que l'API n'a pas : il affiche les 400 de l'API par champ (`child[1]`, `car[0]`, `ottawaNeighbourhood`).
+- **La réponse** : `adults` (avec `transit`), `children`, `dwelling`, `cars`, `lines` (chacune avec `direction`, ses montants, son écart, sa confiance, ses sources et sa trace), `remaining` et `monthlyRemaining`, `cashFlows`, `assumptions`, `edition`. Les champs `dwelling`, `cars` et `adults[].transit` sont omis sans eux ; `lines` vient dans l'ordre du calcul, et le site le trie par écart (spec, section 5).
+- **Une tâche qui change l'API** garde les réponses existantes identiques : celles des 48 cas (52 après 4.1), avec et sans lieu de travail, et de `GET /sources` et `GET /housing/neighbourhoods`, comparées octet pour octet avant et après (au `traceId` près pour un 400), comme de 3.5 à 3.14. Un nouveau paramètre ou un nouveau champ suit les formes de la phase 3 (des scalaires plats et facultatifs, un jeton répété, des codes vérifiés par le validateur, un champ omis quand il est absent).
+- **Les commandes de `web/`** : la tâche 4.5 les écrit dans `web/README.md` et dans `AGENTS.md` (qui n'est pas protégé), et chaque tâche qui touche `web/` les lance avant son commit (règle commune 3). `bash scripts/check.sh` ne les lance pas (journal des frictions, l'outil hors .NET) : une tâche qui en souffre le note sur cette entrée.
+- **HardSlice** : la phase écrit le premier agrégat du projet, sa première migration, sa première commande et son premier index unique (4.11, skills `add-module`, `add-aggregate`, `add-slice` ; « Changing the database » d'`AGENTS.md`) ; la politique de CORS et la limite de débit vont dans `Shared/Http`, jamais dans un module (`docs/rules/HS015.md`) ; un paquet de l'application a sa version dans `Directory.Packages.props` et sa `PackageReference` dans le projet qui l'utilise (`AGENTS.md`, fin de « Forbidden ») ; une liste sans agrégat naît de `--result computed-many`. `hardslice-value-object --fields` ne refuse ni un champ requis d'un type du domaine absent ni une énumération non définie, et ses tests se réécrivent sur un échantillon partagé du module (journal, entrées de 3.H, 3.6 et 3.9) : écrire ces refus à la main, avec leurs tests.
+- **Écriture et forme** : français canadien (« 1 234 $ » avec une espace insécable, « 18 h 42 », « 27 novembre 2026 ») ; aucun tiret cadratin, dans les pages aussi ; la mention d'indépendance sur chaque page, aucun logo ni nom d'un organisme public en guise de marque (spec, section 6) ; « Estimation, pas un avis fiscal » ; aucun témoin de suivi, aucune publicité, aucune ressource d'un tiers qui suive le visiteur ; WCAG 2.1 AA et mobile d'abord dès la première page, très peu de JavaScript hors du simulateur (spec, section 7).
+- **Un texte sourcé** va dans `data/beyond-money/<année>.json`, au format de 3.15, jamais dans une page ; une page qui a besoin d'un chiffre le prend dans l'API.
+- **Les travaux A à D de la phase 3** passent avant la tâche suivante dès que leur document paraît : le site affiche alors leurs lignes au build suivant, sans tâche du front.
+- Le check de fin de phase 3 : 2 833 tests unitaires, 91 d'architecture, 185 d'intégration ; `pnpm --dir tools/capture test` : 114 tests.
+
+### 4.H HardSlice : mise à niveau et retrait des contournements (si une version paraît)
+
+- [ ] À faire, seulement si une version de HardSlice paraît avant 4.1.
+
+Contexte : comme 3.H, pour la version qui répondrait au bilan HardSlice de la phase 3.
+
+À lire : `AGENTS.md` (Forbidden), la section de la version dans `../hardslice/CHANGELOG.md` et les statuts de ses tickets dans `../hardslice/docs/design/product-backlog.md` (les lire, ne jamais les modifier), `docs/hardslice-friction.md`, puis, après la mise à niveau, les skills qu'elle réécrit.
+
+Travail :
+1. **La mise à niveau, seule dans son commit**, comme 3.H : depuis un arbre sans changement (un fichier non suivi d'un autre outil mis de côté le temps de la mise à niveau, journal), `dotnet tool update hardslice.tool --local --version <version>`, `dotnet hardslice upgrade`, puis la ligne `dotnet new install` qu'il imprime. Un conflit dans un fichier protégé arrête la tâche. Puis `bash scripts/check.sh`, et un commit `build: upgrade HardSlice to <version>` qui liste chaque fichier protégé changé.
+2. **Les contournements que la version rend inutiles**, chacun retiré sans changer aucune réponse (les 48 cas et `GET /sources`, `GET /housing/neighbourhoods` comparés octet pour octet) : par exemple les refus écrits à la main d'un champ requis ou d'une énumération, si le template les génère.
+3. **`AGENTS.md`, `docs/architecture.md` et ce fichier** : la version, et ce que les tâches de la phase reprennent.
+4. **Le journal des frictions** : le statut de chaque entrée, avec le ticket qui la ferme et le contournement retiré, ou pourquoi elle reste ouverte ; une entrée nouvelle pour chaque friction de la mise à niveau.
+
+Critères d'acceptation : `Directory.HardSlice.props` et `.config/dotnet-tools.json` à la version, la mise à niveau dans un commit à elle, aucun fichier protégé édité à la main ; les réponses identiques ; aucune valeur attendue changée ; chaque entrée du journal a son statut à jour ; le check réussit.
+
+HardSlice à l'épreuve : la mise à niveau elle-même.
+
+### 4.1 Cas de référence 2026 : les côtés manquants des foyers types
+
+- [ ] À faire.
+
+Contexte : quatre des cinq foyers types proposés n'ont pas de cas d'un côté ou des deux (« Avant de créer les tâches ») : le couple sans enfant dans un logement, avec une auto, des deux côtés ; et la personne seule qui va au bureau en transport en commun sur sa rive, des deux côtés. Les lignes de l'auto, du logement et du transport en commun se calculent déjà (3.6, 3.14) : ces cas vérifient le code existant, sans en changer.
+
+À lire : `data/reference-cases/README.md`, les feuilles de 2.7, 3.4 et 3.13, les données de 3.2, 3.11 et 3.12, `docs/research/transport-en-commun.md` (la règle), `tools/capture/flows/`, `docs/architecture.md` (D5).
+
+Travail :
+- Quatre cas, chacun avec sa feuille, nommés selon le README (par exemple `<côté>-transport-couple-55000-55000` et `<côté>-transport-single-55000`) :
+  - le couple de 55 000 $ et 55 000 $, dans un logement de deux chambres à la moyenne de la ville (1 918 $ par mois à Ottawa, 1 450 $ à Gatineau), chauffage non compris, avec une auto de 15 000 km, sans lieu de travail ; il reprend ligne à ligne les lignes de `<côté>-couple-55000-55000` (taxes de vente comprises, que le logement ne change pas), sauf celles que le loyer change (le CIOCEIF à Ottawa) ;
+  - la personne seule de 55 000 $ dont l'employeur est de son côté, qui va au bureau en transport en commun trois jours par semaine, dans le logement de `<côté>-housing-single-city-average-55000` ; elle reprend les lignes de `<côté>-single-55000` et de ce cas du logement, et ajoute ses lignes `transit.*` selon la règle de 3.12 sur sa rive (312 passages, le moins cher de 12 laissez-passer de son réseau et de ses passages).
+- Chaque cas dit ce qu'il reprend, dans son « Foyer » et sa note de vérification. Au moins un relevé d'oracle par cas, par les parcours existants ; une ligne sans oracle se vérifie par sa feuille et ses citations, et la feuille le dit. Chaque écart de plus d'un dollar s'explique ; une erreur de feuille se corrige avant tout code, en le disant.
+- Ajouter les quatre cas aux listes de cas que lisent les tests du calcul et les tests par HTTP (`TransportCasesTests`, `SalesTaxCasesTests`, `CompareHouseholdsTransportTests` ou leurs voisins) : ils passent sans changer le code. Sinon, la feuille ou le code a tort : la tâche s'arrête avec l'écart, sans changer ni une valeur attendue ni le calcul.
+
+Critères d'acceptation : les quatre cas et leurs feuilles, chacun avec au moins un relevé d'oracle, chaque ligne couverte par une comparaison d'oracle ou par l'explication de son absence, aucun écart inexpliqué ; les quatre cas exacts au cent par les tests et par HTTP, sans changement du calcul ; `git diff` sur les cas existants vide ; `pnpm --dir tools/capture test` et le check réussissent.
+
+HardSlice à l'épreuve : rien (des cas, leurs feuilles et les listes des tests).
+
+### 4.2 Comparison : les foyers types (`GetHouseholdArchetypes`)
+
+- [ ] À faire.
+
+Contexte : les pages « Foyers types » de la spec (section 5) et la page d'accueil du simulateur partent d'un foyer type, que l'API donne avec la requête de `GET /comparisons` qui le calcule (D6, « Phases suivantes »). Chaque foyer type est relié aux cas qui vérifient ses deux côtés (4.1).
+
+À lire : le code de `Comparison` (`Household`, `ComparisonNames`, `ComparisonReference`, `CompareHouseholds` et son validateur), les cas de 4.1 et ceux qu'ils complètent, les skills `add-slice`, `add-aggregate` et `add-module`, `docs/architecture.md` (D6 et ses compléments).
+
+Travail :
+- Les foyers types retenus par le mainteneur, chacun avec son code, son `Household` de l'année, la requête de `GET /comparisons` qui le donne et les identifiants des cas de ses deux côtés : un value object du domaine de `Comparison` né de `hardslice-value-object --fields`, et la liste de l'année dans le contrat de `Comparison`, construite au démarrage par `AddSingletonBuiltAtStart` pour chaque année que la comparaison couvre (ou la forme qu'`add-aggregate` et `add-module` donnent, justifiée dans le « Résultat ») ; le nom affiché et la description de chaque foyer type dans le contrat, avec le test qui rapproche chaque code de son nom.
+- La requête de chaque foyer type ne s'écrit pas à la main : elle se construit depuis son `Household` par une seule fonction du contrat, que le test relit par le validateur et le handler de `CompareHouseholds` (la requête redonne le même foyer).
+- `GetHouseholdArchetypes` (`GET /comparisons/archetypes?year=`), générée avec `hardslice-query --module Comparison --name GetHouseholdArchetypes --route archetypes --result computed-many --parameters Year:int --dto HouseholdArchetypeDto` : chaque foyer type avec son code, son nom, sa description, sa requête et ses cas, sans son résultat (le site appelle `GET /comparisons` avec sa requête) ; une année que la comparaison ne couvre pas répond 400.
+- Les tests : chaque foyer type, par HTTP, donne de chaque côté les lignes de son cas au cent, dans l'ordre du cas ; aucune réponse existante ne change.
+
+Critères d'acceptation : les foyers types retenus, chacun exact au cent contre ses deux cas par HTTP ; les réponses existantes identiques ; aucune valeur attendue changée ; le check réussit.
+
+HardSlice à l'épreuve : une troisième liste née de `--result computed-many` (après `GetSources` et `GetNeighbourhoods`), une route à côté de `/` sur le groupe d'un module existant, un service de contrat construit au démarrage depuis le contrat de son propre module ; les refus de `--fields` (entrées de 3.H et 3.6) et les tests générés (entrée de 3.9) s'ils reviennent.
+
+### 4.3 API : le document OpenAPI, CORS et la limite de débit
+
+- [ ] À faire.
+
+Contexte : D7 prévoit que l'OpenAPI de .NET 10 décrive l'API et que le front en génère ses types TypeScript ; l'API n'en sert pas encore (`Program.cs`). Le simulateur appelle l'API depuis le navigateur, d'une autre origine que la sienne : il lui faut une politique de CORS. Les endpoints publics, et bientôt `POST /waitlist`, demandent une limite de débit. `AGENTS.md` range l'une et l'autre dans `Shared/Http`.
+
+À lire : `AGENTS.md` (`Shared/Http`, Forbidden), `docs/rules/HS015.md` (où une politique s'applique), `docs/rules/HS017.md`, `Program.cs`, `docs/architecture.md` (D7, D9).
+
+Travail :
+- Le document OpenAPI : le paquet `Microsoft.AspNetCore.OpenApi` (sa version dans `Directory.Packages.props`, sa `PackageReference` dans le projet web), `AddOpenApi` et `MapOpenApi`, chaque endpoint avec ses paramètres et ses réponses (celles que `TypedResults` déclarent). Un test qui vérifie que le document décrit `GET /comparisons` et tous ses paramètres, `GET /sources` et `GET /housing/neighbourhoods`.
+- La politique de CORS dans `Shared/Http` : les origines permises lues de la configuration (le serveur de développement du site ; les domaines de la phase 5 plus tard), les seules méthodes et en-têtes servis ; ses tests (une origine permise, une refusée).
+- La limite de débit dans `Shared/Http`, appliquée là où `HS015.md` le dit : une politique par adresse, configurable, qui répond 429 ; ses tests.
+- Aucune réponse ne change, hors des en-têtes de CORS : les réponses existantes comparées octet pour octet avant et après.
+
+Critères d'acceptation : le document OpenAPI servi et testé ; CORS et la limite de débit dans `Shared/Http`, testés ; les réponses identiques ; le check réussit.
+
+HardSlice à l'épreuve : `Shared/Http` pour une politique transverse (HS015, HS017), un paquet de l'application, les tests d'intégration d'un middleware sous `AppFactory`.
+
+### 4.4 Sources : « Au-delà de l'argent » servi par l'API
+
+- [ ] À faire, si le mainteneur retient la slice (« Avant de créer les tâches »).
+
+Contexte : `data/beyond-money/2026.json` (3.15) est hors du catalogue, que l'API ne lit pas ; le site doit afficher le niveau de chaque citation, que seul le domaine calcule (D3, `Citation.ConfidenceOn`).
+
+À lire : le « Résultat » de 3.15, `data/README.md` (« Au-delà de l'argent »), `BeyondMoneyTests` et `BeyondMoney`, le contrat de `Sources` (`ReferenceCatalog`, `ConfidenceDay`, `ReferenceNames`), les skills `add-module` et `add-slice`.
+
+Travail :
+- Embarquer `data/beyond-money/*.json` sous un nom logique à lui, toujours hors du catalogue et de l'empreinte de l'édition (les quatre endroits que 3.15 a nommés, ajustés) ; le lire et le valider au démarrage dans le contrat de `Sources` (`AddSingletonBuiltAtStart`), par les règles que vérifie `BeyondMoneyTests` (une donnée invalide arrête le démarrage avec son fichier et son chemin JSON) ; la vérification des captures reste dans les tests, les captures n'étant pas embarquées.
+- `GetBeyondMoney` (`GET /sources/beyond-money?year=`), générée avec `hardslice-query --result computed-many --dto BeyondMoneyPointDto` : chaque point avec son titre, sa date, la règle de chaque côté (ou des deux), ce qu'il change pour un nouvel arrivant, et chaque citation avec sa source, son texte, son emplacement, sa capture et son niveau du jour à Ottawa ; une année sans fichier répond 400.
+- Les tests, et les réponses existantes identiques.
+
+Critères d'acceptation : les treize points servis avec le niveau de chaque citation ; l'édition inchangée ; les réponses existantes identiques ; le check réussit.
+
+HardSlice à l'épreuve : un store chargé au démarrage qui n'est pas celui du catalogue, dans le contrat du module qui possède les données ; une quatrième liste née de `--result computed-many`.
+
+### 4.5 Le front : le socle Astro de `web/`
+
+- [ ] À faire.
+
+Contexte : D8 (Astro prérendu, `/fr/` d'abord, la structure de `/en/` dès le départ), la maquette (`docs/design/maquette/`, son `README.md` et son « Pour l'agent de la phase 4 »), la spec (sections 5 à 7). Rien de `web/` n'existe.
+
+À lire : `docs/design/maquette/README.md`, `tokens.css`, `base.css` et `page.css`, `docs/product/spec.md` (sections 5 à 7), `docs/architecture.md` (D7 à D10), le document OpenAPI de 4.3.
+
+Travail :
+- `web/` : Astro, TypeScript strict, pnpm par corepack, Node 24 ; les routes sous `/fr/`, la structure de `/en/` (routes, fichiers de traduction, `hreflang`) sans contenu ; la racine qui mène à `/fr/`.
+- La mise en page commune, depuis la maquette : la bande de la mention d'indépendance, la navigation, le pied de page (l'édition des données lue dans l'API, « Estimation, pas un avis fiscal ») ; `tokens.css` comme jeu de variables ; les polices servies par le site, sans requête à un tiers.
+- Les types TypeScript générés du document OpenAPI par un script de `web/`, et un client de l'API utilisé au build et dans le navigateur, son adresse par une variable d'environnement. Au build, l'API du même commit, lancée par un script (elle démarre sans base, D2).
+- Les formats canadiens (montants, dates, heures, pourcentages), chacun avec ses tests ; un test qui refuse un tiret cadratin dans les pages construites.
+- Les commandes de vérification (par exemple `pnpm --dir web install --frozen-lockfile`, `pnpm --dir web check`, `pnpm --dir web test`, `pnpm --dir web build`), écrites dans `web/README.md` et dans `AGENTS.md` ; `.github/workflows/web.yml` (à nous, non protégé) lance l'API du commit, construit le site et ses tests, sans déployer (phase 5).
+- Une page d'accueil qui n'a que la mise en page : le simulateur est 4.6.
+
+Critères d'acceptation : le site se construit et ses tests réussissent, en local et dans `web.yml` ; `/fr/` a la mise en page, `/en/` sa structure ; aucun chiffre écrit dans `web/` ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : l'outil hors .NET (journal, entrée de 1.2) : le check ne lance pas les commandes de `web/`, et le hook de fin de tour lance la vérification .NET après un tour qui n'a touché que `web/`. Le noter sur cette entrée s'il gêne.
+
+### 4.6 Le simulateur et son résultat (page d'accueil)
+
+- [ ] À faire.
+
+Contexte : la page d'accueil de la spec (section 5) : un formulaire court, le résultat sur la même page, le détail de chaque poste, l'URL qui contient le foyer ; la feuille de résultat et le détail d'un poste de la maquette.
+
+À lire : comme 4.5, plus la réponse de `GET /comparisons` (les « Résultat » de 2.5, 2.8, 2.14, 3.6, 3.9 et 3.14 pour chaque champ), `GET /housing/neighbourhoods`, `GET /comparisons/archetypes`.
+
+Travail :
+- Le formulaire, mobile d'abord, des valeurs par défaut pour le reste (un foyer type) : un ou deux adultes (revenu, lieu de travail), les enfants (âge, jours de garde, place subventionnée ou non, tarif journalier d'une place qui ne l'est pas), le logement (nombre de chambres, un quartier de chaque côté parmi ceux qui publient ce nombre de chambres, ou la moyenne de la ville, chauffage compris), les autos (0 à 2, kilométrage), le transport en commun de chaque adulte qui a un lieu de travail (ses jours de télétravail). Un revenu libre, pas cinq boutons.
+- L'URL : la requête de `GET /comparisons`, paramètre pour paramètre ; une URL ouverte remplit le formulaire ; chaque 400 de l'API s'affiche à côté de son champ.
+- Le résultat : ce qu'il reste par an et par mois de chaque côté, l'écart, puis les postes du plus gros écart au plus petit, chacun avec son sens, ses montants et son niveau de confiance ; le détail d'un poste (sa trace de chaque côté, ses hypothèses, ses sources avec leur date et leur grille) ; la trésorerie de chaque adulte qui travaille de l'autre côté, à part ; les hypothèses de la réponse ; l'édition.
+- L'îlot appelle l'API depuis le navigateur (CORS de 4.3) ; la page prérendue montre au build le foyer type par défaut.
+- Les tests : l'URL, le formulaire et la requête aller et retour ; le rendu de la réponse ; de bout en bout (Playwright, sur l'API locale), chaque foyer type et un 400 ; l'accessibilité de la page (axe).
+
+Critères d'acceptation : chaque foyer type ouvert par son URL affiche les chiffres de `GET /comparisons` ; une URL partagée redonne le même foyer ; les 400 s'affichent par champ ; la page tient sur 375 px ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front). Un champ que la page demande et que l'API ne donne pas s'ajoute par une tâche de l'API, jamais par un calcul du site.
+
+### 4.7 Les pages des foyers types
+
+- [ ] À faire.
+
+Contexte : « Foyers types » de la spec (section 5) : une page chacun, avec ses chiffres calculés par l'API au build (D8).
+
+À lire : comme 4.6, plus `GET /comparisons/archetypes` (4.2).
+
+Travail :
+- Une page par foyer type (par exemple `/fr/foyers-types/<code>/`), prérendue au build depuis `GET /comparisons/archetypes` et `GET /comparisons` : le foyer en mots, ce qu'il reste de chaque côté, les postes et leur confiance, le détail de chaque poste comme au simulateur, les cas de référence qui le vérifient, et le lien vers le simulateur avec son URL.
+- Une page qui les liste ; le titre et la description de chaque page pour le référencement.
+- Les tests : chaque page a les chiffres de la réponse de l'API au build, et une page par foyer type de l'API, ni plus ni moins.
+
+Critères d'acceptation : une page par foyer type, ses chiffres ceux de l'API ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+### 4.8 Les pages des quartiers
+
+- [ ] À faire.
+
+Contexte : « Quartiers » de la spec (section 5) : une page par quartier des deux villes (loyer, électricité, transport), et des comparaisons de quartiers voisins (décision du mainteneur, « Avant de créer les tâches »). `GET /housing/neighbourhoods` donne les quartiers et leurs nombres de chambres publiés, pas leurs loyers.
+
+À lire : comme 4.6, plus `HousingReference`, `HousingNames`, `GetNeighbourhoods`, `docs/research/loyers.md` (ce que mesure la SCHL, les cotes).
+
+Travail :
+- Les loyers d'un quartier dans l'API : `NeighbourhoodDto` gagne chaque loyer publié avec sa cote de la SCHL, sa confiance et sa source, ses champs actuels inchangés (ou la forme qu'`add-slice` donne, justifiée dans le « Résultat »), avec ses tests ; la moyenne de chaque ville aussi.
+- Une page par quartier et par moyenne de ville (par exemple `/fr/quartiers/<ville>/<code>/`) : ses loyers par nombre de chambres, avec leur cote et ce que mesure la SCHL ; l'électricité et le chauffage d'un logement du quartier, chauffage compris ou non, tels que `GET /comparisons` les calcule pour le foyer de la page (le même dans toute la ville, la page le dit) ; le transport en commun de son réseau ; le lien vers le simulateur avec ce quartier.
+- Les comparaisons de quartiers voisins, sur la liste du mainteneur s'il en donne une.
+- Les tests : une page par quartier de l'API, chaque chiffre celui de l'API.
+
+Critères d'acceptation : une page par quartier des deux villes et par moyenne de ville ; les réponses existantes de l'API identiques, hors du champ ajouté ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : un champ ajouté au DTO d'une liste née de `--result computed-many`.
+
+### 4.9 La page « Au-delà de l'argent »
+
+- [ ] À faire.
+
+Contexte : « Au-delà de l'argent » de la spec (section 5), sur les points de 3.15, servis par `GET /sources/beyond-money` (4.4).
+
+À lire : `docs/research/au-dela-de-l-argent.md`, le « Résultat » de 3.15 et de 4.4.
+
+Travail :
+- La page, prérendue au build : chaque point avec la règle de chaque côté, ce qu'il change pour un nouvel arrivant, sa date, et ses sources avec le niveau de chaque citation ; une ancre par identifiant de point.
+- Les liens depuis le résultat : une hypothèse de la comparaison qui renvoie à un point (le loyer de la SCHL et l'encadrement des loyers, l'assurance auto et son régime, la garde et la rareté des places), par une table de `web/` dont un test vérifie que chaque hypothèse et chaque point existent dans l'API.
+- Les tests : treize points, chacun avec ses citations et leurs niveaux tels que l'API les sert.
+
+Critères d'acceptation : la page et ses liens ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+### 4.10 La page Méthode et sources
+
+- [ ] À faire.
+
+Contexte : « Méthode et sources » de la spec (section 5) : la grille de confiance, chaque source avec son autorité, chaque poste avec ses cas de référence, l'édition des données. D8 la génère depuis `GET /sources`.
+
+À lire : `docs/architecture.md` (D3 à D5), `GET /sources`, `data/reference-cases/README.md`, `docs/methods/`.
+
+Travail :
+- La grille de confiance (autorité, interprétation, vérification, et le niveau qui en découle), expliquée ; chaque source de `GET /sources` avec son autorité, ses citations et leur niveau ; les méthodes des estimations et du panier.
+- Chaque poste avec ses cas de référence et leurs oracles, lus au build dans `data/reference-cases/` (des fichiers de données, sans calcul), et ce qu'aucun oracle ne vérifie (les lignes du coût de la vie) ; l'édition (année et empreinte).
+- Ce que le site ne couvre pas (spec, sections 6 et 8), et « Estimation, pas un avis fiscal ».
+- Les tests : chaque source de l'API sur la page, chaque cas relié à son poste.
+
+Critères d'acceptation : la page ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+### 4.11 Waitlist : la liste d'attente et la politique de confidentialité
+
+- [ ] À faire.
+
+Contexte : la liste d'attente du rapport détaillé (spec, section 5 ; D2, D6) : un courriel, la langue, un consentement explicite (case non cochée, texte versionné), aucun courriel envoyé en v1 (journal, l'outbox absente). Le premier agrégat du projet, sa première migration et sa première commande.
+
+À lire : `AGENTS.md` (« Adding a first module », « Adding a slice », « Changing the database »), les skills `add-module`, `add-aggregate` et `add-slice`, `docs/architecture.md` (D2, D6, D9, D11), la spec (sections 5 et 6), le « Résultat » de 4.3 (CORS, limite de débit).
+
+Travail :
+- `add-module` : module `Waitlist` (route `/waitlist`) ; `add-aggregate` : `WaitlistSignup` (le courriel, la langue, la version du texte de consentement, l'instant reçu par `TimeProvider`, HS010), ses règles dans l'agrégat, sa configuration EF Core et sa migration, relue avant d'être gardée.
+- `add-slice` : `JoinWaitlist` (`POST /waitlist`), générée avec `hardslice-command --module Waitlist --name JoinWaitlist --parameters Email:string,Language:string,ConsentVersion:string --route waitlist`, son validateur (le format du courriel, une langue connue, une version de consentement que le contrat du module connaît), son handler, la limite de débit de 4.3. Un courriel déjà inscrit : la tâche choisit et justifie la réponse, sans révéler à un tiers qu'une adresse est inscrite (l'index unique et son 409, ou une réponse identique).
+- Le site : le formulaire (courriel, langue, case de consentement non cochée, le texte de sa version), sa réponse, et la page de la politique de confidentialité (LPRPDE, Loi 25 : ce qui est recueilli et pourquoi, la conservation, les droits, la personne responsable et son contact donnés par le mainteneur).
+- Les tests : l'agrégat et ses règles, le validateur et ses 400, la commande par HTTP sur le PostgreSQL de Testcontainers, la limite de débit ; le formulaire du site. L'API démarre et calcule toujours sans base joignable (D2).
+
+Critères d'acceptation : l'inscription enregistrée avec son consentement, aucun courriel envoyé ; la migration appliquée par les tests d'intégration, le modèle sans changement manquant ; la politique publiée sur le site avec la personne responsable que le mainteneur a donnée ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : le premier agrégat, la première migration, la première commande et son validateur, le premier index unique et sa réponse (`add-aggregate`, `add-slice`), une limite de débit sur un endpoint, et le courriel qu'aucun mécanisme n'envoie (journal, l'outbox).
+
+### 4.12 Accessibilité, performance et référencement
+
+- [ ] À faire.
+
+Contexte : les exigences transverses de la spec (section 7) : WCAG 2.1 AA, mobile d'abord et rapide, très peu de JavaScript hors du simulateur, une URL propre par page, titres et descriptions, plan du site, données structurées ; `hreflang` prévu pour l'anglais.
+
+À lire : la spec (section 7), les pages de 4.5 à 4.11, `docs/architecture.md` (D8, D9).
+
+Travail :
+- L'accessibilité de chaque sorte de page : axe dans les tests de `web/`, et une liste de contrôle à la main écrite dans `web/README.md` (clavier, focus visible, contrastes du thème, libellés du formulaire, tableaux lus par un lecteur d'écran, mouvement réduit) ; chaque défaut corrigé.
+- La performance sur mobile : un budget par sorte de page (le poids du JavaScript, de la page et des polices, et une mesure Lighthouse en mode mobile), vérifié en CI.
+- Le référencement : une URL propre par page, son titre et sa description, le plan du site, les adresses canoniques, `hreflang` vers la structure de `/en/`, des données structurées là où elles s'appliquent, une page 404. L'indexation reste fermée jusqu'à la phase 5 (D9).
+- Les tests de chacun dans `web/` et `web.yml`.
+
+Critères d'acceptation : aucune erreur d'axe, les budgets tenus, le plan du site et les métadonnées de chaque page ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+### 4.13 Bilan de la phase 4 et détail de la phase 5
+
+- [ ] À faire.
+
+Contexte : comme 3.16, pour la phase 4.
+
+À lire : ce fichier en entier (les « Résultat »), `docs/research/phase-1.md` à `phase-3.md`, `docs/hardslice-friction.md`, `docs/architecture.md`, `docs/product/spec.md`, `web/README.md`.
+
+Travail :
+- `docs/research/phase-4.md` (en français), sur le modèle de `phase-3.md` : ce que la chaîne a donné (le site, ses pages, ses vérifications), ce qui attend le mainteneur (la contre-vérification, sans laquelle aucun poste ne se publie, et les décisions de la mise en ligne), et un bilan HardSlice qui reprend chaque entrée du journal des frictions de la phase 4, la classe, et dit lesquelles des phases 1 à 3 HardSlice a corrigées entre-temps.
+- Détailler la phase 5 dans ce fichier, au même niveau, dans l'ordre des dépendances : la procédure de la mise à jour annuelle, puis les données et les cas de 2027, la contre-vérification complète, le déploiement sur Railway et les domaines sans indexation (P5, P6), puis le lancement (P7). Ne créer aucune tâche SideHub.
+
+Critères d'acceptation : le bilan cite chaque entrée du journal des frictions de la phase 4 ; la phase 5 est détaillée ; le check réussit.
+
+HardSlice à l'épreuve : le bilan lui-même.
+
 ## Phases suivantes
 
 2. **Couples, familles et navetteur.** Détaillée plus haut (« Phase 2 : couples, familles et navetteur »).
 3. **Coût de la vie.** Détaillée plus haut (« Phase 3 : coût de la vie »).
-4. **Site en français.** Les foyers types d'abord, retirés de la phase 2 (décision du mainteneur du 2026-11-24 : un foyer type complet a un logement, des autos et le transport de la phase 3) : dans le domaine de `Comparison`, chacun relié aux cas de référence qui le vérifient, et la slice `GetHouseholdArchetypes` écrite à la main sur la forme de `hardslice-query --result many` (exception D6), qui donne la chaîne de requête de `GET /comparisons` de chacun. Puis le front Astro dans `web/` (simulateur, résultat, détail de chaque poste, pages des foyers types et des quartiers, « au-delà de l'argent », Méthode et sources), avec la structure de l'anglais ; la liste d'attente (module `Waitlist`, premier agrégat et première migration, prérequis P4) et la politique de confidentialité ; accessibilité et performance sur mobile. Le front part de la maquette [`../design/maquette/`](../design/maquette/README.md) (accueil et résultat, 2026-11-25), sauf décision contraire du mainteneur notée dans son `README.md`.
+4. **Site en français.** Détaillée plus haut (« Phase 4 : site en français »).
 5. **Mise à jour 2027 et lancement.** Les données et les cas de référence 2027, première mise à jour annuelle, en suivant une procédure écrite pour les suivantes ; la contre-vérification complète par le mainteneur ; le déploiement sur Railway et les domaines (prérequis P5 et P6), d'abord sans indexation ; puis le lancement public (prérequis P7).
 6. **Après la v1.** L'anglais, puis, selon les retours : le rapport détaillé, les scénarios enregistrés, les propriétaires.
