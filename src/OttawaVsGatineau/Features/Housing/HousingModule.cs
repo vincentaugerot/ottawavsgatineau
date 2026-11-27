@@ -1,6 +1,7 @@
 using FluentValidation;
 using OttawaVsGatineau.Features.Housing.GetNeighbourhoods;
 using OttawaVsGatineau.Features.Sources;
+using OttawaVsGatineau.Shared.Http;
 using OttawaVsGatineau.Shared.Messaging;
 using OttawaVsGatineau.Shared.Persistence;
 
@@ -26,7 +27,9 @@ public static class HousingModule
     // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
     public static IEndpointRouteBuilder MapHousingModule(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup(Route);
+        // Every endpoint of the module is under its tag in the OpenAPI document and answers 429 beyond the requests that one address may
+        // send (Shared/Http).
+        var group = endpoints.MapGroup(Route).WithTags("Housing").RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy);
         GetNeighbourhoodsEndpoint.Map(group);
         return endpoints;
     }
