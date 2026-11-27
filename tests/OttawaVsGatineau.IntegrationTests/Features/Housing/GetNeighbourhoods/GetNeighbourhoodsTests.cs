@@ -1,6 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Time.Testing;
 using OttawaVsGatineau.Features.Housing;
 using OttawaVsGatineau.Features.Housing.GetNeighbourhoods;
 
@@ -12,6 +15,9 @@ namespace OttawaVsGatineau.IntegrationTests.Features.Housing.GetNeighbourhoods;
 public sealed class GetNeighbourhoodsTests(PostgresDatabase database)
 {
     private const string Route = HousingModule.Route + "/neighbourhoods";
+
+    // A day before the last day of the 2026 rents, which the maintainer cross-checked on 2026-11-27: they show as official.
+    private static readonly DateTimeOffset BeforeTheLastDay = new(2026, 11, 27, 17, 0, 0, TimeSpan.Zero);
 
     [Fact]
     public async Task Lists_the_neighbourhoods_of_each_city_with_the_bedrooms_whose_rent_is_published()
@@ -37,8 +43,10 @@ public sealed class GetNeighbourhoodsTests(PostgresDatabase database)
     public async Task Gives_each_published_rent_with_its_grade_its_confidence_and_its_source()
     {
         await using var app = new AppFactory(database);
+        var instance = app.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+            services.AddSingleton<TimeProvider>(new FakeTimeProvider(BeforeTheLastDay))));
 
-        var response = await app.CreateClient().GetAsync(Route + "?year=2026", TestContext.Current.CancellationToken);
+        var response = await instance.CreateClient().GetAsync(Route + "?year=2026", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         var neighbourhoods = await response.Content.ReadFromJsonAsync<NeighbourhoodDto[]>(TestContext.Current.CancellationToken);
@@ -50,7 +58,7 @@ public sealed class GetNeighbourhoodsTests(PostgresDatabase database)
         downtown.Rents.Select(rent => (rent.Bedrooms, rent.MonthlyRent, rent.Grade))
             .ShouldBe([("studio", 1358m, "a"), ("one-bedroom", 1601m, "a"), ("two-bedrooms", 2021m, "a"), ("three-bedrooms-or-more", 2413m, "b")]);
         var large = downtown.Rents[3];
-        large.Confidence.ShouldBe("to-confirm");
+        large.Confidence.ShouldBe("official");
         (large.Source.Id, large.Source.Publisher, large.Source.Title, large.Source.Authority).ShouldBe((
             "schl-loyers-quartiers-ottawa",
             "Société canadienne d’hypothèques et de logement",
@@ -61,7 +69,7 @@ public sealed class GetNeighbourhoodsTests(PostgresDatabase database)
         citation.Quote.ShouldBe("Centre-ville 1 358 a 1 601 a 2 021 a 2 413 b");
         citation.Location.ShouldEndWith("ligne « Centre-ville », colonne « 3 chambres + »");
         (citation.RecordedOn, citation.Interpretation, citation.Verification, citation.ValidUntil, citation.Confidence)
-            .ShouldBe((new DateOnly(2026, 11, 26), 1, "captured", new DateOnly(2026, 12, 31), "to-confirm"));
+            .ShouldBe((new DateOnly(2026, 11, 26), 1, "counter-checked", new DateOnly(2026, 12, 31), "official"));
 
         var masson = neighbourhoods.Single(neighbourhood => (neighbourhood.City, neighbourhood.Code) == ("gatineau", "masson-angers"));
         var single = masson.Rents.ShouldHaveSingleItem();

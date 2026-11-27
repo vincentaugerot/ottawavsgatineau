@@ -618,8 +618,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     }
 
     // Each source of a line lists the citations of it that the line reads (task 4.6a): the line shows the weakest of their levels and the
-    // oldest of their days, and with every value cross-checked, each citation says so (a current price past its last day, such as a rent
-    // on the day of these tests, stays to confirm).
+    // oldest of their days, a citation only captured stays to confirm, and with every value cross-checked, each citation says so (a
+    // current price past its last day, such as a rent on the day of these tests, stays to confirm).
     [Fact]
     public async Task Lists_under_each_source_of_a_line_the_citations_it_reads_with_their_day_and_their_grid()
     {
@@ -633,7 +633,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         {
             var citations = line.Sources.SelectMany(source => source.Citations).ToArray();
             line.Sources.ShouldAllBe(source => source.Citations.Count > 0);
-            citations.ShouldAllBe(citation => citation.Verification == "captured" && citation.Confidence == ReferenceNames.ToConfirm);
+            citations.ShouldAllBe(citation => citation.Verification != "captured" || citation.Confidence == ReferenceNames.ToConfirm);
             citations.ShouldAllBe(citation => citation.Interpretation >= 1 && citation.Interpretation <= 3 && citation.Quote.Length > 0 && citation.Location.Length > 0);
             line.Confidence.OldestRecordedOn.ShouldBe(citations.Min(citation => citation.RecordedOn));
         }
