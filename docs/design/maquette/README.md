@@ -89,3 +89,31 @@ Le 27 novembre 2026, le mainteneur valide la maquette et retient toutes les reco
 2. Les noms des formulaires vont dans les textes du site, seule exception au test des chiffres, avec un test qui exige un nom pour chaque code des réponses des foyers types.
 3. Les cinq revenus en suggestions sont remplacés par les boutons des foyers types, dont la requête vient de l'API (la décision 3 de « Questions tranchées » est corrigée d'autant).
 4. Les choix de forme de la question 6 sont retenus tels que la maquette les montre : « Personne seule » par défaut, le formulaire à gauche et le résultat à droite sur grand écran, le détail d'un poste sous la feuille, la garde de 0 à 5 ans, l'écart d'un poste reçu tel que l'API le donne.
+
+## La page d'un foyer type (tâche 4.7)
+
+Statut : maquette faite le 27 novembre 2026, au début de la tâche 4.7, en attente de la validation du mainteneur.
+
+- Ouvrir `foyer-type.html` (le foyer type `famille-garderie`) et `foyers-types.html` (la page qui liste les foyers types). Styles : `foyer-type.css`, les styles du site construit (`web/src/styles/layout.css`, `simulator.css` et `archetypes.css`, eux-mêmes repris de `tokens.css`, `page.css` et `simulateur.css`), sans leurs polices, qui viennent ici de Google Fonts.
+- Rendus : [`rendus/foyer-type-premier-ecran-1440x900.png`](rendus/foyer-type-premier-ecran-1440x900.png), [`rendus/foyer-type-1440.png`](rendus/foyer-type-1440.png), [`rendus/foyer-type-375.png`](rendus/foyer-type-375.png), [`rendus/foyers-types-1440.png`](rendus/foyers-types-1440.png), [`rendus/foyers-types-375.png`](rendus/foyers-types-375.png).
+- Les chiffres : ces deux pages sont celles que `web/` construit sur l'API du commit (`GET /comparisons/archetypes?year=2026`, `GET /housing/neighbourhoods?year=2026`, puis `GET /comparisons` de chaque foyer type), relevées le 27 novembre 2026 sur l'édition `bef07c6e`, ses liens internes ramenés aux fichiers de ce dossier. Aucun chiffre n'est écrit à la main. Le lien « Ouvrir ce foyer dans le simulateur » mène à `simulateur.html` avec la requête du foyer.
+
+### Ce que montre la page
+
+1. **La bannière** : « Tous les foyers types » (retour à la liste), le nom du foyer type et sa description, servis par `GET /comparisons/archetypes`, puis le bouton « Ouvrir ce foyer dans le simulateur », qui mène à `/fr/?<query>`, la requête du foyer telle que l'API l'écrit.
+2. **La feuille de résultat**, celle du simulateur : le foyer relu dans la réponse, ce qu'il reste par an et par mois de chaque côté, la phrase de l'écart, les postes du plus gros écart au plus petit avec leur sens, leurs montants, leur écart et leur niveau. Son titre est celui de l'accueil (« Ce qu'il vous reste à Ottawa et à Gatineau »), le nom du foyer étant déjà le titre de la page. Chaque poste est un lien vers son détail.
+3. **Le détail de chaque poste**, sans îlot : un bloc replié par poste, dans l'ordre de la feuille, son résumé disant son sens, son écart et son niveau ; le premier (le plus gros écart) ouvert. Dedans, la trace des deux côtés, côte à côte à partir de 60rem (l'une sous l'autre sur mobile), les lignes qui comptent d'abord pour une trace de plus de dix lignes, puis « Voir toutes les lignes (96 à Ottawa, 94 à Gatineau) » ; les hypothèses du poste (`assumptions[].lines`) et ses sources avec les valeurs lues de chacune, comme au simulateur. Un lien de la feuille ouvre son bloc (un script de quelques lignes, la seule ligne de JavaScript de la page).
+4. **La trésorerie**, à part, pour un foyer dont un adulte travaille de l'autre côté (le navetteur, le cas inverse) ; aucune pour cette famille.
+5. **Les cas de référence qui le vérifient** : le cas d'Ottawa et celui de Gatineau, leur identifiant, et « Lire la feuille du cas », qui mène à `docs/reference-cases/<année>/<cas>.md` dans le dépôt GitHub (l'adresse que les sources D des méthodes citent déjà).
+6. **Les hypothèses** de la réponse, repliées, et l'édition ; puis **les autres foyers types**, chacun avec son nom et sa description.
+7. **La page qui les liste** (`/fr/foyers-types/`) : le titre, une phrase, puis un tableau des foyers types dans l'ordre de l'API, chacun avec son nom (le lien vers sa page), sa description, ce qu'il lui reste par an à Ottawa et à Gatineau (dollars entiers) et l'écart. Sur mobile, les blocs empilés de la feuille.
+8. **Le référencement** : le titre d'une page de foyer type est « <nom> : ce qu'il reste à Ottawa et à Gatineau », sa description « <nom> : il reste <montant> par an à Ottawa et <montant> à Gatineau. Chaque poste avec son calcul, sa source et son niveau de confiance. », les montants de la réponse de l'API au build. « Foyers types » entre dans la navigation.
+
+### Questions pour le mainteneur
+
+1. **Le détail sans îlot** : la page n'a pas le simulateur, donc pas ses onglets ni son détail redessiné ; chaque poste y est un bloc replié (`<details>`), les deux côtés côte à côte, le premier ouvert. Sinon : tous repliés ; ou l'îlot du simulateur sur ces pages aussi (plus de JavaScript, la spec en veut très peu hors du simulateur). Recommandation : les blocs repliés, le premier ouvert.
+2. **Le poids des valeurs lues** : la page `famille-garderie` pèse 346 ko (42 ko compressée), dont 221 ko pour les valeurs lues de chaque source (452 citations) et 48 ko pour les traces complètes. Les autres foyers : de 236 à 313 ko. Sinon : les sources sans leurs valeurs lues (autorité, éditeur, document), les valeurs au simulateur par le bouton. Recommandation : les garder, comme au simulateur (la tâche le demande), et fixer le budget en 4.12.
+3. **Les feuilles des cas** : un lien vers le dépôt GitHub, qui doit donc être public au lancement. Sinon : l'identifiant seul, sans lien, la page Méthode et sources (4.10) expliquant les cas. Recommandation : le lien.
+4. **Le titre de la feuille** : « Ce qu'il vous reste à Ottawa et à Gatineau », et « Il vous reste » de chaque côté, les textes du simulateur (le lecteur se met à la place du foyer). Sinon : « Ce qu'il reste à ce foyer », des textes propres à ces pages. Recommandation : les textes du simulateur.
+5. **La liste** : ce qu'il reste à chaque foyer et l'écart, sans les postes, dans l'ordre de l'API. À confirmer.
+6. **L'anglais** : `/en/household-types/` et `/en/household-types/<code>/` existent avec la mise en page seule et `noindex`, comme `/en/`, jusqu'après le lancement.
