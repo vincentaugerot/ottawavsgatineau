@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-27-saaq-page-contributions-assurance",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://saaq.gouv.qc.ca/accident-route/regime-public-assurance-automobile/contributions-assurance",
+  "finalUrl": null,
+  "capturedAt": "2026-11-27T08:49:18.134Z",
+  "httpStatus": null,
+  "title": null,
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 3,
+  "fileSha256": "37f37e2c170c13471b1d1728e408e9fe2d2563f2942f854b74119bd00e5d9174",
+  "textSha256": "bcb98ec31cd31f9da979767d23a9d525773357e4a7ceafccf4e20645624c863b",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "saaq-web.pdf",
+    "modifiedAt": "2026-11-27T08:48:49.567Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.8.0",
+    "browser": null
+  }
+}
