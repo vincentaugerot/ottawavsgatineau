@@ -1,0 +1,345 @@
+// The island of the simulator, in the browser (task 4.6): the address of the page is the query of GET /comparisons. An address
+// opened fills the form, the form writes the address, and each comparison is asked of the API from the browser (browserApi, CORS of
+// task 4.3). A 400 shows under each field it names; a 429 and an API that does not answer say so in the status. The page that the
+// build wrote shows the default household archetype until the API answers.
+import { browserApi } from "../api/address.ts";
+import { ApiError, type ApiClient, type Schemas } from "../api/client.ts";
+import { messagesOf, type Locale } from "../i18n/index.ts";
+import {
+  newAdult,
+  newChild,
+  normalizeQuery,
+  parseHousehold,
+  serializeHousehold,
+  type AdultState,
+  type ChildState,
+  type HouseholdState,
+} from "./household.ts";
+import {
+  firstLine,
+  fill,
+  renderArchetypes,
+  renderErrorSummary,
+  renderFields,
+  renderResult,
+  sides,
+  type ResultView,
+  type Side,
+  type SimulatorContext,
+} from "./render.ts";
+
+/** What the build writes in the page for the island: the lists of the year and the query of the default archetype. */
+export interface SimulatorData {
+  readonly locale: Locale;
+  readonly defaultQuery: string;
+  readonly archetypes: readonly Schemas["HouseholdArchetypeDto"][];
+  readonly neighbourhoods: readonly Schemas["NeighbourhoodDto"][];
+}
+
+type Errors = Readonly<Record<string, readonly string[]>>;
+
+const blanks = /[\s  ]/g;
+
+function required<T extends Element>(root: ParentNode, selector: string): T {
+  const element = root.querySelector<T>(selector);
+  if (element === null) {
+    throw new Error(`The simulator has no ${selector}.`);
+  }
+  return element;
+}
+
+export function startSimulator(root: HTMLElement): void {
+  const data = JSON.parse(required<HTMLScriptElement>(root, "[data-simulator-data]").textContent ?? "{}") as SimulatorData;
+  const messages = messagesOf(data.locale);
+  const context: SimulatorContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods };
+  const t = context.t;
+
+  const form = required<HTMLFormElement>(root, "[data-form]");
+  const fields = required<HTMLElement>(root, "[data-fields]");
+  const errorBox = required<HTMLElement>(root, "[data-errors]");
+  const status = required<HTMLElement>(root, "[data-status]");
+  const share = required<HTMLInputElement>(root, "[data-share]");
+  const result = required<HTMLElement>(root, "[data-result]");
+  const archetypeList = required<HTMLElement>(root, "[data-archetypes]");
+  const stale = required<HTMLElement>(root, "[data-stale]");
+
+  let api: ApiClient | undefined;
+  try {
+    api = browserApi();
+  } catch {
+    api = undefined;
+  }
+
+  const queryOfAddress = (): string => {
+    const search = location.search.replace(/^\?/, "");
+    return search === "" ? data.defaultQuery : search;
+  };
+
+  let household: HouseholdState = parseHousehold(queryOfAddress());
+  let errors: Errors = {};
+  let view: ResultView | undefined;
+  let removedSecond: AdultState | undefined;
+  let request = 0;
+
+  const addressOf = (query: string): string => `${location.origin}${location.pathname}?${query}`;
+
+  const drawForm = (focus?: string): void => {
+    fields.innerHTML = renderFields(household, errors, context);
+    errorBox.innerHTML = renderErrorSummary(errors, context);
+    errorBox.hidden = Object.keys(errors).length === 0;
+    share.value = addressOf(serializeHousehold(household));
+    if (focus !== undefined) {
+      document.getElementById(focus)?.focus();
+    }
+  };
+
+  const drawArchetypes = (query: string): void => {
+    archetypeList.innerHTML = renderArchetypes(context, query);
+  };
+
+  const drawResult = (focus?: string): void => {
+    if (view === undefined) {
+      return;
+    }
+    result.innerHTML = renderResult(view, context);
+    result.hidden = false;
+    stale.hidden = true;
+    if (focus !== undefined) {
+      document.getElementById(focus)?.focus();
+    }
+  };
+
+  const say = (text: string): void => {
+    status.textContent = text;
+  };
+
+  // Asks the API for the comparison of a query; the answer of an older request that comes after a newer one is dropped.
+  const compare = async (query: string, byPerson: boolean): Promise<void> => {
+    const current = ++request;
+    drawArchetypes(query);
+    if (api === undefined) {
+      say(t.status.noApi);
+      root.dataset.state = "failed";
+      return;
+    }
+    result.setAttribute("aria-busy", "true");
+    root.dataset.state = "loading";
+    say(t.status.computing);
+    try {
+      const answer = await api.get("/comparisons", query);
+      if (current !== request) {
+        return;
+      }
+      if (answer.ok) {
+        const response = answer.data;
+        const selected = view !== undefined && response.lines.some((line) => line.id === view?.selected) ? view.selected : firstLine(response);
+        view = { response, query, selected, side: view?.side ?? "ottawa", fullTrace: false };
+        errors = {};
+        drawForm();
+        drawResult();
+        say(byPerson ? t.status.done : "");
+        root.dataset.state = "ready";
+        if (byPerson && window.matchMedia("(max-width: 74.99rem)").matches) {
+          document.getElementById("resultat")?.focus();
+        }
+      } else if (answer.status === 400) {
+        errors = answer.errors;
+        drawForm();
+        stale.hidden = view === undefined;
+        say(t.status.invalid);
+        root.dataset.state = "invalid";
+        if (byPerson) {
+          errorBox.focus();
+        }
+      } else {
+        root.dataset.state = "failed";
+        say(answer.retryAfterSeconds === undefined ? t.status.rateLimitedLater : fill(t.status.rateLimited, { seconds: answer.retryAfterSeconds }));
+      }
+    } catch (error) {
+      if (current === request) {
+        say(t.status.failed);
+        root.dataset.state = "failed";
+      }
+      if (!(error instanceof ApiError)) {
+        throw error;
+      }
+    } finally {
+      if (current === request) {
+        result.removeAttribute("aria-busy");
+      }
+    }
+  };
+
+  const go = (query: string): void => {
+    history.pushState(null, "", `?${query}`);
+    void compare(query, true);
+  };
+
+  // The form: each control changes the household; a choice that changes the shape of the form draws it again.
+  const withAdult = (index: number, change: (adult: AdultState) => AdultState): void => {
+    const adults = household.adults.map((adult, position) => (position === index ? change(adult) : adult)) as unknown as HouseholdState["adults"];
+    household = { ...household, adults };
+  };
+  const withChild = (index: number, change: (child: ChildState) => ChildState): void => {
+    household = { ...household, children: household.children.map((child, position) => (position === index ? change(child) : child)) };
+  };
+
+  form.addEventListener("input", (event) => {
+    const target = event.target as HTMLInputElement;
+    const value = target.value.replace(blanks, "");
+    const match = /^(income|rate|mileage)-(\d+)$/.exec(target.name);
+    if (match === null) {
+      return;
+    }
+    const index = Number(match[2]);
+    if (match[1] === "income") {
+      withAdult(index, (adult) => ({ ...adult, income: value }));
+    } else if (match[1] === "rate") {
+      withChild(index, (child) => ({ ...child, rate: value }));
+    } else {
+      household = { ...household, cars: household.cars.map((car, position) => (position === index ? value : car)) };
+    }
+    share.value = addressOf(serializeHousehold(household));
+  });
+
+  form.addEventListener("change", (event) => {
+    const target = event.target as HTMLInputElement | HTMLSelectElement;
+    const name = target.name;
+    const value = target.value;
+    const checked = target instanceof HTMLInputElement && target.checked;
+    let match: RegExpExecArray | null;
+    if (name === "adults-choice") {
+      if (value === "2" && household.adults.length === 1) {
+        household = { ...household, adults: [household.adults[0], removedSecond ?? newAdult()] };
+      } else if (value === "1" && household.adults.length === 2) {
+        removedSecond = household.adults[1];
+        household = { ...household, adults: [household.adults[0]] };
+      }
+    } else if ((match = /^workplace-(\d)-choice$/.exec(name)) !== null) {
+      withAdult(Number(match[1]), (adult) => ({ ...adult, workplace: value, transit: value === "" ? false : adult.transit }));
+    } else if ((match = /^transit-(\d)$/.exec(name)) !== null) {
+      withAdult(Number(match[1]), (adult) => ({ ...adult, transit: checked }));
+    } else if ((match = /^telework-(\d)-choice$/.exec(name)) !== null) {
+      withAdult(Number(match[1]), (adult) => ({ ...adult, telework: value }));
+    } else if ((match = /^age-(\d+)$/.exec(name)) !== null) {
+      const age = Number(value);
+      withChild(Number(match[1]), (child) => ({ ...child, age: value, care: value !== "" && age <= 5 ? child.care : false }));
+    } else if ((match = /^care-(\d+)$/.exec(name)) !== null) {
+      withChild(Number(match[1]), (child) => ({ ...child, care: checked }));
+    } else if ((match = /^days-(\d+)-choice$/.exec(name)) !== null) {
+      withChild(Number(match[1]), (child) => ({ ...child, days: value }));
+    } else if ((match = /^place-(\d+)-choice$/.exec(name)) !== null) {
+      withChild(Number(match[1]), (child) => ({ ...child, subsidized: value === "subsidized" }));
+    } else if (name === "bedrooms-choice") {
+      household = {
+        ...household,
+        bedrooms: value,
+        ottawaNeighbourhood: "",
+        gatineauNeighbourhood: "",
+        heatingIncluded: value === "" ? "" : household.heatingIncluded === "" ? "false" : household.heatingIncluded,
+      };
+    } else if (name === "neighbourhood-ottawa") {
+      household = { ...household, ottawaNeighbourhood: value };
+    } else if (name === "neighbourhood-gatineau") {
+      household = { ...household, gatineauNeighbourhood: value };
+    } else if (name === "heating") {
+      household = { ...household, heatingIncluded: String(checked) };
+    } else if (name === "car-count-choice") {
+      const count = Number(value);
+      household = { ...household, cars: Array.from({ length: count }, (_, index) => household.cars[index] ?? "") };
+    } else {
+      return;
+    }
+    drawForm(target.id);
+  });
+
+  form.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-action]");
+    if (button === null) {
+      return;
+    }
+    if (button.dataset.action === "add-child") {
+      household = { ...household, children: [...household.children, newChild()] };
+      drawForm(`age-${household.children.length - 1}`);
+    } else if (button.dataset.action === "remove-child") {
+      const index = Number(button.dataset.index);
+      household = { ...household, children: household.children.filter((_, position) => position !== index) };
+      drawForm("children");
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    go(serializeHousehold(household));
+  });
+
+  required<HTMLButtonElement>(root, "[data-copy]").addEventListener("click", () => {
+    share.select();
+    void navigator.clipboard?.writeText(share.value).then(() => say(t.share.copied), () => undefined);
+  });
+
+  archetypeList.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-archetype]");
+    if (button === null) {
+      return;
+    }
+    const query = button.dataset.archetype ?? data.defaultQuery;
+    household = parseHousehold(query);
+    errors = {};
+    drawForm();
+    go(query);
+  });
+
+  // The result: a line opens its detail, a tab its side, the button of a long trace all its lines.
+  result.addEventListener("click", (event) => {
+    if (view === undefined) {
+      return;
+    }
+    const target = event.target as HTMLElement;
+    const line = target.closest<HTMLElement>("[data-line]");
+    const tab = target.closest<HTMLElement>("[data-side]");
+    if (line !== null) {
+      view = { ...view, selected: line.dataset.line ?? view.selected, fullTrace: false };
+      drawResult("detail-titre");
+    } else if (tab !== null) {
+      view = { ...view, side: (tab.dataset.side as Side | undefined) ?? view.side };
+      drawResult(tab.id);
+    } else if (target.closest("[data-action='trace']") !== null) {
+      view = { ...view, fullTrace: !view.fullTrace };
+      drawResult();
+      result.querySelector<HTMLElement>("[data-action='trace']")?.focus();
+    }
+  });
+
+  result.addEventListener("keydown", (event) => {
+    const tab = (event.target as HTMLElement).closest<HTMLElement>("[role='tab']");
+    if (tab === null || view === undefined) {
+      return;
+    }
+    const index = sides.indexOf((tab.dataset.side as Side | undefined) ?? "ottawa");
+    const next =
+      event.key === "ArrowRight" ? sides[(index + 1) % sides.length]
+      : event.key === "ArrowLeft" ? sides[(index + sides.length - 1) % sides.length]
+      : event.key === "Home" ? sides[0]
+      : event.key === "End" ? sides[sides.length - 1]
+      : undefined;
+    if (next === undefined) {
+      return;
+    }
+    event.preventDefault();
+    view = { ...view, side: next };
+    drawResult(`tab-${next}`);
+  });
+
+  window.addEventListener("popstate", () => {
+    household = parseHousehold(queryOfAddress());
+    errors = {};
+    drawForm();
+    void compare(queryOfAddress(), false);
+  });
+
+  drawForm();
+  // The page that the build wrote shows the default archetype: another household of the address waits for its own result.
+  result.hidden = normalizeQuery(queryOfAddress()) !== normalizeQuery(data.defaultQuery);
+  void compare(queryOfAddress(), false);
+}

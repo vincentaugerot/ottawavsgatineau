@@ -20,8 +20,22 @@ describe("the translation files", () => {
 
   it("write no figure: every figure of a page comes from the API", () => {
     for (const locale of locales) {
-      for (const text of textsOf(messagesOf(locale))) {
+      const { forms: _forms, ...texts } = messagesOf(locale);
+      for (const text of textsOf(texts)) {
         expect(text, `${locale}: ${text}`).not.toMatch(/\d/);
+      }
+    }
+  });
+
+  // The only exception, decided by the maintainer on the mockup of the simulator (2026-11-27): the name of each form that a trace
+  // follows, whose number is its name (« T1, annexe 8 »). The end-to-end tests check that every form of the archetypes has one.
+  it("name each form of a trace by its code, the only texts with digits", () => {
+    for (const locale of locales) {
+      const forms = messagesOf(locale).forms as Readonly<Record<string, string>>;
+      expect(Object.keys(forms).length).toBeGreaterThan(0);
+      for (const [code, name] of Object.entries(forms)) {
+        expect(code, locale).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+        expect(name.trim(), `${locale}: ${code}`).not.toBe("");
       }
     }
   });

@@ -1,7 +1,12 @@
 ---
-// The home page in one language: its layout alone for now; the simulator and its result come with task 4.6.
+// The home page in one language: its heading, then the simulator and its result (task 4.6) once the language is published. The
+// English page keeps its layout and says that its content comes after the launch (D10).
 import Layout from "../layouts/Layout.astro";
+import Simulator from "./Simulator.astro";
+import { buildApi } from "../api/address.ts";
+import { siteEdition } from "../api/edition.ts";
 import { messagesOf, type Locale } from "../i18n/index.ts";
+import { published } from "../i18n/locales.ts";
 
 interface Props {
   readonly locale: Locale;
@@ -9,10 +14,11 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = messagesOf(locale);
+const { year } = await siteEdition(buildApi);
 ---
 
 <Layout locale={locale} page="home" title={t.home.title} description={t.home.description}>
-  <section class="hero" aria-labelledby="titre">
+  <section class={published[locale] ? "hero sim-hero" : "hero"} aria-labelledby="titre">
     <div class="container">
       <div>
         <h1 id="titre">{t.home.heading}</h1>
@@ -20,4 +26,5 @@ const t = messagesOf(locale);
       </div>
     </div>
   </section>
+  {published[locale] && <Simulator locale={locale} year={year} />}
 </Layout>

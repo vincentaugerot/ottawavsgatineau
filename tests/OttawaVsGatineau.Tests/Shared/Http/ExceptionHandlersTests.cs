@@ -32,6 +32,10 @@ public sealed class ExceptionHandlersTests
     [InlineData("Nullable<int> TransitTeleworkDays", "1.5", "transitTeleworkDays", "« 1.5 » n'est pas un nombre entier.")]
     [InlineData("Nullable<bool> HeatingIncluded", "oui", "heatingIncluded", "« oui » n'est ni true ni false.")]
     [InlineData("Nullable<DateOnly> From", "hier", "from", "« hier » ne se lit pas.")]
+    [InlineData("Nullable<decimal> SecondIncome", "", "secondIncome", "Ce champ est vide : écrivez un montant en chiffres, comme 55000 ou 55000.50.")]
+    [InlineData("Nullable<int> Year", "", "year", "Ce champ est vide : écrivez un nombre entier.")]
+    [InlineData("Nullable<bool> HeatingIncluded", "", "heatingIncluded", "Ce champ est vide : écrivez true ou false.")]
+    [InlineData("Nullable<DateOnly> From", "", "from", "Ce champ est vide.")]
     public async Task Answers_a_parameter_that_does_not_read_as_its_type_with_400_under_its_field(string parameter, string value, string field, string message)
     {
         var unreadable = new BadHttpRequestException($"Failed to bind parameter \"{parameter}\" from \"{value}\".", StatusCodes.Status400BadRequest);

@@ -571,6 +571,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
     [InlineData("?year=2026&income=85000&secondIncome=abc", "secondIncome", "« abc » n'est pas un montant : écrivez des chiffres, avec un point avant les cents, comme 55000 ou 55000.50.")]
     [InlineData("?year=2026&income=85000&bedrooms=studio&heatingIncluded=oui", "heatingIncluded", "« oui » n'est ni true ni false.")]
     [InlineData("?year=2026&income=85000&workplace=ottawa&transitTeleworkDays=1.5", "transitTeleworkDays", "« 1.5 » n'est pas un nombre entier.")]
+    [InlineData("?year=2026&income=85000&secondIncome=", "secondIncome", "Ce champ est vide : écrivez un montant en chiffres, comme 55000 ou 55000.50.")]
     public async Task Rejects_a_filter_that_is_not_a_number_when_it_binds_the_request_under_its_field(string queryString, string field, string message)
     {
         await using var app = new AppFactory(database);

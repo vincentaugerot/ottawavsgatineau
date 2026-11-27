@@ -4,7 +4,7 @@
   "siteName": "Ottawa vs Gatineau",
   "skipToContent": "Skip to content",
   "notice": "Independent site, not affiliated with the governments of Canada, Ontario or Quebec, nor the cities of Ottawa and Gatineau.",
-  "wordmarkLabel": "Ottawa vs Gatineau, home",
+  "wordmarkSuffix": ", home",
   "nav": {
     "label": "Main",
     "home": "Compare"
@@ -22,5 +22,267 @@
     "description": "The English version of Ottawa vs Gatineau comes after the launch.",
     "heading": "Ottawa vs Gatineau",
     "lead": "The English version comes after the launch. The site is in French for now."
+  },
+  "simulator": {
+    "skip": "Skip to the simulator",
+    "formHeading": "Your household",
+    "start": "Start from a typical household",
+    "submit": "Compare",
+    "status": {
+      "computing": "Computing…",
+      "done": "The result is up to date.",
+      "invalid": "The comparison could not be made: see the fields marked.",
+      "failed": "The API did not answer: try again in a moment.",
+      "rateLimited": "Too many requests in a short time: try again in {seconds} seconds.",
+      "rateLimitedLater": "Too many requests in a short time: try again in a moment.",
+      "noApi": "The simulator cannot reach the API: this site was built without its address."
+    },
+    "share": {
+      "label": "The link to this household",
+      "copy": "Copy",
+      "copied": "Link copied.",
+      "help": "The address holds the household, parameter for parameter: it gives the same calculation again."
+    },
+    "errors": {
+      "heading": "The comparison could not be made",
+      "prefix": "Error:",
+      "year": "Year of the calculation",
+      "income": "Income, adult {n}",
+      "workplace": "Workplace, adult {n}",
+      "telework": "Telework, adult {n}",
+      "children": "The children",
+      "child": "Child {n}",
+      "bedrooms": "Dwelling",
+      "neighbourhood": "Neighbourhood in {city}",
+      "heating": "Heating",
+      "cars": "The cars",
+      "car": "Car {n}"
+    },
+    "groups": {
+      "adults": "The adults",
+      "children": "The children",
+      "dwelling": "The dwelling",
+      "cars": "The cars"
+    },
+    "adults": {
+      "legend": "Who is in the household",
+      "one": "One person",
+      "two": "A couple",
+      "adult": "Adult {n}",
+      "income": "Gross employment income, per year",
+      "workplace": "Workplace",
+      "home": "On the side where I live",
+      "ottawa": "In Ottawa",
+      "gatineau": "In Gatineau",
+      "workplaceHelp": "Without a workplace, each side assumes an employer in its province.",
+      "transit": "Goes to the office by public transit",
+      "telework": "Telework days per week"
+    },
+    "children": {
+      "none": "No child declared.",
+      "add": "Add a child",
+      "remove": "Remove",
+      "removeLabel": "Remove child {n}",
+      "child": "Child {n}",
+      "age": "Age at the end of the year",
+      "choose": "Choose",
+      "underOne": "Under one",
+      "oneYear": "{n} year",
+      "years": "{n} years",
+      "care": "In childcare",
+      "days": "Childcare days per week",
+      "place": "The space",
+      "subsidized": "Subsidized",
+      "unsubsidized": "Not subsidized",
+      "placeHelp": "In Ottawa, a space of the Canada-wide system; in Gatineau, a reduced-contribution space.",
+      "rate": "Daily rate of the space"
+    },
+    "dwelling": {
+      "legend": "The rented dwelling",
+      "none": "No rent counted",
+      "neighbourhood": "Neighbourhood in {city}",
+      "average": "The city average",
+      "help": "Only the neighbourhoods where CMHC publishes a rent for this number of bedrooms.",
+      "heating": "Heating included in the rent"
+    },
+    "bedrooms": {
+      "studio": "Studio",
+      "one-bedroom": "One bedroom",
+      "two-bedrooms": "Two bedrooms",
+      "three-bedrooms-or-more": "Three bedrooms or more"
+    },
+    "cars": {
+      "legend": "Cars of the household",
+      "none": "None",
+      "one": "One",
+      "two": "Two",
+      "mileage": "Annual mileage, car {n}"
+    },
+    "units": {
+      "dollars": "$",
+      "kilometres": "km"
+    },
+    "cities": {
+      "ottawa": "Ottawa",
+      "gatineau": "Gatineau"
+    },
+    "provinces": {
+      "ottawa": "Ontario",
+      "gatineau": "Quebec"
+    },
+    "result": {
+      "heading": "Your household",
+      "stale": "This result is the one of the last household compared: correct the fields marked to compare yours.",
+      "year": "Year {year}",
+      "perYear": "Left to you, per year",
+      "perMonth": "{amount} per month",
+      "same": "You keep the same on both sides.",
+      "verdict": "In {city}, you keep {amount} more per year, or {monthly} per month.",
+      "caption": "The lines, from the largest gap to the smallest",
+      "line": "Line",
+      "gap": "Gap",
+      "confidence": "Confidence",
+      "income": "Gross employment income",
+      "remaining": "Left to you",
+      "show": "See the detail: {line}",
+      "notCounted": "Not counted",
+      "note": "Gap: Gatineau minus Ottawa, on the amount of the line. A line paid more in Gatineau has a positive gap, and so does a line received more in Gatineau: what is left to you follows the sign of a line received and the opposite of a line paid. An estimate, not tax advice."
+    },
+    "notCounted": {
+      "childcare": "Childcare (no child in childcare)",
+      "rent": "Rent (no dwelling declared)",
+      "electricity-and-heating": "Electricity and heating (no dwelling declared)",
+      "car": "Car (none declared)",
+      "transit": "Public transit (no commute declared)"
+    },
+    "directions": {
+      "paid": "Paid",
+      "received": "Received"
+    },
+    "levels": {
+      "official": "Official",
+      "estimate": "Estimate",
+      "to-confirm": "To confirm"
+    },
+    "household": {
+      "single": "One person",
+      "couple": "A couple",
+      "income": "{amount} per year",
+      "employer": "employer in {city}",
+      "transit": "to the office by public transit, {days} telework days per week",
+      "adult": "adult {n}: {text}",
+      "children": "Children: {list}.",
+      "underOne": "under one",
+      "oneYear": "{n} year",
+      "years": "{n} years",
+      "care": "in childcare {days} days per week",
+      "subsidized": "subsidized space",
+      "rate": "space at {rate} per day",
+      "dwelling": "{bedrooms}, {ottawa} in Ottawa, {gatineau} in Gatineau, {heating}.",
+      "average": "city average",
+      "heatingIncluded": "heating included",
+      "heatingExcluded": "heating not included",
+      "car": "Car: {list} per year.",
+      "cars": "Cars: {list} per year.",
+      "kilometres": "{km} km",
+      "and": " and ",
+      "separator": "; "
+    },
+    "detail": {
+      "kicker": "The detail of the line",
+      "yearly": "{direction} every year. Confidence:",
+      "sides": "Side",
+      "trace": "{city}, the calculation",
+      "traceSummary": "{city}, the lines that count",
+      "traceAll": "{city}, all the lines",
+      "more": "See all the lines ({ottawa} in Ottawa, {gatineau} in Gatineau)",
+      "less": "See the lines that count",
+      "step": "Line",
+      "form": "Form",
+      "amount": "Amount",
+      "household": "The household",
+      "adult": "Adult {n}",
+      "assumptions": "The assumptions of the line",
+      "noAssumption": "No assumption of its own for this line.",
+      "sources": "The sources of the line",
+      "sourcesCaption": "The sources of the line and their authority",
+      "authority": "Authority",
+      "document": "Document",
+      "oldest": "Oldest value recorded on {date}.",
+      "authorities": "Authority: A sets the value, B measures it without setting it, C is a recognized private source, D our estimate.",
+      "citation": "The value read",
+      "citations": "The {count} values read",
+      "recordedOn": "recorded on {date}",
+      "validUntil": "valid until {date}"
+    },
+    "authorities": {
+      "A": "sets the value",
+      "B": "measures it without setting it",
+      "C": "recognized private source",
+      "D": "our estimate"
+    },
+    "interpretations": {
+      "one": "read as is",
+      "two": "derived by a simple written calculation",
+      "three": "rule interpreted from a text"
+    },
+    "verifications": {
+      "captured": "captured by an agent",
+      "counter-checked": "cross-checked by the maintainer",
+      "reviewed": "reviewed by the maintainer",
+      "disputed": "disputed"
+    },
+    "cash": {
+      "kicker": "Apart",
+      "heading": "The cash flow of whoever works on the other side",
+      "lead": "The withholdings on pay, the instalments and the balance of each return. It changes when the money goes out, never what is left to you.",
+      "you": "You",
+      "adult": "Adult {n}",
+      "title": "{who}, in {side}, employer in {workplace}",
+      "caption": "{side}, pay and returns",
+      "instalments": "Instalments on {dates}",
+      "noInstalment": "No instalment required",
+      "balance": "balance due on {date}",
+      "notes": "The notes of this cash flow",
+      "sources": "The sources of this cash flow"
+    },
+    "assumptions": {
+      "heading": "The assumptions of this calculation",
+      "read": "Read the {count} assumptions"
+    },
+    "edition": "Data of the edition {years}, fingerprint {fingerprint}. Confidence levels as of {date}."
+  },
+  "forms": {
+    "t1": "T1",
+    "t1-schedule-2": "T1, Schedule 2",
+    "t1-schedule-5": "T1, Schedule 5",
+    "t1-schedule-6": "T1, Schedule 6",
+    "t1-schedule-8": "T1, Schedule 8",
+    "t1-schedule-10": "T1, Schedule 10",
+    "t1-federal-worksheet": "T1, federal worksheet",
+    "t2204": "T2204",
+    "t778": "T778",
+    "t4127-page-24": "T4127, page 24",
+    "cra-instalments": "CRA, instalments",
+    "rc381-page-5": "RC381, page 5",
+    "rc381-page-6": "RC381, page 6",
+    "rc381-page-8": "RC381, page 8",
+    "rc381-page-9": "RC381, page 9",
+    "on428": "ON428",
+    "on428-a": "ON428-A",
+    "on-s2": "ON(S2)",
+    "on479-a": "ON479-A",
+    "oeptc-worksheet": "OEPTC worksheet",
+    "tp1": "TP-1",
+    "tp1-schedule-b": "TP-1, Schedule B",
+    "tp1-schedule-c": "TP-1, Schedule C",
+    "tp1-schedule-d": "TP-1, Schedule D",
+    "tp1-schedule-p": "TP-1, Schedule P",
+    "tp1-schedule-r": "TP-1, Schedule R",
+    "tp1-schedule-u": "TP-1, Schedule U",
+    "tp1-grids": "TP-1, grids",
+    "tp1015f": "TP-1015.F",
+    "tp1026": "TP-1026",
+    "le35": "LE-35"
   }
 }

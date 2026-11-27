@@ -58,7 +58,7 @@ const homePath = pathOf("home", locale);
 
     <header class="bar">
       <div class="container">
-        <a class="wordmark" href={homePath} aria-label={t.wordmarkLabel}>{t.siteName}<span class="yr" data-year>{year}</span></a>
+        <a class="wordmark" href={homePath}>{t.siteName}<span class="yr" data-year>{year}</span><span class="visually-hidden">{t.wordmarkSuffix}</span></a>
         <nav aria-label={t.nav.label}>
           <ul class="nav">
             {

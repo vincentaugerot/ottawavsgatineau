@@ -4,7 +4,7 @@
   "siteName": "Ottawa vs Gatineau",
   "skipToContent": "Aller au contenu",
   "notice": "Site indépendant, sans lien avec les gouvernements du Canada, de l’Ontario ou du Québec, ni les villes d’Ottawa et de Gatineau.",
-  "wordmarkLabel": "Ottawa vs Gatineau, accueil",
+  "wordmarkSuffix": ", accueil",
   "nav": {
     "label": "Principale",
     "home": "Comparer"
@@ -21,6 +21,268 @@
     "title": "Ottawa vs Gatineau : ce qu’il vous reste de chaque côté",
     "description": "Impôts, cotisations et dépenses d’un foyer à Ottawa et à Gatineau, poste par poste, chaque chiffre avec sa source et son niveau de confiance.",
     "heading": "Ce qu’il vous reste à Ottawa et à Gatineau",
-    "lead": "Ottawa ou Gatineau, poste par poste, chaque chiffre avec sa source."
+    "lead": "Décrivez votre foyer : le calcul se fait des deux côtés de la rivière, poste par poste, chaque chiffre avec sa source."
+  },
+  "simulator": {
+    "skip": "Aller au simulateur",
+    "formHeading": "Votre foyer",
+    "start": "Partir d’un foyer type",
+    "submit": "Comparer",
+    "status": {
+      "computing": "Calcul en cours…",
+      "done": "Le résultat est à jour.",
+      "invalid": "La comparaison n’a pas pu se faire : voyez les champs signalés.",
+      "failed": "L’API n’a pas répondu : réessayez dans un moment.",
+      "rateLimited": "Trop de demandes en peu de temps : réessayez dans {seconds} secondes.",
+      "rateLimitedLater": "Trop de demandes en peu de temps : réessayez dans un moment.",
+      "noApi": "Le simulateur ne joint pas l’API : ce site a été construit sans son adresse."
+    },
+    "share": {
+      "label": "Le lien de ce foyer",
+      "copy": "Copier",
+      "copied": "Lien copié.",
+      "help": "L’adresse contient le foyer, paramètre pour paramètre : elle redonne le même calcul."
+    },
+    "errors": {
+      "heading": "La comparaison n’a pas pu se faire",
+      "prefix": "Erreur :",
+      "year": "Année du calcul",
+      "income": "Revenu, adulte {n}",
+      "workplace": "Lieu de travail, adulte {n}",
+      "telework": "Télétravail, adulte {n}",
+      "children": "Les enfants",
+      "child": "Enfant {n}",
+      "bedrooms": "Logement",
+      "neighbourhood": "Quartier à {city}",
+      "heating": "Chauffage",
+      "cars": "Les autos",
+      "car": "Auto {n}"
+    },
+    "groups": {
+      "adults": "Les adultes",
+      "children": "Les enfants",
+      "dwelling": "Le logement",
+      "cars": "Les autos"
+    },
+    "adults": {
+      "legend": "Qui compose le foyer",
+      "one": "Une personne",
+      "two": "Un couple",
+      "adult": "Adulte {n}",
+      "income": "Revenu d’emploi brut, par an",
+      "workplace": "Lieu de travail",
+      "home": "Du côté où j’habite",
+      "ottawa": "À Ottawa",
+      "gatineau": "À Gatineau",
+      "workplaceHelp": "Sans lieu de travail, chaque côté suppose un employeur de sa province.",
+      "transit": "Va au bureau en transport en commun",
+      "telework": "Jours de télétravail par semaine"
+    },
+    "children": {
+      "none": "Aucun enfant déclaré.",
+      "add": "Ajouter un enfant",
+      "remove": "Retirer",
+      "removeLabel": "Retirer l’enfant {n}",
+      "child": "Enfant {n}",
+      "age": "Âge à la fin de l’année",
+      "choose": "Choisir",
+      "underOne": "Moins d’un an",
+      "oneYear": "{n} an",
+      "years": "{n} ans",
+      "care": "En service de garde",
+      "days": "Jours de garde par semaine",
+      "place": "La place",
+      "subsidized": "Subventionnée",
+      "unsubsidized": "Non subventionnée",
+      "placeHelp": "À Ottawa, une place du système pancanadien ; à Gatineau, une place à contribution réduite.",
+      "rate": "Tarif journalier de la place"
+    },
+    "dwelling": {
+      "legend": "Le logement loué",
+      "none": "Pas de loyer compté",
+      "neighbourhood": "Quartier à {city}",
+      "average": "La moyenne de la ville",
+      "help": "Seuls les quartiers où la SCHL publie un loyer de ce nombre de chambres.",
+      "heating": "Chauffage compris dans le loyer"
+    },
+    "bedrooms": {
+      "studio": "Studio",
+      "one-bedroom": "Une chambre",
+      "two-bedrooms": "Deux chambres",
+      "three-bedrooms-or-more": "Trois chambres ou plus"
+    },
+    "cars": {
+      "legend": "Autos du foyer",
+      "none": "Aucune",
+      "one": "Une",
+      "two": "Deux",
+      "mileage": "Kilométrage annuel, auto {n}"
+    },
+    "units": {
+      "dollars": "$",
+      "kilometres": "km"
+    },
+    "cities": {
+      "ottawa": "Ottawa",
+      "gatineau": "Gatineau"
+    },
+    "provinces": {
+      "ottawa": "Ontario",
+      "gatineau": "Québec"
+    },
+    "result": {
+      "heading": "Votre foyer",
+      "stale": "Ce résultat est celui du dernier foyer comparé : corrigez les champs signalés pour comparer le vôtre.",
+      "year": "Année {year}",
+      "perYear": "Il vous reste, par an",
+      "perMonth": "{amount} par mois",
+      "same": "Il vous reste autant des deux côtés.",
+      "verdict": "À {city}, il vous reste {amount} de plus par an, soit {monthly} par mois.",
+      "caption": "Les postes, du plus gros écart au plus petit",
+      "line": "Poste",
+      "gap": "Écart",
+      "confidence": "Confiance",
+      "income": "Revenu d’emploi brut",
+      "remaining": "Il vous reste",
+      "show": "Voir le détail : {line}",
+      "notCounted": "Non compté",
+      "note": "Écart : Gatineau moins Ottawa, sur le montant du poste. Un poste payé plus cher à Gatineau a un écart positif, un poste reçu plus élevé à Gatineau aussi : ce qu’il vous reste suit le signe d’un poste reçu et l’inverse d’un poste payé. Estimation, pas un avis fiscal."
+    },
+    "notCounted": {
+      "childcare": "Garde des enfants (aucun enfant en garde)",
+      "rent": "Loyer (aucun logement déclaré)",
+      "electricity-and-heating": "Électricité et chauffage (aucun logement déclaré)",
+      "car": "Auto (aucune déclarée)",
+      "transit": "Transport en commun (aucun trajet déclaré)"
+    },
+    "directions": {
+      "paid": "Payé",
+      "received": "Reçu"
+    },
+    "levels": {
+      "official": "Officiel",
+      "estimate": "Estimation",
+      "to-confirm": "À confirmer"
+    },
+    "household": {
+      "single": "Une personne",
+      "couple": "Un couple",
+      "income": "{amount} par an",
+      "employer": "employeur à {city}",
+      "transit": "au bureau en transport en commun, {days} jours de télétravail par semaine",
+      "adult": "adulte {n} : {text}",
+      "children": "Enfants : {list}.",
+      "underOne": "moins d’un an",
+      "oneYear": "{n} an",
+      "years": "{n} ans",
+      "care": "en garde {days} jours par semaine",
+      "subsidized": "place subventionnée",
+      "rate": "place à {rate} par jour",
+      "dwelling": "{bedrooms}, {ottawa} à Ottawa, {gatineau} à Gatineau, {heating}.",
+      "average": "moyenne de la ville",
+      "heatingIncluded": "chauffage compris",
+      "heatingExcluded": "chauffage non compris",
+      "car": "Auto : {list} par an.",
+      "cars": "Autos : {list} par an.",
+      "kilometres": "{km} km",
+      "and": " et ",
+      "separator": " ; "
+    },
+    "detail": {
+      "kicker": "Le détail du poste",
+      "yearly": "{direction} chaque année. Confiance :",
+      "sides": "Côté",
+      "trace": "{city}, le calcul",
+      "traceSummary": "{city}, les lignes qui comptent",
+      "traceAll": "{city}, toutes les lignes",
+      "more": "Voir toutes les lignes ({ottawa} à Ottawa, {gatineau} à Gatineau)",
+      "less": "Voir les lignes qui comptent",
+      "step": "Ligne",
+      "form": "Formulaire",
+      "amount": "Montant",
+      "household": "Le foyer",
+      "adult": "Adulte {n}",
+      "assumptions": "Les hypothèses du poste",
+      "noAssumption": "Aucune hypothèse propre à ce poste.",
+      "sources": "Les sources du poste",
+      "sourcesCaption": "Les sources du poste et leur autorité",
+      "authority": "Autorité",
+      "document": "Document",
+      "oldest": "Valeur la plus ancienne relevée le {date}.",
+      "authorities": "Autorité : A fixe la valeur, B la mesure sans la fixer, C est une source privée reconnue, D notre estimation.",
+      "citation": "La valeur lue",
+      "citations": "Les {count} valeurs lues",
+      "recordedOn": "relevée le {date}",
+      "validUntil": "valable jusqu’au {date}"
+    },
+    "authorities": {
+      "A": "fixe la valeur",
+      "B": "la mesure sans la fixer",
+      "C": "source privée reconnue",
+      "D": "notre estimation"
+    },
+    "interpretations": {
+      "one": "lue telle quelle",
+      "two": "dérivée par un calcul simple et écrit",
+      "three": "règle interprétée d’un texte"
+    },
+    "verifications": {
+      "captured": "capturée par un agent",
+      "counter-checked": "contre-vérifiée par le mainteneur",
+      "reviewed": "revue par le mainteneur",
+      "disputed": "contestée"
+    },
+    "cash": {
+      "kicker": "À part",
+      "heading": "La trésorerie de qui travaille de l’autre côté",
+      "lead": "Les retenues sur la paie, les acomptes et le solde de chaque déclaration. Elle change le moment où l’argent sort, jamais ce qu’il vous reste.",
+      "you": "Vous",
+      "adult": "Adulte {n}",
+      "title": "{who}, à {side}, employeur à {workplace}",
+      "caption": "{side}, la paie et les déclarations",
+      "instalments": "Acomptes les {dates}",
+      "noInstalment": "Aucun acompte exigé",
+      "balance": "solde dû le {date}",
+      "notes": "Les notes de cette trésorerie",
+      "sources": "Les sources de cette trésorerie"
+    },
+    "assumptions": {
+      "heading": "Les hypothèses de ce calcul",
+      "read": "Lire les {count} hypothèses"
+    },
+    "edition": "Données de l’édition {years}, empreinte {fingerprint}. Niveaux de confiance au {date}."
+  },
+  "forms": {
+    "t1": "T1",
+    "t1-schedule-2": "T1, annexe 2",
+    "t1-schedule-5": "T1, annexe 5",
+    "t1-schedule-6": "T1, annexe 6",
+    "t1-schedule-8": "T1, annexe 8",
+    "t1-schedule-10": "T1, annexe 10",
+    "t1-federal-worksheet": "T1, feuille de travail fédérale",
+    "t2204": "T2204",
+    "t778": "T778",
+    "t4127-page-24": "T4127, page 24",
+    "cra-instalments": "ARC, acomptes provisionnels",
+    "rc381-page-5": "RC381, page 5",
+    "rc381-page-6": "RC381, page 6",
+    "rc381-page-8": "RC381, page 8",
+    "rc381-page-9": "RC381, page 9",
+    "on428": "ON428",
+    "on428-a": "ON428-A",
+    "on-s2": "ON(S2)",
+    "on479-a": "ON479-A",
+    "oeptc-worksheet": "Feuille de calcul du CIOCEIF",
+    "tp1": "TP-1",
+    "tp1-schedule-b": "TP-1, annexe B",
+    "tp1-schedule-c": "TP-1, annexe C",
+    "tp1-schedule-d": "TP-1, annexe D",
+    "tp1-schedule-p": "TP-1, annexe P",
+    "tp1-schedule-r": "TP-1, annexe R",
+    "tp1-schedule-u": "TP-1, annexe U",
+    "tp1-grids": "TP-1, grilles",
+    "tp1015f": "TP-1015.F",
+    "tp1026": "TP-1026",
+    "le35": "LE-35"
   }
 }

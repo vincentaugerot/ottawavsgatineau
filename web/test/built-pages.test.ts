@@ -174,16 +174,49 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
 });
 
 describe("the French home page", () => {
-  it("has its title, its description and its heading, and only the layout: the simulator is task 4.6", () => {
+  it("has its title, its description and its heading", () => {
     const html = pageAt("/fr/");
     expect(html).toContain(`<title>${fr.home.title}</title>`);
     expect(html).toContain(`<meta name="description" content="${fr.home.description}">`);
     expect(textOf(html)).toContain(fr.home.heading);
-    expect(html).not.toContain("<form");
-    expect(html).not.toContain("<script");
+  });
+
+  it("has the simulator, its form and the default archetype pressed, with the data of its island", () => {
+    const html = pageAt("/fr/");
+    expect(html.match(/<form\b/g)).toHaveLength(1);
+    expect(html).toContain('<button class="btn btn--primary" type="submit">' + fr.simulator.submit + "</button>");
+    expect(html.match(/aria-pressed="true"/g)?.length).toBeGreaterThanOrEqual(1);
+    const data = /<script type="application\/json" data-simulator-data>([\s\S]*?)<\/script>/.exec(html)?.[1];
+    expect(data, "the data of the island").toBeDefined();
+    const parsed = JSON.parse(data ?? "{}") as { locale: string; defaultQuery: string; archetypes: { query: string }[]; neighbourhoods: unknown[] };
+    expect(parsed.locale).toBe("fr");
+    expect(parsed.archetypes[0]?.query).toBe(parsed.defaultQuery);
+    expect(parsed.neighbourhoods.length).toBeGreaterThan(0);
+    expect(html).toContain(`value="https://`);
+    expect(html).toMatch(/<script type="module" src="\/_astro\/[^"]+\.js"><\/script>/);
+  });
+
+  it("shows the result of the default archetype, as the API computed it at build time", () => {
+    const html = pageAt("/fr/");
+    for (const side of ["ottawa", "gatineau"]) {
+      expect(html).toMatch(new RegExp(`data-remaining="${side}">\u2212?[0-9][0-9\u00a0]*\u00a0\\$</span>`));
+      expect(html).toMatch(new RegExp(`data-monthly="${side}">\u2212?[0-9][0-9\u00a0]*,[0-9]{2}\u00a0\\$</span>`));
+    }
+    expect(html.match(/data-line-row="/g)?.length).toBeGreaterThanOrEqual(3);
+    expect(html).toContain('<h2 id="detail-titre" tabindex="-1">');
+    expect(html).toMatch(/data-result-edition>[^<]*<span class="num" title="[0-9a-f]{64}">[0-9a-f]{8}<\/span>/);
   });
 
   it("links to the English page in its footer", () => {
     expect(pageAt("/fr/")).toContain(`<a href="/en/" hreflang="${en.lang}" lang="${en.lang}">${en.languageName}</a>`);
+  });
+});
+
+describe("the English home page", () => {
+  it("has no simulator until its content comes, after the launch", () => {
+    const html = pageAt("/en/");
+    expect(html).not.toContain("<form");
+    expect(html).not.toContain("data-simulator");
+    expect(textOf(html)).toContain(en.home.lead);
   });
 });

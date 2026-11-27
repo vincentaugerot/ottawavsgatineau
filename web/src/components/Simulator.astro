@@ -1,0 +1,83 @@
+---
+// The simulator of the home page (task 4.6, docs/design/maquette/simulateur.html): the household archetypes, the form, and the
+// result of GET /comparisons. The build writes the default archetype, the first that the API serves for the year, with its
+// result; the island (src/simulator/island.ts) then asks the API from the browser for the household of the address.
+import "../styles/simulator.css";
+import { buildApi } from "../api/address.ts";
+import { messagesOf, type Locale } from "../i18n/index.ts";
+import { parseHousehold } from "../simulator/household.ts";
+import type { SimulatorData } from "../simulator/island.ts";
+import { firstLine, renderArchetypes, renderFields, renderResult, type SimulatorContext } from "../simulator/render.ts";
+
+interface Props {
+  readonly locale: Locale;
+  readonly year: number;
+}
+
+const { locale, year } = Astro.props;
+const messages = messagesOf(locale);
+const t = messages.simulator;
+const api = buildApi();
+const archetypes = await api.require("/comparisons/archetypes", { year });
+const neighbourhoods = await api.require("/housing/neighbourhoods", { year });
+const archetype = archetypes[0];
+if (archetype === undefined) {
+  throw new Error(`GET /comparisons/archetypes?year=${year}: the API serves no household archetype, the simulator has none to show.`);
+}
+const response = await api.require("/comparisons", archetype.query);
+const context: SimulatorContext = { t, forms: messages.forms, archetypes, neighbourhoods };
+const household = parseHousehold(archetype.query);
+const site = Astro.site ?? new URL(Astro.url.origin);
+const shareUrl = new URL(`${Astro.url.pathname}?${archetype.query}`, site).href;
+const data: SimulatorData = { locale, defaultQuery: archetype.query, archetypes, neighbourhoods };
+// The data of the island, as JSON that no `</script>` can close.
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+---
+
+<div class="container sim-layout" data-simulator data-state="prerendered">
+  <script type="application/json" data-simulator-data set:html={json} />
+
+  <section class="sim-form-col" id="foyer" aria-labelledby="foyer-titre">
+    <h2 id="foyer-titre" class="visually-hidden">{t.formHeading}</h2>
+
+    <div class="start">
+      <p class="start-title" id="start-title">{t.start}</p>
+      <ul class="chips" aria-labelledby="start-title" data-archetypes set:html={renderArchetypes(context, archetype.query)} />
+    </div>
+
+    <form class="full" novalidate data-form aria-labelledby="foyer-titre">
+      <div class="errors" data-errors tabindex="-1" role="group" aria-labelledby="errors-heading" hidden></div>
+      <div data-fields set:html={renderFields(household, {}, context)} />
+      <div class="submit">
+        <button class="btn btn--primary" type="submit">{t.submit}</button>
+        <p class="status" role="status" data-status></p>
+      </div>
+      <div class="share">
+        <label for="lien">{t.share.label}</label>
+        <div class="share-row">
+          <input id="lien" type="text" readonly value={shareUrl} data-share />
+          <button type="button" class="btn" data-copy>{t.share.copy}</button>
+        </div>
+        <p class="help">{t.share.help}</p>
+      </div>
+    </form>
+  </section>
+
+  <div class="sim-result-col">
+    <p class="stale" data-stale hidden>{t.result.stale}</p>
+    <div
+      class="sim-result"
+      data-result
+      set:html={renderResult({ response, query: archetype.query, selected: firstLine(response), side: "ottawa", fullTrace: false }, context)}
+    />
+  </div>
+</div>
+
+<script>
+  import { startSimulator } from "../simulator/island.ts";
+
+  const root = document.querySelector<HTMLElement>("[data-simulator]");
+  if (root !== null) {
+    startSimulator(root);
+  }
+</script>

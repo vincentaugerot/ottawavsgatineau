@@ -16,9 +16,13 @@ pnpm --dir web install --frozen-lockfile
 pnpm --dir web check      # les types : astro check, puis tsc sur les scripts et les tests
 pnpm --dir web build      # construit l'API du commit, la lance, vérifie les types de l'API, construit dist/
 pnpm --dir web test       # les tests unitaires, puis ceux des pages de dist/
+pnpm --dir web exec playwright install chromium   # une fois par machine
+pnpm --dir web e2e        # de bout en bout : le site servi, l'API du commit, Chromium
 ```
 
 Une tâche qui touche `web/` les lance toutes avant son commit, en plus de `bash scripts/check.sh`, qui ne les lance pas (règle commune 3 de la feuille de route). `.github/workflows/web.yml` lance les mêmes sur chaque push sur `main` et chaque pull request, sans rien déployer (phase 5).
+
+`pnpm --dir web e2e` (tâche 4.6, `scripts/e2e.ts`) choisit l'origine du site, lance l'API du commit qui permet cette origine (`Cors__AllowedOrigins__0`), construit le site dans `dist-e2e/` avec `API_URL` et `PUBLIC_API_URL` à cette API, le sert, puis lance Playwright (`playwright.config.ts`, `e2e/`) à 375 et à 1 440 px : chaque foyer type ouvert par son adresse affiche les chiffres de `GET /comparisons` et redonne sa requête ; la page construite montre le foyer type par défaut sans l'API ; un 400 s'affiche sous chaque champ ; le formulaire écrit l'adresse et le bouton retour redonne le foyer précédent ; le détail d'un poste ; chaque formulaire d'une trace a un nom ; axe (WCAG 2.2 AA). `dist/` n'est pas touché.
 
 Les autres commandes :
 
@@ -38,7 +42,8 @@ Les variables d'environnement :
 | Variable | Lue par | Rôle |
 |---|---|---|
 | `API_URL` | le build (`src/api/address.ts`, `buildApi`) | L'adresse de l'API que lisent les pages prérendues ; `with-api.ts` la donne. |
-| `PUBLIC_API_URL` | le navigateur (`browserApi`) | L'adresse publique de l'API, écrite dans le bundle au build, dont la politique de CORS permet l'origine du site. Le simulateur (4.6) en est le premier lecteur. |
+| `PUBLIC_API_URL` | le navigateur (`browserApi`) | L'adresse publique de l'API, écrite dans le bundle au build, dont la politique de CORS permet l'origine du site. Le simulateur (4.6) la lit ; sans elle, la page montre le foyer type par défaut du build et son statut dit que le simulateur ne joint pas l'API. |
+| `SITE_ORIGIN` | `playwright.config.ts` | L'origine du site servi pour les tests de bout en bout ; `scripts/e2e.ts` la donne. |
 | `SITE_URL` | `astro.config.ts` | L'adresse du site pour les liens `canonical` et `hreflang` ; `https://ottawavsgatineau.com` par défaut (D9). |
 
 ## Ce que contient `web/`
@@ -49,12 +54,14 @@ Les variables d'environnement :
 | `src/api/client.ts` | Le client de l'API, le même au build et dans le navigateur : `get` rend le 200, les erreurs d'un 400 par paramètre (`income`, `child[1]`, `car[0]`) ou les secondes d'attente d'un 429 ; `require` lève sur tout sauf un 200 (le build). Le 400 et le 429 ne sont pas dans le document OpenAPI : le client les type lui-même. |
 | `src/api/edition.ts` | L'année du site et l'édition des données, lues une fois par build : les années des citations (`GET /sources`), la plus récente dont l'API sert les foyers types (`GET /comparisons/archetypes`), puis la comparaison du premier (`GET /comparisons`), qui porte l'édition et le jour du calcul. L'API n'a pas d'endpoint de l'édition seule. |
 | `src/format/canadian.ts` | Les formats canadiens : montants (« 1 234,56 $ », « 1 235 $ »), écarts signés (« +1 234,56 $ », « −717,18 $ »), nombres, pourcentages (« 5,95 % »), dates (« 27 novembre 2026 », « 1er janvier 2026 ») et heures à Ottawa (« 18 h 42 », « 18 h »). Chaque espace dans un chiffre est insécable, le signe moins est U+2212. |
-| `src/i18n/` | `locales.ts` (les langues, le français par défaut, l'anglais pas encore publié, donc `noindex`), `fr.json` et `en.json` (les textes, les mêmes clés, aucun chiffre), `index.ts` (les pages et leur chemin dans chaque langue). |
+| `src/i18n/` | `locales.ts` (les langues, le français par défaut, l'anglais pas encore publié, donc `noindex`), `fr.json` et `en.json` (les textes, les mêmes clés, aucun chiffre, sauf les noms des formulaires d'une trace, `forms`, seule exception décidée par le mainteneur le 2026-11-27), `index.ts` (les pages et leur chemin dans chaque langue). |
 | `src/layouts/Layout.astro` | La mise en page commune, depuis la maquette (`docs/design/maquette/`) : la mention d'indépendance, la barre et la navigation, le pied de page (l'édition lue dans l'API, « Estimation, pas un avis fiscal », les langues), les liens `canonical` et `hreflang`, un lien d'évitement. |
 | `src/styles/` | `tokens.css` et `base.css`, ceux de la maquette tels quels (sauf le nom de la police du texte, servie en police variable « Newsreader Variable ») ; `layout.css`, la partie commune de `page.css`. |
+| `src/simulator/` | Le simulateur de l'accueil (4.6) : `household.ts` (le foyer du formulaire, lu et écrit dans la requête de `GET /comparisons` paramètre pour paramètre, chaque valeur telle qu'écrite pour que l'API réponde ce qu'elle refuse sous son champ ; le champ de chaque paramètre d'un 400), `render.ts` (le HTML du formulaire, du résumé d'un 400 et du résultat : la feuille, les postes du plus gros écart au plus petit, le détail d'un poste avec sa trace de chaque côté, ses hypothèses par `assumptions[].lines` et ses sources avec les valeurs lues, la trésorerie à part, les hypothèses, l'édition), le même au build et dans le navigateur, et `island.ts` (l'îlot : l'adresse, l'appel de l'API, le redessin). `src/components/Simulator.astro` écrit au build le foyer type par défaut, le premier de `GET /comparisons/archetypes`, et les données de l'îlot (les foyers types, les quartiers). |
 | `src/pages/` | `index.astro` (la racine, qui mène à `/fr/`), `fr/` et `en/`. |
-| `scripts/` | `with-api.ts` et `api-types.ts`, lancés par Node 24 sans compilation. |
-| `test/` | Les tests (Vitest) : formats, client, édition, traductions, sources sans tiret cadratin, et les pages construites (`built-pages.test.ts` : chaque page dans chaque langue, aucun tiret cadratin, aucune ressource d'un tiers, les polices servies, aucun lien vers une page absente, la mise en page, l'édition, `hreflang`, `noindex` de l'anglais). |
+| `scripts/` | `api-process.ts` (lancer et arrêter l'API du commit), `with-api.ts`, `api-types.ts` et `e2e.ts`, lancés par Node 24 sans compilation. |
+| `e2e/` | Les tests de bout en bout (Playwright et axe), lancés par `pnpm e2e`. |
+| `test/` | Les tests (Vitest) : formats, client, édition, traductions, le simulateur (la requête aller et retour, le rendu d'une réponse), sources sans tiret cadratin, et les pages construites (`built-pages.test.ts` : chaque page dans chaque langue, aucun tiret cadratin, aucune ressource d'un tiers, les polices servies, aucun lien vers une page absente, la mise en page, l'édition, `hreflang`, `noindex` de l'anglais, le simulateur de l'accueil et son foyer type par défaut, l'anglais sans simulateur). |
 
 Les polices (Hanken Grotesk, Newsreader, IBM Plex Mono) viennent des paquets `@fontsource`, copiées dans `dist/_astro/` au build : le site ne fait aucune requête à un tiers (spec, section 6).
 

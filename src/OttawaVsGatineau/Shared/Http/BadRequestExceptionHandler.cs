@@ -40,11 +40,24 @@ internal sealed partial class BadRequestExceptionHandler(IProblemDetailsService 
     // The field as the client writes it, Income as income.
     private string FieldOf(string parameter) => json.Value.SerializerOptions.PropertyNamingPolicy?.ConvertName(parameter) ?? parameter;
 
-    // What the value should have been, in French, the language of the site that shows it.
+    // What the value should have been, in French, the language of the site that shows it. An empty value, such as the income of a
+    // field left blank (secondIncome=), is named as such rather than repeated.
     private static string MessageOf(string type, string value)
     {
+        var kind = TypeName().Match(type).Groups["type"].Value;
+        if (value.Length == 0)
+        {
+            return kind switch
+            {
+                "decimal" or "double" => "Ce champ est vide : écrivez un montant en chiffres, comme 55000 ou 55000.50.",
+                "int" or "long" => "Ce champ est vide : écrivez un nombre entier.",
+                "bool" => "Ce champ est vide : écrivez true ou false.",
+                _ => "Ce champ est vide.",
+            };
+        }
+
         var shown = value.Length <= LongestValueShown ? value : value[..LongestValueShown] + "…";
-        return TypeName().Match(type).Groups["type"].Value switch
+        return kind switch
         {
             "decimal" or "double" => $"« {shown} » n'est pas un montant : écrivez des chiffres, avec un point avant les cents, comme 55000 ou 55000.50.",
             "int" or "long" => $"« {shown} » n'est pas un nombre entier.",
