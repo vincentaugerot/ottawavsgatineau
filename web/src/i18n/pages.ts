@@ -43,7 +43,7 @@ export function neighbourhoodPathOf(city: string, code: string, locale: Locale):
 }
 
 /** The segment of the pages of the neighbourhoods that face each other, in each language. */
-const pairSegment: Readonly<Record<Locale, string>> = { fr: "face-a-face", en: "face-to-face" };
+export const pairSegment: Readonly<Record<Locale, string>> = { fr: "face-a-face", en: "face-to-face" };
 
 /** The page of a pair of neighbourhoods across the river in a language: the code of each, its city before it. */
 export function pairPathOf(ottawa: string, gatineau: string, locale: Locale): string {

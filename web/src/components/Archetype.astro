@@ -42,7 +42,7 @@ const view = { response, query: archetype.query, selected: "", side: "ottawa", f
 const others = data.archetypes.filter((other) => other.archetype.code !== code);
 ---
 
-<Layout locale={locale} page="archetypes" paths={paths} title={meta.title} description={meta.description}>
+<Layout locale={locale} page="archetypes" paths={paths} title={meta.title} description={meta.description} trail={[{ name: archetype.name, path: paths[locale] }]}>
   <section class="hero arch-hero" aria-labelledby="titre">
     <div class="container">
       <div>

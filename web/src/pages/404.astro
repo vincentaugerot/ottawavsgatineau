@@ -1,0 +1,50 @@
+---
+// The page that answers every path of the site that leads to no page (task 4.12): served with the status 404, at any path, by the
+// server of phase 5 (Caddy, D9) and by the server of the tests (scripts/site-server.ts), hence its links all absolute. In French,
+// the language of the site, with a word in English for a visitor who came from /en/; never indexed, and without canonical address.
+import "../styles/archetypes.css";
+import "../styles/not-found.css";
+import Layout from "../layouts/Layout.astro";
+import { defaultLocale, locales, messagesOf, pathOf, type Page } from "../i18n/index.ts";
+
+const locale = defaultLocale;
+const t = messagesOf(locale);
+const links: readonly { page: Page; label: string }[] = [
+  { page: "home", label: t.nav.home },
+  { page: "archetypes", label: t.nav.archetypes },
+  { page: "neighbourhoods", label: t.nav.neighbourhoods },
+  { page: "beyondMoney", label: t.nav.beyondMoney },
+  { page: "method", label: t.nav.method },
+  { page: "privacy", label: t.footer.privacy },
+];
+const others = locales.filter((other) => other !== locale).map((other) => ({ other, m: messagesOf(other) }));
+---
+
+<Layout locale={locale} page={undefined} title={t.notFound.title} description={t.notFound.description}>
+  <section class="hero arch-hero" aria-labelledby="titre">
+    <div class="container">
+      <div>
+        <h1 id="titre">{t.notFound.heading}</h1>
+        <p class="lead">{t.notFound.lead}</p>
+      </div>
+    </div>
+  </section>
+  <div class="container nf-page" data-not-found>
+    <nav class="nf-links" aria-labelledby="pages-du-site">
+      <h2 id="pages-du-site">{t.notFound.elsewhere}</h2>
+      <ul>
+        {links.map((link) => <li><a href={pathOf(link.page, locale)}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    {
+      others.map(({ other, m }) => (
+        <section class="nf-other" lang={m.lang} aria-labelledby={`introuvable-${other}`}>
+          <h2 id={`introuvable-${other}`}>{m.notFound.heading}</h2>
+          <p>
+            {m.notFound.lead} {m.notFound.otherLanguage} <a href={pathOf("home", other)} hreflang={m.lang}>{m.siteName}</a>
+          </p>
+        </section>
+      ))
+    }
+  </div>
+</Layout>

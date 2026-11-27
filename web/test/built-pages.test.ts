@@ -1,7 +1,6 @@
 // The pages that pnpm build wrote in dist/: run after it (web/README.md). They are read as built, without the API.
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync } from "node:fs";
+import { relative } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import en from "../src/i18n/en.json";
 import fr from "../src/i18n/fr.json";
@@ -9,44 +8,12 @@ import { assumptionPoints } from "../src/beyond-money/links.ts";
 import { readReferenceCases } from "../src/method/cases.ts";
 import { cashFlow, posteOf, postes } from "../src/method/postes.ts";
 import { archetypePathOf, cityPathOf, locales, messagesOf, neighbourhoodPathOf, pages, pairPathOf, pathOf, type Locale, type Page } from "../src/i18n/index.ts";
-import { published } from "../src/i18n/locales.ts";
+import { indexable } from "../src/seo/indexing.ts";
+import { notFoundPath } from "../perf/kinds.ts";
+import { attributesOf, dist, fileOf, filesOf, pageAt, textOf } from "./dist.ts";
 
 // The em dash (U+2014), written by its code so that this file has none.
 const emDash = String.fromCharCode(0x2014);
-
-const dist = fileURLToPath(new URL("../dist/", import.meta.url));
-
-function filesOf(folder: string): string[] {
-  return readdirSync(folder).flatMap((name) => {
-    const path = join(folder, name);
-    return statSync(path).isDirectory() ? filesOf(path) : [path];
-  });
-}
-
-/** The file that serves a path of the site: a folder serves its index.html. */
-function fileOf(path: string): string {
-  const clean = decodeURIComponent(path.split(/[?#]/)[0] ?? "");
-  return join(dist, clean.endsWith("/") ? `${clean}index.html` : clean);
-}
-
-function pageAt(path: string): string {
-  return readFileSync(fileOf(path), "utf8");
-}
-
-/** The text of a page, without its tags, its entities of spaces read as spaces. */
-function textOf(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;|&#160;| /g, " ")
-    .replace(/\s+/g, " ");
-}
-
-function attributesOf(html: string, tag: string): Record<string, string>[] {
-  return [...html.matchAll(new RegExp(`<${tag}\\b([^>]*)>`, "g"))].map((match) =>
-    Object.fromEntries([...(match[1] ?? "").matchAll(/([\w:-]+)(?:="([^"]*)")?/g)].map((attribute) => [attribute[1] ?? "", attribute[2] ?? ""])),
-  );
-}
 
 /**
  * The codes of the household archetypes whose pages the build wrote: the rows of the French list, in their order. The end-to-end
@@ -105,12 +72,12 @@ beforeAll(() => {
 });
 
 describe("the built site", () => {
-  it("has every page in every language, and the root, nothing else", () => {
+  it("has every page in every language, the root and the page 404, nothing else", () => {
     expect(archetypeCodes.length).toBeGreaterThan(0);
     expect(cityCodes).toEqual(["ottawa", "gatineau"]);
     expect(neighbourhoodCodes.length).toBeGreaterThan(0);
     expect(pairCodes.length).toBeGreaterThan(0);
-    const expected = ["/", ...locales.flatMap((locale) => pathsIn(locale).map((entry) => entry.path))].map(fileOf).sort();
+    const expected = ["/", notFoundPath, ...locales.flatMap((locale) => pathsIn(locale).map((entry) => entry.path))].map(fileOf).sort();
     expect(htmlFiles.sort()).toEqual(expected);
   });
 
@@ -245,8 +212,19 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
     expect(new URL(xDefault?.href ?? "").pathname).toBe(pathIn("fr"));
   });
 
-  it.each(paths)("%s: indexed only once its language is published", (path) => {
-    expect(pageAt(path).includes('<meta name="robots" content="noindex">')).toBe(!published[locale]);
+  it.each(paths)("%s: noindex while the indexing is closed (D9) or its language not published", (path) => {
+    expect(pageAt(path).includes('<meta name="robots" content="noindex">')).toBe(!indexable(locale));
+  });
+
+  it.each(paths)("%s: its title and its description for a link shared (Open Graph)", (path) => {
+    const html = pageAt(path);
+    const meta = Object.fromEntries(attributesOf(html, "meta").filter((attributes) => attributes.property?.startsWith("og:")).map((attributes) => [attributes.property, attributes.content]));
+    expect(meta["og:title"]).toBe(/<title>([^<]*)<\/title>/.exec(html)?.[1]);
+    expect(meta["og:description"]).toBe(attributesOf(html, "meta").find((attributes) => attributes.name === "description")?.content);
+    expect(new URL(meta["og:url"] ?? "").pathname).toBe(path);
+    expect(meta["og:locale"]).toBe(t.lang.replace("-", "_"));
+    expect(meta["og:site_name"]).toBe(t.siteName);
+    expect(meta["og:type"]).toBe("website");
   });
 });
 
@@ -363,7 +341,7 @@ describe("the French pages of the household archetypes", () => {
   it.each(archetypeCodes)("%s: its title and its description, with what is left on each side", (code) => {
     const html = pageAt(archetypePathOf(code, "fr"));
     expect(html).toMatch(new RegExp(`<title>[^<]+ : ce qu’il reste à Ottawa et à Gatineau</title>`));
-    expect(html).toMatch(new RegExp(`<meta name="description" content="[^"]+ : il reste ${money} par an à Ottawa et ${money} à Gatineau\\.`));
+    expect(html).toMatch(new RegExp(`<meta name="description" content="[^"]+ : il reste ${money} par an à Ottawa et ${money} à Gatineau, chaque poste`));
   });
 
   it.each(archetypeCodes)("%s: its sheet, the detail of every line, the simulator, its cases, the assumptions and the others", (code) => {
@@ -650,7 +628,8 @@ describe("the French privacy policy", () => {
     expect(html()).toContain(`<title>${fr.privacy.title}</title>`);
     expect(html()).toContain(`<meta name="description" content="${fr.privacy.description}">`);
     expect(textOf(html())).toContain(fr.privacy.heading);
-    expect(html()).not.toMatch(/<script\b(?![^>]*type="application\/json")/);
+    // No script but data: its structured data (task 4.12).
+    expect(html()).not.toMatch(/<script\b(?![^>]*type="application\/(ld\+)?json")/);
     expect(html()).not.toContain("<form");
   });
 

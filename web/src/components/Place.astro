@@ -57,10 +57,18 @@ const unheated = lineOf(household.unheated, "electricity-and-heating");
 const transit = lineOf(household.heated, "transit");
 const across = neighbourhood?.across ? data.neighbourhoods.find((candidate) => candidate.city !== city && candidate.code === neighbourhood.across) : undefined;
 const others = data.neighbourhoods.filter((candidate) => candidate.city === city && candidate.code !== code);
+// The trail of the page after its section: the average of its city, then the neighbourhood, as its links show them.
+const trail =
+  neighbourhood === undefined
+    ? [{ name: heading, path: paths[locale] }]
+    : [
+        { name: fill(n.cityAverageOf, { city: cityName }), path: cityPathOf(city, locale) },
+        { name: neighbourhood.name, path: paths[locale] },
+      ];
 const householdSentence = fill(n.household, { household: householdText(household.heated, context) });
 ---
 
-<Layout locale={locale} page="neighbourhoods" paths={paths} title={meta.title} description={meta.description}>
+<Layout locale={locale} page="neighbourhoods" paths={paths} title={meta.title} description={meta.description} trail={trail}>
   <section class="hero arch-hero" aria-labelledby="titre">
     <div class="container">
       <div>

@@ -7,6 +7,6 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": [".astro/types.d.ts", "src", "scripts", "test", "e2e", "astro.config.ts", "vitest.config.ts", "playwright.config.ts"],
-  "exclude": ["dist", "dist-e2e", "node_modules"]
+  "include": [".astro/types.d.ts", "src", "scripts", "perf", "test", "e2e", "astro.config.ts", "vitest.config.ts", "playwright.config.ts"],
+  "exclude": ["dist", "dist-e2e", "dist-lighthouse", "lighthouse-results", "node_modules"]
 }

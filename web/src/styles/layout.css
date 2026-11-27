@@ -6,6 +6,10 @@
 @import "./base.css";
 
 :root { --text-figure: clamp(2.5rem, 3.4vw + 1rem, 4.25rem); --bar-h: 64px; }
+/* The success colour of the theme, darkened for a text on the paper (task 4.12): --color-success has a contrast of 3.5 on
+ * --color-paper, under the 4.5 of WCAG 1.4.3, which this one passes on the paper, the second paper and the sheet
+ * (test/contrast.test.ts). */
+:root { --color-success-text: oklch(40% 0.12 150); }
 
 body { color: var(--color-ink-2); }
 h1, h2, h3 { color: var(--color-ink); }

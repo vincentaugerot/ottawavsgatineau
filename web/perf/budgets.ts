@@ -1,0 +1,72 @@
+// The budget of each kind of page of the site (task 4.12), on a phone first (spec, section 7: mobile first and fast, very little
+// JavaScript outside the simulator). Two parts:
+//
+// - its weight, read from the built files as a visitor receives them (perf/weights.ts): the HTML, the JavaScript (none outside the
+//   home page, whose simulator and waitlist are its only islands), the style sheets and the fonts, compressed but the fonts, in
+//   KiB, and the elements of its HTML. Checked on every page of each kind by pnpm test (test/budgets.test.ts);
+// - its Lighthouse measure in mobile mode (a mid-range phone on a slow 4G network, simulated), on the heaviest page of each kind
+//   (scripts/lighthouse.ts, pnpm lighthouse): its performance score, and the thresholds of the Core Web Vitals that Google calls
+//   good: a largest contentful paint of 2.5 s at most, a total blocking time of 200 ms at most, a cumulative layout shift of 0.1 at
+//   most. Accessibility, best practices and SEO must score 100, but for the audit that the indexing closed until phase 5 fails.
+//
+// Each weight is the one measured on 2026-11-27 (roadmap, task 4.12, « Résultat ») with about a fifth more, rounded: a page that
+// grows past it fails, and the task that makes it grow decides, raises the budget with its reason, or makes the page lighter (the
+// sources of the method on a page of their own, task 4.10). The fonts are the same files on every page: 185 KiB, cached after the
+// first page.
+import { indexingOpen } from "../src/seo/indexing.ts";
+import type { PageKind } from "./kinds.ts";
+
+/** The weight of a page, in KiB (1 024 bytes), compressed but the fonts, and its elements. */
+export interface WeightBudget {
+  readonly htmlKiB: number;
+  readonly jsKiB: number;
+  readonly cssKiB: number;
+  readonly fontsKiB: number;
+  readonly elements: number;
+}
+
+/** The Lighthouse measure of a page in mobile mode. */
+export interface LighthouseBudget {
+  /** The performance score, out of 100, at least. */
+  readonly performance: number;
+  readonly largestContentfulPaintMs: number;
+  readonly totalBlockingTimeMs: number;
+  readonly cumulativeLayoutShift: number;
+}
+
+export interface Budget {
+  readonly weight: WeightBudget;
+  /** Undefined for a page that no visitor reads: the root, which leads to /fr/ (and that the server of phase 5 redirects). */
+  readonly lighthouse: LighthouseBudget | undefined;
+}
+
+/** The Core Web Vitals that Google calls good, and a performance score of 90. */
+const mobile: LighthouseBudget = { performance: 90, largestContentfulPaintMs: 2500, totalBlockingTimeMs: 200, cumulativeLayoutShift: 0.1 };
+
+const fontsKiB = 190;
+
+export const budgets: Readonly<Record<PageKind, Budget>> = {
+  // The simulator and its result, and the waitlist: the only JavaScript of the site (29 KiB measured).
+  home: { weight: { htmlKiB: 14, jsKiB: 36, cssKiB: 8, fontsKiB, elements: 600 }, lighthouse: mobile },
+  archetypes: { weight: { htmlKiB: 4, jsKiB: 0, cssKiB: 10, fontsKiB, elements: 200 }, lighthouse: mobile },
+  // The detail of every line written at build time, the values read in majority (42 KiB for famille-garderie, task 4.7).
+  archetype: { weight: { htmlKiB: 52, jsKiB: 0, cssKiB: 10, fontsKiB, elements: 6000 }, lighthouse: mobile },
+  neighbourhoods: { weight: { htmlKiB: 6, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 800 }, lighthouse: mobile },
+  city: { weight: { htmlKiB: 18, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 2200 }, lighthouse: mobile },
+  neighbourhood: { weight: { htmlKiB: 18, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 2000 }, lighthouse: mobile },
+  pair: { weight: { htmlKiB: 36, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 3800 }, lighthouse: mobile },
+  beyondMoney: { weight: { htmlKiB: 19, jsKiB: 0, cssKiB: 10, fontsKiB, elements: 1300 }, lighthouse: mobile },
+  // The heaviest page of the site (118 KiB, 13 505 elements measured, task 4.10): every source and every citation, folded.
+  method: { weight: { htmlKiB: 140, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 16000 }, lighthouse: mobile },
+  privacy: { weight: { htmlKiB: 5, jsKiB: 0, cssKiB: 6, fontsKiB, elements: 200 }, lighthouse: mobile },
+  // The pages of a language not yet published: the layout alone.
+  unpublished: { weight: { htmlKiB: 3, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 120 }, lighthouse: mobile },
+  notFound: { weight: { htmlKiB: 3, jsKiB: 0, cssKiB: 6, fontsKiB, elements: 120 }, lighthouse: mobile },
+  root: { weight: { htmlKiB: 1, jsKiB: 0, cssKiB: 0, fontsKiB: 0, elements: 20 }, lighthouse: undefined },
+};
+
+/**
+ * The audits of Lighthouse that the indexing closed until phase 5 fails by design (src/seo/indexing.ts, D9): every page says
+ * noindex and robots.txt disallows the site. None once the launch opens the indexing.
+ */
+export const closedIndexingAudits: readonly string[] = indexingOpen ? [] : ["is-crawlable"];

@@ -2,38 +2,59 @@
 // The common layout of every page (docs/design/maquette/): the notice of independence (spec, section 6), the bar with the
 // wordmark and the navigation, the main content, then the footer with the edition of the data, read from the API at build
 // time, « Estimation, pas un avis fiscal » and the link to the privacy policy (task 4.11). The fonts are files of the site: no request to a third party.
-import "@fontsource/hanken-grotesk/latin-500.css";
-import "@fontsource/hanken-grotesk/latin-600.css";
-import "@fontsource-variable/newsreader/opsz.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
+// Its head (task 4.12): the title and the description of the page, its canonical address and its alternates in every language
+// (hreflang), noindex while the indexing is closed (src/seo/indexing.ts) or its language not published, the same title and
+// description for a link shared (Open Graph), and its structured data (src/seo/structured-data.ts): the site on the home page,
+// the trail of every other page. A page without an address of its own, the page 404, has neither canonical nor alternates.
+import "../styles/fonts.css";
 import "../styles/layout.css";
+import hanken500 from "../../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-500-normal.woff2?url";
+import hanken600 from "../../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-600-normal.woff2?url";
+import newsreader from "../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url";
+import plexMono400 from "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url";
+import plexMono500 from "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url";
 import { buildApi } from "../api/address.ts";
 import { shortFingerprint, siteEdition } from "../api/edition.ts";
 import { formatDate } from "../format/canadian.ts";
 import { locales, messagesOf, pathOf, type Locale, type Page } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
+import { indexable } from "../seo/indexing.ts";
+import { breadcrumbData, jsonLdText, openGraphLocale, websiteData, type Crumb } from "../seo/structured-data.ts";
 
 interface Props {
   readonly locale: Locale;
-  readonly page: Page;
+  /** The section of the page, or undefined for a page without an address of its own, the page 404. */
+  readonly page: Page | undefined;
   readonly title: string;
   readonly description: string;
   /** The path of this page in each language, for a page that is not one path of `pages`, such as that of an archetype. */
   readonly paths?: Readonly<Record<Locale, string>>;
+  /** The steps of its trail after its section, for a page under it, the last one the page itself (its structured data). */
+  readonly trail?: readonly Crumb[];
 }
 
-const { locale, page, title, description, paths } = Astro.props;
-const pathIn = (other: Locale): string => paths?.[other] ?? pathOf(page, other);
+const { locale, page, title, description, paths, trail = [] } = Astro.props;
+const pathIn = (other: Locale): string => paths?.[other] ?? (page === undefined ? pathOf("home", other) : pathOf(page, other));
 const t = messagesOf(locale);
 const site = Astro.site ?? new URL(Astro.url.origin);
-const canonical = new URL(pathIn(locale), site);
-const alternates = locales.map((other) => ({
-  hreflang: messagesOf(other).lang,
-  href: new URL(pathIn(other), site).href,
-}));
-const xDefault = new URL(pathIn("fr"), site).href;
+const canonical = page === undefined ? undefined : new URL(pathIn(locale), site);
+const alternates =
+  page === undefined
+    ? []
+    : [
+        ...locales.map((other) => ({ hreflang: messagesOf(other).lang, href: new URL(pathIn(other), site).href })),
+        { hreflang: "x-default", href: new URL(pathIn("fr"), site).href },
+      ];
 const otherLocales = locales.filter((other) => other !== locale);
+
+// Its structured data, on a page of a published language: the site on the home page, the trail of every other page from it.
+const sectionName = (section: Page): string => (section === "privacy" ? t.footer.privacy : t.nav[section]);
+const structuredData =
+  page === undefined || !published[locale]
+    ? undefined
+    : page === "home"
+      ? websiteData(site, pathOf("home", locale), t.siteName, description, t.lang)
+      : breadcrumbData(site, [{ name: t.siteName, path: pathOf("home", locale) }, { name: sectionName(page), path: pathOf(page, locale) }, ...trail]);
 
 // The navigation links only to the pages that exist: each later task adds its own (src/i18n/index.ts).
 const navigation: readonly { page: Page; label: string }[] = [
@@ -43,6 +64,10 @@ const navigation: readonly { page: Page; label: string }[] = [
   { page: "beyondMoney", label: t.nav.beyondMoney },
   { page: "method", label: t.nav.method },
 ];
+
+// The font files that every page uses from its first screen (src/styles/fonts.css), fetched with the HTML rather than after the
+// style sheet, so that they arrive before the first render (font-display: optional).
+const preloadedFonts: readonly string[] = [newsreader, hanken600, hanken500, plexMono500, plexMono400];
 
 const { year, edition, computedOn } = await siteEdition(buildApi);
 const homePath = pathOf("home", locale);
@@ -55,11 +80,19 @@ const homePath = pathOf("home", locale);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!published[locale] && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonical.href} />
+    {(page === undefined || !indexable(locale)) && <meta name="robots" content="noindex" />}
+    {canonical !== undefined && <link rel="canonical" href={canonical.href} />}
     {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={openGraphLocale(t.lang)} />
+    {canonical !== undefined && <meta property="og:url" content={canonical.href} />}
     <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {structuredData !== undefined && <script type="application/ld+json" set:html={jsonLdText(structuredData)} />}
+    {preloadedFonts.map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
   </head>
   <body>
     <a class="skip" href="#contenu">{t.skipToContent}</a>

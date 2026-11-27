@@ -37,7 +37,7 @@
     "household": "Foyer",
     "remaining": "Il reste, par an",
     "pageTitle": "{name} : ce qu’il reste à Ottawa et à Gatineau",
-    "pageDescription": "{name} : il reste {ottawa} par an à Ottawa et {gatineau} à Gatineau. Chaque poste avec son calcul, sa source et son niveau de confiance.",
+    "pageDescription": "{name} : il reste {ottawa} par an à Ottawa et {gatineau} à Gatineau, chaque poste avec son calcul, sa source et sa confiance.",
     "kicker": "Foyer type",
     "all": "Tous les foyers types",
     "householdHeading": "Le foyer",
@@ -57,7 +57,7 @@
   },
   "neighbourhoods": {
     "title": "Quartiers : le loyer, l’électricité et le transport à Ottawa et à Gatineau",
-    "description": "Les quartiers de l’Enquête sur les logements locatifs de la SCHL des deux côtés de la rivière : leurs loyers par nombre de chambres, l’électricité et le chauffage d’un logement, le transport en commun, et les quartiers qui se font face.",
+    "description": "Les quartiers de la SCHL des deux côtés de la rivière : loyers par nombre de chambres, électricité, chauffage, transport en commun et quartiers face à face.",
     "heading": "Quartiers",
     "lead": "Les quartiers de l’Enquête sur les logements locatifs de la SCHL, dans les villes d’Ottawa et de Gatineau, et la moyenne de chaque ville : leurs loyers, l’électricité et le chauffage d’un logement, le transport en commun de leur réseau.",
     "kicker": "Quartier",
@@ -68,9 +68,9 @@
     "cityAverage": "La moyenne de la ville",
     "cityAverageOf": "{city}, la moyenne de la ville",
     "pageTitle": "{name}, {city} : loyer, électricité et transport",
-    "pageDescription": "{name}, à {city} : le loyer moyen de la SCHL par nombre de chambres, avec sa cote de fiabilité, l’électricité et le chauffage d’un logement et le transport en commun, chaque chiffre avec sa source.",
+    "pageDescription": "{name} ({city}) : les loyers de la SCHL, l’électricité, le chauffage et le transport en commun, chaque chiffre avec sa source.",
     "cityTitle": "{city}, la moyenne de la ville : loyer, électricité et transport",
-    "cityDescription": "La moyenne de la ville de {city} : le loyer moyen de la SCHL par nombre de chambres, avec sa cote de fiabilité, l’électricité et le chauffage d’un logement et le transport en commun, puis chacun de ses quartiers.",
+    "cityDescription": "{city}, moyenne de la ville : loyers de la SCHL par nombre de chambres, électricité, chauffage et transport en commun, puis chacun de ses quartiers.",
     "open": "Ouvrir ce quartier dans le simulateur",
     "openCity": "Ouvrir la moyenne de la ville dans le simulateur",
     "openHelp": "Le simulateur reprend le foyer de cette page, paramètre pour paramètre : changez le revenu, le nombre de chambres, le quartier de l’autre côté.",
@@ -130,7 +130,7 @@
       "kicker": "Quartiers face à face",
       "pageHeading": "{ottawa} et {gatineau}",
       "pageTitle": "{ottawa} à Ottawa, {gatineau} à Gatineau : les quartiers face à face",
-      "pageDescription": "{ottawa} à Ottawa et {gatineau} à Gatineau, de part et d’autre de la rivière : leurs loyers par nombre de chambres et ce qu’il reste à un foyer de chaque côté, chaque chiffre avec sa source.",
+      "pageDescription": "{ottawa} et {gatineau}, face à face : les loyers et ce qu’il reste à un foyer de chaque côté.",
       "open": "Ouvrir ces deux quartiers dans le simulateur",
       "rentsLead": "Le loyer mensuel moyen de chaque quartier, et l’écart par an que le simulateur calcule pour chaque nombre de chambres que les deux publient.",
       "rentsCaption": "Les loyers des deux quartiers par nombre de chambres",
@@ -142,7 +142,7 @@
   },
   "beyondMoney": {
     "title": "Au-delà de l’argent : ce qui change entre Ottawa et Gatineau",
-    "description": "Ce qui change d’un côté de la rivière à l’autre sans être un montant : l’école, l’assurance maladie, les garderies, les loyers, l’auto, les ponts. Chaque règle avec ses sources et leur niveau de confiance.",
+    "description": "L’école, l’assurance maladie, les garderies, les loyers, l’auto, les ponts : ce qui change entre Ottawa et Gatineau, chaque règle avec ses sources.",
     "heading": "Au-delà de l’argent",
     "lead": "Ce qui change d’un côté de la rivière à l’autre sans être un montant du calcul : la règle de chaque côté, ce qu’elle change pour un nouvel arrivant, et ses sources avec le niveau de confiance de chacune. Aucun de ces points ne change ce qu’il reste au foyer dans le simulateur.",
     "index": "Les points",
@@ -156,7 +156,7 @@
   },
   "method": {
     "title": "Méthode et sources : d’où vient chaque chiffre d’Ottawa vs Gatineau",
-    "description": "La grille de confiance, chaque source avec son autorité, ses citations et leur niveau, chaque poste avec ses cas de référence et leurs oracles, l’édition des données et ce que le site ne couvre pas.",
+    "description": "La grille de confiance, chaque source et ses citations, chaque poste et ses cas de référence, l’édition des données et ce que le site ne couvre pas.",
     "heading": "Méthode et sources",
     "lead": "Chaque chiffre du site vient d’une valeur citée : sa source, le texte exact, son emplacement, la date du relevé et la capture gardée dans le dépôt. Cette page dit comment on juge chaque valeur, comment chaque poste se vérifie, et d’où vient chaque source.",
     "index": "Sur cette page",
@@ -355,6 +355,14 @@
       "p1": "Un incident de confidentialité qui présente un risque de préjudice sérieux, comme un accès non autorisé à la liste, vous est signalé, ainsi qu’à la Commission d’accès à l’information et au Commissariat à la protection de la vie privée, et il est consigné dans un registre."
     },
     "join": "S’inscrire à la liste d’attente"
+  },
+  "notFound": {
+    "title": "Page introuvable : Ottawa vs Gatineau",
+    "description": "Cette adresse ne mène à aucune page d’Ottawa vs Gatineau.",
+    "heading": "Cette page n’existe pas",
+    "lead": "L’adresse est peut-être incomplète, ou la page a changé de place. Le site, lui, est là : voici par où reprendre.",
+    "elsewhere": "Les pages du site",
+    "otherLanguage": "La version anglaise du site vient après le lancement."
   },
   "simulator": {
     "skip": "Aller au simulateur",

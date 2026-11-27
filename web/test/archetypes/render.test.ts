@@ -95,7 +95,7 @@ describe("the page of an archetype", () => {
     const meta = archetypeMeta(archetype, response, context);
     expect(meta.title).toBe("Navetteur vers Ottawa : ce qu’il reste à Ottawa et à Gatineau");
     expect(meta.description).toBe(
-      `Navetteur vers Ottawa : il reste ${formatMoney(response.remaining.ottawa, { cents: false })} par an à Ottawa et ${formatMoney(response.remaining.gatineau, { cents: false })} à Gatineau. Chaque poste avec son calcul, sa source et son niveau de confiance.`,
+      `Navetteur vers Ottawa : il reste ${formatMoney(response.remaining.ottawa, { cents: false })} par an à Ottawa et ${formatMoney(response.remaining.gatineau, { cents: false })} à Gatineau, chaque poste avec son calcul, sa source et sa confiance.`,
     );
   });
 });

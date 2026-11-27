@@ -47,7 +47,14 @@ const paths = Object.fromEntries(locales.map((other) => [other, pairPathOf(ottaw
 const view = { response: pair.response, query: pair.query, selected: "", side: "ottawa", fullTrace: false } as const;
 ---
 
-<Layout locale={locale} page="neighbourhoods" paths={paths} title={fill(n.pairs.pageTitle, names)} description={fill(n.pairs.pageDescription, names)}>
+<Layout
+  locale={locale}
+  page="neighbourhoods"
+  paths={paths}
+  title={fill(n.pairs.pageTitle, names)}
+  description={fill(n.pairs.pageDescription, names)}
+  trail={[{ name: fill(n.pairs.pageHeading, names), path: paths[locale] }]}
+>
   <section class="hero arch-hero" aria-labelledby="titre">
     <div class="container">
       <div>

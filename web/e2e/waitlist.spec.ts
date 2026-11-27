@@ -13,7 +13,7 @@ type Consent = Schemas["WaitlistConsentDto"];
 const api = process.env.API_URL ?? "";
 const waitlistUrl = new URL("/waitlist", api).href;
 const fr = JSON.parse(readFileSync(new URL("../src/i18n/fr.json", import.meta.url), "utf8")) as {
-  waitlist: Record<string, string>;
+  waitlist: { submit: string; consentVersion: string; failed: string; invalid: string; rateLimited: string };
   privacy: { heading: string; consent: { current: string } };
 };
 

@@ -37,7 +37,7 @@
     "household": "Household",
     "remaining": "Left, per year",
     "pageTitle": "{name}: what is left in Ottawa and in Gatineau",
-    "pageDescription": "{name}: {ottawa} left per year in Ottawa and {gatineau} in Gatineau. Each line with its computation, its source and its confidence level.",
+    "pageDescription": "{name}: {ottawa} left per year in Ottawa and {gatineau} in Gatineau, each line with its computation, its source and its confidence.",
     "kicker": "Household type",
     "all": "All the household types",
     "householdHeading": "The household",
@@ -156,7 +156,7 @@
   },
   "method": {
     "title": "Method and sources: where each figure of Ottawa vs Gatineau comes from",
-    "description": "The grid of confidence, each source with its authority, its citations and their level, each line item with its reference cases and their oracles, the edition of the data and what the site does not cover.",
+    "description": "The grid of confidence, each source and its citations, each line item and its reference cases, the edition of the data and what the site does not cover.",
     "heading": "Method and sources",
     "lead": "The English version comes after the launch. The method and the sources are in French for now.",
     "index": "On this page",
@@ -355,6 +355,14 @@
       "p1": "A confidentiality incident that presents a risk of serious injury, such as an unauthorized access to the list, is reported to you, to the Commission d’accès à l’information and to the Office of the Privacy Commissioner, and recorded in a register."
     },
     "join": "Sign up to the waitlist"
+  },
+  "notFound": {
+    "title": "Page not found: Ottawa vs Gatineau",
+    "description": "This address leads to no page of Ottawa vs Gatineau.",
+    "heading": "This page does not exist",
+    "lead": "The address may be incomplete, or the page has moved.",
+    "elsewhere": "The pages of the site",
+    "otherLanguage": "The English version of the site comes after the launch."
   },
   "simulator": {
     "skip": "Skip to the simulator",
