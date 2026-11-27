@@ -2542,7 +2542,7 @@ HardSlice à l'épreuve : un quatrième module né d'`add-module` ; une liste da
 
 ### 3.15 Recherche : au-delà de l'argent
 
-- [ ] À faire.
+- [x] Fait le 2026-11-27.
 
 Contexte : la page « Au-delà de l'argent » de la spec (section 5) : ce qui change sans être un montant, chaque point sourcé. Par exemple la langue de l'école, le délai de carence de l'assurance maladie du Québec pour un nouvel arrivant, l'encadrement des loyers, le régime d'assurance auto, la rareté des places en garderie subventionnée, les ponts et le trajet. Ces points ne servent pas au calcul, et le format de `data/` n'accepte que des nombres. Les recherches de 3.1 et 3.10 en ont relevé une part.
 
@@ -2555,6 +2555,22 @@ Travail :
 Critères d'acceptation : chaque point a sa citation capturée, ou il est écarté avec sa raison ; la forme est choisie et testée si c'est un fichier ; le check réussit.
 
 HardSlice à l'épreuve : rien (recherche et documents), sauf si la forme choisie touche le catalogue. Le dire dans le résumé.
+
+#### Résultat
+
+- **La recherche** : `docs/research/au-dela-de-l-argent.md`, 13 points, chacun avec la règle de chaque côté, ses citations (source au registre, texte exact, capture, niveau d'interprétation), ce qu'il change pour un nouvel arrivant et sa date : la langue de l'école, l'âge d'entrée à l'école, la rareté des places en garderie, le délai de carence de l'assurance maladie, l'assurance médicaments, le congé parental, l'encadrement des loyers (la section 4 de `loyers.md`), le régime d'assurance auto, le permis d'un nouvel arrivant, les pneus d'hiver, la langue des services publics, les ponts et le trajet (une règle des deux côtés), le transport en commun des enfants. 24 captures nouvelles du 2026-11-27 et 25 sources nouvelles au registre (188 en tout), plus les captures de 3.1, 3.10 et 3.12 qu'ils réutilisent ; toutes « captured » par l'agent. Cinq citations sont d'interprétation 3, que le mainteneur revoit (listées dans la recherche).
+- **Les points écartés**, avec ce qui a été cherché : l'écart chiffré entre le loyer moyen et le loyer d'un nouvel arrivant (une mesure dérivée de sources non capturées et qui se contredisent, pas une règle), la page de la RAMQ (refuse l'outil : le délai de carence se cite par l'analyse de la CDPDJ de 2013, la loi de 2021 et deux pages fédérales), l'attente à Gatineau après le 31 mai 2025 (non publiée), `ottawa.ca` et la politique de bilinguisme de la Ville (403), le partage des emplois fédéraux (PDF de la CCN en 403), les péages (aucune source), les démarches de la SAAQ (refuse l'outil), le médecin de famille et la francisation (non cherchés, proposés pour une recherche suivante).
+- **La forme choisie : un fichier de points cités**, `data/beyond-money/2026.json`, documenté dans `data/README.md` (« Au-delà de l'argent ») : un point par sujet, son identifiant, son titre, sa date, `ottawa` et `gatineau` (ou `bothSides`), chacun sa règle et ses citations au format des données, et `newcomer`. Pourquoi : le site affiche chaque point avec ses sources et sa confiance, comme un poste ; un fichier se lit au build sans analyser du Markdown, et ses citations se contre-vérifient par la même procédure que les données. Il est hors du catalogue, qui refuse un texte : exclu de l'embarquement du projet web (`OttawaVsGatineau.csproj`), des fichiers que relisent les tests (`Repository.EmbeddedDataFiles`, `RepositoryData`) et de la commande de l'empreinte de l'édition. L'API ne le lit pas, et l'édition ne change pas.
+- **Le test** : `BeyondMoneyTests` (18 tests, par `BeyondMoney`) vérifie chaque fichier de `data/beyond-money/` : son nom et son année, chaque champ connu et présent, l'identifiant unique en kebab-case, les côtés, chaque citation construite par le domaine (`Citation`, `Interpretation`, `Verification`), sa source au registre, sa capture intacte et sa citation dans son texte (le lecteur de `CapturedCitations`, rendu partagé), aucun tiret cadratin ; et que le catalogue ne lit aucun de ces fichiers. Chaque refus est testé sur un fichier écrit par le test.
+- Check : `bash scripts/check.sh`, code 0 : 2 833 tests unitaires (18 de plus), 91 d'architecture, 185 d'intégration.
+- HardSlice : rien n'a été mis à l'épreuve (aucun template, aucune règle) ; la forme touche l'embarquement du catalogue, qui est du code de l'application. Aucune entrée nouvelle au journal.
+
+#### Ce qui change les tâches suivantes
+
+- 3.16 : le bilan compte cette recherche et ce fichier ; le détail de la phase 4 prévoit la page « Au-delà de l'argent », qui lit `data/beyond-money/<année>.json` au build (comment, la phase 4 le décide), affiche chaque point avec ses sources et le niveau de chaque citation (`Citation.ConfidenceOn`), et peut renvoyer à un point depuis une hypothèse de la comparaison par son identifiant.
+- Le mainteneur : contre-vérifier les citations du fichier comme celles des données, et revoir les cinq interprétations 3. S'il veut la règle de la RAMQ elle-même plutôt que l'analyse de la CDPDJ, il imprime la page en PDF et l'enregistre par `--file` (la commande est dans la recherche) ; ce n'est pas un blocage.
+- Une année de plus : un fichier `data/beyond-money/<année>.json` relevé de nouveau (les chiffres datés, le taux légal, les pourcentages du TAL, les prestations parentales, la prime de l'assurance médicaments, les travaux des ponts), que le test vérifie sans changement.
+- Un nouveau dossier de `data/` hors du catalogue s'exclut à quatre endroits : le `.csproj`, `Repository.EmbeddedDataFiles`, `RepositoryData` des tests d'intégration et la commande de l'empreinte de `data/README.md`.
 
 ### 3.16 Bilan de la phase 3 et détail de la phase 4
 

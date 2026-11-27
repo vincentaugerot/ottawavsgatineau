@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-ontario-inscrire-assurance-sante",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/page/sinscrire-lassurance-sante-de-lontario-et-obtenir-une-carte-sante",
+  "finalUrl": "https://www.ontario.ca/fr/page/sinscrire-lassurance-sante-de-lontario-et-obtenir-une-carte-sante",
+  "capturedAt": "2026-11-27T10:56:36.058Z",
+  "httpStatus": 200,
+  "title": "S’inscrire à l’Assurance-santé de l’Ontario et obtenir une carte Santé | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "de3c5bd5393b58169dbe68679cdcaa57888142f65ecb1f9d9c8204d6bcc8d5a1",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

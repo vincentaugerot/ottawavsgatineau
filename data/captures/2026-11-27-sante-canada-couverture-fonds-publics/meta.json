@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-sante-canada-couverture-fonds-publics",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/sante-canada/services/systeme-soins-sante/systeme-sante-canadien-assurance-sante/loi-canadienne-sante/comment-fonctionne-couverture-finances-fonds-publics.html",
+  "finalUrl": "https://www.canada.ca/fr/sante-canada/services/systeme-soins-sante/systeme-sante-canadien-assurance-sante/loi-canadienne-sante/comment-fonctionne-couverture-finances-fonds-publics.html",
+  "capturedAt": "2026-11-27T10:58:03.409Z",
+  "httpStatus": 200,
+  "title": "Comment fonctionne la couverture de soins de santé financés par l’État - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "a247008f4f7ea06bb762382d3418a72210956483f930800d3fe254681bc8abc3",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

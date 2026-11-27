@@ -1466,6 +1466,231 @@
       "authority": "A",
       "authorityJustification": "Page de la STO sur son abonnement annuel : l’adhésion est fermée et le programme n’est pas reconduit en 2027 ; aucune valeur n’en est citée, elle écarte l’abonnement annuel pour un nouvel arrivant.",
       "language": "fr"
+    },
+    {
+      "id": "ontario-admission-conseils-scolaires",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "5. Admission dans les conseils scolaires et renseignements sur les programmes et les cours offerts",
+      "url": "https://www.ontario.ca/fr/document/les-ecoles-de-lontario-de-la-maternelle-et-du-jardin-denfants-la-12e-annee/admission-dans-conseils-scolaires-et-renseignements",
+      "authority": "A",
+      "authorityJustification": "Chapitre du document « Les écoles de l’Ontario, de la maternelle et du jardin d’enfants à la 12e année : Politiques et programmes » du ministère de l’Éducation de l’Ontario, qui fixe les conditions d’admission dans les conseils scolaires de langue anglaise et de langue française.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-admissibilite-enseignement-anglais",
+      "publisher": "Gouvernement du Québec",
+      "title": "Admissibilité à l’enseignement en anglais",
+      "url": "https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/accompagnement-soutien-eleves/admissibilite-enseignement-anglais/a-propos",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du ministère de l’Éducation, qui applique la Charte de la langue française à l’enseignement et délivre les déclarations d’admissibilité à l’enseignement en anglais.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-maternelle-jardin-enfants",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Maternelle et jardin d’enfants",
+      "url": "https://www.ontario.ca/fr/page/maternelle-et-jardin-denfants",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère de l’Éducation de l’Ontario, qui fixe le programme de la maternelle et du jardin d’enfants et l’âge de la fréquentation scolaire obligatoire.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-maternelle-4-ans",
+      "publisher": "Gouvernement du Québec",
+      "title": "Maternelle 4 ans",
+      "url": "https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/maternelle",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du ministère de l’Éducation, qui déploie la maternelle 4 ans et en fixe l’âge d’admission.",
+      "language": "fr"
+    },
+    {
+      "id": "ottawa-plan-services-garde-2025-2029",
+      "publisher": "Ville d’Ottawa",
+      "title": "Le Plan de système de services de garde d’enfants et de la petite enfance 2025-2029",
+      "url": "https://documents.ottawa.ca/sites/default/files/CS-SystemPlan2025-2029_FR.pdf",
+      "authority": "B",
+      "authorityJustification": "Plan de la Ville d’Ottawa, gestionnaire du système de services de garde de la ville, qui tient le registre et la liste d’attente et mesure la demande de places, sans fixer le nombre de places du système pancanadien.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-statistiques-services-garde",
+      "publisher": "Gouvernement du Québec",
+      "title": "Statistiques sur le réseau des services de garde éducatifs à l’enfance",
+      "url": "https://www.quebec.ca/gouvernement/politiques-orientations/plan-action-reseau-services-garde/statistiques",
+      "authority": "B",
+      "authorityJustification": "Page Québec.ca du ministère de la Famille, qui publie le nombre d’enfants en attente au guichet unique par région : une mesure de la demande, que le ministère ne fixe pas.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-places-garde-outaouais",
+      "publisher": "Gouvernement du Québec",
+      "title": "Nombre de services de garde éducatifs à l’enfance et de places offertes : Outaouais",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/famille/publications-adm/Developpement-places/07-outaouais-developpement-places.pdf",
+      "authority": "B",
+      "authorityJustification": "Tableau mensuel du ministère de la Famille, tiré de ses données des permis, qui compte les places offertes de l’Outaouais par type de service : une mesure de l’offre à une date.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-inscrire-assurance-sante",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "S’inscrire à l’Assurance-santé de l’Ontario et obtenir une carte Santé",
+      "url": "https://www.ontario.ca/fr/page/sinscrire-lassurance-sante-de-lontario-et-obtenir-une-carte-sante",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère de la Santé de l’Ontario, qui administre l’Assurance-santé de l’Ontario et en fixe les conditions d’admissibilité.",
+      "language": "fr"
+    },
+    {
+      "id": "cdpdj-delai-carence-sante-2013",
+      "publisher": "Commission des droits de la personne et des droits de la jeunesse",
+      "title": "La conformité du délai de carence imposé par la Loi sur l’assurance maladie du Québec avec les dispositions de la Charte des droits et libertés de la personne",
+      "url": "https://cdpdj.qc.ca/storage/app/media/publications/delai_carence_sante.pdf",
+      "authority": "B",
+      "authorityJustification": "Analyse juridique adoptée par la Commission en mai 2013, un organisme public qui décrit la règle de la Loi sur l’assurance maladie et de son règlement sans la fixer ; la RAMQ, qui l’applique, refuse l’outil de capture.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-loi-2021-chapitre-23",
+      "publisher": "Éditeur officiel du Québec",
+      "title": "Loi concernant principalement l’admissibilité au régime d’assurance maladie et au régime général d’assurance médicaments de certains enfants dont les parents ont un statut migratoire précaire et modifiant la Loi concernant les soins de fin de vie (2021, chapitre 23)",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2021F/75557.pdf",
+      "authority": "A",
+      "authorityJustification": "Loi sanctionnée le 11 juin 2021, publiée à la Gazette officielle du Québec : le texte qui change la règle.",
+      "language": "fr"
+    },
+    {
+      "id": "ircc-soins-sante-systeme-universel",
+      "publisher": "Immigration, Réfugiés et Citoyenneté Canada",
+      "title": "Soins de santé au Canada : Obtenir l’accès au système de soins de santé universel",
+      "url": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/setablir-canada/soins-sante/systeme-universel.html",
+      "authority": "B",
+      "authorityJustification": "Page du ministère fédéral de l’Immigration, qui décrit aux nouveaux arrivants les régimes provinciaux d’assurance maladie sans en fixer les règles.",
+      "language": "fr"
+    },
+    {
+      "id": "sante-canada-couverture-fonds-publics",
+      "publisher": "Santé Canada",
+      "title": "Comment fonctionne la couverture de soins de santé financés par l’État",
+      "url": "https://www.canada.ca/fr/sante-canada/services/systeme-soins-sante/systeme-sante-canadien-assurance-sante/loi-canadienne-sante/comment-fonctionne-couverture-finances-fonds-publics.html",
+      "authority": "B",
+      "authorityJustification": "Page de Santé Canada, qui applique la Loi canadienne sur la santé et décrit la couverture d’une personne qui change de province, que les régimes provinciaux fixent.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-assurance-sante-plus",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Infos sur l’Assurance-santé Plus",
+      "url": "https://www.ontario.ca/fr/page/infos-sur-lassurance-sante-plus",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère de la Santé de l’Ontario, qui administre l’Assurance-santé Plus et en fixe l’admissibilité.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-medicaments-ordonnance",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Obtenez une prise en charge pour vos médicaments d’ordonnance",
+      "url": "https://www.ontario.ca/fr/page/obtenez-une-prise-en-charge-pour-vos-medicaments-dordonnance",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère de la Santé de l’Ontario, qui administre le Programme de médicaments de l’Ontario et en fixe l’admissibilité.",
+      "language": "fr"
+    },
+    {
+      "id": "ramq-ajustement-tarifs-assurance-medicaments-2026",
+      "publisher": "Régie de l’assurance maladie du Québec",
+      "title": "Ajustement des tarifs pour les personnes couvertes par le régime public d’assurance médicaments",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/ajustement-des-tarifs-pour-les-personnes-couvertes-par-le-regime-public-dassurance-medicaments-71515",
+      "authority": "A",
+      "authorityJustification": "Communiqué du 30 juin 2026 de la RAMQ, qui administre le régime public d’assurance médicaments et en fixe la prime, publié sur Québec.ca.",
+      "language": "fr"
+    },
+    {
+      "id": "edsc-ae-maternite-parentales-montant",
+      "publisher": "Emploi et Développement social Canada",
+      "title": "Combien vous pourriez recevoir : Prestations de maternité, d’adoption et parentales de l’assurance-emploi",
+      "url": "https://www.canada.ca/fr/services/prestations/ae/assurance-emploi-maternite-parentales/montant-prestation.html",
+      "authority": "A",
+      "authorityJustification": "Page de canada.ca du ministère fédéral qui administre l’assurance-emploi, avec Service Canada : elle fixe les taux, les maximums et les semaines des prestations de l’année.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-rqap-choix-regime",
+      "publisher": "Gouvernement du Québec",
+      "title": "Choix du régime et types de prestations du Régime québécois d’assurance parentale pour une grossesse ou une naissance",
+      "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/grossesse-parentalite/aide-financiere-prestations/regime-quebecois-assurance-parentale/grossesse-naissance/choix-regime",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du Régime québécois d’assurance parentale, qui verse les prestations et en fixe les semaines et les taux de remplacement.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-memoire-reglement-permis-2024",
+      "publisher": "Ministère des Transports et de la Mobilité durable",
+      "title": "Mémoire au Conseil des ministres : Règlement modifiant le Règlement sur les permis (partie accessible au public)",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/gouvernement/MCE/dossiers-soumis-conseil-ministres/24-25/2024-0186_memoire.pdf",
+      "authority": "A",
+      "authorityJustification": "Mémoire du 4 novembre 2024 de la ministre des Transports, responsable du Code de la sécurité routière, qui en résume la règle ; le site de la SAAQ et LégisQuébec refusent l’outil.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-conduite-hivernale",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Conduite hivernale",
+      "url": "https://www.ontario.ca/fr/page/conduite-hivernale",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du ministère des Transports de l’Ontario, qui fixe les règles de la route et dit ce qu’il recommande pour l’hiver.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-pneus-hiver",
+      "publisher": "Gouvernement du Québec",
+      "title": "Obligations liées aux pneus d’hiver",
+      "url": "https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du gouvernement du Québec, qui fixe l’obligation des pneus d’hiver du Code de la sécurité routière, sa période et son amende.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-services-gouvernementaux-francais",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Services gouvernementaux en français",
+      "url": "https://www.ontario.ca/fr/page/services-gouvernementaux-en-francais",
+      "authority": "A",
+      "authorityJustification": "Page ontario.ca du gouvernement de l’Ontario, qui applique la Loi sur les services en français et liste les régions désignées du Règlement de l’Ontario 272/25.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-utilisation-autre-langue",
+      "publisher": "Gouvernement du Québec",
+      "title": "Utilisation d’une autre langue que le français par l’administration publique",
+      "url": "https://www.quebec.ca/culture/langue-francaise/portrait-francais-quebec/a-propos-francais/utilisation-autre-langue",
+      "authority": "A",
+      "authorityJustification": "Page Québec.ca du gouvernement du Québec, qui applique la Charte de la langue française à l’administration publique et en dit les exceptions.",
+      "language": "fr"
+    },
+    {
+      "id": "spac-ponts-passages-rcn",
+      "publisher": "Services publics et Approvisionnement Canada",
+      "title": "Ponts et passages dans la région de la capitale nationale",
+      "url": "https://www.canada.ca/fr/services-publics-approvisionnement/services/infrastructure-immeubles/ponts-quais-barrages/ponts-passages-rcn.html",
+      "authority": "A",
+      "authorityJustification": "Page du ministère fédéral qui possède et entretient les ponts entre Ottawa et Gatineau, avec la Commission de la capitale nationale.",
+      "language": "fr"
+    },
+    {
+      "id": "spac-pont-macdonald-cartier",
+      "publisher": "Services publics et Approvisionnement Canada",
+      "title": "Pont Macdonald-Cartier",
+      "url": "https://www.canada.ca/fr/services-publics-approvisionnement/services/infrastructure-immeubles/ponts-quais-barrages/pont-macdonald-cartier.html",
+      "authority": "A",
+      "authorityJustification": "Page du ministère fédéral qui exploite le pont et en conduit les travaux.",
+      "language": "fr"
+    },
+    {
+      "id": "spac-pont-alexandra-remplacement",
+      "publisher": "Services publics et Approvisionnement Canada",
+      "title": "Pont Alexandra : projet de remplacement",
+      "url": "https://www.canada.ca/fr/services-publics-approvisionnement/services/infrastructure-immeubles/ponts-quais-barrages/pont-alexandra/projet-remplacement.html",
+      "authority": "A",
+      "authorityJustification": "Page du ministère fédéral qui exploite le pont actuel et a conduit le projet de son remplacement jusqu’au 2 novembre 2026, date de son transfert à Logement, Infrastructures et Collectivités Canada.",
+      "language": "fr"
     }
   ]
 }

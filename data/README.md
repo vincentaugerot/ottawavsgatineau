@@ -11,9 +11,10 @@ data/
   <année>/<juridiction>/<sujet>.json  valeurs citées, embarquées (data/2026/federal/income-tax.json)
   captures/<captureId>/              preuve de chaque citation (tools/capture), jamais embarquée
   reference-cases/<année>/           cas de référence (D5), jamais embarqués ; format dans reference-cases/README.md
+  beyond-money/<année>.json          points « au-delà de l'argent », jamais embarqués ; format plus bas
 ```
 
-Le projet web embarque `data/**/*.json` sauf `data/captures/` et `data/reference-cases/`, chacun sous son chemin dans le dépôt (`data/sources.json`). Tout autre fichier JSON de `data/` doit suivre le chemin `data/<année>/<juridiction>/<sujet>.json` :
+Le projet web embarque `data/**/*.json` sauf `data/captures/`, `data/reference-cases/` et `data/beyond-money/`, chacun sous son chemin dans le dépôt (`data/sources.json`). Tout autre fichier JSON de `data/` doit suivre le chemin `data/<année>/<juridiction>/<sujet>.json` :
 
 - `<année>` : l'année d'imposition, quatre chiffres (`2026`) ;
 - `<juridiction>` : `federal`, `ontario`, `quebec`, `ottawa` ou `gatineau` ;
@@ -120,6 +121,24 @@ La prime, le prix de l'essence et tout prix courant portent `validUntil` ; un dr
 - les âges, hors des périodes : `childFreeUpToAge`, l'âge le plus élevé du passage gratuit d'un enfant (à Gatineau, accompagné d'une personne qui paie) ; à Ottawa, `preTeenUpToAge`, la fin du tarif des préadolescents, le tarif adulte valant au-delà ; à Gatineau, `studentUpToAge`, la fin du tarif étudiant.
 
 Ce qui vaut entre les deux réseaux (un abonnement accepté sur les deux, un passage payé au réseau où il commence) est une règle, sans valeur : elle est citée dans la recherche. Les valeurs des enfants ne servent au calcul que si le transport des enfants est compté (la spec ne compte que celui des adultes).
+
+## Au-delà de l'argent : `data/beyond-money/<année>.json`
+
+Écrit par la tâche 3.15 ([`docs/research/au-dela-de-l-argent.md`](../docs/research/au-dela-de-l-argent.md)) : ce qui change d'un côté de la rivière à l'autre sans être un montant du calcul (la langue de l'école, le délai de carence de l'assurance maladie, l'encadrement des loyers...), pour la page « Au-delà de l'argent » du site (spec, section 5). Ce n'est pas une donnée du calcul : le fichier est du texte, que le format des fichiers du catalogue refuse. Il est donc hors du catalogue, comme les cas de référence : jamais embarqué, ni lu par l'API, ni compté dans l'édition. La phase 4 décide comment le site le lit (au build, depuis le dépôt).
+
+Un fichier par année, `data/beyond-money/<année>.json`, un objet de deux champs, `year` (l'année du nom du fichier, un nombre) et `points`, la liste des points, au moins un. Chaque point a exactement ces champs :
+
+| Champ | Contenu |
+|---|---|
+| `id` | identifiant unique dans le fichier, des mots en minuscules et chiffres séparés par un tiret (`school-language`) ; le site peut en faire l'ancre ou l'URL du point |
+| `title` | le titre du point, en français |
+| `recordedOn` | la date du relevé du point, `aaaa-mm-jj` |
+| `ottawa` et `gatineau`, ou `bothSides` | la règle de chaque côté, ou une règle qui vaut des deux côtés (les ponts), seule |
+| `newcomer` | ce que la règle change pour un foyer qui arrive, en français |
+
+Chaque côté (`ottawa`, `gatineau`, `bothSides`) a exactement deux champs : `rule`, la règle écrite par nous en une ou deux phrases, et `citations`, la liste de ses citations, au moins une. Une citation a les champs d'une [citation](#citation) des fichiers de données, mêmes règles : sa source au registre, sa `quote` dans le `text.txt` de sa capture, son interprétation (1 pour une règle lue telle quelle, 3 pour une règle qu'on en déduit, avec sa justification), sa vérification (un agent n'écrit que `captured`), et `validUntil` pour un chiffre qui vieillit. Aucun texte n'a de tiret cadratin. Les textes `rule` et `newcomer` ne disent que ce que leurs citations prouvent ; un point qu'aucune source capturée ne prouve n'entre pas, et la recherche dit pourquoi.
+
+Un test (`BeyondMoneyTests`, par `BeyondMoney`) vérifie chaque fichier de `data/beyond-money/` : son nom et son année, chaque champ connu et présent, l'identifiant unique, un côté de chaque côté ou `bothSides` seul, chaque citation construite comme le domaine la construit (`Citation`, `Interpretation`, `Verification`), sa source au registre, sa capture intacte et sa citation dans son texte ; il vérifie aussi que le catalogue ne lit aucun de ces fichiers.
 
 ## Estimations
 
@@ -256,7 +275,7 @@ La comparaison est exacte, à une normalisation près : toute suite d'espaces de
 `ReferenceCatalog.Edition` donne les années présentes et l'empreinte SHA-256 des fichiers embarqués : l'empreinte de la liste que `sha256sum` écrit pour eux, triés par chemin. La même commande la recalcule depuis la racine d'un clone :
 
 ```text
-find data -name '*.json' -not -path 'data/captures/*' -not -path 'data/reference-cases/*' | LC_ALL=C sort | xargs sha256sum | sha256sum
+find data -name '*.json' -not -path 'data/captures/*' -not -path 'data/reference-cases/*' -not -path 'data/beyond-money/*' | LC_ALL=C sort | xargs sha256sum | sha256sum
 ```
 
 ## Lire les données dans le code

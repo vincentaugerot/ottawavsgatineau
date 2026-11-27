@@ -9,13 +9,14 @@ internal static class Repository
 
     public static string Captures => Path.Combine(Root, "data", "captures");
 
-    // The JSON files of data/ that the web project embeds, by their path in the repository: data/**/*.json, the captures and the
-    // reference cases left out.
+    // The JSON files of data/ that the web project embeds, by their path in the repository: data/**/*.json, the captures, the
+    // reference cases and the points beyond money left out.
     public static Dictionary<string, byte[]> EmbeddedDataFiles() =>
         Directory.EnumerateFiles(Data, "*.json", SearchOption.AllDirectories)
             .Select(file => Path.GetRelativePath(Root, file).Replace('\\', '/'))
             .Where(path => !path.StartsWith("data/captures/", StringComparison.Ordinal)
-                && !path.StartsWith("data/reference-cases/", StringComparison.Ordinal))
+                && !path.StartsWith("data/reference-cases/", StringComparison.Ordinal)
+                && !path.StartsWith(BeyondMoney.Folder, StringComparison.Ordinal))
             .ToDictionary(path => path, path => File.ReadAllBytes(Path.Combine(Root, path)), StringComparer.Ordinal);
 
     private static string FindRoot()

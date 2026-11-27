@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-ontario-admission-conseils-scolaires",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/document/les-ecoles-de-lontario-de-la-maternelle-et-du-jardin-denfants-la-12e-annee/admission-dans-conseils-scolaires-et-renseignements",
+  "finalUrl": "https://www.ontario.ca/fr/document/les-ecoles-de-lontario-de-la-maternelle-et-du-jardin-denfants-la-12e-annee/admission-dans-conseils-scolaires-et-renseignements",
+  "capturedAt": "2026-11-27T10:56:02.851Z",
+  "httpStatus": 200,
+  "title": "5. Admission dans les conseils scolaires et renseignements sur les programmes et les cours offerts | Les écoles de l’Ontario, de la maternelle et du jardin d’enfants à la 12e année : Politiques et programmes | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "8bf92decc96605fa58c4977157fa01cde7e633a2359569ca9390853f1a19ee78",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-ircc-soins-sante-systeme-universel",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/setablir-canada/soins-sante/systeme-universel.html",
+  "finalUrl": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/setablir-canada/soins-sante/systeme-universel.html",
+  "capturedAt": "2026-11-27T10:57:49.320Z",
+  "httpStatus": 200,
+  "title": "Soins de santé au Canada : Obtenir l’accès au système de soins de santé universel - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "723c86fae46ddb62c3204c3abc6f628cacd8dd6943a988a9e181ea6e35aa7a72",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

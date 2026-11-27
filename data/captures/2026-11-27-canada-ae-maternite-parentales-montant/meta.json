@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-27-canada-ae-maternite-parentales-montant",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/services/prestations/ae/assurance-emploi-maternite-parentales/montant-prestation.html",
+  "finalUrl": "https://www.canada.ca/fr/services/prestations/ae/assurance-emploi-maternite-parentales/montant-prestation.html",
+  "capturedAt": "2026-11-27T11:06:50.273Z",
+  "httpStatus": 200,
+  "title": "Combien vous pourriez recevoir - Prestations de maternité, d’adoption et parentales de l'assurance-emploi - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "56dee66cc5222d7f7041ab38b5b78191c00b0365e801d37b2931f0843d5bb0c5",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.9.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
