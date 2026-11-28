@@ -1,7 +1,7 @@
 {
   "name": "@ottawavsgatineau/capture",
-  "version": "0.9.0",
-  "description": "Captures a source page or PDF, or the result of a calculator filled by a scripted flow, into data/captures/<captureId>/ as the proof of a cited value or an oracle.",
+  "version": "0.10.0",
+  "description": "Captures a source page or PDF, or the result of a calculator filled by a scripted flow, into data/captures/<captureId>/ as the proof of a cited value or an oracle; compares a reading redone by the maintainer, and the JSON paths of two years of data/.",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.23.0",
@@ -11,6 +11,7 @@
   "scripts": {
     "capture": "node src/cli.ts",
     "compare": "node src/compare-cli.ts",
+    "year-paths": "node src/year-paths-cli.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsc --noEmit && node --test \"test/**/*.test.ts\""
   },

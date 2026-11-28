@@ -268,7 +268,7 @@ describe('a flow', { concurrency: 3 }, () => {
     const meta = await readJson<CaptureMeta>(join(dir, 'meta.json'));
     assert.equal(meta.flow?.adult, undefined);
     const amounts = await readJson<FlowAmounts>(join(dir, 'amounts.json'));
-    assert.deepEqual(amounts.inputs, { situation: 'Couple', income: '125000', age: '40', income2: '12000', age2: '40', children: 'Aucun enfant' });
+    assert.deepEqual(amounts.inputs, { year: '2026', situation: 'Couple', income: '125000', age: '40', income2: '12000', age2: '40', children: 'Aucun enfant' });
     assert.equal(amountOf(amounts, 'quebec-income-tax'), -13700);
     assert.equal(amountOf(amounts, 'quebec-solidarity'), null);
     assert.equal(amounts.amounts.length, 29);
@@ -307,10 +307,11 @@ describe('a flow', { concurrency: 3 }, () => {
     const text = await readFile(join(dir, 'text.txt'), 'utf8');
     // The amounts are read-only fields, written in the text as their values; the blocks of detail are open.
     assert.match(text, /Personne vivant seule/);
-    assert.match(text, /Impôt sur le revenu des particuliers\s+−5 500/);
+    // The column of 2026 is the second, after that of 2025 (nine tenths of each amount in the page of the tests).
+    assert.match(text, /Impôt sur le revenu des particuliers\s+−4 950\s+−5 500/);
     assert.match(text, /Régime d’assurance médicaments du Québec\s+―/);
     const amounts = await readJson<FlowAmounts>(join(dir, 'amounts.json'));
-    assert.deepEqual(amounts.inputs, { situation: 'Personne vivant seule', income: '55000', age: '40' });
+    assert.deepEqual(amounts.inputs, { year: '2026', situation: 'Personne vivant seule', income: '55000', age: '40' });
     assert.equal(amountOf(amounts, 'quebec-income-tax'), -5500);
     assert.equal(amountOf(amounts, 'federal-income-tax'), -3850);
     assert.equal(amountOf(amounts, 'quebec-solidarity'), 500);
@@ -398,7 +399,7 @@ describe('a flow', { concurrency: 3 }, () => {
     const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-rd-parent', 'amounts.json'));
     // The fees of the subsidized place are the line childcare.fees of the case (2 518,65 $), rounded to the dollar.
     assert.deepEqual(amounts.inputs, {
-      situation: 'Famille monoparentale', income: '55000', age: '40', children: 'Un enfant', childAge1: '3', childcareFees1: '2519', childcareType1: 'Subventionné',
+      year: '2026', situation: 'Famille monoparentale', income: '55000', age: '40', children: 'Un enfant', childAge1: '3', childcareFees1: '2519', childcareType1: 'Subventionné',
     });
     assert.equal(amountOf(amounts, 'childcare-fees'), -2519);
     assert.equal(amountOf(amounts, 'quebec-childcare'), 0);
@@ -416,7 +417,7 @@ describe('a flow', { concurrency: 3 }, () => {
     const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-25-test-rd-family', 'amounts.json'));
     // 64 $ × 261 days = 16 704 $, entered as the maximum of the calculator; 54 $ × 261 days = 14 094 $.
     assert.deepEqual(amounts.inputs, {
-      situation: 'Couple', income: '85000', age: '40', income2: '55000', age2: '40', children: 'Deux enfants',
+      year: '2026', situation: 'Couple', income: '85000', age: '40', income2: '55000', age2: '40', children: 'Deux enfants',
       childAge1: '1', childcareFees1: '15000', childcareType1: 'Non subventionné', childAge2: '3', childcareFees2: '14094', childcareType2: 'Non subventionné',
     });
     assert.equal(amountOf(amounts, 'childcare-fees'), -29094);

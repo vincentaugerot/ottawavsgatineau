@@ -20,6 +20,8 @@ Le catalogue (`ReferenceCatalog`) lit `data/**/*.json` sauf `data/captures/`, `d
 - `<juridiction>` : `federal`, `ontario`, `quebec`, `ottawa` ou `gatineau` ;
 - `<sujet>` : des mots en minuscules et chiffres séparés par un tiret (`income-tax`, `payroll`, `transit`).
 
+Une année nouvelle suit la procédure de la mise à jour annuelle, [`docs/sources/mise-a-jour-annuelle.md`](../docs/sources/mise-a-jour-annuelle.md) (tâche 5.1) : pour chaque fichier, ses sources, qui les publie et quand, ce qui change en cours d'année, l'ordre du travail et ce que chaque tâche vérifie, avec le calendrier de l'année suivante. Elle reprend les chemins JSON de l'année d'avant, sauf une règle qui change : `pnpm --dir tools/capture year-paths --year <année>` liste ceux d'une année absents de l'autre, et l'inverse, que la tâche de données explique dans son « Résultat ».
+
 ## Registre des sources : `data/sources.json`
 
 Un objet qui n'a qu'un champ, `sources`, la liste des documents cités. Chaque source a exactement ces champs, tous obligatoires, et aucun autre :

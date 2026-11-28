@@ -1,13 +1,15 @@
 import type { Page } from 'playwright';
 import { CaptureError } from '../src/errors.ts';
-import { householdAdults, parseEnglishAmount, wholeHousehold, type Flow, type FlowAmount, type FlowInputs, type ReferenceCase } from '../src/flow.ts';
+import { householdAdults, parseEnglishAmount, requireOfferedYear, wholeHousehold, type Flow, type FlowAmount, type FlowInputs, type ReferenceCase } from '../src/flow.ts';
 
 /**
- * The Canadian income tax calculator of TaxTips.ca, 2025 and 2026, in English: a spreadsheet published as a page, which computes in the
- * page the federal and provincial tax of the year, line by line, with the CPP and EI of an employment income, rounded to the dollar.
+ * The Canadian income tax calculator of TaxTips.ca, in English, which offers two tax years (2025 and 2026 on 2026-11-28): a spreadsheet
+ * published as a page, which computes in the page the federal and provincial tax of the year, line by line, with the CPP and EI of an
+ * employment income, rounded to the dollar.
  *
  * It is the second calculator of the Ontario tax, which has no official oracle (docs/architecture.md, D5): a private source, authority C.
- * The flow chooses Ontario and 2026, a birth year that gives an age of 40 in the year (the case says under 65), a single person not
+ * The flow chooses Ontario and the year of the case, which the calculator must offer (a year it does not offer fails the reading with
+ * `year-not-offered`, task 5.1, rather than computing another year), a birth year that gives an age of 40 in the year (the case says under 65), a single person not
  * eligible to the Canada workers benefit (a refundable benefit, outside the cases), and enters the employment income of the case, all of
  * it pensionable and insurable (the default of the calculator). It reads each line by the label of its row and its column: 6 for the
  * federal amount, 8 for the provincial one, 10 for the total of a line of income.
@@ -122,7 +124,7 @@ export function spouseColumn(column: number): number {
 export const flow: Flow = {
   name: 'taxtips-ontario',
   url: 'https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm',
-  description: 'Canadian income tax calculator of TaxTips.ca: a single person, a parent alone or a couple of Ontario, 2026, with employment income, children and childcare deduction.',
+  description: 'Canadian income tax calculator of TaxTips.ca: a single person, a parent alone or a couple of Ontario, the year of the case, with employment income, children and childcare deduction.',
 
   inputsOf(referenceCase, adult) {
     wholeHousehold(referenceCase, 'taxtips-ontario', adult);
@@ -159,6 +161,8 @@ export const flow: Flow = {
 
   async run(page, inputs, record) {
     await page.selectOption('#prov', inputs['province'] ?? '');
+    const years = await page.locator('#taxyear option').evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value || (option.textContent ?? '')));
+    requireOfferedYear('taxtips-ontario', inputs['year'] ?? '', years);
     await page.selectOption('#taxyear', inputs['year'] ?? '');
     await page.fill('#byear', inputs['birthYear'] ?? '');
     await page.press('#byear', 'Tab');

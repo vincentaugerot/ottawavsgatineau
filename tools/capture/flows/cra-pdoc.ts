@@ -1,6 +1,6 @@
 import type { Page } from 'playwright';
 import { CaptureError } from '../src/errors.ts';
-import { oneAdult, parseFrenchAmount, sum, type Flow, type FlowAmount, type FlowInputs } from '../src/flow.ts';
+import { oneAdult, parseFrenchAmount, requireOfferedYear, sum, type Flow, type FlowAmount, type FlowInputs } from '../src/flow.ts';
 
 /**
  * The online payroll deductions calculator of the CRA (PDOC, « Calculateur en direct de retenues sur la paie », CDRP), in French.
@@ -16,6 +16,8 @@ import { oneAdult, parseFrenchAmount, sum, type Flow, type FlowAmount, type Flow
  * Gatineau who works in Ottawa is paid in Ontario, a resident of Ottawa who works in Gatineau in Quebec.
  * It computes the pay of one employee: for a couple, `--adult` chooses the adult whose salary it enters, one reading per adult with
  * employment income, claim code 1 for each (an employer withholds without the spouse amount, which the T1 claims).
+ * The pays are those of the year of the case, which the calculator must offer: one that does not offer it yet fails the reading
+ * (`year-not-offered`, task 5.1), rather than paying another year.
  */
 export const PERIODS = 10;
 
@@ -51,7 +53,7 @@ export interface PdocResult {
 export const flow: Flow = {
   name: 'cra-pdoc',
   url: 'https://apps.cra-arc.gc.ca/ebci/rhpd/beta/entry',
-  description: 'CRA payroll deductions online calculator: the annual salary in 10 pays of 2026, year to date replayed from pay to pay.',
+  description: 'CRA payroll deductions online calculator: the annual salary in 10 pays of the year of the case, year to date replayed from pay to pay.',
 
   inputsOf(referenceCase, number) {
     const adult = oneAdult(referenceCase, 'cra-pdoc', number);
@@ -95,6 +97,8 @@ async function pay(page: Page, inputs: FlowInputs, period: number, yearToDate: Y
   const selects = page.locator('main select');
   await selects.nth(0).selectOption(input(inputs, 'province'));
   await selects.nth(1).selectOption('TEN_10PP');
+  const years = await selects.nth(2).locator('option').evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
+  requireOfferedYear('cra-pdoc', input(inputs, 'year'), years);
   await selects.nth(2).selectOption(input(inputs, 'year'));
   await selects.nth(3).selectOption(String(period + 2).padStart(2, '0'));
   await selects.nth(4).selectOption('15');

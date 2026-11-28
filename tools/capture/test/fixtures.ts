@@ -63,7 +63,9 @@ export async function startServer(): Promise<{ server: Server; baseUrl: string }
       return;
     }
     const userAgent = request.headers['user-agent'] ?? '';
-    switch (request.url) {
+    // A page of a calculator reads its query string itself (`?years=`).
+    const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+    switch (path) {
       case '/quotidien.html':
         if (userAgent.includes('HeadlessChrome')) {
           response.writeHead(403, { 'content-type': 'text/html; charset=utf-8' });
@@ -94,7 +96,7 @@ export async function startServer(): Promise<{ server: Server; baseUrl: string }
       case '/taxtips.html':
       case '/cfbc.html':
         response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-        response.end(request.url === '/quebec.html' ? QUEBEC_PAGE : request.url === '/taxtips.html' ? TAXTIPS_PAGE : CFBC_PAGE);
+        response.end(path === '/quebec.html' ? QUEBEC_PAGE : path === '/taxtips.html' ? TAXTIPS_PAGE : CFBC_PAGE);
         return;
       case '/rates.html':
         response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });

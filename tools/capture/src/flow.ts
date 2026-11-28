@@ -197,6 +197,33 @@ export function oneAdult(referenceCase: ReferenceCase, flow: string, adult: numb
   return chosen;
 }
 
+/**
+ * Checks that a calculator offers the year that a flow enters, among the years its page lists (task 5.1): a calculator that does not
+ * offer it, not yet or no longer, fails the reading with `year-not-offered`, rather than computing another year. `what` names the year
+ * the calculator asks for, such as the base year of the benefits.
+ */
+export function requireOfferedYear(flow: string, wanted: string, offered: readonly string[], what = 'year'): void {
+  const years = [...new Set(offered.map((value) => value.trim()).filter((value) => /^\d{4}$/.test(value)))];
+  if (!years.includes(wanted)) {
+    throw new CaptureError(
+      'year-not-offered',
+      `The calculator of the flow ${flow} offers ${years.length === 0 ? `no ${what}` : `the ${what}s ${years.join(', ')}`}, and not ${wanted}: ` +
+        `the flow reads the ${what} of the case, never another one. Take the reading once the calculator offers ${wanted}.`,
+    );
+  }
+}
+
+/** The weekdays (Monday to Friday) of a year, the days of a place five days a week in the cases of that year (data/reference-cases/README.md). */
+export function weekdaysOf(year: number): number {
+  let days = 0;
+  for (let day = new Date(Date.UTC(year, 0, 1)); day.getUTCFullYear() === year; day.setUTCDate(day.getUTCDate() + 1)) {
+    if (day.getUTCDay() !== 0 && day.getUTCDay() !== 6) {
+      days++;
+    }
+  }
+  return days;
+}
+
 /** Refuses `--adult` for a flow that enters the whole household. */
 export function wholeHousehold(referenceCase: ReferenceCase, flow: string, adult: number | undefined): void {
   if (adult !== undefined) {

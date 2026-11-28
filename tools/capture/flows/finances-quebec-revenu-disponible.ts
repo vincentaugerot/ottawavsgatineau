@@ -1,27 +1,27 @@
 import { CaptureError } from '../src/errors.ts';
-import { householdAdults, parseFrenchAmount, wholeHousehold, type Flow, type FlowAmount, type FlowInputs, type ReferenceCase } from '../src/flow.ts';
+import { householdAdults, parseFrenchAmount, requireOfferedYear, weekdaysOf, wholeHousehold, type Flow, type FlowAmount, type FlowInputs, type ReferenceCase } from '../src/flow.ts';
 
 /**
- * The calculator of the disposable income of the Ministère des Finances du Québec (« Calcul de votre revenu disponible 2025 et 2026 »).
+ * The calculator of the disposable income of the Ministère des Finances du Québec (« Calcul de votre revenu disponible 2025 et 2026 » on
+ * 2026-11-28).
  *
- * It computes in the page, for a household of Quebec, the taxes, the transfers and the contributions of 2025 and of 2026, rounded to the
- * dollar. The flow chooses « Personne vivant seule », enters the gross work income of the case and an age of 40 (the case says under 65,
- * the calculator wants a number), opens the three blocks of detail and reads the column 2026. An amount the household pays is shown
- * negative, a dash means none.
+ * It computes in the page, for a household of Quebec, the taxes, the transfers and the contributions of two years, rounded to the dollar,
+ * the older year in a first column (its fields end with `_old`) and the newer one in a second (`_new`), the two years named in its title.
+ * The flow chooses « Personne vivant seule », enters the gross work income of the case and an age of 40 (the case says under 65, the
+ * calculator wants a number), opens the three blocks of detail and reads the column of the year of the case. A case of a year that the
+ * calculator does not give fails the reading (`year-not-offered`, task 5.1), rather than reading another year. An amount the household pays
+ * is shown negative, a dash means none.
  * For a couple (task 2.7), it chooses « Couple » and enters the income of each adult, adult 1 in the first column and adult 2 in the
  * second, each aged 40, with « Aucun enfant »: the calculator computes the whole couple, and every amount it shows is that of the
  * household, the two adults added.
  * For a family (task 2.13), it chooses « Famille monoparentale » for a parent alone with its children, or « Couple », then the number of
  * children and, for each child, its age at December 31, its annual childcare fees and its type of place (« Subventionné » or « Non
- * subventionné »). The fees of a place that is not subsidized are its daily rate times its days of the year (261 weekdays in 2026, the
- * number of days the cases write, times the days per week out of five); those of the subsidized places are the rest of the line
+ * subventionné »). The fees of a place that is not subsidized are its daily rate times its days of the year (the weekdays of the year of
+ * the case, 261 in 2026, the number of days the cases write, times the days per week out of five); those of the subsidized places are the rest of the line
  * `childcare.fees` of the case, shared in proportion to their days. The calculator takes whole dollars, at most 15 000 $ per child: the
  * flow enters the fees rounded to the dollar, and 15 000 $ for more.
  */
 export const AGE = '40';
-
-/** The weekdays of 2026, the days of a place five days a week in the cases of 2026 (data/reference-cases/README.md). */
-export const DAYS_2026 = 261;
 
 /** The most the calculator takes as the childcare fees of one child. */
 export const MAXIMUM_FEES = 15000;
@@ -30,7 +30,8 @@ const CHILDREN = ['Aucun enfant', 'Un enfant', 'Deux enfants', 'Trois enfants', 
 
 /** The annual childcare fees of each child entered in the calculator, in dollars, 0 for a child without childcare. */
 export function childcareFeesOf(referenceCase: ReferenceCase): readonly number[] {
-  const days = referenceCase.children.map((child) => (child.childcare === null ? 0 : (DAYS_2026 * child.childcare.daysPerWeek) / 5));
+  const weekdays = weekdaysOf(referenceCase.year);
+  const days = referenceCase.children.map((child) => (child.childcare === null ? 0 : (weekdays * child.childcare.daysPerWeek) / 5));
   const fees = referenceCase.children.map((child, index) =>
     child.childcare === null || child.childcare.subsidized ? 0 : Math.round((child.childcare.dailyRate ?? 0) * days[index]! * 100) / 100,
   );
@@ -51,7 +52,7 @@ export function childcareFeesOf(referenceCase: ReferenceCase): readonly number[]
   return fees.map((fee) => Math.min(MAXIMUM_FEES, Math.round(fee)));
 }
 
-/** The fields of the column 2026, by their id in the page, with the label of their row. */
+/** The fields of the newer column, by their id in the page, with the label of their row: the older column ends its ids with `_old`. */
 export const FIELDS: readonly { readonly key: string; readonly id: string; readonly label: string }[] = [
   { key: 'disposable-income', id: 'RD_new', label: 'Revenu disponible' },
   { key: 'quebec-total', id: 'QC_total_new', label: 'Régime fiscal du Québec' },
@@ -89,7 +90,7 @@ const BLOCKS = ['#bouton-blocQC', '#bouton-blocFED', '#bouton-blocCOT'];
 export const flow: Flow = {
   name: 'finances-quebec-revenu-disponible',
   url: 'https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp',
-  description: 'Disposable income calculator of the Ministère des Finances du Québec: a person living alone, a parent alone or a couple, with their children and childcare, column 2026.',
+  description: 'Disposable income calculator of the Ministère des Finances du Québec: a person living alone, a parent alone or a couple, with their children and childcare, column of the year of the case.',
 
   inputsOf(referenceCase, adult) {
     wholeHousehold(referenceCase, 'finances-quebec-revenu-disponible', adult);
@@ -99,9 +100,6 @@ export const flow: Flow = {
         'invalid-argument',
         `The flow finances-quebec-revenu-disponible covers a person living alone, a parent alone or a couple in Quebec, and ${referenceCase.id} is not one.`,
       );
-    }
-    if (referenceCase.year !== 2026) {
-      throw new CaptureError('invalid-argument', `The calculator gives 2025 and 2026, and the flow reads 2026 only, not ${referenceCase.year}.`);
     }
     if (referenceCase.children.length >= CHILDREN.length) {
       throw new CaptureError('invalid-argument', `The calculator takes at most ${CHILDREN.length - 1} children, and ${referenceCase.id} has ${referenceCase.children.length}.`);
@@ -121,16 +119,19 @@ export const flow: Flow = {
       children[`childcareType${index + 1}`] = child.childcare?.subsidized === false ? 'Non subventionné' : 'Subventionné';
     });
     const count = CHILDREN[referenceCase.children.length]!;
+    const year = String(referenceCase.year);
     if (second === undefined) {
       return referenceCase.children.length === 0
-        ? { situation: 'Personne vivant seule', income: String(first!.employmentIncome), age: AGE }
-        : { situation: 'Famille monoparentale', income: String(first!.employmentIncome), age: AGE, children: count, ...children };
+        ? { year, situation: 'Personne vivant seule', income: String(first!.employmentIncome), age: AGE }
+        : { year, situation: 'Famille monoparentale', income: String(first!.employmentIncome), age: AGE, children: count, ...children };
     }
-    const inputs: FlowInputs = { situation: 'Couple', income: String(first!.employmentIncome), age: AGE, income2: String(second.employmentIncome), age2: AGE, children: count, ...children };
+    const inputs: FlowInputs = { year, situation: 'Couple', income: String(first!.employmentIncome), age: AGE, income2: String(second.employmentIncome), age2: AGE, children: count, ...children };
     return inputs;
   },
 
   async run(page, inputs, record) {
+    const year = inputs['year'] ?? '';
+    const column = columnOf(year, await page.locator('body').innerText());
     await page.selectOption('#Situation', inputs['situation'] ?? '');
     await page.fill('#Revenu1', inputs['income'] ?? '');
     await page.fill('#AgeAdulte1', inputs['age'] ?? '');
@@ -153,12 +154,12 @@ export const flow: Flow = {
     for (const block of BLOCKS) {
       await page.click(block);
     }
-    // The page computes on each change; wait until the 2026 column shows the result for the household entered, a disposable income that
-    // no longer changes. The choice of the number of children first writes 0 in every field, then computes: a household with employment
-    // income never has a disposable income of 0.
+    // The page computes on each change; wait until the column of the year shows the result for the household entered, a disposable
+    // income that no longer changes. The choice of the number of children first writes 0 in every field, then computes: a household with
+    // employment income never has a disposable income of 0.
     await page.waitForFunction(
-      () => {
-        const shown = (document.querySelector<HTMLInputElement>('#RD_new')?.value ?? '').trim();
+      (id) => {
+        const shown = (document.querySelector<HTMLInputElement>(`#${id}`)?.value ?? '').trim();
         const state = window as unknown as { lastShown?: string; shownSince?: number };
         if (state.lastShown !== shown) {
           state.lastShown = shown;
@@ -167,20 +168,37 @@ export const flow: Flow = {
         }
         return !['', '0'].includes(shown) && Date.now() - (state.shownSince ?? 0) >= 750;
       },
-      undefined,
+      idOf('RD_new', column),
       { polling: 250 },
     );
     await record(page);
-    const values = await page.evaluate(
-      (ids) => ids.map((id) => document.querySelector<HTMLInputElement>(`#${id}`)?.value ?? null),
-      FIELDS.map((field) => field.id),
-    );
+    const ids = FIELDS.map((field) => idOf(field.id, column));
+    const values = await page.evaluate((all) => all.map((id) => document.querySelector<HTMLInputElement>(`#${id}`)?.value ?? null), ids);
     return FIELDS.map((field, index): FlowAmount => {
       const value = values[index];
       if (value === null || value === undefined) {
-        throw new CaptureError('navigation-failed', `No field #${field.id} (${field.label}) on the page of the calculator.`);
+        throw new CaptureError('navigation-failed', `No field #${ids[index]} (${field.label}) on the page of the calculator.`);
       }
-      return { key: field.key, label: `${field.label}, 2026`, amount: parseFrenchAmount(value) };
+      return { key: field.key, label: `${field.label}, ${year}`, amount: parseFrenchAmount(value) };
     });
   },
 };
+
+/**
+ * The column of a year in the page, `old` or `new`, from the two years of its title (« Calcul de votre revenu disponible 2025 et 2026 »):
+ * a year that is neither fails the reading.
+ */
+export function columnOf(year: string, text: string): 'old' | 'new' {
+  const title = /revenu disponible\s+(\d{4})\s+et\s+(\d{4})/i.exec(text);
+  if (title === null) {
+    throw new CaptureError('navigation-failed', 'No years « <année> et <année> » in the title of the calculator: the flow cannot tell its columns apart.');
+  }
+  const [, older, newer] = title as unknown as [string, string, string];
+  requireOfferedYear('finances-quebec-revenu-disponible', year, [older, newer]);
+  return year === newer ? 'new' : 'old';
+}
+
+/** The id of a field of the newer column in the column of the year. */
+function idOf(id: string, column: 'old' | 'new'): string {
+  return column === 'new' ? id : id.replace('_new', '_old');
+}

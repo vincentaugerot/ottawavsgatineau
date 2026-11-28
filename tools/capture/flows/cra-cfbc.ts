@@ -1,6 +1,6 @@
 import type { Page } from 'playwright';
 import { CaptureError } from '../src/errors.ts';
-import { householdAdults, parseFrenchAmount, wholeHousehold, type Flow, type FlowAmount, type FlowInputs } from '../src/flow.ts';
+import { householdAdults, parseFrenchAmount, requireOfferedYear, wholeHousehold, type Flow, type FlowAmount, type FlowInputs } from '../src/flow.ts';
 
 /**
  * The child and family benefits calculator of the CRA (« Calculateur de prestations pour enfants et familles »), in French.
@@ -22,6 +22,8 @@ import { householdAdults, parseFrenchAmount, wholeHousehold, type Flow, type Flo
  * For a family (task 2.13), it enters the number of children and adds each child, born on January 1 of the year of the case less its age
  * at December 31, not disabled and not in shared custody; the summary then gives the Canada child benefit (ACE) and the Ontario child
  * benefit (POE), by month.
+ * The calculator offers two base years (2025 and 2024 on 2026-11-28): a case whose base year it does not offer fails the reading
+ * (`year-not-offered`, task 5.1), rather than estimating the benefits of another period.
  */
 export const AGE = 40;
 
@@ -164,6 +166,9 @@ export const flow: Flow = {
 
   async run(page, inputs, record) {
     await page.locator('a', { hasText: 'Démarrez votre calcul' }).click();
+    const years = page.locator('input[id^="proc_taxyear_taxYear"]');
+    await years.first().waitFor({ state: 'attached' });
+    requireOfferedYear('cra-cfbc', inputs['taxYear'] ?? '', await years.evaluateAll((radios) => radios.map((radio) => radio.id.replace('proc_taxyear_taxYear', ''))), 'base year');
     await page.locator(`[id="proc_taxyear_taxYear${inputs['taxYear'] ?? ''}"]`).check();
     await next(page, '#province');
     await page.locator('#proc_personal_residencyStatusCANADIAN').check();

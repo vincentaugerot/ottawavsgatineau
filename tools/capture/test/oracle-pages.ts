@@ -1,17 +1,20 @@
 // Local stand-ins of the three calculators that the flows of tools/capture/flows/ fill: the same fields, labels and steps as the real
 // pages, with simple formulas instead of the real ones, so that a test of a flow runs without Internet. Each computes from what the flow
-// enters, so that a test checks the inputs as well as the amounts read.
+// enters, so that a test checks the inputs as well as the amounts read. Each offers the years of the real calculator on 2026-11-28, or
+// those of its query string, `?years=2026,2027` (task 5.1), so that a test enters a case of another year.
 
 /**
  * The calculator of the disposable income of the Ministère des Finances du Québec: Quebec tax at 10 % of the income, rounded, of the
  * household (the two incomes of a couple added). The number of children shows, for each child, its age, its fees and its type of place:
  * a childcare credit of 67 % of the fees of the places not subsidized, the fees shown negative, and a child benefit of 1 000 $ a child.
+ * Its two years (2025 and 2026, or those of `?years=`) title the page and its two columns: the newer one shows each amount, the older one
+ * nine tenths of it.
  */
 export const QUEBEC_PAGE = `<!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8"><title>Calcul de votre revenu disponible (test)</title></head>
 <body>
-  <h1>Calcul de votre revenu disponible 2025 et 2026</h1>
+  <h1 id="title">Calcul de votre revenu disponible 2025 et 2026</h1>
   <label for="Situation">Votre situation familiale</label>
   <select id="Situation"><option>Couple</option><option>Personne vivant seule</option><option>Famille monoparentale</option></select>
   <label for="Revenu1">Votre revenu brut de travail</label><input id="Revenu1" type="number" value="50000">
@@ -21,18 +24,22 @@ export const QUEBEC_PAGE = `<!doctype html>
   <label for="NbEnfants">Nombre d'enfants</label><select id="NbEnfants"><option value="0">Aucun enfant</option><option value="1">Un enfant</option><option value="2">Deux enfants</option></select>
   <div id="enfants"></div>
   <table>
-    <tr><th></th><th>2025</th><th>2026</th><th>Écart</th></tr>
+    <tr><th></th><th id="older">2025</th><th id="newer">2026</th><th>Écart</th></tr>
     <tr><td>Revenu disponible</td><td><input id="RD_old" type="text" readonly></td><td><input id="RD_new" type="text" readonly></td><td></td></tr>
-    <tr><td>Régime fiscal du Québec <input id="bouton-blocQC" type="button" value="+"></td><td></td><td><input id="QC_total_new" type="text" readonly></td><td></td></tr>
+    <tr><td>Régime fiscal du Québec <input id="bouton-blocQC" type="button" value="+"></td><td><input id="QC_total_old" type="text" readonly></td><td><input id="QC_total_new" type="text" readonly></td><td></td></tr>
     <tbody id="blocQC" style="display:none"></tbody>
-    <tr><td>Régime fiscal fédéral <input id="bouton-blocFED" type="button" value="+"></td><td></td><td><input id="CA_total_new" type="text" readonly></td><td></td></tr>
+    <tr><td>Régime fiscal fédéral <input id="bouton-blocFED" type="button" value="+"></td><td><input id="CA_total_old" type="text" readonly></td><td><input id="CA_total_new" type="text" readonly></td><td></td></tr>
     <tbody id="blocFED" style="display:none"></tbody>
-    <tr><td>Cotisations <input id="bouton-blocCOT" type="button" value="+"></td><td></td><td><input id="Cotisation_new" type="text" readonly></td><td></td></tr>
+    <tr><td>Cotisations <input id="bouton-blocCOT" type="button" value="+"></td><td><input id="Cotisation_old" type="text" readonly></td><td><input id="Cotisation_new" type="text" readonly></td><td></td></tr>
     <tbody id="blocCOT" style="display:none"></tbody>
-    <tr><td>Frais de garde</td><td></td><td><input id="Frais_garde_new" type="text" readonly value="―"></td><td></td></tr>
+    <tr><td>Frais de garde</td><td><input id="Frais_garde_old" type="text" readonly value="―"></td><td><input id="Frais_garde_new" type="text" readonly value="―"></td><td></td></tr>
   </table>
   <p>Ce calculateur a été mis à jour le 18 juin 2026.</p>
   <script>
+    const [older, newer] = (new URLSearchParams(location.search).get('years') ?? '2025,2026').split(',');
+    document.getElementById('title').textContent = 'Calcul de votre revenu disponible ' + older + ' et ' + newer;
+    document.getElementById('older').textContent = older;
+    document.getElementById('newer').textContent = newer;
     const rows = {
       blocQC: [['Impôt sur le revenu des particuliers', 'QC_impot_new'], ['Aide sociale', 'QC_adr_new'], ['Allocation famille', 'QC_sae_new'],
         ['Supplément pour l’achat de fournitures scolaires', 'SFS_new'], ['Prime au travail', 'QC_pt_new'], ['Crédit pour la solidarité', 'QC_sol_new'],
@@ -46,7 +53,8 @@ export const QUEBEC_PAGE = `<!doctype html>
         ['Régime d’assurance médicaments du Québec', 'QC_ramq_new']],
     };
     for (const [block, lines] of Object.entries(rows)) {
-      document.getElementById(block).innerHTML = lines.map(([label, id]) => '<tr><td>' + label + '</td><td></td><td><input id="' + id + '" type="text" readonly value="―"></td><td></td></tr>').join('');
+      document.getElementById(block).innerHTML = lines.map(([label, id]) => '<tr><td>' + label + '</td><td><input id="' + id.replace('_new', '_old') +
+        '" type="text" readonly value="―"></td><td><input id="' + id + '" type="text" readonly value="―"></td><td></td></tr>').join('');
       document.getElementById('bouton-' + block).addEventListener('click', () => {
         const body = document.getElementById(block);
         body.style.display = body.style.display === 'none' ? '' : 'none';
@@ -56,7 +64,10 @@ export const QUEBEC_PAGE = `<!doctype html>
     function compute() {
       const alone = document.getElementById('Situation').value !== 'Couple';
       const income = Number(document.getElementById('Revenu1').value) + (alone ? 0 : Number(document.getElementById('Revenu2').value));
-      const set = (id, amount) => (document.getElementById(id).value = amount === null ? '―' : money(amount));
+      const set = (id, amount) => {
+        document.getElementById(id).value = amount === null ? '―' : money(amount);
+        document.getElementById(id.replace('_new', '_old')).value = amount === null ? '―' : money(amount * 0.9);
+      };
       const children = Array.from(document.querySelectorAll('#enfants [id^="Frais"]')).map((fees, index) => ({
         fees: Number(fees.value), subsidized: document.getElementById('type_garde' + (index + 1)).value === 'Subventionné' }));
       const fees = children.reduce((total, child) => total + child.fees, 0);
@@ -121,7 +132,7 @@ export const TAXTIPS_PAGE = `<!doctype html>
   </div>
   <table id="sheet-1">
     <tr><td>Choose your province</td><td><select id="prov"><option>AB</option><option>ON</option></select></td>
-      <td>Choose tax year</td><td><select id="taxyear"><option>2025</option><option>2026</option></select></td></tr>
+      <td>Choose tax year</td><td><select id="taxyear"></select></td></tr>
     <tr><td>Birth Year &amp; Month</td><td><input id="byear" type="text" value="2000"></td></tr>
     <tr><td>Are you single? (must be "N" to calculate spouse tax)</td><td><select id="single"><option>Y</option><option>N</option></select></td>
       <td>Spouse birth year</td><td><input id="sbyear" type="text" value="2000"></td></tr>
@@ -159,6 +170,9 @@ export const TAXTIPS_PAGE = `<!doctype html>
       ['EI paid on employment income', false, 264, { 6: (i) => i * 0.0163 }],
       ['Total taxes, clawbacks, CPP/EI premiums', false, 265, { 6: (i) => i * 0.15 + 500 + (i - 3500) * 0.0595 + i * 0.0163 }],
     ];
+    // Its two tax years, 2025 and 2026, or those of ?years=.
+    const years = (new URLSearchParams(location.search).get('years') ?? '2025,2026').split(',');
+    document.getElementById('taxyear').innerHTML = years.map((year) => '<option>' + year + '</option>').join('');
     const sheet = document.getElementById('sheet-1');
     const eligible = () => document.getElementById('Dependants').value === 'Y' && document.getElementById('equivtospouse').value === 'Y' &&
       document.getElementById('spouseequiv').value === 'Y';
@@ -182,7 +196,7 @@ export const TAXTIPS_PAGE = `<!doctype html>
       return amount < 0 ? '(' + text + ')' : text;
     };
     function compute() {
-      const ontario = document.getElementById('prov').value === 'ON' && document.getElementById('taxyear').value === '2026';
+      const ontario = document.getElementById('prov').value === 'ON' && document.getElementById('taxyear').value === years[years.length - 1];
       const income = ontario && document.getElementById('witb').value === 'N' ? Number(document.getElementById('XLEW_1_15_6').value) : 0;
       const couple = document.getElementById('single').value === 'N' && document.getElementById('witbspouse').value === 'N';
       const spouse = couple ? Number(document.getElementById('XLEW_1_15_8').value) : null;
@@ -233,6 +247,8 @@ export const PDOC_PAGE = `<!doctype html>
     const select = (id, values) => '<select id="' + id + '"><option value="">Sélectionnez</option>' + values.map((value) => '<option value="' + value + '">' + value + '</option>').join('') + '</select>';
     const months = Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, '0'));
     const days = Array.from({ length: 31 }, (_, index) => String(index + 1).padStart(2, '0'));
+    // The years it offers, 2026 and 2025, or those of ?years=, read when the page loads.
+    const years = (new URLSearchParams(location.search).get('years') ?? '2026,2025').split(',');
 
     function entry() {
       main.innerHTML = '<input type="radio" id="salary" name="calculationType" value="SALARY"><label for="salary">Salaire</label>' +
@@ -242,7 +258,7 @@ export const PDOC_PAGE = `<!doctype html>
     }
     function step1() {
       main.innerHTML = 'Étape 1 de 4' + select('province', ['ONTARIO', 'QUEBEC']) + select('frequency', ['MONTHLY_12PP', 'TEN_10PP']) +
-        select('year', ['2026', '2025']) + select('month', months) + select('day', days) + '<button class="navigation_button next">Suivant</button>';
+        select('year', years) + select('month', months) + select('day', days) + '<button class="navigation_button next">Suivant</button>';
       for (const key of ['province', 'frequency', 'year', 'month', 'day']) document.getElementById(key).value = state[key];
       main.querySelector('.next').onclick = () => {
         for (const key of ['province', 'frequency', 'year', 'month', 'day']) state[key] = document.getElementById(key).value;
@@ -340,7 +356,9 @@ export const CFBC_PAGE = `<!doctype html>
       main.innerHTML = '<h1>' + title + '</h1>' + body + '<input type="submit" id="nxt" value="Suivant">';
       document.getElementById('nxt').addEventListener('click', () => { save(); setTimeout(then, 50); });
     };
-    const year = () => step("Année d'imposition", radio('taxYear', 'proc_taxyear_taxYear2025', '2025') + radio('taxYear', 'proc_taxyear_taxYear2024', '2024'),
+    // Its two base years, 2025 and 2024, or those of ?years=.
+    const years = (new URLSearchParams(location.search).get('years') ?? '2025,2024').split(',');
+    const year = () => step("Année d'imposition", years.map((base) => radio('taxYear', 'proc_taxyear_taxYear' + base, base)).join(''),
       () => (entered.taxYear = checked('taxYear')), personal);
     const personal = () => step('Information personnelle',
       radio('residencyStatus', 'proc_personal_residencyStatusCANADIAN', 'Je demeure au Canada') +

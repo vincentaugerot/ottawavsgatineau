@@ -8,6 +8,7 @@ export type CaptureErrorKind =
   | 'selector-not-found'
   | 'pdf-page-out-of-range'
   | 'navigation-failed'
+  | 'year-not-offered'
   | 'browser-failed';
 
 export class CaptureError extends Error {
