@@ -1,0 +1,14 @@
+# What the image of the API never reads (Dockerfile): the build copies global.json, the props, src/ and data/ alone. The captures and
+# the reference cases are proofs and tests, never embedded (D1).
+**/bin/
+**/obj/
+.git/
+web/
+tools/
+tests/
+docs/
+scripts/
+data/captures/
+data/reference-cases/
+TestResults/
+tmp/

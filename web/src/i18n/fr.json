@@ -322,7 +322,7 @@
       "heading": "Ce que le site recueille",
       "simulator": "Le simulateur ne vous demande ni nom ni courriel. Le foyer que vous décrivez est dans l’adresse de la page, que le navigateur envoie à l’API pour calculer la comparaison : l’API ne l’enregistre pas dans sa base de données.",
       "waitlist": "La liste d’attente garde, seulement si vous vous y inscrivez : votre courriel, la langue de l’annonce, la version du texte de consentement que vous avez accepté et le moment de votre inscription. Rien d’autre : ni nom, ni adresse IP, ni témoin.",
-      "cookies": "Le site ne dépose aucun témoin, n’affiche aucune publicité et ne charge aucune ressource d’un tiers qui vous suive d’un site à l’autre. Sa mesure d’audience, Cloudflare Web Analytics, ne dépose aucun témoin et ne compte que des visites regroupées.",
+      "cookies": "Le site ne dépose aucun témoin, n’affiche aucune publicité, ne mesure pas son audience et ne charge aucune ressource d’un tiers, ni police ni script.",
       "logs": "Comme tout serveur, ceux du site et de l’API gardent des journaux techniques (l’heure et l’adresse de chaque page ou requête) pour leur fonctionnement et leur sécurité. L’API ne journalise jamais le contenu d’une inscription."
     },
     "purpose": {

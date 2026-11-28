@@ -1,0 +1,19 @@
+{
+  "name": "@ottawavsgatineau/railway",
+  "version": "0.1.0",
+  "description": "The project ottawavsgatineau on Railway as Infrastructure as Code (railway.ts), planned and applied by the maintainer with railway config.",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "railway": "3.19.1",
+    "typescript": "5.9.3"
+  }
+}

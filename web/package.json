@@ -17,7 +17,9 @@
     "preview": "astro preview",
     "test": "vitest run",
     "e2e": "node scripts/e2e.ts",
-    "lighthouse": "node scripts/lighthouse.ts"
+    "lighthouse": "node scripts/lighthouse.ts",
+    "deployment:rehearse": "node scripts/rehearse-deployment.ts",
+    "deployment:verify": "node scripts/verify-deployment.ts"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "5.3.0",

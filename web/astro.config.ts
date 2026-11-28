@@ -17,4 +17,12 @@ export default defineConfig({
   // No request to a third party: no prefetch nor telemetry script, the fonts served by the site.
   prefetch: false,
   devToolbar: { enabled: false },
+  vite: {
+    build: {
+      // A script of a component is always a file of _astro/, never inlined into its page however small: the content security
+      // policy of the server (web/deploy/Caddyfile, task 5.14) runs the scripts of the site alone, and no inline one. Any other
+      // asset, a style sheet included, keeps the limit of Vite (undefined).
+      assetsInlineLimit: (file: string) => (file.endsWith(".js") ? false : undefined),
+    },
+  },
 });

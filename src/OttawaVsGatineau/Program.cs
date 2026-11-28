@@ -36,6 +36,11 @@ builder.Services.AddApiDocument();
 // The origins whose pages may call the API from a browser, and the limit of requests by address (Shared/Http).
 builder.Services.AddCrossOriginPolicy();
 builder.Services.AddRateLimitingPerAddress();
+// Behind the edge of Railway, the address of the visitor, which the limit by address reads; the responses compressed; the health
+// check that Railway calls (task 5.14).
+builder.Services.AddForwardedHeadersOfTheEdge();
+builder.Services.AddResponseCompressionOfTheApi();
+builder.Services.AddHealthCheckOfTheApi();
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddMediator();
 builder.Services.AddPipelineBehaviors();
@@ -50,12 +55,15 @@ builder.Services.AddWaitlistModule();
 
 var app = builder.Build();
 
+app.UseForwardedHeadersOfTheEdge();
+app.UseResponseCompression();
 app.UseExceptionHandler();
 // Before the rate limiter: its 429, like every other response to an allowed origin, carries the CORS headers that a page reads.
 app.UseCors();
 app.UseRateLimiter();
 
 app.MapOpenApi(ApiDocumentServiceCollectionExtensions.DocumentPath).RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy);
+app.MapHealthCheckOfTheApi();
 
 app.MapSourcesModule();
 app.MapTaxationModule();

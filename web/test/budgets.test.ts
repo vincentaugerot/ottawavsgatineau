@@ -30,7 +30,9 @@ describe("the budgets of the built site", () => {
     expect(weight.elements, `${weight.kind}: the elements of the HTML`).toBeLessThanOrEqual(budget.elements);
   });
 
-  it("load no JavaScript outside the home page, whose simulator and waitlist are the only islands", () => {
-    expect(weights.filter((weight) => weight.js > 0).map((weight) => weight.kind)).toEqual(["home"]);
+  // The islands of the home page, and the script that opens the detail that the address names on a page of a household archetype or
+  // of a pair, nothing else (task 5.14, perf/budgets.ts).
+  it("load no JavaScript but the islands of the home page and the script of the details", () => {
+    expect([...new Set(weights.filter((weight) => weight.js > 0).map((weight) => weight.kind))].sort()).toEqual(["archetype", "home", "pair", "unpublished"]);
   });
 });

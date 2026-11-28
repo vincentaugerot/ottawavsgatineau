@@ -1,8 +1,9 @@
 // The budget of each kind of page of the site (task 4.12), on a phone first (spec, section 7: mobile first and fast, very little
 // JavaScript outside the simulator). Two parts:
 //
-// - its weight, read from the built files as a visitor receives them (perf/weights.ts): the HTML, the JavaScript (none outside the
-//   home page, whose simulator and waitlist are its only islands), the style sheets and the fonts, compressed but the fonts, in
+// - its weight, read from the built files as a visitor receives them (perf/weights.ts): the HTML, the JavaScript (the simulator and
+//   the waitlist of the home page, its only islands, and the script of a page of a household archetype or of a pair, which opens the
+//   detail that the address names), the style sheets and the fonts, compressed but the fonts, in
 //   KiB, and the elements of its HTML. Checked on every page of each kind by pnpm test (test/budgets.test.ts);
 // - its Lighthouse measure in mobile mode (a mid-range phone on a slow 4G network, simulated), on the heaviest page of each kind
 //   (scripts/lighthouse.ts, pnpm lighthouse): its performance score, and the thresholds of the Core Web Vitals that Google calls
@@ -49,18 +50,22 @@ export const budgets: Readonly<Record<PageKind, Budget>> = {
   // The simulator and its result, and the waitlist: the only JavaScript of the site (29 KiB measured).
   home: { weight: { htmlKiB: 14, jsKiB: 36, cssKiB: 8, fontsKiB, elements: 600 }, lighthouse: mobile },
   archetypes: { weight: { htmlKiB: 4, jsKiB: 0, cssKiB: 10, fontsKiB, elements: 200 }, lighthouse: mobile },
-  // The detail of every line written at build time, the values read in majority (42 KiB for famille-garderie, task 4.7).
-  archetype: { weight: { htmlKiB: 52, jsKiB: 0, cssKiB: 10, fontsKiB, elements: 6000 }, lighthouse: mobile },
+  // The detail of every line written at build time, the values read in majority (42 KiB for famille-garderie, task 4.7). Its script
+  // opens the detail that the address names (0.2 KiB measured): inlined into the page until task 5.14, which counted it nowhere, and
+  // a file of _astro/ since, which the content security policy of the server runs (web/deploy/Caddyfile).
+  archetype: { weight: { htmlKiB: 52, jsKiB: 0.5, cssKiB: 10, fontsKiB, elements: 6000 }, lighthouse: mobile },
   neighbourhoods: { weight: { htmlKiB: 6, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 800 }, lighthouse: mobile },
   city: { weight: { htmlKiB: 18, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 2200 }, lighthouse: mobile },
   neighbourhood: { weight: { htmlKiB: 18, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 2000 }, lighthouse: mobile },
-  pair: { weight: { htmlKiB: 36, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 3800 }, lighthouse: mobile },
+  // The script of the details, as on the page of a household archetype.
+  pair: { weight: { htmlKiB: 36, jsKiB: 0.5, cssKiB: 11, fontsKiB, elements: 3800 }, lighthouse: mobile },
   beyondMoney: { weight: { htmlKiB: 19, jsKiB: 0, cssKiB: 10, fontsKiB, elements: 1300 }, lighthouse: mobile },
   // The heaviest page of the site (118 KiB, 13 505 elements measured, task 4.10): every source and every citation, folded.
   method: { weight: { htmlKiB: 140, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 16000 }, lighthouse: mobile },
   privacy: { weight: { htmlKiB: 5, jsKiB: 0, cssKiB: 6, fontsKiB, elements: 200 }, lighthouse: mobile },
-  // The pages of a language not yet published: the layout alone.
-  unpublished: { weight: { htmlKiB: 3, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 120 }, lighthouse: mobile },
+  // The pages of a language not yet published: the layout alone, and the script of the details on those of a household archetype or
+  // of a pair, which their component writes.
+  unpublished: { weight: { htmlKiB: 3, jsKiB: 0.5, cssKiB: 11, fontsKiB, elements: 120 }, lighthouse: mobile },
   notFound: { weight: { htmlKiB: 3, jsKiB: 0, cssKiB: 6, fontsKiB, elements: 120 }, lighthouse: mobile },
   root: { weight: { htmlKiB: 1, jsKiB: 0, cssKiB: 0, fontsKiB: 0, elements: 20 }, lighthouse: undefined },
 };

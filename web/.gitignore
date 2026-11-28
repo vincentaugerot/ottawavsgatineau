@@ -1,4 +1,5 @@
-# Dependencies, the built site, the files Astro generates and those of the end-to-end tests and of the Lighthouse measure: never committed.
+# Dependencies, the built site, the files Astro generates and those of the end-to-end tests, of the Lighthouse measure and of the
+# rehearsal of a deployment: never committed.
 node_modules/
 dist/
 .astro/
@@ -7,3 +8,4 @@ test-results/
 playwright-report/
 dist-lighthouse/
 lighthouse-results/
+dist-deployment/

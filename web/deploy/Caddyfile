@@ -1,0 +1,77 @@
+# The server of the site (docs/architecture.md, D9, task 5.14): Caddy serves the files of web/dist/, built by web.yml, behind the edge
+# of Railway, which ends TLS. Its environment, set on the service of Railway (.railway/railway.ts):
+# - PORT: the port that Railway gives, 8080 without it;
+# - SITE_HOST: the host of the site, such as ottawavsgatineau.com, and SITE_ORIGIN, its origin, such as https://ottawavsgatineau.com:
+#   any other host (www, gatineauvsottawa.com, the address of Railway) is redirected there with its path, permanently;
+# - API_ORIGIN: the origin of the API, the only one that the pages call (Content-Security-Policy);
+# - SITE_USER and SITE_PASSWORD_HASH: the password of the site until its launch (complement of D9 of 2026-11-28), a bcrypt hash of
+#   caddy hash-password, set on Railway, never in the repository. Without them Caddy does not start: the site never opens by mistake.
+#   The launch (task 5.15) removes the block basic_auth and these two variables, in the commit that opens the indexing.
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+(security) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		# The scripts of the site are files of its own (no inline script: the JSON blocks of a page are data, never run); Astro inlines
+		# its small style sheets, hence 'unsafe-inline' for the styles alone; the fonts are files of the site; the API is the only
+		# other origin a page calls. No third party (spec, section 7): no analytics, no font, no script of another origin.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' {$API_ORIGIN}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+}
+
+:{$PORT:8080} {
+	root * /srv
+
+	# Caddy runs its directives in an order of its own, not in the order of this file: the redirects and the password come before
+	# any handler. The health check of Railway, which calls /health on a host of its own, is therefore left out of each by its
+	# matcher: it shows no page.
+	@health path /health
+	respond @health "ok" 200
+
+	# Another host, then the root of the site, which leads to /fr/: temporary, since the root may one day choose the language.
+	@other_host {
+		not host {$SITE_HOST}
+		not path /health
+	}
+	redir @other_host {$SITE_ORIGIN}{uri} permanent
+	redir / /fr/ 302
+
+	import security
+
+	@closed not path /health
+	basic_auth @closed bcrypt "Ottawa vs Gatineau" {
+		{$SITE_USER} {$SITE_PASSWORD_HASH}
+	}
+
+	# The files of _astro/ are named after their content: kept a year. A page changes with every build, at least once a day (the level
+	# of the day of its citations, web.yml): asked again each time.
+	@hashed path /_astro/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@pages not path /_astro/*
+	header @pages Cache-Control "no-cache"
+
+	# Compressed for a browser that accepts it: the budgets of weight of the pages are counted compressed (web/perf/budgets.ts).
+	encode zstd gzip
+
+	file_server
+
+	# Any address that is no file of the site: the page 404.html, with the status 404.
+	handle_errors 404 {
+		import security
+		header Cache-Control "no-cache"
+		encode zstd gzip
+		rewrite * /404.html
+		file_server {
+			status 404
+		}
+	}
+}

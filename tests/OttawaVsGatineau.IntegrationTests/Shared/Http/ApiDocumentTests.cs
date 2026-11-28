@@ -92,7 +92,8 @@ public sealed class ApiDocumentTests(PostgresDatabase database)
         document["info"]!["title"]!.GetValue<string>().ShouldBe("Ottawa vs Gatineau");
     }
 
-    // An endpoint added to a module is in the document without a test of its own: every GET of the application is there.
+    // An endpoint added to a module is in the document without a test of its own: every GET of the application is there, but the
+    // document itself and the health check that Railway calls, which the site never reads (task 5.14).
     [Fact]
     public async Task Describes_every_endpoint_of_the_modules()
     {
@@ -101,7 +102,7 @@ public sealed class ApiDocumentTests(PostgresDatabase database)
 
         var endpoints = app.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
             .Select(endpoint => "/" + endpoint.RoutePattern.RawText!.Trim('/'))
-            .Where(route => route != ApiDocumentServiceCollectionExtensions.DocumentPath)
+            .Where(route => route != ApiDocumentServiceCollectionExtensions.DocumentPath && route != ApiHealthCheckServiceCollectionExtensions.HealthPath)
             .Distinct()
             .Order()
             .ToList();

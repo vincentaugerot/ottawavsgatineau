@@ -33,12 +33,12 @@ Les tâches de données se suivent dans l'ordre de la file (5.3 à 5.8 pour 2027
 
 Certaines valeurs de l'année N ne paraissent qu'en cours d'année : les prix de la CEO du 1er novembre, les trimestres d'Enbridge après le premier, le tarif D d'Hydro-Québec du 1er avril, une moyenne annuelle de l'essence, la part d'une période de versement des prestations qui tombe en N+1 (juillet N à juin N+1), les tarifs de la RAMQ du 1er juillet.
 
-**C'est une décision du mainteneur**, ouverte le 2026-11-28 (« Avant de créer les tâches » de la phase 5). Tant qu'elle n'est pas prise, la tâche qui en a besoin s'arrête une fois (`sidehub-cli task blocker`) et ne choisit pas seule. La recommandation du bilan de la phase 4 :
+**Décision du mainteneur du 2026-11-28** (la recommandation du bilan de la phase 4, retenue telle quelle) :
 
 - la valeur publiée la plus récente, d'interprétation 3, sa justification disant qu'elle tient jusqu'à la publication suivante, comme les prix d'hiver de 2025-2026 appliqués à l'été 2026 (tâche 3.3) ;
 - puis un travail hors de la file, comme les travaux A à D de la phase 3 : la recapture à la publication, sous un identifiant nouveau, qui remet la citation à `captured`.
 
-L'autre choix est d'attendre la publication, et de lancer plus tard. Quand la décision est prise, elle s'écrit ici, datée.
+La tâche de données qui en a besoin applique cette règle sans s'arrêter, et nomme chaque valeur ainsi prise dans son « Résultat », avec la publication qui la remplacera. Attendre la publication pour lancer plus tard reste possible, par une nouvelle décision datée ici.
 
 ## 3. Ce que le code lit d'une année
 

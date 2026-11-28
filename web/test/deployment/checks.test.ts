@@ -1,0 +1,228 @@
+// The verification of a deployment (task 5.14, scripts/deployment/checks.ts), on a deployment that this test serves from memory: a
+// sound one passes every check, and each defect that a deployment can have fails its own check, the others still passing. The
+// rehearsal (pnpm deployment:rehearse) runs the same checks on the two images, and web.yml on the domains.
+import { describe, expect, it } from "vitest";
+import { cspSources, onePagePerKind, sitemapPaths, verifyDeployment, type CheckResult, type Deployment, type Fetch } from "../../scripts/deployment/checks.ts";
+
+const deployment: Deployment = {
+  site: "https://site.example",
+  api: "https://api.example",
+  user: "apercu",
+  password: "secret",
+  otherOrigins: ["https://other.example"],
+};
+
+const authorization = `Basic ${Buffer.from("apercu:secret").toString("base64")}`;
+const policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.example; frame-ancestors 'none'";
+const pagePaths = ["/fr/", "/fr/foyers-types/", "/fr/foyers-types/personne-seule/", "/fr/methode/"];
+
+/** What a deployment answers, as the server of web/deploy/Caddyfile and the API answer it; each defect changes one answer. */
+interface Behaviour {
+  open: boolean;
+  notFoundStatus: number;
+  robots: string;
+  policy: string;
+  page: string;
+  otherHostRedirect: boolean;
+  healthRedirected: boolean;
+  allowOrigin: (origin: string) => string | null;
+  waitlistStatus: number;
+  compressed: boolean;
+}
+
+const sound: Behaviour = {
+  open: false,
+  notFoundStatus: 404,
+  robots: "User-agent: *\nDisallow: /\n",
+  policy,
+  page: '<html><head><meta name="robots" content="noindex"><link rel="stylesheet" href="/_astro/Layout.abc.css"><script type="module" src="/_astro/Simulator.def.js"></script></head></html>',
+  otherHostRedirect: true,
+  healthRedirected: false,
+  allowOrigin: (origin) => (origin === "https://site.example" ? origin : null),
+  waitlistStatus: 400,
+  compressed: true,
+};
+
+function served(behaviour: Behaviour): Fetch {
+  return async (url, init) => {
+    const target = new URL(url);
+    const headers = new Headers(init?.headers);
+    const authorized = behaviour.open || headers.get("authorization") === authorization;
+    const html = (status: number, body: string): Response =>
+      new Response(body, {
+        status,
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          ...(behaviour.compressed ? { "Content-Encoding": "gzip" } : {}),
+          "Cache-Control": "no-cache",
+          "Strict-Transport-Security": "max-age=31536000",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Content-Security-Policy": behaviour.policy,
+        },
+      });
+
+    if (target.origin === "https://api.example") {
+      const origin = headers.get("origin");
+      const allowed = origin === null ? null : behaviour.allowOrigin(origin);
+      const cors: Record<string, string> = allowed === null ? {} : { "Access-Control-Allow-Origin": allowed };
+      if (target.pathname === "/health") {
+        return new Response("Healthy", { status: 200 });
+      }
+      if (target.pathname === "/waitlist/consent") {
+        return new Response("{}", { status: 200, headers: { ...cors, "Content-Encoding": "br", "Content-Type": "application/json" } });
+      }
+      if (target.pathname === "/waitlist" && init?.method === "OPTIONS") {
+        return new Response(null, { status: 204, headers: { ...cors, "Access-Control-Allow-Methods": "GET,POST", "Access-Control-Allow-Headers": "Content-Type" } });
+      }
+      if (target.pathname === "/waitlist" && init?.method === "POST") {
+        return new Response(JSON.stringify({ errors: { email: ["Le courriel est requis."] } }), { status: behaviour.waitlistStatus, headers: { ...cors, "Content-Type": "application/problem+json" } });
+      }
+      return new Response(null, { status: 404 });
+    }
+
+    if (target.pathname === "/health") {
+      return target.origin !== "https://site.example" && behaviour.healthRedirected
+        ? new Response(null, { status: 301, headers: { Location: `https://site.example${target.pathname}` } })
+        : new Response("ok", { status: 200 });
+    }
+    if (target.origin === "https://other.example") {
+      return behaviour.otherHostRedirect ? new Response(null, { status: 301, headers: { Location: `https://site.example${target.pathname}${target.search}` } }) : html(200, behaviour.page);
+    }
+    if (target.protocol === "http:") {
+      return new Response(null, { status: 308, headers: { Location: url.replace("http:", "https:") } });
+    }
+    if (target.pathname === "/") {
+      return new Response(null, { status: 302, headers: { Location: "/fr/" } });
+    }
+    if (!authorized) {
+      return new Response(null, { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Ottawa vs Gatineau"' } });
+    }
+    if (target.pathname === "/sitemap.xml") {
+      return new Response(`<urlset>${pagePaths.map((path) => `<url><loc>https://site.example${path}</loc></url>`).join("")}</urlset>`, { status: 200 });
+    }
+    if (target.pathname === "/robots.txt") {
+      return new Response(behaviour.robots, { status: 200 });
+    }
+    if (target.pathname.startsWith("/_astro/")) {
+      return new Response("body{}", { status: 200, headers: { "Cache-Control": "public, max-age=31536000, immutable" } });
+    }
+    if (pagePaths.includes(target.pathname)) {
+      return html(200, behaviour.page);
+    }
+    return html(behaviour.notFoundStatus, '<html><head><meta name="robots" content="noindex"></head></html>');
+  };
+}
+
+async function failuresOf(changes: Partial<Behaviour>): Promise<CheckResult[]> {
+  return (await verifyDeployment(deployment, served({ ...sound, ...changes }))).filter((result) => !result.ok);
+}
+
+describe("the verification of a deployment", () => {
+  it("passes every check of a sound deployment", async () => {
+    const results = await verifyDeployment(deployment, served(sound));
+
+    expect(results.filter((result) => !result.ok)).toEqual([]);
+    expect(results.map((result) => result.name)).toEqual([
+      "site: health check, without the password",
+      "site: closed by its password",
+      "site: the root leads to /fr/",
+      "site: the site map",
+      "site: a page of the kind home, /fr/",
+      "site: a page of the kind archetypes, /fr/foyers-types/",
+      "site: a page of the kind archetype, /fr/foyers-types/personne-seule/",
+      "site: a page of the kind method, /fr/methode/",
+      "site: a file of _astro/ kept a year",
+      "site: an unknown address answered with the page 404 and its status",
+      "site: robots.txt keeps every crawler out",
+      "site: HTTP redirected to HTTPS",
+      "site: the health check on https://other.example, neither redirected nor closed",
+      "site: https://other.example redirected with its path",
+      "API: health check",
+      "API: a read from the site, its CORS and its compression",
+      "API: no CORS for another origin",
+      "API: the sign-up to the waitlist allowed for the site",
+      "API: a sign-up refused with 400, nothing written",
+    ]);
+  });
+
+  it("fails a site open without its password", async () => {
+    expect((await failuresOf({ open: true })).map((result) => result.name)).toEqual(["site: closed by its password"]);
+  });
+
+  it("fails a page 404 served with the status 200", async () => {
+    const failures = await failuresOf({ notFoundStatus: 200 });
+
+    expect(failures.map((result) => result.name)).toEqual(["site: an unknown address answered with the page 404 and its status"]);
+    expect(failures[0]?.detail).toBe("Status 200, expected 404.");
+  });
+
+  it("fails a robots.txt that lets crawlers in", async () => {
+    expect((await failuresOf({ robots: "User-agent: *\nAllow: /\n" })).map((result) => result.name)).toEqual(["site: robots.txt keeps every crawler out"]);
+  });
+
+  it("fails every page of a content security policy that does not let the pages call the API", async () => {
+    const failures = await failuresOf({ policy: "default-src 'self'; script-src 'self'; connect-src 'self'" });
+
+    expect(failures).toHaveLength(pagePaths.length);
+    expect(failures[0]?.detail).toBe("The content security policy lets a page call 'self', not the API at https://api.example.");
+  });
+
+  it("fails a content security policy that runs the scripts of another origin", async () => {
+    const failures = await failuresOf({ policy: policy.replace("script-src 'self'", "script-src 'self' https://static.cloudflareinsights.com") });
+
+    expect(failures[0]?.detail).toBe("The content security policy allows scripts beyond the site: 'self' https://static.cloudflareinsights.com.");
+  });
+
+  it("fails a page that loads a script of a third party", async () => {
+    const failures = await failuresOf({ page: sound.page.replace("</head>", '<script src="https://static.cloudflareinsights.com/beacon.min.js"></script></head>') });
+
+    expect(failures[0]?.detail).toBe("The page loads a script of https://static.cloudflareinsights.com.");
+  });
+
+  it("fails a page open to indexing", async () => {
+    const failures = await failuresOf({ page: sound.page.replace('<meta name="robots" content="noindex">', "") });
+
+    expect(failures[0]?.detail).toBe("The page says no noindex: the indexing is closed until the launch.");
+  });
+
+  it("fails pages served without compression", async () => {
+    expect(await failuresOf({ compressed: false })).toHaveLength(pagePaths.length);
+  });
+
+  it("fails another host that is not redirected, and a health check redirected on it", async () => {
+    expect((await failuresOf({ otherHostRedirect: false })).map((result) => result.name)).toEqual(["site: https://other.example redirected with its path"]);
+    expect((await failuresOf({ healthRedirected: true })).map((result) => result.name)).toEqual(["site: the health check on https://other.example, neither redirected nor closed"]);
+  });
+
+  it("fails an API that answers every origin", async () => {
+    const failures = await failuresOf({ allowOrigin: () => "*" });
+
+    expect(failures.map((result) => result.name)).toEqual(["API: a read from the site, its CORS and its compression", "API: no CORS for another origin", "API: the sign-up to the waitlist allowed for the site"]);
+  });
+
+  it("fails a sign-up that the API does not refuse", async () => {
+    expect((await failuresOf({ waitlistStatus: 200 })).map((result) => result.name)).toEqual(["API: a sign-up refused with 400, nothing written"]);
+  });
+});
+
+describe("the pages that the verification reads", () => {
+  it("reads the paths of a site map in its order", () => {
+    expect(sitemapPaths("<urlset><url><loc>https://site.example/fr/</loc></url><url><loc>https://site.example/fr/methode/</loc></url></urlset>")).toEqual(["/fr/", "/fr/methode/"]);
+  });
+
+  it("takes the first page of each kind, and leaves out a path of no kind", () => {
+    const pages = onePagePerKind(["/fr/", "/fr/foyers-types/navetteur/", "/fr/foyers-types/personne-seule/", "/autre/"]);
+
+    expect([...pages]).toEqual([
+      ["home", "/fr/"],
+      ["archetype", "/fr/foyers-types/navetteur/"],
+    ]);
+  });
+
+  it("reads the sources of a directive of a content security policy", () => {
+    expect(cspSources(policy, "connect-src")).toEqual(["'self'", "https://api.example"]);
+    expect(cspSources(policy, "img-src")).toEqual([]);
+  });
+});
