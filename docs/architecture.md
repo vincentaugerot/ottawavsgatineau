@@ -273,6 +273,10 @@ Tout autre élément suit son template. Dès que HardSlice livre le template d'u
 
 GitHub Actions est gratuit dans la limite des minutes du forfait tant que le dépôt est privé, et sans limite une fois public.
 
+**Complément du 28 novembre 2026 : aucune mesure d'audience en v1, le site fermé avant le lancement.** Décisions du mainteneur en validant la phase 5 de la feuille de route. Il remplace, pour ce qu'il nomme, le point « Mesure d'audience » ci-dessus :
+- **Pas de Cloudflare Web Analytics en v1** : son script vient d'un tiers (`cloudflareinsights.com`), et le site n'en charge aucun (spec, section 7), ce que ses tests vérifient sur chaque page. Les tests ne reçoivent aucune exception, et la politique de confidentialité ne le nomme plus (tâche 5.14). Les journaux de Caddy suffisent pour compter les visites ; une mesure d'audience reviendrait par une nouvelle entrée datée ici.
+- **Le site déployé avant le lancement est fermé par un mot de passe** (`basic_auth` de Caddy, son empreinte dans une variable de Railway, jamais dans le dépôt), en plus de l'indexation fermée : aucun poste ne se publie avant sa contre-vérification (spec, section 4). Le lancement retire le mot de passe dans le commit qui ouvre l'indexation (tâche 5.15).
+
 ## D10. L'année et les langues
 
 - **2026 d'abord** : toutes ses sources sont publiées et les oracles officiels la couvrent. **2027**, l'année d'arrivée du mainteneur, s'ajoute avant le lancement comme première mise à jour annuelle : elle prouve le processus avant que le site soit public. Le modèle accepte plusieurs années dès le départ.
