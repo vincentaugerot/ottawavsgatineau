@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&workplace=montreal
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"workplace":["Le lieu de travail doit être la ville de l'employeur, l'un de ces codes : ottawa, gatineau."]},"traceId":"masked"}

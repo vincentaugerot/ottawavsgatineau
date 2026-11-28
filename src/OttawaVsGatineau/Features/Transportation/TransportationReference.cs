@@ -119,7 +119,7 @@ public sealed class TransportationReference
         var fee = reader.Money(DriversLicenceFee);
         var validity = reader.Number(DriversLicenceValidityYears);
         var premium = reader.Money(InsurancePremium);
-        return reader.Build("$", () => new OntarioVehicleFees(plate!, fee!, WholeNumber(validity!.Value, DriversLicenceValidityYears), premium!));
+        return reader.Build("$", () => new OntarioVehicleFees(plate!, fee!, ReferenceReader.WholeNumber(validity!.Value, DriversLicenceValidityYears), premium!));
     }
 
     private static QuebecVehicleFees? ReadQuebec(ReferenceReader reader, Domain.Taxation.Money? registrationTax)
@@ -129,7 +129,7 @@ public sealed class TransportationReference
             .Select(index =>
             {
                 var group = $"{RegistrationReductionPeriods}[{index}]";
-                var period = ReadPeriod(reader, group);
+                var period = reader.Period(group);
                 var amount = reader.Money($"{group}.amount");
                 return reader.Build(group, () => new RegistrationReduction(period!, amount!));
             })
@@ -147,7 +147,7 @@ public sealed class TransportationReference
             .Select(index =>
             {
                 var group = $"{Periods}[{index}]";
-                var period = ReadPeriod(reader, group);
+                var period = reader.Period(group);
                 var pass = reader.Money($"{group}.adultMonthlyPass");
                 var fare = reader.Money($"{group}.adultSingleFare");
                 return reader.Build(group, () => new TransitPeriod(period!, pass!, fare!));
@@ -157,19 +157,6 @@ public sealed class TransportationReference
         return reader.Build(Periods, () => network!.Covers(year)
             ? network
             : throw new Domain.DomainException($"the periods of effect do not cover every month of {year}."));
-    }
-
-    private static EffectivePeriod? ReadPeriod(ReferenceReader reader, string group)
-    {
-        var fromYear = reader.Number($"{group}.effectiveFrom.year");
-        var fromMonth = reader.Number($"{group}.effectiveFrom.month");
-        var untilYear = reader.Number($"{group}.effectiveUntil.year");
-        var untilMonth = reader.Number($"{group}.effectiveUntil.month");
-        return reader.Build(group, () => new EffectivePeriod(
-            WholeNumber(fromYear!.Value, $"{group}.effectiveFrom.year"),
-            WholeNumber(fromMonth!.Value, $"{group}.effectiveFrom.month"),
-            WholeNumber(untilYear!.Value, $"{group}.effectiveUntil.year"),
-            WholeNumber(untilMonth!.Value, $"{group}.effectiveUntil.month")));
     }
 
     private static Translation Translate(TransportationFiles files)
@@ -198,11 +185,6 @@ public sealed class TransportationReference
             : null;
 
     // A count that the file writes as a number, such as a month, refused unless it is whole.
-    private static int WholeNumber(decimal value, string path) =>
-        value == decimal.Truncate(value) && value is >= int.MinValue and <= int.MaxValue
-            ? (int)value
-            : throw new Domain.DomainException($"{path} is {value}, not a whole number.");
-
     private Translation Find(int year) =>
         _years.GetValueOrDefault(year)
         ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Federal, VehicleSubject)}: no transportation parameters (the eight files of the transportation of the year are needed).");

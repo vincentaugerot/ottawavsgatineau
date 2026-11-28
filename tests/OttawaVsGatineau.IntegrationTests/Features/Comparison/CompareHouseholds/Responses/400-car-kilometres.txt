@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&car=0
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"car[0]":["Le kilométrage annuel d'une auto est un nombre entier de kilomètres, de 1 à 100\u00A0000 km."]},"traceId":"masked"}

@@ -1,4 +1,5 @@
 using OttawaVsGatineau.Domain;
+using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Taxation;
 
 namespace OttawaVsGatineau.Features.Sources;
@@ -8,7 +9,7 @@ namespace OttawaVsGatineau.Features.Sources;
 // A group is built only when every value it needs was read, so that one error is never reported twice. Each cited value found is
 // added to read, when given: the values the parameters are translated from, whose citations give the confidence of a result. It is a
 // type of the contract of Sources, beside ReferenceDocument, so that each module translates its own files with it (Taxation, then
-// Childcare in task 2.14).
+// Childcare in task 2.14), and each period of effect with the one reader of its bounds (Housing and Transportation, task 5.2).
 public sealed class ReferenceReader(ReferenceDocument document, ICollection<ReferenceValue>? read = null)
 {
     private readonly List<string> _errors = [];
@@ -57,6 +58,28 @@ public sealed class ReferenceReader(ReferenceDocument document, ICollection<Refe
             return 0;
         }
     }
+
+    // The period of effect of the element of a list at that group, such as $.periods[1]: its four whole numbers, effectiveFrom and
+    // effectiveUntil { year, month } (data/README.md, "periods"), each cited value read; null, with an error at the path at fault, when
+    // one is missing, is not a whole number, or when the domain refuses the period, such as a month 13 or an end before its start.
+    public EffectivePeriod? Period(string group)
+    {
+        var fromYear = Number($"{group}.effectiveFrom.year");
+        var fromMonth = Number($"{group}.effectiveFrom.month");
+        var untilYear = Number($"{group}.effectiveUntil.year");
+        var untilMonth = Number($"{group}.effectiveUntil.month");
+        return Build(group, () => new EffectivePeriod(
+            WholeNumber(fromYear!.Value, $"{group}.effectiveFrom.year"),
+            WholeNumber(fromMonth!.Value, $"{group}.effectiveFrom.month"),
+            WholeNumber(untilYear!.Value, $"{group}.effectiveUntil.year"),
+            WholeNumber(untilMonth!.Value, $"{group}.effectiveUntil.month")));
+    }
+
+    // The number as an int, or a DomainException that names its path when it is not a whole number, such as a month of 3.5.
+    public static int WholeNumber(decimal value, string path) =>
+        value == decimal.Truncate(value) && value is >= int.MinValue and <= int.MaxValue
+            ? (int)value
+            : throw new DomainException($"{path} is {value}, not a whole number.");
 
     public T? Build<T>(string path, Func<T> build) where T : class
     {

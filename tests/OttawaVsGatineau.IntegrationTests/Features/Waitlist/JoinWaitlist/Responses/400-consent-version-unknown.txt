@@ -1,0 +1,4 @@
+POST /waitlist
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"consentVersion":["Ce consentement n'est pas une version de son texte : 1. Rechargez la page pour lire le texte d'aujourd'hui."]},"traceId":"masked"}

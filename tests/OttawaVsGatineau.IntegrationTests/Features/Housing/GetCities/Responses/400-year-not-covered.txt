@@ -1,0 +1,4 @@
+GET /housing/cities?year=1999
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"year":["'year' must be a year of the reference data of the housing: 2026."]},"traceId":"masked"}

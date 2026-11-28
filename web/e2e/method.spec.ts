@@ -1,17 +1,21 @@
 // The page Méthode et sources from end to end (task 4.10): the site served as built, the API of the same commit, a browser. Every
-// source of GET /sources on the page, with its authority, its document and each citation with its text and its level as the API
-// serves them; the line items named as GET /comparisons names them; each case of an archetype linked to it; the edition of the
-// comparisons; and the page accessible and within its width.
+// source of the year of the site on the page (GET /sources?year=, task 5.2), with its authority, its document and each citation of
+// that year with its text and its level as the API serves them, and the sources that nothing of any year cites; the line items
+// named as GET /comparisons names them; each case of an archetype linked to it; the edition of the comparisons; and the page
+// accessible and within its width.
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { Schemas } from "../src/api/client.ts";
 import { archetypePathOf, pathOf } from "../src/i18n/pages.ts";
+import { readReferenceCases, referenceCaseYears } from "../src/method/cases.ts";
 import { cashFlow, postes } from "../src/method/postes.ts";
+import { sourcesOfYear, sourcesUsedBy } from "../src/method/sources.ts";
 
 type Source = Schemas["SourceDto"];
 type Archetype = Schemas["HouseholdArchetypeDto"];
 type Comparison = Schemas["ComparisonDto"];
+type Point = Schemas["BeyondMoneyPointDto"];
 
 const api = process.env.API_URL ?? "";
 const en = JSON.parse(readFileSync(new URL("../src/i18n/en.json", import.meta.url), "utf8")) as { method: { lead: string } };
@@ -28,11 +32,33 @@ async function open(page: Page): Promise<number> {
   return Number(await page.locator("[data-year]").textContent());
 }
 
-test("shows every source of the API, with its authority, its document and each citation with its text and its level as served", async ({ page }) => {
+// The points beyond money of a year, none for a year that has none (400).
+async function pointsOf(year: number): Promise<Point[]> {
+  const response = await fetch(new URL(`/sources/beyond-money?year=${year}`, api));
+  return response.status === 400 ? [] : ((await response.json()) as Point[]);
+}
+
+test("shows every source of the year, with its authority, its document and each citation of the year with its text and its level as served", async ({ page }) => {
   test.setTimeout(120_000);
-  await open(page);
-  const sources = await fromApi<Source[]>("/sources");
-  expect(sources.length).toBeGreaterThan(0);
+  const year = await open(page);
+  const registry = await fromApi<Source[]>("/sources");
+  const ofYear = await fromApi<Source[]>(`/sources?year=${year}`);
+  expect(ofYear.length).toBeGreaterThan(0);
+  const otherYears = referenceCaseYears().filter((other) => other !== year);
+  const sources = sourcesOfYear({
+    registry,
+    ofYear,
+    usedInYear: sourcesUsedBy(readReferenceCases(year), await pointsOf(year)),
+    usedInOtherYears: sourcesUsedBy(
+      otherYears.flatMap((other) => readReferenceCases(other)),
+      (await Promise.all(otherYears.map(pointsOf))).flat(),
+    ),
+  });
+  // Each source of the year with its citations as GET /sources?year= serves them, and no citation of another year.
+  for (const source of ofYear) {
+    expect(sources.find((item) => item.id === source.id)).toEqual(source);
+  }
+  expect(sources.flatMap((source) => source.citations).every((citation) => citation.year === year)).toBe(true);
   // What the page writes of each source, read at once in the browser: 782 citations in 2026, too many for one locator each.
   const shown = await page.locator("[data-source]").evaluateAll((articles) =>
     articles.map((article) => ({

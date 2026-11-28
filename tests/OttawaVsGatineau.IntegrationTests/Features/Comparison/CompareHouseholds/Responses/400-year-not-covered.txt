@@ -1,0 +1,4 @@
+GET /comparisons?year=1999&income=55000
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"year":["L'année doit être une année des données de référence : 2026."]},"traceId":"masked"}

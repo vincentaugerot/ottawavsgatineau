@@ -89,13 +89,33 @@ export function readCase(file: string, json: unknown, year: number): ReferenceCa
   return value as ReferenceCase;
 }
 
+/** The names of the files of the reference cases of a year, in their order; none for a year without its folder. */
+function caseFiles(year: number, folder: string): readonly string[] {
+  const yearFolder = join(folder, String(year));
+  return existsSync(yearFolder) ? readdirSync(yearFolder).filter((name) => name.endsWith(".json")).sort() : [];
+}
+
+/** Whether data/reference-cases/<year>/ holds at least one reference case: a year that the site may show (task 5.2). */
+export function hasReferenceCases(year: number, folder: string = referenceCasesFolder()): boolean {
+  return caseFiles(year, folder).length > 0;
+}
+
+/** The years of data/reference-cases/ that hold reference cases, in their order. */
+export function referenceCaseYears(folder: string = referenceCasesFolder()): readonly number[] {
+  return readdirSync(folder)
+    .filter((name) => /^\d{4}$/.test(name))
+    .map(Number)
+    .filter((year) => hasReferenceCases(year, folder))
+    .sort((a, b) => a - b);
+}
+
 /**
  * The reference cases of a year, in the order of their identifiers. A year that the site shows has its cases (D5): the build stops
  * on a year without any, since every line item of the page would then say that nothing checks it.
  */
 export function readReferenceCases(year: number, folder: string = referenceCasesFolder()): readonly ReferenceCase[] {
   const yearFolder = join(folder, String(year));
-  const names = existsSync(yearFolder) ? readdirSync(yearFolder).filter((name) => name.endsWith(".json")).sort() : [];
+  const names = caseFiles(year, folder);
   if (names.length === 0) {
     throw new Error(`data/reference-cases/${year}/: no reference case for the year of the site.`);
   }

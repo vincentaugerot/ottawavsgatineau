@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=abc
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"income":["« abc » n'est pas un montant : écrivez des chiffres, avec un point avant les cents, comme 55000 ou 55000.50."]},"traceId":"masked"}

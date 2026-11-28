@@ -600,7 +600,7 @@ describe("the French page Méthode et sources", () => {
 
   it("lists every source by authority, each with what cites it and a level for each citation", () => {
     const sources = [...html.matchAll(/<article class="mt-source" id="source-([^"]+)" data-source="\1"[^>]*>([\s\S]*?)<\/article>/g)];
-    // The sources of the registry of 2026 (task 4.0): the end-to-end tests compare them to GET /sources.
+    // The sources of the registry of 2026 (task 4.0): the end-to-end tests compare them to GET /sources?year= (task 5.2).
     expect(sources.length).toBeGreaterThanOrEqual(189);
     for (const [, id, body = ""] of sources) {
       expect(body, id).toMatch(/<h4 id="[^"]+"><abbr title="[^"]+" data-authority>[A-D]<\/abbr> <a href="https?:[^"]+" rel="noreferrer">/);

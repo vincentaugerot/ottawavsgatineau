@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&bedrooms=one-bedroom&gatineauNeighbourhood=nowhere
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"gatineauNeighbourhood":["Ce quartier n'est pas un quartier de Gatineau en 2026 (GET /housing/neighbourhoods), l'un de ces codes : centre-ville, du-moulin, lac-deschenes, lac-des-fees, le-plateau, les-golfs, masson-angers, riviere-blanche, riviere-gatineau."]},"traceId":"masked"}

@@ -1,0 +1,2 @@
+# The responses of the API kept by the integration tests (ApiResponses, task 5.2) are compared byte for byte: never converted.
+tests/OttawaVsGatineau.IntegrationTests/**/Responses/*.txt -text

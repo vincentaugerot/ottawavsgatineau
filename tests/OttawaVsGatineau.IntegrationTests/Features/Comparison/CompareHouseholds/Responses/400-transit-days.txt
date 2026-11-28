@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&workplace=ottawa&transitTeleworkDays=6
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"transitTeleworkDays":["Les jours de télétravail vont de 0 à 5 par semaine."]},"traceId":"masked"}

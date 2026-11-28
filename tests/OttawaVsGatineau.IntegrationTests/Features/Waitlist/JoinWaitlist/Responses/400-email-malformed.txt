@@ -1,0 +1,4 @@
+POST /waitlist
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"email":["Ce courriel n'est pas une adresse qu'un serveur de courriel livre : écrivez-la comme nom@exemple.ca, sans espace ni accent."]},"traceId":"masked"}

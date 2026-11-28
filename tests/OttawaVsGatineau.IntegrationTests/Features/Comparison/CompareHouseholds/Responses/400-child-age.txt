@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&child=18
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"child[0]":["L'âge d'un enfant au 31 décembre va de 0 à 17 ans."]},"traceId":"masked"}

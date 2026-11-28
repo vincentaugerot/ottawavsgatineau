@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&car=1000&car=1000&car=1000
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"car":["Le foyer compte au plus 2 autos."]},"traceId":"masked"}

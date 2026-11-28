@@ -1,0 +1,4 @@
+GET /waitlist/consent
+200 application/json; charset=utf-8
+
+{"version":"1","texts":[{"language":"fr","text":"J’accepte qu’Ottawa vs Gatineau garde mon courriel et ma langue pour m’annoncer la sortie du rapport détaillé, comme le décrit la politique de confidentialité. Je peux retirer mon consentement en tout temps."},{"language":"en","text":"I agree that Ottawa vs Gatineau keeps my email address and my language to tell me when the detailed report comes out, as the privacy policy describes. I can withdraw my consent at any time."}]}

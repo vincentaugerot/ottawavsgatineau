@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&bedrooms=castle
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"bedrooms":["Le nombre de chambres du logement doit être l'un de ces codes : studio, one-bedroom, two-bedrooms, three-bedrooms-or-more."]},"traceId":"masked"}

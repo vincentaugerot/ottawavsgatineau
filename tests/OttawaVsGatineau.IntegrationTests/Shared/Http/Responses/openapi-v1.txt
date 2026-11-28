@@ -1,0 +1,1628 @@
+GET /openapi/v1.json
+200 application/json; charset=utf-8
+
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Ottawa vs Gatineau",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ],
+  "paths": {
+    "/sources": {
+      "get": {
+        "tags": [
+          "Sources"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SourceDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/beyond-money": {
+      "get": {
+        "tags": [
+          "Sources"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BeyondMoneyPointDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/housing/neighbourhoods": {
+      "get": {
+        "tags": [
+          "Housing"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NeighbourhoodDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/housing/cities": {
+      "get": {
+        "tags": [
+          "Housing"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CityDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comparisons": {
+      "get": {
+        "tags": [
+          "Comparison"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "income",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "workplace",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "secondIncome",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "secondWorkplace",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "child",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "bedrooms",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ottawaNeighbourhood",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gatineauNeighbourhood",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "heatingIncluded",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "car",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "transitTeleworkDays",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "secondTransitTeleworkDays",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparisonDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comparisons/archetypes": {
+      "get": {
+        "tags": [
+          "Comparison"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HouseholdArchetypeDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/waitlist": {
+      "post": {
+        "tags": [
+          "Waitlist"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoinWaitlistCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitlistReceiptDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/waitlist/consent": {
+      "get": {
+        "tags": [
+          "Waitlist"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaitlistConsentDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdultDto": {
+        "required": [
+          "number",
+          "employmentIncome",
+          "workplace"
+        ],
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "employmentIncome": {
+            "type": "number",
+            "format": "double"
+          },
+          "workplace": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "transit": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TransitDto"
+              }
+            ]
+          }
+        }
+      },
+      "AssumptionDto": {
+        "required": [
+          "id",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "BeyondMoneyCitationDto": {
+        "required": [
+          "source",
+          "quote",
+          "location",
+          "capture",
+          "recordedOn",
+          "interpretation",
+          "verification",
+          "confidence"
+        ],
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/BeyondMoneySourceDto"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "capture": {
+            "type": "string"
+          },
+          "recordedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "interpretation": {
+            "$ref": "#/components/schemas/BeyondMoneyInterpretationDto"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/BeyondMoneyVerificationDto"
+          },
+          "validUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "confidence": {
+            "type": "string"
+          }
+        }
+      },
+      "BeyondMoneyInterpretationDto": {
+        "required": [
+          "level",
+          "justification"
+        ],
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "justification": {
+            "type": "string"
+          }
+        }
+      },
+      "BeyondMoneyPointDto": {
+        "required": [
+          "id",
+          "title",
+          "recordedOn",
+          "newcomer"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "recordedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "ottawa": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BeyondMoneyRuleDto"
+              }
+            ]
+          },
+          "gatineau": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BeyondMoneyRuleDto"
+              }
+            ]
+          },
+          "bothSides": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BeyondMoneyRuleDto"
+              }
+            ]
+          },
+          "newcomer": {
+            "type": "string"
+          }
+        }
+      },
+      "BeyondMoneyRuleDto": {
+        "required": [
+          "rule",
+          "citations"
+        ],
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BeyondMoneyCitationDto"
+            }
+          }
+        }
+      },
+      "BeyondMoneySourceDto": {
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "url",
+          "authority"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string"
+          }
+        }
+      },
+      "BeyondMoneyVerificationDto": {
+        "required": [
+          "status",
+          "by",
+          "on"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "on": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "CarDto": {
+        "required": [
+          "number",
+          "annualKilometres"
+        ],
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "annualKilometres": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CashFlowDto": {
+        "required": [
+          "adult",
+          "side",
+          "trace",
+          "confidence",
+          "sources",
+          "instalmentDueDates",
+          "balanceDueDate",
+          "notes"
+        ],
+        "type": "object",
+        "properties": {
+          "adult": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "side": {
+            "type": "string"
+          },
+          "trace": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StepDto"
+            }
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/LineConfidenceDto"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineSourceDto"
+            }
+          },
+          "instalmentDueDates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "balanceDueDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssumptionDto"
+            }
+          }
+        }
+      },
+      "ChildcareDto": {
+        "required": [
+          "daysPerWeek",
+          "subsidized",
+          "dailyRate"
+        ],
+        "type": "object",
+        "properties": {
+          "daysPerWeek": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "subsidized": {
+            "type": "boolean"
+          },
+          "dailyRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "ChildDto": {
+        "required": [
+          "number",
+          "age",
+          "childcare"
+        ],
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "childcare": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ChildcareDto"
+              }
+            ]
+          }
+        }
+      },
+      "CitationDto": {
+        "required": [
+          "file",
+          "year",
+          "path",
+          "value",
+          "quote",
+          "location",
+          "capture",
+          "recordedOn",
+          "interpretation",
+          "verification",
+          "validUntil",
+          "confidence"
+        ],
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "path": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "capture": {
+            "type": "string"
+          },
+          "recordedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "interpretation": {
+            "$ref": "#/components/schemas/InterpretationDto"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/VerificationDto"
+          },
+          "validUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "confidence": {
+            "type": "string"
+          }
+        }
+      },
+      "CityDto": {
+        "required": [
+          "city",
+          "rents"
+        ],
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "rents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CityRentDto"
+            }
+          }
+        }
+      },
+      "CityRentCitationDto": {
+        "required": [
+          "quote",
+          "location",
+          "recordedOn",
+          "interpretation",
+          "verification",
+          "confidence"
+        ],
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "recordedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "interpretation": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "verification": {
+            "type": "string"
+          },
+          "validUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "confidence": {
+            "type": "string"
+          }
+        }
+      },
+      "CityRentDto": {
+        "required": [
+          "bedrooms",
+          "monthlyRent",
+          "grade",
+          "confidence",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "bedrooms": {
+            "type": "string"
+          },
+          "monthlyRent": {
+            "type": "number",
+            "format": "double"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/CityRentSourceDto"
+          }
+        }
+      },
+      "CityRentSourceDto": {
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "url",
+          "authority",
+          "citations"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CityRentCitationDto"
+            }
+          }
+        }
+      },
+      "ComparisonDto": {
+        "required": [
+          "year",
+          "grossIncome",
+          "adults",
+          "children",
+          "lines",
+          "remaining",
+          "monthlyRemaining",
+          "assumptions",
+          "cashFlows",
+          "edition",
+          "confidenceOn"
+        ],
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "grossIncome": {
+            "type": "number",
+            "format": "double"
+          },
+          "adults": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdultDto"
+            }
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChildDto"
+            }
+          },
+          "dwelling": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/DwellingDto"
+              }
+            ]
+          },
+          "cars": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CarDto"
+            }
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineItemDto"
+            }
+          },
+          "remaining": {
+            "$ref": "#/components/schemas/SidesDto"
+          },
+          "monthlyRemaining": {
+            "$ref": "#/components/schemas/SidesDto"
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssumptionDto"
+            }
+          },
+          "cashFlows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CashFlowDto"
+            }
+          },
+          "edition": {
+            "$ref": "#/components/schemas/EditionDto"
+          },
+          "confidenceOn": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ConsentTextDto": {
+        "required": [
+          "language",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "DwellingDto": {
+        "required": [
+          "bedrooms",
+          "ottawaNeighbourhood",
+          "gatineauNeighbourhood",
+          "heatingIncluded"
+        ],
+        "type": "object",
+        "properties": {
+          "bedrooms": {
+            "type": "string"
+          },
+          "ottawaNeighbourhood": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "gatineauNeighbourhood": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "heatingIncluded": {
+            "type": "boolean"
+          }
+        }
+      },
+      "EditionDto": {
+        "required": [
+          "years",
+          "fingerprint"
+        ],
+        "type": "object",
+        "properties": {
+          "years": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "fingerprint": {
+            "type": "string"
+          }
+        }
+      },
+      "HouseholdArchetypeDto": {
+        "required": [
+          "code",
+          "name",
+          "description",
+          "query",
+          "ottawaCase",
+          "gatineauCase"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "ottawaCase": {
+            "type": "string"
+          },
+          "gatineauCase": {
+            "type": "string"
+          }
+        }
+      },
+      "InterpretationDto": {
+        "required": [
+          "level",
+          "justification"
+        ],
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "justification": {
+            "type": "string"
+          }
+        }
+      },
+      "JoinWaitlistCommand": {
+        "required": [
+          "email",
+          "language",
+          "consentVersion"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "language": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "consentVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "LineCitationDto": {
+        "required": [
+          "quote",
+          "location",
+          "recordedOn",
+          "interpretation",
+          "verification",
+          "confidence"
+        ],
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "recordedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "interpretation": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "verification": {
+            "type": "string"
+          },
+          "validUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "confidence": {
+            "type": "string"
+          }
+        }
+      },
+      "LineConfidenceDto": {
+        "required": [
+          "level",
+          "oldestRecordedOn"
+        ],
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string"
+          },
+          "oldestRecordedOn": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "LineItemDto": {
+        "required": [
+          "id",
+          "label",
+          "direction",
+          "ottawa",
+          "gatineau",
+          "gap",
+          "confidence",
+          "sources",
+          "trace"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "ottawa": {
+            "type": "number",
+            "format": "double"
+          },
+          "gatineau": {
+            "type": "number",
+            "format": "double"
+          },
+          "gap": {
+            "type": "number",
+            "format": "double"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/LineConfidenceDto"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineSourceDto"
+            }
+          },
+          "trace": {
+            "$ref": "#/components/schemas/TraceDto"
+          }
+        }
+      },
+      "LineSourceDto": {
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "url",
+          "authority",
+          "citations"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineCitationDto"
+            }
+          }
+        }
+      },
+      "NeighbourhoodDto": {
+        "required": [
+          "city",
+          "code",
+          "name",
+          "bedrooms",
+          "rents"
+        ],
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "bedrooms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NeighbourhoodRentDto"
+            }
+          },
+          "across": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "NeighbourhoodRentCitationDto": {
+        "required": [
+          "quote",
+          "location",
+          "recordedOn",
+          "interpretation",
+          "verification",
+          "confidence"
+        ],
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "recordedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "interpretation": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "verification": {
+            "type": "string"
+          },
+          "validUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "confidence": {
+            "type": "string"
+          }
+        }
+      },
+      "NeighbourhoodRentDto": {
+        "required": [
+          "bedrooms",
+          "monthlyRent",
+          "grade",
+          "confidence",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "bedrooms": {
+            "type": "string"
+          },
+          "monthlyRent": {
+            "type": "number",
+            "format": "double"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/NeighbourhoodRentSourceDto"
+          }
+        }
+      },
+      "NeighbourhoodRentSourceDto": {
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "url",
+          "authority",
+          "citations"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NeighbourhoodRentCitationDto"
+            }
+          }
+        }
+      },
+      "SidesDto": {
+        "required": [
+          "ottawa",
+          "gatineau",
+          "gap"
+        ],
+        "type": "object",
+        "properties": {
+          "ottawa": {
+            "type": "number",
+            "format": "double"
+          },
+          "gatineau": {
+            "type": "number",
+            "format": "double"
+          },
+          "gap": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "SourceDto": {
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "url",
+          "authority",
+          "authorityJustification",
+          "language",
+          "citations"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string"
+          },
+          "authorityJustification": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CitationDto"
+            }
+          }
+        }
+      },
+      "StepDto": {
+        "required": [
+          "lineId",
+          "label",
+          "form",
+          "formLine",
+          "amount"
+        ],
+        "type": "object",
+        "properties": {
+          "lineId": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "form": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "formLine": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "TraceDto": {
+        "required": [
+          "ottawa",
+          "gatineau"
+        ],
+        "type": "object",
+        "properties": {
+          "ottawa": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StepDto"
+            }
+          },
+          "gatineau": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StepDto"
+            }
+          }
+        }
+      },
+      "TransitDto": {
+        "required": [
+          "teleworkDaysPerWeek"
+        ],
+        "type": "object",
+        "properties": {
+          "teleworkDaysPerWeek": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "VerificationDto": {
+        "required": [
+          "status",
+          "by",
+          "on",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "on": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "WaitlistConsentDto": {
+        "required": [
+          "version",
+          "texts"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "texts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsentTextDto"
+            }
+          }
+        }
+      },
+      "WaitlistReceiptDto": {
+        "required": [
+          "email",
+          "language",
+          "consentVersion"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "consentVersion": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Sources"
+    },
+    {
+      "name": "Housing"
+    },
+    {
+      "name": "Comparison"
+    },
+    {
+      "name": "Waitlist"
+    }
+  ]
+}

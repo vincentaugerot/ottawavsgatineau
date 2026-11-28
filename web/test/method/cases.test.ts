@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { readCase, readReferenceCases, referenceCasesFolder } from "../../src/method/cases.ts";
+import { hasReferenceCases, readCase, readReferenceCases, referenceCaseYears, referenceCasesFolder } from "../../src/method/cases.ts";
 import { posteOf } from "../../src/method/postes.ts";
 
 const minimal = {
@@ -58,5 +58,23 @@ describe("the reference cases read at build time", () => {
     writeFileSync(join(root, "data", "reference-cases", "2026", "ottawa-single-55000.json"), JSON.stringify(minimal));
     const folder = referenceCasesFolder(join(root, "web", "src"));
     expect(readReferenceCases(2026, folder).map((item) => item.id)).toEqual(["ottawa-single-55000"]);
+  });
+
+  it("tell which years hold cases: a folder with at least one case, the year of the site needing its own (task 5.2)", () => {
+    const root = mkdtempSync(join(tmpdir(), "case-years-"));
+    const folder = join(root, "data", "reference-cases");
+    mkdirSync(join(folder, "2026"), { recursive: true });
+    mkdirSync(join(folder, "2027"), { recursive: true });
+    mkdirSync(join(folder, "notes"), { recursive: true });
+    writeFileSync(join(folder, "2026", "ottawa-single-55000.json"), JSON.stringify(minimal));
+    writeFileSync(join(folder, "2027", "README.md"), "Les cas de 2027 viendront.");
+    writeFileSync(join(folder, "notes", "a.json"), "{}");
+
+    expect(hasReferenceCases(2026, folder)).toBe(true);
+    expect(hasReferenceCases(2027, folder)).toBe(false);
+    expect(hasReferenceCases(2028, folder)).toBe(false);
+    expect(referenceCaseYears(folder)).toEqual([2026]);
+    expect(hasReferenceCases(2026)).toBe(true);
+    expect(referenceCaseYears()).toContain(2026);
   });
 });

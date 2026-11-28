@@ -200,7 +200,7 @@ public sealed partial class HousingReference
             .Select(index =>
             {
                 var group = $"{Periods}[{index}]";
-                var period = ReadPeriod(reader, group);
+                var period = reader.Period(group);
                 var threshold = reader.Number($"{group}.tierOneThreshold");
                 var tierOne = reader.Number($"{group}.tierOnePrice");
                 var tierTwo = reader.Number($"{group}.tierTwoPrice");
@@ -238,7 +238,7 @@ public sealed partial class HousingReference
             .Select(index =>
             {
                 var group = $"{Periods}[{index}]";
-                var period = ReadPeriod(reader, group);
+                var period = reader.Period(group);
                 var access = reader.Number($"{group}.dailyAccessFee");
                 var first = reader.Number($"{group}.firstBlockPrice");
                 var remaining = reader.Number($"{group}.remainingPrice");
@@ -255,7 +255,7 @@ public sealed partial class HousingReference
             .Select(index =>
             {
                 var group = $"{Periods}[{index}]";
-                var period = ReadPeriod(reader, group);
+                var period = reader.Period(group);
                 var customer = reader.Money($"{group}.monthlyCustomerCharge");
                 var blocks = Enumerable.Range(0, reader.Count($"{group}.deliveryBlocks"))
                     .Select(block =>
@@ -276,19 +276,6 @@ public sealed partial class HousingReference
         var heatingValue = reader.Number(HeatingValue);
         var tariff = reader.Build(Periods, () => new EnbridgeTariff(periods.Select(period => period!), heatingValue!.Value));
         return reader.Build(Periods, () => Covering(tariff!, tariff!.Covers(year), year));
-    }
-
-    private static EffectivePeriod? ReadPeriod(ReferenceReader reader, string group)
-    {
-        var fromYear = reader.Number($"{group}.effectiveFrom.year");
-        var fromMonth = reader.Number($"{group}.effectiveFrom.month");
-        var untilYear = reader.Number($"{group}.effectiveUntil.year");
-        var untilMonth = reader.Number($"{group}.effectiveUntil.month");
-        return reader.Build(group, () => new EffectivePeriod(
-            WholeNumber(fromYear!.Value, $"{group}.effectiveFrom.year"),
-            WholeNumber(fromMonth!.Value, $"{group}.effectiveFrom.month"),
-            WholeNumber(untilYear!.Value, $"{group}.effectiveUntil.year"),
-            WholeNumber(untilMonth!.Value, $"{group}.effectiveUntil.month")));
     }
 
     // A tariff whose periods cover every month of the year of its file, refused otherwise.
@@ -345,11 +332,6 @@ public sealed partial class HousingReference
             : null;
 
     // A count that the file writes as a number, such as a month, refused unless it is whole.
-    private static int WholeNumber(decimal value, string path) =>
-        value == decimal.Truncate(value) && value is >= int.MinValue and <= int.MaxValue
-            ? (int)value
-            : throw new Domain.DomainException($"{path} is {value}, not a whole number.");
-
     private Translation Find(int year) =>
         _years.GetValueOrDefault(year)
         ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Ottawa, RentSubject)}: no housing parameters (the ten files of the housing of the year are needed).");

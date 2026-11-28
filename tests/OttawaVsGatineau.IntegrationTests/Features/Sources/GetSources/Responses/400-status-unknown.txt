@@ -1,0 +1,4 @@
+GET /sources?year=2026&status=lost
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"status":["'status' must be one of captured, counter-checked, reviewed, disputed."]},"traceId":"masked"}
