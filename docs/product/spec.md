@@ -69,7 +69,7 @@ C'est la promesse du site : **chaque chiffre renvoie à sa source**, et dit pour
 - Sa confiance se décompose en trois mesures fixées par nous ([architecture, D3](../architecture.md)) : **autorité de la source** (A : l'organisme qui fixe la valeur, B : un organisme public qui la mesure, C : une source privée reconnue, D : notre estimation), **interprétation** (1 : lue telle quelle, 2 : dérivée par un calcul simple et écrit, 3 : règle interprétée d'un texte), **vérification** (capturée par un agent, contre-vérifiée par le mainteneur, revue par le mainteneur pour une interprétation 3).
 - Le site affiche un niveau qui en découle : **Officiel**, **Estimation** ou **À confirmer**. Un poste prend le niveau le plus faible de ses valeurs.
 - Les calculs sont vérifiés sur des cas de référence relevés sur les oracles officiels (calculateur du revenu disponible de Finances Québec, calculateurs de l'ARC).
-- Un poste ne paraît sur le site public que si ses cas de référence ont été contre-vérifiés par le mainteneur.
+- Chaque poste paraît sur le site public avec le niveau de ses valeurs : « À confirmer » tant qu'elles ne sont pas contre-vérifiées, et le site dit ce que ce niveau veut dire. La contre-vérification, faite par codex, relève ce niveau au fil de l'eau, sans bloquer le lancement (décision du mainteneur du 2026-11-30, complément de D3).
 - « Estimation, pas un avis fiscal » : le site le dit, et dit quelles situations il ne couvre pas.
 
 ## 5. Fonctionnalités de la v1

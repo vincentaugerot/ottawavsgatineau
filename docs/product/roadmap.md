@@ -23,7 +23,7 @@ Ce que seul le mainteneur peut faire. Aucune tâche de la phase 1 n'en dépend ;
 
 - [ ] **P1. Hook pre-commit** (après la tâche 1.1) : `git config core.hooksPath .githooks`. Facultatif : le check tourne de toute façon dans chaque tâche et en CI.
 - [ ] **P2. Pousser `main`** quand les tâches sont commitées (bouton « À pousser » de SideHub ou `git push`). La CI HardSlice (`.github/workflows/hardslice.yml`) tourne alors sur GitHub, dans la limite des minutes gratuites tant que le dépôt est privé.
-- [ ] **P3. Contre-vérifier les citations avec codex**, au fil des tâches 1.6 à 1.11, selon la procédure que la tâche 1.5 écrit (`docs/sources/contre-verification.md`), et revoir les interprétations 3. Ne bloque pas la file : bloque la publication d'un poste (spec, section 4).
+- [ ] **P3. Contre-vérifier les citations avec codex**, au fil des tâches 1.6 à 1.11, selon la procédure que la tâche 1.5 écrit (`docs/sources/contre-verification.md`), et revoir les interprétations 3. Ne bloque ni la file ni le lancement depuis le complément de D3 du 2026-11-30 : un poste non contre-vérifié paraît « À confirmer ».
 - [x] **P4. Base de données** (avant la phase 4) : créer la base `ottawavsgatineau` et un rôle à elle dans le PostgreSQL `pgvector` du projet Railway `side-hub`, activer son proxy TCP public, garder la chaîne de connexion pour le service API. Fait le 2026-11-30, dans le PostgreSQL du projet Railway `canada` (`us-east4`, TLS) plutôt que `side-hub` (`europe-west4`, sans TLS) : complément de D2 du 2026-11-30 ; la migration `AddWaitlistSignups` appliquée.
 - [x] **P5. Projet Railway `ottawavsgatineau`** (avant la phase 5) : le créer, le relier au dépôt GitHub, créer un jeton de projet et le mettre dans les secrets GitHub Actions (`RAILWAY_TOKEN`). Fait le 2026-11-30 (5.14, « Résultat »).
 - [x] **P6. Domaines** (avant la phase 5) : vérifier la disponibilité puis acheter `ottawavsgatineau.com` chez Cloudflare (acheté, seul : pas de `gatineauvsottawa.com`, complément de D9 du 2026-11-30) ; activer Cloudflare Web Analytics ; créer l'adresse `vie-privee@ottawavsgatineau.com` de la politique de confidentialité (4.11), par exemple un routage de courriel de Cloudflare vers la boîte du mainteneur. Fait le 2026-11-30 : le domaine seul, en DNS seul chez Cloudflare, et son routage de courriel (MX de Cloudflare) ; Cloudflare Web Analytics n'est plus voulu (complément de D9 du 2026-11-28).
@@ -3296,7 +3296,7 @@ Tâches proposées le 2026-11-27 par la tâche 4.13, validées par le mainteneur
 - **Une donnée de 2027 pas encore publiée quand sa tâche passe** (décision du mainteneur du 2026-11-28, la recommandation retenue) : les prix qui changent en cours d'année (les prix de la CEO du 1er novembre 2027, les trimestres d'Enbridge après le premier, le tarif D d'Hydro-Québec avant le 1er avril), les moyennes de l'année (l'essence), la part d'une période de versement des prestations qui tombe en 2028. La valeur publiée la plus récente, d'interprétation 3, sa justification disant qu'elle tient jusqu'à la publication suivante, comme les prix d'hiver de 2026 appliqués à l'été (3.3) ; puis un travail hors de la file, comme A à D, la recapture à sa publication. La tâche de données applique la règle sans s'arrêter (`../sources/mise-a-jour-annuelle.md`, section 2).
 - **Les cas de 2027** (décision du mainteneur du 2026-11-28) : les 52 de 2026, tous refaits sur 2027 avant le lancement (5.9, 5.10) : chaque chemin du calcul garde un cas, et la page de la méthode montre les cas de l'année du site.
 - **L'année du lancement** : 2027 (D10, spec, section 3), l'API servant toujours 2026 (une adresse partagée avec `year=2026` garde sa réponse) ; le site ne montre que l'année la plus récente complète.
-- **La règle de publication d'un poste** (spec, section 4 : un poste ne paraît que si ses cas de référence sont contre-vérifiés). Le site affiche aujourd'hui chaque poste. Recommandation : ne pas lancer tant que chaque cas de l'année du site n'est pas contre-vérifié, un test refusant l'ouverture de l'indexation sinon (5.13) ; cacher un poste changerait « ce qu'il reste », que le site afficherait faux.
+- **La règle de publication d'un poste** (décision du mainteneur du 2026-11-30, complément de D3, qui remplace la recommandation de 4.13) : aucune. Chaque poste paraît avec son niveau, « À confirmer » tant que ses valeurs ne sont pas contre-vérifiées ; le lancement n'attend pas la contre-vérification (5.13, 5.15).
 - **Le site déployé avant le lancement** (décision du mainteneur du 2026-11-28, complément de D9) : fermé par un mot de passe (`basic_auth` de Caddy, son empreinte dans une variable de Railway, jamais dans le dépôt), en plus de l'indexation fermée, puisque la spec ne publie aucun poste avant sa contre-vérification (5.14) ; le lancement le retire (5.15).
 - **La base de production** (P4) : la région de l'instance chez Railway, et l'évaluation des facteurs relatifs à la vie privée qu'exige la loi québécoise pour une communication hors du Québec (4.11), avant la première inscription réelle ; la politique de confidentialité le dira.
 - **Cloudflare Web Analytics** (décision du mainteneur du 2026-11-28, complément de D9) : aucune mesure d'audience en v1. Son script vient d'un tiers (`cloudflareinsights.com`), que les tests du site refusent sur chaque page : ils ne reçoivent aucune exception, et la politique de confidentialité cesse de le nommer (5.14).
@@ -3558,19 +3558,19 @@ Critères d'acceptation : chaque page sur 2027, ses chiffres ceux de l'API ; les
 
 HardSlice à l'épreuve : rien (front).
 
-### 5.13 La contre-vérification complète et la règle de publication
+### 5.13 Ce que dit le niveau « À confirmer », et l'état de la vérification
 
-- [ ] À faire, après 5.12 ; la contre-vérification elle-même est celle du mainteneur (P3), hors de la file.
+- [ ] À faire, après 5.12. Réécrite le 2026-11-30 par le complément de D3 : la publication n'attend plus la contre-vérification.
 
-Contexte : un poste ne paraît que si ses cas de référence sont contre-vérifiés (spec, section 4) ; seul le mainteneur contre-vérifie, avec codex (D3, D4), et un agent ne marque jamais une citation ni un cas. Le site n'applique pas encore la règle.
+Contexte : chaque poste paraît avec le niveau que le domaine calcule (D3) ; la contre-vérification, faite par codex hors de la file, relève les niveaux au fil de l'eau, et un agent ne marque jamais une citation ni un cas. Au lancement, beaucoup de postes seront encore « À confirmer » : le lecteur doit comprendre pourquoi, sans s'en alarmer ni s'y fier comme à un chiffre officiel.
 
-À lire : `docs/sources/contre-verification.md`, la spec (section 4), la décision du mainteneur sur la règle de publication, `web/src/seo/indexing.ts`, `web/src/method/cases.ts`.
+À lire : le complément de D3 du 2026-11-30, la spec (section 4), `docs/sources/contre-verification.md`, `web/src/method/`, les textes du résultat dans `web/src/i18n/fr.json`.
 
 Travail :
-- **La règle de publication**, selon la décision du mainteneur (recommandée : un test qui refuse l'ouverture de l'indexation tant qu'un cas de l'année du site n'est pas contre-vérifié, et qui nomme chaque cas) ; ses tests, dont un essai avec l'indexation ouverte et un cas `captured`.
-- **Ce qui reste**, le jour de la tâche : par poste, les cas de l'année du site et leur vérification ; les citations `captured`, les interprétations 3 sans revue et les citations contestées, lues dans l'API (`GET /sources?year=&status=`) ; écrit dans le « Résultat » avec les commandes qui le redonnent.
+- **Le sens du niveau** : sur la page de la méthode, et en une phrase sous le résultat du simulateur, ce que veut dire « À confirmer » (relevé à sa source et capturé, pas encore retrouvé par une seconde lecture), sans chiffre, en français et la clé en anglais.
+- **Ce qui reste**, le jour de la tâche : par poste, les citations `captured`, les interprétations 3 sans revue et les citations contestées, lues dans l'API (`GET /sources?year=&status=`), et les cas de l'année du site et leur vérification ; écrit dans le « Résultat » avec les commandes qui le redonnent.
 
-Critères d'acceptation : la règle et ses tests ; aucun statut de vérification écrit par la tâche ; les commandes de `web/` et le check réussissent.
+Critères d'acceptation : le sens du niveau sur les deux pages, ses tests ; aucun statut de vérification écrit par la tâche ; les commandes de `web/` et le check réussissent.
 
 HardSlice à l'épreuve : rien (front et documents).
 
@@ -3765,7 +3765,7 @@ HardSlice à l'épreuve : rien (front).
 
 ### 5.15 Le lancement
 
-- [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30), la contre-vérification complète (P3) et P7.
+- [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; plus après la contre-vérification complète (complément de D3 du 2026-11-30).
 
 Contexte : la règle de publication de 5.13 satisfaite, le dépôt prêt à devenir public (P7 : la question 4 de la spec, les licences), le site déployé et fermé. Le lancement l'ouvre (4.12, D9).
 
@@ -3776,7 +3776,7 @@ Travail :
 - **Le dépôt public** : un `README.md` à la racine (le produit, comment vérifier un chiffre, la vitrine de HardSlice, les commandes), les licences de la décision, la réponse à la question 4 dans la spec.
 - **Après le déploiement** : la vérification de 5.14 sur le site ouvert (le plan du site, `robots.txt`, `noindex` absent des pages françaises, présent sur l'anglais) ; ce que fait le mainteneur (rendre le dépôt public, protéger `main` avec les vérifications requises, soumettre le plan du site aux moteurs de recherche, P7).
 
-Critères d'acceptation : le site indexable sur son domaine, chaque poste publié avec ses cas contre-vérifiés ; les commandes de `web/` et le check réussissent.
+Critères d'acceptation : le site indexable sur son domaine, chaque poste publié avec son niveau ; les commandes de `web/` et le check réussissent.
 
 HardSlice à l'épreuve : la branche protégée, `hardslice.yml` et `web.yml` requis, et l'étiquette `hardslice-approved` sur un dépôt public.
 

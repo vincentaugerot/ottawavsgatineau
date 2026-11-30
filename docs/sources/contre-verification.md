@@ -1,6 +1,6 @@
 # Contre-vérifier les citations et les cas de référence
 
-La procédure que suit le mainteneur, seul ou avec codex, pour contre-vérifier les citations des données de référence (`docs/architecture.md`, D3 et D4), puis les cas de référence et leurs relevés d'oracle (D5, point 6) : [Contre-vérifier un cas de référence](#contre-vérifier-un-cas-de-référence). Un agent de la file relève chaque valeur avec l'outil de capture et la marque `captured` ; le niveau affiché reste « À confirmer » tant que le mainteneur ne l'a pas retrouvée lui-même depuis la source, sans partir de la capture de l'agent. Cette procédure ne bloque pas la file : elle bloque la publication d'un poste (spec, section 4), qui exige aussi que ses cas de référence soient contre-vérifiés.
+La procédure que suit le mainteneur, seul ou avec codex, pour contre-vérifier les citations des données de référence (`docs/architecture.md`, D3 et D4), puis les cas de référence et leurs relevés d'oracle (D5, point 6) : [Contre-vérifier un cas de référence](#contre-vérifier-un-cas-de-référence). Un agent de la file relève chaque valeur avec l'outil de capture et la marque `captured` ; le niveau affiché reste « À confirmer » tant que le mainteneur ne l'a pas retrouvée lui-même depuis la source, sans partir de la capture de l'agent. Cette procédure ne bloque ni la file ni la publication : un poste paraît avec son niveau, « À confirmer » tant que ses valeurs ne sont pas contre-vérifiées (complément de D3 du 30 novembre 2026). Ce que codex retrouve passe `counter-checked` sans relecture ; le mainteneur ne lit que les citations `disputed` et les interprétations 3.
 
 Le format des fichiers est celui de [`data/README.md`](../../data/README.md), et celui des cas de [`data/reference-cases/README.md`](../../data/reference-cases/README.md). Un texte prêt à donner à codex suit chaque procédure : [Texte pour codex](#texte-pour-codex) pour les citations, [Texte pour codex : les cas de référence](#texte-pour-codex--les-cas-de-référence) pour les cas.
 
@@ -99,12 +99,20 @@ bash scripts/check.sh
 
 (`pwsh scripts/check.ps1` sous Windows.) Il doit sortir avec le code 0. Il vérifie entre autres que chaque fichier de données se charge et que chaque citation se trouve toujours dans le texte de sa capture.
 
+Depuis la tâche 5.2, les réponses de l'API pour 2026 sont gardées octet pour octet (`tests/OttawaVsGatineau.IntegrationTests/**/Responses/`), et elles contiennent la vérification et le niveau de chaque citation : chaque statut posé fait échouer `GetSourcesResponsesTests` et `CompareHouseholdsResponsesTests`. C'est attendu : ne jamais annuler un statut pour faire passer le check. Régénérer les réponses gardées, puis vérifier qu'elles ne changent que sur `verification` (`status`, `by`, `on`, `note`) et `confidence` (un montant ou une ligne qui change arrête la séance), et relancer le check :
+
+```text
+OTTAWAVSGATINEAU_UPDATE_RESPONSES=1 dotnet test tests/OttawaVsGatineau.IntegrationTests --filter "FullyQualifiedName~ResponsesTests"
+git diff tests/
+bash scripts/check.sh
+```
+
 ## 6. Commiter
 
 Un commit par séance, qui ne contient que les fichiers de données modifiés, avec un message en anglais au format conventionnel :
 
 ```text
-git add data/2026/
+git add data/2026/ tests/OttawaVsGatineau.IntegrationTests/
 git commit -m "chore(data): counter-check the citations of the 2026 federal income tax"
 ```
 
@@ -134,8 +142,12 @@ docs/sources/contre-verification.md et data/README.md, puis suis la procédure �
    Ne change jamais value, quote, location, capture, recordedOn ni interpretation, ne touche jamais à data/captures/,
    ne corrige jamais une valeur : une valeur fausse se marque disputed.
 4. Relance l'API et vérifie que les citations traitées ont quitté ?status=captured.
-5. Lance bash scripts/check.sh : il doit sortir avec le code 0. S'il échoue, corrige seulement ce que tu as écrit.
-6. Commite seulement les fichiers de données modifiés, sans pousser :
+5. Lance bash scripts/check.sh. GetSourcesResponsesTests et CompareHouseholdsResponsesTests échouent : les réponses
+   gardées contiennent les statuts. N'annule jamais tes statuts : régénère-les (OTTAWAVSGATINEAU_UPDATE_RESPONSES=1
+   dotnet test tests/OttawaVsGatineau.IntegrationTests --filter "FullyQualifiedName~ResponsesTests"), vérifie avec
+   git diff tests/ qu'elles ne changent que sur verification et confidence (sinon arrête-toi et dis-le), puis relance
+   le check, qui doit sortir avec le code 0. S'il échoue encore, corrige seulement ce que tu as écrit.
+6. Commite seulement les fichiers de données modifiés et les réponses gardées régénérées, sans pousser :
    git commit -m "chore(data): counter-check the citations of <fichiers>"
    Puis rends au mainteneur : le nombre de citations traitées par statut, chaque citation disputed avec sa note, et
    chaque interprétation 3 à revoir avec ce que dit le texte de la source.

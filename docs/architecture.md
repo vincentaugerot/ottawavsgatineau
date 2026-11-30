@@ -127,6 +127,11 @@ Le niveau de chaque valeur et la liste des citations à contre-vérifier (les in
 
 **Coût.** 0 $.
 
+**Complément du 30 novembre 2026 : une contre-vérification allégée, qui ne bloque plus la publication.** Décision du mainteneur, la vérification de chaque valeur à la main lui paraissant démesurée pour l'enjeu. Il remplace, pour ce qu'il nomme, la règle de publication de la spec (section 4) :
+- **La contre-vérification est celle de codex**, que le mainteneur lance sur la procédure de [`sources/contre-verification.md`](sources/contre-verification.md) : ce que codex retrouve depuis la source passe `counter-checked`, sans relecture. Le mainteneur ne lit que les exceptions : chaque citation `disputed`, qu'une tâche de la file reprend par une capture nouvelle, et chaque interprétation 3, qu'il passe `reviewed` ou laisse « À confirmer ».
+- **La publication n'attend plus la contre-vérification** : chaque poste paraît avec le niveau que le domaine calcule, « À confirmer » tant que ses valeurs ne sont pas contre-vérifiées, et le site dit ce que ce niveau veut dire. Le niveau affiché dit déjà la vérité au lecteur, et cacher un poste fausserait « ce qu'il reste ». Le lancement (5.15) n'attend plus P3 ; la contre-vérification relève les niveaux au fil de l'eau, avant comme après lui.
+- **La grille, les statuts et le calcul du niveau ne changent pas.**
+
 ## D4. Capture des sources : un script Playwright du dépôt
 
 **Décision.** Un script Node de `tools/capture/` (Playwright, Chromium sans interface, `--no-sandbox` car les agents tournent en root sur le VPS) ouvre une URL et écrit dans `data/captures/<captureId>/` :
@@ -137,6 +142,8 @@ Le niveau de chaque valeur et la liste des citations à contre-vérifier (les in
 Pour un PDF, il garde l'empreinte du fichier et le texte de la page citée. Les agents l'utilisent pour chaque relevé, y compris les résultats des calculateurs officiels qui servent d'oracles (D5). Une citation renvoie à sa capture ; un test vérifie que chaque capture citée existe et que sa citation se trouve dans son texte.
 
 La contre-vérification se fait hors de la file : le mainteneur lance codex sur la procédure de `docs/sources/contre-verification.md`, et codex passe le statut à « contre-vérifiée » dans le fichier de données.
+
+**Complément du 30 novembre 2026 : le navigateur du mainteneur, piloté par Claude Desktop.** Décision du mainteneur, que les téléchargements à la main des sites qui refusent l'outil (complément du 24 novembre plus bas) épuisaient. Un tel PDF peut être téléchargé, ou une telle page imprimée en PDF, par Claude Desktop dans le navigateur du mainteneur, sur son Mac, pendant qu'il le regarde : c'est son navigateur, à un rythme humain, sans rien déguiser. Un captcha ou une vérification arrête la ligne, que le mainteneur fait lui-même ; jamais depuis le VPS, jamais par un navigateur déguisé, un service de captchas ni une copie d'archive. Les PDF arrivent sur le VPS dans `/root/ovg-captures/`, et l'agent de la file les enregistre avec `--file` (`acquisition: manual-download`). La procédure et le texte pour Claude Desktop : [`sources/telechargement-navigateur.md`](sources/telechargement-navigateur.md).
 
 **Pourquoi.** Une preuve reproductible pour chaque valeur, sans serveur MCP à approuver dans une session sans surveillance. Chromium de Playwright est déjà installé sur le VPS.
 
