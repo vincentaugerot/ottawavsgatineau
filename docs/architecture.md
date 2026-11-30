@@ -274,7 +274,7 @@ Tout autre élément suit son template. Dès que HardSlice livre le template d'u
 | Service front (Caddy, environ 20 Mo) | 0,30 à 0,50 $ |
 | Trafic sortant (0,05 $ par Go) | quelques centimes au départ |
 | PostgreSQL (base dans l'instance de `side-hub`, puis du projet `canada` depuis le complément de D2 du 30 novembre 2026, son coût partagé) | 0 $ |
-| Deux domaines `.com` (environ 10,50 $ par an chacun) | environ 1,75 $ |
+| Deux domaines `.com` (environ 10,50 $ par an chacun), un seul depuis le complément de D9 du 30 novembre 2026 | environ 1,75 $, puis 0,90 $ |
 | Cloudflare DNS, redirection, Web Analytics | 0 $ |
 | **Total** | **environ 3 à 5 $**, en partie couvert par l'usage inclus du forfait Railway |
 
@@ -289,6 +289,10 @@ GitHub Actions est gratuit dans la limite des minutes du forfait tant que le dé
 - **La configuration de Railway dans le dépôt**, en Infrastructure as Code (`.railway/railway.ts`), que le mainteneur applique à la main : Railway a retiré `railway.json` pour les services nouveaux (Config as Code, lu jusqu'au 2027-01-01 seulement). Les secrets n'y sont jamais (`preserve()`).
 - **Les redirections par Caddy** : `www.ottawavsgatineau.com`, `gatineauvsottawa.com` et `www.gatineauvsottawa.com` sont des domaines du service du site, que Caddy redirige en 301 vers `https://ottawavsgatineau.com` en gardant le chemin, plutôt qu'une règle de Cloudflare qui demanderait son mandataire. Une règle de Cloudflare reste le repli si le forfait de Railway limite les domaines d'un service.
 - **Un contrôle de santé** `GET /health` de l'API (hors du document OpenAPI) et `/health` du site (hors du mot de passe et des redirections), que Railway appelle avant de router un déploiement.
+
+**Complément du 30 novembre 2026 (P5, P6) : un seul domaine, créé avant sa configuration.** Décisions du mainteneur en faisant P5 et P6. Il remplace, pour ce qu'il nomme, le point « Domaines » ci-dessus et les redirections du complément précédent :
+- **Un seul domaine, `ottawavsgatineau.com`**, acheté chez Cloudflare : le projet ne justifie pas un second `.com`. `gatineauvsottawa.com` n'est pas acheté, et ses deux hôtes sortent de `.railway/railway.ts` et de la vérification d'un déploiement. Le site garde `www.ottawavsgatineau.com`, que Caddy redirige comme avant ; le `.ca` reste pour plus tard (P8).
+- **Les domaines personnalisés ne se créent pas par `railway.ts`** : `railway config plan` refuse d'en enregistrer un (« Custom-domain registration is not supported by Railway configuration », CLI 5.77.0, relevé le 30 novembre 2026), et ne garde que ceux qui existent. La première application crée les services sans leurs domaines, `railway domain` crée chacun, puis `railway.ts` les déclare (`docs/operations/deploiement.md`, section 2).
 
 ## D10. L'année et les langues
 

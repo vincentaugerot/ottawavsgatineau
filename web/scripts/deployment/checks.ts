@@ -14,7 +14,7 @@ export interface Deployment {
   /** The user and the password of the site while it is closed (complement of D9 of 2026-11-28). */
   readonly user: string;
   readonly password: string;
-  /** Other origins of the site, each redirected to `site` with its path, such as https://gatineauvsottawa.com. */
+  /** Other origins of the site, each redirected to `site` with its path, such as https://www.ottawavsgatineau.com. */
   readonly otherOrigins: readonly string[];
 }
 

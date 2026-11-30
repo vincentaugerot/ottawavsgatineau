@@ -183,5 +183,5 @@ jobs:
           SITE_USER: ${{ secrets.SITE_USER }}
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           API_URL: ${{ env.PUBLIC_API_URL }}
-          OTHER_SITE_URLS: https://www.ottawavsgatineau.com,https://gatineauvsottawa.com,https://www.gatineauvsottawa.com
+          OTHER_SITE_URLS: https://www.ottawavsgatineau.com
         run: pnpm --dir web deployment:verify

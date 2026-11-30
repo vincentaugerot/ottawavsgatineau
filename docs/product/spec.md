@@ -1,6 +1,6 @@
 # Ottawa vs Gatineau : spécifications produit
 
-Statut : spec de départ, écrite le 24 novembre 2026 avec les décisions d'architecture du même jour ([`../architecture.md`](../architecture.md)). C'est la source de vérité produit pour les agents : une tâche qui la contredit s'arrête et le signale. Domaines visés : `ottawavsgatineau.com`, puis `.ca` ; `gatineauvsottawa.com` en redirection. Nom de domaine non encore acheté (voir les prérequis de la [feuille de route](roadmap.md)).
+Statut : spec de départ, écrite le 24 novembre 2026 avec les décisions d'architecture du même jour ([`../architecture.md`](../architecture.md)). C'est la source de vérité produit pour les agents : une tâche qui la contredit s'arrête et le signale. Domaine : `ottawavsgatineau.com`, acheté par le mainteneur, seul (décision du 2026-11-30 : pas de `gatineauvsottawa.com`) ; le `.ca` plus tard (voir les prérequis de la [feuille de route](roadmap.md)).
 
 ## 1. Pourquoi ce projet
 

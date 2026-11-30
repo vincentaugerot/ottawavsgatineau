@@ -4,10 +4,12 @@
 // again and applied by hand: nothing applies it on its own.
 import { defineRailway, github, preserve, project, service } from "railway/iac";
 
-/** The domains of D9: the site at the root of ottawavsgatineau.com, every other host redirected there by its server. */
+/** The domains of D9: the site at the root of ottawavsgatineau.com, every other host redirected there by its server. A single domain
+ * bought (complement of D9 of 2026-11-30): gatineauvsottawa.com is not. Railway configuration never creates a custom domain, it only
+ * keeps those that exist: each one is added first with railway domain (docs/operations/deploiement.md, section 2). */
 const site = "ottawavsgatineau.com";
 const api = `api.${site}`;
-const redirected = [`www.${site}`, "gatineauvsottawa.com", "www.gatineauvsottawa.com"];
+const redirected = [`www.${site}`];
 
 /** The region nearest to Ottawa (D9: no region in Canada at Railway, the east of the United States at about 25 ms). */
 const region = "us-east4";

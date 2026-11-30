@@ -4,7 +4,7 @@
 //   https://api.ottawavsgatineau.com by default;
 // - SITE_USER and SITE_PASSWORD, the password of the site while it is closed (never written in the repository nor in a log);
 // - OTHER_SITE_URLS, the other origins redirected to the site, separated by commas, such as
-//   https://www.ottawavsgatineau.com,https://gatineauvsottawa.com;
+//   https://www.ottawavsgatineau.com;
 // - VERIFY_BROWSER=0 to leave out the checks in Chromium (scripts/deployment/browser.ts).
 // It prints each check with its verdict, and exits with 1 when one fails, 2 on a missing setting.
 import { onePagePerKind, sitemapPaths, verifyDeployment, type CheckResult, type Deployment } from "./deployment/checks.ts";

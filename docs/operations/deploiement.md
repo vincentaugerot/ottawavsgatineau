@@ -57,9 +57,23 @@ Pas à pas, pour refaire la base :
    ```text
    pnpm install --frozen-lockfile
    railway link            # le projet ottawavsgatineau, l'environnement production
-   railway config plan     # relire : deux services à créer, api et site, leurs domaines et leurs variables
-   railway config apply
    ```
+
+   La configuration de Railway ne crée jamais un domaine personnalisé : elle ne garde que ceux qui existent, et `railway config plan` refuse les autres (« Custom-domain registration is not supported by Railway configuration »). La première fois, dans cet ordre :
+
+   1. Mettre en commentaire les deux lignes `domains:` de `railway.ts`, sans les commiter.
+   2. `railway config plan` (relire : deux services à créer, `api` et `site`, et leurs variables), puis `railway config apply`.
+   3. Créer les domaines, qui n'attendent pas le DNS (chacun affiche les enregistrements à créer chez Cloudflare, section 3) :
+
+      ```text
+      railway domain api.ottawavsgatineau.com --service api --port 8080
+      railway domain ottawavsgatineau.com --service site --port 8080
+      railway domain www.ottawavsgatineau.com --service site --port 8080
+      ```
+
+   4. Remettre les deux lignes `domains:` (`git checkout railway.ts`), puis `railway config plan`, qui ne doit plus rien annoncer pour les domaines.
+
+   Lancer `railway` directement, jamais à travers une autre commande (`timeout`, par exemple) : le paquet `railway` vérifie la version du programme qui l'a lancé, et répond sinon « requires Railway CLI 5.42.1 or newer ».
 
 4. Les variables secrètes, marquées `preserve()` dans `railway.ts` (si le plan refuse une variable `preserve()` encore absente, les poser d'abord, puis planifier de nouveau) :
 
@@ -78,12 +92,10 @@ Pas à pas, pour refaire la base :
 
 ## 3. Les domaines (P6)
 
-1. Acheter `ottawavsgatineau.com` et `gatineauvsottawa.com` chez Cloudflare.
-2. Pour chaque domaine que `railway config apply` a ajouté (`api.ottawavsgatineau.com` au service `api` ; `ottawavsgatineau.com`, `www.ottawavsgatineau.com`, `gatineauvsottawa.com` et `www.gatineauvsottawa.com` au service `site`), Railway affiche l'enregistrement à créer : un `CNAME` vers sa cible, et parfois un `TXT` de vérification. Les créer chez Cloudflare, **en DNS seul** (le nuage gris, jamais le mandataire), le domaine racine par un `CNAME` sur `@`, que Cloudflare aplatit. Railway émet alors les certificats et redirige HTTP vers HTTPS.
+1. Acheter `ottawavsgatineau.com` chez Cloudflare, seul (complément de D9 du 2026-11-30).
+2. Pour chaque domaine que `railway domain` a créé (section 2 : `api.ottawavsgatineau.com` au service `api` ; `ottawavsgatineau.com` et `www.ottawavsgatineau.com` au service `site`), Railway affiche l'enregistrement à créer : un `CNAME` vers sa cible, et parfois un `TXT` de vérification. Les créer chez Cloudflare, **en DNS seul** (le nuage gris, jamais le mandataire), le domaine racine par un `CNAME` sur `@`, que Cloudflare aplatit. Railway émet alors les certificats et redirige HTTP vers HTTPS.
 
    Le DNS seul est la décision du 2026-11-28 (« Ce qui précède l'API », phase 5 de la feuille de route) : l'API lit l'adresse du visiteur dans `X-Forwarded-For`, que seul le proxy de Railway écrit ; un mandataire de Cloudflare devant elle ferait de chaque visiteur une adresse de Cloudflare, et la limite par adresse les compterait tous ensemble.
-
-   Si le forfait de Railway limite les domaines d'un service, garder `ottawavsgatineau.com` et `api.ottawavsgatineau.com` chez Railway, et rediriger les autres par une règle de redirection de Cloudflare (301, le chemin et la requête gardés) : celle-ci demande le mandataire sur ces seuls domaines, qui ne servent rien d'autre.
 
 3. L'adresse `vie-privee@ottawavsgatineau.com` de la politique de confidentialité (4.11) : le routage de courriel de Cloudflare (Email Routing) vers la boîte du mainteneur, puis un courriel d'essai qui arrive.
 
@@ -94,7 +106,7 @@ Pas à pas, pour refaire la base :
 
    ```text
    SITE_USER=<le nom> SITE_PASSWORD=<le mot de passe> \
-   OTHER_SITE_URLS=https://www.ottawavsgatineau.com,https://gatineauvsottawa.com,https://www.gatineauvsottawa.com \
+   OTHER_SITE_URLS=https://www.ottawavsgatineau.com \
    pnpm --dir web deployment:verify
    ```
 

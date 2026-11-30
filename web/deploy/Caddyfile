@@ -2,7 +2,7 @@
 # of Railway, which ends TLS. Its environment, set on the service of Railway (.railway/railway.ts):
 # - PORT: the port that Railway gives, 8080 without it;
 # - SITE_HOST: the host of the site, such as ottawavsgatineau.com, and SITE_ORIGIN, its origin, such as https://ottawavsgatineau.com:
-#   any other host (www, gatineauvsottawa.com, the address of Railway) is redirected there with its path, permanently;
+#   any other host (www, the address of Railway) is redirected there with its path, permanently;
 # - API_ORIGIN: the origin of the API, the only one that the pages call (Content-Security-Policy);
 # - SITE_USER and SITE_PASSWORD_HASH: the password of the site until its launch (complement of D9 of 2026-11-28), a bcrypt hash of
 #   caddy hash-password, set on Railway, never in the repository. Without them Caddy does not start: the site never opens by mistake.
