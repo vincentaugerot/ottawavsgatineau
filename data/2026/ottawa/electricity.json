@@ -255,7 +255,7 @@
             "justification": "Seuil d’été du palier 1, 600 kWh par mois, lu dans la colonne d’été de la page ; la page donne le seuil de chaque saison sans année, et il vaut l’été 2026 comme l’été suivant (le seuil change selon la saison, pas chaque année)."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -274,7 +274,7 @@
             "justification": "Prix de la fiche de la CEO en vigueur le 1er novembre 2025 ; la CEO met ses prix à jour le 1er novembre de chaque année (page d’Hydro Ottawa) : ils valent aussi de mai à octobre 2026, seul le seuil des paliers changeant le 1er mai."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -293,7 +293,7 @@
             "justification": "Prix de la fiche de la CEO en vigueur le 1er novembre 2025 ; la CEO met ses prix à jour le 1er novembre de chaque année (page d’Hydro Ottawa) : ils valent aussi de mai à octobre 2026, seul le seuil des paliers changeant le 1er mai."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -703,7 +703,7 @@
           "justification": "Frais administratifs mensuels du service d’approvisionnement standard, lus tels quels ; ils s’appliquent à un client de la grille tarifaire réglementée, qui achète son électricité au distributeur."
         },
         "verification": {
-          "status": "counter-checked",
+          "status": "reviewed",
           "by": "maintainer",
           "on": "2026-11-30"
         }

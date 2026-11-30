@@ -259,7 +259,7 @@
             "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, écrits en dollars ; les frais de transport à Dawn (« if applicable ») ne visent pas un client qui achète son gaz à Enbridge : l’avis d’octobre 2026 ne donne qu’un frais de transport, 5,4818 ¢/m³, qui augmente de 1,32 $ par an pour 2 400 m³ depuis les 5,4267 ¢/m³ du 1er juillet, sans celui de Dawn. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -560,7 +560,7 @@
             "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, écrits en dollars ; les frais de transport à Dawn (« if applicable ») ne visent pas un client qui achète son gaz à Enbridge : l’avis d’octobre 2026 ne donne qu’un frais de transport, 5,4818 ¢/m³, qui augmente de 1,32 $ par an pour 2 400 m³ depuis les 5,4267 ¢/m³ du 1er juillet, sans celui de Dawn. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -652,7 +652,7 @@
           "citation": {
             "source": "enbridge-tarif-1-octobre-2026",
             "quote": "Les frais de gaz consommé à partir du 1er octobre 2026 seront calculés en fonction des nouveaux tarifs approuvés,",
-            "location": "Avis du tarif 1 d’octobre 2026, version française, section « Ajustement tarifaire »",
+            "location": "Avis du tarif 1 d’octobre 2026, version française, page 4, paragraphe au-dessus du tableau des tarifs au 1er octobre 2026",
             "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
             "recordedOn": "2026-11-26",
             "interpretation": {
@@ -660,10 +660,10 @@
               "justification": "Les tarifs du 1er juillet 2026 valent jusqu’aux suivants, ceux du 1er octobre 2026 : leur dernier mois est septembre."
             },
             "verification": {
-              "status": "disputed",
+              "status": "counter-checked",
               "by": "maintainer",
               "on": "2026-11-30",
-              "note": "La date du 1er octobre 2026 figure en tête du tableau à la page 4 du PDF, tandis que la section « Ajustement tarifaire » de la page 3 décrit un remboursement unique de 15,59 $."
+              "note": "Emplacement corrigé sur décision du mainteneur ; valeur et extrait retrouvés en tête de la page 4."
             }
           }
         },
@@ -672,7 +672,7 @@
           "citation": {
             "source": "enbridge-tarif-1-octobre-2026",
             "quote": "Les frais de gaz consommé à partir du 1er octobre 2026 seront calculés en fonction des nouveaux tarifs approuvés,",
-            "location": "Avis du tarif 1 d’octobre 2026, version française, section « Ajustement tarifaire »",
+            "location": "Avis du tarif 1 d’octobre 2026, version française, page 4, paragraphe au-dessus du tableau des tarifs au 1er octobre 2026",
             "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
             "recordedOn": "2026-11-26",
             "interpretation": {
@@ -680,10 +680,10 @@
               "justification": "Les tarifs du 1er juillet 2026 valent jusqu’aux suivants, ceux du 1er octobre 2026 : leur dernier mois est septembre."
             },
             "verification": {
-              "status": "disputed",
+              "status": "counter-checked",
               "by": "maintainer",
               "on": "2026-11-30",
-              "note": "La date du 1er octobre 2026 figure en tête du tableau à la page 4 du PDF, tandis que la section « Ajustement tarifaire » de la page 3 décrit un remboursement unique de 15,59 $."
+              "note": "Emplacement corrigé sur décision du mainteneur ; valeur et extrait retrouvés en tête de la page 4."
             }
           }
         }
@@ -863,7 +863,7 @@
             "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, écrits en dollars ; les frais de transport à Dawn (« if applicable ») ne visent pas un client qui achète son gaz à Enbridge : l’avis d’octobre 2026 ne donne qu’un frais de transport, 5,4818 ¢/m³, qui augmente de 1,32 $ par an pour 2 400 m³ depuis les 5,4267 ¢/m³ du 1er juillet, sans celui de Dawn. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -915,7 +915,7 @@
           "citation": {
             "source": "enbridge-tarif-1-octobre-2026",
             "quote": "Les frais de gaz consommé à partir du 1er octobre 2026 seront calculés en fonction des nouveaux tarifs approuvés,",
-            "location": "Avis du tarif 1 d’octobre 2026, version française, section « Ajustement tarifaire »",
+            "location": "Avis du tarif 1 d’octobre 2026, version française, page 4, paragraphe au-dessus du tableau des tarifs au 1er octobre 2026",
             "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
             "recordedOn": "2026-11-26",
             "interpretation": {
@@ -923,10 +923,10 @@
               "justification": "Les nouveaux tarifs valent pour le gaz consommé à partir du 1er octobre 2026, lu tel quel."
             },
             "verification": {
-              "status": "disputed",
+              "status": "counter-checked",
               "by": "maintainer",
               "on": "2026-11-30",
-              "note": "La date du 1er octobre 2026 figure en tête du tableau à la page 4 du PDF, tandis que la section « Ajustement tarifaire » de la page 3 décrit un remboursement unique de 15,59 $."
+              "note": "Emplacement corrigé sur décision du mainteneur ; valeur et extrait retrouvés en tête de la page 4."
             }
           }
         },
@@ -935,7 +935,7 @@
           "citation": {
             "source": "enbridge-tarif-1-octobre-2026",
             "quote": "Les frais de gaz consommé à partir du 1er octobre 2026 seront calculés en fonction des nouveaux tarifs approuvés,",
-            "location": "Avis du tarif 1 d’octobre 2026, version française, section « Ajustement tarifaire »",
+            "location": "Avis du tarif 1 d’octobre 2026, version française, page 4, paragraphe au-dessus du tableau des tarifs au 1er octobre 2026",
             "capture": "2026-11-26-enbridge-tarif-1-octobre-2026",
             "recordedOn": "2026-11-26",
             "interpretation": {
@@ -943,10 +943,10 @@
               "justification": "Les nouveaux tarifs valent pour le gaz consommé à partir du 1er octobre 2026, lu tel quel."
             },
             "verification": {
-              "status": "disputed",
+              "status": "counter-checked",
               "by": "maintainer",
               "on": "2026-11-30",
-              "note": "La date du 1er octobre 2026 figure en tête du tableau à la page 4 du PDF, tandis que la section « Ajustement tarifaire » de la page 3 décrit un remboursement unique de 15,59 $."
+              "note": "Emplacement corrigé sur décision du mainteneur ; valeur et extrait retrouvés en tête de la page 4."
             }
           }
         }
@@ -965,7 +965,7 @@
               "justification": "Les tarifs d’Enbridge changent au plus tôt au trimestre suivant (mécanisme trimestriel) : ceux du 1er octobre 2026 valent au moins jusqu’en décembre 2026, la fin de l’année que le fichier sert."
             },
             "verification": {
-              "status": "counter-checked",
+              "status": "reviewed",
               "by": "maintainer",
               "on": "2026-11-30"
             }
@@ -984,7 +984,7 @@
               "justification": "Les tarifs d’Enbridge changent au plus tôt au trimestre suivant (mécanisme trimestriel) : ceux du 1er octobre 2026 valent au moins jusqu’en décembre 2026, la fin de l’année que le fichier sert."
             },
             "verification": {
-              "status": "counter-checked",
+              "status": "reviewed",
               "by": "maintainer",
               "on": "2026-11-30"
             }
@@ -1217,7 +1217,7 @@
     "citation": {
       "source": "oeb-enbridge-qram-2026-07",
       "quote": "$178.347/10³m³ ($4.564/GJ @ 39.08 MJ/m³)",
-      "location": "Décision EB-2026-0156, section « Gas Supply Commodity Charge », prix de référence d’Enbridge",
+      "location": "Décision EB-2026-0156, section « Findings », rubrique « EGD Rate Zone », page 6, prix de référence d’Enbridge",
       "capture": "2026-11-26-oeb-enbridge-qram-juillet-2026",
       "recordedOn": "2026-11-26",
       "interpretation": {
@@ -1225,10 +1225,10 @@
         "justification": "Pouvoir calorifique, en MJ par m³, que la CEO prend pour passer du prix par m³ au prix par GJ ; il sert à passer des GJ de RNCan aux m³ de la facture (le pouvoir calorifique réel varie d’un mois à l’autre)."
       },
       "verification": {
-        "status": "disputed",
+        "status": "reviewed",
         "by": "maintainer",
         "on": "2026-11-30",
-        "note": "La décision donne 39,08 MJ/m³ à la page 6, sous « Findings », rubrique « EGD Rate Zone », alors que l’emplacement indiqué est « Gas Supply Commodity Charge »."
+        "note": "Emplacement corrigé sur décision du mainteneur ; valeur et extrait retrouvés page 6, rubrique « EGD Rate Zone »."
       }
     }
   }
