@@ -15,9 +15,9 @@
         "justification": "Droit annuel de renouvellement de la plaque d’une voiture de tourisme d’un résident d’Ottawa, hors du Nord de l’Ontario, lu tel quel : 0 $ depuis le 13 mars 2022."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   },
@@ -35,9 +35,9 @@
           "justification": "Droit du renouvellement d’un permis de conduire de cinq ans, lu tel quel ; le calcul en compte le cinquième par an et par titulaire (18 $)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-27"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -54,9 +54,9 @@
           "justification": "Durée de validité du permis de conduire, lue telle quelle : une année établie porte un cinquième du droit de renouvellement."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-27"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }

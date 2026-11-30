@@ -16,9 +16,9 @@
           "justification": "Montant annuel maximal par enfant de moins de 18 ans, lu tel quel sur la page mise à jour pour juillet 2026 ; il recoupe le montant mensuel de l’ARC pour juillet 2026 à juin 2027 (146,66 $, soit 1 760 $ divisé par 12 et tronqué au cent)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -35,9 +35,9 @@
           "justification": "Revenu familial net rajusté au-delà duquel la prestation des versements de juillet 2026 à juin 2027 diminue, lu tel quel (le seuil de base de 20 000 $ de la loi, indexé)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -54,9 +54,9 @@
           "justification": "Taux de réduction de la prestation sur le revenu familial au-delà du seuil, le même quel que soit le nombre d’enfants, lu tel quel dans la loi codifiée au 20 novembre 2026 et écrit en fraction ; le seuil de 20 000 $ est celui de base, indexé."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }
@@ -75,9 +75,9 @@
           "justification": "Crédit annuel maximal par adulte et par enfant de la famille, lu tel quel ; la page de l’Ontario donne le même montant (378 $ pour soi, le conjoint et chaque enfant de moins de 19 ans)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -94,9 +94,9 @@
           "justification": "Revenu net rajusté au-delà duquel le crédit d’une personne seule sans enfants diminue, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -113,9 +113,9 @@
           "justification": "Revenu familial net rajusté au-delà duquel le crédit d’un parent seul ou d’un couple diminue, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -132,9 +132,9 @@
           "justification": "Taux de réduction, le même pour une personne seule et une famille, lu tel quel et écrit en fraction."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }
@@ -153,9 +153,9 @@
           "justification": "Part du loyer payé qui compte comme coût d’habitation, lue telle quelle et écrite en fraction ; les feuilles des couples et des familles monoparentales ont la même étape."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -172,9 +172,9 @@
           "justification": "Plafond de la composante énergie, le moins élevé du coût d’habitation et de ce montant, lu tel quel ; le même pour un couple et une famille monoparentale."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -192,9 +192,9 @@
             "justification": "Part du coût d’habitation qui forme la composante impôts fonciers, lue telle quelle et écrite en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -211,9 +211,9 @@
             "justification": "Plafond de la part de 10 % du coût d’habitation, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -230,9 +230,9 @@
             "justification": "Montant ajouté à la part plafonnée ; la composante est le moins élevé de cette somme et du coût d’habitation (dernière ligne de l’étape 3), lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -250,9 +250,9 @@
           "justification": "Revenu net rajusté au-delà duquel le crédit d’une personne seule sans enfants diminue, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -269,9 +269,9 @@
           "justification": "Revenu familial net rajusté au-delà duquel le crédit d’un couple diminue, lu tel quel ; la feuille des personnes seules ayant la garde exclusive d’un enfant donne le même seuil (36 309 $)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -288,9 +288,9 @@
           "justification": "Taux de réduction sur le revenu au-delà du seuil, le même dans les trois feuilles, lu tel quel et écrit en fraction."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }

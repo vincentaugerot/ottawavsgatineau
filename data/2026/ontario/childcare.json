@@ -16,9 +16,9 @@
           "justification": "Plafond journalier des frais de base d’un enfant admissible (jusqu’au mois de ses six ans) lu tel quel dans la codification en vigueur depuis le 1er juillet 2026 ; l’article vient du Règl. de l’Ont. 488/24, en vigueur depuis le 1er janvier 2025 et jamais modifié depuis : le même plafond vaut toute l’année 2026."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }
@@ -39,9 +39,9 @@
               "justification": "Plafond du revenu familial de la première tranche lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -58,9 +58,9 @@
               "justification": "Taux lu tel quel, écrit en fraction ; c’est aussi le taux d’un revenu familial rajusté nul (ON479-A de 2025, ligne 7)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -79,9 +79,9 @@
               "justification": "Plafond du revenu familial de la tranche lu tel quel ; le plancher est le plafond de la tranche précédente (20 000 $)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -98,9 +98,9 @@
               "justification": "Taux au plancher de la tranche lu tel quel, écrit en fraction ; il baisse de 2 points par tranche de 2500 $ (ou partie) au-dessus de 20 000 $, ce que recoupe le barème de l’ON479-A de 2025."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -117,9 +117,9 @@
               "justification": "Baisse du taux par palier lue telle quelle (2 points de pourcentage), écrite en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -136,9 +136,9 @@
               "justification": "Taille du palier de revenu lue telle quelle ; une partie de palier compte pour un palier entier (« ou une partie de ce montant »)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -157,9 +157,9 @@
               "justification": "Plafond du revenu familial de la tranche lu tel quel ; le plancher est le plafond de la tranche précédente (40 000 $)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -176,9 +176,9 @@
               "justification": "Taux au plancher de la tranche lu tel quel, écrit en fraction ; il baisse de 2 points par tranche de 5000 $ (ou partie) au-dessus de 40 000 $, ce que recoupe le barème de l’ON479-A de 2025."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -195,9 +195,9 @@
               "justification": "Baisse du taux par palier lue telle quelle (2 points de pourcentage), écrite en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -214,9 +214,9 @@
               "justification": "Taille du palier de revenu lue telle quelle ; une partie de palier compte pour un palier entier (« ou une partie de ce montant »)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -235,9 +235,9 @@
               "justification": "Plafond du revenu familial de la tranche lu tel quel ; le plancher est le plafond de la tranche précédente (60 000 $)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -254,9 +254,9 @@
               "justification": "Taux au plancher de la tranche lu tel quel, écrit en fraction ; il baisse de 2 points par tranche de 3600 $ (ou partie) au-dessus de 60 000 $, ce que recoupe le barème de l’ON479-A de 2025."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -273,9 +273,9 @@
               "justification": "Baisse du taux par palier lue telle quelle (2 points de pourcentage), écrite en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -292,9 +292,9 @@
               "justification": "Taille du palier de revenu lue telle quelle ; une partie de palier compte pour un palier entier (« ou une partie de ce montant »)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -313,9 +313,9 @@
               "justification": "Taux de la dernière tranche, sans plafond, lu tel quel : aucun crédit au-delà d’un revenu familial de 150 000 $."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
