@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-rncan-bdce-maisons-source-ontario",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=34&page=0",
+  "finalUrl": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=34&page=0",
+  "capturedAt": "2026-11-30T15:25:16.075Z",
+  "httpStatus": 200,
+  "title": "Secteur résidentiel Ontario1 Tableau 34 : Consommation d'énergie secondaire et émissions de GES des maisons unifamiliales par source d'énergie | Ressources naturelles Canada",
+  "contentType": "text/html;charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "c5f9731535a64e168e70513f68d50d0eb5e1f9c44e4be6a683078226b1776edf",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1700,6 +1700,465 @@
       "authority": "A",
       "authorityJustification": "Page du ministère fédéral qui exploite le pont actuel et a conduit le projet de son remplacement jusqu’au 2 novembre 2026, date de son transfert à Logement, Infrastructures et Collectivités Canada.",
       "language": "fr"
+    },
+    {
+      "id": "mpac-avis-notifications",
+      "publisher": "Société d’évaluation foncière des municipalités",
+      "title": "Avis et notifications",
+      "url": "https://www.mpac.ca/fr/UnderstandingYourAssessment/NoticesandNotifications",
+      "authority": "A",
+      "authorityJustification": "Page de la Société d’évaluation foncière des municipalités, l’organisme établi par la loi de l’Ontario qui fixe la valeur imposable de chaque propriété de la province : la date d’évaluation de l’année d’imposition 2026 et de 2027.",
+      "language": "fr"
+    },
+    {
+      "id": "mpac-avis-evaluation-2026-exemple",
+      "publisher": "Société d’évaluation foncière des municipalités",
+      "title": "Avis d’évaluation foncière pour l’année d’imposition foncière 2026 (exemple)",
+      "url": "https://mpac.ca/sites/default/files/docs/pdf/MPACNotices/2026-PAN-Sample-FR.pdf",
+      "authority": "A",
+      "authorityJustification": "Exemple de l’avis que la Société d’évaluation foncière des municipalités, qui fixe la valeur imposable de chaque propriété de l’Ontario, envoie aux propriétaires : la date de la valeur sur laquelle se calcule l’impôt foncier de 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-expose-automne-2026-annexe",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Exposé économique de l’automne 2026, Annexe",
+      "url": "https://budget.ontario.ca/fr/2026/fallstatement/annex.html",
+      "authority": "A",
+      "authorityJustification": "Document du ministère des Finances de l’Ontario, le gouvernement qui décide du cycle de réévaluation foncière de la province : le report de la réévaluation.",
+      "language": "fr"
+    },
+    {
+      "id": "ottawa-budget-provisoire-2026",
+      "publisher": "Ville d’Ottawa",
+      "title": "Budget provisoire de 2026",
+      "url": "https://documents.ottawa.ca/sites/default/files/FINAL%202026%20Budget%20Magazine%20French.pdf",
+      "authority": "A",
+      "authorityJustification": "Budget provisoire de la Ville d’Ottawa, qui fixe ses taux d’imposition municipaux : l’impôt de la maison moyenne de chaque zone de 2026 et la valeur moyenne sur laquelle il se calcule.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-reglement-400-98",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Règl. de l’Ont. 400/98 : Questions fiscales, taux scolaires",
+      "url": "https://www.ontario.ca/fr/lois/reglement/980400",
+      "authority": "A",
+      "authorityJustification": "Règlement du gouvernement de l’Ontario, qui fixe le taux des impôts scolaires de chaque catégorie de biens et de chaque année, sur Lois-en-ligne.",
+      "language": "fr"
+    },
+    {
+      "id": "ottawa-facture-finale-impots-fonciers-2026",
+      "publisher": "Ville d’Ottawa",
+      "title": "Facture finale d’impôts fonciers de 2026 (encart)",
+      "url": "https://documents.ottawa.ca/sites/default/files/26-048_Ottawa_Property-taxes_F-print.pdf",
+      "authority": "A",
+      "authorityJustification": "Encart de la Ville d’Ottawa, qui émet le compte d’impôt foncier et fixe les frais des déchets solides : ce que comprend le compte de 2026 et ses échéances.",
+      "language": "fr"
+    },
+    {
+      "id": "ottawa-redevances-eau-2026",
+      "publisher": "Ville d’Ottawa",
+      "title": "Encart de la facture d’eau de 2026",
+      "url": "https://documents.ottawa.ca/sites/default/files/2026%20Annual%20Water%20Bill%20Insert%20FR.pdf",
+      "authority": "A",
+      "authorityJustification": "Encart de la Ville d’Ottawa, qui fixe et facture les redevances d’eau, d’égout et d’eaux pluviales : les redevances fixes annuelles et les tarifs de consommation du 1er avril 2026.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-calcul-droits-cession-immobiliere",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Calcul des droits de cession immobilière",
+      "url": "https://www.ontario.ca/fr/document/droits-de-cession-immobiliere/calcul-des-droits-de-cession-immobiliere",
+      "authority": "A",
+      "authorityJustification": "Page du ministère des Finances de l’Ontario, qui administre la Loi sur les droits de cession immobilière : les taux et un exemple de calcul.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-remboursement-droits-cession-premier-logement",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Remboursements des droits de cession immobilière aux accédants à la propriété",
+      "url": "https://www.ontario.ca/fr/document/droits-de-cession-immobiliere/remboursements-des-droits-de-cession-immobiliere-aux",
+      "authority": "A",
+      "authorityJustification": "Page du ministère des Finances de l’Ontario, qui administre le remboursement à l’acheteur d’un premier logement : son montant maximal et ses conditions.",
+      "language": "fr"
+    },
+    {
+      "id": "ontario-droits-cession-immobiliere",
+      "publisher": "Gouvernement de l’Ontario",
+      "title": "Droits de cession immobilière",
+      "url": "https://www.ontario.ca/fr/document/droits-de-cession-immobiliere",
+      "authority": "A",
+      "authorityJustification": "Page du ministère des Finances de l’Ontario, qui administre la Loi sur les droits de cession immobilière : qui les paie, les droits municipaux de Toronto et la TVH des habitations neuves.",
+      "language": "fr"
+    },
+    {
+      "id": "mamh-proportions-medianes",
+      "publisher": "Ministère des Affaires municipales et de l’Habitation",
+      "title": "Proportions médianes et facteurs comparatifs des rôles d’évaluation foncière (fichier de données)",
+      "url": "https://www.mamh.gouv.qc.ca/mediane/proportions_medianes.csv",
+      "authority": "A",
+      "authorityJustification": "Fichier de données du ministère des Affaires municipales et de l’Habitation du Québec, qui établit la proportion médiane et le facteur comparatif du rôle de chaque municipalité et de chaque exercice ; l’outil le télécharge en HTTP.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-proportions-medianes-a-propos",
+      "publisher": "Gouvernement du Québec",
+      "title": "À propos de la proportion médiane des rôles d’évaluation foncière",
+      "url": "https://www.quebec.ca/habitation-territoire/information-fonciere/evaluation-fonciere/proportions-medianes/a-propos",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement du Québec, dont le ministère des Affaires municipales et de l’Habitation établit les proportions médianes et les facteurs comparatifs : ce qu’ils sont et à quoi ils servent.",
+      "language": "fr"
+    },
+    {
+      "id": "mamh-evaluation-fonciere-propriete",
+      "publisher": "Ministère des Affaires municipales et de l’Habitation",
+      "title": "L’évaluation foncière d’une propriété",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/evaluation_fonciere/documentation/evaluation_fonciere_propriete.pdf",
+      "authority": "A",
+      "authorityJustification": "Guide du ministère des Affaires municipales et de l’Habitation du Québec, qui encadre l’évaluation foncière municipale : la date du marché sur laquelle se fonde un rôle.",
+      "language": "fr"
+    },
+    {
+      "id": "gatineau-evaluation-fonciere",
+      "publisher": "Ville de Gatineau",
+      "title": "Évaluation foncière",
+      "url": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/evaluation_fonciere",
+      "authority": "A",
+      "authorityJustification": "Page de la Ville de Gatineau, dont l’évaluateur établit le rôle d’évaluation : les dates du rôle de 2027 à 2029 et la valeur qui sert au calcul des taxes.",
+      "language": "fr"
+    },
+    {
+      "id": "gatineau-reglement-994-2025",
+      "publisher": "Ville de Gatineau",
+      "title": "Règlement numéro 994-2025 (taux de taxes et compensations de l’exercice financier 2026)",
+      "url": "https://docweb.gatineau.ca/Doc-Web/masson/documents/pdf/R%20994-2025.pdf",
+      "authority": "A",
+      "authorityJustification": "Règlement du conseil de la Ville de Gatineau, qui fixe les taux de ses taxes foncières et ses compensations de 2026 ; les métadonnées du PDF portent le titre d’un règlement antérieur, le texte est celui du règlement 994-2025.",
+      "language": "fr"
+    },
+    {
+      "id": "gatineau-taxes-municipales",
+      "publisher": "Ville de Gatineau",
+      "title": "Taxes municipales",
+      "url": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/taxes_municipales",
+      "authority": "A",
+      "authorityJustification": "Page de la Ville de Gatineau, qui émet le compte de taxes municipales : l’envoi de la facture de 2026 et ses quatre échéances.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-loi-2019-c5",
+      "publisher": "Éditeur officiel du Québec",
+      "title": "Loi visant l’instauration d’un taux unique de taxation scolaire (L.Q. 2019, chapitre 5)",
+      "url": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2019/2019C5F.PDF",
+      "authority": "A",
+      "authorityJustification": "Loi annuelle de l’Assemblée nationale du Québec, publiée par l’Éditeur officiel, qui fixe l’assiette de la taxe scolaire et son exemption de 25 000 $ ; LégisQuébec refuse l’outil de capture.",
+      "language": "fr"
+    },
+    {
+      "id": "cssd-taxe-scolaire",
+      "publisher": "Centre de services scolaire des Draveurs",
+      "title": "Taxe scolaire",
+      "url": "https://www.cssd.gouv.qc.ca/communaute/taxe-scolaire",
+      "authority": "A",
+      "authorityJustification": "Page du centre de services scolaire qui impose et perçoit la taxe scolaire dans l’est de Gatineau, au taux fixé par le gouvernement du Québec : le taux et la période de l’année scolaire 2026-2027.",
+      "language": "fr"
+    },
+    {
+      "id": "csspo-avis-taxe-scolaire-2026-2027",
+      "publisher": "Centre de services scolaire des Portages-de-l’Outaouais",
+      "title": "Avis public, taxe scolaire 2026-2027",
+      "url": "https://www.csspo.gouv.qc.ca/wp-content/uploads/2026/06/Avis-public-Taxe-scolaire-CSSPO-26-06-23-8.5-x-11-po.pdf",
+      "authority": "A",
+      "authorityJustification": "Avis public du centre de services scolaire qui impose et perçoit la taxe scolaire à Hull et à Aylmer : l’exercice de la facture de 2026-2027.",
+      "language": "fr"
+    },
+    {
+      "id": "cssps-feuillet-taxe-scolaire-2026-2027",
+      "publisher": "Centre de services scolaire des Premières-Seigneuries",
+      "title": "Feuillet de la taxe scolaire 2026-2027",
+      "url": "https://www.cssps.gouv.qc.ca/fileadmin/user_upload/Feuillet_taxe_scolaire_2026-2027.pdf",
+      "authority": "A",
+      "authorityJustification": "Feuillet d’un centre de services scolaire qui perçoit la taxe scolaire au taux unique que le gouvernement du Québec fixe pour tout le Québec : les taux de 2025-2026 et de 2026-2027.",
+      "language": "fr"
+    },
+    {
+      "id": "gatineau-droits-mutation",
+      "publisher": "Ville de Gatineau",
+      "title": "Base d’imposition, droits de mutation immobilière (taxe de bienvenue)",
+      "url": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/taxes_municipales/base_imposition_droits_mutation_immobiliere_taxe_bienvenue",
+      "authority": "A",
+      "authorityJustification": "Page de la Ville de Gatineau, qui perçoit les droits de mutation et fixe le taux de sa tranche au-delà de 500 000 $ : la base, les tranches de 2026 et les facteurs comparatifs.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-droits-mutations-immobilieres",
+      "publisher": "Gouvernement du Québec",
+      "title": "Droits sur les mutations immobilières",
+      "url": "https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/fiscalite/droits-mutations-immobilieres",
+      "authority": "A",
+      "authorityJustification": "Page du gouvernement du Québec, dont la loi fixe les droits de mutation que perçoivent les municipalités : le calcul, les taux et les exemptions.",
+      "language": "fr"
+    },
+    {
+      "id": "quebec-tranches-droits-mutation-2027",
+      "publisher": "Gouvernement du Québec",
+      "title": "Montants permettant d’établir les tranches de la base d’imposition des droits sur les mutations immobilières, exercice 2027",
+      "url": "https://www.quebec.ca/nouvelles/actualites/details/montants-permettant-detablir-les-tranches-de-la-base-dimposition-des-droits-sur-les-mutations-immobilieres-exercice-2027-72131",
+      "authority": "A",
+      "authorityJustification": "Communiqué du ministère des Affaires municipales et de l’Habitation du Québec, qui publie chaque année les tranches indexées des droits de mutation : celles de 2027.",
+      "language": "fr"
+    },
+    {
+      "id": "finances-quebec-bulletin-2026-2",
+      "publisher": "Ministère des Finances du Québec",
+      "title": "Bulletin d’information 2026-2",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-2.pdf",
+      "authority": "A",
+      "authorityJustification": "Bulletin du ministère des Finances du Québec, qui conçoit la politique fiscale du Québec : il annonce le crédit d’impôt remboursable pour l’accès à la propriété et ses paramètres ; une mesure annoncée, dont la loi n’a pas été trouvée.",
+      "language": "fr"
+    },
+    {
+      "id": "justice-lir-article-118-05",
+      "publisher": "Ministère de la Justice du Canada",
+      "title": "Loi de l’impôt sur le revenu, article 118.05",
+      "url": "https://laws-lois.justice.gc.ca/fra/lois/I-3.3/section-118.05.html",
+      "authority": "A",
+      "authorityJustification": "Texte de la loi fédérale, publié par le ministère de la Justice du Canada : le crédit d’impôt pour l’achat d’une habitation.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-ligne-31270",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Ligne 31270, montant pour l’achat d’une habitation",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-31270-montant-achat-habitation.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre le montant pour l’achat d’une habitation : qui y a droit.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-regime-accession-propriete",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Le régime d’accession à la propriété",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/est-regime-accession-a-propriete.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre le régime d’accession à la propriété : sa limite de retrait.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-remboursement-tps-premiere-habitation",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Remboursement de la TPS/TVH pour les acheteurs d’une première habitation",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/remboursements-tps-tvh/remboursement-tps-tvh-acheteurs-premiere-habitations.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre la TPS et la partie fédérale de la TVH : le remboursement d’une habitation neuve à l’acheteur d’une première habitation.",
+      "language": "fr"
+    },
+    {
+      "id": "cra-remboursement-habitations-neuves",
+      "publisher": "Agence du revenu du Canada",
+      "title": "Remboursement de la TPS/TVH pour les habitations neuves",
+      "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/facturer-percevoir-construction-residentielle/remboursement-habitations-neuves.html",
+      "authority": "A",
+      "authorityJustification": "Page de l’Agence du revenu du Canada, qui administre la TPS et la TVH : le remboursement d’une habitation neuve achetée d’un constructeur.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-maisons-utilisation-ontario",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Ontario, tableau 35 : Consommation d’énergie secondaire et émissions de GES des maisons unifamiliales par utilisation finale",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=35&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : l’énergie consommée par utilisation finale et le nombre de ménages des maisons unifamiliales de l’Ontario, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-maisons-utilisation-quebec",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Québec, tableau 35 : Consommation d’énergie secondaire et émissions de GES des maisons unifamiliales par utilisation finale",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=qc&year=2023&rn=35&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : l’énergie consommée par utilisation finale et le nombre de ménages des maisons unifamiliales du Québec, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-maisons-source-ontario",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Ontario, tableau 34 : Consommation d’énergie secondaire et émissions de GES des maisons unifamiliales par source d’énergie",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=34&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : la part de chaque source d’énergie des maisons unifamiliales de l’Ontario, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-maisons-source-quebec",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Québec, tableau 34 : Consommation d’énergie secondaire et émissions de GES des maisons unifamiliales par source d’énergie",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=qc&year=2023&rn=34&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : la part de chaque source d’énergie des maisons unifamiliales du Québec, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-systemes-chauffage-maisons-ontario",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Ontario, tableau 22 : Stock des systèmes de chauffage des maisons unifamiliales",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=on&year=2023&rn=22&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc des systèmes de chauffage des maisons unifamiliales de l’Ontario, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "rncan-bdce-systemes-chauffage-maisons-quebec",
+      "publisher": "Ressources naturelles Canada",
+      "title": "Base de données complète sur la consommation d’énergie, secteur résidentiel, Québec, tableau 22 : Stock des systèmes de chauffage des maisons unifamiliales",
+      "url": "https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&sector=res&juris=qc&year=2023&rn=22&page=0",
+      "authority": "B",
+      "authorityJustification": "Base de données nationale sur la consommation d’énergie de Ressources naturelles Canada, organisme public fédéral qui mesure sans fixer : le parc des systèmes de chauffage des maisons unifamiliales du Québec, de 2000 à 2023.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-edm-mode-occupation-2023",
+      "publisher": "Statistique Canada",
+      "title": "Dépenses des ménages selon le mode d’occupation du logement, Canada (tableau 11-10-0225-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100225-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : la dépense moyenne de 2023 des ménages propriétaires et locataires ; l’archive CSV officielle en français, que l’outil télécharge en HTTP.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-recensement-mode-occupation-2021",
+      "publisher": "Statistique Canada",
+      "title": "Mode d’occupation selon le type de construction résidentielle, Recensement de 2021 (tableau 98-10-0239-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100239-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau du Recensement de 2021 de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : le nombre de ménages propriétaires et locataires de chaque province ; l’archive CSV officielle en français, que l’outil télécharge en HTTP.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-ipln",
+      "publisher": "Statistique Canada",
+      "title": "Indice des prix des logements neufs, mensuel (tableau 18-10-0205-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100205-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : l’indice mensuel des prix des logements neufs de chaque région métropolitaine, dont la partie ontarienne d’Ottawa-Gatineau ; l’archive CSV officielle en français, que l’outil télécharge en HTTP.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-pslc-proprietes-residentielles",
+      "publisher": "Statistique Canada",
+      "title": "Caractéristiques et valeur des propriétés résidentielles, Programme de la statistique du logement canadien (tableau 46-10-0093-01, par vecteurs)",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%221756193813%22,%221756193816%22,%221756193817%22,%221756193789%22,%221756193790%22&startRefPeriod=2024-01-01&endReferencePeriod=2024-01-01",
+      "authority": "B",
+      "authorityJustification": "Service de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer : le nombre et la valeur d’évaluation des maisons individuelles occupées par leur propriétaire dans la ville d’Ottawa ; la page du tableau refuse l’outil, le service répond en JSON.",
+      "language": "fr"
+    },
+    {
+      "id": "statcan-utilisation-eau-potable",
+      "publisher": "Statistique Canada",
+      "title": "Volume d’eau potable traitée et utilisation de l’eau potable (tableau 38-10-0271-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/38100271-fra.zip",
+      "authority": "B",
+      "authorityJustification": "Tableau de données de Statistique Canada, l’organisme statistique national, qui mesure sans fixer par son Enquête sur les usines de traitement de l’eau potable : l’utilisation résidentielle quotidienne par personne de chaque province ; l’archive CSV officielle en français, que l’outil télécharge en HTTP.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-prix-maisons-neuves-ottawa",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Ottawa – Prix des maisons individuelles et des jumelés écoulés, par quartier",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&CategoryLevel1=March%C3%A9%20du%20neuf&CategoryLevel2=Prix%20des%20maisons%20individuelles%20et%20des%20jumel%C3%A9s%20%C3%A9coul%C3%A9s%20%28%24%29&GeographyId=1265&RowField=24",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure sans fixer : le prix des maisons neuves écoulées dans la partie ontarienne de la RMR, par quartier.",
+      "language": "fr"
+    },
+    {
+      "id": "schl-prix-maisons-neuves-gatineau",
+      "publisher": "Société canadienne d’hypothèques et de logement",
+      "title": "Gatineau – Prix des maisons individuelles et des jumelés écoulés, par quartier",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&CategoryLevel1=March%C3%A9%20du%20neuf&CategoryLevel2=Prix%20des%20maisons%20individuelles%20et%20des%20jumel%C3%A9s%20%C3%A9coul%C3%A9s%20%28%24%29&GeographyId=1264&RowField=24",
+      "authority": "B",
+      "authorityJustification": "Portail de l’information sur le marché de l’habitation de la Société canadienne d’hypothèques et de logement, organisme public fédéral qui mesure sans fixer : le prix des maisons neuves écoulées dans la partie québécoise de la RMR, par quartier, presque toutes supprimées faute de ventes.",
+      "language": "fr"
+    },
+    {
+      "id": "oreb-marche-octobre-2026",
+      "publisher": "Ottawa Real Estate Board",
+      "title": "MLS® Market Update, October 2026",
+      "url": "https://www.oreb.ca/wp-content/uploads/2026/11/OREB_MarketUpdate_HLP_October26.pdf",
+      "authority": "C",
+      "authorityJustification": "Rapport mensuel de l’Ottawa Real Estate Board, association privée des courtiers d’Ottawa, source privée reconnue qui mesure les ventes de ses membres sans fixer aucune valeur : l’indice MLS et les prix médian et moyen des maisons unifamiliales d’Ottawa.",
+      "language": "en"
+    },
+    {
+      "id": "apciq-barometre-gatineau-2026-t3",
+      "publisher": "Association professionnelle des courtiers immobiliers du Québec",
+      "title": "Baromètre du marché résidentiel, RMR de Gatineau, troisième trimestre 2026",
+      "url": "https://com.apciq.ca/sam/pdf/bar/2026/202603-bar-gatineau.pdf",
+      "authority": "C",
+      "authorityJustification": "Baromètre de l’association professionnelle des courtiers immobiliers du Québec, source privée reconnue qui mesure les ventes du système Centris sans fixer aucune valeur : le prix médian des unifamiliales par secteur de Gatineau.",
+      "language": "fr"
+    },
+    {
+      "id": "centris-statistiques-gatineau-hull",
+      "publisher": "Centris",
+      "title": "Gatineau (Hull), Outaouais : statistiques immobilières",
+      "url": "https://www.centris.ca/fr/outils/statistiques-immobilieres/outaouais/gatineau-hull",
+      "authority": "C",
+      "authorityJustification": "Page de Centris, le système d’inscriptions des courtiers immobiliers du Québec, source privée reconnue qui mesure les ventes de ses membres sans fixer aucune valeur : le nombre de ventes et le prix médian de chaque type de propriété, par trimestre ; servie à l’outil en HTTP, la page refusant Chromium sans interface.",
+      "language": "fr"
+    },
+    {
+      "id": "centris-statistiques-gatineau-aylmer",
+      "publisher": "Centris",
+      "title": "Gatineau (Aylmer), Outaouais : statistiques immobilières",
+      "url": "https://www.centris.ca/fr/outils/statistiques-immobilieres/outaouais/gatineau-aylmer",
+      "authority": "C",
+      "authorityJustification": "Page de Centris, le système d’inscriptions des courtiers immobiliers du Québec, source privée reconnue qui mesure les ventes de ses membres sans fixer aucune valeur : le nombre de ventes et le prix médian de chaque type de propriété, par trimestre ; servie à l’outil en HTTP, la page refusant Chromium sans interface.",
+      "language": "fr"
+    },
+    {
+      "id": "centris-statistiques-gatineau-gatineau",
+      "publisher": "Centris",
+      "title": "Gatineau (Gatineau), Outaouais : statistiques immobilières",
+      "url": "https://www.centris.ca/fr/outils/statistiques-immobilieres/outaouais/gatineau-gatineau",
+      "authority": "C",
+      "authorityJustification": "Page de Centris, le système d’inscriptions des courtiers immobiliers du Québec, source privée reconnue qui mesure les ventes de ses membres sans fixer aucune valeur : le nombre de ventes et le prix médian de chaque type de propriété, par trimestre ; servie à l’outil en HTTP, la page refusant Chromium sans interface.",
+      "language": "fr"
+    },
+    {
+      "id": "centris-statistiques-gatineau-buckingham",
+      "publisher": "Centris",
+      "title": "Gatineau (Buckingham), Outaouais : statistiques immobilières",
+      "url": "https://www.centris.ca/fr/outils/statistiques-immobilieres/outaouais/gatineau-buckingham",
+      "authority": "C",
+      "authorityJustification": "Page de Centris, le système d’inscriptions des courtiers immobiliers du Québec, source privée reconnue qui mesure les ventes de ses membres sans fixer aucune valeur : le nombre de ventes et le prix médian de chaque type de propriété, par trimestre ; servie à l’outil en HTTP, la page refusant Chromium sans interface.",
+      "language": "fr"
+    },
+    {
+      "id": "centris-statistiques-gatineau-masson-angers",
+      "publisher": "Centris",
+      "title": "Gatineau (Masson-Angers), Outaouais : statistiques immobilières",
+      "url": "https://www.centris.ca/fr/outils/statistiques-immobilieres/outaouais/gatineau-masson-angers",
+      "authority": "C",
+      "authorityJustification": "Page de Centris, le système d’inscriptions des courtiers immobiliers du Québec, source privée reconnue qui mesure les ventes de ses membres sans fixer aucune valeur : le nombre de ventes et le prix médian de chaque type de propriété, par trimestre ; servie à l’outil en HTTP, la page refusant Chromium sans interface.",
+      "language": "fr"
+    },
+    {
+      "id": "centris-statistiques-outaouais",
+      "publisher": "Centris",
+      "title": "Outaouais : statistiques immobilières",
+      "url": "https://www.centris.ca/fr/outils/statistiques-immobilieres/outaouais",
+      "authority": "C",
+      "authorityJustification": "Page de Centris, le système d’inscriptions des courtiers immobiliers du Québec, source privée reconnue qui mesure les ventes de ses membres sans fixer aucune valeur : le nombre de ventes et le prix médian de chaque type de propriété, par trimestre ; servie à l’outil en HTTP, la page refusant Chromium sans interface.",
+      "language": "fr"
+    },
+    {
+      "id": "bac-primes-assurance-habitation",
+      "publisher": "Bureau d’assurance du Canada",
+      "title": "Quoi savoir sur les primes d’assurance habitation",
+      "url": "https://www.protegez-vous.ca/partenaires/bureau-dassurance-du-canada/quoi-savoir-sur-les-primes-d-assurance-habitation",
+      "authority": "C",
+      "authorityJustification": "Article du Bureau d’assurance du Canada, association privée des assureurs de dommages, source privée reconnue, publié comme contenu de partenaire de Protégez-Vous : la prime moyenne d’assurance habitation du Québec en 2022.",
+      "language": "fr"
     }
   ]
 }

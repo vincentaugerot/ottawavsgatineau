@@ -1,0 +1,7 @@
+"PÉRIODE DE RÉFÉRENCE";"GÉO";"DGUID";"Produits et groupes de produits";"UNITÉ DE MESURE";"IDENTIFICATEUR D'UNITÉ DE MESURE";"FACTEUR SCALAIRE";"IDENTIFICATEUR SCALAIRE";"VECTEUR";"COORDONNÉES";"VALEUR";"STATUS";"SYMBOLE";"TERMINÉ";"DÉCIMALES"
+"2023";"Québec";"2021A000224";"Assurance habitation et assurance hypothécaire du propriétaire";"2002=100";"17";"unités";"0";"v41694120";"11.88";"216.8";"";"";"";"1"
+"2023";"Ontario";"2021A000235";"Assurance habitation et assurance hypothécaire du propriétaire";"2002=100";"17";"unités";"0";"v41694256";"14.88";"343.0";"";"";"";"1"
+"2024";"Québec";"2021A000224";"Assurance habitation et assurance hypothécaire du propriétaire";"2002=100";"17";"unités";"0";"v41694120";"11.88";"229.3";"";"";"";"1"
+"2024";"Ontario";"2021A000235";"Assurance habitation et assurance hypothécaire du propriétaire";"2002=100";"17";"unités";"0";"v41694256";"14.88";"371.8";"";"";"";"1"
+"2025";"Québec";"2021A000224";"Assurance habitation et assurance hypothécaire du propriétaire";"2002=100";"17";"unités";"0";"v41694120";"11.88";"234.7";"";"";"";"1"
+"2025";"Ontario";"2021A000235";"Assurance habitation et assurance hypothécaire du propriétaire";"2002=100";"17";"unités";"0";"v41694256";"14.88";"387.0";"";"";"";"1"

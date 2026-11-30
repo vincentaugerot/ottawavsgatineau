@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-ontario-calcul-droits-cession-immobiliere",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/document/droits-de-cession-immobiliere/calcul-des-droits-de-cession-immobiliere",
+  "finalUrl": "https://www.ontario.ca/fr/document/droits-de-cession-immobiliere/calcul-des-droits-de-cession-immobiliere",
+  "capturedAt": "2026-11-30T15:29:26.670Z",
+  "httpStatus": 200,
+  "title": "Calcul des droits de cession immobilière | Droits de cession immobilière | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "61b9e796e6d68aa585be9f8471bc1c8620cfc9bda67316a89e526793ce40c472",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

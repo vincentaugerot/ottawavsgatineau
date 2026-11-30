@@ -1,0 +1,57 @@
+{
+  "id": "2026-11-30-statcan-ipc-assurance-habitation",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/18100005-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/18100005-fra.zip",
+  "capturedAt": "2026-11-30T15:46:14.006Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "5c64f4ef5b3be4661a9dd059a0da3bb7e508b2134ddc556b532cb94e5bfa6166",
+  "textSha256": "23bdbc3dfc9d3da1f78b745e573d388aa8f1f0149d6387b9beee467e744069df",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.10.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "18100005.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      {
+        "column": "GÉO",
+        "values": [
+          "Ontario",
+          "Québec",
+          "Ottawa-Gatineau, partie ontarienne, Ontario/Québec"
+        ]
+      },
+      {
+        "column": "Produits et groupes de produits",
+        "values": [
+          "Assurance habitation et assurance hypothécaire du propriétaire"
+        ]
+      }
+    ],
+    "csvRows": 6
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": null
+  }
+}

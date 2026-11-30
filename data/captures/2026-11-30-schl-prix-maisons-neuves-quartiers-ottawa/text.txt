@@ -1,0 +1,102 @@
+Marché du neuf
+Prix des maisons individuelles et des jumelés écoulés ($)
+Options d'affichage :
+Zones d'enquête
+Subdivisions de recensement
+Quartiers
+Secteurs de recensement
+Séries chronologiques
+Nota :
+Si des changements sont apportés aux paramètres d’affichage, la période affichée sera automatiquement la plus récente. Les paramètres d'affichage pourraient changer selon les données disponibles.
+
+Ottawa – Percentiles des prix moyens et médians pour propriétaires-absolues et des copropriétés écoulées par quartier
+Enregistrer
+Enregistrer dans Ma bibliothèque de données
+Fermer
+Fermer
+Vous devez avoir ouvert une session pour pouvoir enregistrer ou vous abonner.
+
+OK
+
+Partager
+Exporter
+Exporter au format Feuilles de calcul (CSV)
+Exporter au format PDF
+octobre 2026
+Individuels / Jumelés
+Tableau
+Graphique
+Carte
+Individuels
+Jumelés
+Individuels / Jumelés
+1er quintile ­ 20 %
+2e quintile ­ 40 %
+3e quintile ­ 60 %
+4e quintile ­ 80 %
+Coût médian
+Prix moyen ($)
+Unités
+Individuels
+Jumelés
+Individuels / Jumelés
+1er quintile ­ 20 %
+2e quintile ­ 40 %
+3e quintile ­ 60 %
+4e quintile ­ 80 %
+Coût médian
+Prix moyen ($)
+Unités
+Période de référence
+ Données annuelles  Données trimestrielles  Données mensuelles
+Précédent Suivant
+2026
+janv.
+févr.
+mars
+avr.
+mai
+juin
+juil.
+août
+sept.
+oct.
+nov.
+déc.
+Appliquer
+ 	1er quintile ­ 20 %	2e quintile ­ 40 %	3e quintile ­ 60 %	4e quintile ­ 80 %	Coût médian	Prix moyen ($)	Unités
+Ottawa	755 000	878 000	985 000	1 103 000	952 500	940 871	186
+Alta Vista	**	**	**	**	**	**	2
+Arnprior	**	**	**	**	**	**	3
+Barrhaven/Nepean (zones rurales)	700 000	720 000	810 000	820 000	792 500	791 141	34
+Basse-ville	**	**	**	**	**	**	0
+Bayshore/Crystal Beach/West College	**	**	**	**	**	**	0
+Beacon Hill/Cyrville	**	**	**	**	**	**	0
+Britannia/Lincoln Heights	**	**	**	**	**	**	2
+Carleton Place	**	**	**	**	**	**	0
+Carlington	**	**	**	**	**	**	0
+Centre-ville	**	**	**	**	**	**	0
+Centre-ville Ouest/Fisher Park	**	**	**	**	**	**	0
+Clarence-Rockland	**	**	**	**	**	**	0
+Côte-de-Sable	**	**	**	**	**	**	0
+Glebe	**	**	**	**	**	**	0
+Gloucester/Orléans (Ouest)	913 000	953 000	989 000	1 052 000	975 000	991 684	19
+Hampton Park	**	**	**	**	**	**	2
+Hunt Club/South Keys	**	**	**	**	**	**	1
+Iris/Queensway Terrace/Whitehaven	**	**	**	**	**	**	0
+Kanata/Stittsville	1 006 000	1 015 000	1 131 000	1 215 000	1 037 500	1 094 078	58
+Knoxdale/Merivale/East College	**	**	**	**	**	**	0
+New Edinburgh/Manor Park/Rockcliffe Park	**	**	**	**	**	**	0
+North Grenville (MU)	**	**	**	**	**	932 598	8
+Orléans (Es)t/Ottawa (zones rurales Est)	715 000	755 000	880 000	1 140 000	860 000	885 919	20
+Ottawa (zones rurales Ouest)	825 000	884 000	955 000	975 000	955 000	922 747	37
+Overbrook/Castle Heights	**	**	**	**	**	**	0
+Quartier chinois/Hintonburg	**	**	**	**	**	**	0
+Vanier	**	**	**	**	**	**	0
+Vieil Ottawa-Sud	**	**	**	**	**	**	0
+Westboro Nord/Pré Tunney	**	**	**	**	**	**	0
+Westboro Sud	**	**	**	**	**	**	0
+Nota
+Les RMR, les AR et les SDR sont définies selon les limites géographiques du Recensement de 2021.
+Nota : Le Relevé des mises en chantier et des achèvements de la SCHL porte sur l'activité dans le secteur de la construction résidentielle. Cette activité peut souvent avoir lieu dans des régions non cartographiées. Par conséquent, les données géographiques sur l'activité observée dans les quartiers et les secteurs de recensement peuvent être inexactes.
+Source : SCHL (Relevé des logements écoulés sur le marché) (ouvre dans une nouvelle fenêtre)

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-ottawa-facture-finale-impots-fonciers-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://documents.ottawa.ca/sites/default/files/26-048_Ottawa_Property-taxes_F-print.pdf",
+  "finalUrl": "https://documents.ottawa.ca/sites/default/files/26-048_Ottawa_Property-taxes_F-print.pdf",
+  "capturedAt": "2026-11-30T15:27:54.275Z",
+  "httpStatus": 200,
+  "title": "26-048_Ottawa_Property-taxes_F.indd",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 1,
+  "fileSha256": "afd36145b0e3e74083e4ff78835d5fef1879d6592263d8a0a8c251af1bbaa94b",
+  "textSha256": "12687a4e4f80d24d47651a973e61af226d6e364945586e5d1d534ee4bb61180a",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-cssps-feuillet-taxe-scolaire-2026-2027",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.cssps.gouv.qc.ca/fileadmin/user_upload/Feuillet_taxe_scolaire_2026-2027.pdf",
+  "finalUrl": "https://www.cssps.gouv.qc.ca/fileadmin/user_upload/Feuillet_taxe_scolaire_2026-2027.pdf",
+  "capturedAt": "2026-11-30T15:33:59.246Z",
+  "httpStatus": 200,
+  "title": "Feuillet taxe scolaire 2026-2027",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "5afda0db71255514fe906d02b36bbe0413db4e2a81dfab3bfa803b3925ef5093",
+  "textSha256": "727cf0a9960a6c7b16bc08440c542154e1936a231e491639a3b6389e8636aa1e",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

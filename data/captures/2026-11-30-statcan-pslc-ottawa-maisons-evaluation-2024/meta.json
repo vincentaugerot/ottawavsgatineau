@@ -1,0 +1,34 @@
+{
+  "id": "2026-11-30-statcan-pslc-ottawa-maisons-evaluation-2024",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%221756193813%22,%221756193816%22,%221756193817%22,%221756193789%22,%221756193790%22&startRefPeriod=2024-01-01&endReferencePeriod=2024-01-01",
+  "finalUrl": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%221756193813%22,%221756193816%22,%221756193817%22,%221756193789%22,%221756193790%22&startRefPeriod=2024-01-01&endReferencePeriod=2024-01-01",
+  "capturedAt": "2026-11-30T15:32:25.338Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/json",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "a2bfd95ed3a2744b8d64b4162481229bc868241aed4659008ca9688d1d5d777a",
+  "textSha256": "cf35cd203d6ce702307d24ed2b02bd788aebb725eebc6433c62c88e59d81b80f",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.10.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": null,
+    "csvWhere": null,
+    "csvRows": null
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

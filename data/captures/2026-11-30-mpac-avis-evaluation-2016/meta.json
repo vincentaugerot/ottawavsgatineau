@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-mpac-avis-evaluation-2016",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.mpac.ca/fr/UnderstandingYourAssessment/NoticesandNotifications",
+  "finalUrl": "https://www.mpac.ca/fr/UnderstandingYourAssessment/NoticesandNotifications",
+  "capturedAt": "2026-11-30T15:26:30.441Z",
+  "httpStatus": 200,
+  "title": "Avis et notifications | SEFM",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "a31acf1ef6c34eb96e1893af3171b082b7558c883e93fce1107a2841d4b002cb",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

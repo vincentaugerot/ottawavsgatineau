@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-quebec-loi-2019-c5-page-5",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2019/2019C5F.PDF",
+  "finalUrl": "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2019/2019C5F.PDF",
+  "capturedAt": "2026-11-30T15:33:43.090Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 5,
+  "pdfPageCount": 16,
+  "fileSha256": "6f22c53da3741c87943facbde4f2d0bcc3fcec1c49029de3dca19c60445578cd",
+  "textSha256": "b9836267a6e78ea2ca40bc07f521a93fb885f0a8da99b94e61289edd86505872",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

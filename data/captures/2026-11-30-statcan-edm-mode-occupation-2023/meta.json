@@ -1,0 +1,51 @@
+{
+  "id": "2026-11-30-statcan-edm-mode-occupation-2023",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100225-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/11100225-fra.zip",
+  "capturedAt": "2026-11-30T15:27:25.801Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "5bd04c6b0eb03ca6d95acdfe63f00674a6a6eb53101f52409b14bbe9f9e19c22",
+  "textSha256": "8e166230d356ae40d6fdf25af51dcd44e842ecf7f9c0365dac3bef459968ae41",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.10.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "11100225.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2023"
+        ]
+      },
+      {
+        "column": "Dépenses des ménages, catégories de niveau sommaire",
+        "values": [
+          "Primes d'assurance des propriétaires pour logement appartenant à l'occupant",
+          "Taxes foncières et scolaires pour logement appartenant à l'occupant",
+          "Services d'aqueduc et d'égouts pour le logement principal",
+          "Réparations et entretien pour logement appartenant à l'occupant",
+          "Primes d'assurance des locataires"
+        ]
+      }
+    ],
+    "csvRows": 20
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": null
+  }
+}

@@ -1,0 +1,133 @@
+Passer au contenu principal
+Passer à « À propos de ce site »
+Passer au menu de la section
+Version HTML simplifiée
+Canada.ca Services Ministères 
+Sélection de la langue
+English
+Ressources naturelles Canada
+Recherch
+Recherchez le site Web
+ 
+Rechercher
+Menu des sujets
+Énergie
+ 
+Mines/Matériaux
+ 
+Forêts
+ 
+Sciences de la Terre
+ 
+Risques
+ 
+Explosifs
+ 
+Le Nord
+ 
+Environnement
+Vous êtes ici :
+Accueil Efficacité énergétique Statistiques de la consommation d’énergie Base de données nationale sur la consommation d'énergie Base de données complète sur la consommation d'énergie Secteur résidentiel Tableau 35
+Retour à la liste des tableaux
+Tableau précédent
+Tableau suivant
+«
+2000-2017
+2018-2023
+ Télécharger
+Secteur résidentiel
+Québec1
+Tableau 35 : Consommation d'énergie secondaire et émissions de GES des maisons unifamiliales par utilisation finale
+ 	2000	 	2018	2019	2020	2021	2022	2023
+Consommation totale d'énergie des maisons unifamiliales (PJ)	180.1	 	202.4	200.6	194.4	191.4	199.5	188.9
+
+Consommation d'énergie par utilisation finale (PJ)
+Chauffage des locaux	121.1	 	137.3	137.6	125.5	122.2	129.2	115.8
+Chauffage de l'eau	26.0	 	23.6	23.8	25.3	25.3	25.7	26.2
+Appareils ménagers	23.3	 	25.0	25.4	27.2	27.5	28.2	29.2
+Éclairage	8.9	 	9.2	9.2	9.8	9.8	10.0	10.3
+Climatisation	0.8	 	7.3	4.6	6.6	6.4	6.3	7.3
+
+Part (%)
+Chauffage des locaux	67.2	 	67.8	68.6	64.6	63.9	64.8	61.3
+Chauffage de l'eau	14.4	 	11.7	11.9	13.0	13.2	12.9	13.9
+Appareils ménagers	12.9	 	12.4	12.7	14.0	14.4	14.2	15.5
+Éclairage	4.9	 	4.6	4.6	5.0	5.1	5.0	5.5
+Climatisation	0.5	 	3.6	2.3	3.4	3.4	3.2	3.9
+
+Activité
+Surface de plancher totale (millions m2)	182.5	 	250.5	252.9	255.0	257.8	260.0	261.4
+Nombre total de ménages (milliers)	1 332.9	 	1 631.8	1 651.6	1 670.5	1 689.4	1 708.7	1 728.1
+Intensité énergétique (GJ/m2)	0.99	 	0.81	0.79	0.76	0.74	0.77	0.72
+Intensité énergétique (GJ/ménage)	135.1	 	124.1	121.5	116.4	113.3	116.8	109.3
+Émissions totales de GES des maisons unifamiliales excluant l'électricité (Mt éq CO2)	3.8	 	2.6	2.5	2.2	2.2	2.3	2.1
+
+Émissions de GES par utilisation finale (Mt éq CO2)
+Chauffage des locaux	3.4	 	2.4	2.4	2.1	2.1	2.2	1.9
+Chauffage de l'eau	0.4	 	0.1	0.1	0.1	0.1	0.1	0.1
+Appareils ménagers	0.0	 	0.0	0.0	0.0	0.0	0.0	0.0
+Éclairage	0.0	 	0.0	0.0	0.0	0.0	0.0	0.0
+Climatisation	0.0	 	0.0	0.0	0.0	0.0	0.0	0.0
+
+Part (%)
+Chauffage des locaux	89.0	 	94.7	94.4	93.6	93.2	93.7	93.5
+Chauffage de l'eau	10.9	 	4.6	4.9	5.5	5.9	5.4	5.6
+Appareils ménagers	0.1	 	0.7	0.8	0.9	1.0	0.9	0.9
+Éclairage	0.0	 	0.0	0.0	0.0	0.0	0.0	0.0
+Climatisation	0.0	 	0.0	0.0	0.0	0.0	0.0	0.0
+Intensité en GES (tonnes/TJ)	21.2	 	12.6	12.6	11.4	11.5	11.6	10.9
+Indice de degrés−jours de chauffage	0.97	 	0.97	1.00	0.87	0.84	0.90	0.81
+Indice de degrés−jours de réfrigération	0.78	 	1.86	1.23	1.71	1.74	1.46	1.46
+
+Notes en bas de page:
+
+
+1) Les données sur les émissions de GES sont présentées excluant les émissions de GES liées à la production d’électricité seulement.
+
+ Télécharger
+Retour à la liste des tableaux
+Tableau précédent
+Tableau suivant
+«
+2000-2017
+2018-2023
+Base de données nationale sur la consommation d'énergie
+Accueil
+Bases de données
+Publications BNCÉ
+Répertoire des programmes
+Glossaire
+Énergie
+Éfficacité énergétique
+Efficacité énergétique pour les maisons
+Produits éconergétiques
+Calculateurs d’économies
+Transports
+Carburants de remplacement
+Efficacité énergétique des bâtiments
+Efficacité énergétique pour l'industrie
+Collectivités et infrastructures
+Notre organisation
+Statistiques de la consommation d'énergie
+Règlements et normes
+À propos de ce site
+Avis Transparence
+À propos de nous
+Notre sous-ministre
+Lois et règlements
+Possibilités de carrières
+Publications et rapports
+Média
+Communiqués
+Avis aux médias
+Galerie de photos
+Contactez-nous
+Trouvez un(e) employé(e)
+Restez branchés
+Twitter
+YouTube
+Fils RSS
+Pied de page du gouvernement du Canada
+SANTÉ VOYAGE SERVICE CANADA EMPLOIS ÉCONOMIE
+Canada.ca
+ 

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-ontario-droits-cession-immobiliere",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/document/droits-de-cession-immobiliere",
+  "finalUrl": "https://www.ontario.ca/fr/document/droits-de-cession-immobiliere",
+  "capturedAt": "2026-11-30T15:29:10.983Z",
+  "httpStatus": 200,
+  "title": "Droits de cession immobilière | ontario.ca",
+  "contentType": "text/html; charset=UTF-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "c400024f04aed35c66dbbafc01db38015dc7f119f37cc0566100d4fea6a5b333",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

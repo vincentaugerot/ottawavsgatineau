@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-finances-quebec-bulletin-2026-2-page-4",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-2.pdf",
+  "finalUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-2.pdf",
+  "capturedAt": "2026-11-30T15:35:23.177Z",
+  "httpStatus": 200,
+  "title": "Bulletin d'information 2026-2",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 4,
+  "pdfPageCount": 5,
+  "fileSha256": "0386e87def081183d1f0fc71cf5926f007cc2b8587054f9039bb54f7de80a0bc",
+  "textSha256": "d0e6ca705f974dd98a4d5d8861b9a5c13d9f39c514c5fd3d0a405b80bb3c4b32",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-ottawa-redevances-eau-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://documents.ottawa.ca/sites/default/files/2026%20Annual%20Water%20Bill%20Insert%20FR.pdf",
+  "finalUrl": "https://documents.ottawa.ca/sites/default/files/2026%20Annual%20Water%20Bill%20Insert%20FR.pdf",
+  "capturedAt": "2026-11-30T15:27:57.026Z",
+  "httpStatus": 200,
+  "title": "2026-0055_Annual Water Bill Insert_8.5x14_FR.pdf",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 1,
+  "pdfPageCount": 2,
+  "fileSha256": "889fead7962c602eb1b771ba008b158af0c97d8f02743162028943992fc5ac11",
+  "textSha256": "1d73c19c62327b7efb3a6402b18fecf5ae19878169796d9007b69c415d135351",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "2026-11-30-statcan-ipln-ottawa-gatineau",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/18100205-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/18100205-fra.zip",
+  "capturedAt": "2026-11-30T15:29:30.579Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "5bbf930ec0458b70324c452e4cf35ddbc89f8afaafaba00026ed5fef169be038",
+  "textSha256": "0359f510d49862da20be7ee55aa0d3f35aa0406b8b15c85345c09ec1483651c2",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.10.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "18100205.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2016-01",
+          "2016-12",
+          "2025-01",
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10"
+        ]
+      },
+      {
+        "column": "GÉO",
+        "values": [
+          "Ottawa-Gatineau, partie Ontario, Ontario/Québec",
+          "Ottawa-Gatineau, partie Québec, Ontario/Québec"
+        ]
+      },
+      {
+        "column": "Indices des prix des logements neufs",
+        "values": [
+          "Total (maison et terrain)"
+        ]
+      }
+    ],
+    "csvRows": 26
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": null
+  }
+}

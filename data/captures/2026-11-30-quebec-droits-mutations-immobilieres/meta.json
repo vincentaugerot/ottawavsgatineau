@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-quebec-droits-mutations-immobilieres",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/fiscalite/droits-mutations-immobilieres",
+  "finalUrl": "https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/fiscalite/droits-mutations-immobilieres",
+  "capturedAt": "2026-11-30T15:34:22.997Z",
+  "httpStatus": 200,
+  "title": "Droits sur les mutations immobilières | Gouvernement du Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "3e78671d40983dd0bc4ab55056c539fcbc3a5e12abe7edd917184719e56e96cf",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

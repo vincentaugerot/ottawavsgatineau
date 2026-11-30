@@ -1,0 +1,34 @@
+{
+  "id": "2026-11-30-mamh-proportions-medianes",
+  "acquisition": "http",
+  "requestedUrl": "https://www.mamh.gouv.qc.ca/mediane/proportions_medianes.csv",
+  "finalUrl": "https://www.mamh.gouv.qc.ca/mediane/proportions_medianes.csv",
+  "capturedAt": "2026-11-30T15:23:54.051Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/octet-stream",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "847002ec03d8eb556fbd331d5ac8d2aa472bf808f03a2672687b250bb0ce62e7",
+  "textSha256": "905b286f8c8f1307c67814b73f3b1f3454fa7770491d13392b486753f50c0386",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.10.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": null,
+    "csvWhere": null,
+    "csvRows": null
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

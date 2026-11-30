@@ -1,0 +1,48 @@
+{
+  "id": "2026-11-30-statcan-utilisation-eau-potable-2024",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/38100271-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/38100271-fra.zip",
+  "capturedAt": "2026-11-30T15:50:57.540Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "a95aaec5670b05fdaa79b300e7a5250b2548d3ee10fc23f056bcd40727e4afc5",
+  "textSha256": "8826b3546a1b7791c4d9a88ec6af3e1a55707f134637f05bfdc6e7335dfa29d8",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.10.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "38100271.csv",
+    "csvWhere": [
+      {
+        "column": "PÉRIODE DE RÉFÉRENCE",
+        "values": [
+          "2024"
+        ]
+      },
+      {
+        "column": "GÉO",
+        "values": [
+          "Ontario",
+          "Québec"
+        ]
+      }
+    ],
+    "csvRows": 18
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": null
+  }
+}

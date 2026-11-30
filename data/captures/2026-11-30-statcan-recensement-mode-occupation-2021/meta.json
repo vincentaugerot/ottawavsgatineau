@@ -1,0 +1,73 @@
+{
+  "id": "2026-11-30-statcan-recensement-mode-occupation-2021",
+  "acquisition": "http",
+  "requestedUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100239-fra.zip",
+  "finalUrl": "https://www150.statcan.gc.ca/n1/tbl/csv/98100239-fra.zip",
+  "capturedAt": "2026-11-30T15:43:44.718Z",
+  "httpStatus": 200,
+  "title": null,
+  "contentType": "application/zip",
+  "kind": "csv",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": "15145de8e4a3e5421169ecda87551e36fb2bbc704b197ed458942ae04eb76a67",
+  "textSha256": "7948624c6023f218ec8a048df6aaab28262979ec2e7342df931661b621c4641e",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "request": {
+    "userAgent": "ottawavsgatineau-capture/0.10.0 (+https://github.com/vincentaugerot/ottawavsgatineau)",
+    "zipEntry": "98100239.csv",
+    "csvWhere": [
+      {
+        "column": "GÉO",
+        "values": [
+          "Ontario",
+          "Québec"
+        ]
+      },
+      {
+        "column": "Statut de copropriété (3)",
+        "values": [
+          "Total - Statut de copropriété"
+        ]
+      },
+      {
+        "column": "Nombre de chambres à coucher (6)",
+        "values": [
+          "Total - Nombre de chambres à coucher"
+        ]
+      },
+      {
+        "column": "Taille du ménage (8)",
+        "values": [
+          "Total - Taille du ménage"
+        ]
+      },
+      {
+        "column": "Statistiques (3C)",
+        "values": [
+          "Nombre de ménages privés"
+        ]
+      },
+      {
+        "column": "Type de construction résidentielle (10)",
+        "values": [
+          "Total – Type de construction résidentielle",
+          "Maison individuelle non attenante"
+        ]
+      }
+    ],
+    "csvRows": 4
+  },
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": null
+  }
+}

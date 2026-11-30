@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-gatineau-reglement-994-2025-page-13",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://docweb.gatineau.ca/Doc-Web/masson/documents/pdf/R%20994-2025.pdf",
+  "finalUrl": "https://docweb.gatineau.ca/Doc-Web/masson/documents/pdf/R%20994-2025.pdf",
+  "capturedAt": "2026-11-30T15:37:44.329Z",
+  "httpStatus": 200,
+  "title": "Règlement numéro 963-2024",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 13,
+  "pdfPageCount": 21,
+  "fileSha256": "40be5a45c89d214553a800f4370de15588fdf139a85c90a4d68ec59c4cc3ec89",
+  "textSha256": "96aa896d1f7abd3971b54c463a23eb6ecc97f18c6f6e0422624a64123143e1d5",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

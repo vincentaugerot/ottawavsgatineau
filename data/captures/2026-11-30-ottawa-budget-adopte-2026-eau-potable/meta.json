@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://documents.ottawa.ca/sites/default/files/2026%20Adopted%20Budget%20Book%20French%20Condensed.pdf",
+  "finalUrl": "https://documents.ottawa.ca/sites/default/files/2026%20Adopted%20Budget%20Book%20French%20Condensed.pdf",
+  "capturedAt": "2026-11-30T15:50:47.198Z",
+  "httpStatus": 200,
+  "title": "2026 Adopted Budget Book French Condensed",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": 175,
+  "pdfPageCount": 416,
+  "fileSha256": "b9e50ebc16fff76c55a80dfb929a78380dca58bed0d7785aa796bfb438782cdb",
+  "textSha256": "dbb02dd49985afa091cc84243193dd7ffb976ce0094d88ec31ca691eff4af115",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

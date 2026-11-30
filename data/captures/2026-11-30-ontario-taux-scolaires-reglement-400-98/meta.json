@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-30-ontario-taux-scolaires-reglement-400-98",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.ontario.ca/fr/lois/reglement/980400",
+  "finalUrl": "https://www.ontario.ca/lois/reglement/980400",
+  "capturedAt": "2026-11-30T15:50:38.951Z",
+  "httpStatus": 200,
+  "title": "Règl. de l'Ont. 400/98 QUESTIONS FISCALES - TAUX SCOLAIRES | ontario.ca",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": "h1",
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "214a211e32b9a0038faa17d3115c007447451ff366b8803b8f38cd89ce5b1547",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
