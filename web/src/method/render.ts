@@ -13,7 +13,7 @@ import { formatDate, formatMoney, formatNumber, formatSignedMoney } from "../for
 import { sourceAnchor, type Messages } from "../i18n/index.ts";
 import { escapeHtml as esc, fill } from "../simulator/render.ts";
 import type { Oracle, OracleComparison, ReferenceCase } from "./cases.ts";
-import { cashFlow, posteOf, postes, type Poste } from "./postes.ts";
+import { cashFlow, posteOf, postes, purchase, type Poste } from "./postes.ts";
 
 type Source = Schemas["SourceDto"];
 type Citation = Source["citations"][number];
@@ -223,6 +223,7 @@ export function renderPoste(view: MethodView, poste: Poste, context: MethodConte
   const hasOracle = cases.some((item) => item.oracles.some((oracle) => comparisonsOf(oracle, poste).length > 0));
   const notes = [
     poste === cashFlow ? `<p>${esc(p.cashFlow)}</p>` : "",
+    poste === purchase ? `<p>${esc(p.purchase)}</p>` : "",
     hasOracle ? `<p class="help">${esc(p.withinDollar)}</p>` : `<p class="mt-no-oracle" data-no-oracle>${esc(p.noOracle)}</p>`,
     poste === "rent" ? `<p><a href="${esc(context.neighbourhoodsHref)}">${esc(p.neighbourhoods)}</a></p>` : "",
   ].join("");

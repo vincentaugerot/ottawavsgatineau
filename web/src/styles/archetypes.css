@@ -43,8 +43,8 @@
 .ld-all[open] > summary { margin-bottom: var(--space-md); }
 .ld-body .detail-grid { margin-top: 0; }
 .arch-page details.citations > summary { min-height: 32px; display: flex; align-items: center; font: 400 var(--text-sm)/1.2 var(--font-body); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
-.arch-page .cash-flow details > summary, .arch-page .all-assumptions details > summary { min-height: 44px; display: flex; align-items: center; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
-.arch-page .all-assumptions details[open] > summary, .arch-page .cash-flow details[open] > summary { margin-bottom: var(--space-sm); }
+.arch-page .cash-flow details > summary, .arch-page .purchase-sheet > details > summary, .arch-page .all-assumptions details > summary { min-height: 44px; display: flex; align-items: center; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
+.arch-page .all-assumptions details[open] > summary, .arch-page .cash-flow details[open] > summary, .arch-page .purchase-sheet > details[open] > summary { margin-bottom: var(--space-sm); }
 
 /* The reference cases */
 .arch-cases { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); }

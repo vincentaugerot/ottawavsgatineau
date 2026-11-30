@@ -9,15 +9,17 @@ using OttawaVsGatineau.Features.Comparison.GetHouseholdArchetypes;
 
 namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.GetHouseholdArchetypes;
 
-// GET /comparisons/archetypes?year= on the reference data embedded in the application (task 4.2): the five household archetypes of the
-// maintainer, each with its name, its description, its query string and its cases; then each archetype compared by GET /comparisons with
-// its query string, which gives on each side every line of its case exact to the cent, in the order of the case, and the cash flow of the
-// side where the adult works across the river. The expected amounts are read from the cases, never written here.
+// GET /comparisons/archetypes?year= on the reference data embedded in the application (task 4.2): the six household archetypes of the
+// maintainer (the sixth an owner, task 5.21), each with its name, its description, its query string and its cases; then each archetype
+// compared by GET /comparisons with its query string, which gives on each side every line of its case exact to the cent, in the order of
+// the case, the cash flow of the side where the adult works across the river, and the purchase of the house of an owner, apart. The expected amounts are read from the cases, never written here.
 public sealed class GetHouseholdArchetypesTests(PostgresDatabase database)
 {
     private const string Route = ComparisonModule.Route + "/archetypes";
 
     private static readonly string[] CashFlowPrefixes = ["withholding.", "settlement.", "instalments."];
+
+    private const string PurchasePrefix = "purchase.";
 
     [Fact]
     public async Task Lists_the_household_archetypes_of_the_year_with_their_name_their_query_and_their_cases()
@@ -33,6 +35,7 @@ public sealed class GetHouseholdArchetypesTests(PostgresDatabase database)
             ("famille-garderie", "ottawa-transport-family-85000-55000", "gatineau-transport-family-85000-55000"),
             ("navetteur", "ottawa-transport-single-55000", "gatineau-transport-commuter-55000"),
             ("cas-inverse", "ottawa-transport-commuter-55000", "gatineau-transport-single-55000"),
+            ("famille-proprietaire", "ottawa-owner-family-120000-0", "gatineau-owner-family-120000-0"),
         ]);
         var households = app.Services.GetRequiredService<HouseholdArchetypes>().Of(2026);
         archetypes.ShouldBe(
@@ -69,7 +72,9 @@ public sealed class GetHouseholdArchetypesTests(PostgresDatabase database)
             var served = comparison.Lines
                 .SelectMany(line => side == ComparisonNames.Ottawa ? line.Trace.Ottawa : line.Trace.Gatineau)
                 .Select(step => (step.LineId, step.Amount));
-            served.ShouldBe(lines.Where(line => !IsCashFlowLine(line.LineId)), $"{code}: {caseId}");
+            served.ShouldBe(lines.Where(line => !IsCashFlowLine(line.LineId) && !IsPurchaseLine(line.LineId)), $"{code}: {caseId}");
+            IReadOnlyList<StepDto> purchase = comparison.Purchase is { } bought ? side == ComparisonNames.Ottawa ? bought.Trace.Ottawa : bought.Trace.Gatineau : [];
+            purchase.Select(step => (step.LineId, step.Amount)).ShouldBe(lines.Where(line => IsPurchaseLine(line.LineId)), $"{code}: {caseId}");
             comparison.CashFlows.Where(cashFlow => cashFlow.Side == side).SelectMany(cashFlow => cashFlow.Trace)
                 .Select(step => (step.LineId, step.Amount))
                 .ShouldBe(lines.Where(line => IsCashFlowLine(line.LineId)), $"{code}: {caseId}");
@@ -116,6 +121,8 @@ public sealed class GetHouseholdArchetypesTests(PostgresDatabase database)
         var id = lineId.StartsWith("adult-", StringComparison.Ordinal) ? lineId[(lineId.IndexOf('.', StringComparison.Ordinal) + 1)..] : lineId;
         return CashFlowPrefixes.Any(prefix => id.StartsWith(prefix, StringComparison.Ordinal));
     }
+
+    private static bool IsPurchaseLine(string lineId) => lineId.StartsWith(PurchasePrefix, StringComparison.Ordinal);
 
     // Every line of the case, in the order of its file.
     private static (string LineId, decimal Amount)[] CaseLines(string id)

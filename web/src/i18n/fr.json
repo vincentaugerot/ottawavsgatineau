@@ -224,7 +224,8 @@
       "counterChecked": "relevé refait par le mainteneur le {date}",
       "comparison": "oracle {oracle}, cas {expected}, écart {gap}",
       "explanation": "Explication de l’écart : {explanation}",
-      "noCaseOracle": "Aucun oracle ne compare les lignes de ce poste pour ce cas : elles se vérifient par sa feuille de calcul."
+      "noCaseOracle": "Aucun oracle ne compare les lignes de ce poste pour ce cas : elles se vérifient par sa feuille de calcul.",
+      "purchase": "Ce n’est pas un poste de ce qu’il reste : l’achat de la maison coûte une seule fois, l’année de l’achat, et le résultat le montre à part, comme la trésorerie. Ses lignes sont dans les cas des propriétaires."
     },
     "methods": {
       "heading": "Les méthodes des estimations",
@@ -244,9 +245,9 @@
     },
     "notCovered": {
       "heading": "Ce que le site ne couvre pas",
-      "lead": "Le site compare un foyer de salariés locataires qui vit toute l’année d’un côté de la rivière. Il ne compte pas :",
+      "lead": "Le site compare un foyer de salariés, locataire ou propriétaire, qui vit toute l’année d’un côté de la rivière. Il ne compte pas :",
       "items": {
-        "owners": "les propriétaires : l’achat, la taxe de bienvenue et les droits de cession immobilière, l’impôt foncier ;",
+        "mortgage": "l’hypothèque et l’assurance habitation d’un propriétaire, qui dépendent de la mise de fonds, du taux obtenu et de l’assureur, pas du côté de la rivière ;",
         "incomes": "les travailleurs autonomes, les revenus de placement, les retraités et les étudiants ;",
         "arrival": "l’année d’arrivée, une résidence partielle, et le délai de carence de l’assurance maladie en dollars (au-delà de l’argent le décrit) ;",
         "municipalities": "les autres municipalités de la région, comme Chelsea, Cantley ou Rockland ;",

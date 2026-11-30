@@ -61,8 +61,11 @@ public static class ComparisonNames
 
     public const string ReverseCommuter = "cas-inverse";
 
+    // The household of the maintainer as an owner (task 5.21; decision of the maintainer of 2026-11-30, docs/design/maquette/README.md).
+    public const string OwnerFamily = "famille-proprietaire";
+
     // Every code of a household archetype, in the order that GET /comparisons/archetypes lists them.
-    public static readonly IReadOnlyList<string> Archetypes = [SinglePerson, CoupleWithoutChildren, FamilyWithChildcare, Commuter, ReverseCommuter];
+    public static readonly IReadOnlyList<string> Archetypes = [SinglePerson, CoupleWithoutChildren, FamilyWithChildcare, Commuter, ReverseCommuter, OwnerFamily];
 
     // The name that the site shows of each household archetype, and its description, by its code: texts, not cited values, as the names
     // of the neighbourhoods in HousingNames. A description says who the household is, never a figure: the income, the ages, the days and
@@ -85,6 +88,9 @@ public static class ComparisonNames
         [ReverseCommuter] = (
             "Navetteur vers Gatineau",
             "Une personne seule, sans enfant, dont l'employeur est à Gatineau et qui se rend au bureau en transport en commun, en télétravail les autres jours, locataire d'un appartement d'une chambre au loyer moyen de sa ville, chauffage compris, sans auto : à Ottawa, elle traverse la rivière pour travailler."),
+        [OwnerFamily] = (
+            "Famille propriétaire",
+            "Un couple dont un seul adulte est salarié, employé du côté de la rivière où la famille habite, et leur enfant d'âge scolaire, propriétaires d'une maison unifamiliale existante achetée dans l'année, au prix qu'elle coûte de chaque côté, qui n'est pas leur premier logement, avec une auto."),
     };
 
     // The name that the site shows of the household archetype of that code; null for any other code.

@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using OttawaVsGatineau.Domain.Comparison;
 using OttawaVsGatineau.Domain.Housing;
+using OttawaVsGatineau.Domain.Taxation;
 using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
@@ -12,7 +13,7 @@ using OttawaVsGatineau.Tests.Features.Taxation;
 
 namespace OttawaVsGatineau.Tests.Features.Comparison;
 
-// The household archetypes built from the real reference data (task 4.2): the five of the maintainer for each year that a comparison
+// The household archetypes built from the real reference data (task 4.2): the six of the maintainer for each year that a comparison
 // covers, each with the reference case of each side whose household it is, without workplace on a side whose case works there. Their
 // lines on each side, exact to the cent, are compared by HTTP (GetHouseholdArchetypesTests).
 public sealed class HouseholdArchetypesTests
@@ -39,7 +40,7 @@ public sealed class HouseholdArchetypesTests
     }
 
     [Fact]
-    public void Lists_the_five_household_archetypes_of_the_maintainer_with_their_cases()
+    public void Lists_the_six_household_archetypes_of_the_maintainer_with_their_cases()
     {
         Archetypes.Of(2026).Select(archetype => (archetype.Code, archetype.OttawaCase, archetype.GatineauCase)).ShouldBe(
         [
@@ -48,14 +49,15 @@ public sealed class HouseholdArchetypesTests
             ("famille-garderie", "ottawa-transport-family-85000-55000", "gatineau-transport-family-85000-55000"),
             ("navetteur", "ottawa-transport-single-55000", "gatineau-transport-commuter-55000"),
             ("cas-inverse", "ottawa-transport-commuter-55000", "gatineau-transport-single-55000"),
+        ("famille-proprietaire", "ottawa-owner-family-120000-0", "gatineau-owner-family-120000-0"),
         ]);
     }
 
     public static TheoryData<string> Codes() => [.. ComparisonNames.Archetypes];
 
     // The household of each case is that of the archetype on its side: its adults with their income and their public transit, the
-    // workplace of each adult or, without one, the city of the side, its children and their childcare, its dwelling in the average of the
-    // city, and its cars.
+    // workplace of each adult or, without one, the city of the side (none for an adult without employment income, who has no employer), its children and their childcare, its dwelling in the average of the
+    // city or its house (task 5.21), and its cars.
     [Theory]
     [MemberData(nameof(Codes))]
     public void Is_the_household_of_the_case_of_each_side(string code)
@@ -66,16 +68,26 @@ public sealed class HouseholdArchetypesTests
         foreach (var (caseId, side) in new[] { (archetype.OttawaCase, ComparisonNames.Ottawa), (archetype.GatineauCase, ComparisonNames.Gatineau) })
         {
             ReferenceCase.AdultsOf(caseId).ShouldBe(
-                [.. household.Adults.Select(adult => (adult.EmploymentIncome, (string?)(adult.Workplace is { } workplace ? ComparisonNames.NameOf(workplace) : side)))],
+                [.. household.Adults.Select(adult => (adult.EmploymentIncome, adult.Workplace is { } workplace ? ComparisonNames.NameOf(workplace) : adult.EmploymentIncome == Money.Zero ? null : side))],
                 caseId);
             ReferenceCase.TransitOf(caseId).ShouldBe([.. household.Adults.Select(adult => adult.Transit?.TeleworkDaysPerWeek)], caseId);
             ReferenceCase.ChildrenOf(caseId).ShouldBe(
                 [.. household.Children.Select(child => (child.Age, child.Childcare is { } care ? ((int, bool, decimal?)?)(care.DaysPerWeek, care.Subsidized, care.DailyRate?.Amount) : null))],
                 caseId);
-            var dwelling = household.Dwelling.ShouldNotBeNull();
-            dwelling.NeighbourhoodIn(City.Ottawa).ShouldBeNull();
-            dwelling.NeighbourhoodIn(City.Gatineau).ShouldBeNull();
-            ReferenceCase.DwellingOf(caseId).ShouldBe((HousingNames.NameOf(dwelling.Bedrooms), (string?)null, dwelling.HeatingIncluded), caseId);
+            if (household.Home is { } home)
+            {
+                household.Dwelling.ShouldBeNull();
+                ReferenceCase.DwellingOf(caseId).ShouldBeNull(caseId);
+                ReferenceCase.HomeOf(caseId).ShouldBe(home, caseId);
+            }
+            else
+            {
+                var dwelling = household.Dwelling.ShouldNotBeNull();
+                dwelling.NeighbourhoodIn(City.Ottawa).ShouldBeNull();
+                dwelling.NeighbourhoodIn(City.Gatineau).ShouldBeNull();
+                ReferenceCase.DwellingOf(caseId).ShouldBe((HousingNames.NameOf(dwelling.Bedrooms), (string?)null, dwelling.HeatingIncluded), caseId);
+                ReferenceCase.HomeOf(caseId).ShouldBeNull(caseId);
+            }
             ReferenceCase.CarsOf(caseId).ShouldBe([.. household.Cars.Select(car => car.AnnualKilometres)], caseId);
         }
     }

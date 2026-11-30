@@ -199,3 +199,14 @@ Statut : maquette faite le 30 novembre 2026, au début de la tâche 5.21, en att
 4. **Un point au-delà de l'argent** : aucun point de `GET /sources/beyond-money` ne concerne un propriétaire (les loyers, l'auto, la garde, le transport des enfants...), et la tâche demande une hypothèse nouvelle qui mène à un point. Sinon : un point nouveau, par exemple l'assurance habitation ou les délais d'un achat, par une tâche de données (ses citations capturées), avant ou après le lancement. Recommandation : aucun lien dans 5.21, `assumptionPoints` inchangé et le « Résultat » le dit ; un point nouveau, s'il en faut un, par sa propre tâche.
 5. **La méthode** (sans maquette, comme 4.10) : « Impôt foncier et services municipaux » et « Achat de la maison » deux postes de la page, chacun avec ses six cas, leurs feuilles et leurs oracles fixes ; l'achat rangé à part comme la trésorerie ; « Ce que le site ne couvre pas » nomme l'hypothèque et l'assurance habitation, plus les propriétaires. À confirmer.
 6. **L'anglais** : les textes dans `en.json`, `/en/` toujours la mise en page seule et `noindex`, comme avant.
+
+### Décision du mainteneur
+
+Le 30 novembre 2026, le mainteneur valide la maquette et retient toutes les recommandations :
+
+1. Le choix « Non compté », « Locataire », « Propriétaire », le locataire avec une chambre d'office.
+2. L'achat dans sa section à part, sous la trésorerie, ses deux montants en dollars entiers et ses traces côte à côte.
+3. Un sixième foyer type, le foyer du mainteneur en propriétaire (les cas `ottawa-owner-family-120000-0` et `gatineau-owner-family-120000-0`), servi par `GET /comparisons/archetypes` et fait dans 5.21 : son bouton au simulateur, sa page, et les deux postes du propriétaire nommés sur la page de la méthode.
+4. Aucun lien nouveau dans `assumptionPoints` : aucun point au-delà de l'argent ne concerne un propriétaire ; un point nouveau, s'il en faut un, par sa propre tâche.
+5. La méthode : « Impôt foncier et services municipaux » et « Achat de la maison », chacun avec ses cas, l'achat à part comme la trésorerie ; « Ce que le site ne couvre pas » nomme l'hypothèque et l'assurance habitation, plus les propriétaires.
+6. L'anglais comme avant : les textes dans `en.json`, la mise en page seule et `noindex`.

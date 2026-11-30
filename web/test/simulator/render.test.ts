@@ -9,11 +9,12 @@ import {
   renderArchetypes,
   renderErrorSummary,
   renderFields,
+  renderPurchaseSection,
   renderResult,
   sortedLines,
   traceSummary,
 } from "../../src/simulator/render.ts";
-import { context, query, rentAssumption, response, step } from "../fixtures/comparison.ts";
+import { context, ownerResponse, query, rentAssumption, response, step } from "../fixtures/comparison.ts";
 
 describe("the result", () => {
   const html = renderResult({ response, query, selected: "taxes-and-contributions", side: "ottawa", fullTrace: false }, context);
@@ -100,6 +101,45 @@ describe("the result", () => {
   });
 });
 
+describe("the result of an owner (task 5.21)", () => {
+  const ownerQuery = "year=2026&income=55000&workplace=ottawa&ottawaHomePrice=400000&gatineauHomePrice=500000&firstHome=true";
+  const html = renderResult({ response: ownerResponse, query: ownerQuery, selected: "property-tax", side: "ottawa", fullTrace: false }, context);
+
+  it("describes the house of each side, and never names the rent that an owner does not pay", () => {
+    expect(householdText(ownerResponse, context)).toContain(
+      `Une maison achetée ${formatMoney(400000, { cents: false })} à Ottawa ou ${formatMoney(500000, { cents: false })} à Gatineau, premier logement.`,
+    );
+    expect(householdText({ ...ownerResponse, home: { ottawaPrice: 1, gatineauPrice: 2, firstHome: false } }, context)).toContain("pas un premier logement.");
+    expect(html).toContain('data-line-row="property-tax"');
+    expect(html).not.toContain("Loyer ou impôt foncier");
+    expect(renderResult({ response: { ...response, dwelling: null, lines: response.lines.filter((line) => line.id !== "rent") }, query, selected: "benefits", side: "ottawa", fullTrace: false }, context)).toContain(
+      "Loyer ou impôt foncier (aucun logement déclaré)",
+    );
+  });
+
+  it("shows the purchase apart, after the cash flow: what it costs once on each side, its traces, its assumptions and its sources", () => {
+    const purchase = renderPurchaseSection(ownerResponse, context);
+    expect(purchase).toContain('<h2 id="achat-titre">Achat de la maison</h2>');
+    expect(purchase).toContain(`data-purchase="ottawa">${formatMoney(-925, { cents: false })}</span>`);
+    expect(purchase).toContain(`data-purchase="gatineau">${formatMoney(-2111.13, { cents: false })}</span>`);
+    expect([...purchase.matchAll(/data-step="([^"]+)"/g)].map((match) => match[1])).toEqual([
+      "purchase.transfer-tax",
+      "purchase.first-home-refund",
+      "purchase.total",
+      "purchase.transfer-tax",
+      "purchase.total",
+    ]);
+    expect(purchase).toContain(`${formatMoney(5610.5)}</td>`);
+    expect(purchase).toContain('<li data-assumption="home.purchase">L’achat est compté à part.</li>');
+    expect(purchase).not.toContain("home.mortgage-and-insurance");
+    expect(purchase).toContain(context.t.purchase.lead);
+    expect(purchase).toContain('<span class="level level--to-confirm">À confirmer</span>');
+    expect(html.indexOf('id="tresorerie"')).toBeLessThan(html.indexOf('id="achat"'));
+    expect(html.indexOf('id="achat"')).toBeLessThan(html.indexOf('id="hypotheses-titre"'));
+    expect(renderPurchaseSection(response, context)).toBe("");
+  });
+});
+
 describe("the form", () => {
   it("shows a field for each parameter of the household, and only the neighbourhoods that publish its bedrooms", () => {
     const html = renderFields(parseHousehold("year=2026&income=55000&workplace=ottawa&child=3,5,54&bedrooms=one-bedroom&heatingIncluded=true&car=12000&transitTeleworkDays=2"), {}, context);
@@ -142,6 +182,46 @@ describe("the form", () => {
     expect(summary).toContain('<a href="#child-0">Enfant 1</a> : Trop vieux pour la garde.');
     expect(summary).toContain("<li>Année du calcul : Une année des données.</li>");
     expect(renderErrorSummary({}, context)).toBe("");
+  });
+
+  it("asks how the household lives, then the fields of a tenant or of an owner (task 5.21)", () => {
+    const none = renderFields(parseHousehold("year=2026&income=55000"), {}, context);
+    expect(none).toContain('name="tenure-choice" id="tenure-choice-0" value="" checked');
+    expect(none).not.toContain('name="bedrooms-choice"');
+    expect(none).not.toContain('name="home-price-ottawa"');
+
+    const tenant = renderFields(parseHousehold("year=2026&income=55000&bedrooms=studio&heatingIncluded=false"), {}, context);
+    expect(tenant).toContain('name="tenure-choice" id="tenure-choice-1" value="tenant" checked');
+    expect(tenant).toContain('name="bedrooms-choice" id="bedrooms-choice-0" value="studio" checked');
+    expect(tenant).not.toContain('value="" checked><label for="bedrooms-choice');
+    expect(tenant).not.toContain('name="first-home"');
+
+    const owner = renderFields(parseHousehold("year=2026&income=55000&ottawaHomePrice=400000&gatineauHomePrice=&firstHome=true"), {}, context);
+    expect(owner).toContain('name="tenure-choice" id="tenure-choice-2" value="owner" checked');
+    expect(owner).toContain('<label for="home-price-ottawa">Prix de la maison à Ottawa</label>');
+    expect(owner).toContain('id="home-price-ottawa" name="home-price-ottawa" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="400000"');
+    expect(owner).toContain('id="home-price-gatineau" name="home-price-gatineau" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value=""');
+    expect(owner).toContain('<input type="checkbox" id="first-home" name="first-home" checked aria-describedby="first-home-help">');
+    expect(owner).not.toContain('name="bedrooms-choice"');
+    expect(owner).not.toContain('name="heating"');
+
+    const both = renderFields(parseHousehold("year=2026&income=1&bedrooms=studio&ottawaHomePrice=1&gatineauHomePrice=1"), {}, context);
+    expect(both).toContain('name="bedrooms-choice"');
+    expect(both).toContain('name="home-price-ottawa"');
+  });
+
+  it("shows each message of a 400 of the house under its field", () => {
+    const errors = { ottawaHomePrice: ["Le prix va de 50 000 $ à 10 000 000 $."], gatineauHomePrice: ["Vide."], firstHome: ["Ni true ni false."] };
+    const html = renderFields(parseHousehold("year=2026&income=1&ottawaHomePrice=1&gatineauHomePrice=&firstHome=oui"), errors, context);
+    expect(html).toContain('id="home-price-ottawa-error"');
+    expect(html).toContain('id="home-price-gatineau-error"');
+    expect(html).toContain('<input type="checkbox" id="first-home" name="first-home" aria-invalid="true" aria-describedby="first-home-help first-home-error">');
+    expect(html).toMatch(/id="first-home-error"><span class="field-error-prefix">Erreur :<\/span> Ni true ni false\.<\/p>/);
+
+    const summary = renderErrorSummary(errors, context);
+    expect(summary).toContain('<a href="#home-price-ottawa">Prix de la maison à Ottawa</a> : Le prix va de 50 000 $ à 10 000 000 $.');
+    expect(summary).toContain('<a href="#home-price-gatineau">Prix de la maison à Gatineau</a> : Vide.');
+    expect(summary).toContain('<a href="#first-home">Premier achat</a> : Ni true ni false.');
   });
 
   it("presses the archetype of the query, whatever the order of its parameters", () => {

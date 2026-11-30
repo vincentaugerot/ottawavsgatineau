@@ -120,16 +120,6 @@ export function readReferenceCases(year: number, folder: string = referenceCases
     throw new Error(`data/reference-cases/${year}/: no reference case for the year of the site.`);
   }
   return names
-    .map((name) => [name, JSON.parse(readFileSync(join(yearFolder, name), "utf8")) as unknown] as const)
-    .filter(([, json]) => !isOfAnOwner(json))
-    .map(([name, json]) => readCase(`${year}/${name}`, json, year));
+    .map((name) => readCase(`${year}/${name}`, JSON.parse(readFileSync(join(yearFolder, name), "utf8")) as unknown, year));
 }
 
-/**
- * Whether a case is that of an owner (task 5.19): the site sets those aside until task 5.21, which gives their lines property.* and
- * purchase.* their line item in src/method/postes.ts once the API serves it (task 5.20). The page then names them with the others.
- */
-function isOfAnOwner(json: unknown): boolean {
-  const household = (json as { readonly household?: { readonly housing?: unknown } } | null)?.household;
-  return household?.housing === "owner";
-}

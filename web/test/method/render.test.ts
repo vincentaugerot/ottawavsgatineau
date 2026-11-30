@@ -4,7 +4,7 @@ import { referenceCaseUrl } from "../../src/archetypes/render.ts";
 import { formatDate } from "../../src/format/canadian.ts";
 import { messagesOf } from "../../src/i18n/index.ts";
 import type { ReferenceCase } from "../../src/method/cases.ts";
-import { cashFlow, postes, type Poste } from "../../src/method/postes.ts";
+import { cashFlow, postes, purchase, type Poste } from "../../src/method/postes.ts";
 import {
   captureUrl,
   levelCounts,
@@ -205,6 +205,19 @@ describe("the page Méthode et sources", () => {
     expect(textOf(html)).toContain("le revenu de l’adulte 1");
     expect(html).toContain('<a href="/fr/foyers-types/navetteur/" data-archetype="navetteur">Foyer type : Navetteur</a>');
     expect(renderPoste(view, "transit", context)).toContain('data-archetype="navetteur"');
+  });
+
+  it("names the purchase of the house apart, as the API names it, and says why it is not a line item of what is left (task 5.21)", () => {
+    const html = renderPoste(view, purchase, context);
+    expect(html).toContain('<h3 id="poste-purchase-titre">Poste purchase</h3>');
+    expect(html).toContain(`<p>${fr.method.postes.purchase}</p>`);
+    expect(renderPoste(view, "property-tax", context)).toContain('<h3 id="poste-property-tax-titre">Poste property-tax</h3>');
+  });
+
+  it("names the mortgage among what the site does not cover, no longer the owners", () => {
+    const html = renderNotCovered(context);
+    expect(html).toContain(fr.method.notCovered.items.mortgage);
+    expect(html).not.toContain("les propriétaires :");
   });
 
   it("lists the methods of the estimates: the sources of authority D", () => {

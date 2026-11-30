@@ -116,6 +116,12 @@ test("shows on the page of each archetype the figures of GET /comparisons of its
       }
       await expect(page.locator(".lines tfoot td").nth(2)).toHaveText(formatSignedMoney(comparison.remaining.gap));
       await expect(page.locator(".cash-flow")).toHaveCount(comparison.cashFlows.length);
+      // The purchase of the house of an owner, apart (task 5.21).
+      await expect(page.locator("#achat")).toHaveCount(comparison.purchase ? 1 : 0);
+      for (const side of comparison.purchase ? (["ottawa", "gatineau"] as const) : []) {
+        await expect(page.locator(`[data-purchase="${side}"]`)).toHaveText(formatMoney(comparison.purchase?.[side] ?? 0, { cents: false }));
+        await expect(page.locator(`[data-purchase-trace="${side}"] [data-step]`)).toHaveCount(comparison.purchase?.trace[side].length ?? 0);
+      }
       await expect(page.locator("[data-assumptions] li")).toHaveCount(comparison.assumptions.length);
       await expect(page.locator("[data-result-edition]")).toContainText(comparison.edition.fingerprint.slice(0, 8));
 

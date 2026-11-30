@@ -574,8 +574,8 @@ describe("the French page Méthode et sources", () => {
     }
   });
 
-  it("says that no oracle checks the lines of the cost of living, and names the oracles of the others", () => {
-    const withoutOracle = ["rent", "electricity-and-heating", "sales-tax", "car", "transit"];
+  it("says that no oracle checks the lines of the cost of living and of the house (task 5.21), and names the oracles of the others", () => {
+    const withoutOracle = ["rent", "property-tax", "electricity-and-heating", "sales-tax", "car", "transit", "purchase"];
     for (const { poste, body } of postesOnPage) {
       expect(body.includes("data-no-oracle"), poste).toBe(withoutOracle.includes(poste));
       expect(body.includes('class="mt-oracle"'), poste).toBe(!withoutOracle.includes(poste));

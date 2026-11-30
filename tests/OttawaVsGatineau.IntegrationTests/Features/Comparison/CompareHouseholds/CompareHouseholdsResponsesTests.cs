@@ -32,7 +32,7 @@ public sealed class CompareHouseholdsResponsesTests(PostgresDatabase database)
         }
     }
 
-    // The five household archetypes of 2026 by the query that the site sends for each (ComparisonNames.QueryOf), the household that
+    // The six household archetypes of 2026 by the query that the site sends for each (ComparisonNames.QueryOf), the household that
     // the page of each archetype shows.
     private static IEnumerable<ApiRequest> Archetypes(IServiceProvider services) =>
         services.GetRequiredService<HouseholdArchetypes>().Of(int.Parse(Year, CultureInfo.InvariantCulture))

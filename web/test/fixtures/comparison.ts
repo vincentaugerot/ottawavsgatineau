@@ -107,3 +107,43 @@ export const response: Comparison = {
   edition: { years: [2026], fingerprint: "bef07c6e0123456789abcdef0123456789abcdef0123456789abcdef01234567" },
   confidenceOn: "2026-11-27",
 };
+
+/** The same household as an owner (task 5.21): its house in place of the rented dwelling, its line « Impôt foncier » in place of the rent, and its purchase apart. */
+export const ownerResponse: Comparison = {
+  ...response,
+  dwelling: null,
+  home: { ottawaPrice: 400000, gatineauPrice: 500000, firstHome: true },
+  lines: [
+    ...response.lines.filter((line) => line.id !== "rent"),
+    {
+      id: "property-tax",
+      label: "Impôt foncier et services municipaux",
+      direction: "paid",
+      ottawa: 4044.62,
+      gatineau: 4220.73,
+      gap: 176.11,
+      confidence: { level: "to-confirm", oldestRecordedOn: "2026-11-30" },
+      sources: [],
+      trace: { ottawa: [step("property.total", 4044.62)], gatineau: [step("property.total", 4220.73)] },
+    },
+  ],
+  assumptions: [
+    ...response.assumptions.filter((assumption) => assumption.id !== "housing.rent-source"),
+    { id: "home.mortgage-and-insurance", text: "L’hypothèque n’est pas comptée.", lines: ["property-tax"] },
+    { id: "home.purchase", text: "L’achat est compté à part.", lines: ["purchase"] },
+  ],
+  purchase: {
+    id: "purchase",
+    label: "Achat de la maison",
+    direction: "paid",
+    ottawa: -925,
+    gatineau: -2111.13,
+    gap: -1186.13,
+    confidence: { level: "to-confirm", oldestRecordedOn: "2026-11-24" },
+    sources: [source],
+    trace: {
+      ottawa: [step("purchase.transfer-tax", 4475), step("purchase.first-home-refund", 4000), step("purchase.total", -925)],
+      gatineau: [step("purchase.transfer-tax", 5610.5), step("purchase.total", -2111.13)],
+    },
+  },
+};

@@ -60,7 +60,7 @@ describe("the reference cases read at build time", () => {
     expect(readReferenceCases(2026, folder).map((item) => item.id)).toEqual(["ottawa-single-55000"]);
   });
 
-  it("set aside the cases of an owner until task 5.21 gives their lines a line item of the page", () => {
+  it("read the cases of an owner with the others, since task 5.21 gives their lines their line items", () => {
     const root = mkdtempSync(join(tmpdir(), "owner-cases-"));
     const folder = join(root, "data", "reference-cases");
     mkdirSync(join(folder, "2026"), { recursive: true });
@@ -68,8 +68,8 @@ describe("the reference cases read at build time", () => {
     const owner = { ...minimal, id: "ottawa-owner-single-55000", worksheet: "docs/reference-cases/2026/ottawa-owner-single-55000.md", household: { description: "Un propriétaire.", housing: "owner" }, lines: [{ id: "property.total", amount: 1 }] };
     writeFileSync(join(folder, "2026", "ottawa-owner-single-55000.json"), JSON.stringify(owner));
 
-    expect(readReferenceCases(2026, folder).map((item) => item.id)).toEqual(["ottawa-single-55000"]);
-    expect(readReferenceCases(2026).some((item) => item.id.includes("-owner-"))).toBe(false);
+    expect(readReferenceCases(2026, folder).map((item) => item.id)).toEqual(["ottawa-owner-single-55000", "ottawa-single-55000"]);
+    expect(readReferenceCases(2026).filter((item) => item.id.includes("-owner-"))).toHaveLength(6);
   });
 
   it("tell which years hold cases: a folder with at least one case, the year of the site needing its own (task 5.2)", () => {

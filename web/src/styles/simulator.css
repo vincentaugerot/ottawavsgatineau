@@ -184,7 +184,7 @@
 .purchase-sheet .sides { padding-block: var(--space-lg) var(--space-md); }
 .purchase-traces { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); margin-top: var(--space-lg); }
 .purchase-traces .trace caption { font-size: var(--text-md); }
-.purchase-sheet details { margin-top: var(--space-md); }
+.purchase-sheet > details { margin-top: var(--space-md); }
 .purchase-sheet .help { margin-top: var(--space-sm); }
 @media (min-width: 60rem) { .purchase-traces { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-columns); } }
 .sim-result-col details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }

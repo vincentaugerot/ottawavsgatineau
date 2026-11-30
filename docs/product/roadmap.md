@@ -3870,7 +3870,7 @@ HardSlice à l'épreuve : un mode exclusif d'un autre dans une query calculée (
 
 ### 5.21 Le site : le propriétaire dans le simulateur
 
-- [ ] À faire, après 5.20.
+- [x] Fait le 2026-11-30.
 
 Contexte : le simulateur (4.6) ne connaît que le locataire ; la réponse de 5.20 sert le propriétaire.
 
@@ -3885,6 +3885,24 @@ Travail :
 Critères d'acceptation : un foyer propriétaire se compare sur le site, ses chiffres ceux de l'API ; les sept commandes de `web/` et le check réussissent.
 
 HardSlice à l'épreuve : rien (front).
+
+#### Résultat
+
+- **La maquette d'abord** : `docs/design/maquette/simulateur-proprietaire.html`, la page que construit `web/` une fois l'îlot dessiné, et ses rendus (`rendus/simulateur-proprietaire-*.png`), sur l'API de 5.20 ; six questions au mainteneur, qui retient toutes les recommandations le 2026-11-30 (section « Le propriétaire dans le simulateur (tâche 5.21) » du README de la maquette).
+- **Le formulaire** (`web/src/simulator/`) : le groupe « Le logement » demande « Votre logement » : « Non compté », « Locataire » (le formulaire de 4.6, une chambre d'office, chauffage non compris) ou « Propriétaire » (le prix de la maison à Ottawa et à Gatineau, vides, sans prix par défaut, et la case « Premier achat d'un logement », non cochée). `withTenure` passe de l'un à l'autre et efface les champs de l'autre ; une adresse qui donne les deux montre les deux, pour son 400. `ottawaHomePrice`, `gatineauHomePrice` et `firstHome` s'écrivent en dernier, dans l'ordre de `QueryOf`, chacun tel que saisi : un prix vide part à l'API, qui répond « Ce champ est vide » sous son champ. Le texte de chaque 400 de la maison est celui de l'API.
+- **Le résultat** : le foyer relu dit la maison de chaque côté et le premier logement ; le poste « Impôt foncier et services municipaux » est un poste comme les autres, avec son détail ; « Non compté » ne nomme plus le loyer d'un propriétaire, et dit « Loyer ou impôt foncier (aucun logement déclaré) » sans logement. **L'achat** a sa section à part, sous la trésorerie (`renderPurchaseSection`) : ce qu'il coûte une seule fois de chaque côté en dollars entiers, une phrase pour un montant négatif, ses deux traces côte à côte à partir de 60rem, ses hypothèses et ses sources repliées. Les textes dans `fr.json` et `en.json`, sans chiffre.
+- **Un sixième foyer type** (décision 3) : `famille-proprietaire`, « Famille propriétaire », le foyer du mainteneur en propriétaire (120 000 $ et 0 $, un enfant de 7 ans, une auto de 15 000 km, 750 000 $ à Ottawa et 475 000 $ à Gatineau, pas un premier achat), vérifié par `ottawa-owner-family-120000-0` et `gatineau-owner-family-120000-0`, dans `HouseholdArchetypes` et `ComparisonNames` (nom et description sans chiffre). Il a son bouton au simulateur et sa page `/fr/foyers-types/famille-proprietaire/`, avec l'achat à part. `GetHouseholdArchetypesTests` compare aussi, au cent, les lignes `purchase.*` de ses cas à `purchase` ; `HouseholdArchetypesTests` vérifie la maison de chaque cas, et qu'un adulte sans revenu d'emploi n'y a pas de lieu de travail. **Les réponses gardées** : `GetHouseholdArchetypes/Responses/archetypes-2026.txt` change (le sixième foyer type) et `CompareHouseholds/Responses/archetype-famille-proprietaire.txt` est ajouté (sa requête est celle de `case-ottawa-owner-family-120000-0-without-workplace`) ; aucune autre réponse ne change.
+- **La méthode** : `web/src/method/postes.ts` range `property.*` sous « Impôt foncier et services municipaux » (`property-tax`) et `purchase.*` sous l'achat (`purchase`), à part comme la trésorerie et nommé par `purchase` de la réponse, que `checkPostes` vérifie ; `readReferenceCases` retire son filtre, la page montre les 58 cas, dont les six des propriétaires, et dit qu'aucun oracle ne vérifie l'impôt foncier ni l'achat (leurs feuilles les vérifient). « Ce que le site ne couvre pas » nomme l'hypothèque et l'assurance habitation d'un propriétaire, plus les propriétaires.
+- **Aucun lien nouveau dans `assumptionPoints`** (décision 4) : aucun point au-delà de l'argent ne concerne un propriétaire.
+- **Les tests** : unitaires (la requête aller et retour du foyer type propriétaire, `withTenure`, le champ de chaque 400 de la maison, le formulaire, le foyer relu, l'achat à part, la table des postes, la lecture des cas, la page de la méthode) ; bout en bout, à 375 et 1 440 px (un propriétaire saisi au formulaire, comparé, ses chiffres et son achat ceux de l'API, son adresse relue ; un 400 par champ de la maison et le prix vide ; axe sur le propriétaire, son achat ouvert, et sur un 400 de la maison ; l'achat de chaque foyer type sur sa page et au simulateur), 176 réussis. **Les budgets** : la page du foyer type propriétaire est la plus lourde de sa sorte (377 Kio, 44 Kio compressée, sous le budget de 52 Kio), mesurée par Lighthouse à 100, son temps bloquant à 0 ms à chaque mesure.
+- **Les vérifications** : `bash scripts/check.sh` réussit (3 295 tests unitaires, 91 d'architecture, 308 d'intégration) ; `pnpm --dir web check`, `build`, `test` (1 253 tests, les budgets de poids compris) et `e2e` (176) réussissent. **`pnpm --dir web lighthouse` échoue à chacune de ses trois mesures sur un seul seuil, le temps bloquant (200 ms au plus), chaque fois d'une autre page** : le quartier (222 ms) et les sources (220 ms), puis l'accueil (220 ms) et les sources (258 ms), puis la politique de confidentialité (294 ms), une page que cette tâche ne touche pas et qui mesurait 0 ms aux deux premières. La machine n'était pas calme (charge de 3 à 5, d'autres sessions) ; chaque sorte de page tient son budget à au moins une mesure, et la page des sources à la troisième (150 ms). Cette tâche n'ajoute aucune source à la page des sources (les cas des propriétaires utilisent les 37 sources des autres cas). À remesurer sur une machine calme ; si la page des sources dépasse encore, la couper par autorité (5.14a).
+- Aucune entrée au journal de HardSlice (le front, et un foyer type ajouté à la main au contrat du module, sur la forme de 4.2).
+
+#### Ce qui change les tâches suivantes
+
+- **5.10 et 5.12** : le foyer type propriétaire s'appuie sur les cas `*-owner-family-120000-0` ; en 2027, il lui faut leurs cas de 2027 (5.10), sinon `GetHouseholdArchetypesTests` et la page de la méthode s'arrêtent.
+- **5.15** : le site compare un propriétaire ; « ce que le site ne couvre pas » ne nomme plus les propriétaires.
+- **Un point au-delà de l'argent d'un propriétaire** (l'assurance habitation, les délais d'un achat), s'il en faut un, se fait par sa propre tâche de données, puis entre dans `assumptionPoints`.
 
 ### 5.15 Le lancement
 

@@ -95,7 +95,7 @@ test("names each line item as the comparisons do, and links the cases of each ar
   const labels = new Map<string, string>();
   for (const archetype of archetypes) {
     const comparison = await fromApi<Comparison>(`/comparisons?${archetype.query}`);
-    for (const line of comparison.lines) {
+    for (const line of [...comparison.lines, ...(comparison.purchase ? [comparison.purchase] : [])]) {
       labels.set(line.id, line.label);
     }
   }

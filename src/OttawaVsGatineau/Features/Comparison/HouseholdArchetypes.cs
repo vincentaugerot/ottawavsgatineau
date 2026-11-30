@@ -9,6 +9,7 @@ namespace OttawaVsGatineau.Features.Comparison;
 // The household archetypes of every year that a comparison covers (docs/product/spec.md, section 5; task 4.2), built once, when the
 // application starts (AddComparisonModule, AddSingletonBuiltAtStart), from the years of ComparisonReference, the contract of the module
 // itself. The five archetypes chosen by the maintainer on 2026-11-27 (docs/product/roadmap.md, phase 4, "Avant de créer les tâches"),
+// and the sixth, the household of the maintainer as an owner, chosen on 2026-11-30 (task 5.21, docs/design/maquette/README.md),
 // in the order of ComparisonNames.Archetypes, each a household compared on both sides of the river by one request of GET /comparisons
 // (ComparisonNames.QueryOf), each side checked by a reference case of data/reference-cases/<year>/ (tasks 3.4, 3.13 and 4.1). A household
 // without workplace assumes, on each side, an employer of its own province: that is the employer of the case of each side. The households
@@ -45,8 +46,8 @@ public sealed class HouseholdArchetypes
         }));
     }
 
-    // The five archetypes of a year: adults without workplace but for the two who go to work by public transit, which needs it (task
-    // 3.14), each dwelling in the average of each city.
+    // The six archetypes of a year: adults without workplace but for the two who go to work by public transit, which needs it (task
+    // 3.14), each tenant dwelling in the average of each city, and the owner in a house at the price of the cases of task 5.19.
     private static IEnumerable<HouseholdArchetype> ArchetypesOf(int year)
     {
         // 55 000 $, one bedroom, heating included, without car or public transit.
@@ -103,5 +104,18 @@ public sealed class HouseholdArchetypes
                 dwelling: new Dwelling(Bedrooms.OneBedroom, null, null, heatingIncluded: true)),
             "ottawa-transport-commuter-55000",
             "gatineau-transport-single-55000");
+
+        // 120 000 $ and 0 $, a child of 7 years without childcare, one car of 15 000 km, a house of 750 000 $ in Ottawa and of 475 000 $ in
+        // Gatineau, not a first home: the household of the maintainer as an owner (task 5.19).
+        yield return new HouseholdArchetype(
+            ComparisonNames.OwnerFamily,
+            new Household(
+                year,
+                [new Adult(new Money(120_000m)), new Adult(Money.Zero)],
+                [new Child(7, null)],
+                cars: [new Car(15_000)],
+                home: new Home(new Money(750_000m), new Money(475_000m), firstHome: false)),
+            "ottawa-owner-family-120000-0",
+            "gatineau-owner-family-120000-0");
     }
 }

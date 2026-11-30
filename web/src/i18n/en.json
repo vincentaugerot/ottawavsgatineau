@@ -224,7 +224,8 @@
       "counterChecked": "record redone by the maintainer on {date}",
       "comparison": "oracle {oracle}, case {expected}, gap {gap}",
       "explanation": "Explanation of the gap: {explanation}",
-      "noCaseOracle": "No oracle compares the lines of this line item for this case: they are checked by its worksheet."
+      "noCaseOracle": "No oracle compares the lines of this line item for this case: they are checked by its worksheet.",
+      "purchase": "It is not a line item of what is left: buying the house costs once, in the year of the purchase, and the result shows it apart, like the cash flow. Its lines are in the cases of the owners."
     },
     "methods": {
       "heading": "The methods of the estimates",
@@ -244,9 +245,9 @@
     },
     "notCovered": {
       "heading": "What the site does not cover",
-      "lead": "The site compares a household of tenant employees who live all year long on one side of the river. It does not count:",
+      "lead": "The site compares a household of employees, tenant or owner, who live all year long on one side of the river. It does not count:",
       "items": {
-        "owners": "owners: the purchase, the land transfer tax, the property tax;",
+        "mortgage": "the mortgage and the home insurance of an owner, which depend on the down payment, the rate obtained and the insurer, not on the side of the river;",
         "incomes": "the self-employed, investment income, retirees and students;",
         "arrival": "the year of arrival, a partial residence, and the waiting period of health insurance in dollars (beyond money describes it);",
         "municipalities": "the other municipalities of the region, such as Chelsea, Cantley or Rockland;",

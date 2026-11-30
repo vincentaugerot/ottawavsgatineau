@@ -57,6 +57,21 @@ async function expectFigures(page: Page, comparison: Comparison): Promise<void> 
   }
   await expect(page.locator(".lines tfoot td").nth(2)).toHaveText(formatSignedMoney(comparison.remaining.gap));
   await expect(page.locator("[data-result-edition]")).toContainText(comparison.edition.fingerprint.slice(0, 8));
+  // The purchase of the house, apart (task 5.21): what it costs once on each side and each step of its trace.
+  const purchase = comparison.purchase;
+  await expect(page.locator("#achat")).toHaveCount(purchase ? 1 : 0);
+  if (purchase) {
+    await expect(page.locator("#achat-titre")).toHaveText(purchase.label);
+    for (const side of ["ottawa", "gatineau"] as const) {
+      expect(await textOf(page, `[data-purchase="${side}"]`)).toBe(formatMoney(purchase[side], { cents: false }));
+      const steps = page.locator(`[data-purchase-trace="${side}"] [data-step]`);
+      await expect(steps).toHaveCount(purchase.trace[side].length);
+      for (const [index, step] of purchase.trace[side].entries()) {
+        await expect(steps.nth(index)).toHaveAttribute("data-step", step.lineId);
+        await expect(steps.nth(index).locator("td.num")).toHaveText(formatMoney(step.amount));
+      }
+    }
+  }
 }
 
 test.describe("each household archetype opened by its address", () => {
@@ -182,6 +197,83 @@ test("writes the household of the form into the address, and compares it", async
   await expect(page.locator("#income-1")).toHaveCount(0);
 });
 
+test.describe("an owner (task 5.21)", () => {
+  test("chooses to own, gives the price of each side and a first home, and compares: the figures of the API, the purchase apart", async ({ page }) => {
+    await page.goto("/fr/");
+    await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+
+    await page.locator("label[for='tenure-choice-2']").click();
+    await expect(page.locator("[name='bedrooms-choice']")).toHaveCount(0);
+    await expect(page.locator("#home-price-ottawa")).toHaveValue("");
+    await expect(page.locator("#home-price-gatineau")).toHaveValue("");
+    await expect(page.locator("#first-home")).not.toBeChecked();
+    await page.locator("#home-price-ottawa").fill("400 000");
+    await page.locator("#home-price-gatineau").fill("500000");
+    await page.locator("label[for='first-home']").click();
+    await page.locator("label[for='workplace-0-choice-1']").click();
+    await page.getByRole("button", { name: "Comparer", exact: true }).click();
+    await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+
+    const query = new URL(page.url()).search.slice(1);
+    expect(query).toBe("year=2026&income=55000&workplace=ottawa&ottawaHomePrice=400000&gatineauHomePrice=500000&firstHome=true");
+    const { status, body } = await fromApi<Comparison>(`/comparisons?${query}`);
+    expect(status).toBe(200);
+    expect(body.home).toEqual({ ottawaPrice: 400000, gatineauPrice: 500000, firstHome: true });
+    await expectFigures(page, body);
+    await expect(page.locator("[data-household]")).toContainText(`${formatMoney(400000, { cents: false })} à Ottawa`);
+    await expect(page.locator("[data-not-counted]")).not.toContainText("Loyer");
+
+    // The line of the owner opens its detail like any other.
+    const property = body.lines.find((line) => line.id === "property-tax");
+    expect(property).toBeDefined();
+    await page.locator("[data-line='property-tax']").click();
+    await expect(page.locator("#detail-titre")).toHaveText(property?.label ?? "");
+    await expect(page.locator("[data-trace='ottawa'] [data-step]")).toHaveCount(property?.trace.ottawa.length ?? 0);
+
+    // Its address gives back the same household, and a tenant again drops the house.
+    await page.reload();
+    await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+    await expect(page.locator("#home-price-ottawa")).toHaveValue("400000");
+    await expect(page.locator("#first-home")).toBeChecked();
+    await page.locator("label[for='tenure-choice-1']").click();
+    await expect(page.locator("#home-price-ottawa")).toHaveCount(0);
+    await expect(page.locator("[data-share]")).toHaveValue(new URL("/fr/?year=2026&income=55000&workplace=ottawa&bedrooms=one-bedroom&heatingIncluded=false", page.url()).href);
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test("shows each 400 of the house under its field", async ({ page }) => {
+    const cases: readonly (readonly [string, Readonly<Record<string, string>>])[] = [
+      ["year=2026&income=55000&ottawaHomePrice=49999&gatineauHomePrice=10000001&firstHome=false", { ottawaHomePrice: "home-price-ottawa", gatineauHomePrice: "home-price-gatineau" }],
+      ["year=2026&income=55000&ottawaHomePrice=500000&gatineauHomePrice=abc&firstHome=false", { gatineauHomePrice: "home-price-gatineau" }],
+      ["year=2026&income=55000&ottawaHomePrice=500000&gatineauHomePrice=500000&firstHome=oui", { firstHome: "first-home" }],
+    ];
+    for (const [query, fields] of cases) {
+      await test.step(query, async () => {
+        const { status, body } = await fromApi<{ errors: Record<string, string[]> }>(`/comparisons?${query}`);
+        expect(status).toBe(400);
+        expect(Object.keys(body.errors).sort()).toEqual(Object.keys(fields).sort());
+        await opened(page, query, "invalid");
+        for (const [parameter, field] of Object.entries(fields)) {
+          await expect(page.locator(`#${field}-error`)).toContainText(body.errors[parameter]?.[0] ?? "-");
+          await expect(page.locator(`[data-errors] a[href="#${field}"]`)).toBeVisible();
+        }
+      });
+    }
+
+    // An owner who gives no price: the API says so under the field.
+    await page.goto("/fr/");
+    await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+    await page.locator("label[for='tenure-choice-2']").click();
+    await page.getByRole("button", { name: "Comparer", exact: true }).click();
+    await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "invalid");
+    await expect(page.locator("[data-errors]")).toBeFocused();
+    expect(new URL(page.url()).search).toBe("?year=2026&income=55000&ottawaHomePrice=&gatineauHomePrice=&firstHome=false");
+    await expect(page.locator("#home-price-ottawa-error")).toContainText("Ce champ est vide");
+  });
+});
+
 test("opens the detail of a line: its trace on each side, its assumptions and its sources with the values read", async ({ page }) => {
   const archetypes = await archetypesOf(page);
   const navetteur = archetypes.find((archetype) => archetype.code === "navetteur") ?? archetypes[0];
@@ -236,6 +328,15 @@ test.describe("accessibility (axe)", () => {
       await scan(page);
     }
     await opened(page, "year=2026&income=1000000.01&child=8,5&car=0", "invalid");
+    await scan(page);
+  });
+
+  test("an owner, its purchase apart open, and the errors of a 400 of the house (task 5.21)", async ({ page }) => {
+    await opened(page, "year=2026&income=55000&workplace=ottawa&ottawaHomePrice=400000&gatineauHomePrice=500000&firstHome=true");
+    await page.locator("[data-line='property-tax']").click();
+    await page.locator("#achat details").evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
+    await scan(page);
+    await opened(page, "year=2026&income=55000&ottawaHomePrice=49999&gatineauHomePrice=500000&firstHome=oui", "invalid");
     await scan(page);
   });
 });

@@ -19,7 +19,7 @@ import {
 } from "../archetypes/render.ts";
 import { archetypePathOf, locales, messagesOf, pathOf, type Locale } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
-import { renderAssumptionsSection, renderCashSection, renderSheet } from "../simulator/render.ts";
+import { renderAssumptionsSection, renderCashSection, renderPurchaseSection, renderSheet } from "../simulator/render.ts";
 
 interface Props {
   readonly locale: Locale;
@@ -74,6 +74,8 @@ const others = data.archetypes.filter((other) => other.archetype.code !== code);
         </section>
 
         <Fragment set:html={renderCashSection(response, context)} />
+
+        <Fragment set:html={renderPurchaseSection(response, context)} />
 
         <section class="arch-cases" aria-labelledby="cas-titre">
           <h2 id="cas-titre">{t.cases.heading}</h2>
