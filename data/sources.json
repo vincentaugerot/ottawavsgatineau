@@ -928,15 +928,6 @@
       "language": "fr"
     },
     {
-      "id": "hydro-quebec-prix-electricite",
-      "publisher": "Hydro-Québec",
-      "title": "Prix de l’électricité",
-      "url": "https://www.hydroquebec.com/residentiel/espace-clients/tarifs/prix-electricite.html",
-      "authority": "A",
-      "authorityJustification": "Page d’Hydro‑Québec sur ses tarifs : elle dit la hausse du 1er avril 2026 et que les nouveaux tarifs fixés par la Régie de l’énergie entrent en vigueur le 1er avril de chaque année.",
-      "language": "fr"
-    },
-    {
       "id": "oeb-hydro-ottawa-tarifs-2026",
       "publisher": "Commission de l’énergie de l’Ontario",
       "title": "Decision and Rate Order, EB-2024-0115, Hydro Ottawa Limited, Application for electricity distribution rates and other charges beginning January 1, 2026",
