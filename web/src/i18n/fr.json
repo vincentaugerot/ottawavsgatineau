@@ -401,7 +401,9 @@
       "neighbourhood": "Quartier à {city}",
       "heating": "Chauffage",
       "cars": "Les autos",
-      "car": "Auto {n}"
+      "car": "Auto {n}",
+      "homePrice": "Prix de la maison à {city}",
+      "firstHome": "Premier achat"
     },
     "groups": {
       "adults": "Les adultes",
@@ -443,12 +445,21 @@
       "rate": "Tarif journalier de la place"
     },
     "dwelling": {
-      "legend": "Le logement loué",
-      "none": "Pas de loyer compté",
+      "tenure": "Votre logement",
+      "none": "Non compté",
+      "tenant": "Locataire",
+      "owner": "Propriétaire",
+      "legend": "Le nombre de chambres",
       "neighbourhood": "Quartier à {city}",
       "average": "La moyenne de la ville",
       "help": "Seuls les quartiers où la SCHL publie un loyer de ce nombre de chambres.",
       "heating": "Chauffage compris dans le loyer"
+    },
+    "home": {
+      "price": "Prix de la maison à {city}",
+      "help": "Le prix de la maison visée de chaque côté, en dollars : le site n’en propose aucun. L’hypothèque et l’assurance habitation ne sont pas comptées.",
+      "firstHome": "Premier achat d’un logement",
+      "firstHomeHelp": "Le remboursement des droits de l’Ontario et les crédits d’impôt d’une première habitation, comptés dans l’achat."
     },
     "bedrooms": {
       "studio": "Studio",
@@ -495,7 +506,7 @@
     },
     "notCounted": {
       "childcare": "Garde des enfants (aucun enfant en garde)",
-      "rent": "Loyer (aucun logement déclaré)",
+      "rent": "Loyer ou impôt foncier (aucun logement déclaré)",
       "electricity-and-heating": "Électricité et chauffage (aucun logement déclaré)",
       "car": "Auto (aucune déclarée)",
       "transit": "Transport en commun (aucun trajet déclaré)"
@@ -527,6 +538,9 @@
       "average": "moyenne de la ville",
       "heatingIncluded": "chauffage compris",
       "heatingExcluded": "chauffage non compris",
+      "home": "Une maison achetée {ottawa} à Ottawa ou {gatineau} à Gatineau, {first}.",
+      "firstHome": "premier logement",
+      "notFirstHome": "pas un premier logement",
       "car": "Auto : {list} par an.",
       "cars": "Autos : {list} par an.",
       "kilometres": "{km} km",
@@ -590,6 +604,16 @@
       "balance": "solde dû le {date}",
       "notes": "Les notes de cette trésorerie",
       "sources": "Les sources de cette trésorerie"
+    },
+    "purchase": {
+      "kicker": "À part",
+      "lead": "Ce que l’achat de la maison coûte une seule fois de chaque côté, l’année de l’achat : les droits, moins le remboursement et les crédits d’un premier logement. Il ne change pas ce qu’il vous reste chaque année.",
+      "heading": "Une seule fois, l’année de l’achat",
+      "once": "L’achat coûte",
+      "caption": "{city}, l’achat de la maison",
+      "sign": "Un montant négatif : le remboursement et les crédits d’un premier logement dépassent les droits.",
+      "assumptions": "Les hypothèses de l’achat",
+      "sources": "Les sources de l’achat"
     },
     "assumptions": {
       "heading": "Les hypothèses de ce calcul",

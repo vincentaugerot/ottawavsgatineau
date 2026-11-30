@@ -401,7 +401,9 @@
       "neighbourhood": "Neighbourhood in {city}",
       "heating": "Heating",
       "cars": "The cars",
-      "car": "Car {n}"
+      "car": "Car {n}",
+      "homePrice": "Price of the house in {city}",
+      "firstHome": "First home"
     },
     "groups": {
       "adults": "The adults",
@@ -443,12 +445,21 @@
       "rate": "Daily rate of the space"
     },
     "dwelling": {
-      "legend": "The rented dwelling",
-      "none": "No rent counted",
+      "tenure": "Your home",
+      "none": "Not counted",
+      "tenant": "Tenant",
+      "owner": "Owner",
+      "legend": "Number of bedrooms",
       "neighbourhood": "Neighbourhood in {city}",
       "average": "The city average",
       "help": "Only the neighbourhoods where CMHC publishes a rent for this number of bedrooms.",
       "heating": "Heating included in the rent"
+    },
+    "home": {
+      "price": "Price of the house in {city}",
+      "help": "The price of the house you have in mind on each side, in dollars: the site suggests none. The mortgage and home insurance are not counted.",
+      "firstHome": "First home purchase",
+      "firstHomeHelp": "The Ontario land transfer tax refund and the first-time home buyers’ tax credits, counted in the purchase."
     },
     "bedrooms": {
       "studio": "Studio",
@@ -495,7 +506,7 @@
     },
     "notCounted": {
       "childcare": "Childcare (no child in childcare)",
-      "rent": "Rent (no dwelling declared)",
+      "rent": "Rent or property tax (no dwelling declared)",
       "electricity-and-heating": "Electricity and heating (no dwelling declared)",
       "car": "Car (none declared)",
       "transit": "Public transit (no commute declared)"
@@ -527,6 +538,9 @@
       "average": "city average",
       "heatingIncluded": "heating included",
       "heatingExcluded": "heating not included",
+      "home": "A house bought for {ottawa} in Ottawa or {gatineau} in Gatineau, {first}.",
+      "firstHome": "first home",
+      "notFirstHome": "not a first home",
       "car": "Car: {list} per year.",
       "cars": "Cars: {list} per year.",
       "kilometres": "{km} km",
@@ -590,6 +604,16 @@
       "balance": "balance due on {date}",
       "notes": "The notes of this cash flow",
       "sources": "The sources of this cash flow"
+    },
+    "purchase": {
+      "kicker": "Apart",
+      "lead": "What buying the house costs once on each side, in the year of the purchase: the duties, less the refund and the credits of a first home. It never changes what is left to you each year.",
+      "heading": "Once, in the year of the purchase",
+      "once": "The purchase costs",
+      "caption": "{city}, the purchase of the house",
+      "sign": "A negative amount: the refund and the credits of a first home exceed the duties.",
+      "assumptions": "The assumptions of the purchase",
+      "sources": "The sources of the purchase"
     },
     "assumptions": {
       "heading": "The assumptions of this calculation",

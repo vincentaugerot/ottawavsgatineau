@@ -43,7 +43,18 @@ export interface HouseholdState {
   readonly heatingIncluded: string;
   /** The annual mileage of each car. */
   readonly cars: readonly string[];
+  /** The house of an owner (task 5.20), exclusive of the rented dwelling: each value as written, or null when the query lacks it. */
+  readonly ottawaHomePrice: string | null;
+  readonly gatineauHomePrice: string | null;
+  /** `true`, `false`, or what the query writes, or null when it lacks it. */
+  readonly firstHome: string | null;
 }
+
+/** How the household lives, as its form shows it: no dwelling counted, a rented dwelling, or a house of its own. */
+export type Tenure = "" | "tenant" | "owner";
+
+/** The number of bedrooms that the form chooses when a person says it rents, the one of the archetypes that rent. */
+export const defaultBedrooms = "one-bedroom";
 
 export const defaultTeleworkDays = "2";
 export const defaultChildcareDays = "5";
@@ -79,7 +90,25 @@ export function parseHousehold(query: string): HouseholdState {
     gatineauNeighbourhood: search.get("gatineauNeighbourhood") ?? "",
     heatingIncluded: search.get("heatingIncluded") ?? "",
     cars: search.getAll("car"),
+    ottawaHomePrice: search.get("ottawaHomePrice"),
+    gatineauHomePrice: search.get("gatineauHomePrice"),
+    firstHome: search.get("firstHome"),
   };
+}
+
+/** Whether the household gives a house, even in part: its fields then show, for a 400 too. */
+export function hasHome(household: HouseholdState): boolean {
+  return household.ottawaHomePrice !== null || household.gatineauHomePrice !== null || household.firstHome !== null;
+}
+
+/** Whether the household gives a rented dwelling, even in part. */
+export function hasDwelling(household: HouseholdState): boolean {
+  return household.bedrooms !== "" || household.ottawaNeighbourhood !== "" || household.gatineauNeighbourhood !== "" || household.heatingIncluded !== "";
+}
+
+/** How the household lives: a house first, since an address that gives both is answered with a 400 under the price of the house. */
+export function tenureOf(household: HouseholdState): Tenure {
+  return hasHome(household) ? "owner" : hasDwelling(household) ? "tenant" : "";
 }
 
 function parseChild(token: string): ChildState {
@@ -92,6 +121,31 @@ function parseChild(token: string): ChildState {
     rate: rate ?? "",
     extra: extra.join(","),
   };
+}
+
+/**
+ * The household once a person chooses how it lives: a tenant gets the default number of bedrooms and the heating outside the rent,
+ * an owner the two prices to write, empty since the form has no default price (decision of the maintainer of 2026-11-30, task 5.17),
+ * and no first home. Each choice drops the fields of the others; choosing again what the household already is keeps them.
+ */
+export function withTenure(household: HouseholdState, tenure: Tenure): HouseholdState {
+  if (tenure === tenureOf(household) && !(hasHome(household) && hasDwelling(household))) {
+    return household;
+  }
+  const none = { bedrooms: "", ottawaNeighbourhood: "", gatineauNeighbourhood: "", heatingIncluded: "", ottawaHomePrice: null, gatineauHomePrice: null, firstHome: null };
+  if (tenure === "tenant") {
+    return { ...household, ...none, bedrooms: hasDwelling(household) && household.bedrooms !== "" ? household.bedrooms : defaultBedrooms, heatingIncluded: "false" };
+  }
+  if (tenure === "owner") {
+    return {
+      ...household,
+      ...none,
+      ottawaHomePrice: household.ottawaHomePrice ?? "",
+      gatineauHomePrice: household.gatineauHomePrice ?? "",
+      firstHome: household.firstHome ?? "false",
+    };
+  }
+  return { ...household, ...none };
 }
 
 /** The token of a child in the query: `3`, `3,5` or `3,5,54`. */
@@ -109,8 +163,8 @@ export function childToken(child: ChildState): string {
 
 /**
  * Writes the query string of a household, without its leading `?`, in the order of the API (that of the `query` of its household
- * archetypes): year, the first adult, the second, the children, the dwelling, the cars, then the public transit of each adult. The
- * commas of a child stay as they are.
+ * archetypes, that of QueryOf): year, the first adult, the second, the children, the dwelling, the cars, the public transit of each
+ * adult, then the house (task 5.20). The commas of a child stay as they are.
  */
 export function serializeHousehold(household: HouseholdState): string {
   const parts: string[] = [];
@@ -153,6 +207,15 @@ export function serializeHousehold(household: HouseholdState): string {
   if (second?.transit === true) {
     add("secondTransitTeleworkDays", second.telework);
   }
+  if (household.ottawaHomePrice !== null) {
+    add("ottawaHomePrice", household.ottawaHomePrice);
+  }
+  if (household.gatineauHomePrice !== null) {
+    add("gatineauHomePrice", household.gatineauHomePrice);
+  }
+  if (household.firstHome !== null) {
+    add("firstHome", household.firstHome);
+  }
   return parts.join("&");
 }
 
@@ -176,6 +239,9 @@ const fieldsByParameter: Readonly<Record<string, string>> = {
   gatineauNeighbourhood: "neighbourhood-gatineau",
   heatingIncluded: "heating",
   car: "cars",
+  ottawaHomePrice: "home-price-ottawa",
+  gatineauHomePrice: "home-price-gatineau",
+  firstHome: "first-home",
 };
 
 /** The id of the field of a parameter of a 400, or undefined for one without a field, such as the year. */

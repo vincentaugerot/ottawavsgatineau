@@ -11,9 +11,11 @@ import {
   normalizeQuery,
   parseHousehold,
   serializeHousehold,
+  withTenure,
   type AdultState,
   type ChildState,
   type HouseholdState,
+  type Tenure,
 } from "./household.ts";
 import {
   firstLine,
@@ -189,6 +191,11 @@ export function startSimulator(root: HTMLElement): void {
   form.addEventListener("input", (event) => {
     const target = event.target as HTMLInputElement;
     const value = target.value.replace(blanks, "");
+    if (target.name === "home-price-ottawa" || target.name === "home-price-gatineau") {
+      household = target.name === "home-price-ottawa" ? { ...household, ottawaHomePrice: value } : { ...household, gatineauHomePrice: value };
+      share.value = addressOf(serializeHousehold(household));
+      return;
+    }
     const match = /^(income|rate|mileage)-(\d+)$/.exec(target.name);
     if (match === null) {
       return;
@@ -232,13 +239,15 @@ export function startSimulator(root: HTMLElement): void {
       withChild(Number(match[1]), (child) => ({ ...child, days: value }));
     } else if ((match = /^place-(\d+)-choice$/.exec(name)) !== null) {
       withChild(Number(match[1]), (child) => ({ ...child, subsidized: value === "subsidized" }));
+    } else if (name === "tenure-choice") {
+      household = withTenure(household, value as Tenure);
     } else if (name === "bedrooms-choice") {
       household = {
         ...household,
         bedrooms: value,
         ottawaNeighbourhood: "",
         gatineauNeighbourhood: "",
-        heatingIncluded: value === "" ? "" : household.heatingIncluded === "" ? "false" : household.heatingIncluded,
+        heatingIncluded: household.heatingIncluded === "" ? "false" : household.heatingIncluded,
       };
     } else if (name === "neighbourhood-ottawa") {
       household = { ...household, ottawaNeighbourhood: value };
@@ -246,6 +255,8 @@ export function startSimulator(root: HTMLElement): void {
       household = { ...household, gatineauNeighbourhood: value };
     } else if (name === "heating") {
       household = { ...household, heatingIncluded: String(checked) };
+    } else if (name === "first-home") {
+      household = { ...household, firstHome: String(checked) };
     } else if (name === "car-count-choice") {
       const count = Number(value);
       household = { ...household, cars: Array.from({ length: count }, (_, index) => household.cars[index] ?? "") };

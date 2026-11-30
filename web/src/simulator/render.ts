@@ -9,7 +9,7 @@ import type { Schemas } from "../api/client.ts";
 import { formatDate, formatMoney, formatNumber, formatSignedMoney } from "../format/canadian.ts";
 import type { BeyondMoneyLink } from "../beyond-money/links.ts";
 import type { Messages } from "../i18n/index.ts";
-import { errorsOf, fieldOf, normalizeQuery, type HouseholdState } from "./household.ts";
+import { errorsOf, fieldOf, hasDwelling, hasHome, normalizeQuery, tenureOf, type HouseholdState } from "./household.ts";
 
 type Comparison = Schemas["ComparisonDto"];
 type Line = Schemas["LineItemDto"];
@@ -252,17 +252,41 @@ ${errorBlock(errors, field, context)}
     })
     .join("\n");
 
-  const dwelling = state.bedrooms !== "" || state.ottawaNeighbourhood !== "" || state.gatineauNeighbourhood !== "";
-  const heating = state.bedrooms !== "" || state.heatingIncluded !== "";
-  const bedrooms = segmented(
+  // The dwelling: how the household lives, then the fields of a tenant or of an owner. The fields of both show when the address
+  // gives both, for the 400 that answers it.
+  const tenure = segmented(
     errors,
     context,
-    "bedrooms",
-    "bedrooms-choice",
-    t.dwelling.legend,
-    [["", t.dwelling.none], ...Object.entries(t.bedrooms).map(([code, label]) => [code, label] as const)],
-    state.bedrooms,
+    "tenure",
+    "tenure-choice",
+    t.dwelling.tenure,
+    [
+      ["", t.dwelling.none],
+      ["tenant", t.dwelling.tenant],
+      ["owner", t.dwelling.owner],
+    ],
+    tenureOf(state),
   );
+  const rented = hasDwelling(state)
+    ? `${segmented(
+        errors,
+        context,
+        "bedrooms",
+        "bedrooms-choice",
+        t.dwelling.legend,
+        Object.entries(t.bedrooms).map(([code, label]) => [code, label] as const),
+        state.bedrooms,
+      )}
+<div class="pair">${neighbourhoodSelect(state, errors, context, "ottawa")}${neighbourhoodSelect(state, errors, context, "gatineau")}</div><p class="help">${esc(t.dwelling.help)}</p>
+<div class="heating-field${invalidClass(errors, "heating")}">${checkbox("heating", t.dwelling.heating, state.heatingIncluded === "true", invalid(errors, "heating"))}${errorBlock(errors, "heating", context)}</div>`
+    : "";
+  const firstHomeInvalid = errorsOf(errors, "first-home").length > 0;
+  const firstHomeDescription = `${firstHomeInvalid ? ' aria-invalid="true"' : ""} aria-describedby="first-home-help${firstHomeInvalid ? " first-home-error" : ""}"`;
+  const owned = hasHome(state)
+    ? `<div class="pair">${textField(errors, context, "home-price-ottawa", "home-price-ottawa", fill(t.home.price, { city: t.cities.ottawa }), state.ottawaHomePrice ?? "", t.units.dollars, "numeric")}${textField(errors, context, "home-price-gatineau", "home-price-gatineau", fill(t.home.price, { city: t.cities.gatineau }), state.gatineauHomePrice ?? "", t.units.dollars, "numeric")}</div>
+<p class="help">${esc(t.home.help)}</p>
+<div class="heating-field${invalidClass(errors, "first-home")}">${checkbox("first-home", t.home.firstHome, state.firstHome === "true", firstHomeDescription)}<p class="help" id="first-home-help">${esc(t.home.firstHomeHelp)}</p>${errorBlock(errors, "first-home", context)}</div>`
+    : "";
 
   const cars = state.cars
     .map(
@@ -308,9 +332,9 @@ ${errorBlock(errors, "children", context)}
 <button type="button" class="btn btn--small" data-action="add-child">${esc(t.children.add)}</button>
 </fieldset>
 <fieldset class="group"><legend>${esc(t.groups.dwelling)}</legend>
-${bedrooms}
-${dwelling ? `<div class="pair">${neighbourhoodSelect(state, errors, context, "ottawa")}${neighbourhoodSelect(state, errors, context, "gatineau")}</div><p class="help">${esc(t.dwelling.help)}</p>` : ""}
-${heating ? `<div class="heating-field${invalidClass(errors, "heating")}">${checkbox("heating", t.dwelling.heating, state.heatingIncluded === "true", invalid(errors, "heating"))}${errorBlock(errors, "heating", context)}</div>` : ""}
+${tenure}
+${rented}
+${owned}
 </fieldset>
 <fieldset class="group${invalidClass(errors, "cars")}" id="cars" tabindex="-1"><legend>${esc(t.groups.cars)}</legend>
 ${segmented(errors, context, "car-count", "car-count-choice", t.cars.legend, carOptions, carOptions.some(([value]) => value === carCount) ? carCount : "")}
@@ -350,6 +374,12 @@ export function parameterName(parameter: string, context: SimulatorContext): str
       return fill(t.neighbourhood, { city: context.t.cities.gatineau });
     case "heatingIncluded":
       return t.heating;
+    case "ottawaHomePrice":
+      return fill(t.homePrice, { city: context.t.cities.ottawa });
+    case "gatineauHomePrice":
+      return fill(t.homePrice, { city: context.t.cities.gatineau });
+    case "firstHome":
+      return t.firstHome;
     default:
       return parameter;
   }
@@ -440,6 +470,16 @@ export function householdText(response: Comparison, context: SimulatorContext): 
       }),
     );
   }
+  if (response.home) {
+    const home = response.home;
+    sentences.push(
+      fill(t.home, {
+        ottawa: formatMoney(home.ottawaPrice, { cents: false }),
+        gatineau: formatMoney(home.gatineauPrice, { cents: false }),
+        first: home.firstHome ? t.firstHome : t.notFirstHome,
+      }),
+    );
+  }
   if (response.cars && response.cars.length > 0) {
     const list = response.cars.map((car) => fill(t.kilometres, { km: formatNumber(car.annualKilometres) })).join(t.and);
     sentences.push(fill(response.cars.length > 1 ? t.cars : t.car, { list }));
@@ -494,7 +534,10 @@ ${moneyCell(cities.ottawa, line.ottawa)}${moneyCell(cities.gatineau, line.gatine
 </tr>`;
     })
     .join("\n");
-  const missing = optionalLines.filter((id) => !response.lines.some((line) => line.id === id)).map((id) => context.t.notCounted[id]);
+  // An owner pays no rent: its line « Impôt foncier et services municipaux » takes the place of the rent, which it does not lack.
+  const missing = optionalLines
+    .filter((id) => !response.lines.some((line) => line.id === id) && !(id === "rent" && response.home))
+    .map((id) => context.t.notCounted[id]);
   return `<div class="sheet">
 <div class="sheet-head"><h2 id="feuille">${esc(heading)}</h2><p>${esc(fill(t.year, { year: response.year }))}</p></div>
 <p class="household" data-household>${esc(householdText(response, context))}</p>
@@ -668,6 +711,43 @@ ${renderCashFlows(response, context)}
 </section>`;
 }
 
+/**
+ * The purchase of the house, apart (task 5.20): what it costs once on each side, its trace side by side, its assumptions and its
+ * sources. It never changes what is left; nothing without a house.
+ */
+export function renderPurchaseSection(response: Comparison, context: SimulatorContext): string {
+  const purchase = response.purchase;
+  if (!purchase) {
+    return "";
+  }
+  const t = context.t.purchase;
+  const cities = context.t.cities;
+  const assumptions = response.assumptions.filter((assumption) => assumption.lines?.includes(purchase.id) === true);
+  const totals = sides
+    .map(
+      (side) => `<div class="side">
+<h3>${esc(cities[side])} <small>${esc(context.t.provinces[side])}</small></h3>
+<p class="left">${esc(t.once)}</p>
+<span class="figure-big" data-purchase="${side}">${formatMoney(purchase[side], { cents: false })}</span>
+</div>`,
+    )
+    .join("");
+  const traces = sides.map((side) => `<div data-purchase-trace="${side}">${renderTrace(purchase.trace[side], fill(t.caption, { city: cities[side] }), context)}</div>`).join("");
+  return `<section class="purchase" id="achat" aria-labelledby="achat-titre">
+<p class="kicker">${esc(t.kicker)}</p>
+<h2 id="achat-titre">${esc(purchase.label)}</h2>
+<p class="lead">${esc(t.lead)}</p>
+<article class="sheet purchase-sheet" data-purchase-line>
+<div class="sheet-head"><h3>${esc(t.heading)}</h3><p>${levelTag(context, purchase.confidence.level)}</p></div>
+<div class="sides">${totals}</div>
+<p class="help">${esc(t.sign)}</p>
+<div class="purchase-traces">${traces}</div>
+<details><summary>${esc(t.assumptions)}</summary><ul class="assumptions" data-purchase-assumptions>${assumptions.map((assumption) => renderAssumption(assumption, context)).join("")}</ul></details>
+<details><summary>${esc(t.sources)}</summary>${renderSources(purchase.sources, t.sources, context)}<p class="help">${esc(fill(context.t.detail.oldest, { date: formatDate(purchase.confidence.oldestRecordedOn) }))}</p></details>
+</article>
+</section>`;
+}
+
 /** The assumptions of a response, folded, then its edition. */
 export function renderAssumptionsSection(response: Comparison, context: SimulatorContext): string {
   const t = context.t;
@@ -683,7 +763,10 @@ export function renderAssumptionsSection(response: Comparison, context: Simulato
 </section>`;
 }
 
-/** The result of a response: the sheet, the detail of its selected line, the cash flow apart, the assumptions and the edition. */
+/**
+ * The result of a response: the sheet, the detail of its selected line, the cash flow and the purchase of the house apart, the
+ * assumptions and the edition.
+ */
 export function renderResult(view: ResultView, context: SimulatorContext): string {
   return `<section class="result-sheet" id="resultat" aria-labelledby="feuille" tabindex="-1">
 ${renderSheet(view, context)}
@@ -692,5 +775,6 @@ ${renderSheet(view, context)}
 ${renderDetail(view, context)}
 </section>
 ${renderCashSection(view.response, context)}
+${renderPurchaseSection(view.response, context)}
 ${renderAssumptionsSection(view.response, context)}`;
 }

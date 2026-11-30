@@ -176,6 +176,17 @@
 .cash-flow .due { margin-top: var(--space-md); font-weight: 500; color: var(--color-ink); }
 .cash-flow details, .all-assumptions details { margin-top: var(--space-md); }
 .cash-flow .help { margin-top: var(--space-md); }
+
+/* The purchase of the house, apart (task 5.21): its two traces side by side from 60rem */
+.purchase h2 { font-size: var(--text-2xl); }
+.purchase .lead { margin: var(--space-sm) 0 var(--space-lg); font-size: var(--text-md); }
+.purchase-sheet .sheet-head h3 { font-size: var(--text-lg); max-width: none; }
+.purchase-sheet .sides { padding-block: var(--space-lg) var(--space-md); }
+.purchase-traces { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); margin-top: var(--space-lg); }
+.purchase-traces .trace caption { font-size: var(--text-md); }
+.purchase-sheet details { margin-top: var(--space-md); }
+.purchase-sheet .help { margin-top: var(--space-sm); }
+@media (min-width: 60rem) { .purchase-traces { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap-columns); } }
 .sim-result-col details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
 .sim-result-col details.citations > summary { min-height: 32px; font: 400 var(--text-sm)/1.2 var(--font-body); }
 .sim-result-col details[open] > summary { margin-bottom: var(--space-sm); }
