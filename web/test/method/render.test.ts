@@ -16,6 +16,8 @@ import {
   renderNotCovered,
   renderPoste,
   renderSource,
+  renderSources,
+  renderSourcesLink,
   sections,
   usesOf,
   type MethodContext,
@@ -29,6 +31,8 @@ const context: MethodContext = {
   m: fr.method,
   archetypeHref: (code) => `/fr/foyers-types/${code}/`,
   pointHref: (id) => `/fr/au-dela-de-l-argent/#${id}`,
+  sourceHref: (id) => `/fr/methode/sources/#source-${id}`,
+  sourcesHref: "/fr/methode/sources/",
   neighbourhoodsHref: "/fr/quartiers/",
   beyondMoneyHref: "/fr/au-dela-de-l-argent/",
   privacyHref: "/fr/confidentialite/",
@@ -174,7 +178,7 @@ describe("the page Méthode et sources", () => {
     expect(textOf(html)).toContain("2 lignes du poste. Vérification : capturée par un agent, le 26 novembre 2026.");
     expect(textOf(html)).toContain("Une ligne du poste.");
     // The oracle compares two amounts of the taxes for the case of Ottawa, none for that of Gatineau (its withholding is the cash flow).
-    expect(html).toContain('<li class="mt-oracle" data-oracle="cra-cdrp" data-compared="2"><a href="#source-cra-cdrp">Calculateur des retenues</a> : 2 montants comparés');
+    expect(html).toContain('<li class="mt-oracle" data-oracle="cra-cdrp" data-compared="2"><a href="/fr/methode/sources/#source-cra-cdrp">Calculateur des retenues</a> : 2 montants comparés');
     expect(html).toContain(`<a href="${captureUrl("2026-11-24-cra-cdrp-ottawa-single-55000")}" rel="noreferrer">`);
     expect(textOf(html)).toContain("relevé refait par le mainteneur le 30 novembre 2026");
     expect(html).toContain("<summary>L’écart que le cas explique</summary>");
@@ -207,7 +211,7 @@ describe("the page Méthode et sources", () => {
     const html = renderMethods(view, context);
     expect([...html.matchAll(/data-method="([^"]+)"/g)].map((match) => match[1])).toEqual(["estimation-panier"]);
     expect(html).toContain('<a href="https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/panier.md" rel="noreferrer">Méthode : le panier</a>');
-    expect(html).toContain('<a href="#source-estimation-panier">La valeur qu’elle donne, et son niveau</a>');
+    expect(html).toContain('<a href="/fr/methode/sources/#source-estimation-panier">La valeur qu’elle donne, et son niveau</a>');
   });
 
   it("gives the edition: the year, the years, the whole fingerprint and the day of the calculation", () => {
@@ -250,10 +254,34 @@ describe("the page Méthode et sources", () => {
     expect(textOf(renderSource(view, sources[3]!, context))).toContain(fr.method.sources.unused);
   });
 
-  it("groups the sources by authority, in the order of the grid", () => {
-    const html = renderMethod(view, context);
+  it("leads to the page of the sources, each authority with its number of sources, and holds none of them (task 5.14a)", () => {
+    const html = renderSourcesLink(view, context);
+    expect(html).toMatch(/^<section class="mt-section" id="sources"/);
+    expect([...html.matchAll(/data-authority-link="([^"]+)"><a href="([^"]+)">/g)].map((match) => [match[1], match[2]])).toEqual([
+      ["A", "/fr/methode/sources/#autorite-A"],
+      ["C", "/fr/methode/sources/#autorite-C"],
+      ["D", "/fr/methode/sources/#autorite-D"],
+    ]);
+    expect(textOf(html)).toContain("Autorité A : fixe la valeur 3 sources");
+    expect(html).toContain(`<a class="btn" href="/fr/methode/sources/" data-sources-link>${fr.method.sources.open}</a>`);
+    const page = renderMethod(view, context);
+    expect(page).not.toContain("data-source=");
+    expect(page).not.toContain("data-citation");
+    // Every link of the page to a source names the page of the sources, never an anchor of its own.
+    expect(page).not.toMatch(/href="#source-/);
+    expect([...page.matchAll(/href="([^"]*#source-[^"]+)"/g)].every((match) => match[1]?.startsWith("/fr/methode/sources/#"))).toBe(true);
+  });
+});
+
+describe("the page of the sources", () => {
+  it("indexes the authorities, then groups the sources by authority, in the order of the grid", () => {
+    const html = renderSources(view, context);
+    const index = /<nav class="bm-index mt-index"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? "";
+    expect([...index.matchAll(/<a href="#([^"]+)">/g)].map((match) => match[1])).toEqual(["autorite-A", "autorite-C", "autorite-D"]);
     expect([...html.matchAll(/data-authority-group="([^"]+)"/g)].map((match) => match[1])).toEqual(["A", "C", "D"]);
     expect([...html.matchAll(/<article class="mt-source" id="source-([^"]+)"/g)].map((match) => match[1])).toEqual(sources.map((source) => source.id));
-    expect(html).toContain("<h3 id=\"autorite-A-titre\">Autorité A : fixe la valeur</h3>");
+    expect(html).toContain('<section class="mt-section mt-authority" id="autorite-A" data-authority-group="A" aria-labelledby="autorite-A-titre">');
+    expect(html).toContain("<h2 id=\"autorite-A-titre\">Autorité A : fixe la valeur</h2>");
+    expect(html).toMatch(/<h3 id="source-cra-taux-titre"><abbr title="fixe la valeur" data-authority>A<\/abbr>/);
   });
 });

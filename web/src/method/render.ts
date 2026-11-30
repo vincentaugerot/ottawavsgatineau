@@ -1,6 +1,7 @@
 // The HTML of the page Méthode et sources (task 4.10, spec, section 5): the grid of confidence explained, each line item with its
-// reference cases and their oracles, the methods of the estimates, the edition of the data, what the site does not cover, then every
-// source of GET /sources with its authority, what cites it and each of its citations with its grid and its confidence. Pure functions
+// reference cases and their oracles, the methods of the estimates, the edition of the data, what the site does not cover, then the
+// way to the page of the sources (task 5.14a), which holds every source of the year with its authority, what cites it and each of its
+// citations with its grid and its confidence, under the same anchor #source-<id> as when the page of the method held them. Pure functions
 // of the responses of the API, of the reference cases as their files write them and of the texts of the page, as
 // src/simulator/render.ts: every level is the one the API computed (D3), every amount one that a file or the API gives (D7).
 import type { Schemas } from "../api/client.ts";
@@ -9,7 +10,7 @@ import { repository, referenceCaseUrl } from "../archetypes/render.ts";
 import { rulesOf } from "../beyond-money/render.ts";
 import type { BeyondMoneyPoint } from "../beyond-money/data.ts";
 import { formatDate, formatMoney, formatNumber, formatSignedMoney } from "../format/canadian.ts";
-import type { Messages } from "../i18n/index.ts";
+import { sourceAnchor, type Messages } from "../i18n/index.ts";
 import { escapeHtml as esc, fill } from "../simulator/render.ts";
 import type { Oracle, OracleComparison, ReferenceCase } from "./cases.ts";
 import { cashFlow, posteOf, postes, type Poste } from "./postes.ts";
@@ -23,6 +24,10 @@ export interface MethodContext {
   readonly m: Messages["method"];
   readonly archetypeHref: (code: string) => string;
   readonly pointHref: (id: string) => string;
+  /** A source on the page of the sources (`sourceHref`): every link to a source leads there, never to an anchor of its own page. */
+  readonly sourceHref: (id: string) => string;
+  /** The page of the sources, which the page of the method leads to. */
+  readonly sourcesHref: string;
   readonly neighbourhoodsHref: string;
   readonly beyondMoneyHref: string;
   readonly privacyHref: string;
@@ -38,8 +43,13 @@ export interface MethodView {
   readonly cases: readonly ReferenceCase[];
 }
 
-/** The sections of the page, in their order, each with its anchor. */
+/** The sections of the page, in their order, each with its anchor: the last one leads to the page of the sources. */
 export const sections = ["grille", "postes", "methodes", "edition", "hors-champ", "sources"] as const;
+
+/** The anchor of the group of an authority on the page of the sources. */
+export function authorityAnchor(authority: string): string {
+  return `autorite-${authority}`;
+}
 
 const interpretationKeys = { 1: "one", 2: "two", 3: "three" } as const;
 const levelOrder = ["official", "estimate", "to-confirm"] as const;
@@ -56,11 +66,6 @@ function count(one: string, many: string, value: number): string {
 /** A confidence level, as the API computed it, in the words of the simulator. */
 function levelTag(context: MethodContext, level: string): string {
   return `<span class="level level--${esc(level)}">${esc(named(context.t.levels, level))}</span>`;
-}
-
-/** The anchor of a source on the page: its identifier in the registry. */
-export function sourceAnchor(sourceId: string): string {
-  return `source-${sourceId}`;
 }
 
 /** The anchor of a line item on the page. */
@@ -190,7 +195,7 @@ function renderOracle(view: MethodView, oracle: Oracle, comparisons: readonly Or
     explained.length === 0
       ? ""
       : `<details class="citations"><summary>${esc(count(p.explainedOne, p.explained, explained.length))}</summary><ul>${explained.map((comparison) => renderComparison(comparison, context)).join("")}</ul></details>`;
-  return `<li class="mt-oracle" data-oracle="${esc(oracle.source)}" data-compared="${comparisons.length}"><a href="#${esc(sourceAnchor(oracle.source))}">${esc(title)}</a> : ${esc(compared)}, ${details.join(", ")}.${gaps}</li>`;
+  return `<li class="mt-oracle" data-oracle="${esc(oracle.source)}" data-compared="${comparisons.length}"><a href="${esc(context.sourceHref(oracle.source))}">${esc(title)}</a> : ${esc(compared)}, ${details.join(", ")}.${gaps}</li>`;
 }
 
 function renderCase(view: MethodView, item: ReferenceCase, poste: Poste, posteHasOracle: boolean, context: MethodContext): string {
@@ -266,7 +271,7 @@ export function renderMethods(view: MethodView, context: MethodContext): string 
 <a href="${esc(source.url)}" rel="noreferrer">${esc(source.title)}</a>
 <span class="src-pub">${esc(source.publisher)}</span>
 <p>${esc(source.authorityJustification)}</p>
-<p><a href="#${esc(sourceAnchor(source.id))}">${esc(count(m.methods.valueOne, m.methods.values, source.citations.length))}</a></p>
+<p><a href="${esc(context.sourceHref(source.id))}">${esc(count(m.methods.valueOne, m.methods.values, source.citations.length))}</a></p>
 </li>`,
     )
     .join("\n");
@@ -369,7 +374,7 @@ export function renderSource(view: MethodView, source: Source, context: MethodCo
       : `<details class="citations"><summary>${esc(count(s.citationOne, s.citations, source.citations.length))}</summary><ul class="bm-citations">${source.citations.map((citation) => renderCitation(citation, context)).join("")}</ul></details>`;
   const id = sourceAnchor(source.id);
   return `<article class="mt-source" id="${esc(id)}" data-source="${esc(source.id)}" aria-labelledby="${esc(id)}-titre">
-<h4 id="${esc(id)}-titre"><abbr title="${esc(named(t.authorities, source.authority))}" data-authority>${esc(source.authority)}</abbr> <a href="${esc(source.url)}" rel="noreferrer">${esc(source.title)}</a></h4>
+<h3 id="${esc(id)}-titre"><abbr title="${esc(named(t.authorities, source.authority))}" data-authority>${esc(source.authority)}</abbr> <a href="${esc(source.url)}" rel="noreferrer">${esc(source.title)}</a></h3>
 <p class="src-pub">${esc(source.publisher)}</p>
 <p class="mt-authority-why">${esc(fill(s.authority, { justification: source.authorityJustification }))}</p>
 <p class="mt-uses" data-uses>${usedBy}</p>
@@ -377,32 +382,74 @@ ${citations}
 </article>`;
 }
 
+/** The authorities of the grid, in its order, then any other that a source has, each with the sources of the year that have it. */
+export function authorityGroups(sources: readonly Source[], authorities: readonly string[]): readonly { readonly authority: string; readonly sources: readonly Source[] }[] {
+  const unknown = [...new Set(sources.map((source) => source.authority))].filter((authority) => !authorities.includes(authority));
+  return [...authorities, ...unknown]
+    .map((authority) => ({ authority, sources: sources.filter((source) => source.authority === authority) }))
+    .filter((group) => group.sources.length > 0);
+}
+
+/** The lead of the sources: how many sources the year has, on the day of the calculation. */
+export function sourcesLead(view: MethodView, context: MethodContext): string {
+  return fill(context.m.sources.lead, { count: formatNumber(view.sources.length), date: formatDate(view.edition.computedOn) });
+}
+
+/**
+ * The last section of the page of the method (task 5.14a): the sources of the year are on their own page, which this section leads
+ * to, with the number of sources of each authority, each a link to its group there.
+ */
+export function renderSourcesLink(view: MethodView, context: MethodContext): string {
+  const { t, m } = context;
+  const s = m.sources;
+  const groups = authorityGroups(view.sources, Object.keys(m.grid.authorities))
+    .map(
+      ({ authority, sources }) =>
+        `<li data-authority-link="${esc(authority)}"><a href="${esc(`${context.sourcesHref}#${authorityAnchor(authority)}`)}">${esc(fill(s.group, { authority, name: named(t.authorities, authority) }))}</a> <span class="help">${esc(count(s.groupOne, s.groupCount, sources.length))}</span></li>`,
+    )
+    .join("");
+  return `<section class="mt-section" id="sources" aria-labelledby="sources-titre">
+<h2 id="sources-titre">${esc(s.heading)}</h2>
+<p class="mt-lead">${esc(sourcesLead(view, context))}</p>
+<ul class="mt-authorities">${groups}</ul>
+<p><a class="btn" href="${esc(context.sourcesHref)}" data-sources-link>${esc(s.open)}</a></p>
+</section>`;
+}
+
+/** The index of the page of the sources: the group of each authority. */
+export function renderSourcesIndex(view: MethodView, context: MethodContext): string {
+  const { t, m } = context;
+  return `<nav class="bm-index mt-index" aria-labelledby="mt-index-titre">
+<h2 id="mt-index-titre">${esc(m.index)}</h2>
+<ol>${authorityGroups(view.sources, Object.keys(m.grid.authorities))
+    .map(({ authority }) => `<li><a href="#${esc(authorityAnchor(authority))}">${esc(fill(m.sources.group, { authority, name: named(t.authorities, authority) }))}</a></li>`)
+    .join("")}</ol>
+</nav>`;
+}
+
+/**
+ * The page of the sources below its heading (task 5.14a): its index, then the sources of the year of the site by authority, as the
+ * page of the method showed them until then, each group a section of the page.
+ */
 export function renderSources(view: MethodView, context: MethodContext): string {
   const { t, m } = context;
   const s = m.sources;
-  const authorities = Object.keys(m.grid.authorities);
-  const unknown = [...new Set(view.sources.map((source) => source.authority))].filter((authority) => !authorities.includes(authority));
-  const groups = [...authorities, ...unknown]
-    .map((authority) => ({ authority, sources: view.sources.filter((source) => source.authority === authority) }))
-    .filter((group) => group.sources.length > 0)
-    .map(
-      ({ authority, sources }) => `<section class="mt-authority" id="autorite-${esc(authority)}" data-authority-group="${esc(authority)}" aria-labelledby="autorite-${esc(authority)}-titre">
-<h3 id="autorite-${esc(authority)}-titre">${esc(fill(s.group, { authority, name: named(t.authorities, authority) }))}</h3>
+  const groups = authorityGroups(view.sources, Object.keys(m.grid.authorities))
+    .map(({ authority, sources }) => {
+      const id = authorityAnchor(authority);
+      return `<section class="mt-section mt-authority" id="${esc(id)}" data-authority-group="${esc(authority)}" aria-labelledby="${esc(id)}-titre">
+<h2 id="${esc(id)}-titre">${esc(fill(s.group, { authority, name: named(t.authorities, authority) }))}</h2>
 <p class="help">${esc(count(s.groupOne, s.groupCount, sources.length))}</p>
 <div class="mt-sources">
 ${sources.map((source) => renderSource(view, source, context)).join("\n")}
 </div>
-</section>`,
-    )
-    .join("\n");
-  return `<section class="mt-section" id="sources" aria-labelledby="sources-titre">
-<h2 id="sources-titre">${esc(s.heading)}</h2>
-<p class="mt-lead">${esc(fill(s.lead, { count: formatNumber(view.sources.length), date: formatDate(view.edition.computedOn) }))}</p>
-${groups}
 </section>`;
+    })
+    .join("\n");
+  return [renderSourcesIndex(view, context), groups].join("\n");
 }
 
-/** The whole page below its heading. */
+/** The whole page of the method below its heading. */
 export function renderMethod(view: MethodView, context: MethodContext): string {
-  return [renderIndex(context), renderGrid(view, context), renderPostes(view, context), renderMethods(view, context), renderEdition(view, context), renderNotCovered(context), renderSources(view, context)].join("\n");
+  return [renderIndex(context), renderGrid(view, context), renderPostes(view, context), renderMethods(view, context), renderEdition(view, context), renderNotCovered(context), renderSourcesLink(view, context)].join("\n");
 }

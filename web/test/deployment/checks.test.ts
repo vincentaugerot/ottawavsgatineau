@@ -14,7 +14,7 @@ const deployment: Deployment = {
 
 const authorization = `Basic ${Buffer.from("apercu:secret").toString("base64")}`;
 const policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.example; frame-ancestors 'none'";
-const pagePaths = ["/fr/", "/fr/foyers-types/", "/fr/foyers-types/personne-seule/", "/fr/methode/"];
+const pagePaths = ["/fr/", "/fr/foyers-types/", "/fr/foyers-types/personne-seule/", "/fr/methode/", "/fr/methode/sources/"];
 
 /** What a deployment answers, as the server of web/deploy/Caddyfile and the API answer it; each defect changes one answer. */
 interface Behaviour {
@@ -133,6 +133,7 @@ describe("the verification of a deployment", () => {
       "site: a page of the kind archetypes, /fr/foyers-types/",
       "site: a page of the kind archetype, /fr/foyers-types/personne-seule/",
       "site: a page of the kind method, /fr/methode/",
+      "site: a page of the kind sources, /fr/methode/sources/",
       "site: a file of _astro/ kept a year",
       "site: an unknown address answered with the page 404 and its status",
       "site: robots.txt keeps every crawler out",
@@ -213,11 +214,13 @@ describe("the pages that the verification reads", () => {
   });
 
   it("takes the first page of each kind, and leaves out a path of no kind", () => {
-    const pages = onePagePerKind(["/fr/", "/fr/foyers-types/navetteur/", "/fr/foyers-types/personne-seule/", "/autre/"]);
+    const pages = onePagePerKind(["/fr/", "/fr/foyers-types/navetteur/", "/fr/foyers-types/personne-seule/", "/fr/methode/", "/fr/methode/sources/", "/autre/"]);
 
     expect([...pages]).toEqual([
       ["home", "/fr/"],
       ["archetype", "/fr/foyers-types/navetteur/"],
+      ["method", "/fr/methode/"],
+      ["sources", "/fr/methode/sources/"],
     ]);
   });
 

@@ -11,8 +11,8 @@
 //   most. Accessibility, best practices and SEO must score 100, but for the audit that the indexing closed until phase 5 fails.
 //
 // Each weight is the one measured on 2026-11-27 (roadmap, task 4.12, « Résultat ») with about a fifth more, rounded: a page that
-// grows past it fails, and the task that makes it grow decides, raises the budget with its reason, or makes the page lighter (the
-// sources of the method on a page of their own, task 4.10). The fonts are the same files on every page: 185 KiB, cached after the
+// grows past it fails, and the task that makes it grow decides, raises the budget with its reason, or makes the page lighter (as the
+// sources of the method, on a page of their own since task 5.14a). The fonts are the same files on every page: 185 KiB, cached after the
 // first page.
 import { indexingOpen } from "../src/seo/indexing.ts";
 import type { PageKind } from "./kinds.ts";
@@ -60,8 +60,13 @@ export const budgets: Readonly<Record<PageKind, Budget>> = {
   // The script of the details, as on the page of a household archetype.
   pair: { weight: { htmlKiB: 36, jsKiB: 0.5, cssKiB: 11, fontsKiB, elements: 3800 }, lighthouse: mobile },
   beyondMoney: { weight: { htmlKiB: 19, jsKiB: 0, cssKiB: 10, fontsKiB, elements: 1300 }, lighthouse: mobile },
-  // The heaviest page of the site (118 KiB, 13 505 elements measured, task 4.10): every source and every citation, folded.
-  method: { weight: { htmlKiB: 140, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 16000 }, lighthouse: mobile },
+  // The grid, the line items and their reference cases, the methods, the edition and the way to the sources (29.9 KiB, 4 099
+  // elements measured, task 5.14a). Until task 5.14a it held the sources too (118 KiB, 13 505 elements, task 4.10), and its total
+  // blocking time went past its budget once task 5.2 put the sources of the year there.
+  method: { weight: { htmlKiB: 36, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 5000 }, lighthouse: mobile },
+  // The heaviest page of the site since task 5.14a (90.7 KiB, 9 508 elements measured): every source of the year and every citation,
+  // folded. Past its total blocking time, it is cut by authority, one page each with the same anchors, never given a higher threshold.
+  sources: { weight: { htmlKiB: 110, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 11500 }, lighthouse: mobile },
   privacy: { weight: { htmlKiB: 5, jsKiB: 0, cssKiB: 6, fontsKiB, elements: 200 }, lighthouse: mobile },
   // The pages of a language not yet published: the layout alone, and the script of the details on those of a household archetype or
   // of a pair, which their component writes.

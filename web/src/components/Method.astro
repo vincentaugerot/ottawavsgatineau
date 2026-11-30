@@ -1,15 +1,15 @@
 ---
 // The page Méthode et sources (task 4.10, spec, section 5): the grid of confidence explained, each line item with its reference
 // cases and their oracles, read from data/reference-cases/ at build time, the methods of the estimates, the edition of the data,
-// what the site does not cover, then every source of GET /sources with its authority, what cites it and each of its citations
-// with its level as the API computed it (D3, D5, D8). No island, no script. The English page keeps its layout and says that its
-// content comes after the launch (D10).
+// what the site does not cover, then the way to the page of the sources (task 5.14a, MethodSources.astro), where every link to a
+// source of this page leads (D3, D5, D8). No island, no script. The English page keeps its layout and says that its content comes
+// after the launch (D10).
 import "../styles/simulator.css";
 import "../styles/archetypes.css";
 import "../styles/beyond-money.css";
 import "../styles/method.css";
 import Layout from "../layouts/Layout.astro";
-import { archetypePathOf, beyondMoneyPointHref, messagesOf, pathOf, type Locale } from "../i18n/index.ts";
+import { archetypePathOf, beyondMoneyPointHref, messagesOf, pathOf, sourceHref, sourcesPathOf, type Locale } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
 import { methodData } from "../method/data.ts";
 import { renderMethod, type MethodContext } from "../method/render.ts";
@@ -27,6 +27,8 @@ const html = published[locale]
       m,
       archetypeHref: (code) => archetypePathOf(code, locale),
       pointHref: (id) => beyondMoneyPointHref(id, locale),
+      sourceHref: (id) => sourceHref(id, locale),
+      sourcesHref: sourcesPathOf(locale),
       neighbourhoodsHref: pathOf("neighbourhoods", locale),
       beyondMoneyHref: pathOf("beyondMoney", locale),
       privacyHref: pathOf("privacy", locale),

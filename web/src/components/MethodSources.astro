@@ -1,0 +1,53 @@
+---
+// The page of the sources (task 5.14a), under the page Méthode et sources, which held them until then: every source of the year
+// of the site (GET /sources?year=, task 5.2) by authority, its publisher, its document, why it has its authority, what cites it, and
+// each of its citations with its grid, its capture and its level as the API computed it (D3, D8), each source under its anchor
+// #source-<id>, which every link to a source of the site names. Its own page so that each page holds its Lighthouse budget, the
+// sources growing with every year. No island, no script. The English page keeps its layout and says that its content comes after
+// the launch (D10).
+import "../styles/simulator.css";
+import "../styles/archetypes.css";
+import "../styles/beyond-money.css";
+import "../styles/method.css";
+import Layout from "../layouts/Layout.astro";
+import { archetypePathOf, beyondMoneyPointHref, locales, messagesOf, pathOf, sourceHref, sourcesPathOf, type Locale } from "../i18n/index.ts";
+import { published } from "../i18n/locales.ts";
+import { methodData } from "../method/data.ts";
+import { renderSources, sourcesLead, type MethodContext } from "../method/render.ts";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const messages = messagesOf(locale);
+const m = messages.method;
+const s = m.sources;
+const data = published[locale] ? await methodData() : undefined;
+const context: MethodContext = {
+  t: messages.simulator,
+  m,
+  archetypeHref: (code) => archetypePathOf(code, locale),
+  pointHref: (id) => beyondMoneyPointHref(id, locale),
+  sourceHref: (id) => sourceHref(id, locale),
+  sourcesHref: sourcesPathOf(locale),
+  neighbourhoodsHref: pathOf("neighbourhoods", locale),
+  beyondMoneyHref: pathOf("beyondMoney", locale),
+  privacyHref: pathOf("privacy", locale),
+};
+const html = data === undefined ? "" : renderSources(data, context);
+const paths = Object.fromEntries(locales.map((other) => [other, sourcesPathOf(other)])) as Record<Locale, string>;
+---
+
+<Layout locale={locale} page="method" paths={paths} title={s.title} description={s.description} trail={[{ name: s.heading, path: paths[locale] }]}>
+  <section class="hero arch-hero" aria-labelledby="titre">
+    <div class="container">
+      <div>
+        <p class="kicker"><a href={pathOf("method", locale)} data-method-link>{s.back}</a></p>
+        <h1 id="titre">{s.heading}</h1>
+        <p class="lead">{data === undefined ? m.lead : sourcesLead(data, context)}</p>
+      </div>
+    </div>
+  </section>
+  {data !== undefined && <div class="container arch-page bm-page mt-page" data-sources-page set:html={html} />}
+</Layout>

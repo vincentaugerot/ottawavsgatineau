@@ -7,7 +7,7 @@ import fr from "../src/i18n/fr.json";
 import { assumptionPoints } from "../src/beyond-money/links.ts";
 import { readReferenceCases } from "../src/method/cases.ts";
 import { cashFlow, posteOf, postes } from "../src/method/postes.ts";
-import { archetypePathOf, cityPathOf, locales, messagesOf, neighbourhoodPathOf, pages, pairPathOf, pathOf, type Locale, type Page } from "../src/i18n/index.ts";
+import { archetypePathOf, cityPathOf, locales, messagesOf, neighbourhoodPathOf, pages, pairPathOf, pathOf, sourcesPathOf, type Locale, type Page } from "../src/i18n/index.ts";
 import { indexable } from "../src/seo/indexing.ts";
 import { notFoundPath } from "../perf/kinds.ts";
 import { attributesOf, dist, fileOf, filesOf, pageAt, textOf } from "./dist.ts";
@@ -48,11 +48,15 @@ interface Entry {
   readonly nested: boolean;
 }
 
-/** Every page of the site in a language: those of `pages`, then one per household archetype, per city, per neighbourhood and per pair. */
+/**
+ * Every page of the site in a language: those of `pages`, the page of the sources under the method (task 5.14a), then one per
+ * household archetype, per city, per neighbourhood and per pair.
+ */
 function pathsIn(locale: Locale): Entry[] {
   const entry = (page: Page, pathIn: (other: Locale) => string, nested = true): Entry => ({ path: pathIn(locale), page, pathIn, nested });
   return [
     ...(Object.keys(pages) as Page[]).map((page) => entry(page, (other) => pathOf(page, other), false)),
+    entry("method", sourcesPathOf),
     ...archetypeCodes.map((code) => entry("archetypes", (other) => archetypePathOf(code, other))),
     ...cityCodes.map((city) => entry("neighbourhoods", (other) => cityPathOf(city, other))),
     ...neighbourhoodCodes.map(({ city, code }) => entry("neighbourhoods", (other) => neighbourhoodPathOf(city, code, other))),
@@ -598,18 +602,61 @@ describe("the French page Méthode et sources", () => {
     expect(html).toContain(`<strong>${fr.method.notCovered.disclaimer}</strong>`);
   });
 
+  it("leads to the page of the sources, and holds none of them (task 5.14a)", () => {
+    expect(html).toContain(`<a class="btn" href="${sourcesPathOf("fr")}" data-sources-link>${fr.method.sources.open}</a>`);
+    expect([...html.matchAll(/data-authority-link="([A-D])"><a href="([^"]+)">/g)].map((match) => match[2])).toEqual(
+      ["A", "B", "C", "D"].map((authority) => `${sourcesPathOf("fr")}#autorite-${authority}`),
+    );
+    expect(html).not.toContain("data-source=");
+    expect(html).not.toContain("data-citation");
+  });
+
+  it("links each source to the page of the sources, where its anchor is", () => {
+    const sourcesPage = pageAt(sourcesPathOf("fr"));
+    const links = [...html.matchAll(/href="([^"]*)#(source-[^"]+)"/g)];
+    // The oracles of the line items and the values of each method of the estimates.
+    expect(links.length).toBeGreaterThan(10);
+    for (const [, path, anchor] of links) {
+      expect(path, anchor).toBe(sourcesPathOf("fr"));
+      expect(sourcesPage, anchor).toContain(` id="${anchor}"`);
+    }
+  });
+});
+
+describe("the French page of the sources", () => {
+  const html = existsSync(fileOf(sourcesPathOf("fr"))) ? pageAt(sourcesPathOf("fr")) : "";
+
+  it("has its title, its description, its heading, the way back to the method and the index of its authorities", () => {
+    expect(html).toContain(`<title>${fr.method.sources.title}</title>`);
+    expect(html).toContain(`<meta name="description" content="${fr.method.sources.description}">`);
+    expect(html).toMatch(new RegExp(`<h1 id="titre">${fr.method.sources.heading}</h1>`));
+    expect(html).toContain(`<a href="${pathOf("method", "fr")}" data-method-link>${fr.method.sources.back}</a>`);
+    expect(textOf(html)).toMatch(/Les \d+ sources du registre, par autorité/);
+    const index = /<nav class="bm-index mt-index"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? "";
+    const anchors = [...index.matchAll(/<a href="#([^"]+)">/g)].map((match) => match[1] ?? "");
+    expect(anchors).toEqual(["autorite-A", "autorite-B", "autorite-C", "autorite-D"]);
+    for (const anchor of anchors) {
+      expect(html).toContain(`<section class="mt-section mt-authority" id="${anchor}"`);
+    }
+  });
+
   it("lists every source by authority, each with what cites it and a level for each citation", () => {
     const sources = [...html.matchAll(/<article class="mt-source" id="source-([^"]+)" data-source="\1"[^>]*>([\s\S]*?)<\/article>/g)];
     // The sources of the registry of 2026 (task 4.0): the end-to-end tests compare them to GET /sources?year= (task 5.2).
     expect(sources.length).toBeGreaterThanOrEqual(189);
     for (const [, id, body = ""] of sources) {
-      expect(body, id).toMatch(/<h4 id="[^"]+"><abbr title="[^"]+" data-authority>[A-D]<\/abbr> <a href="https?:[^"]+" rel="noreferrer">/);
+      expect(body, id).toMatch(/<h3 id="[^"]+"><abbr title="[^"]+" data-authority>[A-D]<\/abbr> <a href="https?:[^"]+" rel="noreferrer">/);
       expect(body, id).toMatch(/<p class="mt-uses" data-uses>[^<]+/);
       for (const citation of body.match(/<li data-citation>[\s\S]*?<\/li>/g) ?? []) {
         expect(citation, id).toMatch(/<q>[^<]+<\/q>/);
         expect(citation, id).toMatch(/<span class="level level--(official|estimate|to-confirm)">[^<]+<\/span>/);
       }
     }
+  });
+
+  it("marks the method as its section in the navigation, and goes in its trail after it", () => {
+    expect(html).toContain(`<a href="${pathOf("method", "fr")}" aria-current="true">${fr.nav.method}</a>`);
+    expect(html).toContain(`"name":"${fr.method.sources.heading}"`);
   });
 });
 
@@ -618,6 +665,15 @@ describe("the English page Méthode et sources", () => {
     const html = pageAt(pathOf("method", "en"));
     expect(textOf(html)).toContain(en.method.lead);
     expect(html).not.toContain("data-poste");
+  });
+});
+
+describe("the English page of the sources", () => {
+  it("has the layout alone until the launch", () => {
+    const html = pageAt(sourcesPathOf("en"));
+    expect(html).toContain(`<title>${en.method.sources.title}</title>`);
+    expect(textOf(html)).toContain(en.method.lead);
+    expect(html).not.toContain("data-source=");
   });
 });
 

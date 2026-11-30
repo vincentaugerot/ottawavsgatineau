@@ -1,13 +1,14 @@
-// The page Méthode et sources from end to end (task 4.10): the site served as built, the API of the same commit, a browser. Every
-// source of the year of the site on the page (GET /sources?year=, task 5.2), with its authority, its document and each citation of
-// that year with its text and its level as the API serves them, and the sources that nothing of any year cites; the line items
-// named as GET /comparisons names them; each case of an archetype linked to it; the edition of the comparisons; and the page
-// accessible and within its width.
+// The page Méthode et sources and the page of the sources from end to end (tasks 4.10 and 5.14a): the site served as built, the API
+// of the same commit, a browser. Every source of the year of the site on the page of the sources (GET /sources?year=, task 5.2), with
+// its authority, its document and each citation of that year with its text and its level as the API serves them, and the sources
+// that nothing of any year cites; the line items named as GET /comparisons names them; each case of an archetype linked to it; the
+// edition of the comparisons; the oracle of a case that leads to its source on the other page; and each page accessible and within
+// its width.
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { Schemas } from "../src/api/client.ts";
-import { archetypePathOf, pathOf } from "../src/i18n/pages.ts";
+import { archetypePathOf, pathOf, sourcesPathOf } from "../src/i18n/pages.ts";
 import { readReferenceCases, referenceCaseYears } from "../src/method/cases.ts";
 import { cashFlow, postes } from "../src/method/postes.ts";
 import { sourcesOfYear, sourcesUsedBy } from "../src/method/sources.ts";
@@ -26,9 +27,9 @@ async function fromApi<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-/** The year of the site, read from its wordmark on the page. */
-async function open(page: Page): Promise<number> {
-  await page.goto(pathOf("method", "fr"));
+/** The year of the site, read from its wordmark on the page of the method, or on another page. */
+async function open(page: Page, path = pathOf("method", "fr")): Promise<number> {
+  await page.goto(path);
   return Number(await page.locator("[data-year]").textContent());
 }
 
@@ -38,9 +39,9 @@ async function pointsOf(year: number): Promise<Point[]> {
   return response.status === 400 ? [] : ((await response.json()) as Point[]);
 }
 
-test("shows every source of the year, with its authority, its document and each citation of the year with its text and its level as served", async ({ page }) => {
+test("shows every source of the year on the page of the sources, with its authority, its document and each citation of the year with its text and its level as served", async ({ page }) => {
   test.setTimeout(120_000);
-  const year = await open(page);
+  const year = await open(page, sourcesPathOf("fr"));
   const registry = await fromApi<Source[]>("/sources");
   const ofYear = await fromApi<Source[]>(`/sources?year=${year}`);
   expect(ofYear.length).toBeGreaterThan(0);
@@ -63,9 +64,9 @@ test("shows every source of the year, with its authority, its document and each 
   const shown = await page.locator("[data-source]").evaluateAll((articles) =>
     articles.map((article) => ({
       id: article.getAttribute("data-source"),
-      authority: article.querySelector("h4 [data-authority]")?.textContent,
-      title: article.querySelector("h4 a")?.textContent,
-      url: article.querySelector("h4 a")?.getAttribute("href"),
+      authority: article.querySelector("h3 [data-authority]")?.textContent,
+      title: article.querySelector("h3 a")?.textContent,
+      url: article.querySelector("h3 a")?.getAttribute("href"),
       publisher: article.querySelector(".src-pub")?.textContent,
       citations: [...article.querySelectorAll("[data-citation]")].map((citation) => ({
         quote: citation.querySelector("q")?.textContent,
@@ -118,31 +119,49 @@ test("gives the edition of the comparisons: their years and their whole fingerpr
   await expect(page.locator("[data-edition-years]")).toHaveText(comparison.edition.years.join(", "));
 });
 
-test("leads from the oracle of a case to its source", async ({ page }) => {
+test("holds no source on the page of the method, and leads to the page of the sources", async ({ page }) => {
+  await open(page);
+  await expect(page.locator("[data-source]")).toHaveCount(0);
+  await page.locator("[data-sources-link]").click();
+  await expect(page).toHaveURL(new RegExp(`${sourcesPathOf("fr")}$`));
+  await expect(page.locator("[data-source]").first()).toBeVisible();
+  await page.locator("[data-method-link]").click();
+  await expect(page).toHaveURL(new RegExp(`${pathOf("method", "fr")}$`));
+});
+
+test("leads from the oracle of a case to its source, on the page of the sources", async ({ page }) => {
   await open(page);
   const link = page.locator('[data-poste="taxes-and-contributions"] [data-oracle="cra-cdrp"] > a').first();
-  await expect(link).toHaveAttribute("href", "#source-cra-cdrp");
+  await expect(link).toHaveAttribute("href", `${sourcesPathOf("fr")}#source-cra-cdrp`);
   await link.click();
+  await expect(page).toHaveURL(new RegExp(`${sourcesPathOf("fr")}#source-cra-cdrp$`));
   await expect(page.locator("#source-cra-cdrp")).toBeInViewport();
 });
 
-test("has the English page, its layout alone until the launch", async ({ page }) => {
-  await page.goto(pathOf("method", "en"));
-  await expect(page.locator(".lead")).toHaveText(en.method.lead);
-  await expect(page.locator("[data-poste]")).toHaveCount(0);
+test("has the English pages, their layout alone until the launch", async ({ page }) => {
+  for (const path of [pathOf("method", "en"), sourcesPathOf("en")]) {
+    await page.goto(path);
+    await expect(page.locator(".lead")).toHaveText(en.method.lead);
+    await expect(page.locator("[data-poste], [data-source]")).toHaveCount(0);
+  }
 });
 
-test("is accessible (axe), every block open", async ({ page }) => {
-  test.setTimeout(240_000);
-  await open(page);
-  await page.locator("details").evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
-  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-  expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.slice(0, 5).map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
-});
+for (const [name, path] of [
+  ["the page of the method", pathOf("method", "fr")],
+  ["the page of the sources", sourcesPathOf("fr")],
+] as const) {
+  test(`${name}: is accessible (axe), every block open`, async ({ page }) => {
+    test.setTimeout(240_000);
+    await open(page, path);
+    await page.locator("details").evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.slice(0, 5).map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
 
-test("holds in its width, every block open", async ({ page }) => {
-  await open(page);
-  await page.locator("details").evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
-});
+  test(`${name}: holds in its width, every block open`, async ({ page }) => {
+    await open(page, path);
+    await page.locator("details").evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}

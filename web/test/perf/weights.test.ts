@@ -19,8 +19,10 @@ describe("the kind of a page", () => {
     ["/fr/quartiers/face-a-face/ottawa-centre-ville-gatineau-centre-ville/", "pair"],
     ["/fr/au-dela-de-l-argent/", "beyondMoney"],
     ["/fr/methode/", "method"],
+    ["/fr/methode/sources/", "sources"],
     ["/fr/confidentialite/", "privacy"],
     ["/en/", "unpublished"],
+    ["/en/method/sources/", "unpublished"],
     ["/en/neighbourhoods/face-to-face/ottawa-centre-ville-gatineau-centre-ville/", "unpublished"],
   ])("%s is of the kind %s", (path, kind) => {
     expect(kindOf(path)).toBe(kind);

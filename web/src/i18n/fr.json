@@ -156,7 +156,7 @@
   },
   "method": {
     "title": "Méthode et sources : d’où vient chaque chiffre d’Ottawa vs Gatineau",
-    "description": "La grille de confiance, chaque source et ses citations, chaque poste et ses cas de référence, l’édition des données et ce que le site ne couvre pas.",
+    "description": "La grille de confiance, chaque poste et ses cas de référence, les méthodes des estimations, l’édition des données et ce que le site ne couvre pas.",
     "heading": "Méthode et sources",
     "lead": "Chaque chiffre du site vient d’une valeur citée : sa source, le texte exact, son emplacement, la date du relevé et la capture gardée dans le dépôt. Cette page dit comment on juge chaque valeur, comment chaque poste se vérifie, et d’où vient chaque source.",
     "index": "Sur cette page",
@@ -261,6 +261,10 @@
     },
     "sources": {
       "heading": "Les sources",
+      "title": "Les sources : chaque document que cite Ottawa vs Gatineau, par autorité",
+      "description": "Chaque source des données de l’année, par autorité : ce qui la cite, et chaque valeur citée avec son texte exact, sa grille, sa capture et son niveau.",
+      "back": "Méthode et sources",
+      "open": "Toutes les sources et leurs citations",
       "lead": "Les {count} sources du registre, par autorité : leur éditeur, leur document, pourquoi elles ont cette autorité, ce qui les cite, et chaque valeur que le calcul en lit, avec son texte exact, sa grille et son niveau au {date}.",
       "group": "Autorité {authority} : {name}",
       "groupCount": "{count} sources",

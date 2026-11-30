@@ -63,6 +63,24 @@ export function beyondMoneyPointHref(pointId: string, locale: Locale): string {
   return `${pathOf("beyondMoney", locale)}#${pointId}`;
 }
 
+/**
+ * The page of the sources (task 5.14a), under the page of the method: every source of the year of the site by authority, which the
+ * page of the method no longer holds, its Lighthouse budget in mind. Its last segment is the same in every language.
+ */
+export function sourcesPathOf(locale: Locale): string {
+  return `${pathOf("method", locale)}sources/`;
+}
+
+/** The anchor of a source on the page of the sources: its identifier in the registry. */
+export function sourceAnchor(sourceId: string): string {
+  return `source-${sourceId}`;
+}
+
+/** A source on the page of the sources, from any page: the only address of a source on the site. */
+export function sourceHref(sourceId: string, locale: Locale): string {
+  return `${sourcesPathOf(locale)}#${sourceAnchor(sourceId)}`;
+}
+
 /** The form of the waitlist on the home page of a language (task 4.11): its section, whose anchor the privacy policy links to. */
 export function waitlistHref(locale: Locale): string {
   return `${pathOf("home", locale)}#${waitlistAnchor}`;

@@ -1,7 +1,7 @@
 // The kinds of page of the site (task 4.12): each kind has its budget (perf/budgets.ts), and every page built is of one kind. The
 // pages of a language not yet published have the layout alone, whatever their section: one kind for them all.
 import { locales, published, type Locale } from "../src/i18n/locales.ts";
-import { pages, pairSegment, pathOf } from "../src/i18n/pages.ts";
+import { pages, pairSegment, pathOf, sourcesPathOf } from "../src/i18n/pages.ts";
 
 export const pageKinds = [
   "home",
@@ -13,6 +13,7 @@ export const pageKinds = [
   "pair",
   "beyondMoney",
   "method",
+  "sources",
   "privacy",
   "unpublished",
   "notFound",
@@ -43,6 +44,9 @@ export function kindOf(path: string): PageKind {
     if (path === pathOf(page, locale)) {
       return page;
     }
+  }
+  if (path === sourcesPathOf(locale)) {
+    return "sources";
   }
   const archetypes = pathOf("archetypes", locale);
   if (path.startsWith(archetypes) && !path.slice(archetypes.length, -1).includes("/")) {

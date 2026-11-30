@@ -38,7 +38,7 @@ test("every kind of page has a page to check", () => {
 
 for (const { kind, path } of pagesByKind) {
   test.describe(`${kind} (${path})`, () => {
-    // The page of the method has 13 500 elements: axe reads them twice, and each picture of the focus renders it.
+    // The page of the sources has 9 500 elements: axe reads them twice, and each picture of the focus renders it.
     test.describe.configure({ timeout: 120_000 });
 
     test("axe finds no violation, every folded block closed, then open", async ({ page }) => {

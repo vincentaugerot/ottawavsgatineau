@@ -3624,7 +3624,7 @@ Le mainteneur a fait P4 à P6 en suivant [`../operations/deploiement.md`](../ope
 
 ### 5.14a La page des sources, à part de la méthode
 
-- [ ] À faire. Tâche ajoutée le 2026-11-30 par décision du mainteneur, à faire avant 5.3 : la suite que 4.10 et 4.12 prévoyaient quand la page de la méthode dépasserait son budget.
+- [x] Fait le 2026-11-30. Tâche ajoutée le 2026-11-30 par décision du mainteneur, à faire avant 5.3 : la suite que 4.10 et 4.12 prévoyaient quand la page de la méthode dépasserait son budget.
 
 Contexte : `/fr/methode/` est la page la plus lourde du site (4.10 : 122 ko compressée, 13 486 éléments, dont les sources 1,1 Mo non compressé). Depuis 5.2, qui y met les sources de l'année du site, elle dépasse un seul seuil de son budget Lighthouse en mode mobile : le temps bloquant (`totalBlockingTimeMs`, 200 ms au plus), mesuré à 291 ms sur une machine calme (de 245 à 405 ms selon la charge, 5.2 et 5.14), presque tout en style et en mise en page, la page n'ayant aucun JavaScript. `pnpm --dir web lighthouse` échoue donc depuis 5.2, toutes les autres sortes de page à 100. Chaque année ajoute des sources : relever le budget ne ferait que reculer le problème. Décision du mainteneur du 2026-11-30 : les sources passent sur une page à elles, le budget n'est pas relevé.
 
@@ -3640,6 +3640,28 @@ Travail :
 Critères d'acceptation : `pnpm --dir web lighthouse` réussit, chaque sorte de page dans son budget, aucun seuil relevé ; chaque ancre `#source-<id>` visée par un lien existe sur la page qu'il nomme ; les réponses de l'API inchangées (5.2) ; les commandes de `web/` (`check`, `build`, `test`, `e2e`, `lighthouse`) et le check réussissent.
 
 HardSlice à l'épreuve : rien (front seul) ; aucune entrée au journal attendue.
+
+#### Résultat
+
+- **La page des sources**, `/fr/methode/sources/` (`/en/method/sources/`, mise en page seule, `noindex`) : `src/components/MethodSources.astro`, sans île ni script, sous la méthode dans la navigation (`aria-current="true"`) et dans son fil (`BreadcrumbList` : l'accueil, « Méthode et sources », « Les sources »), avec un lien de retour à la méthode. Elle reprend la section des sources telle qu'elle était : les sources de l'année du site par autorité (`GET /sources?year=`, 5.2), ce qui cite chacune et chaque citation avec sa grille, sa capture et son niveau, chaque source sous la même ancre `#source-<id>`, chaque autorité une section `#autorite-<lettre>` avec son index en tête. Les titres descendent d'un niveau de moins (autorité en `h2`, source en `h3`), la page ayant son propre `h1`.
+- **La page de la méthode** garde la grille, les postes et leurs cas, les méthodes des estimations, l'édition et ce que le site ne couvre pas ; sa dernière section, `#sources`, donne le nombre de sources de chaque autorité, chacune un lien vers son groupe, et mène à la page des sources. Chaque lien vers une source (les oracles d'un poste, les valeurs d'une méthode) vise `/fr/methode/sources/#source-<id>` (`sourceHref` et `sourcesPathOf` de `web/src/i18n/pages.ts`, la seule adresse d'une source sur le site). Le test des pages construites qui refusait déjà tout lien vers une ancre absente est complété d'un test propre : chaque lien de la méthode vers une source vise la page des sources, où son ancre existe.
+- **Ce qui suit les pages** : une sorte `sources` dans `web/perf/kinds.ts`, la page dans `src/seo/site-pages.ts` (le plan du site, ses `hreflang`), le titre et la description de chacune (160 caractères au plus ; la description de la méthode ne nomme plus les sources), les textes dans `fr.json` et `en.json` (`method.sources` : `title`, `description`, `back`, `open`), la vérification d'un déploiement (la sorte `sources` prise du plan du site par `onePagePerKind`, ses tests), axe et le clavier sur la page la plus lourde de chaque sorte (`e2e/accessibility.spec.ts`), et dans `e2e/method.spec.ts` : chaque source de l'année sur la page des sources, aucune sur la méthode, l'aller et le retour entre les deux, l'oracle d'un cas qui mène à sa source sur l'autre page, axe et la largeur de chaque page tous blocs ouverts.
+- **Les budgets** (`web/perf/budgets.ts`), partis de la mesure avec un cinquième de plus environ, les seuils Lighthouse en mode mobile inchangés (`mobile`) :
+
+| Page | HTML compressé | Éléments | Budget | Temps bloquant (200 ms au plus) |
+|---|---|---|---|---|
+| Méthode | 29,9 Kio | 4 099 | 36 Kio, 5 000 | 42 ms (performance 100) ; 181 ms sous forte charge |
+| Sources | 90,7 Kio | 9 508 | 110 Kio, 11 500 | 157 ms (performance 98) ; 198 ms sous forte charge |
+
+- **Le temps bloquant** dépend surtout de la charge de la machine : la première mesure (181 et 198 ms) pendant qu'une autre session lançait les tests de la solution (charge de 12 sur 4 cœurs), la seconde (42 et 157 ms) la charge retombée de 8 à 4 ; chaque fois les 13 sortes dans leur budget. Avant cette tâche, la page entière mesurait 291 ms sur une machine calme. La page des sources tient seule son budget : elle n'est pas coupée par autorité.
+- **Vérifications** : `pnpm --dir web check`, `build`, `test` (1 219 tests) et `lighthouse` (13 sortes de page, chacune dans son budget) réussissent ; `pnpm --dir web e2e` : 169 sur 170 au premier passage, le seul échec le délai de 5 s d'un 400 de `POST /waitlist` pendant la charge (`waitlist.spec.ts`), ses 16 tests réussis relancés seuls ; `bash scripts/check.sh` réussit (295 tests d'intégration, les réponses de l'API inchangées, l'API n'étant pas touchée).
+- **Journal de HardSlice** : aucune entrée (front seul).
+
+#### Ce qui change les tâches suivantes
+
+- **Un lien vers une source**, d'où qu'il vienne, s'écrit avec `sourceHref(id, locale)` : jamais `#source-<id>` seul, l'ancre n'existant que sur la page des sources.
+- **La page des sources** reste la plus lourde du site et grossit avec chaque année de données : si son temps bloquant dépasse 200 ms sur une machine calme, la couper par autorité (une page par autorité, mêmes ancres, chaque lien vers une source visant alors la page de son autorité), jamais relever le seuil. L'autorité A en est la plus grosse part (environ 5 600 de ses 9 500 éléments).
+- **Mesurer Lighthouse sur une machine calme** : un temps bloquant mesuré sous charge peut doubler.
 
 ### Les propriétaires (tâches 5.17 à 5.21, avant 5.3)
 

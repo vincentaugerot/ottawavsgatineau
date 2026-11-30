@@ -156,7 +156,7 @@
   },
   "method": {
     "title": "Method and sources: where each figure of Ottawa vs Gatineau comes from",
-    "description": "The grid of confidence, each source and its citations, each line item and its reference cases, the edition of the data and what the site does not cover.",
+    "description": "The grid of confidence, each line item and its reference cases, the methods of the estimates, the edition of the data and what the site does not cover.",
     "heading": "Method and sources",
     "lead": "The English version comes after the launch. The method and the sources are in French for now.",
     "index": "On this page",
@@ -261,6 +261,10 @@
     },
     "sources": {
       "heading": "The sources",
+      "title": "The sources: each document that Ottawa vs Gatineau cites, by authority",
+      "description": "Each source of the data of the year, by authority: what cites it, and each cited value with its exact text, its grid, its capture and its level.",
+      "back": "Method and sources",
+      "open": "Every source and its citations",
       "lead": "The {count} sources of the registry, by authority: their publisher, their document, why they have this authority, what cites them, and each value the calculation reads from them, with its exact text, its grid and its level on {date}.",
       "group": "Authority {authority}: {name}",
       "groupCount": "{count} sources",
