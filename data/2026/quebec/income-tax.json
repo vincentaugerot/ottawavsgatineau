@@ -36,7 +36,7 @@
             "justification": "Taux lu tel quel dans l’article 750 de la Loi sur les impôts, tel que la loi de 2023 le remplace « à compter de l’année d’imposition 2023 » (article 48, paragraphe 2, page 21) ; qu’il vaille encore en 2026 est une lecture : seuils indexés chaque année (article 750.2), taux inchangés, aucune modification trouvée depuis dans les publications du ministère des Finances (paramètres de 2026, dépenses fiscales de mars 2026, budget 2026-2027), la Loi codifiée (LégisQuébec) et Revenu Québec refusant le navigateur de l’outil de capture."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -76,7 +76,7 @@
             "justification": "Taux lu tel quel dans l’article 750 de la Loi sur les impôts, tel que la loi de 2023 le remplace « à compter de l’année d’imposition 2023 » (article 48, paragraphe 2, page 21) ; qu’il vaille encore en 2026 est une lecture : seuils indexés chaque année (article 750.2), taux inchangés, aucune modification trouvée depuis dans les publications du ministère des Finances (paramètres de 2026, dépenses fiscales de mars 2026, budget 2026-2027), la Loi codifiée (LégisQuébec) et Revenu Québec refusant le navigateur de l’outil de capture."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -116,7 +116,7 @@
             "justification": "Taux lu tel quel dans l’article 750 de la Loi sur les impôts, tel que la loi de 2023 le remplace « à compter de l’année d’imposition 2023 » (article 48, paragraphe 2, page 21) ; qu’il vaille encore en 2026 est une lecture : seuils indexés chaque année (article 750.2), taux inchangés, aucune modification trouvée depuis dans les publications du ministère des Finances (paramètres de 2026, dépenses fiscales de mars 2026, budget 2026-2027), la Loi codifiée (LégisQuébec) et Revenu Québec refusant le navigateur de l’outil de capture."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -137,7 +137,7 @@
             "justification": "Taux lu tel quel dans l’article 750 de la Loi sur les impôts, tel que la loi de 2023 le remplace « à compter de l’année d’imposition 2023 » (article 48, paragraphe 2, page 21) ; qu’il vaille encore en 2026 est une lecture : seuils indexés chaque année (article 750.2), taux inchangés, aucune modification trouvée depuis dans les publications du ministère des Finances (paramètres de 2026, dépenses fiscales de mars 2026, budget 2026-2027), la Loi codifiée (LégisQuébec) et Revenu Québec refusant le navigateur de l’outil de capture."
           },
           "verification": {
-            "status": "counter-checked",
+            "status": "reviewed",
             "by": "maintainer",
             "on": "2026-11-30"
           }
@@ -158,7 +158,7 @@
         "justification": "Pourcentage auquel renvoient les articles 752.0.0.1 (montant personnel de base), 752.0.1 et 752.0.7.4 (montant pour personne vivant seule et sa réduction), lu tel quel pour « l’année 2023 ou une année subséquente » ; qu’aucune loi ne l’ait changé depuis est une lecture, que confirment les dépenses fiscales de mars 2026 (page C.220 : « soit 14 % à compter de 2023 »), la Loi codifiée et Revenu Québec étant inaccessibles à l’outil de capture."
       },
       "verification": {
-        "status": "counter-checked",
+        "status": "reviewed",
         "by": "maintainer",
         "on": "2026-11-30"
       }

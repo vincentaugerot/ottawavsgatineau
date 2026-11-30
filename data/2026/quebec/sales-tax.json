@@ -35,7 +35,7 @@
           "justification": "Taux de la TVQ des livres, nul : la mesure les détaxe (« Détaxation », « Harmonisation avec le fédéral : Non »), la TPS s’applique ; la catégorie de l’EDM compte aussi les livres numériques (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "counter-checked",
+          "status": "reviewed",
           "by": "maintainer",
           "on": "2026-11-30"
         }
@@ -276,7 +276,7 @@
                 "justification": "Taux de la TVQ des autres articles en papier après le 14 juillet 2026, nul : le bulletin détaxe le papier hygiénique et les mouchoirs en papier, que la catégorie « Autres articles en papier » de l’EDM compte avec d’autres articles, comme l’essuie-tout, qui restent taxables (docs/methods/panier.md, section 6)."
               },
               "verification": {
-                "status": "counter-checked",
+                "status": "reviewed",
                 "by": "maintainer",
                 "on": "2026-11-30"
               }
