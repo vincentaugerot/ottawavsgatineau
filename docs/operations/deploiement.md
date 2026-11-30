@@ -18,16 +18,15 @@ L'API se déploie par l'intégration GitHub de Railway, une fois réussis tous l
 
 ## 1. La base de données (P4)
 
-D2 : la base `ottawavsgatineau`, avec un rôle à elle, dans le PostgreSQL `pgvector` du projet Railway `side-hub`, jointe par son proxy TCP public (le réseau privé ne traverse pas les projets).
+D2 et son complément du 2026-11-30 : la base `ottawavsgatineau`, avec un rôle à elle, dans le PostgreSQL du projet Railway `canada` (`us-east4`, image `ghcr.io/railwayapp-templates/postgres-ssl:18`, qui sert TLS), jointe par son proxy TCP public (le réseau privé ne traverse pas les projets). Faite par le mainteneur le 2026-11-30, migration `AddWaitlistSignups` appliquée.
 
-**Avant toute inscription réelle, deux points à trancher**, relevés par la tâche 5.14 :
+L'instance `pgvector` de `side-hub`, choisie d'abord, a été écartée : elle est en `europe-west4` et ne sert pas TLS (`SSL Mode=Require` y est refusé). Ne jamais passer à `SSL Mode=Prefer` pour contourner un refus : Npgsql retombe alors en clair.
 
-- **La région.** L'instance `pgvector` de `side-hub` est en `europe-west4` (Pays-Bas), son volume aussi (relevé le 2026-11-28) ; l'API sera en `us-east4`. Les courriels de la liste d'attente seraient donc gardés aux Pays-Bas, ce que l'évaluation des facteurs relatifs à la vie privée de la loi québécoise doit couvrir (4.11), et chaque inscription traverse l'Atlantique (quelques allers-retours, environ une demi-seconde). L'autre choix, écarté par D2 pour environ 1 $ par mois, est un PostgreSQL dans le projet `ottawavsgatineau`, en `us-east4`, sur le réseau privé.
-- **Le chiffrement de la connexion.** L'instance part de l'image `pgvector/pgvector:pg18`, qui n'active pas TLS par elle-même : sans lui, les courriels passeraient en clair sur Internet entre l'API et la base. Vérifier `SHOW ssl;` sur l'instance ; s'il répond `off`, activer TLS sur l'instance, ou prendre l'autre choix ci-dessus. La chaîne de connexion porte `SSL Mode=Require` dans tous les cas : l'API refuse alors une base sans TLS plutôt que d'y écrire en clair.
+Les courriels sont gardés aux États-Unis : l'évaluation des facteurs relatifs à la vie privée de la loi québécoise (4.11) et la politique de confidentialité doivent le couvrir avant la première inscription réelle.
 
-Puis, une fois tranché :
+Pas à pas, pour refaire la base :
 
-1. Dans la base `postgres` de l'instance, en `psql` par le proxy TCP (son adresse et son mot de passe sont dans les variables du service `pgvector`) :
+1. Dans la base `railway` de l'instance, en `psql` par le proxy TCP (son adresse et son mot de passe sont dans les variables du service `Postgres` du projet `canada`) :
 
    ```sql
    CREATE ROLE ottawavsgatineau LOGIN PASSWORD '<un mot de passe nouveau>';
@@ -44,10 +43,10 @@ Puis, une fois tranché :
 
    ```text
    dotnet tool restore
-   dotnet ef database update --project src/OttawaVsGatineau --connection "<la chaîne de connexion>"
+   dotnet ef database update --project src/OttawaVsGatineau --connection '<la chaîne de connexion>'
    ```
 
-   Elle crée la table `WaitlistSignups` (migration `AddWaitlistSignups`, 4.11). Chaque migration future s'applique de la même façon, avant le déploiement de l'API qui en a besoin.
+   La chaîne entre guillemets simples : entre guillemets doubles, bash et zsh interprètent un `!` du mot de passe. Elle crée la table `WaitlistSignups` (migration `AddWaitlistSignups`, 4.11). Chaque migration future s'applique de la même façon, avant le déploiement de l'API qui en a besoin.
 
 ## 2. Le projet Railway (P5)
 
@@ -65,12 +64,12 @@ Puis, une fois tranché :
 4. Les variables secrètes, marquées `preserve()` dans `railway.ts` (si le plan refuse une variable `preserve()` encore absente, les poser d'abord, puis planifier de nouveau) :
 
    ```text
-   railway variables --service api --set "ConnectionStrings__Database=<la chaîne de l'étape 1>"
-   railway variables --service site --set "SITE_USER=<un nom>"
-   railway variables --service site --set "SITE_PASSWORD_HASH=<l'empreinte>"
+   railway variables --service api --set 'ConnectionStrings__Database=<la chaîne de connexion de la section 1>'
+   railway variables --service site --set 'SITE_USER=<un nom>'
+   railway variables --service site --set 'SITE_PASSWORD_HASH=<son empreinte>'
    ```
 
-   L'empreinte du mot de passe du site : `docker run --rm caddy:2.10.2-alpine caddy hash-password --plaintext '<le mot de passe>'` (ou `caddy hash-password` sans Docker). Sans `SITE_USER` ni `SITE_PASSWORD_HASH`, Caddy refuse de démarrer : le site ne s'ouvre jamais par erreur.
+   L'empreinte du mot de passe du site : `docker run --rm caddy:2.10.2-alpine caddy hash-password --plaintext '<le mot de passe>'` (ou `caddy hash-password` sans Docker). Chaque valeur entre guillemets simples : l'empreinte commence par `$2a$`, que le shell remplacerait entre guillemets doubles, et le mot de passe de la base peut contenir un `!`. Sans `SITE_USER` ni `SITE_PASSWORD_HASH`, Caddy refuse de démarrer : le site ne s'ouvre jamais par erreur.
 
 5. Dans les réglages du dépôt sur GitHub (Settings, Secrets and variables, Actions) :
    - le secret `RAILWAY_TOKEN` : un jeton de projet de l'environnement `production` (Railway, Project Settings, Tokens) ;

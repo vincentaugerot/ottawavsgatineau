@@ -9,7 +9,7 @@ La spec produit est dans [`product/spec.md`](product/spec.md), la feuille de rou
 | Sujet | Décision |
 |---|---|
 | Données de référence (barèmes, tarifs, loyers) | Fichiers JSON versionnés dans le dépôt (`data/`), embarqués dans l'API et lus au démarrage. Aucune copie en base. |
-| Base de données | PostgreSQL pour les écritures seulement (liste d'attente). Base `ottawavsgatineau` dans le PostgreSQL du projet Railway `side-hub`, créée par le mainteneur. |
+| Base de données | PostgreSQL pour les écritures seulement (liste d'attente). Base `ottawavsgatineau` dans le PostgreSQL du projet Railway `canada`, en `us-east4`, créée par le mainteneur (complément de D2 du 30 novembre 2026). |
 | Confiance | Chaque valeur cite sa source et porte trois mesures fixées par nous : autorité de la source, interprétation, vérification. Le niveau affiché en découle. |
 | Capture des sources | Script Playwright du dépôt, lancé par les agents. Contre-vérification par le mainteneur avec codex, hors de la file. |
 | Exactitude | Cas de référence écrits et relevés sur les oracles officiels avant le code, tests qui ne changent jamais leurs valeurs attendues. |
@@ -84,6 +84,13 @@ Chaque nombre est une valeur citée, jamais un nombre nu :
 - *Les services du site dans le projet `side-hub`.* Réseau privé, mais le site et SideHub partageraient leurs déploiements et leurs incidents.
 
 **Coût.** 0 $, plus quelques centimes de trafic sortant pour les inscriptions.
+
+**Complément du 30 novembre 2026 (P4) : la base dans le projet `canada`.** Décision du mainteneur en faisant P4. Il remplace, pour la base, l'instance de `side-hub` ci-dessus :
+- **La base `ottawavsgatineau`, avec un rôle à elle, vit dans le PostgreSQL du projet Railway `canada`**, une instance que le mainteneur partage entre ses projets canadiens, chacun avec sa base et son rôle. Elle est en `us-east4`, comme l'API. Les services du projet `ottawavsgatineau` la joignent toujours par son proxy TCP public (le réseau privé ne traverse pas les projets).
+- **Pourquoi pas `side-hub`.** Son instance `pgvector` est en `europe-west4` : les courriels de la liste d'attente auraient été gardés aux Pays-Bas, et chaque inscription aurait traversé l'Atlantique. Surtout, son image (`pgvector/pgvector:pg18`) ne sert pas TLS : la connexion avec `SSL Mode=Require` est refusée (« No SSL enabled connection from this host is configured », relevé le 30 novembre 2026), et sans TLS les courriels passeraient en clair sur Internet. Activer TLS sur cette instance aurait touché la base de production de SideHub.
+- **Le chiffrement.** L'instance de `canada` part de l'image `ghcr.io/railwayapp-templates/postgres-ssl:18`, qui sert TLS d'office (TLS 1.3 vérifié sur son proxy le 30 novembre 2026, certificat autosigné). La chaîne de connexion garde `SSL Mode=Require`, qui chiffre sans valider le certificat (Npgsql 10) : jamais `Prefer`, qui retombe en clair sur une base sans TLS.
+- **Ce qui ne change pas.** Les courriels restent gardés hors du Québec (aux États-Unis) : l'évaluation des facteurs relatifs à la vie privée de la loi québécoise et la politique de confidentialité doivent le couvrir avant la première inscription réelle (4.11, 5.14).
+- **Coût.** Celui de l'instance, partagé entre les projets du mainteneur au Canada ; aucun service de plus dans le projet `ottawavsgatineau`.
 
 ## D3. La confiance : une grille fixée par nous, sur chaque valeur
 
@@ -266,7 +273,7 @@ Tout autre élément suit son template. Dès que HardSlice livre le template d'u
 | Service API (environ 150 Mo de mémoire, CPU au repos : 10 $ par Go-mois, 20 $ par vCPU-mois) | environ 2 $ |
 | Service front (Caddy, environ 20 Mo) | 0,30 à 0,50 $ |
 | Trafic sortant (0,05 $ par Go) | quelques centimes au départ |
-| PostgreSQL (base dans l'instance de `side-hub`) | 0 $ |
+| PostgreSQL (base dans l'instance de `side-hub`, puis du projet `canada` depuis le complément de D2 du 30 novembre 2026, son coût partagé) | 0 $ |
 | Deux domaines `.com` (environ 10,50 $ par an chacun) | environ 1,75 $ |
 | Cloudflare DNS, redirection, Web Analytics | 0 $ |
 | **Total** | **environ 3 à 5 $**, en partie couvert par l'usage inclus du forfait Railway |
