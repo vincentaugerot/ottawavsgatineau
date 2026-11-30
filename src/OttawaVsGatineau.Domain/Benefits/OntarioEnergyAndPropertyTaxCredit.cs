@@ -7,7 +7,9 @@ namespace OttawaVsGatineau.Domain.Benefits;
 // occupancy cost, a share of the rent; the energy component, the lower of the occupancy cost and of its maximum; the property tax
 // component, the lower of the occupancy cost and of its base amount plus the lower of its share of the occupancy cost and of its maximum;
 // less its rate on the adjusted net income above the threshold of a person alone, or on the adjusted family net income above that of a
-// family. The only benefit that reads the rent (decision of the maintainer, task 2.10): the comparison serves it only with a rent.
+// family. The only benefit that reads the rent (decision of the maintainer, task 2.10): the comparison serves it only with a rent, or,
+// since task 5.20, with the property tax of an owner, its occupancy cost as it is (the municipal and education taxes of the year, without
+// the waste nor the water, decision of the maintainer of 2026-11-30, task 5.17).
 public sealed record OntarioEnergyAndPropertyTaxCredit
 {
     public OntarioEnergyAndPropertyTaxCredit(
@@ -55,7 +57,22 @@ public sealed record OntarioEnergyAndPropertyTaxCredit
         if (adjustedFamilyNetIncome is null || adjustedFamilyNetIncome < Money.Zero)
             throw new DomainException($"The adjusted family net income of the Ontario energy and property tax credit, {adjustedFamilyNetIncome}, is missing or negative.");
 
-        var occupancyCost = RentOccupancyCostRate.Of(annualRent);
+        return Of(RentOccupancyCostRate.Of(annualRent), family, adjustedFamilyNetIncome);
+    }
+
+    // The credit of a household that owns its home and pays that property tax of the year, its occupancy cost as it is.
+    public OntarioEnergyAndPropertyTaxCreditAmount ForPropertyTax(Money propertyTax, bool family, Money adjustedFamilyNetIncome)
+    {
+        if (propertyTax is null || propertyTax < Money.Zero)
+            throw new DomainException($"The property tax of the Ontario energy and property tax credit, {propertyTax}, is missing or negative.");
+        if (adjustedFamilyNetIncome is null || adjustedFamilyNetIncome < Money.Zero)
+            throw new DomainException($"The adjusted family net income of the Ontario energy and property tax credit, {adjustedFamilyNetIncome}, is missing or negative.");
+
+        return Of(propertyTax, family, adjustedFamilyNetIncome);
+    }
+
+    private OntarioEnergyAndPropertyTaxCreditAmount Of(Money occupancyCost, bool family, Money adjustedFamilyNetIncome)
+    {
         var energy = Money.Min(occupancyCost, EnergyComponentMaximum);
         var propertyTax = Money.Min(occupancyCost, PropertyTaxBaseAmount + Money.Min(PropertyTaxOccupancyCostRate.Of(occupancyCost), PropertyTaxOccupancyCostMaximum));
         var threshold = family ? FamilyReductionThreshold : SingleReductionThreshold;

@@ -81,11 +81,21 @@ public sealed partial record Assumption
         "Le crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers, une part de la Prestation Trillium de l'Ontario, dépend du loyer : il n'est pas compté tant que le poste du logement ne donne pas le loyer du foyer. Un locataire d'Ottawa y a droit selon son revenu et son loyer.",
         LineItem.Benefits);
 
-    // The housing component of the solidarity tax credit (decision of the maintainer of 2026-11-25, task 2.11).
-    public static Assumption SolidarityHousing(int year) => new(
+    // The housing component of the solidarity tax credit (decision of the maintainer of 2026-11-25, task 2.11), the same for an owner
+    // (decision of the maintainer of 2026-11-30, task 5.17).
+    public static Assumption SolidarityHousing(int year, bool owner = false) => new(
         "benefits.solidarity-housing",
-        $"À Gatineau, le foyer est locataire d'un logement admissible, sa résidence principale au 31 décembre {year - 1} et au 31 décembre {year}, ce qui lui donne la composante relative au logement du crédit d'impôt pour solidarité, quel que soit son loyer.",
+        owner
+            ? $"À Gatineau, le foyer est propriétaire d'un logement admissible, sa résidence principale au 31 décembre {year - 1} et au 31 décembre {year}, ce qui lui donne la composante relative au logement du crédit d'impôt pour solidarité, la même que celle d'un locataire."
+            : $"À Gatineau, le foyer est locataire d'un logement admissible, sa résidence principale au 31 décembre {year - 1} et au 31 décembre {year}, ce qui lui donne la composante relative au logement du crédit d'impôt pour solidarité, quel que soit son loyer.",
         LineItem.Benefits);
+
+    // The Ontario energy and property tax credit of an owner (decision of the maintainer of 2026-11-30, task 5.17): its occupancy cost is
+    // the property tax of the year.
+    public static readonly Assumption OntarioEnergyPropertyOwner = new(
+        "benefits.ontario-energy-property-owner",
+        "Le crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers d'un propriétaire lit l'impôt foncier payé pour sa résidence principale, municipal et scolaire, sans les déchets ni l'eau : celui de l'année précédente est pris égal à celui de l'année de la comparaison.",
+        LineItem.Benefits, LineItem.PropertyTax);
 
     // No Canada workers benefit in Gatineau (decision of the maintainer of 2026-11-25, task 2.10).
     public static Assumption NoQuebecWorkersBenefit(int year) => new(
@@ -158,6 +168,48 @@ public sealed partial record Assumption
         "housing.ontario-tiered-plan",
         "À Ottawa, l'électricité suit le plan par paliers de la grille tarifaire réglementée de la Commission de l'énergie de l'Ontario ; le plan par défaut est selon l'heure de consommation, et le foyer peut choisir. Les pertes en ligne s'appliquent aux seuls frais d'électricité, les frais par kWh de la livraison et les frais réglementaires à la consommation mesurée, et la remise de l'Ontario pour l'électricité se retranche avant la TVH.",
         LineItem.Energy);
+
+    // What the lines of the house of an owner assume (task 5.20; decision of the maintainer of 2026-11-30, task 5.17), in the order the
+    // site shows them.
+
+    // The mortgage and the home insurance, never counted (complement of D11 of 2026-11-30).
+    public static readonly Assumption MortgageAndInsuranceNotCounted = new(
+        "home.mortgage-and-insurance",
+        "L'hypothèque et l'assurance habitation ne sont pas comptées : elles dépendent de la mise de fonds, du taux obtenu et de l'assureur, pas du côté de la rivière. Le poste ne compte que ce qu'un propriétaire paie à sa ville et pour l'école chaque année.",
+        LineItem.PropertyTax);
+
+    // The assessed value of each side, from the price that the household gives (decision 1).
+    public static Assumption AssessedValue(decimal valuationIndex, decimal comparisonIndex, decimal comparativeFactor) => new(
+        "home.assessed-value",
+        $"Chaque côté taxe la valeur imposable de la maison, et non son prix. À Ottawa, la Société d'évaluation foncière des municipalités évalue au 1er janvier 2016 : le prix donné est ramené à cette date par l'Indice des prix des logements neufs de Statistique Canada ({Number(valuationIndex)} en janvier 2016, {Number(comparisonIndex)} au dernier mois publié), une estimation, une maison réelle pouvant être évaluée plus haut ou plus bas. À Gatineau, la valeur au rôle est le prix divisé par le facteur comparatif du rôle de l'année ({Number(comparativeFactor)}).",
+        LineItem.PropertyTax);
+
+    // The base rate of Gatineau, without neighbourhood unit nor sector tax (decision 6).
+    public static readonly Assumption GatineauBaseRate = new(
+        "home.gatineau-base-rate",
+        "À Gatineau, la taxe foncière générale est au taux de base de la catégorie résiduelle, sans le taux d'une unité de voisinage ni une taxe de secteur, qui dépendent de la rue ; l'eau et l'égout sont compris dans la taxe générale. À Ottawa, les taux sont ceux de la zone urbaine, desservie par l'eau et l'égout de la Ville.",
+        LineItem.PropertyTax);
+
+    // The estimated water of Ottawa (decision 6; docs/methods/eau-ottawa.md).
+    public static Assumption OttawaWater(decimal dailyUsePerPerson) => new(
+        "home.ottawa-water",
+        $"À Ottawa, la facture d'eau d'une maison à compteur de 15 mm est estimée sur {Number(dailyUsePerPerson)} litres par personne et par jour, chaque personne du foyer comptée, répartis également sur l'année ; les tranches de consommation sont comptées par mois. Une facture réelle suit la consommation relevée par le compteur.",
+        LineItem.PropertyTax);
+
+    // The energy of the house (decision 3).
+    public static readonly Assumption HouseEnergy = new(
+        "home.energy-use",
+        "La consommation est celle de la maison unifamiliale moyenne de la province, par utilisation finale (Base de données complète sur la consommation d'énergie de Ressources naturelles Canada), quel que soit son prix : chauffée au gaz naturel d'Enbridge Gas à Ottawa, chauffage des locaux et de l'eau, et à l'électricité d'Hydro-Québec à Gatineau, le bois compté comme électricité. Elle est répartie uniformément sur l'année.",
+        LineItem.Energy);
+
+    // What the purchase costs, a section apart (decision 2).
+    public static Assumption Purchase(bool firstHome) => new(
+        "home.purchase",
+        "L'achat est compté à part, une seule fois, sans changer ce qu'il reste chaque année : une maison existante, sans TPS ni TVH, achetée dans l'année au prix donné, après le 25 février 2026 à Gatineau. Ottawa ne prélève pas de droits de cession municipaux."
+        + (firstHome
+            ? " Premier achat : le remboursement des droits de cession de l'Ontario, le crédit d'impôt remboursable du Québec pour l'accès à la propriété, annoncé mais pas encore adopté, et les crédits d'impôt non remboursables pour l'achat d'une première habitation, au plus l'impôt des adultes."
+            : " Ce n'est pas un premier achat : aucun remboursement ni crédit d'un premier logement."),
+        LineItem.Purchase);
 
     // The basket of the line "Taxes de vente" (docs/methods/panier.md, sections 4 and 8; task 3.9): an estimate, the same on both sides,
     // placed by the employment income of the adults, in dollars of the year before the household.
@@ -261,6 +313,10 @@ public sealed partial record Assumption
 
     private static readonly string[] MonthNames =
         ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+    // A number in the French format, such as 161,9 for 161.9.
+    private static string Number(decimal value) =>
+        value.ToString("0.#####", new NumberFormatInfo { NumberDecimalSeparator = "," });
 
     // A rate as a percentage in the French format, such as 9,975 for 0.09975.
     private static string Percent(decimal fraction) =>

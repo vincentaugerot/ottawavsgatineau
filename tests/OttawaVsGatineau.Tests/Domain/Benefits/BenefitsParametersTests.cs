@@ -41,6 +41,16 @@ public sealed class BenefitsParametersTests
     }
 
     [Fact]
+    public void In_Ottawa_an_owner_has_the_energy_and_property_tax_credit_on_its_property_tax_and_never_with_a_rent_too()
+    {
+        var benefits = Parameters().InOttawa([(Dollars(32000m), Dollars(33000m))], [], null, Dollars(4800m));
+
+        benefits.OntarioEnergyProperty.ShouldBe(OntarioEnergyProperty().ForPropertyTax(Dollars(4800m), false, Dollars(32000m)));
+        Should.Throw<DomainException>(() => Parameters().InOttawa([(Dollars(32000m), Dollars(33000m))], [], Dollars(18000m), Dollars(4800m)))
+            .Message.ShouldContain("not both");
+    }
+
+    [Fact]
     public void In_Ottawa_a_couple_adds_the_net_incomes_of_both_and_a_household_without_rent_has_no_energy_and_property_tax_credit()
     {
         var benefits = Parameters().InOttawa([(Dollars(30000m), Dollars(30000m)), (Dollars(10000m), Dollars(10000m))], [], null);

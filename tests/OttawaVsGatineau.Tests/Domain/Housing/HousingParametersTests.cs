@@ -66,22 +66,22 @@ public sealed class HousingParametersTests
     [Fact]
     public void Refuses_missing_parts_and_the_rents_of_the_wrong_city()
     {
-        Should.Throw<DomainException>(() => new HousingParameters(Year, null!, GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst()));
-        Should.Throw<DomainException>(() => new HousingParameters(Year, GatineauRents(), OttawaRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst()))
+        Should.Throw<DomainException>(() => new HousingParameters(Year, null!, GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst(), HomeSamples.Parameters()));
+        Should.Throw<DomainException>(() => new HousingParameters(Year, GatineauRents(), OttawaRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst(), HomeSamples.Parameters()))
             .Message.ShouldContain("those of Gatineau");
-        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), null!, GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst()));
-        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), null!, Gst(), Hst(), Qst()));
-        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), null!, Qst()));
+        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), null!, GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst(), HomeSamples.Parameters()));
+        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), null!, Gst(), Hst(), Qst(), HomeSamples.Parameters()));
+        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), null!, Qst(), HomeSamples.Parameters()));
     }
 
     [Fact]
     public void Refuses_a_tariff_that_does_not_cover_every_month_of_its_year()
     {
-        Should.Throw<DomainException>(() => new HousingParameters(Year + 1, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst()))
+        Should.Throw<DomainException>(() => new HousingParameters(Year + 1, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst(), HomeSamples.Parameters()))
             .Message.ShouldContain("Hydro Ottawa");
-        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), new HydroQuebecTariff(40m, [Winter()]), Enbridge(), Gst(), Hst(), Qst()))
+        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), new HydroQuebecTariff(40m, [Winter()]), Enbridge(), Gst(), Hst(), Qst(), HomeSamples.Parameters()))
             .Message.ShouldContain("rate D");
-        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), new EnbridgeTariff([FirstQuarter()], 40m), Gst(), Hst(), Qst()))
+        Should.Throw<DomainException>(() => new HousingParameters(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), new EnbridgeTariff([FirstQuarter()], 40m), Gst(), Hst(), Qst(), HomeSamples.Parameters()))
             .Message.ShouldContain("Enbridge");
     }
 }

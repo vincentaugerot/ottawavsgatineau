@@ -16,7 +16,7 @@ namespace OttawaVsGatineau.Features.Comparison;
 // files also give the parameters of a couple (TaxationReference.CoupleYears, task 2.8) and the amounts for the children
 // (TaxationReference.DependantYears, task 2.14), the household spending and the three sales tax files (TaxationReference.SalesTaxYears,
 // task 3.9), the three childcare files (ChildcareReference.Years, task 2.14) and the three benefits
-// files (BenefitsReference.Years, task 2.15), the ten files of the housing (HousingReference.Years, task 3.6) and the eight files of the
+// files (BenefitsReference.Years, task 2.15), the nineteen files of the housing (HousingReference.Years, task 3.6, the owners since task 5.20) and the eight files of the
 // transportation (TransportationReference.Years, task 3.14). Each budget holds one value object per module (task 3.5): the parameters of
 // Taxation, of Childcare, of Benefits, of Housing and of Transportation with the cited values that their lines read, and the edition of
 // the catalog.
@@ -83,6 +83,7 @@ public sealed class ComparisonReference
                     benefits.OttawaValues(year),
                     benefits.OttawaChildrenValues(year),
                     benefits.OttawaRentValues(year),
+                    benefits.OttawaPropertyTaxValues(year),
                     benefits.GatineauValues(year),
                     benefits.GatineauChildrenValues(year)),
                 new CitedHousing(
@@ -91,7 +92,16 @@ public sealed class ComparisonReference
                     housing.OttawaElectricityValues(year),
                     housing.OttawaNaturalGasValues(year),
                     housing.GatineauElectricityValues(year),
-                    housing.GatineauHeatingValues(year)),
+                    housing.GatineauHeatingValues(year),
+                    new CitedHome(
+                        housing.OttawaPropertyValues(year),
+                        housing.GatineauPropertyValues(year),
+                        housing.OttawaHouseEnergyValues(year),
+                        housing.GatineauHouseEnergyValues(year),
+                        housing.OttawaPurchaseValues(year),
+                        housing.GatineauPurchaseValues(year),
+                        housing.OttawaFirstHomeValues(year),
+                        housing.GatineauFirstHomeValues(year))),
                 new CitedTransportation(
                     transportation.Parameters(year),
                     transportation.OttawaCarValues(year),

@@ -121,6 +121,10 @@ public sealed class BenefitsReference
     // The cited values that a rent adds in Ottawa: the Ontario energy and property tax credit.
     public IReadOnlyList<CitedValue> OttawaRentValues(int year) => Find(year).OttawaRentValues;
 
+    // The cited values that the property tax of an owner adds in Ottawa (task 5.20): the Ontario energy and property tax credit without
+    // the share of the rent, the occupancy cost of an owner being its property tax.
+    public IReadOnlyList<CitedValue> OttawaPropertyTaxValues(int year) => Find(year).OttawaPropertyTaxValues;
+
     // The cited values that the benefits of every household of Gatineau read: the groceries and essentials benefit, the solidarity tax
     // credit and the work premium.
     public IReadOnlyList<CitedValue> GatineauValues(int year) => Find(year).GatineauValues;
@@ -344,6 +348,7 @@ public sealed class BenefitsReference
             [.. Under(federalRead, Groceries, Workers), .. Under(ontarioRead, SalesTax)],
             [.. Under(federalRead, CanadaChild), .. Under(ontarioRead, OntarioChild)],
             Under(ontarioRead, EnergyProperty),
+            [.. ontarioRead.Where(value => value.Path.StartsWith(EnergyProperty + ".", StringComparison.Ordinal) && value.Path != EnergyPropertyRentRate).Select(value => value.Value)],
             [.. Under(federalRead, Groceries), .. Under(quebecRead, Solidarity, WorkPremium)],
             [.. Under(federalRead, CanadaChild), .. Under(quebecRead, SchoolSupplies)]);
     }
@@ -371,6 +376,7 @@ public sealed class BenefitsReference
         IReadOnlyList<CitedValue> OttawaValues,
         IReadOnlyList<CitedValue> OttawaChildrenValues,
         IReadOnlyList<CitedValue> OttawaRentValues,
+        IReadOnlyList<CitedValue> OttawaPropertyTaxValues,
         IReadOnlyList<CitedValue> GatineauValues,
         IReadOnlyList<CitedValue> GatineauChildrenValues);
 }

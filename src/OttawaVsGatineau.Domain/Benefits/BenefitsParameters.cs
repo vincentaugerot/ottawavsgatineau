@@ -59,10 +59,13 @@ public sealed record BenefitsParameters
     public WorkPremium WorkPremium { get; }
 
     // The benefits of a household of Ottawa: its adults, adult 1 first, each with its net income (line 23600, after the deduction for
-    // child care expenses) and its working income (its employment income), the ages of its children, and its annual rent, without which
-    // the Ontario energy and property tax credit is not computed.
-    public OttawaBenefits InOttawa(IReadOnlyList<(Money NetIncome, Money WorkingIncome)> adults, IEnumerable<int> childAges, Money? annualRent)
+    // child care expenses) and its working income (its employment income), the ages of its children, and its annual rent or, for an
+    // owner, its property tax of the year (task 5.20), without which the Ontario energy and property tax credit is not computed.
+    public OttawaBenefits InOttawa(IReadOnlyList<(Money NetIncome, Money WorkingIncome)> adults, IEnumerable<int> childAges, Money? annualRent, Money? propertyTax = null)
     {
+        if (annualRent is not null && propertyTax is not null)
+            throw new DomainException($"A household of Ottawa pays a rent, {annualRent}, or the property tax of its home, {propertyTax}, not both.");
+
         var ages = Ages(childAges);
         CheckAdults(adults);
         var couple = adults.Count == 2;
@@ -75,7 +78,9 @@ public sealed record BenefitsParameters
             Workers.For(adults, ages.Length > 0),
             ages.Length > 0 ? OntarioChild.For(ages.Length, income) : null,
             OntarioSalesTax.For(adults.Count + ages.Length, family, income),
-            annualRent is { } rent ? OntarioEnergyProperty.For(rent, family, income) : null);
+            annualRent is { } rent ? OntarioEnergyProperty.For(rent, family, income)
+            : propertyTax is { } tax ? OntarioEnergyProperty.ForPropertyTax(tax, family, income)
+            : null);
     }
 
     // The benefits of a household of Gatineau: its adults, adult 1 first, each with its federal net income (line 23600 of the T1, after

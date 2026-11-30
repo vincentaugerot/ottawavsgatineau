@@ -157,4 +157,34 @@ public sealed class ComparisonResultTests
         Should.Throw<DomainException>(() => new ComparisonResult(household, [Line()], [], Edition, [first, first])).Message.ShouldContain("two cash flows");
         Should.Throw<DomainException>(() => new ComparisonResult(household, [Line()], [], Edition, [null!])).Message.ShouldContain("missing");
     }
+
+    [Fact]
+    public void Holds_the_purchase_of_a_house_apart_from_the_lines_without_changing_what_is_left()
+    {
+        var household = Owner();
+        var purchase = Line(11_475m, 5_235.50m, LineItem.Purchase);
+        var assumption = new Assumption("home.purchase", "L'achat est compté à part.", LineItem.Purchase);
+
+        var result = new ComparisonResult(household, [Line()], [assumption], Edition, [], purchase);
+
+        result.Purchase.ShouldBe(purchase);
+        result.OttawaRemaining.ShouldBe(household.EmploymentIncome - Line().Ottawa);
+        result.ShouldNotBe(new ComparisonResult(household, [Line()], [assumption], Edition, [], Line(1m, 2m, LineItem.Purchase)));
+        new ComparisonResult(Household(), [Line()], [], Edition).Purchase.ShouldBeNull();
+    }
+
+    [Fact]
+    public void Refuses_a_purchase_without_a_house_a_house_without_its_purchase_and_a_purchase_among_the_lines()
+    {
+        Should.Throw<DomainException>(() => new ComparisonResult(Household(), [Line()], [], Edition, [], Line(1m, 2m, LineItem.Purchase)))
+            .Message.ShouldContain("owns its house");
+        Should.Throw<DomainException>(() => new ComparisonResult(Owner(), [Line()], [], Edition, [], Line(1m, 2m, "rent")))
+            .Message.ShouldContain("owns its house");
+        Should.Throw<DomainException>(() => new ComparisonResult(Owner(), [Line()], [], Edition)).Message.ShouldContain("section of its purchase");
+        Should.Throw<DomainException>(() => new ComparisonResult(Owner(), [Line(), Line(1m, 2m, LineItem.Purchase)], [], Edition, [], Line(1m, 2m, LineItem.Purchase)))
+            .Message.ShouldContain("section apart");
+    }
+
+    private static Household Owner() =>
+        new(2026, [new Adult(new Money(85000m))], [], home: new OttawaVsGatineau.Domain.Housing.Home(new Money(750_000m), new Money(475_000m), firstHome: false));
 }

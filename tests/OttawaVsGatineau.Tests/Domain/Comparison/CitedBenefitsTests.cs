@@ -26,109 +26,120 @@ public sealed class CitedBenefitsTests
     [Fact]
     public void Refuses_a_missing_OttawaValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, null!, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidGatineauValues, ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, null!, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues));
     }
 
     [Fact]
     public void Refuses_a_missing_value_in_OttawaValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, [default!], ValidOttawaChildrenValues, ValidOttawaRentValues, ValidGatineauValues, ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, [default!], ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues));
     }
 
     [Fact]
     public void Refuses_a_missing_OttawaChildrenValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, null!, ValidOttawaRentValues, ValidGatineauValues, ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, null!, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues));
     }
 
     [Fact]
     public void Refuses_a_missing_value_in_OttawaChildrenValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, [default!], ValidOttawaRentValues, ValidGatineauValues, ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, [default!], ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues));
     }
 
     [Fact]
     public void Refuses_a_missing_OttawaRentValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, null!, ValidGatineauValues, ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, null!, ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues));
     }
 
     [Fact]
     public void Refuses_a_missing_value_in_OttawaRentValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, [default!], ValidGatineauValues, ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, [default!], ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues));
     }
 
     [Fact]
     public void Refuses_a_missing_GatineauValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, null!, ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, null!, ValidGatineauChildrenValues));
     }
 
     [Fact]
     public void Refuses_a_missing_value_in_GatineauValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, [default!], ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, [default!], ValidGatineauChildrenValues));
     }
 
     [Fact]
     public void Refuses_a_missing_GatineauChildrenValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidGatineauValues, null!));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, null!));
     }
 
     [Fact]
     public void Refuses_a_missing_value_in_GatineauChildrenValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidGatineauValues, [default!]));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, [default!]));
     }
 
     [Fact]
     public void Refuses_missing_parameters()
     {
-        Should.Throw<DomainException>(() => Create(null!, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidGatineauValues, ValidGatineauChildrenValues)).Message.ShouldContain("the parameters of the benefits");
+        Should.Throw<DomainException>(() => Create(null!, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues)).Message.ShouldContain("the parameters of the benefits");
     }
 
     [Fact]
     public void Refuses_an_empty_OttawaValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, [], ValidOttawaChildrenValues, ValidOttawaRentValues, ValidGatineauValues, ValidGatineauChildrenValues)).Message.ShouldContain("at least one cited value");
+        Should.Throw<DomainException>(() => Create(ValidParameters, [], ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues)).Message.ShouldContain("at least one cited value");
     }
 
     [Fact]
     public void Refuses_an_empty_OttawaChildrenValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, [], ValidOttawaRentValues, ValidGatineauValues, ValidGatineauChildrenValues)).Message.ShouldContain("at least one cited value");
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, [], ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues)).Message.ShouldContain("at least one cited value");
     }
 
     [Fact]
     public void Refuses_an_empty_OttawaRentValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, [], ValidGatineauValues, ValidGatineauChildrenValues)).Message.ShouldContain("at least one cited value");
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, [], ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues)).Message.ShouldContain("at least one cited value");
     }
 
     [Fact]
     public void Refuses_an_empty_GatineauValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, [], ValidGatineauChildrenValues)).Message.ShouldContain("at least one cited value");
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, [], ValidGatineauChildrenValues)).Message.ShouldContain("at least one cited value");
     }
 
     [Fact]
     public void Refuses_an_empty_GatineauChildrenValues()
     {
-        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidGatineauValues, [])).Message.ShouldContain("at least one cited value");
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, [])).Message.ShouldContain("at least one cited value");
+    }
+
+    [Fact]
+    public void Refuses_a_missing_or_empty_OttawaPropertyTaxValues_or_one_that_holds_a_missing_value()
+    {
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, null!, ValidGatineauValues, ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, [default!], ValidGatineauValues, ValidGatineauChildrenValues));
+        Should.Throw<DomainException>(() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, [], ValidGatineauValues, ValidGatineauChildrenValues))
+            .Message.ShouldContain("property tax of an owner");
+        Valid().OttawaPropertyTaxValues.ShouldBe(ValidOttawaPropertyTaxValues);
     }
 
     // A valid CitedBenefits, built anew at each call from the valid value of each field below.
-    private static CitedBenefits Valid() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidGatineauValues, ValidGatineauChildrenValues);
+    private static CitedBenefits Valid() => Create(ValidParameters, ValidOttawaValues, ValidOttawaChildrenValues, ValidOttawaRentValues, ValidOttawaPropertyTaxValues, ValidGatineauValues, ValidGatineauChildrenValues);
 
-    private static CitedBenefits Create(BenefitsParameters parameters, IEnumerable<CitedValue> ottawaValues, IEnumerable<CitedValue> ottawaChildrenValues, IEnumerable<CitedValue> ottawaRentValues, IEnumerable<CitedValue> gatineauValues, IEnumerable<CitedValue> gatineauChildrenValues) =>
-        new(parameters, ottawaValues, ottawaChildrenValues, ottawaRentValues, gatineauValues, gatineauChildrenValues);
+    private static CitedBenefits Create(BenefitsParameters parameters, IEnumerable<CitedValue> ottawaValues, IEnumerable<CitedValue> ottawaChildrenValues, IEnumerable<CitedValue> ottawaRentValues, IEnumerable<CitedValue> ottawaPropertyTaxValues, IEnumerable<CitedValue> gatineauValues, IEnumerable<CitedValue> gatineauChildrenValues) =>
+        new(parameters, ottawaValues, ottawaChildrenValues, ottawaRentValues, ottawaPropertyTaxValues, gatineauValues, gatineauChildrenValues);
 
     private static BenefitsParameters ValidParameters => BenefitsSamples.Parameters();
     private static CitedValue[] ValidOttawaValues => [SourcesSamples.CitedValue(0.01m)];
     private static CitedValue[] ValidOttawaChildrenValues => [SourcesSamples.CitedValue(0.02m)];
     private static CitedValue[] ValidOttawaRentValues => [SourcesSamples.CitedValue(0.03m)];
+    private static CitedValue[] ValidOttawaPropertyTaxValues => [SourcesSamples.CitedValue(0.06m)];
     private static CitedValue[] ValidGatineauValues => [SourcesSamples.CitedValue(0.04m)];
     private static CitedValue[] ValidGatineauChildrenValues => [SourcesSamples.CitedValue(0.05m)];
 }

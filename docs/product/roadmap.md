@@ -3836,7 +3836,7 @@ HardSlice à l'épreuve : rien (cas).
 
 ### 5.20 Le calcul des propriétaires
 
-- [ ] À faire, après 5.19.
+- [x] Fait le 2026-11-30.
 
 Contexte : les lignes des cas de 5.19 servies par `GET /comparisons`.
 
@@ -3851,6 +3851,22 @@ Travail :
 Critères d'acceptation : les lignes des cas de 5.19 exactes au cent, par les tests et par HTTP ; les réponses de 2026 sans propriété identiques (le test de 5.2) ; aucune valeur attendue changée ; les commandes de `web/` et le check réussissent.
 
 HardSlice à l'épreuve : un mode exclusif d'un autre dans une query calculée (locataire ou propriétaire) ; des value objects nés de `--fields` sur des taux municipaux.
+
+#### Résultat
+
+- **Dans `Housing`, sans module à lui** : la maison est un logement, exclusif d'un loyer, et son énergie reprend les factures du logement ; un module à part aurait relu les mêmes tarifs. 18 value objects générés avec `hardslice-value-object --fields` dans `Housing` : `Home` (le prix de chaque côté, en dollars entiers de 50 000 à 10 000 000, et le premier logement), `OttawaPropertyTax`, `WaterBlock`, `OttawaWaterPeriod`, `OttawaWaterTariff`, `OttawaWaterBill`, `GatineauPropertyTax`, `SchoolTaxPeriod`, `QuebecSchoolTax`, `TransferTaxBracket`, `OntarioLandTransferTax`, `GatineauTransferDuties`, `PropertyAccessCredit`, `HomeBuyersCredits`, `HomePurchase`, `OttawaHomeCost`, `GatineauHomeCost` et `HomeParameters`, que `HousingParameters` tient (`HomeOwnership`, `OttawaHomeCost`, `GatineauHomeCost`) ; et `CitedHome` dans `Comparison`, les valeurs citées de la maison de chaque côté, que `CitedHousing` tient. Leurs tests à leur chemin, sur un échantillon dont chaque montant se vérifie à la main (`HomeSamples`), et des montants des cas (458 616,43 $, 4 475 $, 7 110,50 $, 5 152,63 $, 1 169 $).
+- **Le contrat** : `HousingReference` traduit dix-neuf fichiers, les dix du logement et les sept de 5.18, plus `federal/income-tax.json` (`$.homeBuyersAmount`, le taux des crédits non remboursables et l'abattement du Québec) et `quebec/income-tax.json` (le taux de la première tranche), pour les crédits d'un premier achat ; il vérifie que les périodes de `ottawa/water` et les années scolaires de `quebec/school-tax` couvrent l'année, et sert les valeurs citées de chaque ligne (`OttawaPropertyValues` à `GatineauFirstHomeValues`). `TaxationReferenceTests` garde son filtre de `$.homeBuyersAmount`, que `HousingReference` lit et non une situation des impôts ; `HousingReferenceTests` retire le sien.
+- **Le foyer et l'API** : `Household` gagne sa `Home`, refusée avec un loyer ou un logement loué. `GET /comparisons` gagne `ottawaHomePrice` et `gatineauHomePrice` (donnés ensemble, refusés hors de leurs bornes et avec `bedrooms`, un quartier ou `heatingIncluded`) et `firstHome` (qui les demande), chaque 400 en français sous son champ ; `QueryOf` les écrit en dernier. La réponse gagne `home` et `purchase`, laissés de côté sans maison.
+- **Les postes** : `property-tax`, « Impôt foncier et services municipaux », à la place du loyer, puis « Électricité et chauffage » d'une maison sur `$.houseAverage` ; l'achat, « Achat de la maison », est une ligne à part (`ComparisonResult.Purchase`) qui ne change jamais ce qu'il reste. Ses crédits d'un premier achat sont au plus l'impôt fédéral de base et l'impôt du Québec des adultes de chaque côté. Le CIOCEIF d'un propriétaire se calcule sur son impôt municipal et scolaire de l'année, sans les déchets ni l'eau (`OntarioEnergyAndPropertyTaxCredit.ForPropertyTax`, valeurs citées sans la part du loyer, `BenefitsReference.OttawaPropertyTaxValues`). Les hypothèses, dans l'ordre : `benefits.ontario-energy-property-owner` (à la place de celle du loyer), `home.mortgage-and-insurance`, `home.assessed-value`, `home.gatineau-base-rate`, `home.ottawa-water`, `home.energy-use`, `housing.ontario-tiered-plan` et `home.purchase` ; celle de la solidarité dit propriétaire. Chaque poste porte « À confirmer » aujourd'hui, comme le reste de 2026.
+- **Les cas au cent** : `OwnerCasesTests` (51 tests) compare chaque ligne `property.*`, `electricity.*`, `natural-gas.*`, `housing.energy` et `purchase.*` des six cas au cent, dans leur ordre et avec le libellé du README, toutes les autres lignes inchangées, ce qu'il reste, chaque oracle à un dollar ou expliqué, et la confiance de chaque poste ; `SalesTaxCasesTests` couvre les 58 cas, son filtre retiré. Par HTTP, `CompareHouseholdsHomeTests` refait les six cas au cent et les 400 de la maison. Aucune valeur attendue changée.
+- **Les réponses gardées** (`CompareHouseholdsResponsesTests`, son filtre retiré) : 16 fichiers ajoutés, `case-<id>.txt` et `case-<id>-without-workplace.txt` des six cas des propriétaires, et `400-home-price.txt`, `400-home-price-of-one-side.txt`, `400-home-with-bedrooms.txt` et `400-first-home-without-price.txt` ; un seul changé, `Shared/Http/Responses/openapi-v1.txt`, des trois paramètres et de `HomeDto`, `home` et `purchase`. Toutes les autres réponses de 2026 sont identiques. `web/src/api/schema.ts` régénéré.
+- **Le journal de HardSlice** : une entrée nouvelle (deux modes exclusifs d'un foyer dans une query calculée, sans forme pour leur validateur), et trois retours comptés sur leur première entrée (un champ ajouté à un value object déjà généré, six fois ; les règles d'une suite de périodes, de tranches et de blocs écrites à la main ; les tests générés réécrits autour d'un échantillon).
+
+#### Ce qui change les tâches suivantes
+
+- **5.21** : la réponse sert le propriétaire (`home`, `property-tax`, `purchase` à part, les hypothèses `home.*`) ; le formulaire écrit `ottawaHomePrice`, `gatineauHomePrice` et `firstHome`, que `QueryOf` garde dans l'URL ; `web/src/method/postes.ts` range `property.*` et `purchase.*`, et `readReferenceCases` retire son filtre. Le texte d'un 400 de la maison est celui de l'API.
+- **5.5 et 5.10** : les fichiers de 2027 de la maison entrent dans les dix-neuf de `HousingReference.Years` ; l'année n'est couverte qu'avec eux, et l'eau d'Ottawa et la taxe scolaire doivent couvrir chaque mois de l'année. Les six cas de 2027 se vérifient par `OwnerCasesTests`, qui lit les cas de 2026 : à étendre à l'année.
+- Une ligne qui lit `$.assessmentIndex.comparison` passe « À confirmer » après son `validUntil`, comme le prévoyait 5.18.
 
 ### 5.21 Le site : le propriétaire dans le simulateur
 

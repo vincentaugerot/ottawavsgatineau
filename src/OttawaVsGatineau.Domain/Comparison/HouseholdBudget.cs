@@ -26,8 +26,10 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // dwelling (task 3.6) has two lines more, paid, after them: "Loyer", the rent of its neighbourhood on each side, which the Ontario
 // energy and property tax credit reads, and "Électricité et chauffage", the bills of the year of its electricity and, when its rent does
 // not include the heating, of its heating. Every household has a last line "Taxes de vente" (task 3.9), paid: the HST in Ottawa, the GST
-// and the QST in Gatineau, on the same estimated basket of the household, placed by the employment income of its adults. Pure: it reads
-// no clock, the day of the confidence comes as a parameter (HS010).
+// and the QST in Gatineau, on the same estimated basket of the household, placed by the employment income of its adults. A household
+// that owns its house (task 5.20) has, in place of the rent, the line "Impôt foncier et services municipaux", which the Ontario energy and
+// property tax credit reads, then "Électricité et chauffage" of the average house of its province, and the section of its purchase
+// apart, which never changes what is left. Pure: it reads no clock, the day of the confidence comes as a parameter (HS010).
 public sealed class HouseholdBudget
 {
     public const string TaxesAndContributionsLabel = "Impôts et cotisations";
@@ -37,6 +39,10 @@ public sealed class HouseholdBudget
     public const string BenefitsLabel = "Allocations et crédits remboursables";
 
     public const string RentLabel = "Loyer";
+
+    public const string PropertyTaxLabel = "Impôt foncier et services municipaux";
+
+    public const string PurchaseLabel = "Achat de la maison";
 
     public const string EnergyLabel = "Électricité et chauffage";
 
@@ -130,7 +136,7 @@ public sealed class HouseholdBudget
             Taxes.FederalIncomeTax.TaxOnQuebecResident(adult.EmploymentIncome, gatineauContributions.Federal, gatineauFederal), gatineauQuebec);
         var benefits = BenefitsLine(
             household,
-            _benefits.Parameters.InOttawa([(ottawa.NetIncome, adult.EmploymentIncome)], ChildAges(household), OttawaAnnualRent(household)),
+            _benefits.Parameters.InOttawa([(ottawa.NetIncome, adult.EmploymentIncome)], ChildAges(household), OttawaAnnualRent(household), OttawaPropertyTax(household)),
             _benefits.Parameters.InGatineau([(gatineau.FederalNetIncome, gatineau.QuebecNetIncome, adult.EmploymentIncome)], ChildAges(household)),
             today);
 
@@ -187,7 +193,8 @@ public sealed class HouseholdBudget
             .. CarAssumptions(household),
             .. TransitAssumptions(household),
         ];
-        return new ComparisonResult(household, lines, assumptions, Edition, cashFlow is null ? [] : [cashFlow]);
+        return new ComparisonResult(
+            household, lines, assumptions, Edition, cashFlow is null ? [] : [cashFlow], PurchaseOf(household, [ottawa], [gatineau], today));
     }
 
     // A couple: in Ottawa, then in Gatineau, each adult by its own workplace with what the couple and its children change, then the
@@ -234,7 +241,10 @@ public sealed class HouseholdBudget
         var benefits = BenefitsLine(
             household,
             _benefits.Parameters.InOttawa(
-                [(ottawa.First.NetIncome, first.EmploymentIncome), (ottawa.Second.NetIncome, second.EmploymentIncome)], ChildAges(household), OttawaAnnualRent(household)),
+                [(ottawa.First.NetIncome, first.EmploymentIncome), (ottawa.Second.NetIncome, second.EmploymentIncome)],
+                ChildAges(household),
+                OttawaAnnualRent(household),
+                OttawaPropertyTax(household)),
             _benefits.Parameters.InGatineau(
                 [
                     (gatineau.First.FederalNetIncome, gatineau.First.QuebecNetIncome, first.EmploymentIncome),
@@ -252,7 +262,13 @@ public sealed class HouseholdBudget
             .. CarLines(household, today),
             .. TransitLines(household, today),
         ];
-        return new ComparisonResult(household, lines, assumptions, Edition, cashFlows.OfType<CashFlow>());
+        return new ComparisonResult(
+            household,
+            lines,
+            assumptions,
+            Edition,
+            cashFlows.OfType<CashFlow>(),
+            PurchaseOf(household, [ottawa.First, ottawa.Second], [gatineau.First, gatineau.Second], today));
     }
 
     // The line "Garde des enfants" of a household whose children are in care, none otherwise: the fees of each side less its credit.
@@ -295,7 +311,9 @@ public sealed class HouseholdBudget
         [
             .. _benefits.OttawaValues,
             .. household.HasChildren ? _benefits.OttawaChildrenValues : [],
-            .. ottawa.OntarioEnergyProperty is null ? [] : _benefits.OttawaRentValues,
+            .. ottawa.OntarioEnergyProperty is null ? []
+                : household.Home is null ? _benefits.OttawaRentValues
+                : _benefits.OttawaPropertyTaxValues,
             .. _benefits.GatineauValues,
             .. household.HasChildren ? _benefits.GatineauChildrenValues : [],
         ];
@@ -316,8 +334,10 @@ public sealed class HouseholdBudget
     private IEnumerable<Assumption> BenefitsAssumptions(Household household) =>
     [
         Assumption.BenefitsPaymentPeriod(Year),
-        .. OttawaAnnualRent(household) is null ? [Assumption.OntarioEnergyPropertyWithoutRent] : Array.Empty<Assumption>(),
-        Assumption.SolidarityHousing(Year),
+        .. household.Home is not null ? [Assumption.OntarioEnergyPropertyOwner]
+            : OttawaAnnualRent(household) is null ? [Assumption.OntarioEnergyPropertyWithoutRent]
+            : Array.Empty<Assumption>(),
+        Assumption.SolidarityHousing(Year, household.Home is not null),
         Assumption.NoQuebecWorkersBenefit(Year),
         Assumption.GroceriesSupplementNotAdopted,
         .. household.HasChildren
@@ -330,11 +350,18 @@ public sealed class HouseholdBudget
     private Money? OttawaAnnualRent(Household household) =>
         household.Dwelling is { } dwelling ? _housing.Parameters.AnnualRentIn(City.Ottawa, dwelling) : household.AnnualRent;
 
+    // The property tax of the year of the house of a household in Ottawa, municipal and education, which the Ontario energy and property
+    // tax credit reads as the occupancy cost of an owner; null when it owns none.
+    private Money? OttawaPropertyTax(Household household) =>
+        household.Home is { } home ? _housing.Parameters.OttawaHomeCost(home, household.Persons).PropertyTax : null;
+
     // The lines "Loyer" and "Électricité et chauffage" of a household with a dwelling, none without one: the rent of its neighbourhood on
     // each side, with the confidence of the two rents it reads, then the bills of its electricity and of its heating, with the confidence
     // of the tariffs, the energy and the taxes that each side reads for it.
     private IEnumerable<LineItem> HousingLines(Household household, DateOnly today)
     {
+        if (household.Home is { } home)
+            return HomeLines(household, home, today);
         if (household.Dwelling is not { } dwelling)
             return [];
 
@@ -375,10 +402,89 @@ public sealed class HouseholdBudget
         ];
     }
 
+    // The lines "Impôt foncier et services municipaux" and "Électricité et chauffage" of a household that owns its house: its property tax
+    // and municipal services on each side, then the bills of the energy of the average house of the province, each with the confidence of
+    // the cited values that both sides read for it.
+    private IEnumerable<LineItem> HomeLines(Household household, Home home, DateOnly today)
+    {
+        var ottawa = _housing.Parameters.OttawaHomeCost(home, household.Persons);
+        var gatineau = _housing.Parameters.GatineauHomeCost(home);
+        return
+        [
+            new LineItem(
+                LineItem.PropertyTax,
+                PropertyTaxLabel,
+                LineDirection.Paid,
+                ottawa.PropertyTotal,
+                gatineau.PropertyTotal,
+                new LineConfidence([.. _housing.Home.OttawaPropertyValues.Concat(_housing.Home.GatineauPropertyValues).Distinct()], today),
+                ottawa.PropertyTrace,
+                gatineau.PropertyTrace),
+            new LineItem(
+                LineItem.Energy,
+                EnergyLabel,
+                LineDirection.Paid,
+                ottawa.Energy,
+                gatineau.Energy,
+                new LineConfidence([.. _housing.Home.OttawaEnergyValues.Concat(_housing.Home.GatineauEnergyValues).Distinct()], today),
+                ottawa.EnergyTrace,
+                gatineau.EnergyTrace),
+        ];
+    }
+
+    // The section of the purchase of the house of a household that owns one, null otherwise: the duties on each side less, for a first
+    // home, the refund and the credits, each non-refundable credit at most the tax of the adults of its side before it, with the
+    // confidence of the cited values that both sides read for it.
+    private LineItem? PurchaseOf(Household household, IReadOnlyList<OttawaAdult> ottawaAdults, IReadOnlyList<GatineauAdult> gatineauAdults, DateOnly today)
+    {
+        if (household.Home is not { } home)
+            return null;
+
+        var ottawa = _housing.Parameters.HomeOwnership.OttawaPurchase(home, Sum(ottawaAdults.Select(adult => adult.FederalBasicTax)));
+        var gatineau = _housing.Parameters.HomeOwnership.GatineauPurchase(
+            home, Sum(gatineauAdults.Select(adult => adult.FederalBasicTax)), Sum(gatineauAdults.Select(adult => adult.QuebecTax)));
+        CitedValue[] values =
+        [
+            .. _housing.Home.OttawaPurchaseValues,
+            .. home.FirstHome ? _housing.Home.OttawaFirstHomeValues : [],
+            .. _housing.Home.GatineauPurchaseValues,
+            .. home.FirstHome ? _housing.Home.GatineauFirstHomeValues : [],
+        ];
+        return new LineItem(
+            LineItem.Purchase,
+            PurchaseLabel,
+            LineDirection.Paid,
+            ottawa.Total,
+            gatineau.Total,
+            new LineConfidence([.. values.Distinct()], today),
+            ottawa.Trace,
+            gatineau.Trace);
+
+        static Money Sum(IEnumerable<Money> amounts) => amounts.Aggregate(Money.Zero, (total, amount) => total + amount);
+    }
+
     // What the comparison assumes of the dwelling of a household, none without one: the source of the rents and the grade of each rent
-    // it reads, the neighbourhoods it never estimates, the heating, the energy use and the bill of Hydro Ottawa.
+    // it reads, the neighbourhoods it never estimates, the heating, the energy use and the bill of Hydro Ottawa. For a house (task
+    // 5.20): the mortgage and the insurance not counted, the assessed value, the base rate of Gatineau, the water of Ottawa, the energy
+    // of the house, the bill of Hydro Ottawa and the purchase.
     private IEnumerable<Assumption> HousingAssumptions(Household household)
     {
+        if (household.Home is { } home)
+        {
+            var parameters = _housing.Parameters.HomeOwnership;
+            return
+            [
+                Assumption.MortgageAndInsuranceNotCounted,
+                Assumption.AssessedValue(
+                    parameters.OttawaPropertyTax.ValuationIndex, parameters.OttawaPropertyTax.ComparisonIndex, parameters.GatineauPropertyTax.ComparativeFactor),
+                Assumption.GatineauBaseRate,
+                Assumption.OttawaWater(parameters.OttawaWater.DailyUsePerPerson),
+                Assumption.HouseEnergy,
+                Assumption.OntarioTieredPlan,
+                Assumption.Purchase(home.FirstHome),
+            ];
+        }
+
         if (household.Dwelling is not { } dwelling)
             return [];
 
@@ -580,11 +686,11 @@ public sealed class HouseholdBudget
         if (adult.Workplace == Workplace.Gatineau)
         {
             var reverse = OttawaCommuterTaxesAndContributions(adult.EmploymentIncome, federal, ontario);
-            return new OttawaAdult(reverse.Trace, _taxation.OntarioCommuterValues, reverse, reverse.Total, reverse.Federal.NetIncome);
+            return new OttawaAdult(reverse.Trace, _taxation.OntarioCommuterValues, reverse, reverse.Total, reverse.Federal.NetIncome, reverse.Federal.BasicTax);
         }
 
         var resident = OttawaTaxesAndContributions(adult.EmploymentIncome, federal, ontario);
-        return new OttawaAdult(resident.Trace, _taxation.OntarioResidentValues, null, resident.Total, resident.Federal.NetIncome);
+        return new OttawaAdult(resident.Trace, _taxation.OntarioResidentValues, null, resident.Total, resident.Federal.NetIncome, resident.Federal.BasicTax);
     }
 
     // The couple in Gatineau: the net income of each adult before the deduction for child care expenses chooses its claimant, and after
@@ -635,7 +741,8 @@ public sealed class HouseholdBudget
             return (commuter.FederalAmounts, commuter.QuebecAmounts, (federal, quebec) =>
             {
                 var taxes = new QuebecCommuterTaxesAndContributions(commuter, federal, quebec);
-                return new GatineauAdult(taxes.Trace, _taxation.QuebecCommuterValues, taxes, taxes.Total, federal.NetIncome, quebec.NetIncome);
+                return new GatineauAdult(
+                    taxes.Trace, _taxation.QuebecCommuterValues, taxes, taxes.Total, federal.NetIncome, quebec.NetIncome, federal.BasicTax, quebec.TaxAfterCredits);
             });
         }
 
@@ -643,7 +750,8 @@ public sealed class HouseholdBudget
         return (resident.FederalAmounts, resident.QuebecAmounts, (federal, quebec) =>
         {
             var taxes = new QuebecTaxesAndContributions(resident, federal, quebec);
-            return new GatineauAdult(taxes.Trace, _taxation.QuebecResidentValues, null, taxes.Total, federal.NetIncome, quebec.NetIncome);
+            return new GatineauAdult(
+                taxes.Trace, _taxation.QuebecResidentValues, null, taxes.Total, federal.NetIncome, quebec.NetIncome, federal.BasicTax, quebec.TaxAfterCredits);
         });
     }
 
@@ -766,11 +874,20 @@ public sealed class HouseholdBudget
 
     // An adult of a couple in Ottawa: the trace of its taxes and contributions, the cited values its situation reads, and those of the
     // reverse case when it works in Gatineau, for its cash flow.
-    // Its total and its net income (line 23600) too.
-    private sealed record OttawaAdult(ComputationTrace Trace, IReadOnlyList<CitedValue> Values, OntarioCommuterTaxesAndContributions? Reverse, Money Total, Money NetIncome);
+    // Its total and its net income (line 23600) too, and its basic federal tax (line 42900), which the home buyers' credit lowers.
+    private sealed record OttawaAdult(
+        ComputationTrace Trace, IReadOnlyList<CitedValue> Values, OntarioCommuterTaxesAndContributions? Reverse, Money Total, Money NetIncome, Money FederalBasicTax);
 
     // An adult of a couple in Gatineau: the same, and those of the commuter when it works in Ottawa, with its federal net income (line
-    // 23600 of the T1) and its Quebec net income (line 275 of the TP-1), which the benefits read.
+    // 23600 of the T1) and its Quebec net income (line 275 of the TP-1), which the benefits read, and its basic federal tax and its Quebec
+    // tax after its non-refundable credits, which the home buyers' credits lower.
     private sealed record GatineauAdult(
-        ComputationTrace Trace, IReadOnlyList<CitedValue> Values, QuebecCommuterTaxesAndContributions? Commuter, Money Total, Money FederalNetIncome, Money QuebecNetIncome);
+        ComputationTrace Trace,
+        IReadOnlyList<CitedValue> Values,
+        QuebecCommuterTaxesAndContributions? Commuter,
+        Money Total,
+        Money FederalNetIncome,
+        Money QuebecNetIncome,
+        Money FederalBasicTax,
+        Money QuebecTax);
 }

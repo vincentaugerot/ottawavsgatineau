@@ -42,15 +42,16 @@ public sealed class CitedHousingTests
     public void Refuses_missing_parameters_and_lists_that_are_missing_empty_or_hold_a_missing_value()
     {
         CitedValue[] one = [ComparisonSamples.OttawaElectricityValue];
-        Should.Throw<DomainException>(() => new CitedHousing(null!, Rents, one, one, one, one)).Message.ShouldContain("parameters of the housing");
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, null!, one, one, one, one));
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, [.. Rents, null!], one, one, one, one));
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, [], one, one, one, one)).Message.ShouldContain("cited rents");
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, [], one, one, one)).Message.ShouldContain("electricity in Ottawa");
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, one, [null!], one, one));
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, one, [], one, one)).Message.ShouldContain("natural gas in Ottawa");
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, one, one, [], one)).Message.ShouldContain("electricity in Gatineau");
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, one, one, one, [])).Message.ShouldContain("heating in Gatineau");
+        Should.Throw<DomainException>(() => new CitedHousing(null!, Rents, one, one, one, one, ComparisonSamples.Home())).Message.ShouldContain("parameters of the housing");
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, null!, one, one, one, one, ComparisonSamples.Home()));
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, [.. Rents, null!], one, one, one, one, ComparisonSamples.Home()));
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, [], one, one, one, one, ComparisonSamples.Home())).Message.ShouldContain("cited rents");
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, [], one, one, one, ComparisonSamples.Home())).Message.ShouldContain("electricity in Ottawa");
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, one, [null!], one, one, ComparisonSamples.Home()));
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, one, [], one, one, ComparisonSamples.Home())).Message.ShouldContain("natural gas in Ottawa");
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, one, one, [], one, ComparisonSamples.Home())).Message.ShouldContain("electricity in Gatineau");
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, one, one, one, [], ComparisonSamples.Home())).Message.ShouldContain("heating in Gatineau");
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, Rents, one, one, one, one, null!)).Message.ShouldContain("house of an owner");
     }
 
     [Fact]
@@ -58,11 +59,11 @@ public sealed class CitedHousingTests
     {
         CitedValue[] one = [ComparisonSamples.OttawaElectricityValue];
         var withoutKanata = Rents.Where(rent => !(rent.Neighbourhood == "kanata" && rent.Bedrooms == Bedrooms.TwoBedrooms)).ToArray();
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, withoutKanata, one, one, one, one)).Message.ShouldContain("has no cited rent");
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, withoutKanata, one, one, one, one, ComparisonSamples.Home())).Message.ShouldContain("has no cited rent");
 
         var changed = Rents.Select(rent => rent.City == City.Gatineau && rent.Neighbourhood is null && rent.Bedrooms == Bedrooms.Studio
             ? new CitedRent(rent.City, null, rent.Bedrooms, rent.Grade, SourcesSamples.CitedValue(801m))
             : rent).ToArray();
-        Should.Throw<DomainException>(() => new CitedHousing(Parameters, changed, one, one, one, one)).Message.ShouldContain("is not the rent of the parameters");
+        Should.Throw<DomainException>(() => new CitedHousing(Parameters, changed, one, one, one, one, ComparisonSamples.Home())).Message.ShouldContain("is not the rent of the parameters");
     }
 }

@@ -23,7 +23,7 @@ Aucun facteur officiel ne relie un prix de 2026 à une valeur de 2016 : ni la SE
 Pour 2026, le rapport est 99,0 / 161,9 = 0,6115 : une maison de 750 000 $ a une valeur imposable estimée de 458 616 $.
 
 - Le prix donné par le foyer est supposé celui d'une maison achetée aujourd'hui, au dernier mois publié.
-- Le calcul garde le rapport entier, sans l'arrondir, et arrondit la valeur imposable au dollar ou l'impôt au cent selon la règle que fixe la tâche du calcul (5.20).
+- Le calcul garde le rapport entier, sans l'arrondir, et arrondit la valeur imposable au cent, la moitié vers le haut, avant les taux (règle fixée par les cas de 5.19, calculée depuis 5.20 par `OttawaPropertyTax.AssessedValueOf`).
 - Aucune correction par quartier, type de maison ou âge : l'indice est celui de toute la partie ontarienne de la région.
 
 ## 3. La forme dans les données
@@ -43,7 +43,7 @@ Niveau affiché : « Estimation » (autorité D) une fois les citations contre-v
 
 ## 5. Ce que la réponse doit dire
 
-Une hypothèse du poste, que la tâche du calcul (5.20) écrit : la valeur imposable d'Ottawa est l'évaluation au 1er janvier 2016, que la comparaison estime depuis le prix par l'Indice des prix des logements neufs ; la valeur réelle de la maison est sur son avis d'évaluation de la SEFM, et l'annonce d'une maison la donne souvent.
+Une hypothèse du poste, que la tâche du calcul (5.20) écrit (`home.assessed-value`) : la valeur imposable d'Ottawa est l'évaluation au 1er janvier 2016, que la comparaison estime depuis le prix par l'Indice des prix des logements neufs ; la valeur réelle de la maison est sur son avis d'évaluation de la SEFM, et l'annonce d'une maison la donne souvent.
 
 ## 6. Une année de plus
 

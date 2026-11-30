@@ -85,8 +85,9 @@ public sealed class ComparisonNamesTests
     }
 
     // Households that use every parameter of the query string: a couple with both workplaces and both on public transit, a child not in
-    // care, a subsidized place and a place at a daily rate in cents, a neighbourhood on each side, incomes in cents and of zero.
-    public static TheoryData<int> OtherHouseholds() => [0, 1, 2, 3];
+    // care, a subsidized place and a place at a daily rate in cents, a neighbourhood on each side, incomes in cents and of zero, and a
+    // house, a first home or not (task 5.20).
+    public static TheoryData<int> OtherHouseholds() => [0, 1, 2, 3, 4, 5];
 
     [Theory]
     [MemberData(nameof(OtherHouseholds))]
@@ -103,9 +104,19 @@ public sealed class ComparisonNamesTests
                 cars: [new Car(1), new Car(100_000)]),
             new(2026, [new Adult(new Money(30_000m))], [new Child(17, null)], dwelling: new Dwelling(Bedrooms.OneBedroom, null, "le-plateau", heatingIncluded: false)),
             new(2026, new Money(0.01m)),
+            new(2026, [new Adult(new Money(120_000m), Workplace.Ottawa), new Adult(Money.Zero)], [new Child(7, null)], cars: [new Car(15_000)], home: new Home(new Money(750_000m), new Money(475_000m), firstHome: false)),
+            new(2026, [new Adult(new Money(55_000m))], [], home: new Home(Home.MinimumPrice, Home.MaximumPrice, firstHome: true)),
         ];
 
         ReadsBack(households[index]);
+    }
+
+    [Fact]
+    public void Writes_the_prices_of_the_house_and_whether_it_is_a_first_home_last()
+    {
+        var household = new Household(2026, [new Adult(new Money(55_000m))], [], cars: [new Car(15_000)], home: new Home(new Money(400_000m), new Money(500_000m), firstHome: true));
+
+        ComparisonNames.QueryOf(household).ShouldBe("year=2026&income=55000&car=15000&ottawaHomePrice=400000&gatineauHomePrice=500000&firstHome=true");
     }
 
     [Fact]
@@ -153,6 +164,9 @@ public sealed class ComparisonNamesTests
             One("heatingIncluded") is { } heating ? bool.Parse(heating) : null,
             Many("car"),
             Integer("transitTeleworkDays"),
-            Integer("secondTransitTeleworkDays"));
+            Integer("secondTransitTeleworkDays"),
+            Integer("ottawaHomePrice"),
+            Integer("gatineauHomePrice"),
+            One("firstHome") is { } firstHome ? bool.Parse(firstHome) : null);
     }
 }

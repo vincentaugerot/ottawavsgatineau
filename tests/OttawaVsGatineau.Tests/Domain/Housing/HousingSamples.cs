@@ -98,7 +98,7 @@ internal static class HousingSamples
     public static Rate Qst() => new(0.09975m);
 
     public static HousingParameters Parameters() =>
-        new(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst());
+        new(Year, OttawaRents(), GatineauRents(), OttawaEnergyUse(), GatineauEnergyUse(), HydroOttawa(), HydroQuebec(), Enbridge(), Gst(), Hst(), Qst(), HomeSamples.Parameters());
 
     public static Dwelling Dwelling(Bedrooms bedrooms = Bedrooms.OneBedroom, string? ottawa = null, string? gatineau = null, bool heatingIncluded = false) =>
         new(bedrooms, ottawa, gatineau, heatingIncluded);

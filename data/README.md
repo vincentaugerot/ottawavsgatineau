@@ -106,7 +106,7 @@ Un test (`ReferenceDataTests`, par `RentTables`) vérifie chaque fichier `rent` 
 - `federal/income-tax` `$.homeBuyersAmount` : le montant du crédit fédéral pour l'achat d'une habitation, au taux de `nonRefundableCreditRate` ;
 - `<ville>/energy-use` `$.houseAverage` : la consommation d'une maison unifamiliale de la province en GJ par an, par utilisation finale, les mêmes noms que `apartmentAverage`.
 
-Un taux ou un tarif de l'année ne porte pas de `validUntil`, un tarif à périodes d'effet non plus ; l'indice de `comparison`, un prix courant qui vieillit chaque mois, en porte un. Le module qui traduira ces fichiers (tâche 5.20) vérifie les règles de son sujet.
+Un taux ou un tarif de l'année ne porte pas de `validUntil`, un tarif à périodes d'effet non plus ; l'indice de `comparison`, un prix courant qui vieillit chaque mois, en porte un. Le module qui traduit ces fichiers, `Housing` (`HousingReference`, tâche 5.20), vérifie les règles de son sujet.
 
 ## Le panier et ses taxes de vente
 

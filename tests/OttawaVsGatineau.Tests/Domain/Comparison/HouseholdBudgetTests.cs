@@ -64,6 +64,8 @@ public sealed class HouseholdBudgetTests
 
     private static readonly CitedValue OttawaRentBenefitsValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-cioceif-feuille-seules-2026", recordedOn: SourcesSamples.Today.AddDays(-19)));
 
+    private static readonly CitedValue OttawaPropertyTaxBenefitsValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-cioceif-feuille-couples-2026", recordedOn: SourcesSamples.Today.AddDays(-48)));
+
     private static readonly CitedValue GatineauBenefitsValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "rq-annexe-d", recordedOn: SourcesSamples.Today.AddDays(-20)));
 
     private static readonly CitedValue GatineauChildrenBenefitsValue = SourcesSamples.CitedValue(citation: SourcesSamples.Citation(sourceId: "cra-ace-combien-recevoir", recordedOn: SourcesSamples.Today.AddDays(-21)));
@@ -528,6 +530,70 @@ public sealed class HouseholdBudgetTests
     }
 
     [Fact]
+    public void A_household_that_owns_its_house_pays_its_property_tax_and_the_energy_of_a_house_after_the_benefits_and_its_purchase_apart()
+    {
+        var household = new Household(2026, [new Adult(Dollars(30000m)), new Adult(Dollars(0m))], [], home: HomeSamples.House());
+
+        var result = Budget().Compare(household, SourcesSamples.Today);
+
+        result.Lines.Select(line => line.Id).ShouldBe([LineItem.TaxesAndContributions, LineItem.Benefits, LineItem.PropertyTax, LineItem.Energy, LineItem.SalesTax]);
+        var housing = HousingSamples.Parameters();
+        var (ottawa, gatineau) = (housing.OttawaHomeCost(household.Home!, 2), housing.GatineauHomeCost(household.Home!));
+        ottawa.Water.ShouldBe(HomeSamples.WaterBillOfTwo());
+        result.Lines.Single(line => line.Id == LineItem.PropertyTax).ShouldBe(new LineItem(
+            LineItem.PropertyTax,
+            HouseholdBudget.PropertyTaxLabel,
+            LineDirection.Paid,
+            Dollars(4_000m + 800m + 200m + 770.40m),
+            Dollars(4_000m + 400m + 200m + 562.50m + 150m),
+            new LineConfidence([OttawaPropertyValue, GatineauPropertyValue], SourcesSamples.Today),
+            ottawa.PropertyTrace,
+            gatineau.PropertyTrace));
+        result.Lines.Single(line => line.Id == LineItem.Energy).ShouldBe(new LineItem(
+            LineItem.Energy,
+            HouseholdBudget.EnergyLabel,
+            LineDirection.Paid,
+            HousingSamples.OttawaElectricityBill().Total + HousingSamples.EnbridgeBill().Total,
+            HousingSamples.HydroQuebecBillWithHeating().Total,
+            new LineConfidence([OttawaHouseEnergyValue, GatineauHouseEnergyValue], SourcesSamples.Today),
+            ottawa.EnergyTrace,
+            gatineau.EnergyTrace));
+        result.Purchase!.ShouldBe(new LineItem(
+            LineItem.Purchase,
+            HouseholdBudget.PurchaseLabel,
+            LineDirection.Paid,
+            Dollars(9_000m),
+            Dollars(13_000m),
+            new LineConfidence([OttawaPurchaseValue, GatineauPurchaseValue], SourcesSamples.Today),
+            new HomePurchase(Dollars(9_000m), null, null, null).Trace,
+            new HomePurchase(Dollars(13_000m), null, null, null).Trace));
+        BenefitsOf(result).OttawaTrace.Step("benefits.ontario-energy-property.occupancy-cost").Amount.ShouldBe(Dollars(4_800m));
+        BenefitsOf(result).Confidence.ShouldBe(new LineConfidence([OttawaBenefitsValue, OttawaPropertyTaxBenefitsValue, GatineauBenefitsValue], SourcesSamples.Today));
+        result.Assumptions.Select(assumption => assumption.Id).ShouldContain("benefits.ontario-energy-property-owner");
+        result.Assumptions.Select(assumption => assumption.Id).ShouldNotContain("housing.rent-source");
+    }
+
+    [Fact]
+    public void A_first_home_counts_its_refund_and_its_credits_at_most_the_tax_of_the_adults_of_each_side()
+    {
+        var household = new Household(2026, [new Adult(Dollars(55000m))], [], home: HomeSamples.House(firstHome: true));
+
+        var purchase = Budget().Compare(household, SourcesSamples.Today).Purchase!;
+
+        purchase.OttawaTrace.Steps.Select(step => (step.LineId, step.Amount)).ShouldBe(
+        [
+            (HomePurchase.TransferTaxLine, Dollars(9_000m)), (HomePurchase.FirstHomeRefundLine, Dollars(2_000m)),
+            (HomePurchase.FederalHomeBuyersCreditLine, Dollars(1_500m)), (HomePurchase.TotalLine, Dollars(5_500m)),
+        ]);
+        purchase.GatineauTrace.Step(HomePurchase.FirstHomeRefundLine).Amount.ShouldBe(Dollars(5_875m));
+        purchase.GatineauTrace.Step(HomePurchase.FederalHomeBuyersCreditLine).Amount.ShouldBe(Dollars(1_252.50m));
+        purchase.GatineauTrace.Step(HomePurchase.QuebecHomeBuyersCreditLine).Amount.ShouldBe(Dollars(1_400m));
+        purchase.Confidence.ShouldBe(new LineConfidence([OttawaPurchaseValue, OttawaFirstHomeValue, GatineauPurchaseValue, GatineauFirstHomeValue], SourcesSamples.Today));
+        Budget().Compare(new Household(2026, [new Adult(Dollars(10000m))], [], home: HomeSamples.House(firstHome: true)), SourcesSamples.Today).Purchase!
+            .OttawaTrace.Step(HomePurchase.FederalHomeBuyersCreditLine).Amount.ShouldBe(Money.Zero);
+    }
+
+    [Fact]
     public void A_household_with_a_dwelling_has_the_Ontario_energy_and_property_tax_credit_on_the_rent_of_Ottawa_and_the_assumptions_of_its_housing()
     {
         var result = Budget().Compare(new Household(2026, [new Adult(Dollars(30000m))], [], null, HousingSamples.Dwelling()), SourcesSamples.Today);
@@ -681,7 +747,7 @@ public sealed class HouseholdBudgetTests
             new HydroOttawaTariff([new HydroOttawaPeriod(HousingSamples.Months(1, 12, 2027), 600m, 0.1m, 0.2m, new Rate(0.1m))], housing.OttawaElectricity.Delivery, housing.OttawaElectricity.Regulatory, 1.05m),
             new HydroQuebecTariff(40m, [new HydroQuebecPeriod(HousingSamples.Months(1, 12, 2027), 0.4m, 0.06m, 0.1m)]),
             new EnbridgeTariff([new EnbridgePeriod(HousingSamples.Months(1, 12, 2027), Dollars(25m), HousingSamples.Blocks(), 0.04m, 0.2m, 0m)], 40m),
-            housing.GstRate, housing.HstRate, housing.QstRate);
+            housing.GstRate, housing.HstRate, housing.QstRate, HomeSamples.Parameters2027());
 
         Should.Throw<DomainException>(() => new HouseholdBudget(Taxation(), Childcare(), Benefits(), ComparisonSamples.Housing(other), Transportation(), Edition));
     }
@@ -869,6 +935,7 @@ public sealed class HouseholdBudgetTests
             ottawaBenefitsValues ?? [OttawaBenefitsValue],
             [OttawaChildrenBenefitsValue],
             [OttawaRentBenefitsValue],
+            [OttawaPropertyTaxBenefitsValue],
             [GatineauBenefitsValue],
             [GatineauChildrenBenefitsValue]);
 }

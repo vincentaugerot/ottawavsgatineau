@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&ottawaHomePrice=500000
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"gatineauHomePrice":["Le prix de la maison à Gatineau vient avec celui d'Ottawa : donnez le prix de chaque côté."]},"traceId":"masked"}

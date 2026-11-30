@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&bedrooms=one-bedroom&ottawaHomePrice=500000&gatineauHomePrice=500000
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ottawaHomePrice":["Un propriétaire ne paie pas de loyer : donnez le prix de la maison, ou le logement loué (son nombre de chambres, ses quartiers et le chauffage), pas les deux."],"gatineauHomePrice":["Un propriétaire ne paie pas de loyer : donnez le prix de la maison, ou le logement loué (son nombre de chambres, ses quartiers et le chauffage), pas les deux."]},"traceId":"masked"}

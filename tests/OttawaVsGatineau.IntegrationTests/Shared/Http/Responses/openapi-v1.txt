@@ -255,6 +255,29 @@ GET /openapi/v1.json
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "ottawaHomePrice",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "gatineauHomePrice",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "firstHome",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -954,6 +977,16 @@ GET /openapi/v1.json
               }
             ]
           },
+          "home": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/HomeDto"
+              }
+            ]
+          },
           "cars": {
             "type": [
               "null",
@@ -986,6 +1019,16 @@ GET /openapi/v1.json
             "items": {
               "$ref": "#/components/schemas/CashFlowDto"
             }
+          },
+          "purchase": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LineItemDto"
+              }
+            ]
           },
           "edition": {
             "$ref": "#/components/schemas/EditionDto"
@@ -1056,6 +1099,27 @@ GET /openapi/v1.json
           },
           "fingerprint": {
             "type": "string"
+          }
+        }
+      },
+      "HomeDto": {
+        "required": [
+          "ottawaPrice",
+          "gatineauPrice",
+          "firstHome"
+        ],
+        "type": "object",
+        "properties": {
+          "ottawaPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "gatineauPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "firstHome": {
+            "type": "boolean"
           }
         }
       },

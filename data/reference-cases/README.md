@@ -126,7 +126,7 @@ La maison d'un propriétaire, `home` (tâche 5.19), un objet qui a exactement ce
 
 | Champ | Contenu |
 |---|---|
-| `price` | le prix de la maison du côté du cas, en dollars entiers, de 50 000 à 10 000 000 (les bornes que `GET /comparisons` acceptera, tâche 5.20) : une maison unifamiliale existante, achetée dans l'année du cas, sans TPS ni TVH |
+| `price` | le prix de la maison du côté du cas, en dollars entiers, de 50 000 à 10 000 000 (les bornes que `GET /comparisons` accepte depuis la tâche 5.20) : une maison unifamiliale existante, achetée dans l'année du cas, sans TPS ni TVH |
 | `firstHome` | `true` si le foyer achète son premier logement : le remboursement de l'Ontario, le crédit remboursable du Québec et les crédits non remboursables d'un premier achat en dépendent (`purchase.first-home-refund`, `purchase.federal-home-buyers-credit`, `purchase.quebec-home-buyers-credit`) |
 
 La maison consomme l'énergie de la maison unifamiliale moyenne de sa province (`$.houseAverage` de `data/<année>/<côté>/energy-use.json`), chauffée au gaz naturel d'Enbridge Gas à Ottawa, à l'électricité d'Hydro-Québec à Gatineau (décision du mainteneur du 2026-11-30, tâche 5.17) : le cas n'a pas de champ de chauffage.

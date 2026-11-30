@@ -179,6 +179,30 @@ public sealed class HouseholdTests
     }
 
     [Fact]
+    public void Holds_its_house_its_persons_and_equals_only_a_household_with_the_same()
+    {
+        var home = new Home(new Money(750_000m), new Money(475_000m), firstHome: false);
+        var household = new Household(2026, [new Adult(new Money(120_000m)), new Adult(Money.Zero)], [new Child(7, null)], home: home);
+
+        household.Home.ShouldBe(home);
+        household.Persons.ShouldBe(3);
+        household.ShouldBe(new Household(2026, [new Adult(new Money(120_000m)), new Adult(Money.Zero)], [new Child(7, null)], home: new Home(new Money(750_000m), new Money(475_000m), false)));
+        household.ShouldNotBe(new Household(2026, [new Adult(new Money(120_000m)), new Adult(Money.Zero)], [new Child(7, null)], home: new Home(new Money(750_000m), new Money(475_000m), true)));
+        household.ShouldNotBe(new Household(2026, [new Adult(new Money(120_000m)), new Adult(Money.Zero)], [new Child(7, null)]));
+        new Household(2026, new Money(55_000m)).Home.ShouldBeNull();
+    }
+
+    [Fact]
+    public void Refuses_a_house_with_a_rent_or_a_rented_dwelling()
+    {
+        var home = new Home(new Money(500_000m), new Money(500_000m), firstHome: true);
+
+        Should.Throw<DomainException>(() => new Household(2026, [new Adult(new Money(55_000m))], [], new Money(18_000m), home: home)).Message.ShouldContain("pays no rent");
+        Should.Throw<DomainException>(() => new Household(2026, [new Adult(new Money(55_000m))], [], dwelling: new Dwelling(Bedrooms.Studio, null, null, false), home: home))
+            .Message.ShouldContain("pays no rent");
+    }
+
+    [Fact]
     public void Holds_its_cars_in_order_and_equals_only_a_household_with_the_same()
     {
         var adult = new Adult(new Money(85000m));

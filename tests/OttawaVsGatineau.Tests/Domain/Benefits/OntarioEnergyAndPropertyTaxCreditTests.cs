@@ -50,6 +50,22 @@ public sealed class OntarioEnergyAndPropertyTaxCreditTests
     }
 
     [Fact]
+    public void Takes_the_property_tax_of_an_owner_as_its_occupancy_cost_without_the_share_of_the_rent()
+    {
+        // 4 800 $ of property tax: the energy maximum; 70 $ plus 10 % of 4 800 $; 2 % of 5 000 $ above 30 000 $.
+        var amount = OntarioEnergyProperty().ForPropertyTax(Dollars(4800m), false, Dollars(35000m));
+
+        amount.OccupancyCost.ShouldBe(Dollars(4800m));
+        amount.EnergyComponent.ShouldBe(Dollars(300m));
+        amount.PropertyTaxComponent.ShouldBe(Dollars(550m));
+        amount.Reduction.ShouldBe(Dollars(100m));
+        amount.Credit.ShouldBe(Dollars(750m));
+        Should.Throw<DomainException>(() => OntarioEnergyProperty().ForPropertyTax(Dollars(-1m), false, Dollars(1m)));
+        Should.Throw<DomainException>(() => OntarioEnergyProperty().ForPropertyTax(null!, false, Dollars(1m)));
+        Should.Throw<DomainException>(() => OntarioEnergyProperty().ForPropertyTax(Dollars(1m), false, Dollars(-1m)));
+    }
+
+    [Fact]
     public void Refuses_a_missing_or_negative_rent_or_income_and_missing_parameters()
     {
         Should.Throw<DomainException>(() => OntarioEnergyProperty().For(null!, false, Dollars(1m)));

@@ -16,7 +16,8 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // its rent includes the heating; with it, the rent of each side is that of its neighbourhood, which the Ontario energy and property tax
 // credit reads in Ottawa, and the household gives no annual rent of its own. Its cars, none, one or two (task 3.14), each with its annual
 // mileage, the same on both sides: with one, the comparison has the line "Auto"; with an adult who goes to work by public transit
-// (Adult.Transit), the line "Transport en commun".
+// (Adult.Transit), the line "Transport en commun". Its house, optional too (task 5.20), exclusive of a rent and of a dwelling: the household
+// owns it, with its price on each side, and pays its property tax and municipal services in place of a rent.
 public sealed record Household
 {
     // The most adults of a household: a couple.
@@ -42,9 +43,15 @@ public sealed record Household
 
     // A household of one adult, or of two adults who are a couple, adult 1 first, and its children, in the order given, and its annual
     // rent, null when it is not known, or its dwelling, null without one, whose neighbourhood gives the rent, and its cars, none without
-    // them.
+    // them, and its house, null when it owns none.
     public Household(
-        int year, IEnumerable<Adult> adults, IEnumerable<Child> children, Money? annualRent = null, Dwelling? dwelling = null, IEnumerable<Car>? cars = null)
+        int year,
+        IEnumerable<Adult> adults,
+        IEnumerable<Child> children,
+        Money? annualRent = null,
+        Dwelling? dwelling = null,
+        IEnumerable<Car>? cars = null,
+        Home? home = null)
     {
         if (year is < ReferenceEdition.FirstYear or > ReferenceEdition.LastYear)
             throw new DomainException($"The year {year} of a household is not between {ReferenceEdition.FirstYear} and {ReferenceEdition.LastYear}.");
@@ -65,6 +72,9 @@ public sealed record Household
         if (annualRent is not null && dwelling is not null)
             throw new DomainException($"A household with a dwelling pays the rent of its neighbourhood: it gives no annual rent of its own, not {annualRent}.");
 
+        if (home is not null && (annualRent is not null || dwelling is not null))
+            throw new DomainException("A household that owns its house pays no rent: it has no annual rent nor rented dwelling.");
+
         var allCars = cars?.ToArray() ?? [];
         if (allCars.Length > MaximumCars)
             throw new DomainException($"A household has at most {MaximumCars} cars, not {allCars.Length}.");
@@ -77,6 +87,7 @@ public sealed record Household
         Children = Array.AsReadOnly(allChildren);
         AnnualRent = annualRent;
         Dwelling = dwelling;
+        Home = home;
     }
 
     // The tax year of the comparison: a whole year of residence (docs/architecture.md, D6).
@@ -94,6 +105,12 @@ public sealed record Household
 
     // The rented dwelling of the household, whose neighbourhood gives the rent of each side; null without one.
     public Dwelling? Dwelling { get; }
+
+    // The house that the household owns, with its price on each side; null when it owns none.
+    public Home? Home { get; }
+
+    // The persons of the household, its adults and its children.
+    public int Persons => Adults.Count + Children.Count;
 
     // The cars of the household, in the order given; none without them.
     public IReadOnlyList<Car> Cars { get; }
@@ -118,7 +135,7 @@ public sealed record Household
 
     public bool Equals(Household? other) =>
         other is not null && Year == other.Year && Adults.SequenceEqual(other.Adults) && Children.SequenceEqual(other.Children)
-        && AnnualRent == other.AnnualRent && Dwelling == other.Dwelling && Cars.SequenceEqual(other.Cars);
+        && AnnualRent == other.AnnualRent && Dwelling == other.Dwelling && Home == other.Home && Cars.SequenceEqual(other.Cars);
 
     public override int GetHashCode()
     {
@@ -126,6 +143,7 @@ public sealed record Household
         hash.Add(Year);
         hash.Add(AnnualRent);
         hash.Add(Dwelling);
+        hash.Add(Home);
         foreach (var adult in Adults)
             hash.Add(adult);
         foreach (var child in Children)

@@ -8,7 +8,8 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // data it was computed on (docs/architecture.md, D7), with the assumptions it makes about the household, such as the employer of
 // each side when the household gives no workplace, and the cash flow of each adult who works on the other side of the river from one of
 // its two residences, apart from the lines (task 2.5): one for each adult who gives a workplace (task 2.8), on the side where it would
-// live across the river from it, none when no adult gives one.
+// live across the river from it, none when no adult gives one. The purchase of the house of an owner (task 5.20) is a section apart too:
+// what it costs once on each side, never in what is left.
 public sealed record ComparisonResult
 {
     public const int MonthsPerYear = 12;
@@ -18,7 +19,8 @@ public sealed record ComparisonResult
         IEnumerable<LineItem> lines,
         IEnumerable<Assumption> assumptions,
         ReferenceEdition edition,
-        IEnumerable<CashFlow>? cashFlows = null)
+        IEnumerable<CashFlow>? cashFlows = null,
+        LineItem? purchase = null)
     {
         Household = household ?? throw new DomainException("A comparison result needs its household.");
         var all = lines?.ToArray() ?? throw new DomainException("A comparison result needs its lines.");
@@ -36,8 +38,14 @@ public sealed record ComparisonResult
         // Each assumption about the household concerns at least one line of the result, which the site shows it under (task 4.6a).
         if (made.FirstOrDefault(assumption => assumption.Lines.Count == 0) is { } unattached)
             throw new DomainException($"The assumption {unattached.Id} names no line of the comparison: only a note of the cash flow concerns none.");
+        if (purchase is not null && (purchase.Id != LineItem.Purchase || household.Home is null))
+            throw new DomainException($"The purchase section {purchase.Id} belongs only to a household that owns its house, under {LineItem.Purchase}.");
+        if (household.Home is not null && purchase is null)
+            throw new DomainException("A household that owns its house has the section of its purchase.");
+        if (all.Any(line => line.Id == LineItem.Purchase))
+            throw new DomainException($"The purchase is a section apart, never a line of {LineItem.Purchase}.");
         if (made.SelectMany(assumption => assumption.Lines.Select(line => (assumption.Id, Line: line)))
-                .FirstOrDefault(pair => all.All(line => line.Id != pair.Line)) is { Id: not null } stray)
+                .FirstOrDefault(pair => all.All(line => line.Id != pair.Line) && pair.Line != purchase?.Id) is { Id: not null } stray)
             throw new DomainException($"The assumption {stray.Id} concerns the line {stray.Line}, which the comparison does not have.");
         Edition = edition ?? throw new DomainException("A comparison result needs the edition of the reference data it was computed on.");
         if (!edition.Years.Contains(household.Year))
@@ -59,6 +67,7 @@ public sealed record ComparisonResult
         Lines = Array.AsReadOnly(all);
         Assumptions = Array.AsReadOnly(made);
         CashFlows = Array.AsReadOnly([.. flows.OrderBy(flow => flow.Adult)]);
+        Purchase = purchase;
     }
 
     public Household Household { get; }
@@ -77,6 +86,10 @@ public sealed record ComparisonResult
     // The cash flow of each adult who works on the other side of one of its residences, by adult, none otherwise. What is left never
     // reads them.
     public IReadOnlyList<CashFlow> CashFlows { get; }
+
+    // What the purchase of the house costs once on each side, for a household that owns its house; null otherwise. What is left never
+    // reads it.
+    public LineItem? Purchase { get; }
 
     // What is left in a year in Ottawa: the gross income less every line paid, plus every line received.
     public Money OttawaRemaining => Lines.Aggregate(GrossIncome, (remaining, line) => remaining + line.OttawaEffect);
@@ -97,7 +110,7 @@ public sealed record ComparisonResult
 
     public bool Equals(ComparisonResult? other) =>
         other is not null && Household == other.Household && Edition == other.Edition && Lines.SequenceEqual(other.Lines)
-        && Assumptions.SequenceEqual(other.Assumptions) && CashFlows.SequenceEqual(other.CashFlows);
+        && Assumptions.SequenceEqual(other.Assumptions) && CashFlows.SequenceEqual(other.CashFlows) && Purchase == other.Purchase;
 
     public override int GetHashCode()
     {
@@ -110,6 +123,7 @@ public sealed record ComparisonResult
             hash.Add(assumption);
         foreach (var cashFlow in CashFlows)
             hash.Add(cashFlow);
+        hash.Add(Purchase);
         return hash.ToHashCode();
     }
 

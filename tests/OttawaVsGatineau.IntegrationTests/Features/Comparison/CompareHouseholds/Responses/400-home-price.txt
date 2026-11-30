@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&ottawaHomePrice=49999&gatineauHomePrice=500000
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ottawaHomePrice":["Le prix de la maison va de 50\u00A0000 $ à 10\u00A0000\u00A0000 $, en dollars entiers."]},"traceId":"masked"}

@@ -24,6 +24,12 @@ public sealed partial record LineItem
     // The line of the electricity and the heating of the dwelling, present only with a dwelling (task 3.6).
     public const string Energy = "electricity-and-heating";
 
+    // The line of the property tax and the municipal services of the house of an owner, in place of the rent (task 5.20).
+    public const string PropertyTax = "property-tax";
+
+    // The section of the purchase of the house of an owner, apart from the lines: what it costs once, never in what is left (task 5.20).
+    public const string Purchase = "purchase";
+
     // The line of the sales taxes on the household basket, always present (task 3.9).
     public const string SalesTax = "sales-tax";
 

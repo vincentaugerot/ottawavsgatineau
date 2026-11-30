@@ -38,7 +38,7 @@ Niveau affiché : « Estimation » (autorité D) une fois la citation contre-vé
 
 ## 5. Ce que la réponse doit dire
 
-Une hypothèse du poste, que la tâche du calcul (5.20) écrit : la facture d'eau d'Ottawa est estimée sur la consommation moyenne d'une personne en Ontario ; à Gatineau, l'eau d'une maison raccordée et sans compteur est comprise dans la taxe foncière générale.
+Une hypothèse du poste, que la tâche du calcul (5.20) écrit (`home.ottawa-water`) : la facture d'eau d'Ottawa est estimée sur la consommation moyenne d'une personne en Ontario ; à Gatineau, l'eau d'une maison raccordée et sans compteur est comprise dans la taxe foncière générale.
 
 ## 6. Une année de plus
 

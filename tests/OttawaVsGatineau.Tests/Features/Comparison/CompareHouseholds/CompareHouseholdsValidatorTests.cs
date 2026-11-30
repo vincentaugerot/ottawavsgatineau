@@ -247,6 +247,65 @@ public sealed class CompareHouseholdsValidatorTests
             .ShouldNotHaveValidationErrorFor(query => query.OttawaNeighbourhood);
     }
 
+    [Theory]
+    [InlineData(50_000, 10_000_000, null)]
+    [InlineData(750_000, 475_000, false)]
+    [InlineData(400_000, 500_000, true)]
+    public void Accepts_a_house_with_its_price_on_each_side_within_its_bounds(int ottawa, int gatineau, bool? firstHome)
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, Car: ["15000"], OttawaHomePrice: ottawa, GatineauHomePrice: gatineau, FirstHome: firstHome))
+            .ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Theory]
+    [InlineData(49_999)]
+    [InlineData(10_000_001)]
+    [InlineData(0)]
+    public void Refuses_a_price_of_the_house_out_of_its_bounds_under_its_field(int price)
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, OttawaHomePrice: price, GatineauHomePrice: price));
+
+        result.ShouldHaveValidationErrorFor(query => query.OttawaHomePrice).WithErrorMessage("Le prix de la maison va de 50\u00a0000 $ à 10\u00a0000\u00a0000 $, en dollars entiers.");
+        result.ShouldHaveValidationErrorFor(query => query.GatineauHomePrice).WithErrorMessage("Le prix de la maison va de 50\u00a0000 $ à 10\u00a0000\u00a0000 $, en dollars entiers.");
+    }
+
+    [Fact]
+    public void Refuses_the_price_of_one_side_without_the_other_under_the_field_that_is_missing()
+    {
+        var withoutGatineau = _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, OttawaHomePrice: 500_000));
+        withoutGatineau.ShouldNotHaveValidationErrorFor(query => query.OttawaHomePrice);
+        withoutGatineau.ShouldHaveValidationErrorFor(query => query.GatineauHomePrice)
+            .WithErrorMessage("Le prix de la maison à Gatineau vient avec celui d'Ottawa : donnez le prix de chaque côté.");
+
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, GatineauHomePrice: 500_000))
+            .ShouldHaveValidationErrorFor(query => query.OttawaHomePrice)
+            .WithErrorMessage("Le prix de la maison à Ottawa vient avec celui de Gatineau : donnez le prix de chaque côté.");
+    }
+
+    [Theory]
+    [InlineData("one-bedroom", null, null, null)]
+    [InlineData(null, "kanata", null, null)]
+    [InlineData(null, null, "le-plateau", null)]
+    [InlineData(null, null, null, false)]
+    public void Refuses_a_house_with_a_rented_dwelling_under_the_fields_of_its_prices(string? bedrooms, string? ottawa, string? gatineau, bool? heatingIncluded)
+    {
+        var result = _validator.TestValidate(new CompareHouseholdsQuery(
+            2026, 85000m, Bedrooms: bedrooms, OttawaNeighbourhood: ottawa, GatineauNeighbourhood: gatineau, HeatingIncluded: heatingIncluded,
+            OttawaHomePrice: 500_000, GatineauHomePrice: 500_000));
+
+        const string message = "Un propriétaire ne paie pas de loyer : donnez le prix de la maison, ou le logement loué (son nombre de chambres, ses quartiers et le chauffage), pas les deux.";
+        result.ShouldHaveValidationErrorFor(query => query.OttawaHomePrice).WithErrorMessage(message);
+        result.ShouldHaveValidationErrorFor(query => query.GatineauHomePrice).WithErrorMessage(message);
+    }
+
+    [Fact]
+    public void Refuses_a_first_home_without_the_prices_of_the_house()
+    {
+        _validator.TestValidate(new CompareHouseholdsQuery(2026, 85000m, FirstHome: true))
+            .ShouldHaveValidationErrorFor(query => query.FirstHome)
+            .WithErrorMessage("Le premier achat vient avec la maison : donnez d'abord son prix de chaque côté.");
+    }
+
     [Fact]
     public void Accepts_one_or_two_cars_and_public_transit_for_each_adult_with_its_workplace()
     {

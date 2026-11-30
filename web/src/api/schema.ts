@@ -173,6 +173,9 @@ export interface paths {
                     car?: string[];
                     transitTeleworkDays?: number;
                     secondTransitTeleworkDays?: number;
+                    ottawaHomePrice?: number;
+                    gatineauHomePrice?: number;
+                    firstHome?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -463,12 +466,14 @@ export interface components {
             adults: components["schemas"]["AdultDto"][];
             children: components["schemas"]["ChildDto"][];
             dwelling?: null | components["schemas"]["DwellingDto"];
+            home?: null | components["schemas"]["HomeDto"];
             cars?: null | components["schemas"]["CarDto"][];
             lines: components["schemas"]["LineItemDto"][];
             remaining: components["schemas"]["SidesDto"];
             monthlyRemaining: components["schemas"]["SidesDto"];
             assumptions: components["schemas"]["AssumptionDto"][];
             cashFlows: components["schemas"]["CashFlowDto"][];
+            purchase?: null | components["schemas"]["LineItemDto"];
             edition: components["schemas"]["EditionDto"];
             /** Format: date */
             confidenceOn: string;
@@ -486,6 +491,13 @@ export interface components {
         EditionDto: {
             years: number[];
             fingerprint: string;
+        };
+        HomeDto: {
+            /** Format: double */
+            ottawaPrice: number;
+            /** Format: double */
+            gatineauPrice: number;
+            firstHome: boolean;
         };
         HouseholdArchetypeDto: {
             code: string;

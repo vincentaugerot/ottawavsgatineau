@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using OttawaVsGatineau.Domain.Housing;
 using OttawaVsGatineau.Domain.Taxation;
 using OttawaVsGatineau.Tests.Features.Sources;
 
@@ -176,6 +177,41 @@ internal sealed partial record ReferenceCase(
             .. json.RootElement.GetProperty("household").GetProperty("adults").EnumerateArray().Select(adult =>
                 adult.TryGetProperty("transit", out var transit) ? (int?)transit.GetProperty("teleworkDaysPerWeek").GetInt32() : null),
         ];
+    }
+
+    // The six households that own their house of task 5.19, each compared to itself on the other side of the river at the price of the
+    // house of each side: the family of the maintainer, a single adult who buys a first home, and a couple.
+    public static TheoryData<string> Owners() =>
+    [
+        "ottawa-owner-family-120000-0", "gatineau-owner-family-120000-0",
+        "ottawa-owner-single-55000", "gatineau-owner-single-55000",
+        "ottawa-owner-couple-55000-55000", "gatineau-owner-couple-55000-55000",
+    ];
+
+    // The prefixes of the lines of the house of an owner (task 5.19): its property tax and municipal services, the bills of its energy and
+    // their total, and its purchase.
+    public static readonly string[] OwnerPrefixes = ["property.", "electricity.", "natural-gas.", "housing.", "purchase."];
+
+    // The house of the household of the case (task 5.19): its price on the side of the case and on the other side, that of the case of
+    // the same household across the river, and whether it is its first home; null when the household owns none.
+    public static Home? HomeOf(string id)
+    {
+        static (decimal Price, bool FirstHome)? Read(string id)
+        {
+            using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repository.Root, "data", "reference-cases", "2026", $"{id}.json")));
+            return json.RootElement.GetProperty("household").TryGetProperty("home", out var home)
+                ? (home.GetProperty("price").GetDecimal(), home.GetProperty("firstHome").GetBoolean())
+                : null;
+        }
+
+        if (Read(id) is not { } own)
+            return null;
+        var ottawa = id.StartsWith("ottawa-", StringComparison.Ordinal);
+        var other = Read(ottawa ? "gatineau-" + id["ottawa-".Length..] : "ottawa-" + id["gatineau-".Length..])
+            ?? throw new InvalidOperationException($"{id}: the case of the same household across the river owns no house.");
+        return ottawa
+            ? new Home(new Money(own.Price), new Money(other.Price), own.FirstHome)
+            : new Home(new Money(other.Price), new Money(own.Price), own.FirstHome);
     }
 
     // The same case without its lines whose identifier starts with one of the prefixes.

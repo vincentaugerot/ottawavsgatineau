@@ -5,11 +5,12 @@ namespace OttawaVsGatineau.Domain.Comparison;
 
 // What the household budget of a year reads of Benefits (task 3.5): the parameters of the benefits, and the cited values that the line
 // "Allocations et crédits remboursables" reads in Ottawa for every household (OttawaValues), for a household with children
-// (OttawaChildrenValues) and with a rent (OttawaRentValues), and in Gatineau for every household (GatineauValues) and for a household
+// (OttawaChildrenValues), with a rent (OttawaRentValues) and with the property tax of an owner (OttawaPropertyTaxValues, task 5.20,
+// the same credit without the share of the rent), and in Gatineau for every household (GatineauValues) and for a household
 // with children (GatineauChildrenValues). Each list holds one cited value at least, from the same reference data as the parameters.
 public sealed record CitedBenefits
 {
-    public CitedBenefits(BenefitsParameters parameters, IEnumerable<CitedValue> ottawaValues, IEnumerable<CitedValue> ottawaChildrenValues, IEnumerable<CitedValue> ottawaRentValues, IEnumerable<CitedValue> gatineauValues, IEnumerable<CitedValue> gatineauChildrenValues)
+    public CitedBenefits(BenefitsParameters parameters, IEnumerable<CitedValue> ottawaValues, IEnumerable<CitedValue> ottawaChildrenValues, IEnumerable<CitedValue> ottawaRentValues, IEnumerable<CitedValue> ottawaPropertyTaxValues, IEnumerable<CitedValue> gatineauValues, IEnumerable<CitedValue> gatineauChildrenValues)
     {
         if (ottawaValues is null)
             throw new DomainException("OttawaValues cannot be missing.");
@@ -23,6 +24,10 @@ public sealed record CitedBenefits
             throw new DomainException("OttawaRentValues cannot be missing.");
         if (ottawaRentValues.Contains(default!))
             throw new DomainException("OttawaRentValues cannot hold a missing value.");
+        if (ottawaPropertyTaxValues is null)
+            throw new DomainException("OttawaPropertyTaxValues cannot be missing.");
+        if (ottawaPropertyTaxValues.Contains(default!))
+            throw new DomainException("OttawaPropertyTaxValues cannot hold a missing value.");
         if (gatineauValues is null)
             throw new DomainException("GatineauValues cannot be missing.");
         if (gatineauValues.Contains(default!))
@@ -39,6 +44,8 @@ public sealed record CitedBenefits
             throw new DomainException("A household budget needs at least one cited value for the benefits of the children in Ottawa.");
         if (!ottawaRentValues.Any())
             throw new DomainException("A household budget needs at least one cited value for the benefits of a rent in Ottawa.");
+        if (!ottawaPropertyTaxValues.Any())
+            throw new DomainException("A household budget needs at least one cited value for the benefits of the property tax of an owner in Ottawa.");
         if (!gatineauValues.Any())
             throw new DomainException("A household budget needs at least one cited value for the benefits in Gatineau.");
         if (!gatineauChildrenValues.Any())
@@ -48,6 +55,7 @@ public sealed record CitedBenefits
         OttawaValues = ottawaValues.ToList().AsReadOnly();
         OttawaChildrenValues = ottawaChildrenValues.ToList().AsReadOnly();
         OttawaRentValues = ottawaRentValues.ToList().AsReadOnly();
+        OttawaPropertyTaxValues = ottawaPropertyTaxValues.ToList().AsReadOnly();
         GatineauValues = gatineauValues.ToList().AsReadOnly();
         GatineauChildrenValues = gatineauChildrenValues.ToList().AsReadOnly();
     }
@@ -56,6 +64,7 @@ public sealed record CitedBenefits
     public IReadOnlyList<CitedValue> OttawaValues { get; }
     public IReadOnlyList<CitedValue> OttawaChildrenValues { get; }
     public IReadOnlyList<CitedValue> OttawaRentValues { get; }
+    public IReadOnlyList<CitedValue> OttawaPropertyTaxValues { get; }
     public IReadOnlyList<CitedValue> GatineauValues { get; }
     public IReadOnlyList<CitedValue> GatineauChildrenValues { get; }
 
@@ -67,6 +76,7 @@ public sealed record CitedBenefits
         && OttawaValues.SequenceEqual(other.OttawaValues)
         && OttawaChildrenValues.SequenceEqual(other.OttawaChildrenValues)
         && OttawaRentValues.SequenceEqual(other.OttawaRentValues)
+        && OttawaPropertyTaxValues.SequenceEqual(other.OttawaPropertyTaxValues)
         && GatineauValues.SequenceEqual(other.GatineauValues)
         && GatineauChildrenValues.SequenceEqual(other.GatineauChildrenValues);
 
@@ -79,6 +89,8 @@ public sealed record CitedBenefits
         foreach (var item in OttawaChildrenValues)
             hash.Add(item);
         foreach (var item in OttawaRentValues)
+            hash.Add(item);
+        foreach (var item in OttawaPropertyTaxValues)
             hash.Add(item);
         foreach (var item in GatineauValues)
             hash.Add(item);

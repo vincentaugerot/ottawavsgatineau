@@ -96,7 +96,8 @@ public static class ComparisonNames
     // The query string of GET /comparisons that compares that household, without its leading '?', each parameter that the household has
     // in the order of CompareHouseholdsQuery: year, income, workplace, secondIncome, secondWorkplace, one child per child (its age, then
     // for a child in care its days per week, then for a place that is not subsidized its daily rate, separated by commas), bedrooms,
-    // ottawaNeighbourhood, gatineauNeighbourhood, heatingIncluded, one car per car, transitTeleworkDays and secondTransitTeleworkDays. A
+    // ottawaNeighbourhood, gatineauNeighbourhood, heatingIncluded, one car per car, transitTeleworkDays and secondTransitTeleworkDays, then
+// for a house (task 5.20) ottawaHomePrice, gatineauHomePrice and firstHome. A
     // parameter that the household does not have is left out, and every value is a code or a number that needs no escaping, such as
     // year=2026&income=55000&bedrooms=one-bedroom&heatingIncluded=true. The site shares it as the URL of the simulator, and the validator
     // and the handler of GET /comparisons read it back into the same household (tested). A household with an annual rent of its own has
@@ -148,6 +149,12 @@ public static class ComparisonNames
             parameters.Add(("transitTeleworkDays", transit.TeleworkDaysPerWeek.ToString(CultureInfo.InvariantCulture)));
         if (household.IsCouple && household.Adults[1].Transit is { } secondTransit)
             parameters.Add(("secondTransitTeleworkDays", secondTransit.TeleworkDaysPerWeek.ToString(CultureInfo.InvariantCulture)));
+        if (household.Home is { } home)
+        {
+            parameters.Add(("ottawaHomePrice", AmountOf(home.OttawaPrice)));
+            parameters.Add(("gatineauHomePrice", AmountOf(home.GatineauPrice)));
+            parameters.Add(("firstHome", home.FirstHome ? "true" : "false"));
+        }
 
         return string.Join("&", parameters.Select(parameter => $"{parameter.Key}={parameter.Value}"));
     }

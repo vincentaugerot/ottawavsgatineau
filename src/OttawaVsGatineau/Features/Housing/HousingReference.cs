@@ -7,15 +7,21 @@ using OttawaVsGatineau.Features.Sources;
 namespace OttawaVsGatineau.Features.Housing;
 
 // The translation of the files of the housing (format in data/README.md, tasks 3.2 and 3.3) into the parameters of the housing of the
-// domain, for every year whose ten files exist, once, when the application starts (AddHousingModule, AddSingletonBuiltAtStart): the
+// domain, for every year whose nineteen files exist, once, when the application starts (AddHousingModule, AddSingletonBuiltAtStart): the
 // rents of each city (data/<year>/ottawa/rent.json, data/<year>/gatineau/rent.json), the energy that a dwelling uses on each side
 // (energy-use.json), the tariffs of Hydro Ottawa (ottawa/electricity.json), of rate D of Hydro-Québec (gatineau/electricity.json) and of
 // rate 1 of Enbridge Gas (ottawa/natural-gas.json), and the rates of the GST, the HST and the QST of their bills (federal, ontario and
 // quebec sales-tax.json). Every error of every file at once in a ReferenceDataException, each naming the file and the path at fault, a
-// rule between values at the path of their group, periods that do not cover the year included. A year without one of the ten files
+// rule between values at the path of their group, periods that do not cover the year included. A year without one of the nineteen files
 // has no parameters: asking for them throws a KeyNotFoundException that names the file. It keeps the cited values that it reads, by the
 // line that reads them, which give the confidence of the lines "Loyer" and "Électricité et chauffage": each rent on its own, with the
-// reliability grade of the SCHL that ends its quote.
+// reliability grade of the SCHL that ends its quote. Since task 5.20, the house of an owner too: the property tax of Ottawa
+// (ottawa/property-tax.json), its water rates (ottawa/water.json) and the land transfer tax of Ontario (ontario/land-transfer-tax.json),
+// the municipal taxes of Gatineau (gatineau/property-tax.json), the school tax of Quebec (quebec/school-tax.json) and the transfer duties
+// of Gatineau (gatineau/transfer-duties.json), the credits of a first home (quebec/home-buyers.json, and the home buyers' amount, the
+// lowest federal rate and the Quebec abatement of federal/income-tax.json, the rate of the first bracket of quebec/income-tax.json),
+// and the energy of the average house of each province ($.houseAverage of each energy-use.json): nineteen files in all, whose water
+// rates and school years cover the year.
 public sealed partial class HousingReference
 {
     public const string RentSubject = "rent";
@@ -23,6 +29,13 @@ public sealed partial class HousingReference
     public const string NaturalGasSubject = "natural-gas";
     public const string EnergyUseSubject = "energy-use";
     public const string SalesTaxSubject = "sales-tax";
+    public const string PropertyTaxSubject = "property-tax";
+    public const string WaterSubject = "water";
+    public const string LandTransferTaxSubject = "land-transfer-tax";
+    public const string SchoolTaxSubject = "school-tax";
+    public const string TransferDutiesSubject = "transfer-duties";
+    public const string HomeBuyersSubject = "home-buyers";
+    public const string IncomeTaxSubject = "income-tax";
 
     public const string CityAverage = "$.cityAverage";
     public const string Neighbourhoods = "$.neighbourhoods";
@@ -59,6 +72,43 @@ public sealed partial class HousingReference
     public const string Lighting = "$.apartmentAverage.lighting";
     public const string SpaceCooling = "$.apartmentAverage.spaceCooling";
 
+    public const string HouseAverage = "$.houseAverage";
+    public const string HouseSpaceHeating = "$.houseAverage.spaceHeating";
+    public const string HouseWaterHeating = "$.houseAverage.waterHeating";
+    public const string HouseAppliances = "$.houseAverage.appliances";
+    public const string HouseLighting = "$.houseAverage.lighting";
+    public const string HouseSpaceCooling = "$.houseAverage.spaceCooling";
+
+    public const string AssessmentIndex = "$.assessmentIndex";
+    public const string ValuationDateIndex = "$.assessmentIndex.valuationDate";
+    public const string ComparisonIndex = "$.assessmentIndex.comparison";
+    public const string MunicipalRate = "$.municipalRate";
+    public const string EducationRate = "$.educationRate";
+    public const string SolidWasteCharge = "$.solidWasteCharge";
+    public const string ResidentialDailyUsePerPerson = "$.residentialDailyUsePerPerson";
+
+    public const string ComparativeFactor = "$.comparativeFactor";
+    public const string SchoolComparativeFactor = "$.schoolComparativeFactor";
+    public const string BaseRate = "$.baseRate";
+    public const string TransitRate = "$.transitRate";
+    public const string DebtRate = "$.debtRate";
+    public const string ResidualMaterialsCharge = "$.residualMaterialsCharge";
+    public const string Exemption = "$.exemption";
+
+    public const string Brackets = "$.brackets";
+    public const string FirstTimeBuyerRefundMaximum = "$.firstTimeBuyerRefundMaximum";
+    public const string FirstHomeAmount = "$.firstHomeAmount";
+    public const string PropertyAccessCredit = "$.propertyAccessCredit";
+    public const string FullRefundUpTo = "$.propertyAccessCredit.fullRefundUpTo";
+    public const string PartialRefundAmount = "$.propertyAccessCredit.partialRefundAmount";
+    public const string PartialRefundRate = "$.propertyAccessCredit.partialRefundRate";
+    public const string ReductionThreshold = "$.propertyAccessCredit.reductionThreshold";
+    public const string ReductionRate = "$.propertyAccessCredit.reductionRate";
+    public const string HomeBuyersAmount = "$.homeBuyersAmount";
+    public const string NonRefundableCreditRate = "$.nonRefundableCreditRate";
+    public const string QuebecAbatementRate = "$.quebecAbatementRate";
+    public const string FirstBracketRate = "$.brackets[0].rate";
+
     public const string GstRate = "$.gstRate";
     public const string HstRate = "$.hstRate";
     public const string QstRate = "$.qstRate";
@@ -67,7 +117,7 @@ public sealed partial class HousingReference
 
     private HousingReference(IReadOnlyDictionary<int, Translation> years) => _years = years;
 
-    // The years whose ten files of the housing exist, ascending.
+    // The years whose nineteen files of the housing exist, ascending.
     public IReadOnlyList<int> Years => [.. _years.Keys.Order()];
 
     public HousingParameters Parameters(int year) => Find(year).Parameters;
@@ -91,6 +141,37 @@ public sealed partial class HousingReference
     // The cited values that the heating of a dwelling of Gatineau whose rent does not include it adds: the energy of the heating of the
     // premises and of the water, in electricity.
     public IReadOnlyList<CitedValue> GatineauHeatingValues(int year) => Find(year).GatineauHeatingValues;
+
+    // The cited values that the line "Impôt foncier et services municipaux" of a house of Ottawa reads: its property tax and its water
+    // rates.
+    public IReadOnlyList<CitedValue> OttawaPropertyValues(int year) => Find(year).OttawaPropertyValues;
+
+    // The cited values that the line "Impôt foncier et services municipaux" of a house of Gatineau reads: its municipal taxes and the
+    // school tax of Quebec.
+    public IReadOnlyList<CitedValue> GatineauPropertyValues(int year) => Find(year).GatineauPropertyValues;
+
+    // The cited values that the electricity and the heating of a house of Ottawa read: the tariffs of Hydro Ottawa and of Enbridge Gas,
+    // the energy of the average house of Ontario and the rate of the HST.
+    public IReadOnlyList<CitedValue> OttawaHouseEnergyValues(int year) => Find(year).OttawaHouseEnergyValues;
+
+    // The cited values that the electricity and the heating of a house of Gatineau read: rate D of Hydro-Québec, the energy of the average
+    // house of Quebec and the rates of the GST and the QST.
+    public IReadOnlyList<CitedValue> GatineauHouseEnergyValues(int year) => Find(year).GatineauHouseEnergyValues;
+
+    // The cited values that the purchase of a house of Ottawa reads: the brackets of the land transfer tax of Ontario.
+    public IReadOnlyList<CitedValue> OttawaPurchaseValues(int year) => Find(year).OttawaPurchaseValues;
+
+    // The cited values that the purchase of a house of Gatineau reads: the brackets of its transfer duties and the comparative factor of
+    // their base.
+    public IReadOnlyList<CitedValue> GatineauPurchaseValues(int year) => Find(year).GatineauPurchaseValues;
+
+    // The cited values that a first home adds to the purchase of a house of Ottawa: the most of the refund of Ontario and the federal
+    // home buyers' amount at its rate.
+    public IReadOnlyList<CitedValue> OttawaFirstHomeValues(int year) => Find(year).OttawaFirstHomeValues;
+
+    // The cited values that a first home adds to the purchase of a house of Gatineau: the refundable credit of Quebec for the access to
+    // property, the federal home buyers' amount at its rate less the Quebec abatement, and the Quebec amount at its rate.
+    public IReadOnlyList<CitedValue> GatineauFirstHomeValues(int year) => Find(year).GatineauFirstHomeValues;
 
     // The JSON path of the rent of that number of bedrooms in the neighbourhood of that key, or of the city without one.
     public static string RentPath(string? key, Bedrooms bedrooms) =>
@@ -120,7 +201,7 @@ public sealed partial class HousingReference
         return errors.Count == 0 ? new HousingReference(years) : throw new ReferenceDataException(errors);
     }
 
-    // The parameters of the year of the ten files, each read on its own so that the errors of all of them come at once.
+    // The parameters of the year of the nineteen files, each read on its own so that the errors of all of them come at once.
     public static HousingParameters Parameters(HousingFiles files) => Read(files).Parameters;
 
     private static (HousingParameters Parameters, Readers Readers) Read(HousingFiles files)
@@ -140,13 +221,14 @@ public sealed partial class HousingReference
         var gst = readers.FederalSalesTax.Rate(GstRate);
         var hst = readers.OntarioSalesTax.Rate(HstRate);
         var qst = readers.QuebecSalesTax.Rate(QstRate);
+        var home = ReadHome(readers, files.OttawaRent.Year);
 
         var others = readers.All.Skip(1).SelectMany(reader => reader.Errors).ToArray();
         if (others.Length > 0)
             throw new ReferenceDataException([.. readers.OttawaRent.Errors, .. others]);
 
         var parameters = readers.OttawaRent.Build("$", () => new HousingParameters(
-            year, ottawaRents!, gatineauRents!, ottawaUse!, gatineauUse!, ottawaElectricity!, gatineauElectricity!, naturalGas!, gst!, hst!, qst!));
+            year, ottawaRents!, gatineauRents!, ottawaUse!, gatineauUse!, ottawaElectricity!, gatineauElectricity!, naturalGas!, gst!, hst!, qst!, home!));
         return (readers.OttawaRent.Result(parameters), readers);
     }
 
@@ -184,14 +266,149 @@ public sealed partial class HousingReference
         return reader.Build(group, () => new MonthlyRents(rents[0], rents[1], rents[2], rents[3]));
     }
 
-    private static EnergyUse? ReadEnergyUse(ReferenceReader reader)
+    // The energy of the average apartment, or of the average house under $.houseAverage (task 5.20).
+    private static EnergyUse? ReadEnergyUse(ReferenceReader reader, string group = ApartmentAverage)
     {
-        var spaceHeating = reader.Number(SpaceHeating);
-        var waterHeating = reader.Number(WaterHeating);
-        var appliances = reader.Number(Appliances);
-        var lighting = reader.Number(Lighting);
-        var spaceCooling = reader.Number(SpaceCooling);
-        return reader.Build(ApartmentAverage, () => new EnergyUse(spaceHeating!.Value, waterHeating!.Value, appliances!.Value, lighting!.Value, spaceCooling!.Value));
+        var spaceHeating = reader.Number($"{group}.spaceHeating");
+        var waterHeating = reader.Number($"{group}.waterHeating");
+        var appliances = reader.Number($"{group}.appliances");
+        var lighting = reader.Number($"{group}.lighting");
+        var spaceCooling = reader.Number($"{group}.spaceCooling");
+        return reader.Build(group, () => new EnergyUse(spaceHeating!.Value, waterHeating!.Value, appliances!.Value, lighting!.Value, spaceCooling!.Value));
+    }
+
+    // The parameters of the house of an owner (task 5.20), each file read by its own reader; the group at fault of a rule between the
+    // files, such as water rates that do not cover the year, is that of its file.
+    private static HomeParameters? ReadHome(Readers readers, int year)
+    {
+        var ottawaTax = ReadOttawaPropertyTax(readers.OttawaPropertyTax);
+        var water = ReadOttawaWater(readers.OttawaWater, readers.OttawaWaterDocument, year);
+        var ottawaHouse = ReadEnergyUse(readers.OttawaEnergyUse, HouseAverage);
+        var landTransfer = ReadLandTransferTax(readers.OntarioLandTransferTax, readers.OntarioLandTransferTaxDocument);
+        var gatineauTax = ReadGatineauPropertyTax(readers.GatineauPropertyTax);
+        var schoolTax = ReadSchoolTax(readers.QuebecSchoolTax, year);
+        var gatineauHouse = ReadEnergyUse(readers.GatineauEnergyUse, HouseAverage);
+        var duties = ReadTransferDuties(readers.GatineauTransferDuties, readers.GatineauTransferDutiesDocument);
+        var accessCredit = ReadPropertyAccessCredit(readers.QuebecHomeBuyers);
+        var quebecAmount = readers.QuebecHomeBuyers.Money(FirstHomeAmount);
+        var federalAmount = readers.FederalIncomeTax.Money(HomeBuyersAmount);
+        var federalRate = readers.FederalIncomeTax.Rate(NonRefundableCreditRate);
+        var abatement = readers.FederalIncomeTax.Rate(QuebecAbatementRate);
+        var quebecRate = readers.QuebecIncomeTax.Rate(FirstBracketRate);
+        if (federalAmount is null || federalRate is null || abatement is null || quebecAmount is null || quebecRate is null)
+            return null;
+
+        var credits = readers.QuebecHomeBuyers.Build(FirstHomeAmount, () => new HomeBuyersCredits(federalAmount, federalRate, abatement, quebecAmount, quebecRate));
+        if (ottawaTax is null || water is null || ottawaHouse is null || landTransfer is null || gatineauTax is null || schoolTax is null
+            || gatineauHouse is null || duties is null || accessCredit is null || credits is null)
+            return null;
+
+        return readers.OttawaPropertyTax.Build("$", () => new HomeParameters(
+            year, ottawaTax, water, ottawaHouse, landTransfer, gatineauTax, schoolTax, gatineauHouse, duties, accessCredit, credits));
+    }
+
+    private static OttawaPropertyTax? ReadOttawaPropertyTax(ReferenceReader reader)
+    {
+        var valuation = reader.Number(ValuationDateIndex);
+        var comparison = reader.Number(ComparisonIndex);
+        var municipal = reader.Rate(MunicipalRate);
+        var education = reader.Rate(EducationRate);
+        var waste = reader.Money(SolidWasteCharge);
+        return reader.Build("$", () => new OttawaPropertyTax(valuation!.Value, comparison!.Value, municipal!, education!, waste!));
+    }
+
+    private static OttawaWaterTariff? ReadOttawaWater(ReferenceReader reader, ReferenceDocument document, int year)
+    {
+        WaterBlock?[] Blocks(string path) =>
+        [
+            .. Enumerable.Range(0, reader.Count(path)).Select(block =>
+            {
+                var group = $"{path}[{block}]";
+                var upTo = document.FindValue($"{group}.upTo") is null ? null : reader.Number($"{group}.upTo");
+                var price = reader.Number($"{group}.price");
+                return reader.Build(group, () => new WaterBlock(upTo, price!.Value));
+            }),
+        ];
+
+        var periods = Enumerable.Range(0, reader.Count(Periods))
+            .Select(index =>
+            {
+                var group = $"{Periods}[{index}]";
+                var period = reader.Period(group);
+                var water = reader.Number($"{group}.dailyWaterCharge");
+                var wastewater = reader.Number($"{group}.dailyWastewaterCharge");
+                var fire = reader.Money($"{group}.annualFireCharge");
+                var stormwater = reader.Money($"{group}.annualStormwaterCharge");
+                var waterBlocks = Blocks($"{group}.waterBlocks");
+                var wastewaterBlocks = Blocks($"{group}.wastewaterBlocks");
+                return reader.Build(group, () => new OttawaWaterPeriod(
+                    period!, water!.Value, wastewater!.Value, fire!, stormwater!, waterBlocks.Select(block => block!), wastewaterBlocks.Select(block => block!)));
+            })
+            .ToArray();
+        var use = reader.Number(ResidentialDailyUsePerPerson);
+        var tariff = reader.Build(Periods, () => new OttawaWaterTariff(periods.Select(period => period!), use!.Value));
+        return reader.Build(Periods, () => Covering(tariff!, tariff!.Covers(year), year));
+    }
+
+    private static TransferTaxBracket?[] ReadBrackets(ReferenceReader reader, ReferenceDocument document) =>
+    [
+        .. Enumerable.Range(0, reader.Count(Brackets)).Select(index =>
+        {
+            var group = $"{Brackets}[{index}]";
+            var upTo = document.FindValue($"{group}.upTo") is null ? null : reader.Money($"{group}.upTo");
+            var rate = reader.Rate($"{group}.rate");
+            return reader.Build(group, () => new TransferTaxBracket(upTo, rate!));
+        }),
+    ];
+
+    private static OntarioLandTransferTax? ReadLandTransferTax(ReferenceReader reader, ReferenceDocument document)
+    {
+        var brackets = ReadBrackets(reader, document);
+        var refund = reader.Money(FirstTimeBuyerRefundMaximum);
+        return reader.Build(Brackets, () => new OntarioLandTransferTax(brackets.Select(bracket => bracket!), refund!));
+    }
+
+    private static GatineauTransferDuties? ReadTransferDuties(ReferenceReader reader, ReferenceDocument document)
+    {
+        var brackets = ReadBrackets(reader, document);
+        return reader.Build(Brackets, () => new GatineauTransferDuties(brackets.Select(bracket => bracket!)));
+    }
+
+    private static GatineauPropertyTax? ReadGatineauPropertyTax(ReferenceReader reader)
+    {
+        var factor = reader.Number(ComparativeFactor);
+        var schoolFactor = reader.Number(SchoolComparativeFactor);
+        var baseRate = reader.Rate(BaseRate);
+        var transit = reader.Rate(TransitRate);
+        var debt = reader.Rate(DebtRate);
+        var residual = reader.Money(ResidualMaterialsCharge);
+        return reader.Build("$", () => new GatineauPropertyTax(factor!.Value, schoolFactor!.Value, baseRate!, transit!, debt!, residual!));
+    }
+
+    private static QuebecSchoolTax? ReadSchoolTax(ReferenceReader reader, int year)
+    {
+        var exemption = reader.Money(Exemption);
+        var periods = Enumerable.Range(0, reader.Count(Periods))
+            .Select(index =>
+            {
+                var group = $"{Periods}[{index}]";
+                var period = reader.Period(group);
+                var rate = reader.Rate($"{group}.rate");
+                return reader.Build(group, () => new SchoolTaxPeriod(period!, rate!));
+            })
+            .ToArray();
+        var tax = reader.Build(Periods, () => new QuebecSchoolTax(exemption!, periods.Select(period => period!)));
+        return reader.Build(Periods, () => Covering(tax!, tax!.Covers(year), year));
+    }
+
+    private static PropertyAccessCredit? ReadPropertyAccessCredit(ReferenceReader reader)
+    {
+        var full = reader.Money(FullRefundUpTo);
+        var partial = reader.Money(PartialRefundAmount);
+        var partialRate = reader.Rate(PartialRefundRate);
+        var threshold = reader.Money(ReductionThreshold);
+        var rate = reader.Rate(ReductionRate);
+        return reader.Build(PropertyAccessCredit, () => new PropertyAccessCredit(full!, partial!, partialRate!, threshold!, rate!));
     }
 
     private static HydroOttawaTariff? ReadHydroOttawa(ReferenceReader reader, int year)
@@ -308,8 +525,28 @@ public sealed partial class HousingReference
                 .. Values(readers.GatineauElectricityRead), .. Values(readers.GatineauEnergyUseRead, Appliances, Lighting, SpaceCooling),
                 .. Values(readers.FederalSalesTaxRead), .. Values(readers.QuebecSalesTaxRead),
             ],
-            Values(readers.GatineauEnergyUseRead, SpaceHeating, WaterHeating));
+            Values(readers.GatineauEnergyUseRead, SpaceHeating, WaterHeating),
+            [.. Values(readers.OttawaPropertyTaxRead), .. Values(readers.OttawaWaterRead)],
+            [.. Values(readers.GatineauPropertyTaxRead, ComparativeFactor, SchoolComparativeFactor, BaseRate, TransitRate, DebtRate, ResidualMaterialsCharge), .. Values(readers.QuebecSchoolTaxRead)],
+            [
+                .. Values(readers.OttawaElectricityRead), .. Values(readers.OttawaNaturalGasRead), .. Values(readers.OttawaEnergyUseRead, HouseEnergyPaths),
+                .. Values(readers.OntarioSalesTaxRead),
+            ],
+            [
+                .. Values(readers.GatineauElectricityRead), .. Values(readers.GatineauEnergyUseRead, HouseEnergyPaths),
+                .. Values(readers.FederalSalesTaxRead), .. Values(readers.QuebecSalesTaxRead),
+            ],
+            [.. Values(readers.OntarioLandTransferTaxRead).Except(Values(readers.OntarioLandTransferTaxRead, FirstTimeBuyerRefundMaximum))],
+            [.. Values(readers.GatineauTransferDutiesRead), .. Values(readers.GatineauPropertyTaxRead, ComparativeFactor)],
+            [.. Values(readers.OntarioLandTransferTaxRead, FirstTimeBuyerRefundMaximum), .. Values(readers.FederalIncomeTaxRead, HomeBuyersAmount, NonRefundableCreditRate)],
+            [
+                .. Values(readers.QuebecHomeBuyersRead), .. Values(readers.FederalIncomeTaxRead, HomeBuyersAmount, NonRefundableCreditRate, QuebecAbatementRate),
+                .. Values(readers.QuebecIncomeTaxRead, FirstBracketRate),
+            ]);
     }
+
+    // The paths of the energy of the average house, every end use.
+    private static readonly string[] HouseEnergyPaths = [HouseSpaceHeating, HouseWaterHeating, HouseAppliances, HouseLighting, HouseSpaceCooling];
 
     // The reliability grade of the SCHL that ends the quote of a rent, a to d (data/README.md, "Loyers et quartiers").
     private static string GradeOf(string quote, string where) =>
@@ -328,13 +565,24 @@ public sealed partial class HousingReference
         && catalog.FindDocument(year, Jurisdiction.Federal, SalesTaxSubject) is { } federalSalesTax
         && catalog.FindDocument(year, Jurisdiction.Ontario, SalesTaxSubject) is { } ontarioSalesTax
         && catalog.FindDocument(year, Jurisdiction.Quebec, SalesTaxSubject) is { } quebecSalesTax
-            ? new HousingFiles(ottawaRent, gatineauRent, ottawaUse, gatineauUse, ottawaElectricity, gatineauElectricity, naturalGas, federalSalesTax, ontarioSalesTax, quebecSalesTax)
+        && catalog.FindDocument(year, Jurisdiction.Ottawa, PropertyTaxSubject) is { } ottawaPropertyTax
+        && catalog.FindDocument(year, Jurisdiction.Ottawa, WaterSubject) is { } ottawaWater
+        && catalog.FindDocument(year, Jurisdiction.Ontario, LandTransferTaxSubject) is { } landTransferTax
+        && catalog.FindDocument(year, Jurisdiction.Gatineau, PropertyTaxSubject) is { } gatineauPropertyTax
+        && catalog.FindDocument(year, Jurisdiction.Quebec, SchoolTaxSubject) is { } schoolTax
+        && catalog.FindDocument(year, Jurisdiction.Gatineau, TransferDutiesSubject) is { } transferDuties
+        && catalog.FindDocument(year, Jurisdiction.Quebec, HomeBuyersSubject) is { } homeBuyers
+        && catalog.FindDocument(year, Jurisdiction.Federal, IncomeTaxSubject) is { } federalIncomeTax
+        && catalog.FindDocument(year, Jurisdiction.Quebec, IncomeTaxSubject) is { } quebecIncomeTax
+            ? new HousingFiles(
+                ottawaRent, gatineauRent, ottawaUse, gatineauUse, ottawaElectricity, gatineauElectricity, naturalGas, federalSalesTax, ontarioSalesTax, quebecSalesTax,
+                ottawaPropertyTax, ottawaWater, landTransferTax, gatineauPropertyTax, schoolTax, transferDuties, homeBuyers, federalIncomeTax, quebecIncomeTax)
             : null;
 
     // A count that the file writes as a number, such as a month, refused unless it is whole.
     private Translation Find(int year) =>
         _years.GetValueOrDefault(year)
-        ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Ottawa, RentSubject)}: no housing parameters (the ten files of the housing of the year are needed).");
+        ?? throw new KeyNotFoundException($"{ReferenceCatalog.PathOf(year, Jurisdiction.Ottawa, RentSubject)}: no housing parameters (the nineteen files of the housing of the year are needed).");
 
     [GeneratedRegex(@"^\$\.neighbourhoods\.(?<key>[A-Za-z0-9]+)\.[A-Za-z]+$", RegexOptions.CultureInvariant)]
     private static partial Regex NeighbourhoodPath();
@@ -360,6 +608,18 @@ public sealed partial class HousingReference
             FederalSalesTax = new ReferenceReader(files.FederalSalesTax, FederalSalesTaxRead);
             OntarioSalesTax = new ReferenceReader(files.OntarioSalesTax, OntarioSalesTaxRead);
             QuebecSalesTax = new ReferenceReader(files.QuebecSalesTax, QuebecSalesTaxRead);
+            OttawaPropertyTax = new ReferenceReader(files.OttawaPropertyTax, OttawaPropertyTaxRead);
+            OttawaWater = new ReferenceReader(files.OttawaWater, OttawaWaterRead);
+            OntarioLandTransferTax = new ReferenceReader(files.OntarioLandTransferTax, OntarioLandTransferTaxRead);
+            GatineauPropertyTax = new ReferenceReader(files.GatineauPropertyTax, GatineauPropertyTaxRead);
+            QuebecSchoolTax = new ReferenceReader(files.QuebecSchoolTax, QuebecSchoolTaxRead);
+            GatineauTransferDuties = new ReferenceReader(files.GatineauTransferDuties, GatineauTransferDutiesRead);
+            QuebecHomeBuyers = new ReferenceReader(files.QuebecHomeBuyers, QuebecHomeBuyersRead);
+            FederalIncomeTax = new ReferenceReader(files.FederalIncomeTax, FederalIncomeTaxRead);
+            QuebecIncomeTax = new ReferenceReader(files.QuebecIncomeTax, QuebecIncomeTaxRead);
+            OttawaWaterDocument = files.OttawaWater;
+            OntarioLandTransferTaxDocument = files.OntarioLandTransferTax;
+            GatineauTransferDutiesDocument = files.GatineauTransferDuties;
         }
 
         public List<ReferenceValue> OttawaRentRead { get; } = [];
@@ -372,6 +632,15 @@ public sealed partial class HousingReference
         public List<ReferenceValue> FederalSalesTaxRead { get; } = [];
         public List<ReferenceValue> OntarioSalesTaxRead { get; } = [];
         public List<ReferenceValue> QuebecSalesTaxRead { get; } = [];
+        public List<ReferenceValue> OttawaPropertyTaxRead { get; } = [];
+        public List<ReferenceValue> OttawaWaterRead { get; } = [];
+        public List<ReferenceValue> OntarioLandTransferTaxRead { get; } = [];
+        public List<ReferenceValue> GatineauPropertyTaxRead { get; } = [];
+        public List<ReferenceValue> QuebecSchoolTaxRead { get; } = [];
+        public List<ReferenceValue> GatineauTransferDutiesRead { get; } = [];
+        public List<ReferenceValue> QuebecHomeBuyersRead { get; } = [];
+        public List<ReferenceValue> FederalIncomeTaxRead { get; } = [];
+        public List<ReferenceValue> QuebecIncomeTaxRead { get; } = [];
 
         public ReferenceReader OttawaRent { get; }
         public ReferenceReader GatineauRent { get; }
@@ -383,12 +652,25 @@ public sealed partial class HousingReference
         public ReferenceReader FederalSalesTax { get; }
         public ReferenceReader OntarioSalesTax { get; }
         public ReferenceReader QuebecSalesTax { get; }
+        public ReferenceReader OttawaPropertyTax { get; }
+        public ReferenceReader OttawaWater { get; }
+        public ReferenceReader OntarioLandTransferTax { get; }
+        public ReferenceReader GatineauPropertyTax { get; }
+        public ReferenceReader QuebecSchoolTax { get; }
+        public ReferenceReader GatineauTransferDuties { get; }
+        public ReferenceReader QuebecHomeBuyers { get; }
+        public ReferenceReader FederalIncomeTax { get; }
+        public ReferenceReader QuebecIncomeTax { get; }
+        public ReferenceDocument OttawaWaterDocument { get; }
+        public ReferenceDocument OntarioLandTransferTaxDocument { get; }
+        public ReferenceDocument GatineauTransferDutiesDocument { get; }
 
         // Every reader, that of the rents of Ottawa first, which builds the parameters.
         public IReadOnlyList<ReferenceReader> All =>
         [
             OttawaRent, GatineauRent, OttawaEnergyUse, GatineauEnergyUse, OttawaElectricity, GatineauElectricity, OttawaNaturalGas,
-            FederalSalesTax, OntarioSalesTax, QuebecSalesTax,
+            FederalSalesTax, OntarioSalesTax, QuebecSalesTax, OttawaPropertyTax, OttawaWater, OntarioLandTransferTax, GatineauPropertyTax,
+            QuebecSchoolTax, GatineauTransferDuties, QuebecHomeBuyers, FederalIncomeTax, QuebecIncomeTax,
         ];
     }
 
@@ -399,14 +681,23 @@ public sealed partial class HousingReference
         IReadOnlyList<CitedValue> OttawaElectricityValues,
         IReadOnlyList<CitedValue> OttawaNaturalGasValues,
         IReadOnlyList<CitedValue> GatineauElectricityValues,
-        IReadOnlyList<CitedValue> GatineauHeatingValues);
+        IReadOnlyList<CitedValue> GatineauHeatingValues,
+        IReadOnlyList<CitedValue> OttawaPropertyValues,
+        IReadOnlyList<CitedValue> GatineauPropertyValues,
+        IReadOnlyList<CitedValue> OttawaHouseEnergyValues,
+        IReadOnlyList<CitedValue> GatineauHouseEnergyValues,
+        IReadOnlyList<CitedValue> OttawaPurchaseValues,
+        IReadOnlyList<CitedValue> GatineauPurchaseValues,
+        IReadOnlyList<CitedValue> OttawaFirstHomeValues,
+        IReadOnlyList<CitedValue> GatineauFirstHomeValues);
 }
 
 // A rent of a rent file as the contract of Housing gives it: its city, the code of its neighbourhood (null for the average of the
 // city), its number of bedrooms, the reliability grade of the SCHL that ends its quote (a to d) and its cited value.
 public sealed record RentValue(City City, string? Neighbourhood, Bedrooms Bedrooms, string Grade, CitedValue Value);
 
-// The ten files of the housing of one year, each of its jurisdiction and its subject.
+// The nineteen files of the housing of one year, each of its jurisdiction and its subject: those of a tenant, then those of an owner (task
+// 5.20).
 public sealed record HousingFiles(
     ReferenceDocument OttawaRent,
     ReferenceDocument GatineauRent,
@@ -417,7 +708,16 @@ public sealed record HousingFiles(
     ReferenceDocument OttawaNaturalGas,
     ReferenceDocument FederalSalesTax,
     ReferenceDocument OntarioSalesTax,
-    ReferenceDocument QuebecSalesTax)
+    ReferenceDocument QuebecSalesTax,
+    ReferenceDocument OttawaPropertyTax,
+    ReferenceDocument OttawaWater,
+    ReferenceDocument OntarioLandTransferTax,
+    ReferenceDocument GatineauPropertyTax,
+    ReferenceDocument QuebecSchoolTax,
+    ReferenceDocument GatineauTransferDuties,
+    ReferenceDocument QuebecHomeBuyers,
+    ReferenceDocument FederalIncomeTax,
+    ReferenceDocument QuebecIncomeTax)
 {
     // Refuses a file of another jurisdiction, another subject or another year.
     public void Check()
@@ -434,6 +734,15 @@ public sealed record HousingFiles(
                      (FederalSalesTax, Jurisdiction.Federal, HousingReference.SalesTaxSubject),
                      (OntarioSalesTax, Jurisdiction.Ontario, HousingReference.SalesTaxSubject),
                      (QuebecSalesTax, Jurisdiction.Quebec, HousingReference.SalesTaxSubject),
+                     (OttawaPropertyTax, Jurisdiction.Ottawa, HousingReference.PropertyTaxSubject),
+                     (OttawaWater, Jurisdiction.Ottawa, HousingReference.WaterSubject),
+                     (OntarioLandTransferTax, Jurisdiction.Ontario, HousingReference.LandTransferTaxSubject),
+                     (GatineauPropertyTax, Jurisdiction.Gatineau, HousingReference.PropertyTaxSubject),
+                     (QuebecSchoolTax, Jurisdiction.Quebec, HousingReference.SchoolTaxSubject),
+                     (GatineauTransferDuties, Jurisdiction.Gatineau, HousingReference.TransferDutiesSubject),
+                     (QuebecHomeBuyers, Jurisdiction.Quebec, HousingReference.HomeBuyersSubject),
+                     (FederalIncomeTax, Jurisdiction.Federal, HousingReference.IncomeTaxSubject),
+                     (QuebecIncomeTax, Jurisdiction.Quebec, HousingReference.IncomeTaxSubject),
                  })
         {
             ArgumentNullException.ThrowIfNull(document);

@@ -24,7 +24,8 @@ public sealed class ApiDocumentTests(PostgresDatabase database)
         ParameterNames(operation).ShouldBe(
             [
                 "year", "income", "workplace", "secondIncome", "secondWorkplace", "child", "bedrooms", "ottawaNeighbourhood",
-                "gatineauNeighbourhood", "heatingIncluded", "car", "transitTeleworkDays", "secondTransitTeleworkDays"
+                "gatineauNeighbourhood", "heatingIncluded", "car", "transitTeleworkDays", "secondTransitTeleworkDays", "ottawaHomePrice",
+                "gatineauHomePrice", "firstHome"
             ]);
         // Each parameter of the query, none forgotten when one is added.
         ParameterNames(operation).ShouldBe(typeof(CompareHouseholdsQuery).GetConstructors().Single().GetParameters()
@@ -34,6 +35,9 @@ public sealed class ApiDocumentTests(PostgresDatabase database)
         ParameterSchema(operation, "child")["type"]!.GetValue<string>().ShouldBe("array");
         ParameterSchema(operation, "car")["type"]!.GetValue<string>().ShouldBe("array");
         ParameterSchema(operation, "heatingIncluded")["type"]!.GetValue<string>().ShouldBe("boolean");
+        ParameterSchema(operation, "ottawaHomePrice")["type"]!.GetValue<string>().ShouldBe("integer");
+        ParameterSchema(operation, "gatineauHomePrice")["type"]!.GetValue<string>().ShouldBe("integer");
+        ParameterSchema(operation, "firstHome")["type"]!.GetValue<string>().ShouldBe("boolean");
         ResponseSchema(operation).ShouldBe("#/components/schemas/ComparisonDto");
         operation["tags"]!.AsArray().Select(tag => tag!.GetValue<string>()).ShouldBe(["Comparison"]);
     }
@@ -49,8 +53,11 @@ public sealed class ApiDocumentTests(PostgresDatabase database)
         var required = comparison["required"]!.AsArray().Select(name => name!.GetValue<string>()).ToList();
         required.ShouldContain("lines");
         required.ShouldContain("edition");
-        // Left out of the response without a dwelling, without a car, and without the public transit of an adult.
+        // Left out of the response without a dwelling, without a house or its purchase, without a car, and without the public transit
+        // of an adult.
         required.ShouldNotContain("dwelling");
+        required.ShouldNotContain("home");
+        required.ShouldNotContain("purchase");
         required.ShouldNotContain("cars");
         Schema(document, "AdultDto")["required"]!.AsArray().Select(name => name!.GetValue<string>()).ShouldNotContain("transit");
     }

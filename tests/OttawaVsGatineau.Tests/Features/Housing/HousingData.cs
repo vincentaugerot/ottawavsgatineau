@@ -19,6 +19,13 @@ internal static class HousingData
     public const string FederalSalesTax = "data/2026/federal/sales-tax.json";
     public const string OntarioSalesTax = "data/2026/ontario/sales-tax.json";
     public const string QuebecSalesTax = "data/2026/quebec/sales-tax.json";
+    public const string OttawaPropertyTax = "data/2026/ottawa/property-tax.json";
+    public const string OttawaWater = "data/2026/ottawa/water.json";
+    public const string OntarioLandTransferTax = "data/2026/ontario/land-transfer-tax.json";
+    public const string GatineauPropertyTax = "data/2026/gatineau/property-tax.json";
+    public const string QuebecSchoolTax = "data/2026/quebec/school-tax.json";
+    public const string GatineauTransferDuties = "data/2026/gatineau/transfer-duties.json";
+    public const string QuebecHomeBuyers = "data/2026/quebec/home-buyers.json";
 
     // The catalog of the embedded data, each change applied to the JSON of its file.
     public static ReferenceCatalog Catalog(params (string File, Action<JsonObject> Change)[] changes)

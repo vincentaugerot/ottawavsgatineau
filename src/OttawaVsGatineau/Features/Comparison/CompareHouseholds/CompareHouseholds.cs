@@ -44,11 +44,17 @@ namespace OttawaVsGatineau.Features.Comparison.CompareHouseholds;
 // TransitTeleworkDays, from the query string, optional (task 3.14): adult 1 goes to work by public transit, with that many telework days
 // per week, 0 to 5; it needs Workplace, the side of its office. With it, the comparison has the line "Transport en commun".
 // SecondTransitTeleworkDays, from the query string, optional: the same for adult 2, which needs SecondIncome and SecondWorkplace.
+// OttawaHomePrice and GatineauHomePrice, from the query string, optional and given together (task 5.20; decision of the maintainer of
+// 2026-11-30, task 5.17): the household owns its house, whose price it gives on each side, in whole dollars from 50 000 to 10 000 000,
+// refused with Bedrooms, a neighbourhood or HeatingIncluded, a household that owns its house paying no rent. With them, the comparison
+// has the line "Impôt foncier et services municipaux" in place of the rent, the energy of a house, and the section of the purchase.
+// FirstHome, from the query string, optional, needing the prices: whether the house is the first home of the household, false without it.
 // Flat parameters, one per field of each adult and of the dwelling, and one token repeated per child and per car, keep the household in a
 // URL that the site shares as it is (docs/product/spec.md, section 5): ?year=2026&income=85000&workplace=ottawa&secondIncome=55000
 // &secondWorkplace=gatineau&child=1,5&child=3,5,54&bedrooms=three-bedrooms-or-more&ottawaNeighbourhood=orleans-est
-// &gatineauNeighbourhood=le-plateau&heatingIncluded=false&car=15000&car=8000&transitTeleworkDays=2&secondTransitTeleworkDays=0.
-// The URL of a household without dwelling, car or public transit stays the same, and a 400 names the field at fault.
+// &gatineauNeighbourhood=le-plateau&heatingIncluded=false&car=15000&car=8000&transitTeleworkDays=2&secondTransitTeleworkDays=0, or, for an
+// owner, &ottawaHomePrice=750000&gatineauHomePrice=475000&firstHome=false in place of the dwelling.
+// The URL of a household without dwelling, house, car or public transit stays the same, and a 400 names the field at fault.
 public sealed record CompareHouseholdsQuery(
     int? Year,
     decimal? Income,
@@ -62,26 +68,32 @@ public sealed record CompareHouseholdsQuery(
     bool? HeatingIncluded = null,
     string[]? Car = null,
     int? TransitTeleworkDays = null,
-    int? SecondTransitTeleworkDays = null) : IQuery<ComparisonDto>;
+    int? SecondTransitTeleworkDays = null,
+    int? OttawaHomePrice = null,
+    int? GatineauHomePrice = null,
+    bool? FirstHome = null) : IQuery<ComparisonDto>;
 
 // Values only. The gross income of the household, that of its adults, and each adult with its income, its workplace (null without
 // one) and its public transit (left out without it), each child with its age and its childcare (none without children), its dwelling
 // (left out of the response without one, so that the response of a household without dwelling stays that of phase 2), its cars (left
 // out without one, so that the response of a household without car stays that of task 3.9), each line on both sides with its gap (Gatineau less
 // Ottawa), what is left per year and per month on each side (the gross income less the lines paid plus the lines received), the assumptions the comparison makes about the household, the cash flow of each adult who works on the other side of one of its residences (none
-// without a workplace), the edition of the reference data, and the day the confidence levels were computed on.
+// without a workplace), the edition of the reference data, and the day the confidence levels were computed on. Its house and the section
+// of its purchase (task 5.20), each left out without a house, so that the response of a household without house stays that of task 5.19.
 public sealed record ComparisonDto(
     int Year,
     decimal GrossIncome,
     IReadOnlyList<AdultDto> Adults,
     IReadOnlyList<ChildDto> Children,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DwellingDto? Dwelling,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] HomeDto? Home,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<CarDto>? Cars,
     IReadOnlyList<LineItemDto> Lines,
     SidesDto Remaining,
     SidesDto MonthlyRemaining,
     IReadOnlyList<AssumptionDto> Assumptions,
     IReadOnlyList<CashFlowDto> CashFlows,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] LineItemDto? Purchase,
     EditionDto Edition,
     DateOnly ConfidenceOn);
 
@@ -111,6 +123,9 @@ public sealed record ChildcareDto(int DaysPerWeek, bool Subsidized, decimal? Dai
 // The rented dwelling of the household: its number of bedrooms (HousingNames), the code of its neighbourhood on each side (null for the
 // average of the city), and whether its rent includes the heating.
 public sealed record DwellingDto(string Bedrooms, string? OttawaNeighbourhood, string? GatineauNeighbourhood, bool HeatingIncluded);
+
+// The house that the household owns: its price on each side, in dollars, and whether it is its first home.
+public sealed record HomeDto(decimal OttawaPrice, decimal GatineauPrice, bool FirstHome);
 
 // An amount on each side and the gap between them, Gatineau less Ottawa.
 public sealed record SidesDto(decimal Ottawa, decimal Gatineau, decimal Gap);
@@ -186,7 +201,8 @@ public sealed record EditionDto(IReadOnlyList<int> Years, string Fingerprint);
 // the heating only with it, each neighbourhood a neighbourhood of its city in the reference data of the year that publishes a rent for
 // that number of bedrooms, then the cars, when given: at most two, each a whole number of kilometres from 1 to the maximum of a car, and
 // the telework days of each adult who goes to work by public transit, 0 to 5, each with the workplace of its adult, adult 2 with its
-// income. The rules of the household itself stay in the domain. Its messages are in French, written for the person who fills the form
+// income, then the house, when given: its two prices together, each a whole number of dollars within the bounds of a house, never with
+// a dwelling, and whether it is a first home only with them. The rules of the household itself stay in the domain. Its messages are in French, written for the person who fills the form
 // of the site, which shows each one next to its field (task 4.6a); the field that a message is under names the parameter.
 internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHouseholdsQuery>
 {
@@ -271,6 +287,34 @@ internal sealed class CompareHouseholdsValidator : AbstractValidator<CompareHous
             .InclusiveBetween(0, TransitCommute.WorkingDaysPerWeek)
             .WithMessage(TeleworkRange)
             .When(query => query.SecondTransitTeleworkDays is not null);
+        HomePriceRule(query => query.OttawaHomePrice, query => query.GatineauHomePrice, "à Ottawa", "de Gatineau");
+        HomePriceRule(query => query.GatineauHomePrice, query => query.OttawaHomePrice, "à Gatineau", "d'Ottawa");
+        RuleFor(query => query.FirstHome)
+            .Must((query, _) => query.OttawaHomePrice is not null && query.GatineauHomePrice is not null)
+            .When(query => query.FirstHome is not null)
+            .WithMessage("Le premier achat vient avec la maison : donnez d'abord son prix de chaque côté.");
+    }
+
+    private static readonly string HomePriceRange =
+        $"Le prix de la maison va de {CompareHouseholdsHandler.Figure(Home.MinimumPrice.Amount)} $ à {CompareHouseholdsHandler.Figure(Home.MaximumPrice.Amount)} $, en dollars entiers.";
+
+    private const string HomeWithoutRent =
+        "Un propriétaire ne paie pas de loyer : donnez le prix de la maison, ou le logement loué (son nombre de chambres, ses quartiers et le chauffage), pas les deux.";
+
+    // The price of the house on one side: given with the price of the other side, within the bounds of a house, never with a dwelling.
+    private void HomePriceRule(
+        System.Linq.Expressions.Expression<Func<CompareHouseholdsQuery, int?>> price, Func<CompareHouseholdsQuery, int?> other, string side, string otherSide)
+    {
+        var read = price.Compile();
+        RuleFor(price)
+            .Cascade(CascadeMode.Stop)
+            .NotNull()
+            .WithMessage($"Le prix de la maison {side} vient avec celui {otherSide} : donnez le prix de chaque côté.")
+            .InclusiveBetween((int)Home.MinimumPrice.Amount, (int)Home.MaximumPrice.Amount)
+            .WithMessage(HomePriceRange)
+            .Must((query, _) => query.Bedrooms is null && query.OttawaNeighbourhood is null && query.GatineauNeighbourhood is null && query.HeatingIncluded is null)
+            .WithMessage(HomeWithoutRent)
+            .When(query => read(query) is not null || other(query) is not null);
     }
 
     private static readonly string IncomeRange =
@@ -353,12 +397,14 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             household.Dwelling is { } home
                 ? new DwellingDto(HousingNames.NameOf(home.Bedrooms), home.OttawaNeighbourhood, home.GatineauNeighbourhood, home.HeatingIncluded)
                 : null,
+            household.Home is { } house ? new HomeDto(house.OttawaPrice.Amount, house.GatineauPrice.Amount, house.FirstHome) : null,
             household.Cars.Count == 0 ? null : [.. household.Cars.Select((car, index) => new CarDto(index + 1, car.AnnualKilometres))],
             [.. result.Lines.Select(line => ToDto(line, today))],
             new SidesDto(result.OttawaRemaining.Amount, result.GatineauRemaining.Amount, result.RemainingGap.Amount),
             new SidesDto(result.OttawaMonthlyRemaining.Amount, result.GatineauMonthlyRemaining.Amount, result.MonthlyRemainingGap.Amount),
             [.. result.Assumptions.Select(ToDto)],
             [.. result.CashFlows.Select(cashFlow => ToDto(cashFlow, today))],
+            result.Purchase is { } purchase ? ToDto(purchase, today) : null,
             new EditionDto(result.Edition.Years, result.Edition.Fingerprint),
             today));
     }
@@ -402,7 +448,10 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
         var dwelling = query.Bedrooms is { } bedrooms
             ? new Dwelling(HousingNames.BedroomsOf(bedrooms)!.Value, query.OttawaNeighbourhood, query.GatineauNeighbourhood, query.HeatingIncluded ?? false)
             : null;
-        return new Household(query.Year!.Value, adults, (query.Child ?? []).Select(ChildOf), null, dwelling, (query.Car ?? []).Select(CarOf));
+        var home = query.OttawaHomePrice is { } ottawaPrice && query.GatineauHomePrice is { } gatineauPrice
+            ? new Home(new Money(ottawaPrice), new Money(gatineauPrice), query.FirstHome ?? false)
+            : null;
+        return new Household(query.Year!.Value, adults, (query.Child ?? []).Select(ChildOf), null, dwelling, (query.Car ?? []).Select(CarOf), home);
     }
 
     // What is wrong with a child of the query string, for the validator, or null when the handler can build it: up to three fields

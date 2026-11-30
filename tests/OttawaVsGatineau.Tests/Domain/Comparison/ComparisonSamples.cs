@@ -48,8 +48,30 @@ internal static class ComparisonSamples
     public static CitedHousing Housing(HousingParameters? parameters = null)
     {
         var housing = parameters ?? HousingSamples.Parameters();
-        return new(housing, Rents(housing), [OttawaElectricityValue], [OttawaNaturalGasValue], [GatineauElectricityValue], [GatineauHeatingValue]);
+        return new(housing, Rents(housing), [OttawaElectricityValue], [OttawaNaturalGasValue], [GatineauElectricityValue], [GatineauHeatingValue], Home());
     }
+
+    // The cited values of the house of an owner, one per line and situation, each of its own source, recorded on its own day (task 5.20).
+    public static readonly CitedValue OttawaPropertyValue = Cited("ottawa-budget-provisoire-2026", 40);
+
+    public static readonly CitedValue GatineauPropertyValue = Cited("gatineau-taux-taxation-2026", 41);
+
+    public static readonly CitedValue OttawaHouseEnergyValue = Cited("hydro-ottawa-tarifs", 42);
+
+    public static readonly CitedValue GatineauHouseEnergyValue = Cited("hydro-quebec-tarif-d", 43);
+
+    public static readonly CitedValue OttawaPurchaseValue = Cited("ontario-droits-cession-immobiliere", 44);
+
+    public static readonly CitedValue GatineauPurchaseValue = Cited("gatineau-droits-mutation", 45);
+
+    public static readonly CitedValue OttawaFirstHomeValue = Cited("ontario-remboursement-premier-acheteur", 46);
+
+    public static readonly CitedValue GatineauFirstHomeValue = Cited("quebec-credit-acces-propriete", 47);
+
+    public static CitedHome Home() =>
+        new(
+            [OttawaPropertyValue], [GatineauPropertyValue], [OttawaHouseEnergyValue], [GatineauHouseEnergyValue],
+            [OttawaPurchaseValue], [GatineauPurchaseValue], [OttawaFirstHomeValue], [GatineauFirstHomeValue]);
 
     // The cited value of the cars in Ottawa, in Gatineau, and of the fares of OC Transpo and of the STO, each of its own source, recorded on
     // its own day.

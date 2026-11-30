@@ -1,0 +1,4 @@
+GET /comparisons?year=2026&income=55000&firstHome=true
+400 application/problem+json
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"firstHome":["Le premier achat vient avec la maison : donnez d'abord son prix de chaque côté."]},"traceId":"masked"}

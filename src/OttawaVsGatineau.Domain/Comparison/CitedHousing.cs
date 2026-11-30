@@ -8,10 +8,10 @@ namespace OttawaVsGatineau.Domain.Comparison;
 // chauffage" reads: in Ottawa, for every dwelling (OttawaElectricityValues) and for one whose rent does not include the heating
 // (OttawaNaturalGasValues), in Gatineau for every dwelling (GatineauElectricityValues) and for one whose rent does not include the heating
 // (GatineauHeatingValues). Each list holds one cited value at least, from the same reference data as the parameters, and every rent
-// that the parameters publish has its cited rent, of the same amount.
+// that the parameters publish has its cited rent, of the same amount. Since task 5.20, the cited values of the house of an owner (Home).
 public sealed record CitedHousing
 {
-    public CitedHousing(HousingParameters parameters, IEnumerable<CitedRent> rents, IEnumerable<CitedValue> ottawaElectricityValues, IEnumerable<CitedValue> ottawaNaturalGasValues, IEnumerable<CitedValue> gatineauElectricityValues, IEnumerable<CitedValue> gatineauHeatingValues)
+    public CitedHousing(HousingParameters parameters, IEnumerable<CitedRent> rents, IEnumerable<CitedValue> ottawaElectricityValues, IEnumerable<CitedValue> ottawaNaturalGasValues, IEnumerable<CitedValue> gatineauElectricityValues, IEnumerable<CitedValue> gatineauHeatingValues, CitedHome home)
     {
         if (rents is null)
             throw new DomainException("Rents cannot be missing.");
@@ -35,6 +35,8 @@ public sealed record CitedHousing
             throw new DomainException("GatineauHeatingValues cannot hold a missing value.");
         if (parameters is null)
             throw new DomainException("A household budget needs the parameters of the housing.");
+        if (home is null)
+            throw new DomainException("A household budget needs the cited values of the house of an owner.");
         if (!rents.Any())
             throw new DomainException("A household budget needs the cited rents of the housing.");
         if (!ottawaElectricityValues.Any())
@@ -68,6 +70,7 @@ public sealed record CitedHousing
         OttawaNaturalGasValues = ottawaNaturalGasValues.ToList().AsReadOnly();
         GatineauElectricityValues = gatineauElectricityValues.ToList().AsReadOnly();
         GatineauHeatingValues = gatineauHeatingValues.ToList().AsReadOnly();
+        Home = home;
     }
 
     public HousingParameters Parameters { get; }
@@ -76,6 +79,7 @@ public sealed record CitedHousing
     public IReadOnlyList<CitedValue> OttawaNaturalGasValues { get; }
     public IReadOnlyList<CitedValue> GatineauElectricityValues { get; }
     public IReadOnlyList<CitedValue> GatineauHeatingValues { get; }
+    public CitedHome Home { get; }
 
     // The cited rent of that number of bedrooms in the neighbourhood of that code of that city, or of the whole city without one; a
     // DomainException when the parameters publish none.
@@ -92,7 +96,8 @@ public sealed record CitedHousing
         && OttawaElectricityValues.SequenceEqual(other.OttawaElectricityValues)
         && OttawaNaturalGasValues.SequenceEqual(other.OttawaNaturalGasValues)
         && GatineauElectricityValues.SequenceEqual(other.GatineauElectricityValues)
-        && GatineauHeatingValues.SequenceEqual(other.GatineauHeatingValues);
+        && GatineauHeatingValues.SequenceEqual(other.GatineauHeatingValues)
+        && Equals(Home, other.Home);
 
     public override int GetHashCode()
     {
@@ -108,6 +113,7 @@ public sealed record CitedHousing
             hash.Add(item);
         foreach (var item in GatineauHeatingValues)
             hash.Add(item);
+        hash.Add(Home);
         return hash.ToHashCode();
     }
 }

@@ -6,8 +6,8 @@ using OttawaVsGatineau.IntegrationTests.Features.Sources;
 
 namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.CompareHouseholds;
 
-// The responses of GET /comparisons kept byte for byte (task 5.2, ApiResponses): the household of each of the 52 reference cases of
-// 2026 of a tenant, with the workplace of each adult, then without (and without its public transit, which needs the workplace), the five household
+// The responses of GET /comparisons kept byte for byte (task 5.2, ApiResponses): the household of each of the 58 reference cases of
+// 2026, the 6 of an owner with its house at the price of each side (task 5.20), with the workplace of each adult, then without (and without its public transit, which needs the workplace), the five household
 // archetypes by their query, and a series of 400, one per field, the parameter that does not read as its type included.
 public sealed class CompareHouseholdsResponsesTests(PostgresDatabase database)
 {
@@ -27,11 +27,8 @@ public sealed class CompareHouseholdsResponsesTests(PostgresDatabase database)
             var id = @case.GetProperty("id").GetString()!;
             var side = @case.GetProperty("side").GetString()!;
             var household = @case.GetProperty("household");
-            // The cases of the owners (task 5.19) wait for task 5.20, which gives GET /comparisons the home of a household.
-            if (household.GetProperty("housing").GetString() == "owner")
-                continue;
-            yield return ApiRequest.Get($"case-{id}", $"/comparisons?{QueryOf(household, side, withWorkplace: true)}");
-            yield return ApiRequest.Get($"case-{id}-without-workplace", $"/comparisons?{QueryOf(household, side, withWorkplace: false)}");
+            yield return ApiRequest.Get($"case-{id}", $"/comparisons?{QueryOf(id, household, side, withWorkplace: true)}");
+            yield return ApiRequest.Get($"case-{id}-without-workplace", $"/comparisons?{QueryOf(id, household, side, withWorkplace: false)}");
         }
     }
 
@@ -60,12 +57,17 @@ public sealed class CompareHouseholdsResponsesTests(PostgresDatabase database)
             ("400-three-cars", "year=2026&income=55000&car=1000&car=1000&car=1000"),
             ("400-transit-without-workplace", "year=2026&income=55000&transitTeleworkDays=2"),
             ("400-transit-days", "year=2026&income=55000&workplace=ottawa&transitTeleworkDays=6"),
+            ("400-home-price", "year=2026&income=55000&ottawaHomePrice=49999&gatineauHomePrice=500000"),
+            ("400-home-price-of-one-side", "year=2026&income=55000&ottawaHomePrice=500000"),
+            ("400-home-with-bedrooms", "year=2026&income=55000&bedrooms=one-bedroom&ottawaHomePrice=500000&gatineauHomePrice=500000"),
+            ("400-first-home-without-price", "year=2026&income=55000&firstHome=true"),
         }.Select(refusal => ApiRequest.Get(refusal.Name, $"/comparisons?{refusal.Query}"));
 
     // The query string of the household of a case (data/reference-cases/README.md), in the order of ComparisonNames.QueryOf: its
-    // adults, their children, its dwelling on the side of the case, its cars, and the public transit of each adult, which needs the
-    // workplace of that adult.
-    private static string QueryOf(JsonElement household, string side, bool withWorkplace)
+    // adults, their children, its dwelling on the side of the case, its cars, the public transit of each adult, which needs the
+    // workplace of that adult, and its house, at its price on the side of the case and at that of the case of the same household across
+    // the river on the other.
+    private static string QueryOf(string id, JsonElement household, string side, bool withWorkplace)
     {
         var parameters = new List<string> { $"year={Year}" };
         var adults = household.GetProperty("adults").EnumerateArray().ToList();
@@ -107,6 +109,21 @@ public sealed class CompareHouseholdsResponsesTests(PostgresDatabase database)
         {
             if (withWorkplace && adults[index].TryGetProperty("transit", out var commute))
                 parameters.Add($"{transit[index]}={Number(commute.GetProperty("teleworkDaysPerWeek"))}");
+        }
+
+        if (household.TryGetProperty("home", out var home))
+        {
+            var otherSide = side == "ottawa" ? "gatineau" : "ottawa";
+            var pair = Path.Combine(RepositoryData.Root().FullName, "data", "reference-cases", Year, $"{otherSide}-{id[(side.Length + 1)..]}.json");
+            using var other = JsonDocument.Parse(File.ReadAllBytes(pair));
+            var prices = new Dictionary<string, string>
+            {
+                [side] = Number(home.GetProperty("price")),
+                [otherSide] = Number(other.RootElement.GetProperty("household").GetProperty("home").GetProperty("price")),
+            };
+            parameters.Add($"ottawaHomePrice={prices["ottawa"]}");
+            parameters.Add($"gatineauHomePrice={prices["gatineau"]}");
+            parameters.Add($"firstHome={(home.GetProperty("firstHome").GetBoolean() ? "true" : "false")}");
         }
 
         return string.Join('&', parameters);

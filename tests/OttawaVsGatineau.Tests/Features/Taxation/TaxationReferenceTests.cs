@@ -31,8 +31,8 @@ public sealed class TaxationReferenceTests
         (Jurisdiction.Ontario, IncomeTaxReference.Subject, IncomeTaxReference.TaxReductionDependantChildAmount),
     ];
 
-    // The amount of the federal credit for a home purchase (task 5.18), that the owners alone will read (task 5.20): no situation of
-    // a tenant, nor a cash flow, reads it yet.
+    // The amount of the federal credit for a home purchase (task 5.18), that the purchase of a first home alone reads, through
+    // HousingReference (task 5.20): no situation of the taxes and contributions, nor a cash flow, reads it.
     private static readonly (Jurisdiction Jurisdiction, string Subject, string PathPrefix)[] OwnerOnly =
     [
         (Jurisdiction.Federal, IncomeTaxReference.Subject, "$.homeBuyersAmount"),
