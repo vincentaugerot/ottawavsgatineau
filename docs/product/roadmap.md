@@ -3621,6 +3621,25 @@ Le mainteneur a fait P4 à P6 en suivant [`../operations/deploiement.md`](../ope
 - **Une migration future** s'applique à la base de production avant le déploiement de l'API qui en a besoin ; l'API ne migre jamais (D2).
 - **Un hôte ajouté** (une autre langue sur un domaine, par exemple) est un domaine de plus dans `railway.ts`, que Caddy redirige sans autre changement.
 
+### 5.14a La page des sources, à part de la méthode
+
+- [ ] À faire. Tâche ajoutée le 2026-11-30 par décision du mainteneur, à faire avant 5.3 : la suite que 4.10 et 4.12 prévoyaient quand la page de la méthode dépasserait son budget.
+
+Contexte : `/fr/methode/` est la page la plus lourde du site (4.10 : 122 ko compressée, 13 486 éléments, dont les sources 1,1 Mo non compressé). Depuis 5.2, qui y met les sources de l'année du site, elle dépasse un seul seuil de son budget Lighthouse en mode mobile : le temps bloquant (`totalBlockingTimeMs`, 200 ms au plus), mesuré à 291 ms sur une machine calme (de 245 à 405 ms selon la charge, 5.2 et 5.14), presque tout en style et en mise en page, la page n'ayant aucun JavaScript. `pnpm --dir web lighthouse` échoue donc depuis 5.2, toutes les autres sortes de page à 100. Chaque année ajoute des sources : relever le budget ne ferait que reculer le problème. Décision du mainteneur du 2026-11-30 : les sources passent sur une page à elles, le budget n'est pas relevé.
+
+À lire : les « Résultat » de 4.10, 4.12, 5.2 et 5.14, `web/src/method/` (`render.ts`, `sources.ts`, `data.ts`), `web/src/pages/fr/methode/index.astro`, `web/src/i18n/pages.ts`, `web/perf/` (`kinds.ts`, `budgets.ts`, `weights.ts`), `web/src/seo/`, `web/README.md` (« Performance », « Référencement »), la maquette (`../design/maquette/README.md`).
+
+Travail :
+- **Une page des sources**, par exemple `/fr/methode/sources/` (`/en/method/sources/` dans la structure de l'anglais, mise en page seule, `noindex`, comme les autres pages anglaises) : la section des sources de la page de la méthode telle qu'elle est aujourd'hui (les sources de l'année du site par autorité, ce qui cite chacune, chaque citation avec sa grille, sa capture et son niveau tels que l'API les sert), chaque source sous la même ancre `#source-<id>`. Sans île, comme la page de la méthode.
+- **La page de la méthode** garde la grille de confiance, les postes avec leurs cas et leurs oracles, les méthodes des estimations, l'édition et ce que le site ne couvre pas, et mène à la page des sources. Chaque lien de la méthode vers une source (les oracles d'un poste, les valeurs d'une méthode, `sourceAnchor`) vise désormais `/fr/methode/sources/#source-<id>` : aucun lien ne reste vers une ancre absente de sa page (un test le garde).
+- **Les deux sortes de page** dans `web/perf/kinds.ts` et `budgets.ts` : la méthode et les sources, chacune avec un budget de poids parti de sa mesure (environ un cinquième de plus, arrondi, comme 4.12) et les seuils Lighthouse en mode mobile de toutes les pages (`mobile`), sans en relever aucun. Si la page des sources dépasse encore le temps bloquant à elle seule, la couper par autorité (une page par autorité, mêmes ancres), jamais relever le seuil, et le dire.
+- **Ce qui suit chaque page** : son titre et sa description, le plan du site (`sitemap.xml`), le fil d'Ariane ou le lien de retour, la navigation, les `hreflang` croisés, axe (`e2e/accessibility.spec.ts`, la page des sources avec ses blocs fermés puis ouverts), les tests de ce qu'elle dit à un lecteur d'écran (`test/`), la vérification d'un déploiement (`web/scripts/deployment/checks.ts`, `onePagePerKind`, `sitemapPaths`), et les textes dans `fr.json` et `en.json`, mêmes clés, sans chiffre.
+- **La documentation** : la carte du site dans `AGENTS.md` (« The page Méthode et sources », section `web/`), `web/README.md`, et le « Résultat » de cette tâche avec le temps bloquant mesuré de chaque page.
+
+Critères d'acceptation : `pnpm --dir web lighthouse` réussit, chaque sorte de page dans son budget, aucun seuil relevé ; chaque ancre `#source-<id>` visée par un lien existe sur la page qu'il nomme ; les réponses de l'API inchangées (5.2) ; les commandes de `web/` (`check`, `build`, `test`, `e2e`, `lighthouse`) et le check réussissent.
+
+HardSlice à l'épreuve : rien (front seul) ; aucune entrée au journal attendue.
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, la contre-vérification complète (P3) et P7.
