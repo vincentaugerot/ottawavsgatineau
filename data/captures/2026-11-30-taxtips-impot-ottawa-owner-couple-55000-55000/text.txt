@@ -1,0 +1,1849 @@
+Canadian Income Tax Calculator 2025 & 2026
+Home  ->  TaxTips.ca Calculators  ->  About the Canadian Income Tax Calculator
+
+Estimate your 2025 or 2026 federal and provincial income tax with this free calculator. Enter income, deductions and credits for you and your spouse to see taxes payable, RRSP and FHSA tax savings, pension income splitting, and the effect of EI and OAS clawbacks. It also estimates alternative minimum tax (AMT). It covers all provinces and territories except Quebec, which has its own Quebec Tax Calculator. This is a planning tool and will not file your tax return.
+
+How to use this calculator  |  Quick Tax Calculator  |  How AMT works
+
+Calculate Reset Print
+Tax
+Type amounts into yellow cells.  Tab or use your mouse to click on the next cell. 	
+	
+	
+	
+
+ Amounts are recalculated automatically when you tab out of a cell or click elsewhere with your mouse, or click the Calculate button. 	
+	
+	
+	
+
+
+	 Choose your province	
+ON
+	
+	 Choose tax year 	
+2026
+	
+	
+	
+	
+	
+	
+
+ Please select birth month from drop-down box beside birth year field. 	 Taxpayer 	
+	 Spouse 	
+	Combined Taxes Payable	
+	
+	
+	
+
+ Birth Year & Month (yr needed for age & pension credits, mo for CPP premiums) 	
+1986
+	
+6
+	
+1986
+	
+6
+	 Taxpayer 	
+	 Spouse 	
+	
+	
+	
+
+ Are you eligible to claim the disability amount tax credit? 	
+N
+	
+	
+N
+	
+	4,632	Fed	4,632	
+	
+	
+	
+
+ Are you single? (must be "N" to calculate spouse tax) 	
+N
+	
+	
+	
+	2,546	ON	2,546	
+	
+	
+	
+
+ Are you eligible to claim the Canada Workers' Benefit (CWB)? 	
+N
+	
+	
+N
+	
+	7,178	Total	7,178	
+	
+	
+	
+
+
+	 Amount of Advance Canada Workers' Benefit (ACWB) received in the year (RC210 boxes 10+11) 	0	
+	0	
+	14,356	<- Grand Total	
+	
+	
+	
+
+ Instalments paid & taxes withheld are entered near bottom of the calculator, to arrive at balance payable (positive) or refund due (negative). 	-	 Less Paid 	-	
+
+Do you have dependants or caregiver credits to claim, or disability transfer from dependant?	
+N
+	
+	7,178	Bal/Refund	7,178	
+	
+	
+	
+
+Changing from Y to N does not reverse your changes on Dependants tab.	
+	14,356	 <-Total payable/refund 	
+
+ INCOME 	 Taxable Income 	
+	
+	
+	
+
+Income from:	
+	
+	Federal Line#	 Taxpayer 	
+	 Spouse 	
+	 Taxpayer 	
+	 Spouse 	
+	
+	
+	
+
+
+	Employment (T4 box 14)	10100/10400	
+55,000
+	
+	
+55,000
+	
+	55,000	
+	55,000	
+	
+	
+	
+
+
+	Are you required to pay EI premiums on ALL the above earnings (up to annual max)?	
+Y
+	
+	
+Y
+		
+	
+	
+	
+
+
+	If you answered "N" above, please enter the insurable amount of your earnings, if any, below:	
+	
+	
+	
+	
+	
+	
+
+
+	EI insurable earnings     	
+0
+	
+	0		
+	
+	
+	
+
+
+	Are you required to pay CPP contributions on ALL the above earnings (up to annual max)?	
+Y
+	
+	
+Y
+	
+	
+	
+	
+	
+	
+	
+
+
+	If you answered "N" above, please enter the pensionable amount of your earnings, if any, below:	
+	
+	
+	
+	
+	
+	
+
+
+	CPP pensionable earnings     	
+0
+	
+	0		
+	
+	
+	
+
+
+	Employment insurance regular benefits (EI)  (T4E box 15, if rate in box 7 is 30%)	
+0
+	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Old Age Security (OAS) (T4A(OAS) box 18)	11300	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	CPP/QPP retirement or disability pension (T4A(P) box 20)	11400	
+0
+	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	# months in year collecting CPP pension	
+	
+0
+	
+	
+0
+	
+	
+	
+	
+	
+	
+	
+
+
+	If you are 65 to 70 and collecting CPP, please indicate the # of months, if any, for which	
+	
+	
+	
+	
+	
+	
+
+
+	    you are electing to NOT make CPP contributions in the year	
+0
+	
+	
+0
+		
+	
+	
+	
+
+
+	Self-employment income (include bus. income/loss from rentals)	13500-14300	
+0
+	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	CPP pensionable self-employment earnings 	0	
+	0	
+	
+	
+	
+	
+	
+	
+	
+
+
+	Capital gains in excess of capital losses (zero if negative) - actual (subject to tax), not taxable	
+0
+	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Enter ACTUAL amounts of dividends received:	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+	Cdn dividends eligible for enhanced div tax credit (T5 box 24)	Actual divs	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Cdn non-eligible dividends (T5 box 10)	Actual divs	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	RRSP/RRIF withdrawals (when not eligible for pension tax credit)	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	First Home Savings Account (FHSA) withdrawals when taxable	
+	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Other income (EI special benefits, interest, foreign dividends, some pensions, etc)	
+0
+	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Pension income (eligible for pension tax credit for persons 65+, pension splitting)	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Qualified pension income (eligible for pension credit, pension splitting for any age)	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+ 	Both Pension income and Qualified pension income are eligible for pension splitting.
+Pension income includes RRIF withdrawals when age is 65+.
+Qualified pension income (eligible for pension tax credit even if taxpayer is under 65) includes
+   - life annuity payments from a superannuation or pension plan
+   - pmts from a RRIF, or annuity pmts from an RRSP or from a DPSP, received as a result of the death of a spouse or common-law partner.	 	 	 	 
+
+	Workers' compensation benefits (box 10 on the T5007 slip)	14400	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Social assistance payments	14500	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Net federal supplements (box 21 on the T4A (OAS) slip)	14600	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Workers' compensation, social assistance and net federal supplements are included above, and deducted below to arrive at taxable income.	
+	
+	
+	
+
+
+	NS Seniors with GIS income on line 146 and provincial taxes payable on line 428 may get a refund of tax.	Subtotal	
+	$55,000	
+	$55,000	
+	
+	
+	
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+	Do you want to claim the Non-Business Foreign Tax Credit?	
+N
+	 <-cancel changes below before changing Y to N 	
+	
+	
+	
+
+
+	Do you have pension income that you would like to split?	
+N
+	 <-cancel changes below before changing Y to N 	
+	
+	
+	
+
+Total income for tax purposes - line 15000	$55,000	
+	$55,000	
+	
+	
+	
+
+DEDUCTIONS	 Taxpayer 	
+	 Spouse 	
+
+
+	RRSP deduction (not checked to see if exceeding max)	20800	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	First Home Savings Account (FHSA) deduction (not checked if exceeding max)	20805	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Other deductions (RPP, union dues, interest expense, etc.)	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Child care costs - not checked to see if exceeding limits	21400	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+		
+
+
+	Deduction for elected split-pension amount - from pension splitting area above	21000	
+	
+	
+	
+	-	
+	-	
+	
+	
+	
+
+
+	Deduction for enhanced CPP contributions on employment income	22215	
+	
+	
+	
+	(515)	
+	(515)	
+	
+	
+	
+
+
+	Deduction for enhanced CPP contributions on self-employment income	22200	
+	
+	
+	
+	-	
+	-	
+	
+	
+	
+
+
+	Deduction for 50% of CPP contributions on self-employment income	22200	
+	
+	
+	
+	-	
+	-	
+	
+	
+	
+
+
+	S. 20(11) deduction re foreign w/h taxes in excess of 15% (input above)	23200	
+	
+	
+	
+	-	
+	-	
+	
+	
+	
+
+Net income before adjustments (for calculation of clawbacks, zero if negative) - Line 23400	54,485	
+	54,485	
+	
+	
+	
+
+
+	Clawback of EI and OAS including Net Federal Supplements	23500		-	
+	-	
+	
+	
+	
+
+
+	Clawback of Canada Recovery Benefit (CRB)	23500	
+	
+	-	
+	-	
+	
+	
+	
+
+Net income for tax purposes - Line 23600	54,485	
+	54,485	
+	
+	
+	
+
+
+	Workers' compensation, social assistance, federal supplements deduction	25000	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Net capital losses of other years - check inclusion rate, adjust amount if needed	25300	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Non-capital losses of other years	25200	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Capital gains deduction (from your form T657)	25400	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+
+	Northern residents deduction - not checked - use Form T2222	25500	0	
+	0	
+	-	
+	-	
+	
+	
+	
+
+Taxable income (zero if negative) - Line 26000	$54,485	
+	$54,485	
+	
+	
+	
+
+
+	Less dividend gross-up	-	
+	-	
+	
+	
+	
+
+
+	Add back non-taxable portion of capital gains less capital losses carried forward	-	
+	-	
+	
+	
+	
+
+
+	Add back clawbacks (the clawbacks are treated as another tax for the average tax rate calculation)	-	
+	-	
+	
+	
+	
+
+Adjusted taxable income (zero if negative) for average tax rate calculation at bottom	$54,485	
+	$54,485	
+	
+	
+	
+
+TAX CREDITS (NON-REFUNDABLE AND REFUNDABLE)	
+	
+	
+	
+	
+
+Click on links for more information on each tax credit	 Taxpayer 	
+	 Spouse 	
+	
+	
+	
+	
+	
+
+*	Public transit costs: ON only, for 66+ in year, refundable	0	
+	0		
+	
+	
+	
+
+Child/Adult/Family Fitness and Arts Amounts	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+*	YT refundable child fitness - max $1,000 each up to age 16 (18 if disability, max $1,500 each)	0	
+	0		
+	
+	
+	
+
+*	MB fitness tax credit - max $500 for up to age 24, max $1,000 for under 18 with disability	0	
+	0		
+	
+	
+	
+
+*	NL refundable physical activity credit - max $2,000 per family	0	
+	0		
+	
+	
+	
+
+*	SK Active Families Benefit (100% refundable) max $300 per child under 18, $400 each if disability	0	
+	0		
+	
+	
+	
+
+*	NS Children's Sports and Arts Tax Credit (refundable) max $500/child under 19	0	
+	0	
+	
+	
+	
+	
+	
+	
+	
+
+*	MB/YT child arts 	0	
+	0		
+	
+	
+	
+
+*	PE Children's Wellness Tax Credit  - $1,000 max per child under 18	0	
+	0		
+	
+	
+	
+
+Adoption expenses: #children adopted | total costs (can be split)	0	0	
+	0		
+	
+	
+	
+
+Volunteer Firefighter or Search & Rescue Tax Credit or SK VEMFRA - are you eligible?	
+N
+	
+	
+N
+		
+	
+	
+	
+
+Home Buyers / Home Renovations / Renters	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+	Federal first-time home buyers' tax credit (max $10,000 per qualifying home)	0	
+	0		
+	
+	
+	
+
+
+	Federal home accessibility tax credit (max $20,000)	0	
+	0		
+	
+	
+	
+
+
+	Federal multigenerational home renovation tax credit (max $50,000)	0	
+	0		
+	
+	
+	
+
+
+	SK first-time home buyers' tax credit (max $15,000)	0	
+	0		
+	
+	
+	
+
+
+	SK home reno tax credit (max $5,000, $6,000 if both age 65+)	0	
+	0		
+	
+	
+	
+
+
+	BC Seniors home renovation tax credit - refundable (max $10,000 per home)	0	
+	0		
+	
+	
+	
+
+
+	NB Seniors home renovation tax credit - refundable (max $10,000 per home)	0	
+	0		
+	
+	
+	
+
+
+	BC Refundable Renter's tax credit - are you eligible?	
+N
+	
+	
+		
+	
+	
+	
+
+Current year tuition/education transfer from 1 or more children or grandchildren	
+
+*	Transfer of current year Federal tuition/education amounts to parent/grandparent	0	
+	0	Maximum transfer $5,000 per student	
+	
+	
+	
+
+*	Transfer of current Provincial tuition/education amounts to parent/grandparent	0	
+	0	Not available for ON	
+	
+	
+	
+
+*	These are not checked to ensure that the maximum allowable amount is not exceeded, but ON seniors' transit amount is checked for age.	
+	
+	
+	
+
+Political Contributions	Federal political contributions	
+	0	
+	0	
+	
+	
+	
+	
+	
+	
+	
+
+
+	
+	Provincial political contributions	0	
+	0	
+	
+	
+	
+	
+	
+	
+	
+
+Medical Expenses / Charitable Donations	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+	Medical expenses-usually best claimed by lower income spouse	0	
+	0	
+	
+	
+	
+	
+	
+	
+	
+
+
+	Donations-usually best claimed by higher income spouse			
+	
+	
+	
+
+
+	Donations carried forward from prior years	0	
+	0		
+	
+	
+	
+
+
+	Donations in current taxation year	0	
+	0		
+	
+	
+	
+
+
+	Max donations = 75% of net income. Does not account for % increase re donated capital property.		
+
+Fitness and activity credits can be split between spouses, are available to greater age for child with disability (except MB), and double the amount is available for child with disability.		 	 	 	 
+Medical and donations can be claimed by either spouse-see which one works best.
+Donations can be carried forward and used in a future year, or split with spouse.	 	 	 	 	 	 	 	 
+Medical expenses can be claimed for any 12 month period ending in the tax year.	
+	
+	
+	
+	
+	
+	
+	
+
+Homebuyers' tax credit can be shared by spouses - see what works best.	
+	
+	
+	
+	
+	
+	
+	
+
+Tax credits for age, pension, disability, and family caregiver for infirm minor children (Fed/YT) are automatically transferred to other spouse if unused.	
+	
+	
+	
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+Do you want to claim student loan interest, tuition, or education/textbook amounts?	
+N
+	<-cancel changes below before changing to N	
+	
+	
+	
+
+TAXES AND PREMIUMS	 Taxpayer 	
+	 Spouse 	
+	
+	
+	
+
+
+	See Tables of Non-Refundable Tax Credits	 Federal 	
+	ON	
+	 Federal 	
+	ON	
+	
+	
+	
+
+
+	Federal and ON tax before non-refundable tax credits (A) Line 40400	7,628	
+	2,776	
+	7,628	
+	2,776	
+	
+	
+	
+
+
+	Basic personal amount (Fed, MB, NS & YT reduced above certain income levels) Line 30000	16,452	
+	12,989	
+	16,452	
+	12,989	
+	
+	
+	
+
+
+	Age amount (reduced above certain income levels) Line 30100	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+	Spouse/equivalent, plus family caregiver amt (Fed/YT) if applicable Line 30300/30400	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+Can. caregiver amt for spouse (Fed/BC/YT), or eligible dep. age 18+ (Fed/BC/ON/YT) Line 30425	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+Note that line 30425 is reduced by any amount claimed on lines 30300/30400	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+	Canada/BC/ON/YT Caregiver amount age 18+ Line 30450	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	Family caregiver amount for infirm minor children Line 30500 (Fed/YT)	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	Amount for infirm dependants age 18+ (other than Fed/BC/ON/YT) Line 58200	
+	
+	-	
+	
+	
+	-	
+	
+	
+	
+
+
+	Caregiver amount (other than Fed/BCON/YT) Line 58400	
+	
+	-	
+	
+	
+	-	
+	
+	
+	
+
+
+	SK dependent children under 19 Line 58210	
+	
+	n/a in ON	
+	
+	
+	n/a in ON	
+	
+	
+	
+
+
+	Senior supplementary (SK) Line 58220	
+	
+	n/a in ON	
+	
+	
+	n/a in ON	
+	
+	
+	
+
+
+	Amount for children under 6 (NS, NU, PE) Line 58230	
+	
+	n/a in ON	
+	
+	
+	n/a in ON	
+	
+	
+	
+
+
+	Family tax benefit (MB) Schedule MB428-A Line 61470	
+	
+	n/a in ON	
+	
+	
+	n/a in ON	
+	
+	
+	
+
+
+	Employment insurance Lines 31200	897	
+	897	
+	897	
+	897	
+	
+	
+	
+
+
+	CPP on empl earnings (excluding Enhanced CPP deducted above) Line 30800	2,549	
+	2,549	
+	2,549	
+	2,549	
+	
+	
+	
+
+
+	1/2 CPP on self-empl earnings (excluding Enhanced CPP deducted above) Line 31000	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+Volunteer firefighter / Volunteer search & rescue / SK VEMFRA Line 31220 / 31240	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	Pension amount Line 31400	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	Canada employment credit amount (Fed/YT) Line 31260	1,501	
+	n/a in ON	
+	1,501	
+	n/a in ON	
+	
+	
+	
+
+
+	Child care costs (NL only) Line 58320	
+	
+	n/a in ON	
+	
+	
+	n/a in ON	
+	
+	
+	
+
+
+	Child fitness (MB) Line 58325	
+	
+	-	
+	
+	
+	-	
+	
+	
+	
+
+
+	Children's arts amount (MB, YT) Line 58326	
+	
+	-	
+	
+	
+	-	
+	
+	
+	
+
+
+	Children's wellness amount (PE) Line 58365	
+	
+	-	
+	
+	
+	-	
+	
+	
+	
+
+
+	Adoption expenses Fed Line 31300, AB/BC/MB/NL/ON/YT Line 58330	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	Fed/SK first-time homebuyers' amount Line 31270	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	SK home renovation tax credit 	
+	
+	-	
+	
+	
+	-	
+	
+	
+	
+
+
+	Federal home accessibility tax credit Line 31285	-	
+	
+	
+	-	
+	
+	
+	
+	
+	
+
+
+	Disability amount for self Line 31600	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	Disability amount transferred from a dependant Line 31800	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	Tuition, education and textbook amounts Line 32300	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	Tuition /education amounts transferred from a child/grandchild Line 32400	-	
+	-	
+	-	
+	-	
+	
+	
+	
+
+
+	Amounts transferred from spouse Schedule 2 Line 32600	-	
+	-	
+	-	
+	-	
+
+
+	Medical expenses Line 33099	-	
+	-	
+	-	
+	-	
+
+
+	Student loan interest (see bottom for amount unused)  Line 31900	-	
+	-	
+	-	
+	-	
+
+
+	Subtotal for non-refundable tax credits (B) Line 33500	21,399	
+	16,435	
+	21,399	
+	16,435	
+
+
+	Line 33800 Non-refundable tax credits @ (B) x	14.00%	(2,996)	5.05%	(830)	
+	(2,996)	
+	(830)	
+
+
+	Federal top-up tax credit	-	
+	
+	
+	-	
+	
+	
+
+
+	Alberta Supplemental Tax Credit	
+	
+	-	
+	
+	
+	-	
+
+
+	Donations tax credit Schedule 9 Line 34900	-	
+	-	
+	-	
+	-	
+
+
+	Total non-refundable tax credits before dividend tax credits Line 35000 (C)	(2,996)	
+	(830)	
+	(2,996)	
+	(830)	
+
+
+	Tax subtotal before dividend tax credits (A) - (C)	4,632	
+	1,946	
+	4,632	
+	1,946	
+
+
+	Ontario provincial surtax	
+	
+	-	
+	
+	
+	-	
+
+
+	Dividend tax credit for eligible dividends Line 40425	-	
+	-	
+	-	
+	-	
+
+
+	Dividend tax credit for non-eligible dividends Line 40425	-	
+	-	
+	-	
+	-	
+
+
+	Subtotal basic federal tax and ON tax (zero if negative) Line 42900	4,632	
+	1,946	
+	4,632	
+	1,946	
+
+
+	Federal foreign tax credit Line 40500	-	
+	
+	
+	-	
+	
+	
+
+Less minimum tax carryover (enter as positive)-only used if zero AMT current year	0	-	
+	-	0	-	
+	-	
+
+
+	Subtotal federal tax and ON tax (zero if negative) Line 40600	4,632	
+	1,946	
+	4,632	
+	1,946	
+
+
+	Non-refundable federal political contribution tax credit Line 41000 / 41600	-	
+	
+	
+	-	
+	
+	
+
+
+	Additional tax for minimum tax purposes (Form T691) Diff for diff prov	-		-	
+	-		-	
+
+
+	Non-refundable provincial political contribution tax credit	
+	-	
+	
+	
+	-	
+
+
+	Fed Line 41700 (or AMT, whichever is more, zero if negative) / Prov add'l tax	4,632		
+	
+	4,632		
+	
+
+
+	Advanced CWB (ACWB) - amount rec'd entered at top - can't exceed current year CWB below 	-	
+	
+	
+	-	
+	
+	
+
+
+	Fed Line 42000 Net federal tax	4,632	
+	
+	
+	4,632	
+	
+	
+
+
+	Provincial foreign tax credit	
+	
+	-	
+	
+	
+	-	
+
+
+	Tax reduction - non-refundable, can't exceed tax prior to reduction	
+	
+	-	
+	
+	
+	-	
+
+
+	ON low income individuals and families tax (LIFT) credit - non-refundable	
+	
+	-	
+	
+	
+	-	
+
+
+	NS age tax credit for low income seniors - non-refundable	
+	
+	-	
+	
+	
+	-	
+
+
+	Ontario health premium	
+	
+	600	
+	
+	
+	600	
+
+
+	Provincial or territorial tax (zero if negative) Line 42800	
+	
+	2,546	
+	
+	
+	2,546	
+
+
+	BC/NB seniors refundable home reno tax credit	
+	
+	-	
+	
+	
+	-	
+
+
+	ON/NU refundable political contribution tax credit	
+	
+	-	
+	
+	
+	-	
+
+
+	ON refundable seniors' public transit tax credit, if age 66+ in tax year	
+	
+	-	
+	
+	
+	-	
+
+
+	ON refundable CARE childcare credit	
+	
+	-	
+	
+	
+	-	
+
+
+	ON refundable seniors' care at home tax credit (age 70+, based on medical expenses)	
+	
+	-	
+	
+	
+	-	
+
+
+	YT refundable child fitness tax credit	
+	
+	-	
+	
+	
+	-	
+
+
+	NL refundable physical activity tax credit	
+	
+	-	
+	
+	
+	-	
+
+
+	SK refundable Active Families Benefit	
+	
+	-	
+	
+	
+	-	
+
+
+	NS refundable sports and arts tax credit	
+	
+	-	
+	
+	
+	-	
+
+
+	BC refundable renter's tax credit	
+	
+	-	
+	
+	
+	
+	
+
+
+	Federal refundable medical expense supplement Line 45200	-	
+	
+	
+	-	
+	
+	
+
+
+	Federal refundable Canada Workers Benefit Schedule 6 Line 45300	-	
+	
+	
+	-	
+	
+	
+
+
+	Federal Canada Training Credit Schedule 11 Line 45350	-	
+	
+	
+	-	
+	
+	
+
+
+	Federal multigenerational home renovation tax credit (MHRTC) Line 45355	-	
+	
+	
+	-	
+	
+	
+	
+	
+	
+
+
+	BC, MB, NT and NU refundable tax credits	
+	
+	-	
+	
+	
+	-	
+
+
+	Refundable volunteer firefighter or search & rescue tax credits Line 47900	-	
+	-	
+	-	
+	-	
+
+
+	Other refundable tax credits for any province or territory:	
+	
+	
+	
+	
+	
+	
+	
+
+
+	 Enter the amount of the credit as a NEGATIVE amount (not checked) 	
+	
+	0		0	
+
+
+	Income tax payable (refundable if negative)	4,632	
+	2,546	
+	4,632	
+	2,546	
+
+
+	Subtotal federal and ON income taxes (refundable if negative)	7,178	
+	
+	7,178	
+	
+
+
+	Clawback payable re EI and OAS and CRB	Line 42200	-	
+	
+	
+	-	
+	
+
+
+	CPP & enhanced CPP payable on self-employment income	Line 42100	-	
+	
+	
+	-	
+	
+
+
+	Total taxes, clawbacks & CPP (refundable if negative)	7,178	 before deducting taxes paid 	7,178	
+	
+	
+
+
+	Total income tax deducted (information slips/instalments) - not CPP/EI premiums	
+0
+	 include all income tax paid 	0		
+
+
+	Transfer of withholding tax re pension splitting	-	
+	
+	
+	-	
+	
+	
+
+
+	Adjusted total income tax credits	-	
+	
+	
+	-	
+	
+	
+
+
+	Balance payable (refund due if negative) after above payments/credits	7,178		7,178	
+	
+	
+
+
+	
+
+Summary of Total Taxes, Clawbacks, CPP & EI for Average Tax Rate Calculation	 Taxpayer 	
+	 Spouse 	
+
+
+	Total federal and ON income taxes (refundable if negative)	7,178	
+	
+	
+	7,178	
+	
+	
+
+
+	Clawback payable re EI and OAS and CRB	-	
+	
+	
+	-	
+	
+	
+
+
+	CPP & enhanced CPP payable on self-employment income	-	
+	
+	
+	-	
+	
+	
+
+
+	CPP & enhanced CPP paid on employment income	3,064	
+	
+	
+	3,064	
+	
+	
+
+
+	EI paid on employment income	897	
+	
+	
+	897	
+	
+	
+
+Total taxes, clawbacks, CPP/EI premiums	$11,139	
+	
+	
+	$11,139	
+	
+	
+
+Tax savings re RRSPs + FHSAs / % tax savings - see note below re marginal tax rate	$-	n/a	
+	
+	$-	n/a	
+	
+	
+	
+	
+
+Adjusted taxable income for avg tax rate calculation	$54,485	
+	
+	
+	$54,485	
+	
+	
+	
+	
+	
+
+Average tax rate based on adjusted taxable income	
+	
+	13.17%	
+	
+	
+	13.17%	
+	
+	
+	
+	
+	
+
+= total taxes & clawbacks (not CPP/EI) divided by adjusted taxable income	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+Notes:  To determine your marginal tax rate put your actual RRSP + FHSA deductions into "Other deductions", less $10 or $100 and enter $10 or $100 in the RRSP deduction field.  The % tax savings is your the marginal tax rate on your LAST $10 or $100 of "other income". Trying to compare to the tax rate tables? See the Tax Tip above the tax rate table for your province. Looking for marginal tax rates on your capital gains, Cdn dividends or other income? See the Basic Tax Calculator, which only includes the personal amount and dividend tax credits.
+RRSP/FHSA contributions by one spouse may also change the taxes payable of the other spouse - this is not reflected in the RRSP/FHSA tax savings.	 	 	 	 
+Unused student loan interest	$-	
+	
+	
+	$-	
+	
+	
+	
+	
+	
+
+Donations in excess of 75% of net income - carry forward	$-	
+	
+	
+	$-	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+
+Alternative minimum tax (AMT) is estimated based on available information.  Individuals who may be subject to AMT, or who do not have a simple tax situation, should be seeking advice from a qualified tax professional.	 	 	 	 
+This calculator is intended to be used for planning purposes.  It does not include every available tax credit.  We strive for accuracy, but cannot guarantee it.
+Calculations are based on rates known as of July 7, 2026.
+2025 and 2026 tax brackets, tax rates and most tax credits have been verified to CRA factors. Some 2026 tax credit amounts remain unverified until December 2026.
+  2026 CWB amounts are based on 2025 CWB amounts indexed for inflation.	 	 	 	 
+
+Questions or comments on the Detailed Canadian Tax calculator?please e-mail us.
+
+We normally reply within 2 business days - no reply? Check your spam folder.
+
+Revised: August 25, 2026
+
+© 2002-2026 Boat Harbour Investments Ltd. All rights reserved.
+
+See Reproduction of information from TaxTips.ca
+
+Privacy Policy | Contact
+
+Facebook   |  Twitter  |  LinkedIn
+
+The authors of TaxTips.ca strive, but cannot guarantee, to provide information which is current and accurate.   Individual circumstances have a significant effect on how tax and financial information can be used.  Due to this, and to the nature of the information, it should not be relied upon for decision making without professional advice.
+
+TaxTips.ca provides links to other web sites.  We cannot guarantee the accuracy of the information provided on linked sites.
+
+taxtips.ca asks for your consent to use your personal data to:
+Personalised advertising and content, advertising and content measurement, audience research and services development
+Store and/or access information on a device
+Learn more
+
+Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 210 partners, or used specifically by this site. We and our partners may use precise geolocation data. List of partners.
+
+Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link at the bottom of this page or in the site menu to manage or withdraw consent in privacy and cookie settings.
+
+Consent
+
+Do not consent
+
+Manage options

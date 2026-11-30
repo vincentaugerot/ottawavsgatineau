@@ -48,6 +48,8 @@ export interface ReferenceCase {
   readonly livesAlone: boolean;
   /** The annual rent of the household (task 2.12), null for a case without it. */
   readonly annualRent: number | null;
+  /** Whether the household owns its home (`household.housing` `owner`, task 5.19) rather than rents. */
+  readonly owner: boolean;
   /** The amount of each line of the case, by its identifier (`federal.net-income`, `adult-2.federal.net-income`). */
   readonly lines: Readonly<Record<string, number>>;
 }
@@ -78,6 +80,7 @@ export function readCase(path: string): ReferenceCase {
       children?: { age?: unknown; childcare?: { daysPerWeek?: unknown; subsidized?: unknown; dailyRate?: unknown } }[];
       livesAlone?: unknown;
       annualRent?: unknown;
+      housing?: unknown;
     };
     lines?: { id?: unknown; amount?: unknown }[];
   };
@@ -98,6 +101,7 @@ export function readCase(path: string): ReferenceCase {
     ) ||
     typeof value.household?.livesAlone !== 'boolean' ||
     (value.household.annualRent !== undefined && typeof value.household.annualRent !== 'number') ||
+    (value.household.housing !== undefined && typeof value.household.housing !== 'string') ||
     (value.lines !== undefined && (!Array.isArray(value.lines) || !value.lines.every((line) => typeof line.id === 'string' && typeof line.amount === 'number'))) ||
     !adults.every(
       (adult) =>
@@ -130,6 +134,7 @@ export function readCase(path: string): ReferenceCase {
     })),
     livesAlone: value.household.livesAlone,
     annualRent: typeof value.household.annualRent === 'number' ? value.household.annualRent : null,
+    owner: value.household.housing === 'owner',
     lines: Object.fromEntries((value.lines ?? []).map((line) => [line.id as string, line.amount as number])),
   };
 }

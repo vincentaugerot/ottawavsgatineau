@@ -3794,7 +3794,7 @@ HardSlice à l'épreuve : rien (données).
 
 ### 5.19 Cas de référence et oracles 2026 : les propriétaires
 
-- [ ] À faire, après 5.18.
+- [x] Fait le 2026-11-30.
 
 Contexte : les cas proposés par 5.17, écrits avant le code (D5) : au moins le foyer du mainteneur en propriétaire (120 000 $, un conjoint sans revenu, un enfant de 7 ans, une auto de 15 000 km), une personne seule et un couple, chacun à un prix de maison de chaque côté, et un cas à la limite d'une tranche des droits payés à l'achat si la décision les compte.
 
@@ -3805,6 +3805,34 @@ Travail : comme 3.4 : les feuilles dans `docs/reference-cases/2026/`, les cas da
 Critères d'acceptation : chaque ligne d'un cas expliquée par sa feuille ; chaque oracle relevé, chaque écart de plus d'un dollar expliqué ; aucune valeur d'un cas existant changée ; le check réussit.
 
 HardSlice à l'épreuve : rien (cas).
+
+#### Résultat
+
+- **Six cas, trois paires**, dans `data/reference-cases/2026/` avec leur feuille dans `docs/reference-cases/2026/`, 770 lignes en tout, toutes `captured` par `agent` le 2026-11-30, aucun `counterCheck` :
+
+| Cas | Foyer | Prix | Premier logement | `property.total` | `purchase.total` |
+|---|---|---|---|---|---|
+| `ottawa-owner-family-120000-0` | le foyer du mainteneur : 120 000 $ et 0 $, un enfant de 7 ans, une auto de 15 000 km | 750 000 $ | non | 7 232,06 $ | 11 475,00 $ |
+| `gatineau-owner-family-120000-0` | le même | 475 000 $ | non | 4 017,62 $ | 5 235,50 $ |
+| `ottawa-owner-single-55000` | une personne seule à 55 000 $ | 400 000 $ | oui | 4 044,62 $ | −925,00 $ |
+| `gatineau-owner-single-55000` | la même | 500 000 $ | oui | 4 220,73 $ | −2 111,13 $ |
+| `ottawa-owner-couple-55000-55000` | un couple à 55 000 $ et 55 000 $, une auto de 15 000 km | 650 000 $ | non | 6 211,57 $ | 9 475,00 $ |
+| `gatineau-owner-couple-55000-55000` | le même | 550 000 $ | non | 4 626,96 $ | 7 110,50 $ |
+
+- **Les identifiants nouveaux**, au tableau de `data/reference-cases/README.md` (section « Lignes du propriétaire ») : 14 lignes `property.*` et `purchase.*`. `property.total` remplace le loyer et entre dans ce qu'il reste ; `purchase.*` est une section à part qui ne le change jamais, comme la trésorerie d'un navetteur. L'électricité et le chauffage de la maison reprennent les identifiants du logement (`electricity.*`, `natural-gas.*` à Ottawa, `housing.energy`) sur `$.houseAverage`. `ReferenceCasesTests` vérifie la forme d'un propriétaire (`household.housing`, `household.home` avec son prix et `firstHome`, ses lignes de son côté et seulement avec lui) et exige les six cas.
+- **Les lignes reprises** : la personne seule reprend `ottawa-single-55000` et `gatineau-single-55000`, le couple `transport-couple-55000-55000` de son côté, ligne à ligne, sauf à Ottawa les lignes du CIOCEIF, que l'impôt foncier change (le coût d'habitation est l'impôt municipal et scolaire de l'année, `benefits.ontario-energy-property.occupancy-cost`), et `benefits.total` qui en découle. **Écart à la proposition de 5.17** : le couple est à 55 000 $ et 55 000 $, et non à 85 000 $ et 55 000 $, parce qu'aucun cas existant n'a ce couple sans enfant ; celui du transport a déjà son auto. **Le foyer du mainteneur n'a pas de cas existant** à ce revenu ni avec cet enfant : ses lignes d'impôt, de cotisations, de prestations et de taxes de vente refont celles de `family-school-age-125000-0` de son côté à 120 000 $ et à un enfant de 7 ans (le panier interpolé au poids 0,673872), chacune avec son calcul dans la feuille, et ses lignes de l'auto sont celles de `transport-couple-55000-55000`. Chaque ligne d'impôt, de prestations, de taxes de vente et de l'auto des six cas est aussi celle que `GET /comparisons` donne au même foyer sans maison, au cent, sauf le CIOCEIF d'Ottawa.
+- **Les règles que les feuilles fixent** : la valeur imposable d'Ottawa est le prix × 99,0 ÷ 161,9 arrondi au cent, la moitié vers le haut ; celle de Gatineau le prix ÷ 1,02 au cent ; la taxe scolaire de Gatineau la moitié de l'année à chaque taux de l'année scolaire, sur la valeur moins 25 000 $ ; l'eau d'Ottawa 184 L par personne et par jour, par tranches mensuelles, avec les deux périodes de l'année. **Le crédit fédéral d'un premier achat à Gatineau** est net de l'abattement du Québec qu'il réduit : 1 400 $ × (1 − 0,165) = 1 169,00 $, et non 1 400 $ comme la recherche le disait « au fédéral » ; le crédit du Québec (1 400 $) et le crédit remboursable pour l'accès à la propriété (5 152,63 $, interprétation 3, annoncé et sa loi non trouvée) ont chacun leur ligne.
+- **Les cas à la limite d'une tranche** : la personne seule d'Ottawa à 400 000 $, à la limite de la tranche de 1,5 % des droits de cession, où l'exemple de l'Ontario donne 4 475 $ ; celle de Gatineau à 500 000 $, à la limite de la tranche de 1,5 % des droits de mutation. Le couple de Gatineau à 550 000 $ retrouve l'exemple de la Ville, 7 110,50 $. La feuille rapproche chaque exemple officiel capturé ; aucun calculateur officiel ne donne l'impôt foncier, l'eau ni les droits, et chaque ligne `property.*` et `purchase.*` se vérifie par sa feuille et ses citations, ce que chaque feuille dit.
+- **Les oracles** : quinze relevés du 2026-11-30, par les parcours `taxtips-ontario`, `cra-cfbc`, `cra-pdoc` (un par adulte d'un couple) et `finances-quebec-revenu-disponible` (version 0.10.0 de `tools/capture`). Chaque écart de plus d'un dollar est expliqué : à Gatineau, la prime du régime public d'assurance médicaments que le calculateur compte (766 $ pour la personne seule, 1 532 $ pour les couples), et le versement unique de juin 2026 de l'ACEBE (42,65 $, personne seule) ; à Ottawa, le sous-total négatif que TaxTips affiche sans son signe pour l'adulte 2 du foyer du mainteneur (656 $). Les écarts d'un dollar au plus viennent des arrondis du calculateur, dont l'impôt foncier qu'il prend en dollars (3 081 $ pour 3 081,17 $ à Ottawa) et l'ACE versée par mois (217,26 $ × 12).
+- **`tools/capture`** : le parcours `cra-cfbc` saisit, pour un propriétaire, aucun loyer et l'impôt foncier de `benefits.ontario-energy-property.occupancy-cost` arrondi au dollar ; un locataire est saisi comme avant (version inchangée, 0.10.0), test dans `test/flows.test.ts`. Le test `year-paths`, qui compte les fichiers de `data/2026/`, passe de 36 à 43 : les sept fichiers de 5.18, que 5.18 n'avait pas comptés (elle ne touchait pas l'outil).
+- **Les cas des propriétaires écartés des tests qui comparent l'API**, jusqu'à 5.20 : `SalesTaxCasesTests` (toujours 52 cas, ceux des locataires) et `CompareHouseholdsResponsesTests` (les 52 cas de 2026 d'un locataire). Le site les écarte aussi (`readReferenceCases` de `web/src/method/cases.ts`, avec son test), jusqu'à 5.21, qui donnera à `property.*` et `purchase.*` leur poste dans `web/src/method/postes.ts` : la page de la méthode ne pourrait pas les ranger, et `checkPostes` refuse un poste que l'API ne sert pas. Les réponses de l'API ne changent pas, aucune valeur d'un cas existant non plus.
+- Aucune entrée au journal de HardSlice (des cas, des feuilles, un parcours et des tests de forme).
+
+#### Ce qui change les tâches suivantes
+
+- **5.20** : les lignes des six cas au cent, dont le CIOCEIF d'un propriétaire sur son impôt municipal et scolaire ; les tests retirent alors le filtre des propriétaires de `SalesTaxCasesTests` et de `CompareHouseholdsResponsesTests` (les réponses de ces cas ajoutées, à régénérer et à nommer dans son « Résultat »). La valeur imposable d'Ottawa s'arrondit au cent avant les taux ; le crédit fédéral d'un premier achat à Gatineau est net de l'abattement (1 169,00 $). Les paramètres de `GET /comparisons` doivent pouvoir écrire chaque cas : un prix par côté et le premier logement.
+- **5.21** : `property` et `purchase` dans `web/src/method/postes.ts`, et le filtre de `readReferenceCases` retiré ; la page de la méthode montre alors les six cas et leurs oracles.
+- **5.10** : refait en 2027 les six cas des propriétaires avec les seize autres, chacun repris des cas de 2027 de son côté comme en 2026, et la paire du mainteneur refaite sur `family-school-age` ; leurs lignes `property.*` et `purchase.*` sans oracle se vérifient par leur feuille et leurs citations.
 
 ### 5.20 Le calcul des propriétaires
 

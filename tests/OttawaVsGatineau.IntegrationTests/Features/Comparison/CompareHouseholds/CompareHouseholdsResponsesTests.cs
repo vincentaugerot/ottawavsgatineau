@@ -7,7 +7,7 @@ using OttawaVsGatineau.IntegrationTests.Features.Sources;
 namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.CompareHouseholds;
 
 // The responses of GET /comparisons kept byte for byte (task 5.2, ApiResponses): the household of each of the 52 reference cases of
-// 2026, with the workplace of each adult, then without (and without its public transit, which needs the workplace), the five household
+// 2026 of a tenant, with the workplace of each adult, then without (and without its public transit, which needs the workplace), the five household
 // archetypes by their query, and a series of 400, one per field, the parameter that does not read as its type included.
 public sealed class CompareHouseholdsResponsesTests(PostgresDatabase database)
 {
@@ -27,6 +27,9 @@ public sealed class CompareHouseholdsResponsesTests(PostgresDatabase database)
             var id = @case.GetProperty("id").GetString()!;
             var side = @case.GetProperty("side").GetString()!;
             var household = @case.GetProperty("household");
+            // The cases of the owners (task 5.19) wait for task 5.20, which gives GET /comparisons the home of a household.
+            if (household.GetProperty("housing").GetString() == "owner")
+                continue;
             yield return ApiRequest.Get($"case-{id}", $"/comparisons?{QueryOf(household, side, withWorkplace: true)}");
             yield return ApiRequest.Get($"case-{id}-without-workplace", $"/comparisons?{QueryOf(household, side, withWorkplace: false)}");
         }

@@ -1,0 +1,2414 @@
+{
+  "id": "ottawa-owner-single-55000",
+  "year": 2026,
+  "side": "ottawa",
+  "household": {
+    "description": "Résident d'Ottawa, moins de 65 ans, seul (célibataire au 31 décembre, vit seul), sans enfant, propriétaire d'une maison unifamiliale existante achetée dans l'année au prix de 400 000 $, son premier logement, sans auto, un seul revenu d'emploi de 55 000,00 $ d'un employeur de l'Ontario pour toute l'année, aucune autre déduction ni aucun autre crédit.",
+    "adults": [
+      {
+        "age": "under-65",
+        "employmentIncome": 55000.0,
+        "workplace": "ottawa"
+      }
+    ],
+    "children": [],
+    "livesAlone": true,
+    "housing": "owner",
+    "home": {
+      "price": 400000,
+      "firstHome": true
+    }
+  },
+  "worksheet": "docs/reference-cases/2026/ottawa-owner-single-55000.md",
+  "forms": [
+    {
+      "id": "t1",
+      "source": "cra-t1-ontario-2025",
+      "capture": "2026-11-24-cra-t1-ontario-2025"
+    },
+    {
+      "id": "t1-schedule-8",
+      "source": "cra-t1-annexe-8-2025",
+      "capture": "2026-11-24-cra-t1-annexe-8-2025"
+    },
+    {
+      "id": "t1-federal-worksheet",
+      "source": "cra-t1-feuille-travail-federale-2025",
+      "capture": "2026-11-24-cra-t1-feuille-travail-federale-2025"
+    },
+    {
+      "id": "on428",
+      "source": "cra-on428-2025",
+      "capture": "2026-11-24-cra-on428-2025"
+    },
+    {
+      "id": "on428-a",
+      "source": "cra-on428-a-2025",
+      "capture": "2026-11-24-cra-on428-a-2025"
+    },
+    {
+      "id": "t1-schedule-6",
+      "source": "cra-t1-annexe-6-2025",
+      "capture": "2026-11-25-cra-t1-annexe-6-2025"
+    },
+    {
+      "id": "oeptc-worksheet",
+      "source": "cra-cioceif-feuille-seules-2026",
+      "capture": "2026-11-25-cra-cioceif-feuille-seules-2026"
+    }
+  ],
+  "lines": [
+    {
+      "id": "cpp.contributory-earnings",
+      "amount": 51500.0,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 7",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.maximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.basicExemption"
+        }
+      ]
+    },
+    {
+      "id": "cpp.second-contributory-earnings",
+      "amount": 0.0,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 4",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.additionalMaximumPensionableEarnings"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.maximumPensionableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "cpp.base",
+      "amount": 2549.25,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 11",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.baseRate"
+        }
+      ]
+    },
+    {
+      "id": "cpp.first-enhancement",
+      "amount": 515.0,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 12",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.firstEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "cpp.second-enhancement",
+      "amount": 0.0,
+      "form": "t1-schedule-8",
+      "formLine": "partie 3, ligne 22",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.secondEnhancementRate"
+        }
+      ]
+    },
+    {
+      "id": "ei.insurable-earnings",
+      "amount": 55000.0,
+      "form": "t1",
+      "formLine": "31200 (case 24 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.maximumInsurableEarnings"
+        }
+      ]
+    },
+    {
+      "id": "ei.premium",
+      "amount": 896.5,
+      "form": "t1",
+      "formLine": "31200 (case 18 du T4)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.ei.employeeRate"
+        }
+      ]
+    },
+    {
+      "id": "federal.employment-income",
+      "amount": 55000.0,
+      "form": "t1",
+      "formLine": "10100",
+      "data": []
+    },
+    {
+      "id": "federal.cpp-enhanced-deduction",
+      "amount": 515.0,
+      "form": "t1",
+      "formLine": "22215",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.deductionRate"
+        },
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.secondEnhancementDeductedShare"
+        }
+      ]
+    },
+    {
+      "id": "federal.net-income",
+      "amount": 54485.0,
+      "form": "t1",
+      "formLine": "23600",
+      "data": []
+    },
+    {
+      "id": "federal.taxable-income",
+      "amount": 54485.0,
+      "form": "t1",
+      "formLine": "26000",
+      "data": []
+    },
+    {
+      "id": "federal.tax-on-taxable-income",
+      "amount": 7627.9,
+      "form": "t1",
+      "formLine": "étape 5, partie A, ligne 76 (puis 40400)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        }
+      ]
+    },
+    {
+      "id": "federal.basic-personal-amount",
+      "amount": 16452.0,
+      "form": "t1",
+      "formLine": "30000",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.maximum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.minimum"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionStartsAbove"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.basicPersonalAmount.reductionEndsAt"
+        }
+      ]
+    },
+    {
+      "id": "federal.cpp-base-amount",
+      "amount": 2549.25,
+      "form": "t1",
+      "formLine": "30800",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "federal.ei-premium-amount",
+      "amount": 896.5,
+      "form": "t1",
+      "formLine": "31200",
+      "data": []
+    },
+    {
+      "id": "federal.canada-employment-amount",
+      "amount": 1501.0,
+      "form": "t1",
+      "formLine": "31260",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.canadaEmploymentAmount"
+        }
+      ]
+    },
+    {
+      "id": "federal.credit-amounts",
+      "amount": 21398.75,
+      "form": "t1",
+      "formLine": "33500",
+      "data": []
+    },
+    {
+      "id": "federal.non-refundable-credits",
+      "amount": 2995.83,
+      "form": "t1",
+      "formLine": "33800 (puis 35000)",
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "federal.basic-tax",
+      "amount": 4632.07,
+      "form": "t1",
+      "formLine": "42900",
+      "data": []
+    },
+    {
+      "id": "federal.net-tax",
+      "amount": 4632.07,
+      "form": "t1",
+      "formLine": "42000",
+      "data": []
+    },
+    {
+      "id": "ontario.tax-on-taxable-income",
+      "amount": 2775.85,
+      "form": "on428",
+      "formLine": "partie A, ligne 8 (puis 51)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[0].upTo"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[1].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.brackets[1].upTo"
+        }
+      ]
+    },
+    {
+      "id": "ontario.basic-personal-amount",
+      "amount": 12989.0,
+      "form": "on428",
+      "formLine": "58040 (ligne 9)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.basicPersonalAmount"
+        }
+      ]
+    },
+    {
+      "id": "ontario.cpp-base-amount",
+      "amount": 2549.25,
+      "form": "on428",
+      "formLine": "58240 (ligne 19)",
+      "data": [
+        {
+          "file": "data/2026/federal/payroll.json",
+          "path": "$.cpp.taxTreatment.creditRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.ei-premium-amount",
+      "amount": 896.5,
+      "form": "on428",
+      "formLine": "58300 (ligne 21)",
+      "data": []
+    },
+    {
+      "id": "ontario.credit-amounts",
+      "amount": 16434.75,
+      "form": "on428",
+      "formLine": "58800 (ligne 44)",
+      "data": []
+    },
+    {
+      "id": "ontario.non-refundable-credits",
+      "amount": 829.95,
+      "form": "on428",
+      "formLine": "58840 (ligne 46), puis 61500 (ligne 50)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.basic-tax",
+      "amount": 1945.9,
+      "form": "on428",
+      "formLine": "partie C, ligne 53 (puis 61, 62 et 65)",
+      "data": []
+    },
+    {
+      "id": "ontario.surtax",
+      "amount": 0.0,
+      "form": "on428",
+      "formLine": "partie C, lignes 66 à 68",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.surtax[1].rate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.tax-before-reduction",
+      "amount": 1945.9,
+      "form": "on428",
+      "formLine": "partie C, ligne 69 (puis 71 et 73)",
+      "data": []
+    },
+    {
+      "id": "ontario.tax-reduction",
+      "amount": 0.0,
+      "form": "on428",
+      "formLine": "partie C, lignes 74 à 80",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.taxReduction.basicAmount"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.taxReduction.multiplier"
+        }
+      ]
+    },
+    {
+      "id": "ontario.tax-after-reduction",
+      "amount": 1945.9,
+      "form": "on428",
+      "formLine": "partie C, ligne 81 (puis 83 et 84)",
+      "data": []
+    },
+    {
+      "id": "ontario.lift.maximum",
+      "amount": 875.0,
+      "form": "on428-a",
+      "formLine": "ligne 5 (puis 14)",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.maximum"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.employmentIncomeRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.lift.adjusted-net-income",
+      "amount": 54485.0,
+      "form": "on428-a",
+      "formLine": "ligne 13 (puis 15)",
+      "data": []
+    },
+    {
+      "id": "ontario.lift.reduction",
+      "amount": 1099.25,
+      "form": "on428-a",
+      "formLine": "partie A, ligne 19",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.individualThreshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.lowIncomeTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "ontario.lift.credit",
+      "amount": 0.0,
+      "form": "on428-a",
+      "formLine": "partie A, ligne 20 (puis ON428, 62140, ligne 85)",
+      "data": []
+    },
+    {
+      "id": "ontario.tax-after-lift",
+      "amount": 1945.9,
+      "form": "on428",
+      "formLine": "partie C, ligne 86 (puis 88)",
+      "data": []
+    },
+    {
+      "id": "ontario.health-premium",
+      "amount": 600.0,
+      "form": "on428",
+      "formLine": "partie C, ligne 89 et sa grille",
+      "data": [
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[2].threshold"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[2].base"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[2].rate"
+        },
+        {
+          "file": "data/2026/ontario/income-tax.json",
+          "path": "$.healthPremium[2].maximum"
+        }
+      ]
+    },
+    {
+      "id": "ontario.tax",
+      "amount": 2545.9,
+      "form": "on428",
+      "formLine": "partie C, ligne 90 (puis T1, 42800)",
+      "data": []
+    },
+    {
+      "id": "total.contributions",
+      "amount": 3960.75,
+      "data": []
+    },
+    {
+      "id": "total.income-tax",
+      "amount": 7177.97,
+      "form": "t1",
+      "formLine": "43500",
+      "data": []
+    },
+    {
+      "id": "total.taxes-and-contributions",
+      "amount": 11138.72,
+      "data": []
+    },
+    {
+      "id": "benefits.adjusted-family-net-income",
+      "amount": 54485.0,
+      "data": []
+    },
+    {
+      "id": "benefits.groceries.base-amount",
+      "amount": 445.0,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.adultAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.single-supplement",
+      "amount": 234.0,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.maximum"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.phaseInThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.singleSupplement.phaseInRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.reduction",
+      "amount": 402.65,
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.groceriesAndEssentialsBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.groceries.benefit",
+      "amount": 276.35,
+      "data": []
+    },
+    {
+      "id": "benefits.workers.working-income",
+      "amount": 55000.0,
+      "form": "t1-schedule-6",
+      "formLine": "étape 1, partie A, ligne 6 (puis ligne 16)",
+      "data": []
+    },
+    {
+      "id": "benefits.workers.adjusted-net-income",
+      "amount": 54485.0,
+      "form": "t1-schedule-6",
+      "formLine": "étape 1, partie B, ligne 15 (puis ligne 23)",
+      "data": []
+    },
+    {
+      "id": "benefits.workers.phase-in",
+      "amount": 1665.0,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, lignes 16 à 22",
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.workingIncomeThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.phaseInRate"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.single.maximum"
+        }
+      ]
+    },
+    {
+      "id": "benefits.workers.reduction",
+      "amount": 4063.95,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, lignes 23 à 27",
+      "data": [
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.single.reductionThreshold"
+        },
+        {
+          "file": "data/2026/federal/benefits.json",
+          "path": "$.canadaWorkersBenefit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.workers.benefit",
+      "amount": 0.0,
+      "form": "t1-schedule-6",
+      "formLine": "étape 2, ligne 28 (puis T1, ligne 45300)",
+      "data": []
+    },
+    {
+      "id": "benefits.ontario-sales-tax.base-amount",
+      "amount": 378.0,
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.amountPerPerson"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-sales-tax.reduction",
+      "amount": 1017.52,
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.singleReductionThreshold"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.salesTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-sales-tax.credit",
+      "amount": 0.0,
+      "data": []
+    },
+    {
+      "id": "benefits.ontario-energy-property.occupancy-cost",
+      "amount": 3081.17,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 1",
+      "data": []
+    },
+    {
+      "id": "benefits.ontario-energy-property.energy-component",
+      "amount": 290.0,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 2",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.energyComponentMaximum"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.property-tax-component",
+      "amount": 381.12,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 3",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.occupancyCostRate"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.occupancyCostRateMaximum"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.propertyTaxComponent.baseAmount"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.reduction",
+      "amount": 508.76,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 4, lignes B et C",
+      "data": [
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.singleReductionThreshold"
+        },
+        {
+          "file": "data/2026/ontario/benefits.json",
+          "path": "$.energyAndPropertyTaxCredit.reductionRate"
+        }
+      ]
+    },
+    {
+      "id": "benefits.ontario-energy-property.credit",
+      "amount": 162.36,
+      "form": "oeptc-worksheet",
+      "formLine": "étape 4, ligne D",
+      "data": []
+    },
+    {
+      "id": "benefits.total",
+      "amount": 438.71,
+      "data": []
+    },
+    {
+      "id": "property.assessed-value",
+      "amount": 244595.43,
+      "data": [
+        {
+          "file": "data/2026/ottawa/property-tax.json",
+          "path": "$.assessmentIndex.valuationDate"
+        },
+        {
+          "file": "data/2026/ottawa/property-tax.json",
+          "path": "$.assessmentIndex.comparison"
+        }
+      ]
+    },
+    {
+      "id": "property.municipal-tax",
+      "amount": 2706.94,
+      "data": [
+        {
+          "file": "data/2026/ottawa/property-tax.json",
+          "path": "$.municipalRate"
+        }
+      ]
+    },
+    {
+      "id": "property.school-tax",
+      "amount": 374.23,
+      "data": [
+        {
+          "file": "data/2026/ottawa/property-tax.json",
+          "path": "$.educationRate"
+        }
+      ]
+    },
+    {
+      "id": "property.waste",
+      "amount": 267.0,
+      "data": [
+        {
+          "file": "data/2026/ottawa/property-tax.json",
+          "path": "$.solidWasteCharge"
+        }
+      ]
+    },
+    {
+      "id": "property.water.fixed-charges",
+      "amount": 571.18,
+      "data": [
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[0].dailyWaterCharge"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[0].dailyWastewaterCharge"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[0].annualFireCharge"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[0].annualStormwaterCharge"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[1].dailyWaterCharge"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[1].dailyWastewaterCharge"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[1].annualFireCharge"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[1].annualStormwaterCharge"
+        }
+      ]
+    },
+    {
+      "id": "property.water.consumption-charges",
+      "amount": 125.27,
+      "data": [
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.residentialDailyUsePerPerson"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[0].waterBlocks[0].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[0].waterBlocks[0].price"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[0].wastewaterBlocks[0].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[0].wastewaterBlocks[0].price"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[1].waterBlocks[0].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[1].waterBlocks[0].price"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[1].wastewaterBlocks[0].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/water.json",
+          "path": "$.periods[1].wastewaterBlocks[0].price"
+        }
+      ]
+    },
+    {
+      "id": "property.total",
+      "amount": 4044.62,
+      "data": []
+    },
+    {
+      "id": "electricity.energy",
+      "amount": 600.26,
+      "data": [
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.appliances"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.lighting"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.spaceCooling"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[0].tierOneThreshold"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[0].tierOnePrice"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[0].tierTwoPrice"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[1].tierOneThreshold"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[1].tierOnePrice"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[1].tierTwoPrice"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[2].tierOneThreshold"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[2].tierOnePrice"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[2].tierTwoPrice"
+        }
+      ]
+    },
+    {
+      "id": "electricity.delivery",
+      "amount": 589.19,
+      "data": [
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.delivery.monthlyServiceCharge"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.delivery.monthlyGroupTwoDeferralRider"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.delivery.monthlySmartMeteringEntityCharge"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.delivery.lowVoltageRate"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.delivery.groupOneDeferralRider"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.delivery.capacityBasedRecoveryRider"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.delivery.networkServiceRate"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.delivery.connectionServiceRate"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.totalLossFactor"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.appliances"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.lighting"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.spaceCooling"
+        }
+      ]
+    },
+    {
+      "id": "electricity.regulatory",
+      "amount": 29.81,
+      "data": [
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.regulatory.wholesaleMarketServiceRate"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.regulatory.capacityBasedRecoveryRate"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.regulatory.ruralRemoteRateProtectionRate"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.regulatory.monthlyStandardSupplyServiceCharge"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.appliances"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.lighting"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.spaceCooling"
+        }
+      ]
+    },
+    {
+      "id": "electricity.ontario-rebate",
+      "amount": 271.13,
+      "data": [
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[0].ontarioElectricityRebateRate"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[1].ontarioElectricityRebateRate"
+        },
+        {
+          "file": "data/2026/ottawa/electricity.json",
+          "path": "$.periods[2].ontarioElectricityRebateRate"
+        }
+      ]
+    },
+    {
+      "id": "electricity.hst",
+      "amount": 123.26,
+      "data": [
+        {
+          "file": "data/2026/ontario/sales-tax.json",
+          "path": "$.hstRate"
+        }
+      ]
+    },
+    {
+      "id": "electricity.total",
+      "amount": 1071.39,
+      "data": []
+    },
+    {
+      "id": "natural-gas.customer-charge",
+      "amount": 332.28,
+      "data": [
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].monthlyCustomerCharge"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].monthlyCustomerCharge"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].monthlyCustomerCharge"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].monthlyCustomerCharge"
+        }
+      ]
+    },
+    {
+      "id": "natural-gas.delivery",
+      "amount": 287.53,
+      "data": [
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.spaceHeating"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.waterHeating"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.heatingValueMegajoulesPerCubicMetre"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].deliveryBlocks[0].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].deliveryBlocks[0].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].deliveryBlocks[1].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].deliveryBlocks[1].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].deliveryBlocks[2].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].deliveryBlocks[2].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].deliveryBlocks[3].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].deliveryBlocks[0].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].deliveryBlocks[0].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].deliveryBlocks[1].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].deliveryBlocks[1].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].deliveryBlocks[2].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].deliveryBlocks[2].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].deliveryBlocks[3].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].deliveryBlocks[0].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].deliveryBlocks[0].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].deliveryBlocks[1].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].deliveryBlocks[1].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].deliveryBlocks[2].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].deliveryBlocks[2].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].deliveryBlocks[3].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].deliveryBlocks[0].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].deliveryBlocks[0].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].deliveryBlocks[1].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].deliveryBlocks[1].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].deliveryBlocks[2].upTo"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].deliveryBlocks[2].price"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].deliveryBlocks[3].price"
+        }
+      ]
+    },
+    {
+      "id": "natural-gas.transportation",
+      "amount": 122.28,
+      "data": [
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].transportationCharge"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].transportationCharge"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].transportationCharge"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].transportationCharge"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.spaceHeating"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.waterHeating"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.heatingValueMegajoulesPerCubicMetre"
+        }
+      ]
+    },
+    {
+      "id": "natural-gas.commodity",
+      "amount": 234.1,
+      "data": [
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].commodityCharge"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].commodityCharge"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].commodityCharge"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].commodityCharge"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.spaceHeating"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.waterHeating"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.heatingValueMegajoulesPerCubicMetre"
+        }
+      ]
+    },
+    {
+      "id": "natural-gas.cost-adjustment",
+      "amount": -25.56,
+      "data": [
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[0].costAdjustment"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[1].costAdjustment"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[2].costAdjustment"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.periods[3].costAdjustment"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.spaceHeating"
+        },
+        {
+          "file": "data/2026/ottawa/energy-use.json",
+          "path": "$.houseAverage.waterHeating"
+        },
+        {
+          "file": "data/2026/ottawa/natural-gas.json",
+          "path": "$.heatingValueMegajoulesPerCubicMetre"
+        }
+      ]
+    },
+    {
+      "id": "natural-gas.hst",
+      "amount": 123.58,
+      "data": [
+        {
+          "file": "data/2026/ontario/sales-tax.json",
+          "path": "$.hstRate"
+        }
+      ]
+    },
+    {
+      "id": "natural-gas.total",
+      "amount": 1074.21,
+      "data": []
+    },
+    {
+      "id": "housing.energy",
+      "amount": 2145.6,
+      "data": []
+    },
+    {
+      "id": "sales-tax.reference-income",
+      "amount": 52621.8,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.general",
+      "amount": 19783.35,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[1].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[2].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[3].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[4].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[5].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].storeFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].storeFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].restaurantFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].restaurantFood"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].communications"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].communications"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].domesticHelp"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].domesticHelp"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].pets"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].pets"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].cleaningProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].cleaningProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].stationery"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].stationery"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].plasticAndFoilArticles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].plasticAndFoilArticles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].gardening"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].gardening"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].otherHouseAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherHouseAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].furnishingsAndEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].furnishingsAndEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].clothingAndAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].childrensClothing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].clothingAndAccessories"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].childrensClothing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].taxi"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].taxi"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].otherLocalTransport"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherLocalTransport"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].ridesharing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].ridesharing"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].moving"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].moving"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].nonPrescriptionHealthProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].nonPrescriptionHealthProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].personalCare"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].personalCare"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationEquipment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].toys"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].homeEntertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].homeEntertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].entertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].entertainment"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationFacilities"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationFacilities"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].otherRecreationServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherRecreationServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationalVehicles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationalVehicleInsurance"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].recreationalVehicleRegistration"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationalVehicles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationalVehicleInsurance"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].recreationalVehicleRegistration"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].personalInterestCourses"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].personalInterestCourses"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].textbooksAndSupplies"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].textbooksAndSupplies"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].readingMaterials"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].books"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].readingMaterials"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].books"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].tobaccoAlcoholCannabis"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].tobaccoAlcoholCannabis"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].legalFees"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].legalFees"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].socialClubs"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].socialClubs"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].funeralServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].funeralServices"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].warehouseMemberships"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].warehouseMemberships"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.total"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.sweetenedSoftDrinks"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.chocolateBars"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.otherChocolateProducts"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.candies"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.chewingGum"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.storeFood.potatoSnacks"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.sweetenedSoftDrinks"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.chocolateBars"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.otherChocolateProducts"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.candies"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.chewingGum"
+        },
+        {
+          "file": "data/2026/federal/sales-tax.json",
+          "path": "$.taxableStoreFood.potatoSnacks"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.childrens-clothing",
+      "amount": 0.0,
+      "data": []
+    },
+    {
+      "id": "sales-tax.basket.books",
+      "amount": 75.25,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[1].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[2].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[3].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[4].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[5].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].books"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].books"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.other-paper-articles",
+      "amount": 206.29,
+      "data": [
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[0].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[1].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.consumerPriceIndex[2].index"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[2].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[3].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[4].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.incomeDeciles[5].meanIncome"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[1].otherPaperArticles"
+        },
+        {
+          "file": "data/2026/federal/household-spending.json",
+          "path": "$.quintiles[2].otherPaperArticles"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.basket.total",
+      "amount": 20064.89,
+      "data": []
+    },
+    {
+      "id": "sales-tax.hst",
+      "amount": 2602.42,
+      "data": [
+        {
+          "file": "data/2026/ontario/sales-tax.json",
+          "path": "$.hstRate"
+        },
+        {
+          "file": "data/2026/ontario/sales-tax.json",
+          "path": "$.pointOfSaleRebates.books"
+        },
+        {
+          "file": "data/2026/ontario/sales-tax.json",
+          "path": "$.pointOfSaleRebates.childrensClothing"
+        }
+      ]
+    },
+    {
+      "id": "sales-tax.total",
+      "amount": 2602.42,
+      "data": []
+    },
+    {
+      "id": "purchase.transfer-tax",
+      "amount": 4475.0,
+      "data": [
+        {
+          "file": "data/2026/ontario/land-transfer-tax.json",
+          "path": "$.brackets[0].upTo"
+        },
+        {
+          "file": "data/2026/ontario/land-transfer-tax.json",
+          "path": "$.brackets[0].rate"
+        },
+        {
+          "file": "data/2026/ontario/land-transfer-tax.json",
+          "path": "$.brackets[1].upTo"
+        },
+        {
+          "file": "data/2026/ontario/land-transfer-tax.json",
+          "path": "$.brackets[1].rate"
+        },
+        {
+          "file": "data/2026/ontario/land-transfer-tax.json",
+          "path": "$.brackets[2].upTo"
+        },
+        {
+          "file": "data/2026/ontario/land-transfer-tax.json",
+          "path": "$.brackets[2].rate"
+        }
+      ]
+    },
+    {
+      "id": "purchase.first-home-refund",
+      "amount": 4000.0,
+      "data": [
+        {
+          "file": "data/2026/ontario/land-transfer-tax.json",
+          "path": "$.firstTimeBuyerRefundMaximum"
+        }
+      ]
+    },
+    {
+      "id": "purchase.federal-home-buyers-credit",
+      "amount": 1400.0,
+      "data": [
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.homeBuyersAmount"
+        },
+        {
+          "file": "data/2026/federal/income-tax.json",
+          "path": "$.nonRefundableCreditRate"
+        }
+      ]
+    },
+    {
+      "id": "purchase.total",
+      "amount": -925.0,
+      "data": []
+    }
+  ],
+  "oracles": [
+    {
+      "source": "cra-cdrp",
+      "capture": "2026-11-30-cra-cdrp-ottawa-owner-single-55000",
+      "flow": "cra-pdoc",
+      "lines": [
+        {
+          "label": "Retenue d'impôt fédéral, somme des 10 paies",
+          "amount": 4632.1,
+          "from": [
+            "federal-tax"
+          ],
+          "add": [
+            "federal.net-tax"
+          ],
+          "expected": 4632.07,
+          "gap": 0.03
+        },
+        {
+          "label": "Retenue d'impôt provincial, somme des 10 paies",
+          "amount": 2545.4,
+          "from": [
+            "provincial-tax"
+          ],
+          "add": [
+            "ontario.tax"
+          ],
+          "expected": 2545.9,
+          "gap": -0.5
+        },
+        {
+          "label": "Retenues d'impôt fédéral et provincial, somme des 10 paies",
+          "amount": 7177.5,
+          "from": [
+            "federal-tax",
+            "provincial-tax"
+          ],
+          "add": [
+            "total.income-tax"
+          ],
+          "expected": 7177.97,
+          "gap": -0.47
+        },
+        {
+          "label": "Cotisations au RPC (au RRQ au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 3064.3,
+          "from": [
+            "pension"
+          ],
+          "add": [
+            "cpp.base",
+            "cpp.first-enhancement"
+          ],
+          "expected": 3064.25,
+          "gap": 0.05
+        },
+        {
+          "label": "Cotisations au RPC2 (au RRQ2 au Québec), « Total pour ce dossier » de la paie 10",
+          "amount": 0.0,
+          "from": [
+            "second-pension"
+          ],
+          "add": [
+            "cpp.second-enhancement"
+          ],
+          "expected": 0.0,
+          "gap": 0.0
+        },
+        {
+          "label": "Retenues des cotisations supplémentaires du RPC (du RRQ au Québec), somme des 10 paies",
+          "amount": 515.0,
+          "from": [
+            "additional-pension"
+          ],
+          "add": [
+            "cpp.first-enhancement",
+            "cpp.second-enhancement"
+          ],
+          "expected": 515.0,
+          "gap": 0.0
+        },
+        {
+          "label": "Gains assurables, « Total pour ce dossier » de la paie 10",
+          "amount": 55000.0,
+          "from": [
+            "insurable-earnings"
+          ],
+          "add": [
+            "ei.insurable-earnings"
+          ],
+          "expected": 55000.0,
+          "gap": 0.0
+        },
+        {
+          "label": "Cotisations à l'AE retenues, « Total pour ce dossier » de la paie 10",
+          "amount": 896.5,
+          "from": [
+            "ei"
+          ],
+          "add": [
+            "ei.premium"
+          ],
+          "expected": 896.5,
+          "gap": 0.0
+        },
+        {
+          "label": "Cotisations au RPC, au RPC2 et à l'AE, « Total pour ce dossier » de la paie 10",
+          "amount": 3960.8,
+          "from": [
+            "pension",
+            "second-pension",
+            "ei"
+          ],
+          "add": [
+            "total.contributions"
+          ],
+          "expected": 3960.75,
+          "gap": 0.05
+        }
+      ]
+    },
+    {
+      "source": "taxtips-calculateur-impot-canada",
+      "capture": "2026-11-30-taxtips-impot-ottawa-owner-single-55000",
+      "flow": "taxtips-ontario",
+      "lines": [
+        {
+          "label": "Deduction for enhanced CPP contributions on employment income, 22215",
+          "amount": 515.0,
+          "from": [
+            "cpp-enhanced-deduction"
+          ],
+          "add": [
+            "federal.cpp-enhanced-deduction"
+          ],
+          "expected": 515.0,
+          "gap": 0.0
+        },
+        {
+          "label": "Federal tax before non-refundable tax credits (A), Line 40400",
+          "amount": 7628.0,
+          "from": [
+            "federal-tax-before-credits"
+          ],
+          "add": [
+            "federal.tax-on-taxable-income"
+          ],
+          "expected": 7627.9,
+          "gap": 0.1
+        },
+        {
+          "label": "Basic personal amount, federal, Line 30000",
+          "amount": 16452.0,
+          "from": [
+            "federal-basic-personal-amount"
+          ],
+          "add": [
+            "federal.basic-personal-amount"
+          ],
+          "expected": 16452.0,
+          "gap": 0.0
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), federal, Line 30800",
+          "amount": 2549.0,
+          "from": [
+            "federal-cpp-amount"
+          ],
+          "add": [
+            "federal.cpp-base-amount"
+          ],
+          "expected": 2549.25,
+          "gap": -0.25
+        },
+        {
+          "label": "Employment insurance, federal, Lines 31200",
+          "amount": 897.0,
+          "from": [
+            "federal-ei-amount"
+          ],
+          "add": [
+            "federal.ei-premium-amount"
+          ],
+          "expected": 896.5,
+          "gap": 0.5
+        },
+        {
+          "label": "Canada employment credit amount, Line 31260",
+          "amount": 1501.0,
+          "from": [
+            "federal-canada-employment-amount"
+          ],
+          "add": [
+            "federal.canada-employment-amount"
+          ],
+          "expected": 1501.0,
+          "gap": 0.0
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), federal, Line 33500",
+          "amount": 21399.0,
+          "from": [
+            "federal-credit-amounts"
+          ],
+          "add": [
+            "federal.credit-amounts"
+          ],
+          "expected": 21398.75,
+          "gap": 0.25
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, federal",
+          "amount": 2996.0,
+          "from": [
+            "federal-non-refundable-credits"
+          ],
+          "add": [
+            "federal.non-refundable-credits"
+          ],
+          "expected": 2995.83,
+          "gap": 0.17
+        },
+        {
+          "label": "Subtotal basic federal tax (zero if negative), Line 42900",
+          "amount": 4632.0,
+          "from": [
+            "federal-basic-tax"
+          ],
+          "add": [
+            "federal.basic-tax"
+          ],
+          "expected": 4632.07,
+          "gap": -0.07
+        },
+        {
+          "label": "Fed Line 42000 Net federal tax",
+          "amount": 4632.0,
+          "from": [
+            "federal-net-tax"
+          ],
+          "add": [
+            "federal.net-tax"
+          ],
+          "expected": 4632.07,
+          "gap": -0.07
+        },
+        {
+          "label": "ON tax before non-refundable tax credits (A), Line 40400",
+          "amount": 2776.0,
+          "from": [
+            "ontario-tax-before-credits"
+          ],
+          "add": [
+            "ontario.tax-on-taxable-income"
+          ],
+          "expected": 2775.85,
+          "gap": 0.15
+        },
+        {
+          "label": "Basic personal amount, ON, Line 30000",
+          "amount": 12989.0,
+          "from": [
+            "ontario-basic-personal-amount"
+          ],
+          "add": [
+            "ontario.basic-personal-amount"
+          ],
+          "expected": 12989.0,
+          "gap": 0.0
+        },
+        {
+          "label": "CPP on employment earnings (excluding enhanced CPP), ON, Line 30800",
+          "amount": 2549.0,
+          "from": [
+            "ontario-cpp-amount"
+          ],
+          "add": [
+            "ontario.cpp-base-amount"
+          ],
+          "expected": 2549.25,
+          "gap": -0.25
+        },
+        {
+          "label": "Employment insurance, ON, Lines 31200",
+          "amount": 897.0,
+          "from": [
+            "ontario-ei-amount"
+          ],
+          "add": [
+            "ontario.ei-premium-amount"
+          ],
+          "expected": 896.5,
+          "gap": 0.5
+        },
+        {
+          "label": "Subtotal for non-refundable tax credits (B), ON, Line 33500",
+          "amount": 16435.0,
+          "from": [
+            "ontario-credit-amounts"
+          ],
+          "add": [
+            "ontario.credit-amounts"
+          ],
+          "expected": 16434.75,
+          "gap": 0.25
+        },
+        {
+          "label": "Line 33800 Non-refundable tax credits, ON",
+          "amount": 830.0,
+          "from": [
+            "ontario-non-refundable-credits"
+          ],
+          "add": [
+            "ontario.non-refundable-credits"
+          ],
+          "expected": 829.95,
+          "gap": 0.05
+        },
+        {
+          "label": "Tax subtotal before dividend tax credits (A) - (C), ON",
+          "amount": 1946.0,
+          "from": [
+            "ontario-tax-after-credits"
+          ],
+          "add": [
+            "ontario.basic-tax"
+          ],
+          "expected": 1945.9,
+          "gap": 0.1
+        },
+        {
+          "label": "Ontario provincial surtax",
+          "amount": 0.0,
+          "from": [
+            "ontario-surtax"
+          ],
+          "add": [
+            "ontario.surtax"
+          ],
+          "expected": 0.0,
+          "gap": 0.0
+        },
+        {
+          "label": "Subtotal basic ON tax (zero if negative), Line 42900",
+          "amount": 1946.0,
+          "from": [
+            "ontario-basic-tax"
+          ],
+          "add": [
+            "ontario.tax-before-reduction"
+          ],
+          "expected": 1945.9,
+          "gap": 0.1
+        },
+        {
+          "label": "Tax reduction - non-refundable, can’t exceed tax prior to reduction",
+          "amount": 0.0,
+          "from": [
+            "ontario-tax-reduction"
+          ],
+          "add": [
+            "ontario.tax-reduction"
+          ],
+          "expected": 0.0,
+          "gap": 0.0
+        },
+        {
+          "label": "ON low income individuals and families tax (LIFT) credit - non-refundable",
+          "amount": 0.0,
+          "from": [
+            "ontario-lift-credit"
+          ],
+          "add": [
+            "ontario.lift.credit"
+          ],
+          "expected": 0.0,
+          "gap": 0.0
+        },
+        {
+          "label": "Ontario health premium",
+          "amount": 600.0,
+          "from": [
+            "ontario-health-premium"
+          ],
+          "add": [
+            "ontario.health-premium"
+          ],
+          "expected": 600.0,
+          "gap": 0.0
+        },
+        {
+          "label": "Provincial or territorial tax (zero if negative), Line 42800",
+          "amount": 2546.0,
+          "from": [
+            "ontario-tax"
+          ],
+          "add": [
+            "ontario.tax"
+          ],
+          "expected": 2545.9,
+          "gap": 0.1
+        },
+        {
+          "label": "Total federal and ON income taxes",
+          "amount": 7178.0,
+          "from": [
+            "total-income-tax"
+          ],
+          "add": [
+            "total.income-tax"
+          ],
+          "expected": 7177.97,
+          "gap": 0.03
+        },
+        {
+          "label": "CPP & enhanced CPP paid on employment income",
+          "amount": 3064.0,
+          "from": [
+            "cpp-paid"
+          ],
+          "add": [
+            "cpp.base",
+            "cpp.first-enhancement",
+            "cpp.second-enhancement"
+          ],
+          "expected": 3064.25,
+          "gap": -0.25
+        },
+        {
+          "label": "EI paid on employment income",
+          "amount": 897.0,
+          "from": [
+            "ei-paid"
+          ],
+          "add": [
+            "ei.premium"
+          ],
+          "expected": 896.5,
+          "gap": 0.5
+        },
+        {
+          "label": "Total taxes, clawbacks, CPP/EI premiums",
+          "amount": 11139.0,
+          "from": [
+            "total"
+          ],
+          "add": [
+            "total.taxes-and-contributions"
+          ],
+          "expected": 11138.72,
+          "gap": 0.28
+        }
+      ]
+    },
+    {
+      "source": "cra-calculateur-prestations-enfants-familles",
+      "capture": "2026-11-30-cra-cfbc-ottawa-owner-single-55000",
+      "flow": "cra-cfbc",
+      "lines": [
+        {
+          "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, montant trimestriel × 4",
+          "amount": 276.32,
+          "from": [
+            "groceries"
+          ],
+          "add": [
+            "benefits.groceries.benefit"
+          ],
+          "expected": 276.35,
+          "gap": -0.03,
+          "explanation": "L'ARC verse l'ACEBE en quatre versements trimestriels tronqués au cent (276,35 $ ÷ 4 = 69,0875 $, versé 69,08 $) : quatre versements font 276,32 $, 0,03 $ de moins que la feuille."
+        },
+        {
+          "label": "Crédit de taxe de vente de l’Ontario, montant mensuel × 12",
+          "amount": 0.0,
+          "from": [
+            "sales-tax"
+          ],
+          "add": [
+            "benefits.ontario-sales-tax.credit"
+          ],
+          "expected": 0.0,
+          "gap": 0.0
+        },
+        {
+          "label": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et l’impôt foncier, montant mensuel × 12",
+          "amount": 162.24,
+          "from": [
+            "energy-property"
+          ],
+          "add": [
+            "benefits.ontario-energy-property.credit"
+          ],
+          "expected": 162.36,
+          "gap": -0.12,
+          "explanation": "Le parcours entre l'impôt foncier au dollar près (3 081 $ pour 3 081,17 $), le calculateur n'acceptant pas de cents : sa composante impôts fonciers est 3 081,00 $ × 10 % + 73,00 $ = 381,10 $, et son crédit 290,00 $ + 381,10 $ − 508,76 $ = 162,34 $ au lieu de 162,36 $. L'ARC le verse en douze versements mensuels tronqués au cent (162,34 $ ÷ 12 = 13,5283 $, versé 13,52 $) : douze versements font 162,24 $."
+        },
+        {
+          "label": "Prestation Trillium de l’Ontario, montant mensuel × 12",
+          "amount": 162.24,
+          "from": [
+            "trillium"
+          ],
+          "add": [
+            "benefits.ontario-sales-tax.credit",
+            "benefits.ontario-energy-property.credit"
+          ],
+          "expected": 162.36,
+          "gap": -0.12,
+          "explanation": "La Prestation Trillium est ici le seul CIOCEIF (le CTVO est nul) : le même impôt foncier au dollar près et les mêmes douze versements mensuels tronqués au cent (13,52 $) font 162,24 $."
+        },
+        {
+          "label": "Montant annuel de l’AACT (avance de l’Allocation canadienne pour les travailleurs)",
+          "amount": 0.0,
+          "from": [
+            "workers-advance"
+          ],
+          "add": [
+            "benefits.workers.benefit"
+          ],
+          "expected": 0.0,
+          "gap": 0.0
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "captured",
+    "by": "agent",
+    "on": "2026-11-30",
+    "note": "Propriétaire d'un premier logement (tâche 5.19) : reprend, ligne à ligne, les lignes d'impôt, de cotisations, de prestations et de taxes de vente de ottawa-single-55000, sauf les lignes du CIOCEIF, refaites sur l'impôt foncier au lieu du loyer, et benefits.total ; ajoute les lignes de la maison (property.*, electricity.*, natural-gas.*, housing.energy) et de l'achat (purchase.*), sans oracle : elles se vérifient par la feuille et leurs citations, les droits de cession par l'exemple de 400 000 $ du ministère des Finances de l'Ontario."
+  }
+}

@@ -157,7 +157,7 @@ describe('year-paths', { concurrency: 4 }, () => {
     const run = await runYearPaths(['--year', '2027', '--data-dir', data]);
 
     assert.equal(run.code, 0, run.stderr);
-    assert.equal(run.stdout.trim(), '36 files compared, 2027 against 2026: the same paths in each.');
+    assert.equal(run.stdout.trim(), '43 files compared, 2027 against 2026: the same paths in each.');
   });
 
   const refusals: [string, string[], RegExp][] = [

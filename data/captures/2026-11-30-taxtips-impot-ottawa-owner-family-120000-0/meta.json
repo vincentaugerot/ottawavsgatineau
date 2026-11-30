@@ -1,0 +1,49 @@
+{
+  "id": "2026-11-30-taxtips-impot-ottawa-owner-family-120000-0",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "finalUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "capturedAt": "2026-11-30T17:01:29.960Z",
+  "httpStatus": 200,
+  "title": "Tax Calculator 2025 and 2026 Canada",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "8fb9f51d7816511069cbc074ee511a9e11e140ff8c92a3413e083980ebda2dbb",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "taxtips-ontario",
+    "case": "data/reference-cases/2026/ottawa-owner-family-120000-0.json",
+    "inputs": {
+      "province": "ON",
+      "year": "2026",
+      "birthYear": "1986",
+      "workersBenefit": "N",
+      "employmentIncome": "120000",
+      "single": "N",
+      "spouseBirthYear": "1986",
+      "spouseWorkersBenefit": "N",
+      "spouseEmploymentIncome": "0",
+      "dependants": "Y",
+      "childrenAged6OrLess": "0",
+      "childrenAged7To16": "1",
+      "childrenAged17": "0"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

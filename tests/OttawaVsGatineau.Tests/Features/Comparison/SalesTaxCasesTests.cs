@@ -34,18 +34,26 @@ public sealed class SalesTaxCasesTests
     private static readonly HouseholdBudget Budget =
         ComparisonReference.From(Taxation, ChildcareReference.From(Catalog), BenefitsReference.From(Catalog), HousingReference.From(Catalog), TransportationReference.From(Catalog), Catalog.Edition).Budget(2026);
 
+    // The cases of the owners (task 5.19) wait for task 5.20, which gives a household its home: the budget computes a tenant only.
     public static TheoryData<string> Cases() =>
     [
         .. Directory.GetFiles(Path.Combine(Repository.Root, "data", "reference-cases", "2026"), "*.json")
+            .Where(file => !IsOfAnOwner(file))
             .Select(Path.GetFileNameWithoutExtension)
             .Order(StringComparer.Ordinal)
             .Select(id => id!),
     ];
 
     [Fact]
-    public void Covers_the_52_cases()
+    public void Covers_the_52_cases_of_the_tenants()
     {
         Cases().Count.ShouldBe(52);
+    }
+
+    private static bool IsOfAnOwner(string file)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(file));
+        return json.RootElement.GetProperty("household").GetProperty("housing").GetString() == "owner";
     }
 
     [Theory]

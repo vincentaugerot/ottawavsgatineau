@@ -44,6 +44,13 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
     private const string CarsWorksheet = "docs/reference-cases/2026/ottawa-transport-family-85000-55000.md";
 
+    // A single person who buys its first home in Ottawa (task 5.19).
+    private const string OwnerCase = "data/reference-cases/2026/ottawa-owner-single-55000.json";
+
+    private const string OwnerWorksheet = "docs/reference-cases/2026/ottawa-owner-single-55000.md";
+
+    private const string HomeBlock = ",\n    \"home\": {\n      \"price\": 400000,\n      \"firstHome\": true\n    }";
+
     private const string PdocFlow = "\"flow\": \"cra-pdoc\",";
 
     private const string TaxTipsFlow = "\"flow\": \"taxtips-ontario\",";
@@ -241,6 +248,22 @@ public sealed partial class ReferenceCasesTests : IDisposable
     }
 
     [Fact]
+    public void The_six_owners_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/ottawa-owner-family-120000-0.json",
+            "data/reference-cases/2026/ottawa-owner-single-55000.json",
+            "data/reference-cases/2026/ottawa-owner-couple-55000-55000.json",
+            "data/reference-cases/2026/gatineau-owner-family-120000-0.json",
+            "data/reference-cases/2026/gatineau-owner-single-55000.json",
+            "data/reference-cases/2026/gatineau-owner-couple-55000-55000.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
     public void The_line_identifiers_of_the_README_are_listed_once_each()
     {
         LineIds.ShouldContain("cpp.base");
@@ -432,7 +455,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*), its benefits (benefits.*), its childcare (childcare.*), its dwelling (housing.*, electricity.*, natural-gas.*), its sales taxes (sales-tax.*), its cars (car.*) and the transit of its adults (transit.total) starts with adult-1. or adult-2.");
+            $"{Couple}: lines[0].id: 'cpp.contributory-earnings' has no adult: a line of a couple other than its totals (total.*), its benefits (benefits.*), its childcare (childcare.*), its dwelling (housing.*, electricity.*, natural-gas.*), its sales taxes (sales-tax.*), its cars (car.*), its home (property.*, purchase.*) and the transit of its adults (transit.total) starts with adult-1. or adult-2.");
         errors.ShouldContain($"{Couple}: lines[48].id: 'adult-3.cpp.base' names an adult the household does not have: a couple has adult-1. and adult-2.");
     }
 
@@ -444,7 +467,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
             sheet => sheet.Replace("| `benefits.total` |", "| `adult-1.benefits.total` |"));
 
         ErrorsOfCopy().ShouldContain(
-            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.");
+            $"{Couple}: lines[{LineIndexOf(Couple, "benefits.total")}].id: 'adult-1.benefits.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*), the cars (car.*) and the home (property.*, purchase.*) are those of the household, without prefix.");
     }
 
     [Fact]
@@ -493,7 +516,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         var errors = ErrorsOfCopy();
         errors.ShouldContain(
-            $"{Family}: lines[{LineIndexOf(Family, "childcare.total")}].id: 'adult-2.childcare.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.");
+            $"{Family}: lines[{LineIndexOf(Family, "childcare.total")}].id: 'adult-2.childcare.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*), the cars (car.*) and the home (property.*, purchase.*) are those of the household, without prefix.");
         errors.ShouldContain($"{Family}: lines: no line 'childcare.total': a household with a child in childcare gives what its childcare costs.");
     }
 
@@ -633,7 +656,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
             sheet => sheet.Replace("| `housing.energy` |", "| `adult-1.housing.energy` |"));
 
         ErrorsOfCopy().ShouldContain(
-            $"{Dwelling}: lines[{LineIndexOf(Dwelling, "housing.energy")}].id: 'adult-1.housing.energy' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.");
+            $"{Dwelling}: lines[{LineIndexOf(Dwelling, "housing.energy")}].id: 'adult-1.housing.energy' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*), the cars (car.*) and the home (property.*, purchase.*) are those of the household, without prefix.");
     }
 
     [Fact]
@@ -707,6 +730,104 @@ public sealed partial class ReferenceCasesTests : IDisposable
     }
 
     [Fact]
+    public void Accepts_a_copy_of_a_real_owner()
+    {
+        CopyOwner();
+
+        ErrorsOfCopy().ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void Reports_a_home_missing_for_an_owner_given_to_a_tenant_or_at_a_price_that_is_not_a_whole_number_of_dollars_within_its_bounds()
+    {
+        CopyOwner(json => json.Replace(HomeBlock, ""));
+
+        ErrorsOfCopy().ShouldContain($"{OwnerCase}: household.home: missing: an owner gives the price of its home.");
+
+        CopyOwner(json => json.Replace("\"housing\": \"owner\"", "\"housing\": \"tenant\""));
+
+        ErrorsOfCopy().ShouldBe([$"{OwnerCase}: household.home: given for a tenant: only an owner has a home, household.housing owner."]);
+
+        CopyOwner(json => json.Replace("\"price\": 400000", "\"price\": 400000.5"));
+
+        ErrorsOfCopy().ShouldBe([$"{OwnerCase}: household.home.price: 400000.5 is not a whole number of dollars from 50000 to 10000000."]);
+
+        CopyOwner(json => json.Replace("\"price\": 400000", "\"price\": 40000"));
+
+        ErrorsOfCopy().ShouldBe([$"{OwnerCase}: household.home.price: 40000 is not a whole number of dollars from 50000 to 10000000."]);
+    }
+
+    [Fact]
+    public void Reports_a_rent_and_a_dwelling_given_to_an_owner()
+    {
+        CopyOwner(json => json.Replace(
+            "\"housing\": \"owner\",",
+            $"\"housing\": \"owner\",\n    \"annualRent\": 18000.00,\n    {DwellingBlock},"));
+
+        ErrorsOfCopy().ShouldContain($"{OwnerCase}: household.annualRent: given for an owner, who pays no rent: the field is absent.");
+        ErrorsOfCopy().ShouldContain($"{OwnerCase}: household.dwelling: given for an owner: a dwelling is rented, an owner has its home, household.home.");
+    }
+
+    [Fact]
+    public void Reports_the_lines_of_a_home_without_it()
+    {
+        Copy(json => json.Replace("\"id\": \"total.taxes-and-contributions\"", "\"id\": \"property.total\""),
+            sheet => sheet.Replace("| `total.taxes-and-contributions` |", "| `property.total` |"));
+
+        ErrorsOfCopy().ShouldContain($"{Case}: lines: lines of the home (property.*, purchase.*) for a household without one: they are computed on its home, household.home.");
+    }
+
+    [Fact]
+    public void Reports_an_owner_without_its_property_tax_with_a_rent_or_with_a_line_of_the_property_tax_of_the_other_side()
+    {
+        CopyOwner(
+            json => json.Replace("\"id\": \"property.total\"", "\"id\": \"housing.rent\"")
+                .Replace("\"id\": \"property.water.fixed-charges\"", "\"id\": \"property.transit-tax\""),
+            sheet => sheet.Replace("| `property.total` |", "| `housing.rent` |")
+                .Replace("| `property.water.fixed-charges` |", "| `property.transit-tax` |"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{OwnerCase}: lines: no line 'property.total': an owner gives its property tax and municipal services.",
+            $"{OwnerCase}: lines: line 'housing.rent' for an owner, who pays no rent.",
+            $"{OwnerCase}: lines: line 'property.transit-tax' in a case of ottawa: it is a line of the property tax of gatineau.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_the_lines_of_a_first_home_missing_for_one_given_to_a_home_that_is_not_one_or_the_credit_of_Quebec_in_Ottawa()
+    {
+        CopyOwner(json => json.Replace("\"firstHome\": true", "\"firstHome\": false"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{OwnerCase}: lines: line 'purchase.first-home-refund' for a home that is not a first home: only a first home has it.",
+            $"{OwnerCase}: lines: line 'purchase.federal-home-buyers-credit' for a home that is not a first home: only a first home has it.",
+        ]);
+
+        CopyOwner(
+            json => json.Replace("\"id\": \"purchase.federal-home-buyers-credit\"", "\"id\": \"purchase.quebec-home-buyers-credit\""),
+            sheet => sheet.Replace("| `purchase.federal-home-buyers-credit` |", "| `purchase.quebec-home-buyers-credit` |"));
+
+        ErrorsOfCopy().ShouldBe(
+        [
+            $"{OwnerCase}: lines: no line 'purchase.federal-home-buyers-credit': a first home gives its refund and its credits.",
+            $"{OwnerCase}: lines: line 'purchase.quebec-home-buyers-credit' in a case of ottawa: it is a credit of Quebec.",
+        ]);
+    }
+
+    [Fact]
+    public void Reports_a_line_of_the_home_of_a_couple_given_to_one_of_its_adults()
+    {
+        CopyCouple(
+            json => json.Replace("\"id\": \"total.taxes-and-contributions\"", "\"id\": \"adult-1.property.total\""),
+            sheet => sheet.Replace("| `total.taxes-and-contributions` |", "| `adult-1.property.total` |"));
+
+        ErrorsOfCopy().ShouldContain(
+            $"{Couple}: lines[{LineIndexOf(Couple, "total.taxes-and-contributions")}].id: 'adult-1.property.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*), the cars (car.*) and the home (property.*, purchase.*) are those of the household, without prefix.");
+    }
+
+    [Fact]
     public void Reports_a_line_of_the_cars_of_a_couple_given_to_one_of_its_adults()
     {
         CopyCars(
@@ -715,7 +836,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         ErrorsOfCopy().ShouldBe(
         [
-            $"{Cars}: lines[{LineIndexOf(Cars, "car.total")}].id: 'adult-1.car.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.",
+            $"{Cars}: lines[{LineIndexOf(Cars, "car.total")}].id: 'adult-1.car.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*), the cars (car.*) and the home (property.*, purchase.*) are those of the household, without prefix.",
             $"{Cars}: lines: no line 'car.total': a household with a car gives what its cars cost.",
         ]);
     }
@@ -797,7 +918,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         ErrorsOfCopy().ShouldBe(
         [
-            $"{Couple}: lines[{LineIndexOf(Couple, "sales-tax.total")}].id: 'adult-1.sales-tax.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*) and the cars (car.*) are those of the household, without prefix.",
+            $"{Couple}: lines[{LineIndexOf(Couple, "sales-tax.total")}].id: 'adult-1.sales-tax.total' names an adult: the benefits (benefits.*), the childcare (childcare.*), the dwelling (housing.*, electricity.*, natural-gas.*), the sales taxes (sales-tax.*), the cars (car.*) and the home (property.*, purchase.*) are those of the household, without prefix.",
             $"{Couple}: lines: no line 'sales-tax.total': every case gives the sales taxes of its household on its basket.",
         ]);
     }
@@ -1070,6 +1191,13 @@ public sealed partial class ReferenceCasesTests : IDisposable
     {
         Write(Cars, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, Cars)).ReplaceLineEndings("\n")));
         Write(CarsWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, CarsWorksheet)).ReplaceLineEndings("\n")));
+    }
+
+    // Copies the real owner of a first home and its worksheet into the folder of the test, each changed by its function.
+    private void CopyOwner(Func<string, string>? json = null, Func<string, string>? sheet = null)
+    {
+        Write(OwnerCase, (json ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, OwnerCase)).ReplaceLineEndings("\n")));
+        Write(OwnerWorksheet, (sheet ?? (text => text))(File.ReadAllText(Path.Combine(Repository.Root, OwnerWorksheet)).ReplaceLineEndings("\n")));
     }
 
     // The index of a line in the lines of a real case, as an error names it.

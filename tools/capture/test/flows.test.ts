@@ -370,6 +370,20 @@ describe('a flow', { concurrency: 3 }, () => {
     assert.match(text, /Date de naissance\s+1986-01-01/);
   });
 
+  test('cra-cfbc enters an owner without rent, its property tax of the year rounded to the dollar', async () => {
+    const capturesDir = await newCapturesDir();
+    const run = await runCapture([
+      '--flow', 'cra-cfbc', '--case', family('ottawa', 'owner-single-55000'), '--url', `${baseUrl}/cfbc.html`, '--id', '2026-11-30-test-cfbc-owner', '--captures-dir', capturesDir,
+    ]);
+
+    assert.equal(run.code, 0, run.stderr);
+    const amounts = await readJson<FlowAmounts>(join(capturesDir, '2026-11-30-test-cfbc-owner', 'amounts.json'));
+    assert.deepEqual(amounts.inputs, {
+      taxYear: '2025', province: 'ON', maritalStatus: 'SINGLE', children: '0', birthDate: '1986-01-01', netIncome: '54485', workingIncome: '55000',
+      rent: '0', propertyTaxes: '3081', northernOntario: 'false', studentResidence: 'false',
+    });
+  });
+
   test('cra-cfbc enters a couple, the net income and the working income of each adult, and reads a summary without rows as none', async () => {
     const capturesDir = await newCapturesDir();
     const run = await runCapture([

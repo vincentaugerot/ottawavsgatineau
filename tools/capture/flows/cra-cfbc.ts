@@ -16,6 +16,9 @@ import { householdAdults, parseFrenchAmount, requireOfferedYear, wholeHousehold,
  * adult for a couple), the working income (the employment income of the household) and, for Ontario, the annual rent of the household
  * (`household.annualRent`), no property tax, no energy cost on a reserve nor long-term care, outside Northern Ontario and outside a
  * student residence. The calculator takes dollars without cents.
+ * For an owner (`household.housing` `owner`, task 5.19), it enters no rent and, as the property tax paid, the occupancy cost of the
+ * Ontario energy and property tax credit of the case (its line `benefits.ontario-energy-property.occupancy-cost`, the municipal and
+ * school taxes of the year), rounded to the dollar, the calculator taking dollars without cents.
  * It reads each amount of the summary by the label of its row, as shown, and writes the amount of the period beside it: four quarters of
  * the ACEBE, twelve months of the Ontario benefits. A household whose benefits are all zero gets the total alone, without any row: each
  * row it does not show is read as none.
@@ -26,6 +29,9 @@ import { householdAdults, parseFrenchAmount, requireOfferedYear, wholeHousehold,
  * (`year-not-offered`, task 5.1), rather than estimating the benefits of another period.
  */
 export const AGE = 40;
+
+/** The line of a case of an owner whose amount is the property tax paid in the year, municipal and school (task 5.19). */
+const OWNER_OCCUPANCY_COST = 'benefits.ontario-energy-property.occupancy-cost';
 
 /** A row of the summary of the calculator, and the annual amount the flow derives from it. */
 export interface CfbcRow {
@@ -119,7 +125,11 @@ export const flow: Flow = {
     if (province === undefined) {
       throw new CaptureError('invalid-argument', `The flow cra-cfbc covers a resident of Ontario, and ${referenceCase.id} is not one.`);
     }
-    if (referenceCase.annualRent === null) {
+    const occupancyCost = referenceCase.lines[OWNER_OCCUPANCY_COST];
+    if (referenceCase.owner && occupancyCost === undefined) {
+      throw new CaptureError('invalid-argument', `The flow cra-cfbc enters the property tax of an owner, and ${referenceCase.id} has no line ${OWNER_OCCUPANCY_COST}.`);
+    }
+    if (!referenceCase.owner && referenceCase.annualRent === null) {
       throw new CaptureError('invalid-argument', `The flow cra-cfbc enters the rent of the household, and ${referenceCase.id} has no household.annualRent.`);
     }
     const adults = householdAdults(referenceCase, 'cra-cfbc');
@@ -147,7 +157,11 @@ export const flow: Flow = {
       birthDate,
       ...Object.fromEntries(referenceCase.children.map((child, index) => [`child${index + 1}BirthDate`, `${referenceCase.year - child.age}-01-01`])),
     };
-    const ontario = { rent: dollars(referenceCase.annualRent, 'the annual rent'), propertyTaxes: '0', northernOntario: 'false', studentResidence: 'false' };
+    const housing =
+      referenceCase.owner && occupancyCost !== undefined
+        ? { rent: '0', propertyTaxes: dollars(Math.round(occupancyCost), 'the property tax') }
+        : { rent: dollars(referenceCase.annualRent ?? 0, 'the annual rent'), propertyTaxes: '0' };
+    const ontario = { ...housing, northernOntario: 'false', studentResidence: 'false' };
     const [first, second] = adults;
     const inputs: FlowInputs =
       second === undefined

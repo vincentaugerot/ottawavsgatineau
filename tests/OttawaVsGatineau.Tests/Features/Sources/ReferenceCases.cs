@@ -23,7 +23,11 @@ internal static partial class ReferenceCases
 
     private static readonly IReadOnlySet<string> Workplaces = new HashSet<string>(StringComparer.Ordinal) { "ottawa", "gatineau" };
 
-    private static readonly IReadOnlySet<string> Housings = new HashSet<string>(StringComparer.Ordinal) { "tenant" };
+    private const string Tenant = "tenant";
+
+    private const string Owner = "owner";
+
+    private static readonly IReadOnlySet<string> Housings = new HashSet<string>(StringComparer.Ordinal) { Tenant, Owner };
 
     private const string Total = "total.taxes-and-contributions";
 
@@ -43,7 +47,8 @@ internal static partial class ReferenceCases
     // A child in childcare is under 6 at December 31: a place in a childcare service before school.
     private const int OldestInChildcare = 5;
 
-    // The lines of the Ontario energy and property tax credit, computed on the rent of the household.
+    // The lines of the Ontario energy and property tax credit, computed on the rent of the household, or on the property tax of an owner
+    // (task 5.19).
     private const string RentPrefix = "benefits.ontario-energy-property.";
 
     // The lines of the dwelling of the household (task 3.4), its rent and its electricity and heating: a couple has them once, without
@@ -84,6 +89,36 @@ internal static partial class ReferenceCases
     };
 
     private const int MonthsPerYear = 12;
+
+    // The home of an owner (task 5.19): its price on the side of the case, in whole dollars within the bounds that GET /comparisons will
+    // accept (task 5.20); its lines of the property tax and the municipal services (property.*) and of the purchase (purchase.*), those of
+    // the household, without the prefix of an adult in a couple; the energy of a house (electricity.*, natural-gas.* in Ottawa, and
+    // housing.energy) without a rent.
+    private const decimal LowestHomePrice = 50_000m;
+
+    private const decimal HighestHomePrice = 10_000_000m;
+
+    private const string PropertyPrefix = "property.";
+
+    private const string PropertyTotal = "property.total";
+
+    private const string PurchasePrefix = "purchase.";
+
+    private static readonly string[] PurchaseLines = ["purchase.transfer-tax", "purchase.total"];
+
+    private static readonly string[] FirstHomeLines = ["purchase.first-home-refund", "purchase.federal-home-buyers-credit"];
+
+    private const string QuebecFirstHomeLine = "purchase.quebec-home-buyers-credit";
+
+    private static readonly IReadOnlyDictionary<string, string[]> PropertyLinesOfSide = new Dictionary<string, string[]>(StringComparer.Ordinal)
+    {
+        ["ottawa"] = ["property.water.fixed-charges", "property.water.consumption-charges"],
+        ["gatineau"] = ["property.transit-tax", "property.debt-tax"],
+    };
+
+    private const string HousingRent = "housing.rent";
+
+    private const string HousingEnergy = "housing.energy";
 
     // The cars of the household (task 3.13): a case of the transport has 0, 1 or 2, and their lines car.* are those of the household,
     // without the prefix of an adult in a couple; the registration tax and the reduction of the registration exist only in Gatineau.
@@ -276,6 +311,19 @@ internal static partial class ReferenceCases
 
             if (!Housings.Contains(household.Housing))
                 Error("household.housing", $"'{household.Housing}' is none of {string.Join(", ", Housings)}.");
+            else if (household.Housing == Owner)
+            {
+                if (household.Home is null)
+                    Error("household.home", "missing: an owner gives the price of its home.");
+                if (household.AnnualRent is not null)
+                    Error("household.annualRent", "given for an owner, who pays no rent: the field is absent.");
+                if (household.Dwelling is not null)
+                    Error("household.dwelling", "given for an owner: a dwelling is rented, an owner has its home, household.home.");
+            }
+            else if (household.Home is not null)
+                Error("household.home", "given for a tenant: only an owner has a home, household.housing owner.");
+            if (household.Home is { } home && (home.Price < LowestHomePrice || home.Price > HighestHomePrice || home.Price != decimal.Truncate(home.Price)))
+                Error("household.home.price", $"{home.Price} is not a whole number of dollars from {LowestHomePrice:0} to {HighestHomePrice:0}.");
             if (household.AnnualRent is { } rent && (rent < 0 || !IsInCents(rent)))
                 Error("household.annualRent", $"{rent} is not an amount in dollars and cents, zero or more.");
         }
@@ -378,9 +426,9 @@ internal static partial class ReferenceCases
                 if (!lineIds.Contains(tableId))
                     Error($"{field}.id", $"'{tableId}' is not a line identifier of {Readme}: add it to its table first.");
                 else if (adults == 2 && !prefix.Success && !tableId.StartsWith(TotalPrefix, StringComparison.Ordinal) && !IsOfHousehold(tableId) && tableId != TransitTotal)
-                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*), its benefits ({BenefitsPrefix}*), its childcare ({ChildcarePrefix}*), its dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}), its sales taxes ({SalesTaxPrefix}*), its cars ({CarPrefix}*) and the transit of its adults ({TransitTotal}) starts with adult-1. or adult-2.");
+                    Error($"{field}.id", $"'{line.Id}' has no adult: a line of a couple other than its totals ({TotalPrefix}*), its benefits ({BenefitsPrefix}*), its childcare ({ChildcarePrefix}*), its dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}), its sales taxes ({SalesTaxPrefix}*), its cars ({CarPrefix}*), its home ({PropertyPrefix}*, {PurchasePrefix}*) and the transit of its adults ({TransitTotal}) starts with adult-1. or adult-2.");
                 else if (prefix.Success && IsOfHousehold(tableId))
-                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*), the childcare ({ChildcarePrefix}*), the dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}), the sales taxes ({SalesTaxPrefix}*) and the cars ({CarPrefix}*) are those of the household, without prefix.");
+                    Error($"{field}.id", $"'{line.Id}' names an adult: the benefits ({BenefitsPrefix}*), the childcare ({ChildcarePrefix}*), the dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}), the sales taxes ({SalesTaxPrefix}*), the cars ({CarPrefix}*) and the home ({PropertyPrefix}*, {PurchasePrefix}*) are those of the household, without prefix.");
                 else if (adults == 2 && prefix.Success && int.Parse(prefix.Groups["adult"].Value, CultureInfo.InvariantCulture) is not (1 or 2))
                     Error($"{field}.id", $"'{line.Id}' names an adult the household does not have: a couple has adult-1. and adult-2.");
                 else if (adults != 2 && prefix.Success)
@@ -405,9 +453,14 @@ internal static partial class ReferenceCases
                 Error("lines", $"no line '{ChildcareTotal}': a household with a child in childcare gives what its childcare costs.");
             else if (!inChildcare && ids.Any(id => id.StartsWith(ChildcarePrefix, StringComparison.Ordinal)))
                 Error("lines", $"lines {ChildcarePrefix}* for a household without a child in childcare: they are computed on the childcare of its children.");
-            if (household.AnnualRent is null && ids.Any(id => id.StartsWith(RentPrefix, StringComparison.Ordinal)))
+            if (household.AnnualRent is null && household.Home is null && ids.Any(id => id.StartsWith(RentPrefix, StringComparison.Ordinal)))
                 Error("household.annualRent", $"missing: the lines {RentPrefix}* are computed on the rent of the household.");
-            if (household.Dwelling is null && ids.Any(IsOfDwelling))
+            // An owner gives the energy of its house (electricity.*, natural-gas.*, housing.energy) without a dwelling: Home checks them.
+            if (household.Home is { } home)
+                Home(ids, home, side);
+            else if (ids.Any(IsOfHome))
+                Error("lines", $"lines of the home ({PropertyPrefix}*, {PurchasePrefix}*) for a household without one: they are computed on its home, household.home.");
+            if (household.Home is null && household.Dwelling is null && ids.Any(IsOfDwelling))
                 Error("lines", $"lines of the dwelling ({string.Join(", ", DwellingPrefixes.Select(dwellingPrefix => $"{dwellingPrefix}*"))}) for a household without one: they are computed on its dwelling, household.dwelling.");
             else if (household.Dwelling is { } dwelling)
             {
@@ -470,7 +523,44 @@ internal static partial class ReferenceCases
 
         private static bool IsOfHousehold(string tableId) =>
             tableId.StartsWith(BenefitsPrefix, StringComparison.Ordinal) || tableId.StartsWith(ChildcarePrefix, StringComparison.Ordinal) || IsOfDwelling(tableId)
-            || tableId.StartsWith(SalesTaxPrefix, StringComparison.Ordinal) || tableId.StartsWith(CarPrefix, StringComparison.Ordinal);
+            || tableId.StartsWith(SalesTaxPrefix, StringComparison.Ordinal) || tableId.StartsWith(CarPrefix, StringComparison.Ordinal) || IsOfHome(tableId);
+
+        private static bool IsOfHome(string tableId) =>
+            tableId.StartsWith(PropertyPrefix, StringComparison.Ordinal) || tableId.StartsWith(PurchasePrefix, StringComparison.Ordinal);
+
+        // The lines of the home of an owner (task 5.19): its property tax and municipal services with their total, the energy of its house
+        // without a rent, natural gas in Ottawa only, and its purchase, with the lines of a first home when it buys its first, those of
+        // Quebec in Gatineau only; the water of Ottawa and the special taxes of Gatineau on their side only.
+        private void Home(HashSet<string> ids, HomeEntry home, string side)
+        {
+            if (!ids.Contains(PropertyTotal))
+                Error("lines", $"no line '{PropertyTotal}': an owner gives its property tax and municipal services.");
+            if (!ids.Contains(HousingEnergy))
+                Error("lines", $"no line '{HousingEnergy}': an owner gives the electricity and the heating of its house.");
+            if (ids.Contains(HousingRent))
+                Error("lines", $"line '{HousingRent}' for an owner, who pays no rent.");
+            if (side != "ottawa" && ids.Any(id => id.StartsWith(NaturalGasPrefix, StringComparison.Ordinal)))
+                Error("lines", $"lines {NaturalGasPrefix}* for a house of {side}: natural gas heats the houses of Ottawa only (decision of the maintainer of 2026-11-30, task 5.17).");
+            foreach (var (other, lines) in PropertyLinesOfSide.Where(entry => entry.Key != side))
+                foreach (var line in lines.Where(ids.Contains))
+                    Error("lines", $"line '{line}' in a case of {side}: it is a line of the property tax of {other}.");
+            foreach (var missing in PurchaseLines.Where(line => !ids.Contains(line)))
+                Error("lines", $"no line '{missing}': an owner gives what the purchase of its home costs.");
+            string[] firstHome = side == "gatineau" ? [.. FirstHomeLines, QuebecFirstHomeLine] : FirstHomeLines;
+            if (home.FirstHome)
+            {
+                foreach (var missing in firstHome.Where(line => !ids.Contains(line)))
+                    Error("lines", $"no line '{missing}': a first home gives its refund and its credits.");
+            }
+            else
+            {
+                foreach (var line in firstHome.Where(ids.Contains))
+                    Error("lines", $"line '{line}' for a home that is not a first home: only a first home has it.");
+            }
+
+            if (side != "gatineau" && ids.Contains(QuebecFirstHomeLine))
+                Error("lines", $"line '{QuebecFirstHomeLine}' in a case of {side}: it is a credit of Quebec.");
+        }
 
         private static bool IsOfDwelling(string tableId) =>
             DwellingPrefixes.Any(dwellingPrefix => tableId.StartsWith(dwellingPrefix, StringComparison.Ordinal));
@@ -750,7 +840,10 @@ internal static partial class ReferenceCases
         string Housing,
         decimal? AnnualRent = null,
         DwellingEntry? Dwelling = null,
-        IReadOnlyList<CarEntry>? Cars = null);
+        IReadOnlyList<CarEntry>? Cars = null,
+        HomeEntry? Home = null);
+
+    private sealed record HomeEntry(decimal Price, bool FirstHome);
 
     private sealed record CarEntry(decimal AnnualKilometres);
 
