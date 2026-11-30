@@ -4,7 +4,7 @@
 
 Méthode : comme [`loyers.md`](loyers.md) et [`electricite-chauffage.md`](electricite-chauffage.md), chaque règle cite sa source du registre (`data/sources.json`), le texte exact copié du `text.txt` de sa capture (`data/captures/<id>/`) et le niveau d'interprétation de D3 (1 : lue telle quelle, 2 : dérivée par un calcul simple et écrit, 3 : règle interprétée d'un texte). Dans les tableaux, les cellules séparées par des tabulations ou des points-virgules (les CSV de Statistique Canada) sont écrites ici telles que la capture les donne, les tabulations par des espaces. Tout est capturé par un agent, donc « À confirmer » jusqu'à la contre-vérification (complément de D3 du 2026-11-30 : celle de codex compte, et chaque poste paraît avec son niveau). Les chiffres qu'aucune capture ne porte (une page qui refuse l'outil, un fichier Excel) sont donnés pour éclairer la décision, avec leur adresse, et jamais proposés comme valeur citée. Les montants des exemples sont des ordres de grandeur pour la décision, pas des valeurs attendues : les cas de 5.19 les fixeront au cent.
 
-**Décision du mainteneur** : attendue (section 10). Elle s'écrira ici, dans le « Résultat » de 5.17, dans la spec (question 5) et, si elle change le complément de D11, dans `docs/architecture.md`.
+**Décision du mainteneur du 2026-11-30** : les recommandations de la section 9, toutes, et les choix de la section 10 tels que proposés (section 10). Elle est écrite dans le « Résultat » de 5.17, dans la spec (question 5) et dans `docs/architecture.md` (complément de D11 du 2026-11-30, tâche 5.17).
 
 ## Résumé
 
@@ -511,7 +511,11 @@ Le Recensement de 2021 donne la valeur des maisons individuelles déclarée par 
 | Eau et égouts | environ 1 190 $ | compris |
 | Le poste | environ 7 230 $ | environ 6 250 $ |
 
-## 10. Les décisions attendues du mainteneur
+## 10. Les décisions du mainteneur
+
+**Tranché le 2026-11-30** : le mainteneur suit chaque recommandation (« ok ça me va »), soit 1 (a), 2 (a) avec le crédit remboursable du Québec compté « À confirmer », 3 la maison moyenne de la province, 4 l'assurance non comptée, 5 aucun prix par défaut, et les choix du point 6. Les taux municipaux d'Ottawa : le mainteneur n'a pas déposé les téléchargements de la section 11 ; 5.18 écrit ceux du règlement s'ils sont dans `/root/ovg-captures/` quand elle commence, sinon le taux implicite de la maison urbaine moyenne du budget (4 593 $ sur 415 000 $, A, 2), et la période des paliers d'eau reste le mois (interprétation 3, « À confirmer »).
+
+Les options qui étaient proposées :
 
 1. **La valeur imposable à Ottawa** : (a) l'indice des logements neufs, une estimation D (recommandée) ; (b) le rapport des médianes (évaluations de 2024 et prix de l'OREB) ; (c) la valeur imposable donnée par le foyer.
 2. **L'achat** : (a) à part, une section « À l'achat » et un paramètre « premier achat » (recommandée) ; (b) dans l'année ; (c) étalé ; et le crédit remboursable du Québec de 2026, compté « À confirmer » (recommandé) ou attendu jusqu'à sa loi.
@@ -611,9 +615,9 @@ La réponse renvoie la maison (`home` : les deux prix et `firstHome`), omise san
 | BDCE de RNCan, année de données 2024 | `ottawa/energy-use`, `gatineau/energy-use` | voir 5.5 | Attendu |
 | Utilisation de l'eau potable (38-10-0271), année 2026 | `ottawa/water` | une enquête aux deux ans | Sans objet : l'année 2024 reste la plus récente |
 
-## Réponse proposée à la question ouverte 5 de la spec
+## Réponse à la question ouverte 5 de la spec
 
-(Sans modifier la spec : elle s'écrit après la décision.) Le foyer donne le prix de la maison visée de chaque côté. À Ottawa, la valeur imposable est le prix ramené au 1er janvier 2016, date des évaluations de la SEFM, par l'Indice des prix des logements neufs de Statistique Canada (notre estimation) ; à Gatineau, le prix divisé par le facteur comparatif du rôle publié par le MAMH. Le poste « Impôt foncier et services municipaux » compte, à Ottawa, les taux municipaux urbains et scolaire de 2026, les frais des déchets et la facture d'eau (une consommation estimée) ; à Gatineau, le taux de base, les taxes de la STO et de la dette, les matières résiduelles et la taxe scolaire du Québec. L'énergie est celle d'une maison unifamiliale moyenne de la province, au gaz à Ottawa et à l'électricité à Gatineau. L'achat (droits de cession ou de mutation, remboursement ou crédit d'un premier achat) est montré à part et ne change pas ce qu'il reste. L'assurance habitation et l'hypothèque ne sont pas comptées ; le CIOCEIF lit l'impôt foncier du propriétaire.
+Retenue par le mainteneur le 2026-11-30 et écrite dans la spec. Le foyer donne le prix de la maison visée de chaque côté. À Ottawa, la valeur imposable est le prix ramené au 1er janvier 2016, date des évaluations de la SEFM, par l'Indice des prix des logements neufs de Statistique Canada (notre estimation) ; à Gatineau, le prix divisé par le facteur comparatif du rôle publié par le MAMH. Le poste « Impôt foncier et services municipaux » compte, à Ottawa, les taux municipaux urbains et scolaire de 2026, les frais des déchets et la facture d'eau (une consommation estimée) ; à Gatineau, le taux de base, les taxes de la STO et de la dette, les matières résiduelles et la taxe scolaire du Québec. L'énergie est celle d'une maison unifamiliale moyenne de la province, au gaz à Ottawa et à l'électricité à Gatineau. L'achat (droits de cession ou de mutation, remboursement ou crédit d'un premier achat) est montré à part et ne change pas ce qu'il reste. L'assurance habitation et l'hypothèque ne sont pas comptées ; le CIOCEIF lit l'impôt foncier du propriétaire.
 
 ## Ce qui reste à confirmer
 

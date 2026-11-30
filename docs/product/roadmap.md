@@ -3671,7 +3671,7 @@ Ordre : après 5.14a, avant 5.3, dans l'ordre 5.17 à 5.21 ; une tâche de donn�
 
 ### 5.17 Recherche : les propriétaires
 
-- [ ] À faire. Tâche ajoutée le 2026-11-30 par décision du mainteneur, après 5.14a.
+- [x] Fait le 2026-11-30. Tâche ajoutée le 2026-11-30 par décision du mainteneur, après 5.14a.
 
 Contexte : la spec (question ouverte 5) laisse à cette recherche les frais d'un propriétaire de chaque côté, à partir du prix de la maison que le foyer donne pour chaque côté. Le foyer ne saisit pas son impôt foncier (il ne le connaît que du côté où il habite déjà) ; l'hypothèque n'est pas comptée (complément de D11). La tâche établit les règles et capture leurs sources ; elle n'écrit ni donnée de calcul ni code.
 
@@ -3695,6 +3695,35 @@ Travail :
 Critères d'acceptation : chaque mécanisme a sa citation capturée, ou dit pourquoi il n'en a pas et reste « À confirmer » ; la recommandation est prête pour la décision, et la décision est écrite ; le check réussit (le registre est valide).
 
 HardSlice à l'épreuve : rien (recherche).
+
+#### Résultat
+
+- **[`../research/proprietaires.md`](../research/proprietaires.md)** répond aux neuf questions, avec 71 captures du 2026-11-30 et 51 sources nouvelles au registre, dont 120 citations retrouvées chacune dans le `text.txt` de sa capture :
+  - **la valeur imposable** : à Ottawa, l'évaluation de la SEFM au 1er janvier 2016, réévaluation reportée, sans aucun facteur officiel vers un prix de 2026 ; à Gatineau, le rôle de 2024 à 2026 et son facteur comparatif de 2026 (1,02, fichier du MAMH) ;
+  - **les taux de 2026** : le taux scolaire de l'Ontario (0,153 %, Règl. 400/98) ; le règlement 994-2025 de Gatineau (taux de base 5,224 $, 1 092 taux par unité de voisinage de 1,613 $ à 7,544 $, STO 1,417 $, dette 0,830 $ par 1 000 $, matières résiduelles 178,83 $) ; la taxe scolaire du Québec (0,08423 $ puis 0,07899 $ par 100 $, au-delà de 25 000 $, par année scolaire) ;
+  - **l'eau** : à Ottawa, une facture à part (tarifs de 2025 et de 2026 du budget adopté, au 1er avril) et les déchets sur le compte d'impôt (267 $) ; à Gatineau, l'eau dans la taxe générale ;
+  - **l'achat** : les droits de cession de l'Ontario et leur remboursement d'au plus 4 000 $, aucun droit municipal à Ottawa ; les droits de mutation de Gatineau (3 % au-delà de 500 000 $ depuis le 25 février 2026), sans exemption, et le crédit remboursable du Québec pour l'accès à la propriété annoncé par le bulletin 2026-2 (jusqu'à 5 875 $) ; les crédits non remboursables d'un premier achat, 1 400 $ au fédéral et au Québec ;
+  - **l'énergie d'une maison** (RNCan 2023 : 101,93 GJ en Ontario, 109,31 GJ au Québec), **l'assurance** (aucune prime publique d'un propriétaire par province), **le CIOCEIF et le crédit pour solidarité**, **le prix d'une maison** (aucune source par quartier des deux côtés : Centris par secteur de Gatineau et OREB pour la ville d'Ottawa, C).
+- **Ce qui refuse l'outil**, sans contournement : `ottawa.ca` et `pub-ottawa.escribemeetings.com` (HTTP 403 à Chromium comme à `--http` : les taux municipaux de 2026, la période des paliers d'eau), listés au mainteneur dans un commentaire de la tâche, au format de `docs/sources/telechargement-navigateur.md` ; les pages des tableaux de Statistique Canada (les CSV officiels et le service par vecteur servent l'outil), le Recensement de 2021 (98-10-0257, trop gros pour l'outil), l'indice MLS de l'ACI (Excel seulement), Revenu Québec et LégisQuébec (la loi du crédit pour l'accès à la propriété, non trouvée ailleurs).
+- **Aucun oracle en ligne** : les exemples officiels capturés servent d'oracles fixes (droits de cession de l'Ontario à 400 000 $ : 4 475 $ ; droits de mutation de Gatineau à 550 000 $ : 7 110,50 $ ; impôt municipal de la maison urbaine moyenne d'Ottawa : 4 593 $).
+- **Décision du mainteneur, le 2026-11-30**, sur la recommandation, suivie point par point :
+  1. **La valeur imposable** : à Ottawa, le prix × l'Indice des prix des logements neufs de Statistique Canada de janvier 2016 / celui du dernier mois publié (99,0 / 161,9 en octobre 2026), une estimation D (interprétation 3) avec sa méthode ; à Gatineau, le prix / le facteur comparatif de l'année (A, 2).
+  2. **L'achat** : à part, une section de la réponse de chaque côté, qui ne change pas ce qu'il reste, avec un paramètre « premier achat » ; une maison existante, sans TPS ni TVH ; les tranches de Gatineau du 25 février 2026 ; le crédit remboursable du Québec compté « À confirmer » (interprétation 3) jusqu'à sa loi.
+  3. **L'énergie** : la maison unifamiliale moyenne de la province, au gaz à Ottawa (chauffage des locaux et de l'eau) et à l'électricité à Gatineau (le bois compté comme électricité), aux tarifs de 3.3.
+  4. **L'assurance habitation** : non comptée, l'hypothèse le disant.
+  5. **Le prix** : celui du foyer, sans prix par défaut ni prix par quartier.
+  6. **Un seul poste**, « Impôt foncier et services municipaux », à la place du loyer : à Ottawa, les taux de la zone urbaine, le taux scolaire, les déchets et la facture d'eau (184 litres par personne et par jour, une estimation D, les paliers comptés par mois) ; à Gatineau, le taux de base sans unité de voisinage ni taxe de secteur, la STO, la dette, les matières résiduelles et la taxe scolaire (la moitié de l'année à chaque taux, sur la valeur au rôle × 1,00 au-delà de 25 000 $).
+- **Les téléchargements d'`ottawa.ca`** ne sont pas déposés : les taux municipaux d'Ottawa restent à défaut le taux implicite de la maison urbaine moyenne du budget provisoire (4 593 $ sur 415 000 $, 1,1067 %, A, 2), la période des paliers d'eau le mois (« À confirmer »).
+- **La question ouverte 5 de la spec** est tranchée, et la spec le dit ; **`docs/architecture.md`** a un complément de D11 du 2026-11-30 (tâche 5.17) : l'achat à part, l'assurance hors du calcul, la valeur imposable d'Ottawa estimée.
+- **La réponse gardée de `GET /sources?year=2026`** ne change pas : elle ne liste que les sources citées dans l'année, et aucune donnée ne cite encore les sources nouvelles.
+- Aucune entrée au journal de HardSlice (recherche).
+
+#### Ce qui change les tâches suivantes
+
+- **5.18** suit la section « Pour 5.18 » de `proprietaires.md` : sept fichiers nouveaux (`ottawa/property-tax.json`, `ottawa/water.json`, `ontario/land-transfer-tax.json`, `gatineau/property-tax.json`, `quebec/school-tax.json`, `gatineau/transfer-duties.json`, `quebec/home-buyers.json`), `homeBuyersAmount` dans `federal/income-tax.json` et `houseAverage` dans les deux `energy-use.json` ; deux sources D et leurs méthodes (`docs/methods/valeur-imposable-ottawa.md`, `docs/methods/eau-ottawa.md`). Si les fichiers d'`ottawa.ca` sont dans `/root/ovg-captures/` quand elle commence, elle les capture avec `--file` et écrit les taux du règlement à la place du taux implicite ; sinon elle ne redemande pas. Elle ajoute le calendrier de 2027 de `proprietaires.md` à `docs/sources/mise-a-jour-annuelle.md`.
+- **5.19** part des trois paires de cas proposées (le foyer du mainteneur à 750 000 $ et 475 000 $, une personne seule à 400 000 $ et 500 000 $ en premier achat, un couple à 650 000 $ et 550 000 $), les lignes `property.*`, `electricity.*`, `natural-gas.*` et `purchase.*`, et les oracles fixes ci-dessus.
+- **5.20** suit la forme proposée des paramètres : `ottawaHomePrice` et `gatineauHomePrice` (dollars entiers, de 50 000 à 10 000 000, l'un sans l'autre refusé, refusés avec `bedrooms`, un quartier ou `heatingIncluded`) et `firstHome` ; la réponse avec `home`, le poste `property-tax`, l'énergie d'une maison, la section `purchase` à part et les hypothèses (l'hypothèque et l'assurance non comptées, la valeur imposable, le taux de base de Gatineau, l'eau estimée d'Ottawa) ; le CIOCEIF sur l'impôt foncier de l'année, municipal et scolaire, sans les déchets ni l'eau.
+- **5.21** : le formulaire n'a pas de prix par défaut ; le résultat montre la section de l'achat à part, comme la trésorerie ; « ce que le site ne couvre pas » nomme l'hypothèque et l'assurance habitation.
 
 ### 5.18 Données 2026 : les propriétaires
 

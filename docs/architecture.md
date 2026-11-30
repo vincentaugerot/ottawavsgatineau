@@ -322,3 +322,8 @@ GitHub Actions est gratuit dans la limite des minutes du forfait tant que le dé
 - **L'hypothèque reste hors du calcul** : elle dépend du prix et du prêt, pas de la rive. Le résultat le dit.
 - **Ce qu'un propriétaire paie, ce que l'achat coûte une seule fois** (taxe de bienvenue, droits de cession immobilière) et ce qu'il change ailleurs (le CIOCEIF lit l'impôt foncier d'un propriétaire) : établis par une recherche sourcée avant le code (D5, tâche 5.17), qui s'arrête une fois pour la décision du mainteneur.
 - **Une réponse sans propriété reste identique** : le test des réponses de 2026 (5.2) le garde.
+
+**Complément du 30 novembre 2026 (tâche 5.17) : ce que compte le propriétaire.** Décision du mainteneur sur la recherche [`research/proprietaires.md`](research/proprietaires.md) (spec, question 5). Il précise le complément précédent sur trois points :
+- **L'achat est montré à part**, comme la trésorerie du navetteur : une section de la réponse, de chaque côté, avec les droits payés une seule fois et ce qu'un premier achat en rend, qui ne change jamais ce qu'il reste d'une année établie.
+- **L'assurance habitation reste hors du calcul**, comme l'hypothèque : aucune prime publique d'un propriétaire par province. Le résultat le dit.
+- **La valeur imposable d'Ottawa est une estimation** (autorité D, une méthode de `docs/methods/`), aucun organisme ne publiant de facteur entre un prix de 2026 et l'évaluation de 2016 ; celle de Gatineau suit le facteur comparatif publié.
