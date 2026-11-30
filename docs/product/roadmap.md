@@ -3560,7 +3560,7 @@ HardSlice à l'épreuve : rien (front).
 
 ### 5.13 Ce que dit le niveau « À confirmer », et l'état de la vérification
 
-- [ ] À faire, après 5.12. Réécrite le 2026-11-30 par le complément de D3 : la publication n'attend plus la contre-vérification.
+- [x] Fait le 2026-11-30. Décision du mainteneur du 2026-11-30 : elle passe maintenant, avant 5.3 à 5.12, sur l'année du site, 2026 ; le lancement (5.15) n'attend plus qu'elle et P7. Réécrite le 2026-11-30 par le complément de D3 : la publication n'attend plus la contre-vérification.
 
 Contexte : chaque poste paraît avec le niveau que le domaine calcule (D3) ; la contre-vérification, faite par codex hors de la file, relève les niveaux au fil de l'eau, et un agent ne marque jamais une citation ni un cas. Au lancement, beaucoup de postes seront encore « À confirmer » : le lecteur doit comprendre pourquoi, sans s'en alarmer ni s'y fier comme à un chiffre officiel.
 
@@ -3573,6 +3573,51 @@ Travail :
 Critères d'acceptation : le sens du niveau sur les deux pages, ses tests ; aucun statut de vérification écrit par la tâche ; les commandes de `web/` et le check réussissent.
 
 HardSlice à l'épreuve : rien (front et documents).
+
+#### Résultat
+
+- **La page de la méthode** : sous la grille de confiance, après « Le niveau affiché », un bloc « Ce que veut dire « À confirmer » » sous l'ancre `#a-confirmer` (`toConfirmHref` et `toConfirmAnchor` de `web/src/i18n/pages.ts`), en trois paragraphes : la valeur est relevée à sa source avec l'outil de capture, sa citation garde le texte, l'emplacement, la capture et l'empreinte, et il lui manque une seconde lecture (retrouvée depuis la source sans partir de la première capture, ou, pour une règle interprétée, lue et acceptée par le mainteneur) ; ce n'est ni une erreur signalée (le calcul utilise la valeur citée, le niveau ne change aucun montant) ni un chiffre officiel (une erreur de relevé reste possible, chaque citation montre sa source et sa capture) ; le site paraît sans attendre, le niveau du jour monte avec la contre-vérification, et une valeur contestée ou un prix courant échu reste « À confirmer » jusqu'à une nouvelle capture. Le compte des niveaux du jour et le lien vers la procédure de contre-vérification suivent, dans le même bloc. Les textes : `method.grid.toConfirm` dans `fr.json` et `en.json`, mêmes clés, sans chiffre, le nom du niveau pris de `simulator.levels`.
+- **Sous le résultat** : une phrase sous la feuille (`renderToConfirm` de `web/src/simulator/render.ts`, `simulator.result.toConfirm` et `toConfirmLink`), « « À confirmer » : le poste est calculé sur des valeurs relevées à leur source et capturées, dont une au moins attend encore la seconde lecture qui la retrouve ; ce n'est ni une erreur signalée, ni encore un chiffre officiel. », suivie du lien « Ce que dit chaque niveau » vers `#a-confirmer`. Elle ne paraît que si un poste de la feuille a ce niveau tel que l'API l'a calculé, pour ne jamais expliquer un niveau que le lecteur ne voit pas. Écrite par `renderSheet`, elle est dans le rendu du build et dans celui de l'îlot (qui prend l'adresse de `toConfirmHref(data.locale)`), et aussi sous la feuille des pages des foyers types et des paires de quartiers, qui écrivent la même feuille (`levelHref` du contexte du simulateur). Aujourd'hui, chaque foyer type a au moins un poste « À confirmer ».
+- **Les tests** : Vitest, 1 259 (6 de plus) : le rendu de la phrase, sa place sous la note et son lien, son absence sans poste « À confirmer » (`test/simulator/render.test.ts`) ; le bloc de la méthode et ses textes (`test/method/render.test.ts`) ; dans les pages construites, la phrase sous chaque feuille dont un poste est « À confirmer », et seulement là, avec son lien, sous le simulateur du build, et le bloc de la méthode sous son ancre (`test/built-pages.test.ts`) ; le test des liens vers une ancre absente couvre le lien de chaque phrase ; les traductions sans chiffre et aux mêmes clés (`test/i18n.test.ts`). De bout en bout, 178 (2 de plus, un par largeur) : pour chaque foyer type ouvert par son adresse, la phrase rendue par l'îlot si et seulement si `GET /comparisons` donne un poste « À confirmer », puis son lien suivi au clavier jusqu'au bloc de la méthode, visible (`e2e/simulator.spec.ts`) ; axe sans violation sur l'accueil, les foyers types, les paires et la méthode, qui portent les nouveaux textes. Les budgets de poids ne bougent pas (environ 0,4 Kio non compressé par feuille, 1 Kio pour la méthode).
+- **Ce qui reste, le 2026-11-30, au commit de départ `b9c4ea6`** (la contre-vérification de codex avance en parallèle, hors de la file : ces chiffres sont ceux de ce commit). Les citations de 2026, lues dans l'API (`GET /sources?year=2026`, puis `&status=captured`, `counter-checked`, `reviewed` et `disputed`, qui redonnent chaque colonne), par poste, le poste d'une citation étant celui de son fichier (`docs/sources/etat-par-poste.jq`, ajouté) :
+
+| Poste | Citations | `captured` | `counter-checked` | `reviewed` | `disputed` | Interprétations 3 sans revue | « À confirmer » aujourd'hui |
+|---|---|---|---|---|---|---|---|
+| Impôts et cotisations | 147 | 47 | 100 | 0 | 0 | 18 | 51 |
+| Garde des enfants | 37 | 18 | 19 | 0 | 0 | 0 | 18 |
+| Allocations et crédits remboursables | 91 | 38 | 53 | 0 | 0 | 5 | 43 |
+| Loyer | 113 | 0 | 113 | 0 | 0 | 0 | 0 |
+| Électricité et chauffage | 133 | 30 | 93 | 10 | 0 | 0 | 30 |
+| Taxes de vente | 237 | 14 | 8 | 215 | 0 | 8 | 20 |
+| Auto | 16 | 11 | 5 | 0 | 0 | 5 | 11 |
+| Transport en commun | 19 | 10 | 7 | 2 | 0 | 1 | 10 |
+| Impôt foncier et services municipaux | 67 | 67 | 0 | 0 | 0 | 21 | 67 |
+| Achat de la maison | 23 | 23 | 0 | 0 | 0 | 5 | 23 |
+| **Total** | **883** | **258** | **398** | **227** | **0** | **63** | **273** |
+
+  Les 273 citations « À confirmer » sont les 258 `captured` et 15 `counter-checked` d'interprétation 3 qui attendent leur revue ; 48 des 63 interprétations 3 sans revue sont encore `captured`. Aucune citation contestée : celles d'Ottawa ont été réglées par `80b0caa`. Les autres sont « Officiel » (397) ou « Estimation » (213, le panier des taxes de vente, revu). Le poste d'une citation est celui du sujet de son fichier : les taxes de vente servent aussi à l'énergie, les fichiers d'impôt aussi aux crédits d'un premier logement, chacune comptée une fois. Le niveau d'un poste du résultat étant le plus faible de ses valeurs, chaque poste des six foyers types est « À confirmer », sauf le loyer (« Officiel »), et la trésorerie du navetteur et du cas inverse est « À confirmer ».
+- **Les cas de référence de 2026** : 58 (29 d'Ottawa, 29 de Gatineau), tous `captured` par l'agent, aucun `counter-checked` ni `disputed` ; leurs 139 relevés d'oracle (52 `cra-pdoc`, 29 `cra-cfbc`, 29 `finances-quebec-revenu-disponible`, 29 `taxtips-ontario`) attendent tous d'être refaits (`counterCheck` absent).
+- **Les commandes qui le redonnent**, l'API lancée comme le dit `docs/sources/contre-verification.md` (section 1) :
+
+```text
+curl -s "http://localhost:5080/sources?year=2026" | jq -r -f docs/sources/etat-par-poste.jq
+curl -s "http://localhost:5080/sources?year=2026&status=captured" | jq -r -f docs/sources/etat-par-poste.jq
+curl -s "http://localhost:5080/sources?year=2026&status=disputed" | jq -r -f docs/sources/etat-par-poste.jq
+curl -s "http://localhost:5080/comparisons/archetypes?year=2026" | jq -r '.[].query' | while read -r query; do curl -s "http://localhost:5080/comparisons?$query" | jq -r '[.lines[] | "\(.id) \(.confidence.level)"] | join(", ")'; done
+jq -r '.verification.status' data/reference-cases/2026/*.json | sort | uniq -c
+jq -r '.oracles[] | "\(.flow) \(if .counterCheck then "refait" else "à refaire" end)"' data/reference-cases/2026/*.json | sort | uniq -c
+```
+
+  La procédure de contre-vérification les cite (« Lister ce qui attend »).
+- **Aucun statut écrit** : ni citation ni cas, aucun fichier de `data/` ni réponse gardée des tests touchés ; l'API n'est pas touchée.
+- **Vérifications** : `bash scripts/check.sh` réussit (3 295 tests unitaires, 91 d'architecture, 308 d'intégration, les réponses de l'API inchangées) ; `pnpm --dir web check`, `build`, `test` (1 259) et `e2e` (178) réussissent. **`pnpm --dir web lighthouse` réussit** sur une machine calme (charge 1,3 sur 4 cœurs au départ) : les 13 sortes de page dans leur budget, la méthode à 98 (temps bloquant 150 ms), les sources à 99 (97 ms), l'accueil à 98, les foyers types et les paires à 100. Deux mesures d'abord, sous une charge de 10 à 12 (une autre session compilait), avaient échoué sur la méthode (221 ms) et sur les sources (325 et 673 ms), une page que la tâche ne touche pas, la page anglaise vide montant alors à 172 ms : la charge seule.
+- **Journal de HardSlice** : aucune entrée (front et documents).
+
+#### Ce qui change les tâches suivantes
+
+- **Le lancement (5.15)** n'attend plus que P7 : le site dit ce que veut dire « À confirmer » partout où il montre ce niveau.
+- **Une page qui montre une feuille de comparaison** l'écrit par `renderSheet`, et la phrase suit ; une autre forme qui montre un niveau « À confirmer » (les loyers des quartiers, les citations d'au-delà de l'argent) peut mener au même bloc par `toConfirmHref(locale)`.
+- **La contre-vérification** relit ce qui reste par `docs/sources/etat-par-poste.jq` ; un sujet de fichier nouveau (une année ou un poste de plus) s'y ajoute, sinon il paraît sous son propre nom.
 
 ### 5.14 Le déploiement sur Railway et les domaines, l'indexation fermée
 

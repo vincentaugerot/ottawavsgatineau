@@ -4,7 +4,7 @@
 // build wrote shows the default household archetype until the API answers.
 import { browserApi } from "../api/address.ts";
 import { ApiError, type ApiClient, type Schemas } from "../api/client.ts";
-import { messagesOf, type Locale } from "../i18n/index.ts";
+import { messagesOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import {
   newAdult,
   newChild,
@@ -55,7 +55,7 @@ function required<T extends Element>(root: ParentNode, selector: string): T {
 export function startSimulator(root: HTMLElement): void {
   const data = JSON.parse(required<HTMLScriptElement>(root, "[data-simulator-data]").textContent ?? "{}") as SimulatorData;
   const messages = messagesOf(data.locale);
-  const context: SimulatorContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, beyondMoney: data.beyondMoney };
+  const context: SimulatorContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, beyondMoney: data.beyondMoney, levelHref: toConfirmHref(data.locale) };
   const t = context.t;
 
   const form = required<HTMLFormElement>(root, "[data-form]");

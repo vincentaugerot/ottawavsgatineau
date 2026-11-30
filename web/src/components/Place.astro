@@ -21,7 +21,7 @@ import {
   renderSideLine,
   type NeighbourhoodContext,
 } from "../neighbourhoods/render.ts";
-import { cityPathOf, locales, messagesOf, neighbourhoodPathOf, pairPathOf, pathOf, type Locale } from "../i18n/index.ts";
+import { cityPathOf, locales, messagesOf, neighbourhoodPathOf, pairPathOf, pathOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
 import { fill, householdText, type Side } from "../simulator/render.ts";
 
@@ -43,7 +43,7 @@ if (place === undefined || cityRents === undefined) {
 }
 const side: Side = place.city;
 const { neighbourhood, household } = place;
-const context: NeighbourhoodContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale), n, locale };
+const context: NeighbourhoodContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale), levelHref: toConfirmHref(locale), n, locale };
 const meta = placeMeta(side, neighbourhood, context);
 const paths = Object.fromEntries(
   locales.map((other) => [other, neighbourhood === undefined ? cityPathOf(city, other) : neighbourhoodPathOf(city, neighbourhood.code, other)]),

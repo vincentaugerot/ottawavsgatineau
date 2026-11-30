@@ -10,7 +10,7 @@ import Layout from "../layouts/Layout.astro";
 import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { neighbourhoodData } from "../neighbourhoods/data.ts";
 import { renderNeighbourhoodList, renderPairList, type NeighbourhoodContext } from "../neighbourhoods/render.ts";
-import { cityPathOf, messagesOf, type Locale } from "../i18n/index.ts";
+import { cityPathOf, messagesOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
 import { fill, type Side } from "../simulator/render.ts";
 
@@ -22,7 +22,7 @@ const { locale } = Astro.props;
 const messages = messagesOf(locale);
 const n = messages.neighbourhoods;
 const data = await neighbourhoodData();
-const context: NeighbourhoodContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale), n, locale };
+const context: NeighbourhoodContext = { t: messages.simulator, forms: messages.forms, archetypes: data.archetypes, neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale), levelHref: toConfirmHref(locale), n, locale };
 const pairs = data.pairs.map(({ ottawa, gatineau }) => ({ ottawa, gatineau }));
 ---
 

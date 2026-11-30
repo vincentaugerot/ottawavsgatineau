@@ -30,6 +30,8 @@ export interface SimulatorContext {
   readonly neighbourhoods: readonly Schemas["NeighbourhoodDto"][];
   /** The point beyond money that an assumption leads to, by the identifier of the assumption (src/beyond-money/links.ts, task 4.9). */
   readonly beyondMoney: Readonly<Record<string, BeyondMoneyLink>>;
+  /** What the level « À confirmer » means, on the page of the method (`toConfirmHref`, task 5.13). */
+  readonly levelHref: string;
 }
 
 /** What the result shows of a response: the line whose detail is open, its side, and whether its whole trace is shown. */
@@ -49,6 +51,9 @@ export const traceSummaryAfter = 10;
 const optionalLines = ["childcare", "rent", "electricity-and-heating", "car", "transit"] as const;
 
 const interpretationKeys = { 1: "one", 2: "two", 3: "three" } as const;
+
+/** The code of the level « À confirmer », as the API writes it (ReferenceNames). */
+const toConfirm = "to-confirm";
 
 export function escapeHtml(value: unknown): string {
   return String(value ?? "").replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
@@ -554,7 +559,21 @@ ${rows}
 </table>
 ${missing.length === 0 ? "" : `<p class="not-counted" data-not-counted><strong>${esc(t.notCounted)}</strong> : ${missing.map(esc).join(" ; ")}.</p>`}
 <p class="note">${esc(t.note)}</p>
+${renderToConfirm(response, context)}
 </div>`;
+}
+
+/**
+ * What the level « À confirmer » means, in one sentence under the sheet, with the link to the page of the method (task 5.13): only
+ * when a line of the sheet has that level, as the API computed it, so that the sentence never explains a level the reader does not see.
+ */
+export function renderToConfirm(response: Comparison, context: SimulatorContext): string {
+  if (!response.lines.some((line) => line.confidence.level === toConfirm)) {
+    return "";
+  }
+  const t = context.t.result;
+  const level = (context.t.levels as Readonly<Record<string, string>>)[toConfirm] ?? toConfirm;
+  return `<p class="note note--level" data-to-confirm>${esc(fill(t.toConfirm, { level }))} <a href="${esc(context.levelHref)}">${esc(t.toConfirmLink)}</a></p>`;
 }
 
 export function formName(context: SimulatorContext, step: Step): string {

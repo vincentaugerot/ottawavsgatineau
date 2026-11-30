@@ -194,6 +194,12 @@
         "estimate": "Otherwise, for a private source or our estimate (authority C or D)."
       },
       "line": "A line item of the result takes the lowest level of its values (Official, then Estimate, then To confirm) and the oldest day of record. The values of a tax year do not age; a current price, such as a rent, gasoline or an insurance premium, has a date of validity.",
+      "toConfirm": {
+        "heading": "What « {level} » means",
+        "recorded": "A value « {level} » was recorded at its source with the capture tool of the repository: its citation keeps the exact text, its location, the captured page or document and its fingerprint. It lacks a second reading: the value found again from its source, without starting from the first capture, or, for an interpreted rule, read and accepted by the maintainer.",
+        "meaning": "It is not a flagged error: the calculation uses the value as it is cited, and the level changes no amount. Nor is it an official figure: as long as the second reading is missing, a mistake in the record remains possible, and each citation shows its source and its capture so that anyone can check it.",
+        "progress": "The site is published without waiting for the second reading of every value: each line item shows the level of the day, which rises as the counter-check finds its values again. A disputed value, or a current price whose date of validity has passed, stays « {level} » until a new capture."
+      },
       "today": "On {date}, the API counts {count} cited values in the data of the calculation: {levels}.",
       "todayLevel": "{count} at the level « {level} »",
       "procedure": "The procedure of counter-checking of the maintainer"
@@ -503,7 +509,9 @@
       "remaining": "Left to you",
       "show": "See the detail: {line}",
       "notCounted": "Not counted",
-      "note": "Gap: Gatineau minus Ottawa, on the amount of the line. A line paid more in Gatineau has a positive gap, and so does a line received more in Gatineau: what is left to you follows the sign of a line received and the opposite of a line paid. An estimate, not tax advice."
+      "note": "Gap: Gatineau minus Ottawa, on the amount of the line. A line paid more in Gatineau has a positive gap, and so does a line received more in Gatineau: what is left to you follows the sign of a line received and the opposite of a line paid. An estimate, not tax advice.",
+      "toConfirm": "« {level} »: the line item is computed on values recorded at their source and captured, at least one of which still awaits the second reading that finds it again; it is neither a flagged error nor yet an official figure.",
+      "toConfirmLink": "What each level says"
     },
     "notCounted": {
       "childcare": "Childcare (no child in childcare)",

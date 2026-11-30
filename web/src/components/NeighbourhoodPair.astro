@@ -13,7 +13,7 @@ import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { lineAnchor, renderLineDetails, type ArchetypeContext } from "../archetypes/render.ts";
 import { neighbourhoodData } from "../neighbourhoods/data.ts";
 import { renderPairRents, type NeighbourhoodContext } from "../neighbourhoods/render.ts";
-import { locales, messagesOf, neighbourhoodPathOf, pairPathOf, pathOf, type Locale } from "../i18n/index.ts";
+import { locales, messagesOf, neighbourhoodPathOf, pairPathOf, pathOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
 import { fill, renderAssumptionsSection, renderSheet } from "../simulator/render.ts";
 
@@ -37,7 +37,7 @@ const context: NeighbourhoodContext & ArchetypeContext = {
   forms: messages.forms,
   archetypes: data.archetypes,
   neighbourhoods: data.neighbourhoods,
-  beyondMoney: await beyondMoneyLinksIn(locale),
+  beyondMoney: await beyondMoneyLinksIn(locale), levelHref: toConfirmHref(locale),
   n,
   a: messages.archetypes,
   locale,

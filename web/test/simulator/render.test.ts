@@ -11,6 +11,7 @@ import {
   renderFields,
   renderPurchaseSection,
   renderResult,
+  renderToConfirm,
   sortedLines,
   traceSummary,
 } from "../../src/simulator/render.ts";
@@ -89,6 +90,26 @@ describe("the result", () => {
     expect(text).toContain("Niveaux de confiance au 27 novembre 2026.");
     const without = renderResult({ response: { ...response, cashFlows: [] }, query, selected: "rent", side: "ottawa", fullTrace: false }, context);
     expect(without).not.toContain('id="tresorerie"');
+  });
+
+  it("says under the sheet what the level « À confirmer » means, with the link to the page of the method (task 5.13)", () => {
+    const sentence = /<p class="note note--level" data-to-confirm>([\s\S]*?)<\/p>/.exec(html)?.[1];
+    expect(sentence).toBe(
+      "« À confirmer » : le poste est calculé sur des valeurs relevées à leur source et capturées, dont une au moins attend encore la seconde lecture qui la retrouve ; ce n’est ni une erreur signalée, ni encore un chiffre officiel. " +
+        '<a href="/fr/methode/#a-confirmer">Ce que dit chaque niveau</a>',
+    );
+    expect(html.indexOf("data-to-confirm")).toBeGreaterThan(html.indexOf('<p class="note">'));
+    expect(html.indexOf("data-to-confirm")).toBeLessThan(html.indexOf('id="detail"'));
+    expect(renderToConfirm(response, context)).toBe(`<p class="note note--level" data-to-confirm>${sentence}</p>`);
+  });
+
+  it("says nothing of the level « À confirmer » when no line of the sheet has it", () => {
+    const confirmed = {
+      ...response,
+      lines: response.lines.map((line) => ({ ...line, confidence: { ...line.confidence, level: line.confidence.level === "to-confirm" ? "official" : line.confidence.level } })),
+    };
+    expect(renderToConfirm(confirmed, context)).toBe("");
+    expect(renderResult({ response: confirmed, query, selected: "rent", side: "ottawa", fullTrace: false }, context)).not.toContain("data-to-confirm");
   });
 
   it("describes the household from the response", () => {

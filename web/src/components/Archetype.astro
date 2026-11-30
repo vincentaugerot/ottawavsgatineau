@@ -17,7 +17,7 @@ import {
   simulatorHref,
   type ArchetypeContext,
 } from "../archetypes/render.ts";
-import { archetypePathOf, locales, messagesOf, pathOf, type Locale } from "../i18n/index.ts";
+import { archetypePathOf, locales, messagesOf, pathOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
 import { renderAssumptionsSection, renderCashSection, renderPurchaseSection, renderSheet } from "../simulator/render.ts";
 
@@ -35,7 +35,7 @@ if (item === undefined) {
   throw new Error(`GET /comparisons/archetypes?year=${data.year}: no archetype « ${code} », whose page Astro was asked to write.`);
 }
 const { archetype, response } = item;
-const context: ArchetypeContext = { t: messages.simulator, forms: messages.forms, a: t, archetypes: data.archetypes.map((other) => other.archetype), neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale) };
+const context: ArchetypeContext = { t: messages.simulator, forms: messages.forms, a: t, archetypes: data.archetypes.map((other) => other.archetype), neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale), levelHref: toConfirmHref(locale) };
 const meta = archetypeMeta(archetype, response, context);
 const paths = Object.fromEntries(locales.map((other) => [other, archetypePathOf(code, other)])) as Record<Locale, string>;
 const view = { response, query: archetype.query, selected: "", side: "ottawa", fullTrace: false } as const;

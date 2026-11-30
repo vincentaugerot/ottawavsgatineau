@@ -54,6 +54,13 @@ Une ligne par citation, avec `jq` :
 curl -s "http://localhost:5080/sources?status=captured" | jq -r '.[] | .url as $url | .citations[] | [.interpretation.level, .file, .path, .value, .location, $url] | @tsv'
 ```
 
+Ce qui reste, par poste du résultat (tâche 5.13) : pour chaque poste, ses citations, leur statut, les interprétations 3 sans revue et le niveau du jour, puis le total. Le poste d'une citation est celui de son fichier, par son sujet ([`etat-par-poste.jq`](etat-par-poste.jq) le dit) :
+
+```text
+curl -s "http://localhost:5080/sources?year=2026" | jq -r -f docs/sources/etat-par-poste.jq
+curl -s "http://localhost:5080/sources?year=2026&status=disputed" | jq -r -f docs/sources/etat-par-poste.jq
+```
+
 ## 3. Contre-vérifier chaque citation
 
 Pour chaque citation de la liste, dans son ordre :

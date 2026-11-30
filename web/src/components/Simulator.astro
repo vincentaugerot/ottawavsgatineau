@@ -5,7 +5,7 @@
 import "../styles/simulator.css";
 import { buildApi } from "../api/address.ts";
 import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
-import { messagesOf, type Locale } from "../i18n/index.ts";
+import { messagesOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import { parseHousehold } from "../simulator/household.ts";
 import type { SimulatorData } from "../simulator/island.ts";
 import { firstLine, renderArchetypes, renderFields, renderResult, type SimulatorContext } from "../simulator/render.ts";
@@ -29,7 +29,7 @@ if (archetype === undefined) {
 }
 const response = await api.require("/comparisons", archetype.query);
 const beyondMoney = await beyondMoneyLinksIn(locale);
-const context: SimulatorContext = { t, forms: messages.forms, archetypes, neighbourhoods, beyondMoney };
+const context: SimulatorContext = { t, forms: messages.forms, archetypes, neighbourhoods, beyondMoney, levelHref: toConfirmHref(locale) };
 const household = parseHousehold(archetype.query);
 const site = Astro.site ?? new URL(Astro.url.origin);
 const shareUrl = new URL(`${Astro.url.pathname}?${archetype.query}`, site).href;

@@ -169,6 +169,21 @@ describe("the page Méthode et sources", () => {
     ]);
   });
 
+  it("says what the level « À confirmer » means, under its anchor, which every result links to (task 5.13)", () => {
+    const html = renderGrid(view, context);
+    const block = /<div class="mt-level mt-to-confirm" id="a-confirmer" data-to-confirm>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? "";
+    expect(block).toContain("<h3>Ce que veut dire « À confirmer »</h3>");
+    const text = textOf(block);
+    expect(text).toContain("Une valeur « À confirmer » a été relevée à sa source avec l’outil de capture du dépôt");
+    expect(text).toContain("Il lui manque une seconde lecture");
+    expect(text).toContain("Ce n’est pas une erreur signalée : le calcul utilise la valeur telle qu’elle est citée, et le niveau ne change aucun montant.");
+    expect(text).toContain("Ce n’est pas non plus un chiffre officiel");
+    expect(text).toContain("reste « À confirmer » jusqu’à une nouvelle capture.");
+    // The levels of the day and the procedure follow it, in the same block.
+    expect(block).toContain("data-levels-today");
+    expect(block).toContain("contre-verification.md");
+  });
+
   it("lists the cases of a line item, each with its worksheet, its verification and the oracles that check it", () => {
     const html = renderPoste(view, "taxes-and-contributions", context);
     expect(html).toMatch(/^<article class="mt-poste" id="poste-taxes-and-contributions" data-poste="taxes-and-contributions"/);

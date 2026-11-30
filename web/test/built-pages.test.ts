@@ -7,7 +7,7 @@ import fr from "../src/i18n/fr.json";
 import { assumptionPoints } from "../src/beyond-money/links.ts";
 import { readReferenceCases } from "../src/method/cases.ts";
 import { cashFlow, posteOf, postes } from "../src/method/postes.ts";
-import { archetypePathOf, cityPathOf, locales, messagesOf, neighbourhoodPathOf, pages, pairPathOf, pathOf, sourcesPathOf, type Locale, type Page } from "../src/i18n/index.ts";
+import { archetypePathOf, cityPathOf, locales, messagesOf, neighbourhoodPathOf, pages, pairPathOf, pathOf, sourcesPathOf, toConfirmAnchor, toConfirmHref, type Locale, type Page } from "../src/i18n/index.ts";
 import { indexable } from "../src/seo/indexing.ts";
 import { notFoundPath } from "../perf/kinds.ts";
 import { attributesOf, dist, fileOf, filesOf, pageAt, textOf } from "./dist.ts";
@@ -139,6 +139,61 @@ describe("the built site", () => {
         }
       }
     }
+  });
+});
+
+describe("the level « À confirmer » (task 5.13)", () => {
+  /**
+   * The sheets of the result of a comparison on a page (`renderSheet`: the simulator, the archetypes and the pairs of neighbourhoods),
+   * whether one of its lines has the level « À confirmer », and the sentence under it.
+   */
+  function sheetsOf(html: string): { readonly toConfirm: boolean; readonly sentence: string | undefined }[] {
+    return [...html.matchAll(/<div class="sheet">\s*<div class="sheet-head"><h2 id="feuille">([\s\S]*?)<\/table>([\s\S]*?)<\/div>/g)].map((match) => ({
+      toConfirm: (match[1] ?? "").includes('class="level level--to-confirm"'),
+      sentence: /<p class="note note--level" data-to-confirm>([\s\S]*?)<\/p>/.exec(match[2] ?? "")?.[1],
+    }));
+  }
+
+  it("is explained under every sheet of the site that shows it, with the link to the page of the method, and only there", () => {
+    let shown = 0;
+    for (const file of htmlFiles) {
+      const html = readFileSync(file, "utf8");
+      const locale = relative(dist, file).startsWith("en") ? "en" : "fr";
+      const t = messagesOf(locale).simulator;
+      for (const sheet of sheetsOf(html)) {
+        expect(sheet.sentence !== undefined, relative(dist, file)).toBe(sheet.toConfirm);
+        if (sheet.sentence !== undefined) {
+          shown += 1;
+          expect(textOf(sheet.sentence).trim(), relative(dist, file)).toBe(
+            textOf(`${t.result.toConfirm.replace("{level}", t.levels["to-confirm"])} ${t.result.toConfirmLink}`).trim(),
+          );
+          expect(sheet.sentence, relative(dist, file)).toContain(`<a href="${toConfirmHref(locale)}">`);
+        }
+      }
+      expect(html.match(/data-to-confirm>/g)?.length ?? 0, relative(dist, file)).toBe(
+        sheetsOf(html).filter((sheet) => sheet.toConfirm).length + (file === fileOf(pathOf("method", "fr")) ? 1 : 0),
+      );
+    }
+    // The levels of 2026 are those of the citations of the day: at least the default archetype of the simulator has one to confirm.
+    expect(shown).toBeGreaterThan(0);
+  });
+
+  it("is explained under the result of the simulator that the build writes", () => {
+    const sheet = sheetsOf(pageAt("/fr/"))[0];
+    expect(sheet, "the sheet of the default archetype").toBeDefined();
+    expect(sheet?.sentence !== undefined).toBe(sheet?.toConfirm);
+  });
+
+  it("is explained on the page of the method, under its anchor, which every sentence of a sheet links to", () => {
+    const html = pageAt(pathOf("method", "fr"));
+    const block = new RegExp(`<div class="mt-level mt-to-confirm" id="${toConfirmAnchor}" data-to-confirm>([\\s\\S]*?)</div>`).exec(html)?.[1] ?? "";
+    const g = fr.method.grid.toConfirm;
+    const level = fr.simulator.levels["to-confirm"];
+    expect(textOf(block)).toContain(g.heading.replace("{level}", level));
+    for (const text of [g.recorded.replace("{level}", level), g.meaning, g.progress.replace("{level}", level)]) {
+      expect(textOf(block)).toContain(textOf(text));
+    }
+    expect(toConfirmHref("fr")).toBe(`${pathOf("method", "fr")}#${toConfirmAnchor}`);
   });
 });
 

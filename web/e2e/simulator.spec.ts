@@ -5,6 +5,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { Schemas } from "../src/api/client.ts";
 import { formatMoney, formatSignedMoney } from "../src/format/canadian.ts";
+import { toConfirmAnchor, toConfirmHref } from "../src/i18n/pages.ts";
 import { serializeHousehold, parseHousehold } from "../src/simulator/household.ts";
 
 type Comparison = Schemas["ComparisonDto"];
@@ -12,7 +13,7 @@ type Archetype = Schemas["HouseholdArchetypeDto"];
 
 const api = process.env.API_URL ?? "";
 const fr = JSON.parse(readFileSync(new URL("../src/i18n/fr.json", import.meta.url), "utf8")) as {
-  simulator: { levels: Record<string, string>; directions: Record<string, string>; status: Record<string, string> };
+  simulator: { levels: Record<string, string>; directions: Record<string, string>; status: Record<string, string>; result: { toConfirmLink: string } };
   forms: Record<string, string>;
 };
 
@@ -304,6 +305,29 @@ test("opens the detail of a line: its trace on each side, its assumptions and it
   await page.locator("[data-action='trace']").click();
   const taxes = body.lines.find((line) => line.id === "taxes-and-contributions");
   await expect(page.locator("[data-trace='gatineau'] [data-step]")).toHaveCount(taxes?.trace.gatineau.length ?? 0);
+});
+
+test("says under the result what « À confirmer » means when a line has it, as the island renders it, and leads to the method (task 5.13)", async ({ page }) => {
+  const archetypes = await archetypesOf(page);
+  let shown: string | undefined;
+  for (const archetype of archetypes) {
+    const { body } = await fromApi<Comparison>(`/comparisons?${archetype.query}`);
+    const toConfirm = body.lines.some((line) => line.confidence.level === "to-confirm");
+    await opened(page, archetype.query);
+    await expect(page.locator("[data-result] [data-to-confirm]"), archetype.code).toHaveCount(toConfirm ? 1 : 0);
+    if (toConfirm) {
+      await expect(page.locator("[data-result] [data-to-confirm]")).toContainText(fr.simulator.result.toConfirmLink);
+      shown ??= archetype.query;
+    }
+  }
+  expect(shown, "an archetype with a line to confirm").toBeDefined();
+  await opened(page, shown ?? "");
+  const link = page.locator("[data-result] [data-to-confirm] a");
+  await expect(link).toHaveAttribute("href", toConfirmHref("fr"));
+  await link.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`${toConfirmHref("fr")}$`));
+  await expect(page.locator(`#${toConfirmAnchor}`)).toBeInViewport();
 });
 
 test.describe("accessibility (axe)", () => {

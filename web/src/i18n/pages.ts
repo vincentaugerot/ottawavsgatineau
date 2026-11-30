@@ -81,6 +81,17 @@ export function sourceHref(sourceId: string, locale: Locale): string {
   return `${sourcesPathOf(locale)}#${sourceAnchor(sourceId)}`;
 }
 
+/**
+ * What the level « À confirmer » means, on the page of the method (task 5.13): every result of the site that shows a level leads
+ * there, under the grid of confidence.
+ */
+export function toConfirmHref(locale: Locale): string {
+  return `${pathOf("method", locale)}#${toConfirmAnchor}`;
+}
+
+/** The anchor of what the level « À confirmer » means, on the page of the method. */
+export const toConfirmAnchor = "a-confirmer";
+
 /** The form of the waitlist on the home page of a language (task 4.11): its section, whose anchor the privacy policy links to. */
 export function waitlistHref(locale: Locale): string {
   return `${pathOf("home", locale)}#${waitlistAnchor}`;

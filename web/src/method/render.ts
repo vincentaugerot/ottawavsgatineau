@@ -10,7 +10,7 @@ import { repository, referenceCaseUrl } from "../archetypes/render.ts";
 import { rulesOf } from "../beyond-money/render.ts";
 import type { BeyondMoneyPoint } from "../beyond-money/data.ts";
 import { formatDate, formatMoney, formatNumber, formatSignedMoney } from "../format/canadian.ts";
-import { sourceAnchor, type Messages } from "../i18n/index.ts";
+import { sourceAnchor, toConfirmAnchor, type Messages } from "../i18n/index.ts";
 import { escapeHtml as esc, fill } from "../simulator/render.ts";
 import type { Oracle, OracleComparison, ReferenceCase } from "./cases.ts";
 import { cashFlow, posteOf, postes, purchase, type Poste } from "./postes.ts";
@@ -127,6 +127,7 @@ export function renderGrid(view: MethodView, context: MethodContext): string {
   const levels = (["to-confirm", "official", "estimate"] as const)
     .map((level) => `<dt>${levelTag(context, level)}</dt><dd>${esc(g.levels[level])}</dd>`)
     .join("");
+  const toConfirm = named(t.levels, "to-confirm");
   const counts = levelCounts(view.sources);
   const total = counts.reduce((sum, item) => sum + item.count, 0);
   const today = fill(g.today, {
@@ -146,6 +147,12 @@ export function renderGrid(view: MethodView, context: MethodContext): string {
 <h3>${esc(g.level)}</h3>
 <dl class="mt-levels">${levels}</dl>
 <p>${esc(g.line)}</p>
+</div>
+<div class="mt-level mt-to-confirm" id="${toConfirmAnchor}" data-to-confirm>
+<h3>${esc(fill(g.toConfirm.heading, { level: toConfirm }))}</h3>
+<p>${esc(fill(g.toConfirm.recorded, { level: toConfirm }))}</p>
+<p>${esc(g.toConfirm.meaning)}</p>
+<p>${esc(fill(g.toConfirm.progress, { level: toConfirm }))}</p>
 <p data-levels-today>${esc(today)}</p>
 <p><a href="${esc(repositoryFileUrl("docs/sources/contre-verification.md"))}" rel="noreferrer">${esc(g.procedure)}</a></p>
 </div>

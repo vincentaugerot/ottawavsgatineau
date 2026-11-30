@@ -194,6 +194,12 @@
         "estimate": "Sinon, pour une source privée ou notre estimation (autorité C ou D)."
       },
       "line": "Un poste du résultat prend le niveau le plus faible de ses valeurs (Officiel, puis Estimation, puis À confirmer) et la date de relevé la plus ancienne. Les valeurs d’une année d’imposition ne vieillissent pas ; un prix courant, comme un loyer, l’essence ou une prime d’assurance, porte une date de validité.",
+      "toConfirm": {
+        "heading": "Ce que veut dire « {level} »",
+        "recorded": "Une valeur « {level} » a été relevée à sa source avec l’outil de capture du dépôt : sa citation garde le texte exact, son emplacement, la page ou le document capturé et son empreinte. Il lui manque une seconde lecture : que la valeur soit retrouvée depuis sa source, sans partir de la première capture, ou, pour une règle interprétée, que le mainteneur la lise et l’accepte.",
+        "meaning": "Ce n’est pas une erreur signalée : le calcul utilise la valeur telle qu’elle est citée, et le niveau ne change aucun montant. Ce n’est pas non plus un chiffre officiel : tant que la seconde lecture manque, une erreur de relevé reste possible, et chaque citation montre sa source et sa capture pour qu’on la vérifie soi-même.",
+        "progress": "Le site paraît sans attendre la seconde lecture de chaque valeur : chaque poste montre le niveau du jour, qui monte à mesure que la contre-vérification retrouve ses valeurs. Une valeur contestée, ou un prix courant dont la date de validité est passée, reste « {level} » jusqu’à une nouvelle capture."
+      },
       "today": "Au {date}, l’API compte {count} valeurs citées dans les données du calcul : {levels}.",
       "todayLevel": "{count} au niveau « {level} »",
       "procedure": "La procédure de contre-vérification du mainteneur"
@@ -503,7 +509,9 @@
       "remaining": "Il vous reste",
       "show": "Voir le détail : {line}",
       "notCounted": "Non compté",
-      "note": "Écart : Gatineau moins Ottawa, sur le montant du poste. Un poste payé plus cher à Gatineau a un écart positif, un poste reçu plus élevé à Gatineau aussi : ce qu’il vous reste suit le signe d’un poste reçu et l’inverse d’un poste payé. Estimation, pas un avis fiscal."
+      "note": "Écart : Gatineau moins Ottawa, sur le montant du poste. Un poste payé plus cher à Gatineau a un écart positif, un poste reçu plus élevé à Gatineau aussi : ce qu’il vous reste suit le signe d’un poste reçu et l’inverse d’un poste payé. Estimation, pas un avis fiscal.",
+      "toConfirm": "« {level} » : le poste est calculé sur des valeurs relevées à leur source et capturées, dont une au moins attend encore la seconde lecture qui la retrouve ; ce n’est ni une erreur signalée, ni encore un chiffre officiel.",
+      "toConfirmLink": "Ce que dit chaque niveau"
     },
     "notCounted": {
       "childcare": "Garde des enfants (aucun enfant en garde)",

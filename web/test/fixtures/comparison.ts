@@ -21,6 +21,7 @@ export const context: SimulatorContext = {
     { city: "gatineau", code: "hull", name: "Hull", bedrooms: ["one-bedroom"], rents: [] },
   ],
   beyondMoney: { "housing.rent-source": { point: "rent-increases", title: "L’encadrement <des> loyers", href: "/fr/au-dela-de-l-argent/#rent-increases" } },
+  levelHref: "/fr/methode/#a-confirmer",
 };
 
 /** The assumption of the rent with its link to the point beyond money of the context, escaped. */
