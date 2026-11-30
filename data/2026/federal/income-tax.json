@@ -17,9 +17,9 @@
             "justification": "Plafond de la première tranche lu tel quel dans le tableau ; le plancher de la tranche suivante commence un cent plus haut."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-24"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -36,9 +36,9 @@
             "justification": "Taux de la première tranche lu tel quel dans le tableau (14 %), écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-24"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -57,9 +57,9 @@
             "justification": "Plafond de la deuxième tranche lu tel quel dans le tableau ; le plancher de la tranche suivante commence un cent plus haut."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-24"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -76,9 +76,9 @@
             "justification": "Taux de la deuxième tranche lu tel quel dans le tableau (20,5 %), écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-24"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -97,9 +97,9 @@
             "justification": "Plafond de la troisième tranche lu tel quel dans le tableau ; le plancher de la tranche suivante commence un cent plus haut."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-24"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -116,9 +116,9 @@
             "justification": "Taux de la troisième tranche lu tel quel dans le tableau (26 %), écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-24"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -137,9 +137,9 @@
             "justification": "Plafond de la quatrième tranche lu tel quel dans le tableau ; le plancher de la tranche suivante commence un cent plus haut."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-24"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -156,9 +156,9 @@
             "justification": "Taux de la quatrième tranche lu tel quel dans le tableau (29 %), écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-24"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -177,9 +177,9 @@
             "justification": "Taux de la dernière tranche, sans plafond (« illimité »), lu tel quel dans le tableau et écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-24"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -198,9 +198,9 @@
         "justification": "Taux lu tel quel dans la formule du crédit personnel non remboursable (0,14), qui est celui de la première tranche ; la formule K4 du montant canadien pour emploi, page 16, applique le même taux."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-24"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   },
@@ -218,9 +218,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026 ; il vaut pour un revenu net jusqu’au seuil de la tranche à 29 %."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-24"
+          "status": "disputed",
+          "by": "maintainer",
+          "on": "2026-11-30",
+          "note": "Le tableau affiche 16 879 $ (2027) après le libellé sans l’appel de note cité, puis 16 452 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
         }
       }
     },
@@ -237,9 +238,10 @@
           "justification": "Montant lu tel quel dans la colonne 2026 ; il vaut pour un revenu net à partir du seuil de la tranche à 33 %."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-24"
+          "status": "disputed",
+          "by": "maintainer",
+          "on": "2026-11-30",
+          "note": "Le tableau affiche 15 214 $ (2027) après le libellé sans l’appel de note cité, puis 14 829 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
         }
       }
     },
@@ -256,9 +258,9 @@
           "justification": "Seuil lu tel quel : au-delà de 181 440 $ de revenu net (RN), le montant de base baisse en ligne droite de 1 623 $ sur 77 042 $, jusqu’au seuil suivant."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-24"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -275,9 +277,9 @@
           "justification": "Seuil lu tel quel : à partir de 258 482 $ de revenu net (RN), le montant de base est le minimum de 14 829 $."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-24"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }
@@ -296,9 +298,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier jusqu’au seuil de la tranche à 29 % ; il s’élimine progressivement selon le revenu du particulier, non celui du conjoint (note de bas de page 1), entre les seuils du montant personnel de base."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "disputed",
+          "by": "maintainer",
+          "on": "2026-11-30",
+          "note": "Le tableau affiche 16 879 $ (2027) après le libellé sans l’appel de note cité, puis 16 452 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
         }
       }
     },
@@ -315,9 +318,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier au-delà du seuil de la tranche à 33 %, où l’élimination progressive est complète."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "disputed",
+          "by": "maintainer",
+          "on": "2026-11-30",
+          "note": "Le tableau affiche 15 214 $ (2027) après le libellé sans l’appel de note cité, puis 14 829 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
         }
       }
     }
@@ -336,9 +340,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier jusqu’au seuil de la tranche à 29 % ; comme le montant pour conjoint, il s’élimine progressivement selon le revenu du particulier, non celui de la personne à charge (note de bas de page 1), entre les seuils du montant personnel de base, et se réduit du revenu net de la personne à charge (TD1 de 2026, ligne 8)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "disputed",
+          "by": "maintainer",
+          "on": "2026-11-30",
+          "note": "Le tableau affiche 16 879 $ (2027) après le libellé sans l’appel de note cité, puis 16 452 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
         }
       }
     },
@@ -355,9 +360,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier au-delà du seuil de la tranche à 33 %, où l’élimination progressive est complète."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "disputed",
+          "by": "maintainer",
+          "on": "2026-11-30",
+          "note": "Le tableau affiche 15 214 $ (2027) après le libellé sans l’appel de note cité, puis 14 829 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
         }
       }
     }
@@ -375,9 +381,10 @@
         "justification": "Montant maximal lu tel quel dans la colonne 2026 ; la formule K4 du T4127 (page 16) le limite au revenu d’emploi."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-24"
+        "status": "disputed",
+        "by": "maintainer",
+        "on": "2026-11-30",
+        "note": "Le tableau affiche 1 540 $ (2027) après le libellé, puis 1 501 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
       }
     }
   },
@@ -394,9 +401,9 @@
         "justification": "Taux lu tel quel (0,165) : l’impôt fédéral de base T3 est réduit de 16,5 % ; c’est la colonne « L’abattement » du tableau 8.2 pour le Québec."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-24"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   },

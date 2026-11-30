@@ -16,9 +16,9 @@
           "justification": "Montant annuel maximal par enfant de moins de 6 ans des versements de juillet 2026 à juin 2027, lu tel quel ; il recoupe la ligne de 2026 de la page d’indexation."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -35,9 +35,9 @@
           "justification": "Montant annuel maximal par enfant de 6 à 17 ans des versements de juillet 2026 à juin 2027, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -54,9 +54,9 @@
           "justification": "Revenu familial net rajusté au-delà duquel le montant maximal diminue, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -73,9 +73,9 @@
           "justification": "Second seuil de réduction du revenu familial net rajusté, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -94,9 +94,9 @@
               "justification": "Taux de réduction pour 1 enfant, sur la partie du revenu familial net rajusté qui dépasse le premier seuil, lu tel quel et écrit en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -113,9 +113,9 @@
               "justification": "Montant fixe de la réduction pour 1 enfant au-delà du second seuil, lu tel quel ; il recoupe la réduction entière de la première tranche (taux × 44 610 $) et la ligne de l’indexation de 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -132,9 +132,9 @@
               "justification": "Taux de réduction pour 1 enfant, sur la partie du revenu familial net rajusté qui dépasse le second seuil, lu tel quel et écrit en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -153,9 +153,9 @@
               "justification": "Taux de réduction pour 2 enfants, sur la partie du revenu familial net rajusté qui dépasse le premier seuil, lu tel quel et écrit en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -172,9 +172,9 @@
               "justification": "Montant fixe de la réduction pour 2 enfants au-delà du second seuil, lu tel quel ; il recoupe la réduction entière de la première tranche (taux × 44 610 $) et la ligne de l’indexation de 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -191,9 +191,9 @@
               "justification": "Taux de réduction pour 2 enfants, sur la partie du revenu familial net rajusté qui dépasse le second seuil, lu tel quel et écrit en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -212,9 +212,9 @@
               "justification": "Taux de réduction pour 3 enfants, sur la partie du revenu familial net rajusté qui dépasse le premier seuil, lu tel quel et écrit en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -231,9 +231,9 @@
               "justification": "Montant fixe de la réduction pour 3 enfants au-delà du second seuil, lu tel quel ; il recoupe la réduction entière de la première tranche (taux × 44 610 $) et la ligne de l’indexation de 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -250,9 +250,9 @@
               "justification": "Taux de réduction pour 3 enfants, sur la partie du revenu familial net rajusté qui dépasse le second seuil, lu tel quel et écrit en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -271,9 +271,9 @@
               "justification": "Taux de réduction pour 4 enfants ou plus, sur la partie du revenu familial net rajusté qui dépasse le premier seuil, lu tel quel et écrit en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -290,9 +290,9 @@
               "justification": "Montant fixe de la réduction pour 4 enfants ou plus au-delà du second seuil, lu tel quel ; il recoupe la réduction entière de la première tranche (taux × 44 610 $) et la ligne de l’indexation de 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -309,9 +309,9 @@
               "justification": "Taux de réduction pour 4 enfants ou plus, sur la partie du revenu familial net rajusté qui dépasse le second seuil, lu tel quel et écrit en fraction."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -332,9 +332,9 @@
           "justification": "Montant pour la personne admissible de l’année de base 2025, versée de juillet 2026 à juin 2027, lu tel quel : il comprend la hausse de 25 % de juillet 2026 (note 4 de la page d’indexation)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -351,9 +351,9 @@
           "justification": "Montant pour le conjoint admissible, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -370,9 +370,9 @@
           "justification": "Montant par enfant admissible de moins de 19 ans, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -389,9 +389,9 @@
           "justification": "Montant pour le premier enfant d’une famille monoparentale, à la place du montant pour enfant, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -409,9 +409,9 @@
             "justification": "Maximum du supplément pour personne seule, lu tel quel ; un parent seul le reçoit entier, sans mise en œuvre progressive (Budget de 2026, règles actuelles)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -428,9 +428,9 @@
             "justification": "Revenu net au-delà duquel le supplément d’une personne seule sans enfants se met en œuvre, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -447,9 +447,9 @@
             "justification": "Taux de mise en œuvre progressive du supplément pour personne seule sans enfants, lu tel quel dans la description des règles en vigueur pour 2026-2027 et écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -467,9 +467,9 @@
           "justification": "Revenu familial net rajusté au-delà duquel l’allocation diminue, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -486,9 +486,9 @@
           "justification": "Taux d’élimination progressive de l’allocation de 2026-2027, lu tel quel dans la description des règles en vigueur et écrit en fraction."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -506,9 +506,9 @@
             "justification": "Supplément unique proposé par le Budget de 2026 (5 novembre 2026), versé au début de 2027 dans l’année de prestations 2026-2027 : le montant est lu tel quel, mais la mesure n’est pas encore adoptée, et la règle de son calcul (seuils déduits de « aux mêmes niveaux de revenu ») reste à interpréter."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -525,9 +525,9 @@
             "justification": "Montant par enfant du supplément unique proposé, lu tel quel ; mesure proposée, pas encore adoptée, et le montant du premier enfant d’une famille monoparentale n’y est pas dit."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -544,9 +544,9 @@
             "justification": "Maximum du supplément pour célibataire du supplément unique proposé, lu tel quel ; mesure proposée, pas encore adoptée."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -563,9 +563,9 @@
             "justification": "Taux de mise en œuvre progressive du supplément unique proposé, lu tel quel ; le seuil où il commence n’est pas publié et se déduit de la règle « entièrement mis en œuvre [...] aux mêmes niveaux de revenu », une interprétation."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -582,9 +582,9 @@
             "justification": "Taux d’élimination progressive du supplément unique proposé, lu tel quel ; le seuil où il commence n’est pas publié et se déduit de la règle « éliminé aux mêmes niveaux de revenu », une interprétation."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -604,9 +604,9 @@
           "justification": "Revenu de travail au-delà duquel l’allocation de base de 2026 se met en œuvre, lu tel quel ; non indexé, comme le dit le paragraphe 122.7(2) de la loi (« sur 3 000 $ »)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -623,9 +623,9 @@
           "justification": "Taux de mise en œuvre progressive de l’allocation de base, le même pour une personne seule et une famille (alinéa b)), lu tel quel dans la loi à jour au 29 octobre 2026 et écrit en fraction ; les montants de la loi sont ceux de base, indexés chaque année."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -643,9 +643,10 @@
             "justification": "Allocation de base maximale de 2026 d’une personne seule sans enfants, hors Québec, Alberta et Nunavut (note 8), lue telle quelle."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "disputed",
+            "by": "maintainer",
+            "on": "2026-11-30",
+            "note": "Le tableau affiche 1 709 $ (2027) après le libellé, puis 1 665 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
           }
         }
       },
@@ -662,9 +663,10 @@
             "justification": "Revenu net rajusté au-delà duquel l’allocation de base de 2026 d’une personne seule diminue, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "disputed",
+            "by": "maintainer",
+            "on": "2026-11-30",
+            "note": "Le tableau affiche 28 104 $ (2027) après le libellé, puis 27 392 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
           }
         }
       }
@@ -683,9 +685,10 @@
             "justification": "Allocation de base maximale de 2026 d’une famille (un couple, ou un parent seul avec une personne à charge admissible, paragraphe 122.7(2), alinéa b)), lue telle quelle."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "disputed",
+            "by": "maintainer",
+            "on": "2026-11-30",
+            "note": "Le tableau affiche 2 943 $ (2027) après le libellé, puis 2 869 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
           }
         }
       },
@@ -702,9 +705,10 @@
             "justification": "Revenu familial net rajusté au-delà duquel l’allocation de base de 2026 d’une famille diminue, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "disputed",
+            "by": "maintainer",
+            "on": "2026-11-30",
+            "note": "Le tableau affiche 32 064 $ (2027) après le libellé, puis 31 251 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
           }
         }
       }
@@ -722,9 +726,9 @@
           "justification": "Taux de réduction de l’allocation de base, le même pour une personne seule et une famille (alinéa b)), lu tel quel dans la loi et écrit en fraction ; les seuils de la loi sont ceux de base, indexés."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -741,9 +745,10 @@
           "justification": "Plafond de 2026 de l’exemption que le conjoint au revenu de travail le moins élevé retranche de son revenu net rajusté (paragraphe 122.7(1.3)), lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "disputed",
+          "by": "maintainer",
+          "on": "2026-11-30",
+          "note": "Le tableau affiche 17 148 $ (2027) après le libellé, puis 16 714 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
         }
       }
     }

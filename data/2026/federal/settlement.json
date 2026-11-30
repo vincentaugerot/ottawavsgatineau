@@ -16,9 +16,9 @@
           "justification": "Part maximale de l'impôt retenu hors du Québec que la ligne 43800 transfère au Québec, lue telle quelle et écrite en fraction ; la page, sans année, vaut pour la déclaration de 2026, et le guide 5000-G de 2025 (page 58) dit de même. Le montant transféré, au choix du contribuable jusqu'à ce maximum, n'est pas une donnée (hypothèse de la recherche du navetteur, section 4)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }
@@ -37,9 +37,9 @@
           "justification": "Seuil de l'impôt net fédéral à payer d'un résident du Québec au 31 décembre, lu tel quel ; la même page l'écrit pour 2026 (« supérieur à 3 000 $, ou 1 800 $ pour le Québec ») et pour 2025 ou 2024 : les acomptes sont dus quand il est dépassé l'année courante et l'une des deux précédentes."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -56,9 +56,9 @@
           "justification": "Seuil de l'impôt net fédéral à payer d'un résident d'une autre province au 31 décembre (le cas inverse), lu tel quel ; la même page l'écrit pour 2025 ou 2024, et la province de résidence au 31 décembre fixe le seuil."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -77,9 +77,9 @@
               "justification": "Mois de la première échéance de 2026 lu tel quel (« mars »), écrit en nombre (1 à 12)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -96,9 +96,9 @@
               "justification": "Jour de la première échéance de 2026 lu tel quel (« 15 mars »)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -117,9 +117,9 @@
               "justification": "Mois de la deuxième échéance de 2026 lu tel quel (« juin »), écrit en nombre (1 à 12)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -136,9 +136,9 @@
               "justification": "Jour de la deuxième échéance de 2026 lu tel quel (« 15 juin »)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -157,9 +157,9 @@
               "justification": "Mois de la troisième échéance de 2026 lu tel quel (« septembre »), écrit en nombre (1 à 12)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -176,9 +176,9 @@
               "justification": "Jour de la troisième échéance de 2026 lu tel quel (« 15 septembre »)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -197,9 +197,9 @@
               "justification": "Mois de la quatrième échéance de 2026 lu tel quel (« décembre »), écrit en nombre (1 à 12)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -216,9 +216,9 @@
               "justification": "Jour de la quatrième échéance de 2026 lu tel quel (« 15 décembre »)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -239,9 +239,9 @@
           "justification": "Seuil des gains assurables à 2 000 $ ou moins duquel toute l'AE retenue est rendue comme paiement en trop (ligne 45000) ; écrit pour 2025 (de même la ligne 18 de l'annexe 10 de 2025) et appliqué à 2026, le guide de 2026 n'étant pas publié."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }

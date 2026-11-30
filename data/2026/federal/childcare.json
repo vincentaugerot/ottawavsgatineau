@@ -16,9 +16,9 @@
           "justification": "Montant annuel par enfant de moins de 7 ans à la fin de l’année, sans déficience, lu tel quel dans la loi à jour au 29 octobre 2026 ; il n’est pas indexé, et le T778 de 2025 l’applique à la ligne 1 de sa partie B (8 000 $)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -36,9 +36,9 @@
             "justification": "La déduction ne dépasse pas les deux tiers du revenu gagné : numérateur lu tel quel dans la fraction « 2/3 », écrite en deux nombres parce que deux tiers n’a pas d’écriture décimale exacte."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -55,9 +55,9 @@
             "justification": "Dénominateur lu tel quel dans la fraction « 2/3 » de la limite selon le revenu gagné."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }

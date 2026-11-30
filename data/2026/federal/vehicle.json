@@ -15,9 +15,9 @@
         "justification": "Consommation moyenne sur route des voitures à essence du Canada en 2023, en litres aux 100 km, lue telle quelle : la même auto des deux côtés de la rivière (décision 2 du mainteneur du 2026-11-26, docs/research/auto.md)."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   }
