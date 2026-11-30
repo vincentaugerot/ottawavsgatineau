@@ -29,6 +29,7 @@ Requêtes visées : « Ottawa vs Gatineau », « vivre à Gatineau ou Ottawa »,
 - Un ou deux adultes, chacun avec son revenu d'emploi annuel brut et son lieu de travail : la ville de l'établissement de son employeur, Ottawa ou Gatineau, qui décide des retenues et des cotisations. Sans réponse, chaque côté suppose un employeur du côté où le foyer vit (le nouvel arrivant qui n'a pas encore d'emploi), et le résultat le dit. Le télétravail ne change ni l'impôt ni les cotisations : il compte pour les trajets et arrive avec l'auto et le transport en commun.
 - Les enfants, par âge (0 à 17 ans), et pour les 0 à 5 ans le besoin de garde (jours par semaine, place subventionnée ou non, et pour une place non subventionnée à Gatineau son tarif journalier, que le foyer donne : aucune source publique ne publie ce prix, décision du mainteneur du 2026-11-25, tâche 2.9). Une place à Ottawa est au tarif plafonné du système pancanadien : la garde agréée hors de ce système y est surtout celle d'écoles privées, que la v1 ne compare pas.
 - Le logement : nombre de chambres, quartier choisi de chaque côté (ou la moyenne de la ville), chauffage compris dans le loyer ou non.
+- Ou, pour un foyer propriétaire (décision du mainteneur du 2026-11-30, complément de D11), le prix de la maison visée de chaque côté : l'API en déduit l'impôt foncier et les autres frais d'un propriétaire (question 5). L'hypothèque n'est pas comptée.
 - Les autos (0, 1 ou 2, kilométrage annuel), les laissez-passer de transport en commun et les jours de télétravail de chaque adulte.
 
 ### L'année
@@ -43,6 +44,7 @@ Une année d'imposition complète de résidence : 2026 d'abord, 2027 avant le la
 | Allocations et crédits remboursables | Allocation canadienne pour enfants, Prestation ontarienne pour enfants, crédit pour la TPS/TVH, Prestation Trillium, Allocation canadienne pour les travailleurs | Allocation canadienne pour enfants, Allocation famille, crédit pour la TPS/TVH, crédit d'impôt pour solidarité, prime au travail, Allocation canadienne pour les travailleurs |
 | Garde des enfants | Tarif plafonné des services de garde de l'Ontario, déduction pour frais de garde, crédit de l'Ontario pour frais de garde s'il s'applique | Contribution réduite d'un service subventionné, ou garde non subventionnée à son tarif journalier donné par le foyer et son crédit d'impôt, déduction pour frais de garde |
 | Loyer par quartier | Loyer moyen par quartier et nombre de chambres | Idem |
+| Propriété (au lieu du loyer) | Impôt foncier de la Ville d'Ottawa, dont la part scolaire, sur le prix donné ; droits de cession immobilière de l'Ontario à l'achat | Impôt foncier de la Ville de Gatineau et taxe scolaire, sur le prix donné ; droits de mutation (« taxe de bienvenue ») à l'achat |
 | Électricité et chauffage | Hydro Ottawa (tarifs de la Commission de l'énergie de l'Ontario), chauffage | Hydro-Québec (tarif D), chauffage |
 | Taxes de vente | TVH sur un panier de consommation estimé | TPS et TVQ sur le même panier |
 | Auto | Immatriculation, permis, assurance estimée, carburant | Immatriculation avec la contribution d'assurance de la SAAQ, permis, assurance estimée, carburant |
@@ -112,7 +114,7 @@ C'est la promesse du site : **chaque chiffre renvoie à sa source**, et dit pour
 
 - Le rapport détaillé payant, le paiement, les partenaires.
 - Les comptes et les scénarios enregistrés.
-- Les propriétaires (achat, taxe de bienvenue, droits de cession immobilière, impôt foncier).
+- L'hypothèque d'un propriétaire (les propriétaires eux-mêmes sont dans la v1 depuis la décision du mainteneur du 2026-11-30, complément de D11).
 - Les travailleurs autonomes, les revenus de placement, les retraités, les étudiants.
 - L'année d'arrivée et le délai de carence chiffré.
 - Les courriels sortants.
@@ -125,6 +127,7 @@ C'est la promesse du site : **chaque chiffre renvoie à sa source**, et dit pour
 2. Comment estimer l'assurance auto, faute de tarif public des assureurs privés ? Tranché le 2026-11-26 par le mainteneur, sur la recommandation de [`../research/auto.md`](../research/auto.md) : une estimation (autorité D, méthode [`../methods/assurance-auto.md`](../methods/assurance-auto.md)) par auto et par côté, la même pour chaque auto : à Ottawa, la prime moyenne de l'Ontario, toutes garanties, publiée par l'ARSF ; à Gatineau, la prime moyenne des dommages matériels d'une voiture de tourisme au Québec publiée par le GAA, le préjudice corporel étant payé à la SAAQ avec l'immatriculation et le permis. Un prix courant, valide jusqu'au 31 décembre de l'année : le résultat dit que c'est une moyenne, pas la prime du foyer.
 3. Le traitement exact du navetteur (section 3) : tranché le 2026-11-26 par le mainteneur, sur la réponse proposée de [`../research/navetteur.md`](../research/navetteur.md). Ses règles restent « À confirmer » jusqu'à leur contre-vérification.
 4. Les conditions de reproduction des captures de pages officielles dans un dépôt public : à vérifier avant le lancement.
+5. Les frais d'un propriétaire de chaque côté, à partir du prix de la maison : passage d'un prix à une valeur imposable, taux de l'impôt foncier et de la taxe scolaire, droits payés à l'achat et façon de les montrer, énergie d'une maison, ce que la propriété change aux crédits. À trancher par le mainteneur sur la recherche de la tâche 5.17 (décision du 2026-11-30).
 
 ## 10. Pistes techniques
 

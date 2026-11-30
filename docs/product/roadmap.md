@@ -3303,6 +3303,7 @@ Tâches proposées le 2026-11-27 par la tâche 4.13, validées par le mainteneur
 - **Ce qui précède l'API** (le mainteneur suit les recommandations, 2026-11-28 ; appliqué par 5.14) : **le DNS seul** chez Cloudflare, jamais son mandataire, devant `api.ottawavsgatineau.com` comme devant le site. Seul le proxy de Railway précède l'API : il réécrit `X-Forwarded-For` (vérifié sur l'API de SideHub le 2026-10-07) et ne publie aucune adresse, si bien que `UseForwardedHeaders` croit le chemin plutôt qu'une liste d'adresses, et seulement sur Railway (`ForwardedHeaders__RailwayEdge`, posé par `.railway/railway.ts`) ; aucun cache partagé, donc aucun `Vary: Origin` à garder. Un mandataire de Cloudflare plus tard demanderait de lire `CF-Connecting-IP` des seules adresses de Cloudflare, comme l'API de SideHub.
 - **Avant de rendre le dépôt public** (P7) : la question 4 de la spec (les conditions de reproduction des captures de pages officielles), les licences du code et des données, un `README.md` à la racine pour qui arrive sur le dépôt (vitrine de HardSlice).
 - **Les textes** : les noms et les descriptions des foyers types (4.2), le texte de consentement, version 1, et la politique de confidentialité, à valider ou corriger avant le déploiement (5.14) ; un texte de consentement corrigé est une version nouvelle.
+- **Les propriétaires** (décision du mainteneur du 2026-11-30, complément de D11) : dans la v1, tâches 5.17 à 5.21, après 5.14a et avant 5.3 (plus bas, « Les propriétaires »). Leurs fichiers de 2027 passent avec ceux du logement (5.5), leurs cas avec ceux du coût de la vie (5.10).
 - **Les deux tâches que le bilan propose** (5.2) : garder les réponses de 2026 par un test et partager le lecteur d'une période d'effet, avant les données de 2027 ; avec la garde de l'année du site, qu'aucune décision n'avait prévue. Retenues par le mainteneur le 2026-11-28.
 
 ### Ce que les phases 1 à 4 apprennent à toutes les tâches de la phase 5
@@ -3448,7 +3449,7 @@ Contexte : les sept fichiers de 3.2 et 3.3 (`ottawa/rent.json`, `gatineau/rent.j
 
 À lire : la procédure de 5.1, `docs/research/loyers.md`, `electricite-chauffage.md` et `quartiers-voisins.md`, les « Résultat » de 3.2, 3.3 et 4.8, `HousingNames`.
 
-Travail : comme 5.3, pour les sept fichiers ; les 113 loyers avec leur cote et leur `validUntil` au 2027-12-31. Un quartier que la SCHL ne publie plus, ou dont le nom change, s'arrête avec l'écart (`sidehub-cli task blocker`) : sa clé, son nom affiché (`HousingNames`) et une paire d'une rive à l'autre (`AcrossPairs`) sont des choix du mainteneur.
+Travail : comme 5.3, pour les sept fichiers, et ceux des propriétaires de 5.18 s'ils existent (décision du 2026-11-30) ; les 113 loyers avec leur cote et leur `validUntil` au 2027-12-31. Un quartier que la SCHL ne publie plus, ou dont le nom change, s'arrête avec l'écart (`sidehub-cli task blocker`) : sa clé, son nom affiché (`HousingNames`) et une paire d'une rive à l'autre (`AcrossPairs`) sont des choix du mainteneur.
 
 Critères d'acceptation : ceux de 5.3, pour les sept fichiers ; chaque quartier de 2026 retrouvé, ou l'arrêt.
 
@@ -3518,7 +3519,7 @@ Contexte : les seize cas des phases 3 et 4 (le logement, le transport, et les qu
 
 À lire : comme 5.9, plus les « Résultat » de 3.4, 3.8, 3.13 et 4.1.
 
-Travail : comme 5.9, pour les seize cas ; chaque ligne sans oracle se vérifie par sa feuille et ses citations, et la feuille le dit.
+Travail : comme 5.9, pour les seize cas, et ceux des propriétaires de 5.19 s'ils existent (décision du 2026-11-30) ; chaque ligne sans oracle se vérifie par sa feuille et ses citations, et la feuille le dit.
 
 Critères d'acceptation : ceux de 5.9 ; les cas des cinq foyers types présents.
 
@@ -3640,9 +3641,109 @@ Critères d'acceptation : `pnpm --dir web lighthouse` réussit, chaque sorte de 
 
 HardSlice à l'épreuve : rien (front seul) ; aucune entrée au journal attendue.
 
+### Les propriétaires (tâches 5.17 à 5.21, avant 5.3)
+
+Décision du mainteneur du 2026-11-30 (complément de D11, spec, sections 3 et 8, question 5) : les propriétaires entrent dans la v1, avant le lancement. Sans logement, la comparaison ne compte que ce qui ne dépend pas de l'endroit où l'on vit (le foyer du mainteneur : 120 000 $, un conjoint sans revenu, un enfant de 7 ans, une auto, Ottawa garde 3 671 $ de plus par an), et un foyer qui achète ne peut rien comparer de son logement. Le foyer donne le prix de la maison visée de chaque côté ; l'API en déduit l'impôt foncier et les autres frais d'un propriétaire, avec des taux cités ; l'hypothèque n'est pas comptée.
+
+Ordre : après 5.14a, avant 5.3, dans l'ordre 5.17 à 5.21 ; une tâche de données de 2027 (5.3 à 5.8) dont les documents paraissent entre-temps peut passer avant, comme le prévoit l'ordre de la file. Ces tâches travaillent sur 2026, l'année du site ; leurs fichiers de 2027 suivent la procédure de 5.1 avec ceux du logement (5.5), et leurs cas avec ceux du coût de la vie (5.10).
+
+### 5.17 Recherche : les propriétaires
+
+- [ ] À faire. Tâche ajoutée le 2026-11-30 par décision du mainteneur, après 5.14a.
+
+Contexte : la spec (question ouverte 5) laisse à cette recherche les frais d'un propriétaire de chaque côté, à partir du prix de la maison que le foyer donne pour chaque côté. Le foyer ne saisit pas son impôt foncier (il ne le connaît que du côté où il habite déjà) ; l'hypothèque n'est pas comptée (complément de D11). La tâche établit les règles et capture leurs sources ; elle n'écrit ni donnée de calcul ni code.
+
+À lire : `docs/product/spec.md` (sections 3, 8 et 9), `docs/architecture.md` (D1, D3, D4 et ses compléments, D5, D11 et son complément du 2026-11-30), `data/README.md`, `tools/capture/README.md`, `docs/research/loyers.md` et `docs/research/electricite-chauffage.md` (le modèle d'une recherche du logement), les « Résultat » de 2.10, 2.11 (le CIOCEIF, la composante logement du crédit pour solidarité), 3.2, 3.3 et 3.6.
+
+Travail :
+- `docs/research/proprietaires.md` (en français) : pour chaque question, ce que disent les sources (au registre), le texte exact et sa capture, le niveau d'interprétation justifié, et ce qui reste à confirmer. Au moins :
+  1. **Du prix à la valeur imposable**, de chaque côté : ce sur quoi l'impôt foncier se calcule (l'évaluation de la SEFM en Ontario, le rôle d'évaluation de Gatineau), la date de valeur de chaque évaluation, et ce qui permet de passer d'un prix d'achat de 2026 à une valeur imposable (un facteur publié, comme le facteur comparatif d'un rôle québécois, ou un indice) ; sinon une estimation D avec sa méthode, ou la valeur imposable demandée au foyer, avec ce que chaque choix coûte en confiance.
+  2. **Les taux de l'impôt foncier** de 2026 : ceux de la Ville d'Ottawa pour une maison (toutes leurs composantes, la part scolaire de l'Ontario comprise, et ce qui change selon le quartier, par exemple le transport en commun ou les zones rurales), ceux de la Ville de Gatineau pour une maison (taxe foncière générale, taxes et tarifs ajoutés), et la taxe scolaire du Québec (son taux, son exemption). Leur période d'effet.
+  3. **L'eau, les égouts, les ordures** : ce que chaque ville facture à un propriétaire, avec l'impôt foncier ou à part, pour que la comparaison compte des choses comparables, et ce que le locataire paie déjà dans son loyer.
+  4. **Ce que l'achat coûte une seule fois** : les droits de cession immobilière de l'Ontario et leur remboursement pour un premier achat (et toute taxe municipale de cession à Ottawa, s'il y en a), les droits de mutation de Gatineau et toute exemption ; les crédits d'impôt d'un premier achat (fédéral, Québec). La façon de les montrer : dans l'année calculée, à part comme la trésorerie, ou étalés, avec une recommandation (une année établie, comme l'auto, semble la règle du projet).
+  5. **L'énergie d'une maison** : la consommation d'une maison de chaque province par utilisation finale (Ressources naturelles Canada), le mode de chauffage qui l'emporte dans les maisons de chaque côté, et ce que 3.3 et 3.6 peuvent reprendre de leurs tarifs.
+  6. **L'assurance habitation** : une source de prime moyenne de chaque côté, ou rien, avec ce que le résultat doit dire.
+  7. **Ce que la propriété change ailleurs** : le CIOCEIF de l'Ontario (l'impôt foncier d'un propriétaire, 2.10), la composante logement du crédit pour solidarité (la même pour un propriétaire, 2.11), et toute autre prestation ou tout crédit trouvé par la recherche.
+  8. **Le prix d'une maison** : s'il existe une source d'un prix médian ou moyen par quartier ou par ville (chambres immobilières, SCHL, Statistique Canada), avec son autorité, pour proposer un prix par défaut ou l'afficher sur les pages des quartiers ; sinon le prix reste celui du foyer, seul.
+  9. **Une recommandation**, question par question, et ce qu'elle donnerait comme autorité, interprétation et niveau affiché.
+- Capturer chaque source avec `tools/capture`, en français d'abord, et l'ajouter au registre. Une source qui refuse l'outil : la liste au mainteneur, une seule fois.
+- La fin du document, pour 5.18 : les fichiers et les valeurs à écrire (chemins proposés, sources, captures, interprétations, `validUntil`), les oracles (un calculateur de l'impôt foncier d'une ville, des droits de cession de l'Ontario ou des droits de mutation de Gatineau s'il en existe), les cas proposés pour 5.19, la forme proposée des paramètres de `GET /comparisons` (un mode propriétaire et un prix par côté), le calendrier de leurs documents de 2027 à ajouter à `docs/sources/mise-a-jour-annuelle.md`, et la réponse proposée à la question ouverte 5, sans modifier la spec.
+- La recherche s'arrête une fois avec `sidehub-cli task blocker` pour la décision du mainteneur (la valeur imposable, l'achat, l'énergie, l'assurance, le prix par défaut). Sa décision s'écrit ensuite dans le « Résultat », dans la spec (question 5) et, si elle change ce que le complément de D11 dit, par une entrée datée dans `docs/architecture.md`.
+
+Critères d'acceptation : chaque mécanisme a sa citation capturée, ou dit pourquoi il n'en a pas et reste « À confirmer » ; la recommandation est prête pour la décision, et la décision est écrite ; le check réussit (le registre est valide).
+
+HardSlice à l'épreuve : rien (recherche).
+
+### 5.18 Données 2026 : les propriétaires
+
+- [ ] À faire, après 5.17.
+
+Contexte : les valeurs de la fin de `docs/research/proprietaires.md`, selon la décision du mainteneur (5.17).
+
+À lire : `docs/research/proprietaires.md`, `data/README.md`, `tools/capture/README.md`, les « Résultat » de 3.2 et 3.3 (des données municipales, des tarifs à périodes d'effet), la procédure de 5.1.
+
+Travail :
+- `data/2026/<juridiction>/<sujet>.json` pour chaque fichier de la décision, chaque valeur citée et capturée, avec son `validUntil` pour un prix courant ; les sources nouvelles au registre ; leur format dans `data/README.md`.
+- Les documents de 2027 de ces fichiers dans le calendrier de `docs/sources/mise-a-jour-annuelle.md`, et leur procédure dans sa section du logement.
+- Le « Résultat » donne la table des valeurs (chemin, valeur, source, capture, interprétation), comme 3.2 et 3.3.
+
+Critères d'acceptation : chaque valeur citée et capturée, chaque citation retrouvée dans sa capture par les tests ; le catalogue valide au démarrage ; les réponses de 2026 identiques (le test de 5.2, hors de l'empreinte de l'édition) ; le check réussit.
+
+HardSlice à l'épreuve : rien (données).
+
+### 5.19 Cas de référence et oracles 2026 : les propriétaires
+
+- [ ] À faire, après 5.18.
+
+Contexte : les cas proposés par 5.17, écrits avant le code (D5) : au moins le foyer du mainteneur en propriétaire (120 000 $, un conjoint sans revenu, un enfant de 7 ans, une auto de 15 000 km), une personne seule et un couple, chacun à un prix de maison de chaque côté, et un cas à la limite d'une tranche des droits payés à l'achat si la décision les compte.
+
+À lire : `data/reference-cases/README.md`, les « Résultat » de 3.4 et 4.1 (des cas du logement qui reprennent les lignes d'autres cas), `docs/research/proprietaires.md`.
+
+Travail : comme 3.4 : les feuilles dans `docs/reference-cases/2026/`, les cas dans `data/reference-cases/2026/` avec leurs identifiants de ligne nouveaux (le préfixe du poste à proposer, par exemple `property.*`), chaque ligne reprise d'un cas existant pour les impôts, les prestations, les taxes de vente et l'auto ; chaque oracle relevé par son flux de `tools/capture/flows/` s'il en existe un, sinon chaque ligne vérifiée par sa feuille et ses citations, et la feuille le dit.
+
+Critères d'acceptation : chaque ligne d'un cas expliquée par sa feuille ; chaque oracle relevé, chaque écart de plus d'un dollar expliqué ; aucune valeur d'un cas existant changée ; le check réussit.
+
+HardSlice à l'épreuve : rien (cas).
+
+### 5.20 Le calcul des propriétaires
+
+- [ ] À faire, après 5.19.
+
+Contexte : les lignes des cas de 5.19 servies par `GET /comparisons`.
+
+À lire : comme 3.6, plus les données de 5.18, les cas de 5.19, la décision de 5.17, le code de `Housing` et de `Comparison`, les skills `add-aggregate` et `add-module`.
+
+Travail :
+- Les tests d'abord : les lignes des cas de 5.19, au cent, et leurs oracles à un dollar.
+- Avec `hardslice-value-object --fields` dans `Housing` (ou un module à lui avec `add-module`, si la décision le justifie, dit dans le « Résultat ») : le prix de la maison, la valeur imposable, l'impôt foncier et ses taux, ce que la décision compte de l'achat, le coût d'une année et sa trace ; la traduction des fichiers de 5.18 dans le contrat du module, construite au démarrage par `AddSingletonBuiltAtStart`.
+- `Household` gagne la propriété, exclusive d'un loyer : son prix de chaque côté. `GET /comparisons` aussi, validé (un prix hors de ses bornes, un prix avec un loyer : un 400 en français qui nomme le champ), sous la forme décidée en 5.17, que le site garde dans son URL (`QueryOf`). Le poste du propriétaire, avec sa trace, sa confiance, ses sources et ses hypothèses (l'hypothèque non comptée, la valeur imposable, ce que l'achat coûte) ; le CIOCEIF sur l'impôt foncier d'un propriétaire.
+- `web/src/api/schema.ts` régénéré (`pnpm --dir web api:types`).
+
+Critères d'acceptation : les lignes des cas de 5.19 exactes au cent, par les tests et par HTTP ; les réponses de 2026 sans propriété identiques (le test de 5.2) ; aucune valeur attendue changée ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : un mode exclusif d'un autre dans une query calculée (locataire ou propriétaire) ; des value objects nés de `--fields` sur des taux municipaux.
+
+### 5.21 Le site : le propriétaire dans le simulateur
+
+- [ ] À faire, après 5.20.
+
+Contexte : le simulateur (4.6) ne connaît que le locataire ; la réponse de 5.20 sert le propriétaire.
+
+À lire : `web/README.md`, `docs/design/maquette/README.md`, les « Résultat » de 4.6, 4.8, 4.10 et 4.12, ce que 5.20 a changé.
+
+Travail :
+- **La maquette d'abord** : le choix locataire ou propriétaire dans le formulaire, le prix de chaque côté, le poste du propriétaire dans le résultat, proposés dans `docs/design/maquette/` ; la tâche s'arrête une fois (`sidehub-cli task blocker`) pour la décision du mainteneur, écrite ensuite dans le README de la maquette.
+- **Le simulateur** : le formulaire et son URL (lus et écrits paramètre par paramètre, comme 4.6), le résultat et son détail ; les textes dans `fr.json` et `en.json`, sans chiffre ; un préfixe de ligne nouveau dans `web/src/method/postes.ts` ; une hypothèse nouvelle qui mène à un point dans `assumptionPoints`.
+- **La méthode** : le poste du propriétaire, ses cas et ses sources ; « ce que le site ne couvre pas » ne nomme plus les propriétaires, mais l'hypothèque.
+- **Les tests** : bout en bout (un foyer propriétaire, un 400 par champ, 375 et 1 440 px, axe), les budgets de chaque sorte de page (4.12).
+
+Critères d'acceptation : un foyer propriétaire se compare sur le site, ses chiffres ceux de l'API ; les sept commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
 ### 5.15 Le lancement
 
-- [ ] À faire, après 5.13, 5.14, la contre-vérification complète (P3) et P7.
+- [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30), la contre-vérification complète (P3) et P7.
 
 Contexte : la règle de publication de 5.13 satisfaite, le dépôt prêt à devenir public (P7 : la question 4 de la spec, les licences), le site déployé et fermé. Le lancement l'ouvre (4.12, D9).
 
@@ -3668,7 +3769,7 @@ Contexte : comme 4.13, pour la phase 5, et la fin de la v1.
 Travail :
 - `docs/research/phase-5.md`, sur le modèle de `phase-4.md` : ce que la mise à jour de 2027 a donné (les valeurs qui ont changé, les règles nouvelles, les écarts entre 2026 et 2027 des foyers types), ce que la procédure a appris et ce qu'elle doit changer pour 2028, le déploiement et le lancement ; un bilan HardSlice qui reprend chaque entrée du journal de la phase 5, la classe, et dit lesquelles des phases 1 à 4 HardSlice a corrigées entre-temps.
 - La procédure de 5.1 corrigée de ce que 2027 a appris.
-- Détailler la phase 6 dans ce fichier, au même niveau : l'anglais d'abord (D10), puis ce que les retours décideront (le rapport détaillé, les scénarios enregistrés, les propriétaires), et la mise à jour de 2028 sur la procédure. Ne créer aucune tâche SideHub.
+- Détailler la phase 6 dans ce fichier, au même niveau : l'anglais d'abord (D10), puis ce que les retours décideront (le rapport détaillé, les scénarios enregistrés ; les propriétaires sont dans la v1 depuis la décision du 2026-11-30), et la mise à jour de 2028 sur la procédure. Ne créer aucune tâche SideHub.
 
 Critères d'acceptation : le bilan cite chaque entrée du journal des frictions de la phase 5 ; la phase 6 est détaillée ; le check réussit.
 
@@ -3680,4 +3781,4 @@ HardSlice à l'épreuve : le bilan lui-même.
 3. **Coût de la vie.** Détaillée plus haut (« Phase 3 : coût de la vie »).
 4. **Site en français.** Détaillée plus haut (« Phase 4 : site en français »).
 5. **Mise à jour 2027 et lancement.** Détaillée plus haut (« Phase 5 : mise à jour 2027 et lancement »).
-6. **Après la v1.** L'anglais, puis, selon les retours : le rapport détaillé, les scénarios enregistrés, les propriétaires.
+6. **Après la v1.** L'anglais, puis, selon les retours : le rapport détaillé, les scénarios enregistrés (les propriétaires sont passés dans la v1, décision du 2026-11-30).

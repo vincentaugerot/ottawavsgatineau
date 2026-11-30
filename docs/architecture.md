@@ -308,3 +308,10 @@ GitHub Actions est gratuit dans la limite des minutes du forfait tant que le dé
 - L'année d'arrivée : résidence partielle, délai de carence de la RAMQ chiffré.
 - Les courriels sortants (confirmation de la liste d'attente) : pas d'outbox dans HardSlice.
 - L'anglais (après le lancement) et le `.ca`.
+
+**Complément du 30 novembre 2026 : les propriétaires dans la v1.** Décision du mainteneur, sur le cas de son propre foyer : sans logement, la comparaison ne compte que ce qui ne dépend pas de l'endroit où l'on vit, et un foyer qui achète ne peut rien comparer de son logement. Il remplace, pour les propriétaires, le point ci-dessus :
+- **Les propriétaires entrent dans la v1**, avant le lancement, pendant que les données de 2027 attendent leurs documents (tâches 5.17 à 5.21 de la feuille de route, avant 5.3). Le lancement reste après la contre-vérification (5.13) : il ne se fait pas sans eux.
+- **Le foyer donne le prix de la maison visée de chaque côté**, et l'API en déduit l'impôt foncier et les autres frais d'un propriétaire, avec les taux cités de chaque ville et de chaque province (D1, D3), comme pour les autres postes. Le foyer ne saisit pas son impôt foncier : il ne le connaît que du côté où il habite déjà.
+- **L'hypothèque reste hors du calcul** : elle dépend du prix et du prêt, pas de la rive. Le résultat le dit.
+- **Ce qu'un propriétaire paie, ce que l'achat coûte une seule fois** (taxe de bienvenue, droits de cession immobilière) et ce qu'il change ailleurs (le CIOCEIF lit l'impôt foncier d'un propriétaire) : établis par une recherche sourcée avant le code (D5, tâche 5.17), qui s'arrête une fois pour la décision du mainteneur.
+- **Une réponse sans propriété reste identique** : le test des réponses de 2026 (5.2) le garde.
