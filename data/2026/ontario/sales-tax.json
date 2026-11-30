@@ -35,7 +35,7 @@
           "justification": "Taux remis au point de vente sur les livres, la partie provinciale de 8 % de la TVH, écrit en fraction ; la catégorie « Livres et livres numériques » de l’EDM compte aussi les livres numériques, que la remise ne vise pas (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "counter-checked",
+          "status": "reviewed",
           "by": "maintainer",
           "on": "2026-11-30"
         }
@@ -54,7 +54,7 @@
           "justification": "Taux remis au point de vente sur les vêtements et chaussures pour enfants, la partie provinciale de 8 % de la TVH, écrit en fraction ; l’EDM les compte jusqu’à 14 ans, la remise selon la taille (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "counter-checked",
+          "status": "reviewed",
           "by": "maintainer",
           "on": "2026-11-30"
         }

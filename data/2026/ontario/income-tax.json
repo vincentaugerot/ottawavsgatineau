@@ -310,7 +310,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où T4 > 5 818 $ ≤ 7 446 $ V1 = 0,20 × (T4 – 5 818 $)",
-          "location": "Chapitre 5, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, premier palier",
+          "location": "Chapitre 4, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, premier palier",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -318,10 +318,10 @@
             "justification": "Seuil du premier palier de la surtaxe lu tel quel : la surtaxe frappe la part de l’impôt de base de l’Ontario qui dépasse 5 818 $."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V1 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -330,7 +330,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où T4 > 5 818 $ ≤ 7 446 $ V1 = 0,20 × (T4 – 5 818 $)",
-          "location": "Chapitre 5, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, premier palier",
+          "location": "Chapitre 4, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, premier palier",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -338,10 +338,10 @@
             "justification": "Taux du premier palier lu tel quel (0,20), appliqué à la part de l’impôt de base qui dépasse le seuil."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V1 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       }
@@ -352,7 +352,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où T4 > 7 446 $ V1 = (0,20 × (T4 – 5 818 $)) + (0,36 × (T4 – 7 446 $))",
-          "location": "Chapitre 5, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, second palier",
+          "location": "Chapitre 4, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, second palier",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -360,10 +360,10 @@
             "justification": "Seuil du second palier lu tel quel : au-delà de 7 446 $ d’impôt de base, un second taux s’ajoute au premier."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V1 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -372,7 +372,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où T4 > 7 446 $ V1 = (0,20 × (T4 – 5 818 $)) + (0,36 × (T4 – 7 446 $))",
-          "location": "Chapitre 5, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, second palier",
+          "location": "Chapitre 4, section « Ontario », formule V1 (surtaxe provinciale calculée sur l’impôt provincial de base T4), page 23, second palier",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -380,10 +380,10 @@
             "justification": "Taux du second palier lu tel quel (0,36), qui s’ajoute au premier (0,20) sur la part de l’impôt de base qui dépasse 7 446 $."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V1 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       }
@@ -396,7 +396,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 20 000 $ ≤ 36 000 $, V2 = le moins élevé des deux montants suivants : i) 300 $; ii) 0,06 × (A – 20 000 $)",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 20 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 20 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -404,10 +404,10 @@
             "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 20 000 $ ; en deçà de 20 000 $, elle est nulle (« Où A ≤ 20 000 $, V2 = 0 $ »)."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -416,7 +416,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 20 000 $ ≤ 36 000 $, V2 = le moins élevé des deux montants suivants : i) 300 $; ii) 0,06 × (A – 20 000 $)",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 20 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 20 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -424,10 +424,10 @@
             "justification": "Taux du palier lu tel quel (0,06), appliqué au revenu imposable qui dépasse le seuil."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -436,7 +436,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 20 000 $ ≤ 36 000 $, V2 = le moins élevé des deux montants suivants : i) 300 $; ii) 0,06 × (A – 20 000 $)",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 20 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 20 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -444,10 +444,10 @@
             "justification": "Plafond du palier lu tel quel (300 $) : la contribution est le moins élevé de ce plafond et du calcul du palier."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       }
@@ -458,7 +458,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 36 000 $ ≤ 48 000 $, V2 = le moins élevé des deux montants suivants : i) 450 $; ii) 300 $ + (0,06 × (A – 36 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -466,10 +466,10 @@
             "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 36 000 $."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -478,7 +478,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 36 000 $ ≤ 48 000 $, V2 = le moins élevé des deux montants suivants : i) 450 $; ii) 300 $ + (0,06 × (A – 36 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -486,10 +486,10 @@
             "justification": "Montant fixe du palier lu tel quel (300 $), auquel s’ajoute le taux appliqué au revenu qui dépasse le seuil ; c’est le maximum du palier précédent."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -498,7 +498,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 36 000 $ ≤ 48 000 $, V2 = le moins élevé des deux montants suivants : i) 450 $; ii) 300 $ + (0,06 × (A – 36 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -506,10 +506,10 @@
             "justification": "Taux du palier lu tel quel (0,06), appliqué au revenu imposable qui dépasse le seuil."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -518,7 +518,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 36 000 $ ≤ 48 000 $, V2 = le moins élevé des deux montants suivants : i) 450 $; ii) 300 $ + (0,06 × (A – 36 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 36 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -526,10 +526,10 @@
             "justification": "Plafond du palier lu tel quel (450 $) : la contribution est le moins élevé de ce plafond et du calcul du palier."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       }
@@ -540,7 +540,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 48 000 $ ≤ 72 000 $, V2 = le moins élevé des deux montants suivants : i) 600 $; ii) 450 $ + (0,25 × (A – 48 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -548,10 +548,10 @@
             "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 48 000 $."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -560,7 +560,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 48 000 $ ≤ 72 000 $, V2 = le moins élevé des deux montants suivants : i) 600 $; ii) 450 $ + (0,25 × (A – 48 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -568,10 +568,10 @@
             "justification": "Montant fixe du palier lu tel quel (450 $), auquel s’ajoute le taux appliqué au revenu qui dépasse le seuil ; c’est le maximum du palier précédent."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -580,7 +580,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 48 000 $ ≤ 72 000 $, V2 = le moins élevé des deux montants suivants : i) 600 $; ii) 450 $ + (0,25 × (A – 48 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -588,10 +588,10 @@
             "justification": "Taux du palier lu tel quel (0,25), appliqué au revenu imposable qui dépasse le seuil."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -600,7 +600,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 48 000 $ ≤ 72 000 $, V2 = le moins élevé des deux montants suivants : i) 600 $; ii) 450 $ + (0,25 × (A – 48 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 48 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -608,10 +608,10 @@
             "justification": "Plafond du palier lu tel quel (600 $) : la contribution est le moins élevé de ce plafond et du calcul du palier."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       }
@@ -622,7 +622,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 72 000 $ ≤ 200 000 $, V2 = le moins élevé des deux montants suivants : i) 750 $; ii) 600 $ + (0,25 × (A – 72 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -630,10 +630,10 @@
             "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 72 000 $."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -642,7 +642,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 72 000 $ ≤ 200 000 $, V2 = le moins élevé des deux montants suivants : i) 750 $; ii) 600 $ + (0,25 × (A – 72 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -650,10 +650,10 @@
             "justification": "Montant fixe du palier lu tel quel (600 $), auquel s’ajoute le taux appliqué au revenu qui dépasse le seuil ; c’est le maximum du palier précédent."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -662,7 +662,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 72 000 $ ≤ 200 000 $, V2 = le moins élevé des deux montants suivants : i) 750 $; ii) 600 $ + (0,25 × (A – 72 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -670,10 +670,10 @@
             "justification": "Taux du palier lu tel quel (0,25), appliqué au revenu imposable qui dépasse le seuil."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -682,7 +682,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 72 000 $ ≤ 200 000 $, V2 = le moins élevé des deux montants suivants : i) 750 $; ii) 600 $ + (0,25 × (A – 72 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 72 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -690,10 +690,10 @@
             "justification": "Plafond du palier lu tel quel (750 $) : la contribution est le moins élevé de ce plafond et du calcul du palier."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       }
@@ -704,7 +704,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 200 000 $, V2 = le moins élevé des deux montants suivants : i) 900 $; ii) 750 $ + (0,25 × (A – 200 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -712,10 +712,10 @@
             "justification": "Seuil du palier lu tel quel : la contribution de ce palier se calcule sur la part du revenu imposable qui dépasse 200 000 $."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -724,7 +724,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 200 000 $, V2 = le moins élevé des deux montants suivants : i) 900 $; ii) 750 $ + (0,25 × (A – 200 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -732,10 +732,10 @@
             "justification": "Montant fixe du palier lu tel quel (750 $), auquel s’ajoute le taux appliqué au revenu qui dépasse le seuil ; c’est le maximum du palier précédent."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -744,7 +744,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 200 000 $, V2 = le moins élevé des deux montants suivants : i) 900 $; ii) 750 $ + (0,25 × (A – 200 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -752,10 +752,10 @@
             "justification": "Taux du palier lu tel quel (0,25), appliqué au revenu imposable qui dépasse le seuil."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       },
@@ -764,7 +764,7 @@
         "citation": {
           "source": "cra-t4127-122e-edition",
           "quote": "Où A > 200 000 $, V2 = le moins élevé des deux montants suivants : i) 900 $; ii) 750 $ + (0,25 × (A – 200 000 $))",
-          "location": "Chapitre 5, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
+          "location": "Chapitre 4, section « Ontario », formule V2 (contribution-santé de l’Ontario calculée sur le revenu imposable annuel A), page 23, palier « Où A > 200 000 $ »",
           "capture": "2026-11-24-cra-t4127-2026-page-23",
           "recordedOn": "2026-11-24",
           "interpretation": {
@@ -772,10 +772,10 @@
             "justification": "Plafond du palier lu tel quel (900 $) : la contribution est le moins élevé de ce plafond et du calcul du palier ; 900 $ est la contribution maximale."
           },
           "verification": {
-            "status": "disputed",
+            "status": "counter-checked",
             "by": "maintainer",
             "on": "2026-11-30",
-            "note": "La formule V2 figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+            "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
           }
         }
       }
@@ -787,7 +787,7 @@
       "citation": {
         "source": "cra-t4127-122e-edition",
         "quote": "S = Le moins élevé des deux montants suivants : i) T4 + V1; ii) [2 × (300 $ + Y)] – [T4 + V1].",
-        "location": "Chapitre 5, section « Ontario », formule S (réduction d’impôt de l’Ontario), page 23, terme « 300 $ »",
+        "location": "Chapitre 4, section « Ontario », formule S (réduction d’impôt de l’Ontario), page 23, terme « 300 $ »",
         "capture": "2026-11-24-cra-t4127-2026-page-23",
         "recordedOn": "2026-11-24",
         "interpretation": {
@@ -795,10 +795,10 @@
           "justification": "Montant de base de la réduction lu tel quel dans la formule S (le montant S2 de 300 du tableau 8.2) ; Y, les montants des personnes à charge, est nul pour une personne seule."
         },
         "verification": {
-          "status": "disputed",
+          "status": "counter-checked",
           "by": "maintainer",
           "on": "2026-11-30",
-          "note": "La formule S figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+          "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
         }
       }
     },
@@ -807,7 +807,7 @@
       "citation": {
         "source": "cra-t4127-122e-edition",
         "quote": "S = Le moins élevé des deux montants suivants : i) T4 + V1; ii) [2 × (300 $ + Y)] – [T4 + V1].",
-        "location": "Chapitre 5, section « Ontario », formule S (réduction d’impôt de l’Ontario), page 23, facteur « 2 × »",
+        "location": "Chapitre 4, section « Ontario », formule S (réduction d’impôt de l’Ontario), page 23, facteur « 2 × »",
         "capture": "2026-11-24-cra-t4127-2026-page-23",
         "recordedOn": "2026-11-24",
         "interpretation": {
@@ -815,10 +815,10 @@
           "justification": "Facteur lu tel quel dans la formule S : la réduction vaut deux fois le montant de base, moins l’impôt de l’Ontario (T4 + V1), sans dépasser cet impôt ni descendre sous zéro."
         },
         "verification": {
-          "status": "disputed",
+          "status": "counter-checked",
           "by": "maintainer",
           "on": "2026-11-30",
-          "note": "La formule S figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+          "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
         }
       }
     },
@@ -827,7 +827,7 @@
       "citation": {
         "source": "cra-t4127-122e-edition",
         "quote": "554 $ multiplié par le nombre de personnes à charge âgées de moins de 19 ans",
-        "location": "Chapitre 5, section « Ontario », formule S (réduction d’impôt de l’Ontario), page 23, facteur Y, second point",
+        "location": "Chapitre 4, section « Ontario », formule S (réduction d’impôt de l’Ontario), page 23, facteur Y, second point",
         "capture": "2026-11-24-cra-t4127-2026-page-23",
         "recordedOn": "2026-11-25",
         "interpretation": {
@@ -835,10 +835,10 @@
           "justification": "Montant par personne à charge de moins de 19 ans lu tel quel dans le facteur Y, ajouté au montant de base de 300 $ avant le facteur 2 ; l’ON428 de 2025 le demande à la ligne 75 pour les enfants nés en 2007 ou après (544 $ en 2025), par le seul conjoint au revenu net le plus élevé."
         },
         "verification": {
-          "status": "disputed",
+          "status": "counter-checked",
           "by": "maintainer",
           "on": "2026-11-30",
-          "note": "La formule S figure à la page 23 dans la section Ontario du chapitre 4, alors que l’emplacement indique le chapitre 5."
+          "note": "Emplacement corrigé du chapitre 5 au chapitre 4 sur décision du mainteneur ; valeur et extrait retrouvés page 23."
         }
       }
     }
