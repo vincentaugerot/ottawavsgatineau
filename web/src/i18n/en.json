@@ -338,7 +338,7 @@
     },
     "storage": {
       "heading": "Where and how your information is kept",
-      "p1": "The sign-up is sent encrypted (HTTPS) then kept in the database of the API, at its cloud host, Railway, whose servers may be outside Quebec and Canada. Only the person in charge has access to it.",
+      "p1": "The sign-up is sent encrypted (HTTPS) then kept in the database of the API, at its cloud host, Railway, on servers in the United States, in Virginia, so outside Quebec and Canada. It also travels encrypted between the API and its database. Only the person in charge has access to it.",
       "p2": "An address already signed up receives the same answer as a new one: the form tells nobody whether an address is on the list, and a new sign-up does not change the first one."
     },
     "retention": {

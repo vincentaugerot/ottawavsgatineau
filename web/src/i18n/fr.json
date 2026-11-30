@@ -338,7 +338,7 @@
     },
     "storage": {
       "heading": "Où et comment vos renseignements sont gardés",
-      "p1": "L’inscription est envoyée chiffrée (HTTPS) puis gardée dans la base de données de l’API, chez son hébergeur infonuagique, Railway, dont les serveurs peuvent être hors du Québec et du Canada. Seule la personne responsable y a accès.",
+      "p1": "L’inscription est envoyée chiffrée (HTTPS) puis gardée dans la base de données de l’API, chez son hébergeur infonuagique, Railway, sur des serveurs situés aux États-Unis, en Virginie, donc hors du Québec et du Canada. Elle voyage aussi chiffrée entre l’API et sa base. Seule la personne responsable y a accès.",
       "p2": "Une adresse déjà inscrite reçoit la même réponse qu’une nouvelle : le formulaire ne dit à personne si une adresse est sur la liste, et une nouvelle inscription ne change pas la première."
     },
     "retention": {
