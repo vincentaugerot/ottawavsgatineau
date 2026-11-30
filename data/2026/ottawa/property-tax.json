@@ -16,9 +16,10 @@
           "justification": "Notre estimation de la valeur imposable d’une maison d’Ottawa en 2026 : l’évaluation de la SEFM est la valeur au 1er janvier 2016, et le prix de la maison se ramène à cette date par l’Indice des prix des logements neufs de la partie ontarienne d’Ottawa-Gatineau, maison et terrain, de janvier 2016 (99,0), le mois de la date d’évaluation, lu tel quel (méthode docs/methods/valeur-imposable-ottawa.md)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-30"
+          "status": "disputed",
+          "by": "maintainer",
+          "on": "2026-11-30",
+          "note": "La section 2 de la méthode indique 99,0 en janvier 2016, mais la ligne citée figure uniquement dans le CSV du tableau 18-10-0205-01 de Statistique Canada."
         }
       }
     },
@@ -35,9 +36,10 @@
           "justification": "Notre estimation de la valeur imposable d’une maison d’Ottawa en 2026 : le prix de la maison, supposé d’aujourd’hui, est multiplié par l’indice de janvier 2016 et divisé par celui du dernier mois publié, octobre 2026 (161,9), lu tel quel ; un indice qui vieillit chaque mois, valable jusqu’à la fin de l’année (méthode docs/methods/valeur-imposable-ottawa.md)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-30"
+          "status": "disputed",
+          "by": "maintainer",
+          "on": "2026-11-30",
+          "note": "La section 2 de la méthode indique 161,9 en octobre 2026, mais la ligne citée figure uniquement dans le CSV du tableau 18-10-0205-01 de Statistique Canada."
         },
         "validUntil": "2026-12-31"
       }
@@ -56,8 +58,8 @@
         "justification": "Le taux municipal implicite d’une maison de la zone urbaine en 2026 : l’impôt municipal de la maison urbaine moyenne, 4 593 $, divisé par son évaluation moyenne, 415 000 $, soit 0,0110675, arrondi à six décimales ; il compte les taux de la ville entière, de la police, de l’incendie et du transport en commun de la zone urbaine, sans la part scolaire, à défaut des taux du règlement de 2026 que ottawa.ca refuse à l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
+        "status": "counter-checked",
+        "by": "maintainer",
         "on": "2026-11-30"
       }
     }
@@ -94,8 +96,8 @@
         "justification": "Les frais annuels des déchets solides d’une maison, collectée en bordure de rue, que le compte d’impôt foncier de 2026 ajoute, lus tels quels."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
+        "status": "counter-checked",
+        "by": "maintainer",
         "on": "2026-11-30"
       }
     }

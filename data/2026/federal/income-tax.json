@@ -420,8 +420,8 @@
         "justification": "Le montant du crédit d’impôt pour l’achat d’une habitation, lu tel quel ; le crédit est ce montant au taux de base de l’année, nonRefundableCreditRate du même fichier."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
+        "status": "counter-checked",
+        "by": "maintainer",
         "on": "2026-11-30"
       }
     }

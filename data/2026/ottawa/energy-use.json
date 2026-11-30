@@ -113,8 +113,8 @@
           "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour le chauffage des locaux en 2023, toutes sources, en GJ par an : 215,8 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
+          "status": "counter-checked",
+          "by": "maintainer",
           "on": "2026-11-30"
         }
       }
@@ -132,8 +132,8 @@
           "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour le chauffage de l’eau en 2023, toutes sources, en GJ par an : 56,4 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
+          "status": "counter-checked",
+          "by": "maintainer",
           "on": "2026-11-30"
         }
       }
@@ -151,8 +151,8 @@
           "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour les appareils ménagers en 2023, toutes sources, en GJ par an : 34,1 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
+          "status": "counter-checked",
+          "by": "maintainer",
           "on": "2026-11-30"
         }
       }
@@ -170,8 +170,8 @@
           "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour l’éclairage en 2023, toutes sources, en GJ par an : 11,9 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
+          "status": "counter-checked",
+          "by": "maintainer",
           "on": "2026-11-30"
         }
       }
@@ -189,8 +189,8 @@
           "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour la climatisation en 2023, toutes sources, en GJ par an : 13,2 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
+          "status": "counter-checked",
+          "by": "maintainer",
           "on": "2026-11-30"
         }
       }

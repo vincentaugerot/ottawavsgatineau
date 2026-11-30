@@ -18,9 +18,10 @@
               "justification": "Les tarifs de l’eau de la Ville changent le 1er avril de chaque année, la date d’entrée en vigueur de ceux de 2026 : ceux de 2025 valent donc à compter du 1er avril 2025, une date que le budget de 2026 ne redit pas."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-30"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La page 175 du fichier (156 imprimée) fixe l’entrée en vigueur au 1er avril 2026 sans établir le début des tarifs précédents au 1er avril 2025."
             }
           }
         },
@@ -37,9 +38,10 @@
               "justification": "Les tarifs de l’eau de la Ville changent le 1er avril de chaque année, la date d’entrée en vigueur de ceux de 2026 : ceux de 2025 valent donc à compter du 1er avril 2025, une date que le budget de 2026 ne redit pas."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-30"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La page 175 du fichier (156 imprimée) fixe l’entrée en vigueur au 1er avril 2026 sans établir le début des tarifs précédents au 1er avril 2025."
             }
           }
         }
@@ -58,8 +60,8 @@
               "justification": "Les tarifs de 2025 valent jusqu’aux suivants, ceux de 2026, en vigueur le 1er avril 2026 : leur dernier mois est mars 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-11-30"
             }
           }
@@ -77,8 +79,8 @@
               "justification": "Les tarifs de 2025 valent jusqu’aux suivants, ceux de 2026, en vigueur le 1er avril 2026 : leur dernier mois est mars 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-11-30"
             }
           }
@@ -97,8 +99,8 @@
             "justification": "Le tarif fixe quotidien de l’eau d’un compteur de 15 mm, colonne 2025, lu tel quel ; le compteur de 15 mm est la seule taille dont l’encart de la facture d’eau de 2026 donne les redevances résidentielles."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -116,8 +118,8 @@
             "justification": "Le tarif fixe quotidien du supplément d’égout d’un compteur de 15 mm, colonne 2025, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -135,8 +137,8 @@
             "justification": "La redevance annuelle d’eau pour les incendies d’un compteur de 15 mm, colonne 2025, lue telle quelle ; la facture la compte au prorata des jours."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -154,8 +156,8 @@
             "justification": "La redevance annuelle des eaux pluviales d’une maison individuelle ou jumelée urbaine raccordée, colonne 2025, lue telle quelle ; la facture la compte au prorata des jours."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -175,8 +177,8 @@
                 "justification": "Le plafond de la tranche « 0 - 6 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -194,8 +196,8 @@
                 "justification": "Le prix du mètre cube de la tranche « 0 - 6 m3 », colonne 2025, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -215,8 +217,8 @@
                 "justification": "Le plafond de la tranche « >6 - 25 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -234,8 +236,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >6 - 25 m3 », colonne 2025, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -255,8 +257,8 @@
                 "justification": "Le plafond de la tranche « >25 - 180 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -274,8 +276,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >25 - 180 m3 », colonne 2025, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -295,8 +297,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >180 m3 », colonne 2025, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -318,8 +320,8 @@
                 "justification": "Le plafond de la tranche « 0 - 6 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -337,8 +339,8 @@
                 "justification": "Le prix du mètre cube de la tranche « 0 - 6 m3 », colonne 2025, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -358,8 +360,8 @@
                 "justification": "Le plafond de la tranche « >6 - 25 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -377,8 +379,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >6 - 25 m3 », colonne 2025, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -398,8 +400,8 @@
                 "justification": "Le plafond de la tranche « >25 - 180 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -417,8 +419,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >25 - 180 m3 », colonne 2025, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -438,8 +440,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >180 m3 », colonne 2025, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -462,8 +464,8 @@
               "justification": "Les tarifs de la colonne 2026 valent à compter du 1er avril 2026, lu tel quel dans la colonne « Date d’entrée en vigueur »."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-11-30"
             }
           }
@@ -481,8 +483,8 @@
               "justification": "Les tarifs de la colonne 2026 valent à compter du 1er avril 2026, lu tel quel dans la colonne « Date d’entrée en vigueur »."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-11-30"
             }
           }
@@ -502,9 +504,10 @@
               "justification": "Les tarifs de l’eau changent le 1er avril de chaque année : ceux de 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-30"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La page 175 du fichier (156 imprimée) fixe l’entrée en vigueur au 1er avril 2026 sans établir la fin des tarifs en mars 2027."
             }
           }
         },
@@ -521,9 +524,10 @@
               "justification": "Les tarifs de l’eau changent le 1er avril de chaque année : ceux de 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-30"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La page 175 du fichier (156 imprimée) fixe l’entrée en vigueur au 1er avril 2026 sans établir la fin des tarifs en mars 2027."
             }
           }
         }
@@ -541,8 +545,8 @@
             "justification": "Le tarif fixe quotidien de l’eau d’un compteur de 15 mm, colonne 2026, lu tel quel ; le compteur de 15 mm est la seule taille dont l’encart de la facture d’eau de 2026 donne les redevances résidentielles."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -560,8 +564,8 @@
             "justification": "Le tarif fixe quotidien du supplément d’égout d’un compteur de 15 mm, colonne 2026, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -579,8 +583,8 @@
             "justification": "La redevance annuelle d’eau pour les incendies d’un compteur de 15 mm, colonne 2026, lue telle quelle ; la facture la compte au prorata des jours."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -598,8 +602,8 @@
             "justification": "La redevance annuelle des eaux pluviales d’une maison individuelle ou jumelée urbaine raccordée, colonne 2026, lue telle quelle ; la facture la compte au prorata des jours."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -619,8 +623,8 @@
                 "justification": "Le plafond de la tranche « 0 - 6 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -638,8 +642,8 @@
                 "justification": "Le prix du mètre cube de la tranche « 0 - 6 m3 », colonne 2026, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -659,8 +663,8 @@
                 "justification": "Le plafond de la tranche « >6 - 25 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -678,8 +682,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >6 - 25 m3 », colonne 2026, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -699,8 +703,8 @@
                 "justification": "Le plafond de la tranche « >25 - 180 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -718,8 +722,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >25 - 180 m3 », colonne 2026, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -739,8 +743,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >180 m3 », colonne 2026, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -762,8 +766,8 @@
                 "justification": "Le plafond de la tranche « 0 - 6 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -781,8 +785,8 @@
                 "justification": "Le prix du mètre cube de la tranche « 0 - 6 m3 », colonne 2026, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -802,8 +806,8 @@
                 "justification": "Le plafond de la tranche « >6 - 25 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -821,8 +825,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >6 - 25 m3 », colonne 2026, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -842,8 +846,8 @@
                 "justification": "Le plafond de la tranche « >25 - 180 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -861,8 +865,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >25 - 180 m3 », colonne 2026, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }
@@ -882,8 +886,8 @@
                 "justification": "Le prix du mètre cube de la tranche « >180 m3 », colonne 2026, lu tel quel."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
+                "status": "counter-checked",
+                "by": "maintainer",
                 "on": "2026-11-30"
               }
             }

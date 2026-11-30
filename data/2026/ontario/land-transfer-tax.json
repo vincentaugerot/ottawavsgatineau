@@ -17,8 +17,8 @@
             "justification": "Plafond de la première tranche de la valeur de la contrepartie, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -36,8 +36,8 @@
             "justification": "Taux de la première tranche, lu tel quel, écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -57,8 +57,8 @@
             "justification": "Plafond de la deuxième tranche, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -76,8 +76,8 @@
             "justification": "Taux de la deuxième tranche, lu tel quel, écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -97,8 +97,8 @@
             "justification": "Plafond de la troisième tranche, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -116,8 +116,8 @@
             "justification": "Taux de la troisième tranche, lu tel quel, écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -137,8 +137,8 @@
             "justification": "Plafond de la quatrième tranche pour un bien-fonds qui comporte une ou deux habitations unifamiliales, une maison, le seuil de la tranche suivante lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -156,8 +156,8 @@
             "justification": "Taux de la quatrième tranche, au-delà de 400 000 $, lu tel quel, écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -177,8 +177,8 @@
             "justification": "Taux de la dernière tranche d’un bien-fonds qui comporte une ou deux habitations unifamiliales, une maison, au-delà de 2 000 000 $, lu tel quel, écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
+            "status": "counter-checked",
+            "by": "maintainer",
             "on": "2026-11-30"
           }
         }
@@ -198,8 +198,8 @@
         "justification": "Le remboursement maximal des droits de cession d’un acheteur d’un premier logement admissible, lu tel quel ; en deçà, le remboursement rend les droits payés."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
+        "status": "counter-checked",
+        "by": "maintainer",
         "on": "2026-11-30"
       }
     }
