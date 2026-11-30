@@ -15,9 +15,9 @@
         "justification": "Taxe annuelle de la Ville de Gatineau sur l’immatriculation d’un véhicule de promenade de ses résidents en 2026, lue telle quelle ; la SAAQ la perçoit avec l’immatriculation."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   }

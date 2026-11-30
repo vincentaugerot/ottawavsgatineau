@@ -15,9 +15,9 @@
         "justification": "Énergie de la première tranche, en kWh par jour de la période de consommation, lue telle quelle dans la structure du tarif D."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-26"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   },
@@ -37,9 +37,9 @@
               "justification": "Les prix de cette colonne valent à compter du 1er avril 2025, lu tel quel dans son en-tête."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -56,9 +56,9 @@
               "justification": "Les prix de cette colonne valent à compter du 1er avril 2025, lu tel quel dans son en-tête."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -77,9 +77,9 @@
               "justification": "Les prix du 1er avril 2025 valent jusqu’aux prix suivants, ceux du 1er avril 2026 : leur dernier mois est mars 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -96,9 +96,9 @@
               "justification": "Les prix du 1er avril 2025 valent jusqu’aux prix suivants, ceux du 1er avril 2026 : leur dernier mois est mars 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -116,9 +116,9 @@
             "justification": "Frais d’accès au réseau par jour de la période de consommation au 1er avril 2025, lus tels quels (46,154 ¢), écrits en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -135,9 +135,9 @@
             "justification": "Prix du kilowattheure des 40 premiers kWh par jour au 1er avril 2025, lu tel quel, écrit en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -154,9 +154,9 @@
             "justification": "Prix du kilowattheure au-delà des 40 premiers kWh par jour au 1er avril 2025, lu tel quel, écrit en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -176,9 +176,9 @@
               "justification": "Les prix de cette colonne valent à compter du 1er avril 2026, lu tel quel dans son en-tête."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -195,9 +195,9 @@
               "justification": "Les prix de cette colonne valent à compter du 1er avril 2026, lu tel quel dans son en-tête."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -216,9 +216,10 @@
               "justification": "Les tarifs changent le 1er avril de chaque année : les prix du 1er avril 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "Le calendrier cité indique le 1er avril, mais la fréquence annuelle permettant de déduire le 31 mars 2027 figure à l’article 2.6 des Tarifs d’électricité 2026, page imprimée 10 (page 14 du fichier)."
             }
           }
         },
@@ -235,9 +236,10 @@
               "justification": "Les tarifs changent le 1er avril de chaque année : les prix du 1er avril 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "Le calendrier cité indique le 1er avril, mais la fréquence annuelle permettant de déduire le 31 mars 2027 figure à l’article 2.6 des Tarifs d’électricité 2026, page imprimée 10 (page 14 du fichier)."
             }
           }
         }
@@ -255,9 +257,9 @@
             "justification": "Frais d’accès au réseau par jour de la période de consommation au 1er avril 2026, lus tels quels (46,154 ¢), écrits en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -274,9 +276,9 @@
             "justification": "Prix du kilowattheure des 40 premiers kWh par jour au 1er avril 2026, lu tel quel, écrit en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -293,9 +295,9 @@
             "justification": "Prix du kilowattheure au-delà des 40 premiers kWh par jour au 1er avril 2026, lu tel quel, écrit en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }

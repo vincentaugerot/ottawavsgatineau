@@ -18,9 +18,10 @@
               "justification": "Les tarifs 2026 sont en vigueur du 1er janvier au 31 décembre : la période commence en 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La période du 1er janvier au 31 décembre 2026 figure en haut à gauche de la page 1 du fichier, sous le titre « Tarifs 2026 », alors que l’emplacement cité indique le pied de page."
             }
           }
         },
@@ -37,9 +38,10 @@
               "justification": "Les tarifs 2026 sont en vigueur à partir du 1er janvier : le premier mois de la période est janvier."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La période du 1er janvier au 31 décembre 2026 figure en haut à gauche de la page 1 du fichier, sous le titre « Tarifs 2026 », alors que l’emplacement cité indique le pied de page."
             }
           }
         }
@@ -58,9 +60,10 @@
               "justification": "Les tarifs 2026 sont en vigueur jusqu'au 31 décembre : la période finit en 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La période du 1er janvier au 31 décembre 2026 figure en haut à gauche de la page 1 du fichier, sous le titre « Tarifs 2026 », alors que l’emplacement cité indique le pied de page."
             }
           }
         },
@@ -77,9 +80,10 @@
               "justification": "Les tarifs 2026 sont en vigueur jusqu'au 31 décembre : le dernier mois de la période est décembre."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La période du 1er janvier au 31 décembre 2026 figure en haut à gauche de la page 1 du fichier, sous le titre « Tarifs 2026 », alors que l’emplacement cité indique le pied de page."
             }
           }
         }
@@ -97,9 +101,9 @@
             "justification": "Prix de l'abonnement mensuel au tarif régulier, valable du premier au dernier jour d'un mois, lu tel quel ; la page le dit valide sur le réseau d'OC Transpo."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-27"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -116,9 +120,9 @@
             "justification": "Prix d'un passage au tarif régulier payé par le porte-monnaie électronique de la carte Multi, lu tel quel ; il donne une correspondance de deux heures sur OC Transpo et l'O-Train quand la première validation se fait dans un autobus de la STO."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-27"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -135,9 +139,9 @@
             "justification": "Prix de l'abonnement mensuel d'un étudiant à temps complet de 20 ans et moins, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-27"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -154,9 +158,9 @@
             "justification": "Prix d'un passage d'un étudiant de 20 ans et moins payé par le porte-monnaie électronique, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-27"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -175,9 +179,9 @@
         "justification": "Un enfant de 12 ans et moins voyage gratuitement quand il est accompagné d'une personne qui paie son passage : la comparaison suppose l'enfant accompagné ; seul, il paie le tarif étudiant."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   },
@@ -194,9 +198,9 @@
         "justification": "Le tarif étudiant vaut jusqu'à 20 ans, pour un étudiant à temps complet."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   }
