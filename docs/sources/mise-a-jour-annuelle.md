@@ -201,11 +201,47 @@ Les prestations de l'année N se versent de juillet N à juin N+1, sur le revenu
 - Dans l'année : `$.periods`, les quatre trimestres, chacun relu sur sa décision, datée en 2026 de huit à treize jours avant son entrée en vigueur ; le trimestre d'octobre 2026 vient de l'avis d'Enbridge (PDF du 2026-09-22, à une adresse fixe que l'avis suivant remplace : le capturer pendant qu'il est en ligne ; la décision de la CEO du même trimestre, EB-2026-0221, est du 2026-09-24).
 - Interprétation 3 : le frais de transport à Dawn exclu, la fin du trimestre d'octobre, le pouvoir calorifique.
 
-**`ottawa/energy-use.json`** et **`gatineau/energy-use.json`** (5 valeurs chacun, 3.3)
-- Sources : `rncan-bdce-appartements-utilisation-ontario` et `-quebec` (B, la Base de données complète sur la consommation d'énergie de RNCan, secteur résidentiel, appartements, par utilisation finale, année de données 2023).
-- Interprétation 2 : une division de deux nombres publiés ; l'année de données la plus récente que RNCan publie.
+**`ottawa/energy-use.json`** et **`gatineau/energy-use.json`** (10 valeurs chacun : `apartmentAverage`, 3.3, et `houseAverage`, 5.18)
+- Sources : `rncan-bdce-appartements-utilisation-ontario` et `-quebec` (B, la Base de données complète sur la consommation d'énergie de RNCan, secteur résidentiel, appartements, par utilisation finale, année de données 2023, tableau 39), et `rncan-bdce-maisons-utilisation-ontario` et `-quebec` (les maisons unifamiliales, tableau 35, même année).
+- Interprétation 2 : une division de deux nombres publiés ; l'année de données la plus récente que RNCan publie, la même pour les appartements et les maisons.
 
 Le logement lit aussi les taux généraux des trois `sales-tax.json` (plus bas, 5.6) pour les taxes sur les factures d'énergie.
+
+#### Les propriétaires (5.18 ; leurs fichiers de 2027 passent avec 5.5)
+
+Décision du mainteneur du 2026-11-30 ([`../research/proprietaires.md`](../research/proprietaires.md)). Chaque fichier se relit sous des captures du jour ; le format est dans [`../../data/README.md`](../../data/README.md), « Les propriétaires ».
+
+**`ottawa/property-tax.json`** (5 valeurs, 5.18)
+- Sources : `estimation-valeur-imposable-ottawa` (D, [`../methods/valeur-imposable-ottawa.md`](../methods/valeur-imposable-ottawa.md)), qui cite le CSV de l'Indice des prix des logements neufs de Statistique Canada (18-10-0205-01, `--http --csv-where`, comme `statcan-ipln`) : l'indice du mois de la date d'évaluation de la SEFM (janvier 2016 tant que la réévaluation reste reportée : la page des avis de la SEFM dit la date de l'année suivante, `mpac-avis-notifications`) et celui du dernier mois publié, avec `validUntil` au 31 décembre de N ; `ottawa-budget-provisoire-2026` (A, le taux implicite de la maison urbaine moyenne, page 24 du budget provisoire, publié en novembre de N-1) ; `ontario-reglement-400-98` (A, le taux scolaire de N, Lois-en-ligne, version en vigueur au 1er janvier de N) ; `ottawa-facture-finale-impots-fonciers-2026` (A, les frais des déchets, le feuillet de la facture finale de mai de N ; à défaut, le budget adopté, `ottawa-budget-adopte-2026`, « Services des déchets solides – Frais d'utilisation »).
+- Le site refuse l'outil : les taux municipaux de N du règlement de la Ville (ville entière, police, incendie, transport en commun de la zone urbaine) sont sur `ottawa.ca` et `pub-ottawa.escribemeetings.com` (HTTP 403). Le mainteneur les télécharge dans son navigateur ([`telechargement-navigateur.md`](telechargement-navigateur.md)) ; la tâche les capture alors avec `--file` et écrit les taux du règlement à la place de `municipalRate`, sinon le taux implicite du budget, sans redemander.
+- Prix courant et estimation : `assessmentIndex.comparison` (un indice qui vieillit chaque mois). Interprétation 3 : les deux indices (une estimation D).
+
+**`ottawa/water.json`** (45 valeurs, 5.18)
+- Sources : `ottawa-budget-adopte-2026` (A, le budget adopté de N de la Ville, pages « Services de gestion de l'eau potable », « Services des eaux usées » et « Services des eaux pluviales – Frais d'utilisation », adopté en décembre de N-1, sur `documents.ottawa.ca`, qui sert l'outil) ; `estimation-eau-ottawa` (D, [`../methods/eau-ottawa.md`](../methods/eau-ottawa.md)), qui cite l'utilisation résidentielle quotidienne par personne de l'Ontario (Statistique Canada, 38-10-0271-01, une enquête aux deux ans).
+- Dans l'année : `$.periods`, deux périodes (avril N-1 à mars N, avril N à mars N+1) : les tarifs changent le 1er avril, si bien que l'année N lit les colonnes N-1 et N du budget adopté de N.
+- Interprétation 3 : les seuils des tranches comptés par mois (la page `ottawa.ca/facturedeau` qui le dirait refuse l'outil), le début de la période de N-1, la fin de celle de N, la consommation estimée.
+
+**`ontario/land-transfer-tax.json`** (10 valeurs, 5.18)
+- Sources : `ontario-calcul-droits-cession-immobiliere` et `ontario-remboursement-droits-cession-premier-logement` (A, les pages continues du ministère des Finances de l'Ontario) : des taux fixés par la loi, sans indexation, qui se recapturent telles quelles.
+
+**`gatineau/property-tax.json`** (6 valeurs, 5.18)
+- Sources : `gatineau-reglement-994-2025` (A, le règlement de taxation de N de la Ville, adopté en décembre de N-1, un PDF par page utile sur `docweb.gatineau.ca`) ; `mamh-proportions-medianes` (A, le fichier de données du MAMH, la ligne de Gatineau, code 81017, de l'exercice N) ; `gatineau-droits-mutation` (A, la page de la Ville, les facteurs comparatifs de chaque année du rôle).
+- Interprétation 3 : le taux de base pour toute maison (aucune unité de voisinage) ; le facteur scolaire, celui de la première année du rôle. **Un rôle nouveau** entre en vigueur en 2027 (2027 à 2029, marché du 1er juillet 2025) : le facteur scolaire de 2027-2028 est celui de sa première année, et la tâche le dit.
+
+**`quebec/school-tax.json`** (11 valeurs, 5.18)
+- Sources : `quebec-loi-2019-c5` (A, l'exemption de 25 000 $, une loi), `cssps-feuillet-taxe-scolaire-2026-2027` (A, le taux de l'année scolaire en cours et celui de la précédente) et `cssd-taxe-scolaire` (A, l'année scolaire du 1er juillet au 30 juin). Le taux de l'année scolaire N-N+1 est fixé par le gouvernement et publié à la Gazette officielle au plus tard le 15 juin de N ; les centres de services scolaires le reprennent dans leurs feuillets de l'été.
+- Dans l'année : `$.periods`, deux années scolaires (juillet N-1 à juin N, juillet N à juin N+1).
+
+**`gatineau/transfer-duties.json`** (7 valeurs, 5.18)
+- Sources : `gatineau-droits-mutation` (A, la page de la Ville). Les tranches du Québec sont indexées chaque année et publiées à la Gazette officielle (`quebec-tranches-droits-mutation-2027`, celles de 2027 parues le 31 juillet 2026) ; la Ville fixe son taux au-delà de 500 000 $ par règlement.
+- Interprétation 1, mais une hypothèse : un achat fait sous les tranches en vigueur à la fin de l'année (en 2026, depuis le 25 février).
+
+**`quebec/home-buyers.json`** (6 valeurs, 5.18)
+- Sources : `finances-quebec-depenses-fiscales-2025` (A, le montant du crédit pour l'achat d'une première habitation, une mesure permanente) et `finances-quebec-bulletin-2026-2` (A, le crédit remboursable pour l'accès à la propriété, annoncé le 17 avril 2026).
+- Interprétation 3 : le crédit remboursable, tant que sa loi n'est pas trouvée (Revenu Québec et LégisQuébec refusent l'outil ; la loi annuelle des Publications du Québec, une fois adoptée, le remplace).
+
+**`federal/income-tax.json` `$.homeBuyersAmount`** (5.18)
+- Source : `justice-lir-article-118-05` (A, la Loi de l'impôt sur le revenu, à recapturer telle quelle ; le taux est `nonRefundableCreditRate`, plus haut, 5.3).
 
 ### Les taxes de vente et le panier (tâche 5.6 pour 2027)
 
@@ -329,6 +365,25 @@ Sans objet, à recapturer telles quelles : la Loi de l'impôt sur le revenu (art
 | Tarifs de base de 2027 d'Enbridge Gas (CEO, EB-2026-0157) | `ottawa/natural-gas` | décision et ordonnance tarifaire du 2026-11-24, en vigueur le 1er janvier 2027 « on an interim basis » | **Paru** : https://www.rds.oeb.ca/CMWebDrawer/Record/965416/File/document (son annexe A, le tarif 1 de la zone EGD) ; provisoire, en attendant un appel, et appliqué avec le QRAM de janvier 2027 |
 | Avis du tarif 1 d'Enbridge de janvier 2027 | `ottawa/natural-gas` | celui d'octobre 2026, PDF du 2026-09-22 | Attendu, à la même adresse fixe |
 | Base de données complète sur la consommation d'énergie (RNCan), secteur résidentiel, année de données 2024 | `ottawa/energy-use`, `gatineau/energy-use` | les tableaux de 2018 à 2023, sans date | Attendu : `year=2024` répond « Table report could not be obtained » ; sinon, recapturer les tableaux de 2023 |
+
+**Les propriétaires** (décision du mainteneur du 2026-11-30, tâche 5.18 ; état relevé le **2026-11-30** par 5.17, [`../research/proprietaires.md`](../research/proprietaires.md)) :
+
+| Document de 2027 | Fichiers | Parution connue | État au 2026-11-30 |
+|---|---|---|---|
+| Date d'évaluation de la SEFM pour 2027 | `ottawa/property-tax` | page des avis de la SEFM (`mpac-avis-notifications`) | **Paru** : « La date d’évaluation fixée pour 2027 demeure le 1er janvier 2016 » |
+| Indice des prix des logements neufs (Statistique Canada, 18-10-0205-01) | `ottawa/property-tax` | chaque mois, vers le 20 | Le dernier mois publié le jour de la tâche (octobre 2026 au 2026-11-30) |
+| Budget adopté de 2027 de la Ville d'Ottawa (tarifs d'eau du 1er avril 2027, frais des déchets) | `ottawa/water`, `ottawa/property-tax` | budget provisoire en novembre 2026, adopté en décembre 2026 | Attendu : le livre du budget adopté de 2027 sur `documents.ottawa.ca` ; le budget provisoire de 2027 donne la maison urbaine moyenne |
+| Taux d'imposition de 2027 de la Ville d'Ottawa (règlement) | `ottawa/property-tax` | règlement du printemps 2027 (factures finales en mai) | Attendu ; `ottawa.ca` refuse l'outil : téléchargement du mainteneur |
+| Taux scolaire de l'Ontario de 2027 (Règl. 400/98) | `ottawa/property-tax` | une modification du règlement, avant les factures | Attendu |
+| Droits de cession immobilière de l'Ontario | `ontario/land-transfer-tax` | taux fixés par la loi, sans indexation | Sans objet : à recapturer |
+| Règlement de taxation de 2027 de la Ville de Gatineau | `gatineau/property-tax` | adopté en décembre 2026 | Attendu |
+| Rôle de Gatineau de 2027 à 2029 (marché du 1er juillet 2025) et son facteur comparatif de 2027 (MAMH) | `gatineau/property-tax` | rôle déposé ; le fichier du MAMH n'a pas de ligne de 2027 pour Gatineau | Attendu : le facteur de 2027 au fichier du MAMH ; le facteur scolaire de 2027-2028, celui de la première année du nouveau rôle |
+| Taux de la taxe scolaire de 2027-2028 | `quebec/school-tax` | publié à la Gazette officielle au plus tard le 15 juin 2027 | Attendu ; celui de 2026-2027 couvre janvier à juin 2027 |
+| Tranches des droits de mutation de 2027, et les taux de Gatineau au-delà de 500 000 $ | `gatineau/transfer-duties` | les tranches du Québec publiées le 31 juillet 2026 (`quebec-tranches-droits-mutation-2027`) | **Paru** pour les tranches (64 400 $ et 322 600 $) ; les taux de Gatineau de 2027 attendus |
+| Crédit d'impôt remboursable pour l'accès à la propriété (sa loi) | `quebec/home-buyers` | annoncé le 17 avril 2026 (bulletin 2026-2) | Attendu : la loi qui l'adopte |
+| Taux de base fédéral de 2027 | `federal/income-tax` | page des taux de l'ARC | Voir 5.3 |
+| Base de données complète sur la consommation d'énergie (RNCan), maisons unifamiliales, année de données 2024 | `ottawa/energy-use`, `gatineau/energy-use` | comme les appartements, plus haut | Attendu |
+| Utilisation de l'eau potable (Statistique Canada, 38-10-0271-01), année 2026 | `ottawa/water` | une enquête aux deux ans | Sans objet : l'année 2024 reste la plus récente |
 
 ### 5.6 Les taxes de vente et le panier
 

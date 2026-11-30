@@ -1,0 +1,103 @@
+{
+  "year": 2026,
+  "jurisdiction": "ottawa",
+  "subject": "property-tax",
+  "assessmentIndex": {
+    "valuationDate": {
+      "value": 99.0,
+      "citation": {
+        "source": "estimation-valeur-imposable-ottawa",
+        "quote": "\"2016-01\";\"Ottawa-Gatineau, partie Ontario, Ontario/Québec\";\"2011S050335505\";\"Total (maison et terrain)\";\"Indice, 201612=100\";\"347\";\"unités\";\"0\";\"v111955493\";\"18.1\";\"99.0\";\"\";\"\";\"\";\"1\"",
+        "location": "Tableau 18-10-0205-01 de Statistique Canada, « Indice des prix des logements neufs, mensuel », ligne « 2016-01 », « Ottawa-Gatineau, partie Ontario », « Total (maison et terrain) », colonne « VALEUR »",
+        "capture": "2026-11-30-statcan-ipln-ottawa-gatineau",
+        "recordedOn": "2026-11-30",
+        "interpretation": {
+          "level": 3,
+          "justification": "Notre estimation de la valeur imposable d’une maison d’Ottawa en 2026 : l’évaluation de la SEFM est la valeur au 1er janvier 2016, et le prix de la maison se ramène à cette date par l’Indice des prix des logements neufs de la partie ontarienne d’Ottawa-Gatineau, maison et terrain, de janvier 2016 (99,0), le mois de la date d’évaluation, lu tel quel (méthode docs/methods/valeur-imposable-ottawa.md)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-30"
+        }
+      }
+    },
+    "comparison": {
+      "value": 161.9,
+      "citation": {
+        "source": "estimation-valeur-imposable-ottawa",
+        "quote": "\"2026-10\";\"Ottawa-Gatineau, partie Ontario, Ontario/Québec\";\"2011S050335505\";\"Total (maison et terrain)\";\"Indice, 201612=100\";\"347\";\"unités\";\"0\";\"v111955493\";\"18.1\";\"161.9\";\"\";\"\";\"\";\"1\"",
+        "location": "Tableau 18-10-0205-01 de Statistique Canada, « Indice des prix des logements neufs, mensuel », ligne « 2026-10 », « Ottawa-Gatineau, partie Ontario », « Total (maison et terrain) », colonne « VALEUR », le dernier mois publié à la capture",
+        "capture": "2026-11-30-statcan-ipln-ottawa-gatineau",
+        "recordedOn": "2026-11-30",
+        "interpretation": {
+          "level": 3,
+          "justification": "Notre estimation de la valeur imposable d’une maison d’Ottawa en 2026 : le prix de la maison, supposé d’aujourd’hui, est multiplié par l’indice de janvier 2016 et divisé par celui du dernier mois publié, octobre 2026 (161,9), lu tel quel ; un indice qui vieillit chaque mois, valable jusqu’à la fin de l’année (méthode docs/methods/valeur-imposable-ottawa.md)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-30"
+        },
+        "validUntil": "2026-12-31"
+      }
+    }
+  },
+  "municipalRate": {
+    "value": 0.011067,
+    "citation": {
+      "source": "ottawa-budget-provisoire-2026",
+      "quote": "Maison en zone urbaine Maison en zone rurale (ZRA)1 Maison en zone rurale (ZRB)2 Propriété commerciale Évaluation moyenne 415 000 $ Évaluation moyenne 415 000 $ Évaluation moyenne 415 000 $ Évaluation moyenne 460 000 $ Imposition en 2026 4 593 $",
+      "location": "Page 24, tableau 1 « Incidence de la hausse de l’impôt foncier (en dollars) », colonne « Maison en zone urbaine », lignes « Évaluation moyenne » et « Imposition en 2026 »",
+      "capture": "2026-11-30-ottawa-budget-2026-maison-moyenne",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 2,
+        "justification": "Le taux municipal implicite d’une maison de la zone urbaine en 2026 : l’impôt municipal de la maison urbaine moyenne, 4 593 $, divisé par son évaluation moyenne, 415 000 $, soit 0,0110675, arrondi à six décimales ; il compte les taux de la ville entière, de la police, de l’incendie et du transport en commun de la zone urbaine, sans la part scolaire, à défaut des taux du règlement de 2026 que ottawa.ca refuse à l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  },
+  "educationRate": {
+    "value": 0.00153,
+    "citation": {
+      "source": "ontario-reglement-400-98",
+      "quote": "1. (1) Pour 2026, le taux des impôts scolaires applicable aux biens résidentiels est prescrit comme étant égal à 0,153 % de la valeur imposable du bien.",
+      "location": "Article 1, paragraphe (1), « Biens résidentiels », version en vigueur le 1er janvier 2026",
+      "capture": "2026-11-30-ontario-taux-scolaires-reglement-400-98",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 1,
+        "justification": "Le taux scolaire de 2026 d’un bien résidentiel de l’Ontario, lu tel quel, 0,153 % écrit en fraction."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  },
+  "solidWasteCharge": {
+    "value": 267,
+    "citation": {
+      "source": "ottawa-facture-finale-impots-fonciers-2026",
+      "quote": "L’impôt foncier comprend des frais pour les déchets solides : 267 $/année pour les déchets ménagers en bordure de rue et 184 $/année pour les propriétés à logements multiples.",
+      "location": "Encadré « Déchets solides » du feuillet de la facture finale de 2026",
+      "capture": "2026-11-30-ottawa-facture-finale-impots-fonciers-2026",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 1,
+        "justification": "Les frais annuels des déchets solides d’une maison, collectée en bordure de rue, que le compte d’impôt foncier de 2026 ajoute, lus tels quels."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  }
+}

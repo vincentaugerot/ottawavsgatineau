@@ -1,0 +1,119 @@
+{
+  "year": 2026,
+  "jurisdiction": "gatineau",
+  "subject": "property-tax",
+  "comparativeFactor": {
+    "value": 1.02,
+    "citation": {
+      "source": "mamh-proportions-medianes",
+      "quote": "81017,2026,Gatineau,V,98.00,1.02,3",
+      "location": "Fichier de données de l’outil « Trouver la proportion médiane d’un rôle d’évaluation », ligne de Gatineau (81017) pour l’exercice 2026, colonne « FacteurComparatif »",
+      "capture": "2026-11-30-mamh-proportions-medianes",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 1,
+        "justification": "Le facteur comparatif du rôle de Gatineau pour l’exercice 2026, lu tel quel ; la valeur au rôle d’une maison est son prix divisé par ce facteur, le prix étant supposé sa valeur marchande (décision du mainteneur du 2026-11-30, tâche 5.17)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  },
+  "schoolComparativeFactor": {
+    "value": 1.0,
+    "citation": {
+      "source": "gatineau-droits-mutation",
+      "quote": "Les facteurs en vigueur pour la Ville de Gatineau sont les suivants : 1,00 pour 2024",
+      "location": "Section « Facteur comparatif », le facteur de 2024",
+      "capture": "2026-11-30-gatineau-droits-mutation-2026",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 3,
+        "justification": "Le facteur qui fait de la valeur au rôle la valeur uniformisée de la taxe scolaire : celui de la première année du rôle de 2024 à 2026, 1,00, que le MAMH dit servir au compte de taxes scolaires, sans l’étalement de la variation que la loi permet (décision du mainteneur du 2026-11-30, tâche 5.17)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  },
+  "baseRate": {
+    "value": 0.005224,
+    "citation": {
+      "source": "gatineau-reglement-994-2025",
+      "quote": "1. Le taux de base est fixé à 5,224 $ par 1 000 $ d’évaluation.",
+      "location": "Règlement numéro 994-2025, page 2, article 1",
+      "capture": "2026-11-30-gatineau-reglement-994-2025-page-2",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 3,
+        "justification": "Le taux de la taxe foncière générale d’une maison : le taux de base de 2026, 5,224 $ par 1 000 $ écrit en fraction, pour toute maison, faute de connaître son unité de voisinage, dont les 1 092 taux de l’annexe I vont de 1,613 $ à 7,544 $ et ont une médiane proche du taux de base (décision du mainteneur du 2026-11-30, tâche 5.17)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  },
+  "transitRate": {
+    "value": 0.001417,
+    "citation": {
+      "source": "gatineau-reglement-994-2025",
+      "quote": "11. La taxe foncière spéciale pour défrayer le coût de la contribution de la Ville au déficit d’exploitation de la Société de transport de l’Outaouais pour le transport en commun au taux de 1,417 $ par 1 000 $ d’évaluation",
+      "location": "Règlement numéro 994-2025, page 3, article 11",
+      "capture": "2026-11-30-gatineau-reglement-994-2025-page-3",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 1,
+        "justification": "Le taux de la taxe foncière spéciale de la STO en 2026, sur tous les immeubles imposables, lu tel quel, 1,417 $ par 1 000 $ écrit en fraction."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  },
+  "debtRate": {
+    "value": 0.00083,
+    "citation": {
+      "source": "gatineau-reglement-994-2025",
+      "quote": "12. La taxe foncière spéciale de la Ville de Gatineau pour défrayer le coût du service de la dette au taux de 0,830 $ par 1 000 $ d’évaluation",
+      "location": "Règlement numéro 994-2025, page 3, article 12",
+      "capture": "2026-11-30-gatineau-reglement-994-2025-page-3",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 1,
+        "justification": "Le taux de la taxe foncière spéciale du service de la dette en 2026, sur tous les immeubles imposables, lu tel quel, 0,830 $ par 1 000 $ écrit en fraction."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  },
+  "residualMaterialsCharge": {
+    "value": 178.83,
+    "citation": {
+      "source": "gatineau-reglement-994-2025",
+      "quote": "16. Une compensation annuelle de 178,83 $ pour chaque local ou unité de logement",
+      "location": "Règlement numéro 994-2025, page 5, article 16",
+      "capture": "2026-11-30-gatineau-reglement-994-2025-page-5",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 1,
+        "justification": "La compensation annuelle des matières résiduelles d’un logement en 2026, une par maison, lue telle quelle."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  }
+}

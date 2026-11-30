@@ -3727,7 +3727,7 @@ HardSlice à l'épreuve : rien (recherche).
 
 ### 5.18 Données 2026 : les propriétaires
 
-- [ ] À faire, après 5.17.
+- [x] Fait le 2026-11-30.
 
 Contexte : les valeurs de la fin de `docs/research/proprietaires.md`, selon la décision du mainteneur (5.17).
 
@@ -3741,6 +3741,56 @@ Travail :
 Critères d'acceptation : chaque valeur citée et capturée, chaque citation retrouvée dans sa capture par les tests ; le catalogue valide au démarrage ; les réponses de 2026 identiques (le test de 5.2, hors de l'empreinte de l'édition) ; le check réussit.
 
 HardSlice à l'épreuve : rien (données).
+
+#### Résultat
+
+- **Les fichiers de la décision**, au format de la section « Les propriétaires » de [`../../data/README.md`](../../data/README.md) : sept sujets nouveaux, 90 valeurs, et 11 valeurs ajoutées à trois fichiers existants, toutes `captured` par `agent`, chaque citation retrouvée dans le `text.txt` de sa capture du 2026-11-30 (`ReferenceDataTests`). Aucune capture nouvelle : celles de 5.17 suffisent.
+- **Les taux municipaux d'Ottawa** : `/root/ovg-captures/` était vide au début de la tâche ; `municipalRate` est donc le taux implicite de la maison urbaine moyenne du budget provisoire (A, 2), et la période des tranches d'eau le mois (interprétation 3), comme la décision le prévoit, sans redemander.
+- **Deux sources D** au registre (242 sources), avec leurs méthodes : `estimation-valeur-imposable-ottawa` ([`../methods/valeur-imposable-ottawa.md`](../methods/valeur-imposable-ottawa.md)) et `estimation-eau-ottawa` ([`../methods/eau-ottawa.md`](../methods/eau-ottawa.md)). Chaque valeur estimée cite la source D et la capture de Statistique Canada dont elle copie la ligne, interprétation 3 (`Estimates`).
+- **La table des valeurs** :
+
+| Chemin | Valeur | Source | Capture (`2026-11-30-…`) | Interprétation |
+|---|---|---|---|---|
+| `ottawa/property-tax` `$.assessmentIndex.valuationDate` | 99,0 | `estimation-valeur-imposable-ottawa` (D) | `statcan-ipln-ottawa-gatineau` | 3, l'indice de janvier 2016, mois de la date d'évaluation |
+| `ottawa/property-tax` `$.assessmentIndex.comparison` | 161,9 | `estimation-valeur-imposable-ottawa` (D) | `statcan-ipln-ottawa-gatineau` | 3, octobre 2026, `validUntil` 2026-12-31 |
+| `ottawa/property-tax` `$.municipalRate` | 0,011067 | `ottawa-budget-provisoire-2026` | `ottawa-budget-2026-maison-moyenne` | 2, 4 593 $ / 415 000 $, arrondi à six décimales |
+| `ottawa/property-tax` `$.educationRate` | 0,00153 | `ontario-reglement-400-98` | `ontario-taux-scolaires-reglement-400-98` | 1 |
+| `ottawa/property-tax` `$.solidWasteCharge` | 267 | `ottawa-facture-finale-impots-fonciers-2026` | `ottawa-facture-finale-impots-fonciers-2026` | 1 |
+| `ottawa/water` `$.periods[0]`, `[1]` `.effectiveFrom`, `.effectiveUntil` | 2025-04 à 2026-03, 2026-04 à 2027-03 | `ottawa-budget-adopte-2026` | `ottawa-budget-adopte-2026-eau-potable` | 3 pour avril 2025 et mars 2027 (le 1er avril de chaque année), 2 pour mars 2026, 1 pour avril 2026 |
+| `ottawa/water` `$.periods[*].dailyWaterCharge` | 0,375 puis 0,385 | `ottawa-budget-adopte-2026` | `ottawa-budget-adopte-2026-eau-potable` | 1, compteur de 15 mm, colonnes 2025 et 2026 |
+| `ottawa/water` `$.periods[*].dailyWastewaterCharge` | 0,337 puis 0,354 | `ottawa-budget-adopte-2026` | `ottawa-budget-adopte-2026-eaux-usees` | 1 |
+| `ottawa/water` `$.periods[*].annualFireCharge` | 54,21 puis 55,67 | `ottawa-budget-adopte-2026` | `ottawa-budget-adopte-2026-eau-potable` | 1 |
+| `ottawa/water` `$.periods[*].annualStormwaterCharge` | 235,10 puis 252,97 | `ottawa-budget-adopte-2026` | `ottawa-budget-adopte-2026-eaux-pluviales` | 1, maison individuelle ou jumelée urbaine raccordée |
+| `ottawa/water` `$.periods[*].waterBlocks[*]` | `upTo` 6, 25, 180 ; `price` 0,94, 1,86, 2,05, 2,29 puis 0,96, 1,91, 2,10, 2,35 | `ottawa-budget-adopte-2026` | `ottawa-budget-adopte-2026-eau-potable` | `upTo` 3 (le mois), `price` 1 |
+| `ottawa/water` `$.periods[*].wastewaterBlocks[*]` | `upTo` 6, 25, 180 ; `price` 0,88, 1,76, 1,94, 2,18 puis 0,92, 1,85, 2,03, 2,29 | `ottawa-budget-adopte-2026` | `ottawa-budget-adopte-2026-eaux-usees` | `upTo` 3, `price` 1 |
+| `ottawa/water` `$.residentialDailyUsePerPerson` | 184 | `estimation-eau-ottawa` (D) | `statcan-utilisation-eau-potable-2024` | 3 |
+| `ontario/land-transfer-tax` `$.brackets[*]` | `upTo` 55 000, 250 000, 400 000, 2 000 000 ; `rate` 0,005, 0,01, 0,015, 0,02, 0,025 | `ontario-calcul-droits-cession-immobiliere` | `ontario-calcul-droits-cession-immobiliere` | 1, le bien-fonds d'une ou deux habitations unifamiliales |
+| `ontario/land-transfer-tax` `$.firstTimeBuyerRefundMaximum` | 4 000 | `ontario-remboursement-droits-cession-premier-logement` | `ontario-remboursement-premier-logement` | 1 |
+| `gatineau/property-tax` `$.comparativeFactor` | 1,02 | `mamh-proportions-medianes` | `mamh-proportions-medianes` | 1 |
+| `gatineau/property-tax` `$.schoolComparativeFactor` | 1,00 | `gatineau-droits-mutation` | `gatineau-droits-mutation-2026` | 3, celui de la première année du rôle |
+| `gatineau/property-tax` `$.baseRate` | 0,005224 | `gatineau-reglement-994-2025` | `gatineau-reglement-994-2025-page-2` | 3, pour toute maison |
+| `gatineau/property-tax` `$.transitRate`, `$.debtRate` | 0,001417, 0,00083 | `gatineau-reglement-994-2025` | `gatineau-reglement-994-2025-page-3` | 1 |
+| `gatineau/property-tax` `$.residualMaterialsCharge` | 178,83 | `gatineau-reglement-994-2025` | `gatineau-reglement-994-2025-page-5` | 1 |
+| `quebec/school-tax` `$.exemption` | 25 000 | `quebec-loi-2019-c5` | `quebec-loi-2019-c5-page-5` | 1 |
+| `quebec/school-tax` `$.periods[*].effectiveFrom`, `.effectiveUntil` | 2025-07 à 2026-06, 2026-07 à 2027-06 | `cssd-taxe-scolaire` | `cssd-taxe-scolaire` | 2, l'année scolaire du 1er juillet au 30 juin |
+| `quebec/school-tax` `$.periods[*].rate` | 0,0008423 puis 0,0007899 | `cssps-feuillet-taxe-scolaire-2026-2027` | `cssps-feuillet-taxe-scolaire-2026-2027` | 1 |
+| `gatineau/transfer-duties` `$.brackets[*]` | `upTo` 62 900, 315 000, 500 000 ; `rate` 0,005, 0,01, 0,015, 0,03 | `gatineau-droits-mutation` | `gatineau-droits-mutation-2026` | 1, les tranches du 25 février 2026 |
+| `quebec/home-buyers` `$.firstHomeAmount` | 10 000 | `finances-quebec-depenses-fiscales-2025` | `finances-quebec-depenses-fiscales-2025-page-293` | 1 |
+| `quebec/home-buyers` `$.propertyAccessCredit` | `fullRefundUpTo` 5 000, `partialRefundAmount` 3 500, `partialRefundRate` 0,25, `reductionThreshold` 750 000, `reductionRate` 0,0235 | `finances-quebec-bulletin-2026-2` | `finances-quebec-bulletin-2026-2-page-3` | 3, annoncé, sa loi non trouvée |
+| `federal/income-tax` `$.homeBuyersAmount` | 10 000 | `justice-lir-article-118-05` | `justice-lir-article-118-05` | 1 |
+| `ottawa/energy-use` `$.houseAverage` | 66,37, 17,35, 10,49, 3,66, 4,06 GJ | `rncan-bdce-maisons-utilisation-ontario` | `rncan-bdce-maisons-utilisation-ontario` | 2, le PJ de 2023 / 3 251,3 milliers de ménages |
+| `gatineau/energy-use` `$.houseAverage` | 67,01, 15,16, 16,90, 5,96, 4,22 GJ | `rncan-bdce-maisons-utilisation-quebec` | `rncan-bdce-maisons-utilisation-quebec` | 2, le PJ de 2023 / 1 728,1 milliers de ménages |
+
+- **Ce qui n'est pas dans les données** : les tranches de Gatineau du 1er janvier au 24 février 2026 (un achat supposé fait après) ; les unités de voisinage, les taxes de secteur et les compensations de Gatineau ; les taux de la zone rurale d'Ottawa ; l'assurance habitation ; un prix de maison par défaut. Le CIOCEIF et le crédit pour solidarité n'ont pas de valeur nouvelle.
+- **Les réponses de 2026** : celles de `GET /comparisons`, des foyers types, des quartiers, des villes, de la liste d'attente et du document OpenAPI sont identiques (`ResponsesTests`). Seule celle de `GET /sources?year=2026` change, et c'est voulu : elle liste les citations des fichiers de l'année. Son fichier, `tests/OttawaVsGatineau.IntegrationTests/Features/Sources/GetSources/Responses/sources-2026.txt`, est régénéré : 17 sources et leurs citations de plus (les sources citées pour la première fois), 1 citation de plus de `finances-quebec-depenses-fiscales-2025` et 44 de plus de `ottawa-budget-adopte-2026`, aucune citation existante changée ni retirée, et les sources déjà listées gardent leur ordre. La page `/fr/methode/sources/` les montre et tient son budget de poids (`pnpm --dir web build` puis `test`).
+- **Les tests qui exigent que chaque valeur d'un fichier soit lue** (`TaxationReferenceTests`, `HousingReferenceTests`) écartent les valeurs que seul le propriétaire lira (`$.homeBuyersAmount`, `$.houseAverage.`) : aucune traduction ne les lit encore, le calcul ne change donc pas. `ReferenceDataTests` connaît les deux sources D nouvelles.
+- Aucune entrée au journal de HardSlice (des données, des méthodes et des tests de données).
+
+#### Ce qui change les tâches suivantes
+
+- **5.19** : chaque ligne d'un cas lit ces valeurs telles quelles ; la valeur imposable d'Ottawa garde le rapport 99,0 / 161,9 entier, à arrondir selon la règle que la feuille fixe. Le remboursement de l'Ontario rend les droits payés jusqu'à 4 000 $. Le crédit remboursable du Québec est 100 % des 5 000 premiers dollars de droits, plus 25 % des 3 500 suivants, moins 2,35 % de la base au-delà de 750 000 $.
+- **5.20** : `HousingReference` (ou le module du propriétaire) lit les sept fichiers, `$.houseAverage` et `$.homeBuyersAmount`, et vérifie que les périodes de `ottawa/water` et de `quebec/school-tax` couvrent l'année ; les tests ci-dessus retirent alors leur filtre des valeurs du propriétaire. Une ligne qui lit `assessmentIndex.comparison` s'affiche « À confirmer » après le 31 décembre 2026.
+- **5.5 (2027)** : les fichiers des propriétaires passent avec ceux du logement, selon la section « Les propriétaires » de [`../sources/mise-a-jour-annuelle.md`](../sources/mise-a-jour-annuelle.md) (sa procédure, section 6, et son calendrier, section 7) ; les taux d'Ottawa de 2027 attendent le téléchargement du mainteneur.
 
 ### 5.19 Cas de référence et oracles 2026 : les propriétaires
 

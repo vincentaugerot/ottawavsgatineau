@@ -1,0 +1,914 @@
+{
+  "year": 2026,
+  "jurisdiction": "ottawa",
+  "subject": "water",
+  "periods": [
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2025,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "0 - 6 m3 0,92 0,94 0,96 2,7% 4,8% 1 avr. 2026",
+            "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+            "recordedOn": "2026-11-30",
+            "interpretation": {
+              "level": 3,
+              "justification": "Les tarifs de l’eau de la Ville changent le 1er avril de chaque année, la date d’entrée en vigueur de ceux de 2026 : ceux de 2025 valent donc à compter du 1er avril 2025, une date que le budget de 2026 ne redit pas."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-30"
+            }
+          }
+        },
+        "month": {
+          "value": 4,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "0 - 6 m3 0,92 0,94 0,96 2,7% 4,8% 1 avr. 2026",
+            "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+            "recordedOn": "2026-11-30",
+            "interpretation": {
+              "level": 3,
+              "justification": "Les tarifs de l’eau de la Ville changent le 1er avril de chaque année, la date d’entrée en vigueur de ceux de 2026 : ceux de 2025 valent donc à compter du 1er avril 2025, une date que le budget de 2026 ne redit pas."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-30"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "0 - 6 m3 0,92 0,94 0,96 2,7% 4,8% 1 avr. 2026",
+            "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+            "recordedOn": "2026-11-30",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs de 2025 valent jusqu’aux suivants, ceux de 2026, en vigueur le 1er avril 2026 : leur dernier mois est mars 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-30"
+            }
+          }
+        },
+        "month": {
+          "value": 3,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "0 - 6 m3 0,92 0,94 0,96 2,7% 4,8% 1 avr. 2026",
+            "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+            "recordedOn": "2026-11-30",
+            "interpretation": {
+              "level": 2,
+              "justification": "Les tarifs de 2025 valent jusqu’aux suivants, ceux de 2026, en vigueur le 1er avril 2026 : leur dernier mois est mars 2026."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-30"
+            }
+          }
+        }
+      },
+      "dailyWaterCharge": {
+        "value": 0.375,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "15 mm 0,37 0,375 0,385 2,7% 4,8% 1 avr. 2026",
+          "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarifs quotidien fixes - par mètre », ligne « 15 mm », colonne « Tarif en $ 2025 »",
+          "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+          "recordedOn": "2026-11-30",
+          "interpretation": {
+            "level": 1,
+            "justification": "Le tarif fixe quotidien de l’eau d’un compteur de 15 mm, colonne 2025, lu tel quel ; le compteur de 15 mm est la seule taille dont l’encart de la facture d’eau de 2026 donne les redevances résidentielles."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-30"
+          }
+        }
+      },
+      "dailyWastewaterCharge": {
+        "value": 0.337,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "15 mm 0,33 0,337 0,354 4,9% 8,0% 1 avr. 2026",
+          "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarifs quotidien fixes - par mètre », ligne « 15 mm », colonne « Tarif en $ 2025 »",
+          "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+          "recordedOn": "2026-11-30",
+          "interpretation": {
+            "level": 1,
+            "justification": "Le tarif fixe quotidien du supplément d’égout d’un compteur de 15 mm, colonne 2025, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-30"
+          }
+        }
+      },
+      "annualFireCharge": {
+        "value": 54.21,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "15 mm 52,63 54,21 55,67 2,7% 5,8% 1 avr. 2026",
+          "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Redevances d'eau – incendies, Coût annuel selon la taille du compteur », ligne « 15 mm », colonne « Tarif en $ 2025 »",
+          "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+          "recordedOn": "2026-11-30",
+          "interpretation": {
+            "level": 1,
+            "justification": "La redevance annuelle d’eau pour les incendies d’un compteur de 15 mm, colonne 2025, lue telle quelle ; la facture la compte au prorata des jours."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-30"
+          }
+        }
+      },
+      "annualStormwaterCharge": {
+        "value": 235.1,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "Propriétés résidentielles raccordées Maison individuelle/maison jumelée urbaine 209,91 235,10 252,97 7,6 % 20,5 % 1 avr. 2026",
+          "location": "Page 187, tableau « Services des eaux pluviales – Frais d'utilisation », « Propriétés résidentielles raccordées », ligne « Maison individuelle/maison jumelée urbaine », colonne « Tarif en $ 2025 »",
+          "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-pluviales",
+          "recordedOn": "2026-11-30",
+          "interpretation": {
+            "level": 1,
+            "justification": "La redevance annuelle des eaux pluviales d’une maison individuelle ou jumelée urbaine raccordée, colonne 2025, lue telle quelle ; la facture la compte au prorata des jours."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-30"
+          }
+        }
+      },
+      "waterBlocks": [
+        {
+          "upTo": {
+            "value": 6,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": "0 - 6 m3 0,92 0,94 0,96",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « 0 - 6 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « 0 - 6 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 0.94,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": "0 - 6 m3 0,92 0,94 0,96",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « 0 - 6 m3 », colonne « Tarif en $ 2025 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « 0 - 6 m3 », colonne 2025, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 25,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">6 - 25 m3 1,83 1,86 1,91",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >6 - 25 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « >6 - 25 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 1.86,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">6 - 25 m3 1,83 1,86 1,91",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >6 - 25 m3 », colonne « Tarif en $ 2025 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >6 - 25 m3 », colonne 2025, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 180,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">25 - 180 m3 2,01 2,05 2,10",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >25 - 180 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « >25 - 180 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 2.05,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">25 - 180 m3 2,01 2,05 2,10",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >25 - 180 m3 », colonne « Tarif en $ 2025 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >25 - 180 m3 », colonne 2025, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "price": {
+            "value": 2.29,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">180 m3 2,24 2,29 2,35",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >180 m3 », colonne « Tarif en $ 2025 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >180 m3 », colonne 2025, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        }
+      ],
+      "wastewaterBlocks": [
+        {
+          "upTo": {
+            "value": 6,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": "0 - 6 m3 0,86 0,88 0,92",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « 0 - 6 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « 0 - 6 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 0.88,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": "0 - 6 m3 0,86 0,88 0,92",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « 0 - 6 m3 », colonne « Tarif en $ 2025 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « 0 - 6 m3 », colonne 2025, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 25,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">6 - 25 m3 1,71 1,76 1,85",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >6 - 25 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « >6 - 25 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 1.76,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">6 - 25 m3 1,71 1,76 1,85",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >6 - 25 m3 », colonne « Tarif en $ 2025 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >6 - 25 m3 », colonne 2025, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 180,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">25 - 180 m3 1,88 1,94 2,03",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >25 - 180 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « >25 - 180 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 1.94,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">25 - 180 m3 1,88 1,94 2,03",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >25 - 180 m3 », colonne « Tarif en $ 2025 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >25 - 180 m3 », colonne 2025, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "price": {
+            "value": 2.18,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">180 m3 2,12 2,18 2,29",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >180 m3 », colonne « Tarif en $ 2025 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >180 m3 », colonne 2025, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "effectiveFrom": {
+        "year": {
+          "value": 2026,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "0 - 6 m3 0,92 0,94 0,96 2,7% 4,8% 1 avr. 2026",
+            "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+            "recordedOn": "2026-11-30",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de la colonne 2026 valent à compter du 1er avril 2026, lu tel quel dans la colonne « Date d’entrée en vigueur »."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-30"
+            }
+          }
+        },
+        "month": {
+          "value": 4,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "0 - 6 m3 0,92 0,94 0,96 2,7% 4,8% 1 avr. 2026",
+            "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+            "recordedOn": "2026-11-30",
+            "interpretation": {
+              "level": 1,
+              "justification": "Les tarifs de la colonne 2026 valent à compter du 1er avril 2026, lu tel quel dans la colonne « Date d’entrée en vigueur »."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-30"
+            }
+          }
+        }
+      },
+      "effectiveUntil": {
+        "year": {
+          "value": 2027,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "0 - 6 m3 0,92 0,94 0,96 2,7% 4,8% 1 avr. 2026",
+            "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+            "recordedOn": "2026-11-30",
+            "interpretation": {
+              "level": 3,
+              "justification": "Les tarifs de l’eau changent le 1er avril de chaque année : ceux de 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-30"
+            }
+          }
+        },
+        "month": {
+          "value": 3,
+          "citation": {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "0 - 6 m3 0,92 0,94 0,96 2,7% 4,8% 1 avr. 2026",
+            "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », colonne « Date d'entrée en vigueur »",
+            "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+            "recordedOn": "2026-11-30",
+            "interpretation": {
+              "level": 3,
+              "justification": "Les tarifs de l’eau changent le 1er avril de chaque année : ceux de 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-11-30"
+            }
+          }
+        }
+      },
+      "dailyWaterCharge": {
+        "value": 0.385,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "15 mm 0,37 0,375 0,385 2,7% 4,8% 1 avr. 2026",
+          "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarifs quotidien fixes - par mètre », ligne « 15 mm », colonne « Tarif en $ 2026 »",
+          "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+          "recordedOn": "2026-11-30",
+          "interpretation": {
+            "level": 1,
+            "justification": "Le tarif fixe quotidien de l’eau d’un compteur de 15 mm, colonne 2026, lu tel quel ; le compteur de 15 mm est la seule taille dont l’encart de la facture d’eau de 2026 donne les redevances résidentielles."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-30"
+          }
+        }
+      },
+      "dailyWastewaterCharge": {
+        "value": 0.354,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "15 mm 0,33 0,337 0,354 4,9% 8,0% 1 avr. 2026",
+          "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarifs quotidien fixes - par mètre », ligne « 15 mm », colonne « Tarif en $ 2026 »",
+          "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+          "recordedOn": "2026-11-30",
+          "interpretation": {
+            "level": 1,
+            "justification": "Le tarif fixe quotidien du supplément d’égout d’un compteur de 15 mm, colonne 2026, lu tel quel."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-30"
+          }
+        }
+      },
+      "annualFireCharge": {
+        "value": 55.67,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "15 mm 52,63 54,21 55,67 2,7% 5,8% 1 avr. 2026",
+          "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Redevances d'eau – incendies, Coût annuel selon la taille du compteur », ligne « 15 mm », colonne « Tarif en $ 2026 »",
+          "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+          "recordedOn": "2026-11-30",
+          "interpretation": {
+            "level": 1,
+            "justification": "La redevance annuelle d’eau pour les incendies d’un compteur de 15 mm, colonne 2026, lue telle quelle ; la facture la compte au prorata des jours."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-30"
+          }
+        }
+      },
+      "annualStormwaterCharge": {
+        "value": 252.97,
+        "citation": {
+          "source": "ottawa-budget-adopte-2026",
+          "quote": "Propriétés résidentielles raccordées Maison individuelle/maison jumelée urbaine 209,91 235,10 252,97 7,6 % 20,5 % 1 avr. 2026",
+          "location": "Page 187, tableau « Services des eaux pluviales – Frais d'utilisation », « Propriétés résidentielles raccordées », ligne « Maison individuelle/maison jumelée urbaine », colonne « Tarif en $ 2026 »",
+          "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-pluviales",
+          "recordedOn": "2026-11-30",
+          "interpretation": {
+            "level": 1,
+            "justification": "La redevance annuelle des eaux pluviales d’une maison individuelle ou jumelée urbaine raccordée, colonne 2026, lue telle quelle ; la facture la compte au prorata des jours."
+          },
+          "verification": {
+            "status": "captured",
+            "by": "agent",
+            "on": "2026-11-30"
+          }
+        }
+      },
+      "waterBlocks": [
+        {
+          "upTo": {
+            "value": 6,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": "0 - 6 m3 0,92 0,94 0,96",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « 0 - 6 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « 0 - 6 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 0.96,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": "0 - 6 m3 0,92 0,94 0,96",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « 0 - 6 m3 », colonne « Tarif en $ 2026 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « 0 - 6 m3 », colonne 2026, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 25,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">6 - 25 m3 1,83 1,86 1,91",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >6 - 25 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « >6 - 25 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 1.91,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">6 - 25 m3 1,83 1,86 1,91",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >6 - 25 m3 », colonne « Tarif en $ 2026 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >6 - 25 m3 », colonne 2026, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 180,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">25 - 180 m3 2,01 2,05 2,10",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >25 - 180 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « >25 - 180 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 2.1,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">25 - 180 m3 2,01 2,05 2,10",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >25 - 180 m3 », colonne « Tarif en $ 2026 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >25 - 180 m3 », colonne 2026, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "price": {
+            "value": 2.35,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">180 m3 2,24 2,29 2,35",
+              "location": "Page 175, tableau « Services de gestion de l'eau potable – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >180 m3 », colonne « Tarif en $ 2026 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eau-potable",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >180 m3 », colonne 2026, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        }
+      ],
+      "wastewaterBlocks": [
+        {
+          "upTo": {
+            "value": 6,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": "0 - 6 m3 0,86 0,88 0,92",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « 0 - 6 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « 0 - 6 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 0.92,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": "0 - 6 m3 0,86 0,88 0,92",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « 0 - 6 m3 », colonne « Tarif en $ 2026 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « 0 - 6 m3 », colonne 2026, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 25,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">6 - 25 m3 1,71 1,76 1,85",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >6 - 25 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « >6 - 25 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 1.85,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">6 - 25 m3 1,71 1,76 1,85",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >6 - 25 m3 », colonne « Tarif en $ 2026 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >6 - 25 m3 », colonne 2026, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "upTo": {
+            "value": 180,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">25 - 180 m3 1,88 1,94 2,03",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >25 - 180 m3 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 3,
+                "justification": "Le plafond de la tranche « >25 - 180 m3 », lu tel quel en mètres cubes ; la période de ses tranches, le mois, est interprétée : le budget ne la dit pas, et la page de la Ville qui la dit refuse l’outil (décision du mainteneur du 2026-11-30, tâche 5.17)."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          },
+          "price": {
+            "value": 2.03,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">25 - 180 m3 1,88 1,94 2,03",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >25 - 180 m3 », colonne « Tarif en $ 2026 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >25 - 180 m3 », colonne 2026, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        },
+        {
+          "price": {
+            "value": 2.29,
+            "citation": {
+              "source": "ottawa-budget-adopte-2026",
+              "quote": ">180 m3 2,12 2,18 2,29",
+              "location": "Page 181, tableau « Services des eaux usées – Frais d'utilisation », « Tarif variable - par mètre cube d'eau consommée », ligne « >180 m3 », colonne « Tarif en $ 2026 »",
+              "capture": "2026-11-30-ottawa-budget-adopte-2026-eaux-usees",
+              "recordedOn": "2026-11-30",
+              "interpretation": {
+                "level": 1,
+                "justification": "Le prix du mètre cube de la tranche « >180 m3 », colonne 2026, lu tel quel."
+              },
+              "verification": {
+                "status": "captured",
+                "by": "agent",
+                "on": "2026-11-30"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "residentialDailyUsePerPerson": {
+    "value": 184,
+    "citation": {
+      "source": "estimation-eau-ottawa",
+      "quote": "\"2024\";\"Ontario\";\"2021A000235\";\"Utilisation quotidienne moyenne à des fins résidentielles par habitant de la population desservie\";\"Litres par personne par jour\";\"318\";\"unités\";\"0\";\"v91504449\";\"7.8\";\"184\";\"A\";\"\";\"\";\"0\"",
+      "location": "Tableau 38-10-0271-01 de Statistique Canada, ligne « 2024 », « Ontario », « Utilisation quotidienne moyenne à des fins résidentielles par habitant de la population desservie », colonne « VALEUR », en litres par personne et par jour",
+      "capture": "2026-11-30-statcan-utilisation-eau-potable-2024",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 3,
+        "justification": "Notre estimation de l’eau qu’une maison d’Ottawa consomme : l’utilisation résidentielle quotidienne moyenne par personne de l’Ontario en 2024, 184 litres, la dernière publiée, telle quelle, multipliée par les personnes du foyer et les jours de chaque mois (méthode docs/methods/eau-ottawa.md)."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
+  }
+}

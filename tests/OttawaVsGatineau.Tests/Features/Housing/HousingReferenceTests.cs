@@ -15,6 +15,9 @@ public sealed class HousingReferenceTests
 
     private static readonly HousingReference Reference = HousingReference.From(Catalog);
 
+    // The energy of a single-family house in each energy-use file (task 5.18), that no rented dwelling reads.
+    private const string HouseAverage = "$.houseAverage.";
+
     private static readonly (Jurisdiction Jurisdiction, string Subject)[] Housing =
     [
         (Jurisdiction.Ottawa, HousingReference.RentSubject),
@@ -62,7 +65,9 @@ public sealed class HousingReferenceTests
             .. Reference.GatineauElectricityValues(2026), .. Reference.GatineauHeatingValues(2026),
         ];
 
+        // The energy of a house (task 5.18), that the owners alone will read (task 5.20).
         Housing.SelectMany(file => Catalog.Document(2026, file.Jurisdiction, file.Subject).Values)
+            .Where(value => !value.Path.StartsWith(HouseAverage, StringComparison.Ordinal))
             .Where(value => !read.Contains(value.Value))
             .Select(value => value.Path)
             .ShouldBeEmpty();

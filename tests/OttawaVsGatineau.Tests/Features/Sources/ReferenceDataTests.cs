@@ -65,9 +65,14 @@ public sealed partial class ReferenceDataTests
 
         Estimates.ErrorsOf(catalog, Repository.Root).ShouldBeEmpty();
         // The household basket, the same on both sides (docs/methods/panier.md, task 4.0), and the car insurance on each side
-        // (docs/methods/assurance-auto.md, task 3.11).
+        // (docs/methods/assurance-auto.md, task 3.11), then the taxable value of a house in Ottawa (docs/methods/valeur-imposable-ottawa.md)
+        // and the water it uses (docs/methods/eau-ottawa.md), task 5.18.
         catalog.Sources.Where(source => source.Authority == SourceAuthority.D).Select(source => source.Id)
-            .ShouldBe(["estimation-panier", "estimation-assurance-auto-ottawa", "estimation-assurance-auto-gatineau"]);
+            .ShouldBe(
+            [
+                "estimation-panier", "estimation-assurance-auto-ottawa", "estimation-assurance-auto-gatineau",
+                "estimation-valeur-imposable-ottawa", "estimation-eau-ottawa",
+            ]);
     }
 
     private static HashSet<string> Neighbourhoods(ReferenceDocument document) =>

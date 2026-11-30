@@ -31,6 +31,13 @@ public sealed class TaxationReferenceTests
         (Jurisdiction.Ontario, IncomeTaxReference.Subject, IncomeTaxReference.TaxReductionDependantChildAmount),
     ];
 
+    // The amount of the federal credit for a home purchase (task 5.18), that the owners alone will read (task 5.20): no situation of
+    // a tenant, nor a cash flow, reads it yet.
+    private static readonly (Jurisdiction Jurisdiction, string Subject, string PathPrefix)[] OwnerOnly =
+    [
+        (Jurisdiction.Federal, IncomeTaxReference.Subject, "$.homeBuyersAmount"),
+    ];
+
     private static readonly (Jurisdiction, string)[] Files =
     [
         (Jurisdiction.Federal, PayrollReference.Subject),
@@ -190,7 +197,7 @@ public sealed class TaxationReferenceTests
 
         foreach (var (jurisdiction, subject) in Files)
         {
-            foreach (var value in Catalog.Document(2026, jurisdiction, subject).Values)
+            foreach (var value in Catalog.Document(2026, jurisdiction, subject).Values.Where(value => !IsOwnerOnly(jurisdiction, subject, value)))
                 read.ShouldContain(value.Value, $"{jurisdiction} {subject}: {value.Path}");
         }
     }
@@ -434,12 +441,13 @@ public sealed class TaxationReferenceTests
 
     private static CitedValue[] Distinct(CitedValue[] values) => [.. values.Distinct()];
 
-    // The values of a file that a situation of an adult alone or a cash flow may read, without those that only a couple or a family
-    // reads.
+    // The values of a file that a situation of an adult alone or a cash flow may read, without those that only a couple, a family or an
+    // owner reads.
     private static IReadOnlyList<ReferenceValue> ValuesOf(Jurisdiction jurisdiction, string subject) =>
         [
             .. Catalog.Document(2026, jurisdiction, subject).Values
-                .Where(value => !IsCoupleOnly(jurisdiction, subject, value) && !IsFamilyOnly(jurisdiction, subject, value)),
+                .Where(value => !IsCoupleOnly(jurisdiction, subject, value) && !IsFamilyOnly(jurisdiction, subject, value)
+                    && !IsOwnerOnly(jurisdiction, subject, value)),
         ];
 
     // The values of the income tax file of that jurisdiction that only a family reads, in the order of the file.
@@ -452,6 +460,9 @@ public sealed class TaxationReferenceTests
 
     private static bool IsFamilyOnly(Jurisdiction jurisdiction, string subject, ReferenceValue value) =>
         FamilyOnly.Any(family => family.Jurisdiction == jurisdiction && family.Subject == subject && value.Path.StartsWith(family.PathPrefix, StringComparison.Ordinal));
+
+    private static bool IsOwnerOnly(Jurisdiction jurisdiction, string subject, ReferenceValue value) =>
+        OwnerOnly.Any(owner => owner.Jurisdiction == jurisdiction && owner.Subject == subject && value.Path.StartsWith(owner.PathPrefix, StringComparison.Ordinal));
 
     private static bool IsCoupleOnly(Jurisdiction jurisdiction, string subject, ReferenceValue value) =>
         CoupleOnly.Any(couple => couple.Jurisdiction == jurisdiction && couple.Subject == subject && value.Path.StartsWith(couple.PathPrefix, StringComparison.Ordinal));

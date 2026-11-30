@@ -1405,6 +1405,24 @@
       "language": "fr"
     },
     {
+      "id": "estimation-valeur-imposable-ottawa",
+      "publisher": "Ottawa vs Gatineau",
+      "title": "Méthode : la valeur imposable d’une maison à Ottawa, estimation depuis son prix",
+      "url": "https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/valeur-imposable-ottawa.md",
+      "authority": "D",
+      "authorityJustification": "Notre estimation (docs/methods/valeur-imposable-ottawa.md) : aucun organisme ne publie de facteur qui ramène le prix d’une maison de 2026 à sa valeur imposable, l’évaluation de la SEFM au 1er janvier 2016, et la comparaison l’obtient par l’Indice des prix des logements neufs de Statistique Canada de la partie ontarienne d’Ottawa-Gatineau ; chaque citation nomme la capture du tableau dont elle copie la ligne.",
+      "language": "fr"
+    },
+    {
+      "id": "estimation-eau-ottawa",
+      "publisher": "Ottawa vs Gatineau",
+      "title": "Méthode : l’eau d’une maison à Ottawa, estimation de sa consommation",
+      "url": "https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/eau-ottawa.md",
+      "authority": "D",
+      "authorityJustification": "Notre estimation (docs/methods/eau-ottawa.md) : la Ville d’Ottawa facture l’eau selon le compteur et ne publie pas la consommation d’une maison, et la comparaison prend l’utilisation résidentielle quotidienne moyenne par personne de l’Ontario que mesure Statistique Canada ; sa citation nomme la capture de cette moyenne.",
+      "language": "fr"
+    },
+    {
       "id": "bac-modifications-assurance-ontario-2026",
       "publisher": "Bureau d’assurance du Canada",
       "title": "Modifications de l’assurance automobile en Ontario",

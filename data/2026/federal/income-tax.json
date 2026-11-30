@@ -399,5 +399,24 @@
         "on": "2026-11-24"
       }
     }
+  },
+  "homeBuyersAmount": {
+    "value": 10000,
+    "citation": {
+      "source": "justice-lir-article-118-05",
+      "quote": "pour une année d’imposition au cours de laquelle une habitation admissible relative au particulier est acquise le produit de 10 000 $ par le taux de base pour l’année.",
+      "location": "Loi de l’impôt sur le revenu, article 118.05, paragraphe (3)",
+      "capture": "2026-11-30-justice-lir-article-118-05",
+      "recordedOn": "2026-11-30",
+      "interpretation": {
+        "level": 1,
+        "justification": "Le montant du crédit d’impôt pour l’achat d’une habitation, lu tel quel ; le crédit est ce montant au taux de base de l’année, nonRefundableCreditRate du même fichier."
+      },
+      "verification": {
+        "status": "captured",
+        "by": "agent",
+        "on": "2026-11-30"
+      }
+    }
   }
 }

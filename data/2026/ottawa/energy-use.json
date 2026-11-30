@@ -98,5 +98,102 @@
         }
       }
     }
+  },
+  "houseAverage": {
+    "spaceHeating": {
+      "value": 66.37,
+      "citation": {
+        "source": "rncan-bdce-maisons-utilisation-ontario",
+        "quote": "Chauffage des locaux 259.8 282.8 290.5 283.3 245.3 250.8 258.5 265.4 237.1 226.3 238.0 215.8",
+        "location": "Tableau 35 « Consommation d’énergie secondaire et émissions de GES des maisons unifamiliales par utilisation finale », Ontario, ligne « Chauffage des locaux », colonne 2023, en PJ",
+        "capture": "2026-11-30-rncan-bdce-maisons-utilisation-ontario",
+        "recordedOn": "2026-11-30",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour le chauffage des locaux en 2023, toutes sources, en GJ par an : 215,8 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-30"
+        }
+      }
+    },
+    "waterHeating": {
+      "value": 17.35,
+      "citation": {
+        "source": "rncan-bdce-maisons-utilisation-ontario",
+        "quote": "Chauffage de l'eau 56.7 58.5 55.3 58.9 52.8 51.5 54.5 55.3 57.1 58.6 56.2 56.4",
+        "location": "Tableau 35 « Consommation d’énergie secondaire et émissions de GES des maisons unifamiliales par utilisation finale », Ontario, ligne « Chauffage de l'eau », colonne 2023, en PJ",
+        "capture": "2026-11-30-rncan-bdce-maisons-utilisation-ontario",
+        "recordedOn": "2026-11-30",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour le chauffage de l’eau en 2023, toutes sources, en GJ par an : 56,4 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-30"
+        }
+      }
+    },
+    "appliances": {
+      "value": 10.49,
+      "citation": {
+        "source": "rncan-bdce-maisons-utilisation-ontario",
+        "quote": "Appareils ménagers 37.4 35.0 33.8 34.1 31.3 32.2 31.4 32.2 33.5 35.0 32.4 34.1",
+        "location": "Tableau 35 « Consommation d’énergie secondaire et émissions de GES des maisons unifamiliales par utilisation finale », Ontario, ligne « Appareils ménagers », colonne 2023, en PJ",
+        "capture": "2026-11-30-rncan-bdce-maisons-utilisation-ontario",
+        "recordedOn": "2026-11-30",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour les appareils ménagers en 2023, toutes sources, en GJ par an : 34,1 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-30"
+        }
+      }
+    },
+    "lighting": {
+      "value": 3.66,
+      "citation": {
+        "source": "rncan-bdce-maisons-utilisation-ontario",
+        "quote": "Éclairage 16.1 14.5 13.8 14.2 12.7 12.5 11.9 12.0 12.2 12.6 11.5 11.9",
+        "location": "Tableau 35 « Consommation d’énergie secondaire et émissions de GES des maisons unifamiliales par utilisation finale », Ontario, ligne « Éclairage », colonne 2023, en PJ",
+        "capture": "2026-11-30-rncan-bdce-maisons-utilisation-ontario",
+        "recordedOn": "2026-11-30",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour l’éclairage en 2023, toutes sources, en GJ par an : 11,9 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-30"
+        }
+      }
+    },
+    "spaceCooling": {
+      "value": 4.06,
+      "citation": {
+        "source": "rncan-bdce-maisons-utilisation-ontario",
+        "quote": "Climatisation 8.8 13.8 11.6 15.8 21.6 13.5 18.6 12.1 18.4 18.0 14.9 13.2",
+        "location": "Tableau 35 « Consommation d’énergie secondaire et émissions de GES des maisons unifamiliales par utilisation finale », Ontario, ligne « Climatisation », colonne 2023, en PJ",
+        "capture": "2026-11-30-rncan-bdce-maisons-utilisation-ontario",
+        "recordedOn": "2026-11-30",
+        "interpretation": {
+          "level": 2,
+          "justification": "Consommation moyenne d’énergie d’une maison unifamiliale de l’Ontario pour la climatisation en 2023, toutes sources, en GJ par an : 13,2 PJ divisés par les 3 251,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la maison du propriétaire, quel que soit son prix (décision du mainteneur du 2026-11-30, tâche 5.17)."
+        },
+        "verification": {
+          "status": "captured",
+          "by": "agent",
+          "on": "2026-11-30"
+        }
+      }
+    }
   }
 }
