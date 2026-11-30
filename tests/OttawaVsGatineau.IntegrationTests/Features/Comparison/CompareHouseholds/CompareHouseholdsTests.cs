@@ -680,8 +680,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         return problem;
     }
 
-    // The real reference data of the clone, each citation counter-checked by the maintainer, or reviewed for an interpretation 3, but
-    // the value at except, left as the file writes it (captured).
+    // The test marks the citation at except as captured and confirms all other citations in memory.
     private static ReferenceCatalog Confirmed((string File, string Path)? except = null) =>
         ReferenceCatalog.Load(RepositoryData.Files().ToDictionary(
             file => file.Key,
@@ -699,7 +698,16 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
             switch (node)
             {
                 case JsonObject value when value["citation"] is JsonObject citation:
-                    if (except != (file, path))
+                    if (except == (file, path))
+                    {
+                        citation["verification"] = new JsonObject
+                        {
+                            ["status"] = "captured",
+                            ["by"] = "agent",
+                            ["on"] = citation["recordedOn"]!.GetValue<string>(),
+                        };
+                    }
+                    else
                     {
                         var level = citation["interpretation"]!["level"]!.GetValue<int>();
                         citation["verification"] = new JsonObject
