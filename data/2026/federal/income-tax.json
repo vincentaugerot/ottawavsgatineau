@@ -218,10 +218,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026 ; il vaut pour un revenu net jusqu’au seuil de la tranche à 29 %."
         },
         "verification": {
-          "status": "disputed",
+          "status": "counter-checked",
           "by": "maintainer",
           "on": "2026-11-30",
-          "note": "Le tableau affiche 16 879 $ (2027) après le libellé sans l’appel de note cité, puis 16 452 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
+          "note": "Valeur retrouvée à son emplacement ; l'extrait est celui de la capture du 24 novembre, la page ayant ajouté la colonne 2027 le 26 novembre."
         }
       }
     },
@@ -238,10 +238,10 @@
           "justification": "Montant lu tel quel dans la colonne 2026 ; il vaut pour un revenu net à partir du seuil de la tranche à 33 %."
         },
         "verification": {
-          "status": "disputed",
+          "status": "counter-checked",
           "by": "maintainer",
           "on": "2026-11-30",
-          "note": "Le tableau affiche 15 214 $ (2027) après le libellé sans l’appel de note cité, puis 14 829 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
+          "note": "Valeur retrouvée à son emplacement ; l'extrait est celui de la capture du 24 novembre, la page ayant ajouté la colonne 2027 le 26 novembre."
         }
       }
     },
@@ -298,10 +298,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier jusqu’au seuil de la tranche à 29 % ; il s’élimine progressivement selon le revenu du particulier, non celui du conjoint (note de bas de page 1), entre les seuils du montant personnel de base."
         },
         "verification": {
-          "status": "disputed",
+          "status": "counter-checked",
           "by": "maintainer",
           "on": "2026-11-30",
-          "note": "Le tableau affiche 16 879 $ (2027) après le libellé sans l’appel de note cité, puis 16 452 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
+          "note": "Valeur retrouvée à son emplacement ; l'extrait est celui de la capture du 24 novembre, la page ayant ajouté la colonne 2027 le 26 novembre."
         }
       }
     },
@@ -318,10 +318,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier au-delà du seuil de la tranche à 33 %, où l’élimination progressive est complète."
         },
         "verification": {
-          "status": "disputed",
+          "status": "counter-checked",
           "by": "maintainer",
           "on": "2026-11-30",
-          "note": "Le tableau affiche 15 214 $ (2027) après le libellé sans l’appel de note cité, puis 14 829 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
+          "note": "Valeur retrouvée à son emplacement ; l'extrait est celui de la capture du 24 novembre, la page ayant ajouté la colonne 2027 le 26 novembre."
         }
       }
     }
@@ -340,10 +340,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier jusqu’au seuil de la tranche à 29 % ; comme le montant pour conjoint, il s’élimine progressivement selon le revenu du particulier, non celui de la personne à charge (note de bas de page 1), entre les seuils du montant personnel de base, et se réduit du revenu net de la personne à charge (TD1 de 2026, ligne 8)."
         },
         "verification": {
-          "status": "disputed",
+          "status": "counter-checked",
           "by": "maintainer",
           "on": "2026-11-30",
-          "note": "Le tableau affiche 16 879 $ (2027) après le libellé sans l’appel de note cité, puis 16 452 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
+          "note": "Valeur retrouvée à son emplacement ; l'extrait est celui de la capture du 24 novembre, la page ayant ajouté la colonne 2027 le 26 novembre."
         }
       }
     },
@@ -360,10 +360,10 @@
           "justification": "Montant maximal lu tel quel dans la colonne 2026, pour un revenu net du particulier au-delà du seuil de la tranche à 33 %, où l’élimination progressive est complète."
         },
         "verification": {
-          "status": "disputed",
+          "status": "counter-checked",
           "by": "maintainer",
           "on": "2026-11-30",
-          "note": "Le tableau affiche 15 214 $ (2027) après le libellé sans l’appel de note cité, puis 14 829 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
+          "note": "Valeur retrouvée à son emplacement ; l'extrait est celui de la capture du 24 novembre, la page ayant ajouté la colonne 2027 le 26 novembre."
         }
       }
     }
@@ -381,10 +381,10 @@
         "justification": "Montant maximal lu tel quel dans la colonne 2026 ; la formule K4 du T4127 (page 16) le limite au revenu d’emploi."
       },
       "verification": {
-        "status": "disputed",
+        "status": "counter-checked",
         "by": "maintainer",
         "on": "2026-11-30",
-        "note": "Le tableau affiche 1 540 $ (2027) après le libellé, puis 1 501 $ dans la colonne 2026, de sorte que l’extrait cité ne figure plus sur cette ligne."
+        "note": "Valeur retrouvée à son emplacement ; l'extrait est celui de la capture du 24 novembre, la page ayant ajouté la colonne 2027 le 26 novembre."
       }
     }
   },
