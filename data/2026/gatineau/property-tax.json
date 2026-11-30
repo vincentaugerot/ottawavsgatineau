@@ -34,7 +34,7 @@
         "justification": "Le facteur qui fait de la valeur au rôle la valeur uniformisée de la taxe scolaire : celui de la première année du rôle de 2024 à 2026, 1,00, que le MAMH dit servir au compte de taxes scolaires, sans l’étalement de la variation que la loi permet (décision du mainteneur du 2026-11-30, tâche 5.17)."
       },
       "verification": {
-        "status": "counter-checked",
+        "status": "reviewed",
         "by": "maintainer",
         "on": "2026-11-30"
       }
@@ -53,7 +53,7 @@
         "justification": "Le taux de la taxe foncière générale d’une maison : le taux de base de 2026, 5,224 $ par 1 000 $ écrit en fraction, pour toute maison, faute de connaître son unité de voisinage, dont les 1 092 taux de l’annexe I vont de 1,613 $ à 7,544 $ et ont une médiane proche du taux de base (décision du mainteneur du 2026-11-30, tâche 5.17)."
       },
       "verification": {
-        "status": "counter-checked",
+        "status": "reviewed",
         "by": "maintainer",
         "on": "2026-11-30"
       }
