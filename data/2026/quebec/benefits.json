@@ -16,9 +16,9 @@
           "justification": "Taux de réduction de l’Allocation famille sur le revenu familial au-delà du seuil, lu tel quel et écrit en fraction ; il n’est pas indexé."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -38,9 +38,9 @@
                 "justification": "Année de la colonne des montants de l’Allocation famille de ce groupe, lue telle quelle dans l’en-tête du tableau."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-25"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -117,9 +117,9 @@
               "justification": "Montant maximal par enfant de moins de 18 ans lu tel quel dans la colonne 2026 (le même que le tableau C.16 des dépenses fiscales)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -136,9 +136,9 @@
               "justification": "Montant minimal par enfant, que la réduction selon le revenu ne fait jamais baisser, lu tel quel dans la colonne 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -155,9 +155,9 @@
               "justification": "Montant maximal ajouté pour une famille monoparentale lu tel quel dans la colonne 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -174,9 +174,9 @@
               "justification": "Montant minimal ajouté pour une famille monoparentale lu tel quel dans la colonne 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -193,9 +193,9 @@
               "justification": "Seuil de revenu familial au-delà duquel l’Allocation famille d’une famille monoparentale diminue, lu tel quel dans la colonne 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -212,9 +212,9 @@
               "justification": "Seuil de revenu familial au-delà duquel l’Allocation famille d’un couple diminue, lu tel quel dans la colonne 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-25"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -335,9 +335,9 @@
             "justification": "Montant de base de la composante TVQ pour les versements de juillet 2026 à juin 2027, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -354,9 +354,9 @@
             "justification": "Montant pour conjoint de la composante TVQ pour les versements de juillet 2026 à juin 2027, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -373,9 +373,9 @@
             "justification": "Montant additionnel pour une personne qui a vécu seule toute l’année 2025 (ou seulement avec des personnes de moins de 18 ans), lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -394,9 +394,9 @@
             "justification": "Montant de base pour frais de logement d’un couple propriétaire, locataire ou sous-locataire d’un logement admissible, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -413,9 +413,9 @@
             "justification": "Montant de base pour frais de logement d’une personne seule ou d’une famille monoparentale propriétaire, locataire ou sous-locataire d’un logement admissible, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -432,9 +432,9 @@
             "justification": "Supplément de la composante logement par enfant mineur pour qui le foyer reçoit l’Allocation famille en décembre 2025, lu tel quel (la ligne des villages nordiques, 461 $, est une autre composante)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -452,9 +452,9 @@
           "justification": "Seuil de revenu familial de 2025 au-delà duquel le crédit diminue, pour les versements de juillet 2026 à juin 2027, lu tel quel."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -471,9 +471,9 @@
           "justification": "Taux de réduction sur le revenu familial au-delà du seuil quand le particulier a droit à plus d’une composante, lu tel quel et écrit en fraction ; il n’est pas indexé."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -490,9 +490,9 @@
           "justification": "Taux de réduction quand le particulier n’a droit qu’à une seule composante (la TVQ seule, sans logement admissible), lu tel quel et écrit en fraction."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-25"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }
@@ -512,9 +512,9 @@
             "justification": "Revenu de travail exclu du calcul pour un ménage d’un seul adulte (personne seule ou famille monoparentale), lu tel quel dans les paramètres de 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -531,9 +531,9 @@
             "justification": "Seuil de réduction d’un ménage d’un seul adulte, qui est aussi le revenu de travail au-delà duquel la prime n’augmente plus, lu tel quel dans la colonne 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -588,9 +588,9 @@
             "justification": "Prime maximale d’une personne seule en 2026 lue telle quelle (la ligne de la prime adaptée, 2 294,59 $, est une autre mesure)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -607,9 +607,9 @@
             "justification": "Prime maximale d’une famille monoparentale en 2026 lue telle quelle."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -628,9 +628,9 @@
             "justification": "Revenu de travail du couple exclu du calcul pour un ménage de deux adultes, lu tel quel dans les paramètres de 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -647,9 +647,9 @@
             "justification": "Seuil de réduction d’un couple, qui est aussi le revenu de travail du couple au-delà duquel la prime n’augmente plus, lu tel quel dans la colonne 2026."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -704,9 +704,9 @@
             "justification": "Prime maximale d’un couple sans enfants en 2026 lue telle quelle."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -723,9 +723,9 @@
             "justification": "Prime maximale d’un couple ayant des enfants en 2026 lue telle quelle."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-25"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }

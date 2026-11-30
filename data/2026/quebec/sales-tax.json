@@ -15,9 +15,9 @@
         "justification": "Taux de la TVQ, la taxe provinciale du Québec, lu tel quel sur la page de l’ARC, qui le donne sans le fixer (décision du mainteneur du 2026-11-26), écrit en fraction."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-26"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   },
@@ -35,9 +35,9 @@
           "justification": "Taux de la TVQ des livres, nul : la mesure les détaxe (« Détaxation », « Harmonisation avec le fédéral : Non »), la TPS s’applique ; la catégorie de l’EDM compte aussi les livres numériques (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -58,9 +58,9 @@
                   "justification": "Avant la détaxation, la TVQ s’applique au taux général : la première période commence avec l’année du fichier, 2026."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             },
@@ -77,9 +77,9 @@
                   "justification": "La première période commence en janvier, le premier mois de l’année du fichier."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             }
@@ -98,9 +98,9 @@
                   "justification": "La détaxation vise les fournitures effectuées après le 14 juillet 2026 : la TVQ s’applique jusqu’en 2026."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             },
@@ -117,9 +117,9 @@
                   "justification": "La TVQ s’applique encore aux fournitures du 14 juillet 2026 : le dernier mois taxé est juillet."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             },
@@ -136,9 +136,9 @@
                   "justification": "La détaxation vise les fournitures effectuées après le 14 juillet 2026 : le dernier jour taxé est le 14."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             }
@@ -156,9 +156,9 @@
                 "justification": "Taux de la TVQ, lu tel quel et écrit en fraction, qui s’applique aux autres articles en papier avant leur détaxation."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -178,9 +178,9 @@
                   "justification": "La détaxation vise les fournitures effectuées après le 14 juillet 2026 : elle commence en 2026."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             },
@@ -197,9 +197,9 @@
                   "justification": "La détaxation commence le lendemain du 14 juillet 2026 : son premier mois est juillet."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             },
@@ -216,9 +216,9 @@
                   "justification": "La détaxation vise les fournitures effectuées après le 14 juillet 2026 : son premier jour est le 15."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             }
@@ -237,9 +237,9 @@
                   "justification": "La détaxation n’a pas de fin annoncée : la période finit avec l’année du fichier, 2026."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             },
@@ -256,9 +256,9 @@
                   "justification": "La détaxation n’a pas de fin annoncée : la période finit en décembre, le dernier mois de l’année du fichier."
                 },
                 "verification": {
-                  "status": "captured",
-                  "by": "agent",
-                  "on": "2026-11-26"
+                  "status": "counter-checked",
+                  "by": "maintainer",
+                  "on": "2026-11-30"
                 }
               }
             }
@@ -276,9 +276,9 @@
                 "justification": "Taux de la TVQ des autres articles en papier après le 14 juillet 2026, nul : le bulletin détaxe le papier hygiénique et les mouchoirs en papier, que la catégorie « Autres articles en papier » de l’EDM compte avec d’autres articles, comme l’essuie-tout, qui restent taxables (docs/methods/panier.md, section 6)."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }

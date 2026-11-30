@@ -15,9 +15,9 @@
         "justification": "Coût total du renouvellement de l’immatriculation d’un véhicule de promenade en 2026 pour un résident d’une municipalité desservie par le transport en commun, dont 71,96 $ de contribution d’assurance, lu tel quel ; Gatineau, desservie par la Société de transport de l’Outaouais, paie ce montant, que la page ne lui attribue pas par son nom, plus la taxe sur l’immatriculation de la Ville (gatineau/vehicle)."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   },
@@ -34,9 +34,9 @@
         "justification": "Coût du permis de conduire de classe 5 en 2026 d’un titulaire sans point d’inaptitude, contribution d’assurance réduite de 75 % comprise, lu tel quel ; le permis se paie chaque année, la contribution d’assurance du permis étant « annuelle » selon le Règlement sur les contributions d’assurance (gazette-quebec-2024-contributions-assurance), et la comparaison suppose un dossier sans point (décision 4 du mainteneur du 2026-11-26)."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   },
@@ -57,9 +57,10 @@
                 "justification": "La réduction vaut pour les renouvellements effectués à partir du 1er septembre 2026 : sa période commence en 2026."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-27"
+                "status": "disputed",
+                "by": "maintainer",
+                "on": "2026-11-30",
+                "note": "La section 3 donne la réduction de 50 $ du 1er septembre 2026 au 31 août 2027 à la page imprimée 7, neuvième page du PDF, tandis que la septième page du PDF traite des produits détaxés."
               }
             }
           },
@@ -76,9 +77,10 @@
                 "justification": "La réduction vaut pour les renouvellements effectués à partir du 1er septembre 2026 : son premier mois est septembre."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-27"
+                "status": "disputed",
+                "by": "maintainer",
+                "on": "2026-11-30",
+                "note": "La section 3 donne la réduction de 50 $ du 1er septembre 2026 au 31 août 2027 à la page imprimée 7, neuvième page du PDF, tandis que la septième page du PDF traite des produits détaxés."
               }
             }
           }
@@ -97,9 +99,10 @@
                 "justification": "La réduction vaut pour les renouvellements effectués jusqu’au 31 août 2027 : sa période finit en 2027."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-27"
+                "status": "disputed",
+                "by": "maintainer",
+                "on": "2026-11-30",
+                "note": "La section 3 donne la réduction de 50 $ du 1er septembre 2026 au 31 août 2027 à la page imprimée 7, neuvième page du PDF, tandis que la septième page du PDF traite des produits détaxés."
               }
             }
           },
@@ -116,9 +119,10 @@
                 "justification": "La réduction vaut pour les renouvellements effectués jusqu’au 31 août 2027 : son dernier mois est août."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-27"
+                "status": "disputed",
+                "by": "maintainer",
+                "on": "2026-11-30",
+                "note": "La section 3 donne la réduction de 50 $ du 1er septembre 2026 au 31 août 2027 à la page imprimée 7, neuvième page du PDF, tandis que la septième page du PDF traite des produits détaxés."
               }
             }
           }
@@ -136,9 +140,10 @@
               "justification": "Réduction de 50 $ par véhicule de promenade à essence, lue telle quelle ; les renouvellements « sont traités mensuellement sur une année complète selon la première lettre du nom de famille », et le foyer de la comparaison n’a pas de nom : chaque mois de renouvellement est également probable, et le calcul compte la réduction au mois de sa période qui tombe dans l’année civile, 4/12 en 2026, soit 16,67 $ par auto (décision 3 du mainteneur du 2026-11-26, docs/research/auto.md)."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La section 3 donne la réduction de 50 $ du 1er septembre 2026 au 31 août 2027 à la page imprimée 7, neuvième page du PDF, tandis que la septième page du PDF traite des produits détaxés."
             }
           }
         }
