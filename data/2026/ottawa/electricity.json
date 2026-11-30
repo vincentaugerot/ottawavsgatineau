@@ -18,9 +18,9 @@
               "justification": "Premier mois des prix de la fiche, lu tel quel : le 1er novembre 2025."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -37,9 +37,9 @@
               "justification": "Premier mois des prix de la fiche, lu tel quel : le 1er novembre 2025."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -58,9 +58,9 @@
               "justification": "Dernier mois de la saison d’hiver de la fiche, lu tel quel : jusqu’au 30 avril 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -77,9 +77,9 @@
               "justification": "Dernier mois de la saison d’hiver de la fiche, lu tel quel : jusqu’au 30 avril 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -97,9 +97,9 @@
             "justification": "Seuil mensuel du palier 1 d’un client résidentiel pour la saison de la fiche, lu tel quel, en kWh par mois."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -116,9 +116,9 @@
             "justification": "Prix du kilowattheure du palier 1, de 0 à 1000 kWh par mois, lu tel quel, écrit en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -135,9 +135,9 @@
             "justification": "Prix du kilowattheure du palier 2, au-delà du seuil : le texte de la fiche mêle ses étiquettes, 14,2 ¢/kWh est le second des deux prix de la grille par palier, le plus élevé, qu’elle place sur la barre du palier 2 ; écrit en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -154,9 +154,9 @@
             "justification": "Taux de la remise de l’Ontario pour l’électricité, 23,5 %, lu tel quel dans le règlement qui modifie l’article 2 du Règlement 363/16, en vigueur le 1er novembre 2025 ; écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -176,9 +176,9 @@
               "justification": "Le seuil des paliers change le 1er mai, lu tel quel : la saison d’été commence en mai."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -195,9 +195,9 @@
               "justification": "Le seuil des paliers change le 1er mai, lu tel quel : la saison d’été commence en mai."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -216,9 +216,9 @@
               "justification": "Les prix et le seuil changent le 1er novembre suivant : le dernier mois de la saison d’été de 2026 est octobre."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -235,9 +235,9 @@
               "justification": "Les prix et le seuil changent le 1er novembre suivant : le dernier mois de la saison d’été de 2026 est octobre."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -255,9 +255,9 @@
             "justification": "Seuil d’été du palier 1, 600 kWh par mois, lu dans la colonne d’été de la page ; la page donne le seuil de chaque saison sans année, et il vaut l’été 2026 comme l’été suivant (le seuil change selon la saison, pas chaque année)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -274,9 +274,9 @@
             "justification": "Prix de la fiche de la CEO en vigueur le 1er novembre 2025 ; la CEO met ses prix à jour le 1er novembre de chaque année (page d’Hydro Ottawa) : ils valent aussi de mai à octobre 2026, seul le seuil des paliers changeant le 1er mai."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -293,9 +293,9 @@
             "justification": "Prix de la fiche de la CEO en vigueur le 1er novembre 2025 ; la CEO met ses prix à jour le 1er novembre de chaque année (page d’Hydro Ottawa) : ils valent aussi de mai à octobre 2026, seul le seuil des paliers changeant le 1er mai."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -312,9 +312,9 @@
             "justification": "Taux de la remise de l’Ontario pour l’électricité, 23,5 %, lu tel quel dans le règlement qui modifie l’article 2 du Règlement 363/16, en vigueur le 1er novembre 2025, jusqu’au règlement 328/26 du 1er novembre 2026 ; écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -334,9 +334,9 @@
               "justification": "Les prix par palier de la page valent à compter du 1er novembre 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -353,9 +353,9 @@
               "justification": "Les prix par palier de la page valent à compter du 1er novembre 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -374,9 +374,9 @@
               "justification": "La saison d’hiver va du 1er novembre au 30 avril, et le seuil change le 1er mai : la période finit en avril 2027."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -393,9 +393,9 @@
               "justification": "La saison d’hiver va du 1er novembre au 30 avril, et le seuil change le 1er mai : la période finit en avril 2027."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -413,9 +413,9 @@
             "justification": "Seuil d’hiver du palier 1, 1000 kWh par mois, lu tel quel dans la colonne d’hiver."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -432,9 +432,9 @@
             "justification": "Prix du kilowattheure du palier 1 à compter du 1er novembre 2026, lu tel quel, écrit en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -451,9 +451,9 @@
             "justification": "Prix du kilowattheure du palier 2 à compter du 1er novembre 2026, lu tel quel, écrit en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -470,9 +470,9 @@
             "justification": "Taux de la remise de l’Ontario pour l’électricité, 15,7 %, lu tel quel dans le règlement qui modifie l’article 2 du Règlement 363/16, en vigueur le 1er novembre 2026 ; écrit en fraction."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -492,9 +492,9 @@
           "justification": "Frais de service mensuels d’un client résidentiel, lus tels quels. Le barème de 2026 s’applique à toute l’année (décision du mainteneur du 2026-11-26, docs/research/electricite-chauffage.md, section 7, question 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -511,9 +511,9 @@
           "justification": "Avenant mensuel en dollars, un crédit (montant entre parenthèses), en vigueur jusqu’au 31 décembre 2026, lu tel quel. Le barème de 2026 s’applique à toute l’année (décision du mainteneur du 2026-11-26, docs/research/electricite-chauffage.md, section 7, question 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -530,9 +530,9 @@
           "justification": "Frais mensuels de l’entité de compteurs intelligents, en vigueur jusqu’au 31 décembre 2026, lus tels quels."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -549,9 +549,9 @@
           "justification": "Frais de basse tension par kWh, lus tels quels."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -568,9 +568,9 @@
           "justification": "Avenant par kWh, un crédit (montant entre parenthèses), en vigueur jusqu’au 31 décembre 2026 ; la citation est la fin de la ligne, qui commence à la ligne précédente du barème."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -587,9 +587,9 @@
           "justification": "Avenant par kWh des clients de catégorie B, dont les clients résidentiels, en vigueur jusqu’au 31 décembre 2026 ; la citation est la fin de la ligne, qui commence à la ligne précédente du barème."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -606,9 +606,9 @@
           "justification": "Frais de transport (réseau) par kWh, lus tels quels."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -625,9 +625,9 @@
           "justification": "Frais de transport (raccordement) par kWh, lus tels quels."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }
@@ -646,9 +646,9 @@
           "justification": "Frais du marché de gros par kWh, lus tels quels."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -665,9 +665,9 @@
           "justification": "Frais de recouvrement de capacité par kWh des clients de catégorie B, lus tels quels."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -684,9 +684,9 @@
           "justification": "Frais de protection des tarifs ruraux ou éloignés par kWh, lus tels quels."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -703,9 +703,9 @@
           "justification": "Frais administratifs mensuels du service d’approvisionnement standard, lus tels quels ; ils s’appliquent à un client de la grille tarifaire réglementée, qui achète son électricité au distributeur."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }
@@ -723,9 +723,9 @@
         "justification": "Facteur de perte total d’un client mesuré au secondaire de moins de 5 000 kW, dont un logement, lu tel quel."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-26"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   }

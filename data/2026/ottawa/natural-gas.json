@@ -18,9 +18,9 @@
               "justification": "Les tarifs de la décision valent à compter du 1er janvier 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -37,9 +37,9 @@
               "justification": "Les tarifs de la décision valent à compter du 1er janvier 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -58,9 +58,9 @@
               "justification": "Les tarifs du 1er janvier 2026 valent jusqu’aux suivants, ceux du 1er avril 2026 : leur dernier mois est le mois d’avant."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -77,9 +77,9 @@
               "justification": "Les tarifs du 1er janvier 2026 valent jusqu’aux suivants, ceux du 1er avril 2026 : leur dernier mois est le mois d’avant."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -97,9 +97,9 @@
             "justification": "Frais mensuels du client, lus tels quels ; ils comprennent 1 $ par mois de l’avenant K (note 1). Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -118,9 +118,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : jusqu’à 30 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -137,9 +137,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : jusqu’à 30 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -158,9 +158,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : les 55 m³ suivants, jusqu’à 85 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -177,9 +177,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 55 m³ suivants, jusqu’à 85 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -198,9 +198,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : les 85 m³ suivants, jusqu’à 170 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -217,9 +217,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 85 m³ suivants, jusqu’à 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -238,9 +238,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : au-delà de 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -259,9 +259,9 @@
             "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, écrits en dollars ; les frais de transport à Dawn (« if applicable ») ne visent pas un client qui achète son gaz à Enbridge : l’avis d’octobre 2026 ne donne qu’un frais de transport, 5,4818 ¢/m³, qui augmente de 1,32 $ par an pour 2 400 m³ depuis les 5,4267 ¢/m³ du 1er juillet, sans celui de Dawn. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -278,9 +278,9 @@
             "justification": "Frais d’approvisionnement en gaz d’un client qui achète son gaz à Enbridge, en ¢/m³, écrits en dollars. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -297,9 +297,9 @@
             "justification": "Avenant d’ajustement du coût du gaz d’un client qui achète son gaz à Enbridge (service de vente), en ¢/m³, écrit en dollars. Le texte extrait du PDF donne la colonne « Sales Service » de l’avenant C de bas en haut, du tarif 200 au tarif 1 : sa dernière valeur, ici entre parenthèses (un crédit) ou non, est celle du tarif 1, vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -319,9 +319,9 @@
               "justification": "Les tarifs de la décision valent à compter du 1er avril 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -338,9 +338,9 @@
               "justification": "Les tarifs de la décision valent à compter du 1er avril 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -359,9 +359,9 @@
               "justification": "Les tarifs du 1er avril 2026 valent jusqu’aux suivants, ceux du 1er juillet 2026 : leur dernier mois est le mois d’avant."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -378,9 +378,9 @@
               "justification": "Les tarifs du 1er avril 2026 valent jusqu’aux suivants, ceux du 1er juillet 2026 : leur dernier mois est le mois d’avant."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -398,9 +398,9 @@
             "justification": "Frais mensuels du client, lus tels quels ; ils comprennent 1 $ par mois de l’avenant K (note 1). Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -419,9 +419,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : jusqu’à 30 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -438,9 +438,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : jusqu’à 30 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -459,9 +459,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : les 55 m³ suivants, jusqu’à 85 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -478,9 +478,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 55 m³ suivants, jusqu’à 85 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -499,9 +499,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : les 85 m³ suivants, jusqu’à 170 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -518,9 +518,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 85 m³ suivants, jusqu’à 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -539,9 +539,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : au-delà de 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -560,9 +560,9 @@
             "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, écrits en dollars ; les frais de transport à Dawn (« if applicable ») ne visent pas un client qui achète son gaz à Enbridge : l’avis d’octobre 2026 ne donne qu’un frais de transport, 5,4818 ¢/m³, qui augmente de 1,32 $ par an pour 2 400 m³ depuis les 5,4267 ¢/m³ du 1er juillet, sans celui de Dawn. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -579,9 +579,9 @@
             "justification": "Frais d’approvisionnement en gaz d’un client qui achète son gaz à Enbridge, en ¢/m³, écrits en dollars. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -598,9 +598,9 @@
             "justification": "Avenant d’ajustement du coût du gaz d’un client qui achète son gaz à Enbridge (service de vente), en ¢/m³, écrit en dollars. Le texte extrait du PDF donne la colonne « Sales Service » de l’avenant C de bas en haut, du tarif 200 au tarif 1 : sa dernière valeur, ici entre parenthèses (un crédit) ou non, est celle du tarif 1, vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -620,9 +620,9 @@
               "justification": "Les tarifs de la décision valent à compter du 1er juillet 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -639,9 +639,9 @@
               "justification": "Les tarifs de la décision valent à compter du 1er juillet 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -660,9 +660,10 @@
               "justification": "Les tarifs du 1er juillet 2026 valent jusqu’aux suivants, ceux du 1er octobre 2026 : leur dernier mois est septembre."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La date du 1er octobre 2026 figure en tête du tableau à la page 4 du PDF, tandis que la section « Ajustement tarifaire » de la page 3 décrit un remboursement unique de 15,59 $."
             }
           }
         },
@@ -679,9 +680,10 @@
               "justification": "Les tarifs du 1er juillet 2026 valent jusqu’aux suivants, ceux du 1er octobre 2026 : leur dernier mois est septembre."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La date du 1er octobre 2026 figure en tête du tableau à la page 4 du PDF, tandis que la section « Ajustement tarifaire » de la page 3 décrit un remboursement unique de 15,59 $."
             }
           }
         }
@@ -699,9 +701,9 @@
             "justification": "Frais mensuels du client, lus tels quels ; ils comprennent 1 $ par mois de l’avenant K (note 1). Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -720,9 +722,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : jusqu’à 30 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -739,9 +741,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : jusqu’à 30 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -760,9 +762,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : les 55 m³ suivants, jusqu’à 85 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -779,9 +781,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 55 m³ suivants, jusqu’à 85 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -800,9 +802,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : les 85 m³ suivants, jusqu’à 170 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -819,9 +821,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 85 m³ suivants, jusqu’à 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -840,9 +842,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : au-delà de 170 m³. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -861,9 +863,9 @@
             "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, écrits en dollars ; les frais de transport à Dawn (« if applicable ») ne visent pas un client qui achète son gaz à Enbridge : l’avis d’octobre 2026 ne donne qu’un frais de transport, 5,4818 ¢/m³, qui augmente de 1,32 $ par an pour 2 400 m³ depuis les 5,4267 ¢/m³ du 1er juillet, sans celui de Dawn. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -880,9 +882,9 @@
             "justification": "Frais d’approvisionnement en gaz d’un client qui achète son gaz à Enbridge, en ¢/m³, écrits en dollars. Le texte extrait du PDF donne les valeurs de la page du tarif 1 après ses étiquettes, dans cet ordre : frais d’approvisionnement, frais mensuels, quatre tranches de livraison, transport, transport à Dawn ; chacune vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -899,9 +901,9 @@
             "justification": "Avenant d’ajustement du coût du gaz d’un client qui achète son gaz à Enbridge (service de vente), en ¢/m³, écrit en dollars. Le texte extrait du PDF donne la colonne « Sales Service » de l’avenant C de bas en haut, du tarif 200 au tarif 1 : sa dernière valeur, ici entre parenthèses (un crédit) ou non, est celle du tarif 1, vérifiée sur la page du PDF."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -921,9 +923,10 @@
               "justification": "Les nouveaux tarifs valent pour le gaz consommé à partir du 1er octobre 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La date du 1er octobre 2026 figure en tête du tableau à la page 4 du PDF, tandis que la section « Ajustement tarifaire » de la page 3 décrit un remboursement unique de 15,59 $."
             }
           }
         },
@@ -940,9 +943,10 @@
               "justification": "Les nouveaux tarifs valent pour le gaz consommé à partir du 1er octobre 2026, lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-11-30",
+              "note": "La date du 1er octobre 2026 figure en tête du tableau à la page 4 du PDF, tandis que la section « Ajustement tarifaire » de la page 3 décrit un remboursement unique de 15,59 $."
             }
           }
         }
@@ -961,9 +965,9 @@
               "justification": "Les tarifs d’Enbridge changent au plus tôt au trimestre suivant (mécanisme trimestriel) : ceux du 1er octobre 2026 valent au moins jusqu’en décembre 2026, la fin de l’année que le fichier sert."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -980,9 +984,9 @@
               "justification": "Les tarifs d’Enbridge changent au plus tôt au trimestre suivant (mécanisme trimestriel) : ceux du 1er octobre 2026 valent au moins jusqu’en décembre 2026, la fin de l’année que le fichier sert."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-26"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -1000,9 +1004,9 @@
             "justification": "Frais mensuels du client au 1er octobre 2026, lus tels quels ; ils comprennent 1 $ par mois de l’avenant K."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1021,9 +1025,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : jusqu’à 30 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -1040,9 +1044,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : jusqu’à 30 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -1061,9 +1065,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : les 55 m³ suivants, jusqu’à 85 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -1080,9 +1084,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 55 m³ suivants, jusqu’à 85 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -1101,9 +1105,9 @@
                 "justification": "Plafond cumulé de la tranche, en m³ par mois : les 85 m³ suivants, jusqu’à 170 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           },
@@ -1120,9 +1124,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : les 85 m³ suivants, jusqu’à 170 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -1141,9 +1145,9 @@
                 "justification": "Prix du m³ de la tranche, frais de livraison qui comprennent l’équilibrage de la charge, en ¢/m³, écrit en dollars ; la tranche est cumulée au mois : au-delà de 170 m³."
               },
               "verification": {
-                "status": "captured",
-                "by": "agent",
-                "on": "2026-11-26"
+                "status": "counter-checked",
+                "by": "maintainer",
+                "on": "2026-11-30"
               }
             }
           }
@@ -1162,9 +1166,9 @@
             "justification": "Frais de transport du gaz jusqu’à Enbridge, en ¢/m³, lus tels quels, écrits en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1181,9 +1185,9 @@
             "justification": "Frais d’approvisionnement en gaz du 1er octobre 2026, en ¢/m³, lus tels quels, écrits en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1200,9 +1204,9 @@
             "justification": "Ajustement des coûts, un montant à payer, somme de ses éléments (approvisionnement, transport, livraison), en ¢/m³, écrit en dollars."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -1221,9 +1225,10 @@
         "justification": "Pouvoir calorifique, en MJ par m³, que la CEO prend pour passer du prix par m³ au prix par GJ ; il sert à passer des GJ de RNCan aux m³ de la facture (le pouvoir calorifique réel varie d’un mois à l’autre)."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-26"
+        "status": "disputed",
+        "by": "maintainer",
+        "on": "2026-11-30",
+        "note": "La décision donne 39,08 MJ/m³ à la page 6, sous « Findings », rubrique « EGD Rate Zone », alors que l’emplacement indiqué est « Gas Supply Commodity Charge »."
       }
     }
   }

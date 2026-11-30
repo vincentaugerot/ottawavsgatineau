@@ -18,9 +18,9 @@
               "justification": "Les tarifs de 2026 entrent en vigueur le 1er janvier 2026 : la période commence en 2026."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -37,9 +37,9 @@
               "justification": "Les tarifs de 2026 entrent en vigueur le 1er janvier 2026 : le premier mois de la période est janvier."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -58,9 +58,9 @@
               "justification": "Le budget fixe le tarif de l'année 2026, en vigueur du 1er janvier 2026 jusqu'au tarif que fixera le budget de 2027 : la période finit en 2026, ce que le tableau ne dit pas en toutes lettres."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         },
@@ -77,9 +77,9 @@
               "justification": "Le budget fixe le tarif de l'année 2026 ; la période finit en décembre, le budget de 2027 fixant les tarifs suivants, ce que le tableau ne dit pas en toutes lettres."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-11-30"
             }
           }
         }
@@ -97,9 +97,9 @@
             "justification": "Prix du laissez-passer mensuel pour adulte en 2026, lu tel quel ; le même montant est le maximum d'un mois de passages payés par carte ou par le portefeuille électronique."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-27"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -116,9 +116,9 @@
             "justification": "Prix d'un passage unique adulte payé par carte (portefeuille électronique Presto, carte de crédit ou de débit) en 2026, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-27"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -135,9 +135,9 @@
             "justification": "Prix d'un passage unique d'un préadolescent de 11 ou 12 ans, payé par le portefeuille électronique, en 2026, lu tel quel."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-27"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -156,9 +156,9 @@
         "justification": "Un enfant de 0 à 10 ans voyage gratuitement (rabais de 100 %) : l'âge le plus élevé du passage gratuit est 10 ans."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   },
@@ -175,9 +175,9 @@
         "justification": "Le tarif des préadolescents vaut de 11 à 12 ans : au-delà, un jeune paie le tarif adulte, le tableau n'ayant aucun autre tarif selon l'âge avant les aînés."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       }
     }
   }

@@ -16,9 +16,9 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Ontario pour le chauffage des locaux en 2023, toutes sources, en GJ par an : 42,1 PJ divisés par les 1 679,1 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -35,9 +35,9 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Ontario pour le chauffage de l’eau en 2023, toutes sources, en GJ par an : 21,4 PJ divisés par les 1 679,1 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -54,9 +54,9 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Ontario pour le appareils ménagers en 2023, toutes sources, en GJ par an : 13,6 PJ divisés par les 1 679,1 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -73,9 +73,9 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Ontario pour le éclairage en 2023, toutes sources, en GJ par an : 3,4 PJ divisés par les 1 679,1 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -92,9 +92,9 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Ontario pour le climatisation en 2023, toutes sources, en GJ par an : 1,5 PJ divisés par les 1 679,1 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }

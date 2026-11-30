@@ -15,9 +15,9 @@
         "justification": "Prix moyen de l’essence ordinaire à Ottawa en 2026, taxes comprises, en dollars par litre : la moyenne des dix mois publiés de janvier à octobre 2026 (126,3, 131,5, 161,0, 176,0, 186,2, 164,7, 170,8, 165,0, 178,4 et 172,8 ¢, soit 1 632,7 / 10 = 163,27 ¢), arrondie au dixième de cent, 163,3 ¢ (décision 2 du mainteneur du 2026-11-26, docs/research/auto.md)."
       },
       "verification": {
-        "status": "captured",
-        "by": "agent",
-        "on": "2026-11-27"
+        "status": "counter-checked",
+        "by": "maintainer",
+        "on": "2026-11-30"
       },
       "validUntil": "2026-12-31"
     }
