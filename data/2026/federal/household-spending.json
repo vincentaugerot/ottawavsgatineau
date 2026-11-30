@@ -17,9 +17,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : année de la moyenne annuelle de l’indice, lue telle quelle."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -36,9 +36,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : indice des prix à la consommation d’ensemble du Canada, moyenne de 2023 (2002=100), lu tel quel : il ramène les revenus et les dépenses d’une année à une autre (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -57,9 +57,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : année de la moyenne annuelle de l’indice, lue telle quelle."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -76,9 +76,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : indice des prix à la consommation d’ensemble du Canada, moyenne de 2024 (2002=100), lu tel quel : il ramène les revenus et les dépenses d’une année à une autre (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -97,9 +97,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : année de la moyenne annuelle de l’indice, lue telle quelle."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -116,9 +116,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : indice des prix à la consommation d’ensemble du Canada, moyenne de 2025 (2002=100), lu tel quel : il ramène les revenus et les dépenses d’une année à une autre (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -139,9 +139,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du décile inférieur, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -160,9 +160,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du deuxième décile, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -181,9 +181,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du troisième décile, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -202,9 +202,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du quatrième décile, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -223,9 +223,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du cinquième décile, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -244,9 +244,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du sixième décile, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -265,9 +265,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du septième décile, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -286,9 +286,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du huitième décile, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -307,9 +307,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du neuvième décile, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -328,9 +328,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : revenu total moyen de 2023 du décile supérieur, lu tel quel, en dollars constants de 2024 : le revenu moyen d’un quintile est la moyenne de ceux de ses deux déciles (docs/methods/panier.md, section 4)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -351,9 +351,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : les aliments achetés au magasin, dont seule la part taxable entre dans les taxes (storeFood du même fichier) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -370,9 +370,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -389,9 +389,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -408,9 +408,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -427,9 +427,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -446,9 +446,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -465,9 +465,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -484,9 +484,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable, sans TVQ après le 14 juillet 2026 (le papier hygiénique et les mouchoirs) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -503,9 +503,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -522,9 +522,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -541,9 +541,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -560,9 +560,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -579,9 +579,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les vêtements des enfants (childrensClothing) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -598,9 +598,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : vêtements et chaussures des enfants de moins de 14 ans, à la remise de l’Ontario (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -617,9 +617,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -636,9 +636,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -655,9 +655,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -674,9 +674,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -693,9 +693,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -712,9 +712,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés, les couches supprimées comprises (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -731,9 +731,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les jouets (toys) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -750,9 +750,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : jouets pour enfants, une catégorie des enfants (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -769,9 +769,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -788,9 +788,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -807,9 +807,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -826,9 +826,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -845,9 +845,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les primes d’assurance et l’immatriculation publiées (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -864,9 +864,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : primes d’assurance des véhicules récréatifs, retirées de leur catégorie mère (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -883,9 +883,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -902,9 +902,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -921,9 +921,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les livres (books) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -940,9 +940,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : à la remise de l’Ontario, sans TVQ (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -959,9 +959,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -978,9 +978,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -997,9 +997,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1016,9 +1016,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1035,9 +1035,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile inférieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -1056,9 +1056,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : les aliments achetés au magasin, dont seule la part taxable entre dans les taxes (storeFood du même fichier) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1075,9 +1075,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1094,9 +1094,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1113,9 +1113,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1132,9 +1132,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1151,9 +1151,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1170,9 +1170,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1189,9 +1189,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable, sans TVQ après le 14 juillet 2026 (le papier hygiénique et les mouchoirs) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1208,9 +1208,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1227,9 +1227,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1246,9 +1246,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1265,9 +1265,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1284,9 +1284,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les vêtements des enfants (childrensClothing) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1303,9 +1303,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : vêtements et chaussures des enfants de moins de 14 ans, à la remise de l’Ontario (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1322,9 +1322,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1341,9 +1341,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1360,9 +1360,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1379,9 +1379,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1398,9 +1398,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1417,9 +1417,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés, les couches supprimées comprises (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1436,9 +1436,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les jouets (toys) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1455,9 +1455,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1474,9 +1474,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1493,9 +1493,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1512,9 +1512,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1531,9 +1531,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les primes d’assurance et l’immatriculation publiées (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1550,9 +1550,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : primes d’assurance des véhicules récréatifs, retirées de leur catégorie mère (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1569,9 +1569,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : immatriculation des véhicules récréatifs, retirée de leur catégorie mère (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1588,9 +1588,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1607,9 +1607,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1626,9 +1626,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les livres (books) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1645,9 +1645,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : à la remise de l’Ontario, sans TVQ (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1664,9 +1664,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1683,9 +1683,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1702,9 +1702,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1721,9 +1721,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1740,9 +1740,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du deuxième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -1761,9 +1761,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : les aliments achetés au magasin, dont seule la part taxable entre dans les taxes (storeFood du même fichier) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1780,9 +1780,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1799,9 +1799,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1818,9 +1818,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1837,9 +1837,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1856,9 +1856,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1875,9 +1875,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1894,9 +1894,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable, sans TVQ après le 14 juillet 2026 (le papier hygiénique et les mouchoirs) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1913,9 +1913,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1932,9 +1932,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1951,9 +1951,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1970,9 +1970,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -1989,9 +1989,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les vêtements des enfants (childrensClothing) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2008,9 +2008,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : vêtements et chaussures des enfants de moins de 14 ans, à la remise de l’Ontario (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2027,9 +2027,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2046,9 +2046,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2065,9 +2065,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2084,9 +2084,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2103,9 +2103,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2122,9 +2122,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés, les couches supprimées comprises (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2141,9 +2141,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les jouets (toys) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2160,9 +2160,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : jouets pour enfants, une catégorie des enfants (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2179,9 +2179,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2198,9 +2198,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2217,9 +2217,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2236,9 +2236,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2255,9 +2255,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les primes d’assurance et l’immatriculation publiées (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2274,9 +2274,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : primes d’assurance des véhicules récréatifs, retirées de leur catégorie mère (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2293,9 +2293,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : immatriculation des véhicules récréatifs, retirée de leur catégorie mère (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2312,9 +2312,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2331,9 +2331,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2350,9 +2350,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les livres (books) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2369,9 +2369,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : à la remise de l’Ontario, sans TVQ (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2388,9 +2388,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2407,9 +2407,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2426,9 +2426,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2445,9 +2445,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2464,9 +2464,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du troisième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -2485,9 +2485,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : les aliments achetés au magasin, dont seule la part taxable entre dans les taxes (storeFood du même fichier) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2504,9 +2504,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2523,9 +2523,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2542,9 +2542,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2561,9 +2561,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2580,9 +2580,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2599,9 +2599,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2618,9 +2618,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable, sans TVQ après le 14 juillet 2026 (le papier hygiénique et les mouchoirs) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2637,9 +2637,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2656,9 +2656,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2675,9 +2675,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2694,9 +2694,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2713,9 +2713,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les vêtements des enfants (childrensClothing) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2732,9 +2732,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : vêtements et chaussures des enfants de moins de 14 ans, à la remise de l’Ontario (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2751,9 +2751,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2770,9 +2770,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2789,9 +2789,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2808,9 +2808,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2827,9 +2827,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2846,9 +2846,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés, les couches supprimées comprises (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2865,9 +2865,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les jouets (toys) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2884,9 +2884,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2903,9 +2903,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2922,9 +2922,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2941,9 +2941,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2960,9 +2960,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les primes d’assurance et l’immatriculation publiées (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2979,9 +2979,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : primes d’assurance des véhicules récréatifs, retirées de leur catégorie mère (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -2998,9 +2998,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : immatriculation des véhicules récréatifs, retirée de leur catégorie mère (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3017,9 +3017,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3036,9 +3036,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3055,9 +3055,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les livres (books) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3074,9 +3074,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : à la remise de l’Ontario, sans TVQ (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3093,9 +3093,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3112,9 +3112,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3131,9 +3131,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3150,9 +3150,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3169,9 +3169,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quatrième quintile au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -3190,9 +3190,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : les aliments achetés au magasin, dont seule la part taxable entre dans les taxes (storeFood du même fichier) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3209,9 +3209,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3228,9 +3228,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3247,9 +3247,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3266,9 +3266,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3285,9 +3285,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3304,9 +3304,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3323,9 +3323,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable, sans TVQ après le 14 juillet 2026 (le papier hygiénique et les mouchoirs) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3342,9 +3342,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3361,9 +3361,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3380,9 +3380,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3399,9 +3399,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3418,9 +3418,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les vêtements des enfants (childrensClothing) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3437,9 +3437,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : vêtements et chaussures des enfants de moins de 14 ans, à la remise de l’Ontario (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3456,9 +3456,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3475,9 +3475,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3494,9 +3494,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3513,9 +3513,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3532,9 +3532,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3551,9 +3551,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés, les couches supprimées comprises (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3570,9 +3570,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les jouets (toys) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3589,9 +3589,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : jouets pour enfants, une catégorie des enfants (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3608,9 +3608,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3627,9 +3627,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3646,9 +3646,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3665,9 +3665,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3684,9 +3684,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les primes d’assurance et l’immatriculation publiées (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3703,9 +3703,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : primes d’assurance des véhicules récréatifs, retirées de leur catégorie mère (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3722,9 +3722,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : immatriculation des véhicules récréatifs, retirée de leur catégorie mère (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3741,9 +3741,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3760,9 +3760,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3779,9 +3779,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : catégorie mère : le calcul en retire les livres (books) (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3798,9 +3798,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : à la remise de l’Ontario, sans TVQ (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3817,9 +3817,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3836,9 +3836,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3855,9 +3855,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3874,9 +3874,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3893,9 +3893,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 du quintile supérieur au Canada, lue telle quelle, en dollars : taxable des deux côtés (docs/methods/panier.md, section 6)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -3916,9 +3916,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 des « Couples avec enfants » au Canada, lue telle quelle : elle remplace celle du quintile pour un foyer de ce type avec enfants (docs/methods/panier.md, section 5)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       },
@@ -3935,9 +3935,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 des « Couples avec enfants » au Canada, lue telle quelle : elle remplace celle du quintile pour un foyer de ce type avec enfants (docs/methods/panier.md, section 5)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -3956,9 +3956,9 @@
             "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 des « Ménages monoparentaux sans personne additionnelle » au Canada, lue telle quelle : elle remplace celle du quintile pour un foyer de ce type avec enfants (docs/methods/panier.md, section 5)."
           },
           "verification": {
-            "status": "captured",
-            "by": "agent",
-            "on": "2026-11-26"
+            "status": "counter-checked",
+            "by": "maintainer",
+            "on": "2026-11-30"
           }
         }
       }
@@ -3978,9 +3978,9 @@
           "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 au Canada, tous ménages, lue telle quelle : le dénominateur de la part taxable des aliments achetés au magasin (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -3997,9 +3997,9 @@
           "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 au Canada, tous ménages, lue telle quelle : une catégorie taxable (federal/sales-tax $.taxableStoreFood) (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -4016,9 +4016,9 @@
           "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 au Canada, tous ménages, lue telle quelle : une catégorie taxable (federal/sales-tax $.taxableStoreFood) (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -4035,9 +4035,9 @@
           "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 au Canada, tous ménages, lue telle quelle : une catégorie taxable (federal/sales-tax $.taxableStoreFood) (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -4054,9 +4054,9 @@
           "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 au Canada, tous ménages, lue telle quelle : une catégorie taxable (federal/sales-tax $.taxableStoreFood) (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -4073,9 +4073,9 @@
           "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 au Canada, tous ménages, lue telle quelle : une catégorie taxable (federal/sales-tax $.taxableStoreFood) (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     },
@@ -4092,9 +4092,9 @@
           "justification": "Notre estimation du panier d’un foyer, sur la valeur de Statistique Canada que nomme sa capture : dépense moyenne par ménage de 2023 au Canada, tous ménages, lue telle quelle : une catégorie taxable (federal/sales-tax $.taxableStoreFood) (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "captured",
-          "by": "agent",
-          "on": "2026-11-26"
+          "status": "counter-checked",
+          "by": "maintainer",
+          "on": "2026-11-30"
         }
       }
     }
