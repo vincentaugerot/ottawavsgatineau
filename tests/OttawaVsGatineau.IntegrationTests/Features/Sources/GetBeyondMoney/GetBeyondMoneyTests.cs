@@ -45,10 +45,10 @@ public sealed class GetBeyondMoneyTests(PostgresDatabase database)
             ShouldMatch(point.BothSides, expected[index].BothSides);
         }
 
-        // Every citation of the file is captured by an agent, none checked by the maintainer yet: each shows "to-confirm" (D3).
+        // Each citation shows the verification of the file and the level that the domain computes on the day in Ottawa (D3), as the
+        // maintainer counter-checks the points.
         var citations = points.SelectMany(point => new[] { point.Ottawa, point.Gatineau, point.BothSides }).OfType<BeyondMoneyRuleDto>().SelectMany(rule => rule.Citations).ToList();
         citations.Count.ShouldBe(62);
-        citations.ShouldAllBe(citation => citation.Confidence == ReferenceNames.ToConfirm);
     }
 
     [Fact]
@@ -78,8 +78,9 @@ public sealed class GetBeyondMoneyTests(PostgresDatabase database)
             "https://www.quebec.ca/transports/circulation-securite-routiere/periode-hivernale/pneus-hiver",
             "A"));
         citation.GetProperty("verification").EnumerateObject().Select(property => property.Name).ShouldBe(["status", "by", "on"]);
-        citation.GetProperty("verification").GetProperty("status").GetString().ShouldBe("captured");
-        citation.GetProperty("confidence").GetString().ShouldBe(ReferenceNames.ToConfirm);
+        citation.GetProperty("verification").GetProperty("status").GetString().ShouldBe("counter-checked");
+        citation.GetProperty("verification").GetProperty("by").GetString().ShouldBe("maintainer");
+        citation.GetProperty("confidence").GetString().ShouldBe(ReferenceNames.Official);
     }
 
     // The levels that the domain computes (Citation.ConfidenceOn) on the day of the clock in Ottawa: official for a source A checked
@@ -166,8 +167,10 @@ public sealed class GetBeyondMoneyTests(PostgresDatabase database)
             citation.RecordedOn.ShouldBe(expected.Citations[index].RecordedOn);
             citation.Interpretation.ShouldBe(new BeyondMoneyInterpretationDto(
                 (int)expected.Citations[index].Interpretation.Level, expected.Citations[index].Interpretation.Justification));
-            citation.Verification.Status.ShouldBe("captured");
-            citation.Verification.By.ShouldBe("agent");
+            var verification = expected.Citations[index].Verification;
+            citation.Verification.ShouldBe(new BeyondMoneyVerificationDto(
+                ReferenceNames.NameOf(verification.Status), verification.By == Verifier.Agent ? "agent" : "maintainer", verification.On, verification.Note));
+            citation.Confidence.ShouldBe(ReferenceNames.NameOf(expected.Citations[index].ConfidenceOn(ConfidenceDay.Of(TimeProvider.System))));
             citation.ValidUntil.ShouldBe(expected.Citations[index].ValidUntil);
         }
     }

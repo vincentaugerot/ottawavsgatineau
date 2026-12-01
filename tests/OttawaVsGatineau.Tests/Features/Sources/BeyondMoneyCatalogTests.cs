@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json.Nodes;
 using OttawaVsGatineau.Domain.Sources;
 using OttawaVsGatineau.Features.Sources;
 using static OttawaVsGatineau.Tests.Features.Sources.BeyondMoneySamples;
@@ -60,7 +61,26 @@ public sealed class BeyondMoneyCatalogTests
 
         citations.Count.ShouldBe(62);
         citations.ShouldAllBe(citation => ReferenceEquals(citation.Source, Catalog.Source(citation.Source.Id)));
-        citations.ShouldAllBe(citation => citation.Verification.Status == VerificationStatus.Captured);
+        // The statuses change as the maintainer counter-checks the points: each one is read as the file writes it.
+        citations.Select(citation => citation.Verification.Status).Order()
+            .ShouldBe(StatusesWrittenIn(Path.Combine(Repository.Data, "beyond-money", "2026.json")).Order());
+    }
+
+    private static IEnumerable<VerificationStatus> StatusesWrittenIn(string file)
+    {
+        var codes = new Dictionary<string, VerificationStatus>
+        {
+            ["captured"] = VerificationStatus.Captured,
+            ["counter-checked"] = VerificationStatus.CounterChecked,
+            ["reviewed"] = VerificationStatus.Reviewed,
+            ["disputed"] = VerificationStatus.Disputed,
+        };
+
+        return JsonNode.Parse(System.IO.File.ReadAllText(file))!["points"]!.AsArray()
+            .SelectMany(point => new[] { point!["ottawa"], point["gatineau"], point["bothSides"] })
+            .OfType<JsonNode>()
+            .SelectMany(rule => rule["citations"]!.AsArray())
+            .Select(citation => codes[citation!["verification"]!["status"]!.GetValue<string>()]);
     }
 
     [Fact]
