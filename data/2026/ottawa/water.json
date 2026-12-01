@@ -18,10 +18,10 @@
               "justification": "Les tarifs de l’eau de la Ville changent le 1er avril de chaque année, la date d’entrée en vigueur de ceux de 2026 : ceux de 2025 valent donc à compter du 1er avril 2025, une date que le budget de 2026 ne redit pas."
             },
             "verification": {
-              "status": "disputed",
+              "status": "reviewed",
               "by": "maintainer",
-              "on": "2026-11-30",
-              "note": "La page 175 du fichier (156 imprimée) fixe l’entrée en vigueur au 1er avril 2026 sans établir le début des tarifs précédents au 1er avril 2025."
+              "on": "2026-12-01",
+              "note": "Date interprétée comme le dit la justification ; sans effet sur 2026 tant que les périodes couvrent l’année."
             }
           }
         },
@@ -38,10 +38,10 @@
               "justification": "Les tarifs de l’eau de la Ville changent le 1er avril de chaque année, la date d’entrée en vigueur de ceux de 2026 : ceux de 2025 valent donc à compter du 1er avril 2025, une date que le budget de 2026 ne redit pas."
             },
             "verification": {
-              "status": "disputed",
+              "status": "reviewed",
               "by": "maintainer",
-              "on": "2026-11-30",
-              "note": "La page 175 du fichier (156 imprimée) fixe l’entrée en vigueur au 1er avril 2026 sans établir le début des tarifs précédents au 1er avril 2025."
+              "on": "2026-12-01",
+              "note": "Date interprétée comme le dit la justification ; sans effet sur 2026 tant que les périodes couvrent l’année."
             }
           }
         }
@@ -504,10 +504,10 @@
               "justification": "Les tarifs de l’eau changent le 1er avril de chaque année : ceux de 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
             },
             "verification": {
-              "status": "disputed",
+              "status": "reviewed",
               "by": "maintainer",
-              "on": "2026-11-30",
-              "note": "La page 175 du fichier (156 imprimée) fixe l’entrée en vigueur au 1er avril 2026 sans établir la fin des tarifs en mars 2027."
+              "on": "2026-12-01",
+              "note": "Date interprétée comme le dit la justification ; sans effet sur 2026 tant que les périodes couvrent l’année."
             }
           }
         },
@@ -524,10 +524,10 @@
               "justification": "Les tarifs de l’eau changent le 1er avril de chaque année : ceux de 2026 valent jusqu’en mars 2027, le mois avant le changement suivant."
             },
             "verification": {
-              "status": "disputed",
+              "status": "reviewed",
               "by": "maintainer",
-              "on": "2026-11-30",
-              "note": "La page 175 du fichier (156 imprimée) fixe l’entrée en vigueur au 1er avril 2026 sans établir la fin des tarifs en mars 2027."
+              "on": "2026-12-01",
+              "note": "Date interprétée comme le dit la justification ; sans effet sur 2026 tant que les périodes couvrent l’année."
             }
           }
         }

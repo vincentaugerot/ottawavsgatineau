@@ -163,10 +163,10 @@
         "justification": "Notre estimation de la prime annuelle d’assurance automobile privée d’une auto à Gatineau : la prime moyenne des dommages matériels d’une voiture de tourisme au Québec en 2025 du GAA, telle quelle, la même pour chaque auto, sans correction par région, âge, dossier ou kilométrage ; le préjudice corporel est payé à la SAAQ avec l’immatriculation et le permis (méthode docs/methods/assurance-auto.md)."
       },
       "verification": {
-        "status": "disputed",
+        "status": "reviewed",
         "by": "maintainer",
-        "on": "2026-11-30",
-        "note": "La section 2 de la méthode donne 1 067 $ par auto, mais la phrase citée figure dans le premier paragraphe des résultats de 2025 du GAA et ne figure pas dans la méthode."
+        "on": "2026-12-01",
+        "note": "Valeur et extrait retrouvés à la source publiée que la méthode retient ; méthode acceptée par le mainteneur."
       },
       "validUntil": "2026-12-31"
     }

@@ -74,10 +74,10 @@
         "justification": "Notre estimation de la prime annuelle d’assurance automobile d’une auto à Ottawa : la prime moyenne de l’Ontario de l’ARSF en date de juin 2026, la dernière publiée, toutes garanties, sur tous les véhicules de tourisme privés assurés au cours des 12 derniers mois, telle quelle, la même pour chaque auto, sans correction par région, âge, dossier ou kilométrage (méthode docs/methods/assurance-auto.md)."
       },
       "verification": {
-        "status": "disputed",
+        "status": "reviewed",
         "by": "maintainer",
-        "on": "2026-11-30",
-        "note": "La section 2 de la méthode donne 2 218 $ par auto, mais la ligne citée figure seulement dans le tableau Web de l’ARSF, et le document de méthode ne contient ni cette ligne ni la page 1 indiquée."
+        "on": "2026-12-01",
+        "note": "Valeur et extrait retrouvés à la source publiée que la méthode retient ; méthode acceptée par le mainteneur."
       },
       "validUntil": "2026-12-31"
     }
