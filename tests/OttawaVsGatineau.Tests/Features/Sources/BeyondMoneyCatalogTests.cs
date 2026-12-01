@@ -59,7 +59,7 @@ public sealed class BeyondMoneyCatalogTests
             .SelectMany(rule => rule.Citations)
             .ToList();
 
-        citations.Count.ShouldBe(62);
+        citations.Count.ShouldBe(65);
         citations.ShouldAllBe(citation => ReferenceEquals(citation.Source, Catalog.Source(citation.Source.Id)));
         // The statuses change as the maintainer counter-checks the points: each one is read as the file writes it.
         citations.Select(citation => citation.Verification.Status).Order()

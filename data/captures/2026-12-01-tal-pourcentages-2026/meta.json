@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-01-tal-pourcentages-2026",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.quebec.ca/nouvelles/actualites/details/le-calcul-de-lajustement-des-loyers-en-2026-68053",
+  "finalUrl": "https://www.quebec.ca/nouvelles/actualites/details/le-calcul-de-lajustement-des-loyers-en-2026-68053",
+  "capturedAt": "2026-12-01T09:29:36.707Z",
+  "httpStatus": 200,
+  "title": "Détails Gouvernement du Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "798df7db27d06b366652b7eee64211c3f0bddc9fcfc812b6667f0363895079a2",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

@@ -3949,6 +3949,32 @@ HardSlice à l'épreuve : rien (front).
 - **5.15** : le site compare un propriétaire ; « ce que le site ne couvre pas » ne nomme plus les propriétaires.
 - **Un point au-delà de l'argent d'un propriétaire** (l'assurance habitation, les délais d'un achat), s'il en faut un, se fait par sa propre tâche de données, puis entre dans `assumptionPoints`.
 
+### 5.22 Les points au-delà de l'argent contestés
+
+- [ ] À faire. Décision du mainteneur du 2026-12-01 : elle passe maintenant, sur l'année du site, 2026.
+
+Contexte : le mainteneur a fait contre-vérifier par codex les 62 citations de `data/beyond-money/2026.json` (commit `7e3f55c`). 21 sont « disputed » : chacune porte dans `verification.note` ce que codex a trouvé à la place. Aucune ne touche un montant : la règle affichée est trop large ou omet une condition, la page a changé de libellé, ou l'emplacement est faux. S'y ajoute une 22e citation : `health-insurance-waiting-period`, côté `gatineau`, `[0]` (interprétation 3, counter-checked), qui cite une analyse de la Commission des droits de la personne de 2013 ; la loi de 2021 supprime le délai de carence pour les enfants. La règle d'aujourd'hui de la RAMQ s'établit à une source officielle à jour.
+
+À lire : `AGENTS.md`, les sections « Au-delà de l'argent » et « Citation » de `data/README.md`, `docs/sources/contre-verification.md`, `docs/sources/telechargement-navigateur.md`, `tools/capture/README.md`, le « Résultat » de 4.4 et de 4.9, et `data/beyond-money/2026.json`. Les citations contestées se listent ainsi :
+
+```text
+jq -r '.points[] | . as $p | (["ottawa","gatineau","bothSides"][] as $s | ($p[$s].citations // []) | to_entries[] | select(.value.verification.status=="disputed") | "\($p.id) \($s) [\(.key)] \(.value.verification.note)")' data/beyond-money/2026.json
+```
+
+Travail, pour chacune des 22 citations :
+- **La capture** : ouvrir sa source (`sources.json`) et retrouver ce que dit la note de codex ; capturer la page ou le PDF qui le montre avec `tools/capture`, sous un nouvel id daté du jour (une capture ne se modifie jamais), et vérifier que `text.txt` contient l'extrait. Une source qui refuse l'outil : chercher d'abord une autre source officielle qui l'accepte (`--http` compris), sinon suivre `docs/sources/telechargement-navigateur.md` (la liste au format du document, `sidehub-cli task blocker`, puis `--file`). Jamais de contournement.
+- **La règle** : réécrire ce qu'il faut pour que la règle dise fidèlement la source : le champ `rule` du côté (la condition omise ajoutée, ou la règle restreinte à ce que la source vise), son `newcomer` si besoin, et la citation (la `quote` copiée de la nouvelle capture, la `location` exacte, pour un PDF « page imprimée N (page M du fichier) », la `capture`, le `recordedOn` du jour). Le style des autres points, en français, sans chiffre inventé. Pour `bridges-and-commute` `[2]` et `[3]`, qui appuient un fait du `newcomer` et non la règle : porter ces faits dans la règle (les travaux du pont Macdonald-Cartier jusqu'en 2027, le remplacement du pont Alexandra à compter de 2028), pour que chaque citation appuie la règle. Corriger aussi les emplacements faux (`childcare-scarcity` `ottawa` `[0]` : page 65, pas 72 ; `prescription-drug-insurance` `gatineau` `[0]` : le dernier paragraphe avant l'annexe).
+- **La vérification** : chaque citation réécrite porte `{ "status": "captured", "by": "agent", "on": "<le jour>" }`, sans note : c'est une nouvelle citation, que codex contre-vérifiera. Son interprétation garde son niveau, sauf si le nouveau texte demande une interprétation : alors niveau 3, et la justification le dit.
+- **Les autres citations** (counter-checked ou captured) ne changent pas, ni leur statut. Si la règle réécrite d'un côté a d'autres citations déjà counter-checked, les lister dans le « Résultat » : codex les relira avec les nouvelles.
+- Si une source ne permet plus de soutenir un point du tout, ne rien inventer : réduire la règle à ce qui est sourcé, et le dire dans le « Résultat ». Si le nombre de points ou de citations change, mettre à jour les tests qui le comptent (`BeyondMoneyCatalogTests`, `GetBeyondMoneyTests`), sans affaiblir ce qu'ils vérifient.
+- **Les réponses gardées** régénérées (`OTTAWAVSGATINEAU_UPDATE_RESPONSES=1 dotnet test tests/OttawaVsGatineau.IntegrationTests --filter "FullyQualifiedName~ResponsesTests"`) : seules celles de `GET /sources/beyond-money` et de `GET /sources` doivent changer, ce que dit le « Résultat ». Le site affiche ces points (`web/src/beyond-money/`) : `pnpm --dir web check`, `build`, `test` et `e2e`.
+
+Interdits : n'écrire aucun statut `counter-checked`, `reviewed` ni `disputed` ; ne toucher à aucun montant ni à aucun autre fichier de `data/` ; ne modifier ni supprimer aucune capture existante.
+
+Critères d'acceptation : les 22 citations réécrites et `captured`, chacune sur une capture du jour qui contient sa `quote` ; chaque règle concernée dit ce que dit sa source, conditions comprises ; le « Résultat » donne, point par point, ce qui a changé et pourquoi (la note de codex), la liste des citations à recontre-vérifier (les 22 et celles du point des autres citations) et la commande `jq` qui les liste ; `bash scripts/check.sh` et `pnpm --dir web check`, `build`, `test` et `e2e` réussissent.
+
+HardSlice à l'épreuve : rien (des données).
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; plus après la contre-vérification complète (complément de D3 du 2026-11-30).

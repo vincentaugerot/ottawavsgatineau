@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-01-ramq-tarifs-assurance-medicaments",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.quebec.ca/nouvelles/actualites/details/ajustement-des-tarifs-pour-les-personnes-couvertes-par-le-regime-public-dassurance-medicaments-71515",
+  "finalUrl": "https://www.quebec.ca/nouvelles/actualites/details/ajustement-des-tarifs-pour-les-personnes-couvertes-par-le-regime-public-dassurance-medicaments-71515",
+  "capturedAt": "2026-12-01T09:29:16.321Z",
+  "httpStatus": 200,
+  "title": "Détails Gouvernement du Québec",
+  "contentType": "text/html; charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "10bc651b9551be25e9417428b2d810c10e64740d88cb81ae1dc013c14b400514",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

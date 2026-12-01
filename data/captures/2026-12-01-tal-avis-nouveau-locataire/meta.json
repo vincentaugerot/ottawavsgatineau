@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-01-tal-avis-nouveau-locataire",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.tal.gouv.qc.ca/fr/signature-d-un-bail/avis-au-nouveau-locataire",
+  "finalUrl": "https://www.tal.gouv.qc.ca/fr/signature-d-un-bail/avis-au-nouveau-locataire",
+  "capturedAt": "2026-12-01T09:29:33.366Z",
+  "httpStatus": 200,
+  "title": "Tribunal administratif du logement",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "17931c803f41328dd43cf9070f1c686fd6c844e596f018b9091459ae5669e92f",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

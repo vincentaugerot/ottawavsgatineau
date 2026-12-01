@@ -1630,6 +1630,15 @@
       "language": "fr"
     },
     {
+      "id": "edsc-ae-maternite-parentales-apercu",
+      "publisher": "Emploi et Développement social Canada",
+      "title": "Prestations de maternité et prestations parentales de l’assurance-emploi : Ce qu’offrent ces prestations",
+      "url": "https://www.canada.ca/fr/services/prestations/ae/assurance-emploi-maternite-parentales.html",
+      "authority": "A",
+      "authorityJustification": "Page de canada.ca du ministère fédéral qui administre l’assurance-emploi, avec Service Canada : elle donne le nombre maximal de semaines, le taux et le maximum hebdomadaire de chaque prestation de maternité et parentale.",
+      "language": "fr"
+    },
+    {
       "id": "quebec-rqap-choix-regime",
       "publisher": "Gouvernement du Québec",
       "title": "Choix du régime et types de prestations du Régime québécois d’assurance parentale pour une grossesse ou une naissance",

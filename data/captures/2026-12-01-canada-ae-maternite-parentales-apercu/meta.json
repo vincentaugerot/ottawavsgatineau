@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-01-canada-ae-maternite-parentales-apercu",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/services/prestations/ae/assurance-emploi-maternite-parentales.html",
+  "finalUrl": "https://www.canada.ca/fr/services/prestations/ae/assurance-emploi-maternite-parentales.html",
+  "capturedAt": "2026-12-01T09:34:59.280Z",
+  "httpStatus": 200,
+  "title": "Prestations de maternité et prestations parentales de l’assurance-emploi : Ce qu’offrent ces prestations - Canada.ca",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": true,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "ac23203a91f49253d9e4d72a495e89672c08f3ce9e1238373b45b6042c8d0d01",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

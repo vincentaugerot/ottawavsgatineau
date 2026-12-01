@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-01-ottawa-plan-services-enfance-2025-2029",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://documents.ottawa.ca/sites/default/files/CS-SystemPlan2025-2029_FR.pdf",
+  "finalUrl": "https://documents.ottawa.ca/sites/default/files/CS-SystemPlan2025-2029_FR.pdf",
+  "capturedAt": "2026-12-01T09:28:36.617Z",
+  "httpStatus": 200,
+  "title": "Le Plan de système de services de garde d’enfants et de la petite enfance",
+  "contentType": "application/pdf",
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 135,
+  "fileSha256": "757bdf297957e811c282028166b3bc14ebd86c40ea8849bbbf9c1389b8fd9207",
+  "textSha256": "435b1636a9812215dc0365f2fbd18a8d9fb6e544675cfa8aac27721111b2f30c",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}
