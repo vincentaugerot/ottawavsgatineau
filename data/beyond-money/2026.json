@@ -280,7 +280,7 @@
               "justification": "Colonnes lues dans l’ordre de l’en-tête : CPE (installations, places), garderies subventionnées (installations, places), sous-total subventionné, garderies non subventionnées (installations, places), total en installation, milieu familial (responsables, places), total ; le texte capturé sépare l’en-tête des nombres."
             },
             "verification": {
-              "status": "counter-checked",
+              "status": "reviewed",
               "by": "maintainer",
               "on": "2026-12-01"
             }
