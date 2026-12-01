@@ -72,9 +72,9 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -88,9 +88,10 @@
               "justification": "Exception lue telle quelle ; la page en donne trois autres."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "La première situation de cette section exige aussi que l’enfant soit établi de façon permanente au Québec, condition absente de la règle."
             }
           },
           {
@@ -104,9 +105,10 @@
               "justification": "La page range ce cas parmi les enfants d’une personne qui séjourne de façon temporaire au Québec pour y étudier ou y travailler : un foyer qui s’y établit n’y entre pas."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Dans la première catégorie de séjour temporaire, la page vise l’enfant à charge d’un citoyen canadien ou d’un résident permanent d’une autre province ou d’un territoire, alors que la règle se contente de la résidence du parent."
             }
           }
         ]
@@ -152,9 +154,9 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -168,9 +170,9 @@
               "justification": "Condition d’âge lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           }
         ]
@@ -195,9 +197,10 @@
               "justification": "Nombre lu tel quel ; le plan ne date pas son relevé."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Le chiffre de 8 500 enfants figure à la page 65 imprimée et du fichier, tandis que la page 72 porte sur les services de garde gérés par les Autochtones."
             }
           },
           {
@@ -211,9 +214,9 @@
               "justification": "Constat lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -227,9 +230,10 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "À la page 38 imprimée et du fichier, l’encadré décrit le registre comme point d’entrée pour tous les services agréés et abordables, alors que la règle l’étend à toutes les places agréées."
             }
           }
         ]
@@ -248,9 +252,9 @@
               "justification": "Nombre lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -264,9 +268,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -280,9 +284,9 @@
               "justification": "Colonnes lues dans l’ordre de l’en-tête : CPE (installations, places), garderies subventionnées (installations, places), sous-total subventionné, garderies non subventionnées (installations, places), total en installation, milieu familial (responsables, places), total ; le texte capturé sépare l’en-tête des nombres."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           }
         ]
@@ -344,9 +348,9 @@
               "justification": "Règle décrite par une analyse de mai 2013 de la Loi sur l’assurance maladie et de son règlement, que la RAMQ, dont le site refuse l’outil, ne permet pas de relire ; la loi de 2021 l’a changée pour les enfants."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -360,9 +364,9 @@
               "justification": "Règle lue telle quelle dans la loi sanctionnée le 11 juin 2021."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -376,9 +380,10 @@
               "justification": "Conseil lu tel quel ; la page ne nomme pas les provinces."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Dans la section sur l’attente, IRCC indique que le délai peut atteindre trois mois dans certaines provinces et invite à vérifier auprès du ministère provincial, sans établir le délai propre au Québec."
             }
           },
           {
@@ -392,9 +397,10 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Dans la section sur le déménagement, Santé Canada subordonne le début de la nouvelle couverture après trois mois à l’inscription dans la province d’arrivée, condition omise dans la règle."
             }
           }
         ]
@@ -456,9 +462,10 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "La phrase figure au dernier paragraphe avant l’annexe, sous « Un régime unique au Canada au bénéfice des Québécoises et Québécois », tandis que l’avant-dernier paragraphe donne le nombre de personnes couvertes."
             }
           },
           {
@@ -472,9 +479,9 @@
               "justification": "Montant lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           }
         ]
@@ -499,9 +506,10 @@
               "justification": "Taux et maximum lus tels quels."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "La rubrique « Taux de base » confirme 55 % et le maximum hebdomadaire de 729 $ pour 2026 dans deux phrases différentes de la citation."
             }
           },
           {
@@ -515,9 +523,10 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "L’estimateur mentionne la fin des prestations de maternité après 15 semaines, mais la page ne contient ni la section « Nombre maximal de semaines » ni la phrase citée sur le partage."
             }
           },
           {
@@ -531,9 +540,10 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Dans l’estimateur, les 35 semaines par parent et les 5 semaines supplémentaires en cas de partage sont expliquées séparément, sans la section ni la phrase citées."
             }
           }
         ]
@@ -552,9 +562,10 @@
               "justification": "Que le régime suive la résidence, et non le lieu de travail, se lit de « à ses résidents »."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Sous « Obtenir une estimation de vos prestations », la page dit que le Québec est responsable d’offrir ces prestations à ses résidents, avec un libellé différent de celui de la citation."
             }
           },
           {
@@ -568,9 +579,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -584,9 +595,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -600,9 +611,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -616,9 +627,9 @@
               "justification": "Montant de 2026 lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           }
         ]
@@ -696,9 +707,10 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Le Tribunal prévoit aussi que l’avis indique le loyer fixé par lui durant la période ou, si aucun loyer n’a été payé en 12 mois, le dernier loyer et sa date, possibilités omises dans la règle."
             }
           },
           {
@@ -712,9 +724,10 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Sous « Recours en fixation de loyer », le Tribunal précise que le nouveau locataire peut demander la fixation de son loyer si celui-ci dépasse le loyer indiqué ou déjà fixé, condition absente de la règle."
             }
           },
           {
@@ -728,9 +741,10 @@
               "justification": "Exception lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "La page dispense notamment le locateur de remettre l’avis pour un immeuble construit ou converti depuis cinq ans ou moins, alors que la règle présente sa remise comme générale."
             }
           },
           {
@@ -744,9 +758,10 @@
               "justification": "Pourcentage lu tel quel ; les cellules sont sur des lignes séparées dans le texte capturé."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Le tableau 1 confirme le taux de base de 3,1 %, mais le communiqué précise qu’après un refus le locateur doit saisir le Tribunal dans le mois pour obtenir une fixation, sinon le bail est reconduit aux mêmes conditions."
             }
           }
         ]
@@ -771,9 +786,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -787,9 +802,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           }
         ]
@@ -808,9 +823,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -824,9 +839,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           }
         ]
@@ -872,9 +887,9 @@
               "justification": "Règle du Code de la sécurité routière telle que le ministère des Transports la résume ; le site de la SAAQ refuse l’outil."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           }
         ]
@@ -920,9 +935,9 @@
               "justification": "Période lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -936,9 +951,10 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "La page limite l’obligation aux véhicules routiers motorisés et énumère des exemptions, dont les remorques et les véhicules lourds, alors que la règle vise tout véhicule immatriculé au Québec."
             }
           }
         ]
@@ -1000,9 +1016,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -1016,9 +1032,10 @@
               "justification": "Exception lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Sous « Personnes immigrantes », la dérogation vise les services d’accueil au sein de la société québécoise durant les six premiers mois, alors que la règle l’étend aux services en général."
             }
           }
         ]
@@ -1043,9 +1060,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -1059,9 +1076,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -1075,9 +1092,10 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "La section sur les réparations confirme des travaux jusqu’en 2027, un fait mentionné dans newcomer qui n’étaye aucune affirmation du champ rule."
             }
           },
           {
@@ -1091,9 +1109,10 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "La phrase sur le remplacement à compter de 2028 se trouve dans « Aperçu du projet », sous « Description du projet », et porte sur newcomer plutôt que sur la règle."
             }
           },
           {
@@ -1107,9 +1126,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           }
         ]
@@ -1134,9 +1153,10 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "La grille de la page 412 du fichier (393 imprimée) confirme la gratuité des 0 à 10 ans, mais réserve le demi-tarif des 11 et 12 ans au paiement par portefeuille électronique."
             }
           },
           {
@@ -1150,9 +1170,10 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "La note [4] de la page 413 du fichier (394 imprimée) exige une carte Presto enregistrée avec réduction jeunesse pour la gratuité des 11 à 18 ans, condition omise dans la règle."
             }
           }
         ]
@@ -1171,9 +1192,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           },
           {
@@ -1187,9 +1208,9 @@
               "justification": "Lu tel quel, pour un étudiant à temps complet."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-11-27"
+              "status": "counter-checked",
+              "by": "maintainer",
+              "on": "2026-12-01"
             }
           }
         ]
