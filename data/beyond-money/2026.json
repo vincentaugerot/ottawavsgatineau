@@ -88,8 +88,8 @@
               "justification": "Exception lue telle quelle, avec sa condition d’un enfant établi de façon permanente au Québec ; la page en donne trois autres."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -104,8 +104,8 @@
               "justification": "La page range ce cas parmi les enfants à la charge d’une personne qui séjourne de façon temporaire au Québec pour y étudier ou y travailler, et l’autorisation est temporaire : un foyer qui s’établit au Québec n’y entre pas."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           }
@@ -195,8 +195,8 @@
               "justification": "Nombre lu tel quel ; le plan ne date pas son relevé."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -227,8 +227,8 @@
               "justification": "Règle lue telle quelle : le registre est le point d’entrée des services agréés et abordables."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           }
@@ -376,9 +376,10 @@
               "justification": "Conseil lu tel quel ; la page ne nomme pas les provinces et renvoie au ministère de la Santé de chacune pour son délai."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-12-01"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "IRCC dit au lecteur qu’il doit obtenir une assurance maladie privée pendant l’attente, alors que la règle la présente comme un conseil."
             }
           },
           {
@@ -392,8 +393,8 @@
               "justification": "Règle lue telle quelle, avec l’inscription au régime de la nouvelle province."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           }
@@ -456,8 +457,8 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -499,8 +500,8 @@
               "justification": "Taux et maximums de 2026 lus tels quels."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -515,8 +516,8 @@
               "justification": "Nombre de semaines lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -531,8 +532,8 @@
               "justification": "Semaines, taux et maximums lus tels quels."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           }
@@ -552,8 +553,8 @@
               "justification": "Que le régime suive la résidence, et non le lieu de travail, se lit de « à ses résidents »."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -696,8 +697,8 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -712,8 +713,8 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -728,9 +729,10 @@
               "justification": "Exceptions lues telles quelles."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-12-01"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Le Tribunal précise que le bail doit mentionner à la section F la restriction applicable aux immeubles construits ou convertis depuis cinq ans ou moins, condition que la règle omet."
             }
           },
           {
@@ -744,8 +746,8 @@
               "justification": "Pourcentage lu tel quel ; les cellules sont sur des lignes séparées dans le texte capturé."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -760,9 +762,10 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-12-01"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Le paragraphe cité réserve des règles particulières aux immeubles construits ou convertis depuis cinq ans ou moins, aux logements à loyer modique et aux coopératives louant à leurs membres, alors que la règle présente la reconduction après un refus sans cette réserve."
             }
           }
         ]
@@ -952,8 +955,8 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -968,8 +971,8 @@
               "justification": "Exemptions lues telles quelles ; la liste en donne d’autres."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           }
@@ -1048,8 +1051,8 @@
               "justification": "Exception lue telle quelle, limitée aux services d’accueil."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           }
@@ -1107,8 +1110,8 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -1123,9 +1126,10 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-12-01"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Le passage figure dans « Description du projet », une section distincte qui suit « Aperçu du projet » dans le sommaire de la page."
             }
           },
           {
@@ -1166,9 +1170,10 @@
               "justification": "Lu tel quel : rabais de 50 % pour les 11 et 12 ans, acquitté au moyen du portefeuille électronique, et gratuité des 0 à 10 ans."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
-              "on": "2026-12-01"
+              "status": "disputed",
+              "by": "maintainer",
+              "on": "2026-12-01",
+              "note": "Les renvois [7] et [9] de la grille imposent de pouvoir présenter une preuve d’admissibilité au tarif réduit et d’avoir une carte à puce spéciale pour l’enfant qui voyage seul ou ne peut franchir le portillon avec un parent ou un tuteur, deux conditions que la règle omet."
             }
           },
           {
@@ -1182,8 +1187,8 @@
               "justification": "Lu tel quel, avec la carte Presto enregistrée qu’exige la gratuité."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           },
@@ -1198,8 +1203,8 @@
               "justification": "Ligne lue dans l’ordre des colonnes de la grille : rabais, arrondissement, tarif de 2025 (aucun), tarif de 2026 (gratuit), variation, date d’entrée en vigueur ; ses conditions sont celles de la note [4]."
             },
             "verification": {
-              "status": "captured",
-              "by": "agent",
+              "status": "counter-checked",
+              "by": "maintainer",
               "on": "2026-12-01"
             }
           }
