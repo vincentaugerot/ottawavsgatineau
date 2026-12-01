@@ -331,21 +331,21 @@
         ]
       },
       "gatineau": {
-        "rule": "Un délai de carence de deux à trois mois s’applique à qui s’établit au Québec, sauf exceptions ; la loi de 2021 l’a retiré pour tous les enfants. Qui arrive d’une autre province reste couvert par elle pendant trois mois, puis par la RAMQ.",
+        "rule": "Qui s’établit au Québec en arrivant d’un autre pays n’est couvert par la RAMQ qu’après un délai de carence de 3 mois au plus, qui débute à son inscription s’il est au Québec et a tous les documents exigés, sauf exceptions ; il s’applique même aux citoyens canadiens, mais plus aux enfants de moins de 18 ans depuis la loi de 2021. Pendant ce délai, une assurance maladie privée est conseillée. Qui arrive d’une autre province reste couvert par elle pendant trois mois ; sa couverture au Québec débute ensuite, s’il s’est inscrit à la RAMQ.",
         "citations": [
           {
-            "source": "cdpdj-delai-carence-sante-2013",
-            "quote": "À moins qu’elle ne bénéficie d’une des exceptions prévues par le Règlement sur l’admissibilité, toute personne subit donc un délai de carence, soit une période de deux à trois mois durant laquelle elle n’est pas assurée en vertu de la L.A.M.",
-            "location": "Page 6, section sur la date de référence",
-            "capture": "2026-11-27-cdpdj-delai-carence-sante",
-            "recordedOn": "2026-11-27",
+            "source": "ramq-conditions-admissibilite",
+            "quote": "Lorsque vous vous inscrivez à l’assurance maladie, votre couverture commence habituellement après un délai de 3 mois maximum. C’est ce qu’on appelle le « délai de carence ». Ce délai débute à la date de votre inscription si vous êtes au Québec et que vous avez en main tous les documents exigés. Le délai de carence s’applique même si vous avez la citoyenneté canadienne, mais il ne s’applique pas aux enfants de moins de 18 ans.",
+            "location": "Section « Quand commence votre couverture? », sous « Personnes arrivant d’un autre pays », page imprimée 5 (page 5 du fichier)",
+            "capture": "2026-12-01-ramq-conditions-admissibilite",
+            "recordedOn": "2026-12-01",
             "interpretation": {
               "level": 3,
-              "justification": "Règle décrite par une analyse de mai 2013 de la Loi sur l’assurance maladie et de son règlement, que la RAMQ, dont le site refuse l’outil, ne permet pas de relire ; la loi de 2021 l’a changée pour les enfants."
+              "justification": "Niveau gardé : la page dit « habituellement » et « 3 mois maximum » sans donner la durée de chaque cas, et c’est une impression en PDF par le mainteneur, le site de la RAMQ refusant l’outil."
             },
             "verification": {
-              "status": "counter-checked",
-              "by": "maintainer",
+              "status": "captured",
+              "by": "agent",
               "on": "2026-12-01"
             }
           },
@@ -399,7 +399,7 @@
           }
         ]
       },
-      "newcomer": "Un adulte qui arrive de l’étranger est couvert tout de suite à Ottawa ; à Gatineau, il attend jusqu’à trois mois et doit s’assurer au privé pendant ce temps, ses enfants mis à part. Un foyer qui vient d’une autre province reste couvert par elle pendant trois mois."
+      "newcomer": "Un adulte qui arrive de l’étranger est couvert tout de suite à Ottawa ; à Gatineau, il attend jusqu’à trois mois après son inscription et doit s’assurer au privé pendant ce temps, ses enfants de moins de 18 ans mis à part. Un foyer qui vient d’une autre province reste couvert par elle pendant trois mois, puis par sa nouvelle province s’il s’y est inscrit."
     },
     {
       "id": "prescription-drug-insurance",

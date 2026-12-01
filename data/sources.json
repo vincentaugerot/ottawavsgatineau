@@ -1567,6 +1567,15 @@
       "language": "fr"
     },
     {
+      "id": "ramq-conditions-admissibilite",
+      "publisher": "Régie de l’assurance maladie du Québec",
+      "title": "Connaître les conditions d’admissibilité à l’assurance maladie",
+      "url": "https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/connaitre-conditions-admissibilite",
+      "authority": "A",
+      "authorityJustification": "Page de la RAMQ, l’organisme qui administre le régime d’assurance maladie du Québec : elle donne le délai de carence, ses exceptions et la couverture de qui arrive d’une autre province ; le site refusant l’outil, le mainteneur l’a imprimée en PDF.",
+      "language": "fr"
+    },
+    {
       "id": "quebec-loi-2021-chapitre-23",
       "publisher": "Éditeur officiel du Québec",
       "title": "Loi concernant principalement l’admissibilité au régime d’assurance maladie et au régime général d’assurance médicaments de certains enfants dont les parents ont un statut migratoire précaire et modifiant la Loi concernant les soins de fin de vie (2021, chapitre 23)",

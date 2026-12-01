@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-01-ramq-conditions-admissibilite",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/connaitre-conditions-admissibilite",
+  "finalUrl": null,
+  "capturedAt": "2026-12-01T13:06:13.759Z",
+  "httpStatus": null,
+  "title": "Connaître les conditions d’admissibilité à l’assurance maladie | Régie de l’assurance maladie du Québec (RAMQ)",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 8,
+  "fileSha256": "08c4b860193dd575fe04e92f5dd301785bc746dcc04fa029c569b868fe486676",
+  "textSha256": "c7b7a4f4ee67d2c240248678ccdcbf91271780240ea266caf8dd8511552349ae",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "2026-12-01-ramq-conditions-admissibilite.pdf",
+    "modifiedAt": "2026-12-01T13:02:47.153Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": null
+  }
+}

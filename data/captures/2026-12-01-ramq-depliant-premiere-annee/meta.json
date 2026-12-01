@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-01-ramq-depliant-premiere-annee",
+  "acquisition": "manual-download",
+  "requestedUrl": "https://www.ramq.gouv.qc.ca/sites/default/files/documents/non_indexes/depl-ass-mal-premiere-annee-fr.pdf",
+  "finalUrl": null,
+  "capturedAt": "2026-12-01T13:06:15.636Z",
+  "httpStatus": null,
+  "title": "Ce que vous devez savoir lors de votre première année d'inscription",
+  "contentType": null,
+  "kind": "pdf",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": 2,
+  "fileSha256": "427b98c392ebf41c3509a5cfee649ff10b88b799de5eba05cfa52644c8e7fd58",
+  "textSha256": "b9774e5e7cb08a77b0cba871a2191ca804d461604154c3b65ea242420b64719a",
+  "files": {
+    "screenshot": null,
+    "text": "text.txt"
+  },
+  "downloadedFile": {
+    "name": "2026-12-01-ramq-depliant-premiere-annee.pdf",
+    "modifiedAt": "2026-12-01T13:02:47.583Z"
+  },
+  "locale": null,
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": null
+  }
+}

@@ -3951,7 +3951,7 @@ HardSlice à l'épreuve : rien (front).
 
 ### 5.22 Les points au-delà de l'argent contestés
 
-- [ ] À faire. Décision du mainteneur du 2026-12-01 : elle passe maintenant, sur l'année du site, 2026.
+- [x] Fait le 2026-12-01. Décision du mainteneur du 2026-12-01 : elle passe maintenant, sur l'année du site, 2026.
 
 Contexte : le mainteneur a fait contre-vérifier par codex les 62 citations de `data/beyond-money/2026.json` (commit `7e3f55c`). 21 sont « disputed » : chacune porte dans `verification.note` ce que codex a trouvé à la place. Aucune ne touche un montant : la règle affichée est trop large ou omet une condition, la page a changé de libellé, ou l'emplacement est faux. S'y ajoute une 22e citation : `health-insurance-waiting-period`, côté `gatineau`, `[0]` (interprétation 3, counter-checked), qui cite une analyse de la Commission des droits de la personne de 2013 ; la loi de 2021 supprime le délai de carence pour les enfants. La règle d'aujourd'hui de la RAMQ s'établit à une source officielle à jour.
 
@@ -3974,6 +3974,47 @@ Interdits : n'écrire aucun statut `counter-checked`, `reviewed` ni `disputed` ;
 Critères d'acceptation : les 22 citations réécrites et `captured`, chacune sur une capture du jour qui contient sa `quote` ; chaque règle concernée dit ce que dit sa source, conditions comprises ; le « Résultat » donne, point par point, ce qui a changé et pourquoi (la note de codex), la liste des citations à recontre-vérifier (les 22 et celles du point des autres citations) et la commande `jq` qui les liste ; `bash scripts/check.sh` et `pnpm --dir web check`, `build`, `test` et `e2e` réussissent.
 
 HardSlice à l'épreuve : rien (des données).
+
+#### Résultat
+
+Chaque citation réécrite porte une `quote` copiée de sa capture du 2026-12-01, son emplacement exact, `recordedOn` du jour et `{ "status": "captured", "by": "agent", "on": "2026-12-01" }` sans note ; chacune garde son niveau d'interprétation. Point par point, ce qui a changé et pourquoi (la note de codex) :
+
+- **`school-language`, `gatineau`** (`[1]`, `[2]`, capture `2026-12-01-quebec-admissibilite-enseignement-anglais`) : codex relevait que la première situation exige aussi un enfant établi de façon permanente au Québec, et que l'autorisation temporaire vise l'enfant à la charge d'un citoyen canadien ou d'un résident permanent d'une autre province ou d'un territoire, pas la seule résidence du parent. La règle dit maintenant les deux conditions, `[2]` cite les trois catégories en entier, et le `newcomer` ajoute « une fois établi de façon permanente au Québec ».
+- **`childcare-scarcity`, `ottawa`** (`[0]`, `[2]`, capture `2026-12-01-ottawa-plan-services-enfance-2025-2029`) : le chiffre de 8 500 enfants est à la page imprimée 65 (page 65 du fichier), pas 72 ; l'encadré de la page 38 décrit le registre comme le point d'entrée des services agréés **et abordables**, ce que dit maintenant la règle.
+- **`health-insurance-waiting-period`, `gatineau`** (`[0]`, `[2]`, `[3]`) :
+  - `[0]` ne cite plus l'analyse de la Commission des droits de la personne de 2013, mais la page de la RAMQ « Connaître les conditions d'admissibilité à l'assurance maladie » (source nouvelle `ramq-conditions-admissibilite`, autorité A), sous « Personnes arrivant d'un autre pays », page imprimée 5 : couverture après un délai de 3 mois au plus, à compter de l'inscription si la personne est au Québec avec tous ses documents, même pour un citoyen canadien, jamais pour un enfant de moins de 18 ans. La RAMQ refuse l'outil (403 à Chromium et à `--http`) et aucune autre source officielle à jour ne donnait la règle : le mainteneur a imprimé la page et le dépliant « Ce que vous devez savoir lors de votre première année d'inscription » en PDF (`docs/sources/telechargement-navigateur.md`), enregistrés avec `--file` sous `2026-12-01-ramq-conditions-admissibilite` et `2026-12-01-ramq-depliant-premiere-annee` ; le dépliant, qui dit la même chose, n'est pas cité. Niveau 3 gardé : la page dit « habituellement » et « 3 mois maximum » sans durée par cas.
+  - `[2]` (capture `2026-12-01-ircc-soins-sante-systeme-universel`) : codex notait qu'IRCC ne fixe pas le délai du Québec ; la citation va jusqu'au renvoi au ministère de chaque province, et la règle ne tire plus le délai d'IRCC.
+  - `[3]` (capture `2026-12-01-sante-canada-couverture-fonds-publics`) : la nouvelle couverture après trois mois exige l'inscription dans la province d'arrivée, condition maintenant dans la citation et la règle.
+  - La règle dit le délai de 3 mois au plus depuis l'inscription, son application aux citoyens canadiens, les enfants de moins de 18 ans exemptés depuis la loi de 2021, l'assurance privée conseillée, et, pour qui arrive d’une autre province, sa province d’origine qui le couvre trois mois, puis la RAMQ s’il s’y est inscrit ; le `newcomer` suit.
+- **`prescription-drug-insurance`, `gatineau`** (`[0]`, capture `2026-12-01-ramq-tarifs-assurance-medicaments`) : l'emplacement seul, le dernier paragraphe avant l'annexe sous « Un régime unique au Canada au bénéfice des Québécoises et Québécois » ; la règle ne change pas.
+- **`parental-leave`, `ottawa`** (`[0]`, `[1]`, `[2]`) : `[0]` cite la rubrique « Taux de base » (55 %, 729 $ par semaine en 2026), capture `2026-12-01-canada-ae-maternite-parentales-montant`. La page de l'estimateur ne contient plus la section « Nombre maximal de semaines » : `[1]` et `[2]` citent le tableau « Aperçu des prestations de maternité et parentales » de la page principale de l'assurance-emploi, **source nouvelle `edsc-ae-maternite-parentales-apercu`** (autorité A), capture `2026-12-01-canada-ae-maternite-parentales-apercu`. La règle dit les 15 semaines de maternité, les 40 semaines standards dont 35 au plus pour un parent, et les 69 semaines prolongées à 33 % (437 $ au plus) dont 61 au plus pour un parent.
+- **`parental-leave`, `gatineau`** (`[0]`) : la citation reprend le libellé d'aujourd'hui (« La province de Québec est responsable d'offrir des prestations … à ses résidents »), sous « Obtenir une estimation de vos prestations » ; la règle ne change pas.
+- **`rent-increases`, `gatineau`** (`[0]` à `[3]`, captures `2026-12-01-tal-avis-nouveau-locataire` et `2026-12-01-tal-pourcentages-2026`, **`[4]` nouvelle**) : l'avis au nouveau locataire peut aussi indiquer le loyer fixé par le Tribunal ou, sans loyer payé depuis 12 mois, le dernier loyer et sa date ; le recours en fixation vaut quand le loyer dépasse celui de l'avis ou déjà fixé ; l'avis n'est pas dû pour un immeuble construit ou converti depuis 5 ans ou moins ; et un refus oblige le locateur à saisir le Tribunal dans le mois, sinon le bail est reconduit aux mêmes conditions (`[4]`, le paragraphe « À titre de rappel »). La règle dit l'entente des parties, la saisine dans le mois, les 3,1 % des baux du 2 avril 2026 au 1er avril 2027 et l'avis avec ses exceptions ; le `newcomer` suit.
+- **`winter-tires`, `gatineau`** (`[1]`, **`[2]` nouvelle**, capture `2026-12-01-quebec-pneus-hiver`) : l'obligation vise les véhicules routiers motorisés immatriculés au Québec, location comprise ; `[2]` cite les « Cas d'exception », dont les remorques et les véhicules lourds, que la règle nomme.
+- **`language-of-services`, `gatineau`** (`[1]`, capture `2026-12-01-quebec-utilisation-autre-langue`) : la dérogation vise les seuls services d'accueil au sein de la société québécoise des six premiers mois ; la règle et le `newcomer` s'y restreignent.
+- **`bridges-and-commute`, `bothSides`** (`[2]`, `[3]`, captures `2026-12-01-spac-pont-macdonald-cartier` et `2026-12-01-spac-pont-alexandra-remplacement`) : les travaux du pont Macdonald-Cartier jusqu'en 2027, avec des fermetures de voies, et le remplacement du pont Alexandra à compter de 2028 (« Aperçu du projet », « Description du projet ») passent dans la règle, que chaque citation appuie maintenant.
+- **`children-transit`, `ottawa`** (`[0]`, `[1]`, **`[2]` nouvelle**, budget adopté 2026 de la Ville) : `[0]`, page 412 du fichier (393 imprimée), le demi-tarif des 11 et 12 ans réservé à un passage payé avec le portefeuille électronique Presto ; `[1]`, note [4] de la page 413 (394 imprimée), la gratuité des 11 à 18 ans sur présentation d'une carte Presto enregistrée avec la réduction pour les jeunes. La date du 1er juillet 2026, que la règle disait sans citation, est appuyée par `[2]`, page 411 du fichier (392 imprimée), niveau 3. La règle et le `newcomer` disent ces conditions.
+
+Le reste :
+
+- **65 citations** au lieu de 62 (les trois nouvelles ci-dessus) : `BeyondMoneyCatalogTests` et `GetBeyondMoneyTests` comptent 65. Aucun point n'est ajouté ni retiré, aucun montant ne change.
+- **`data/sources.json`** change aussi, hors de `data/beyond-money/` : deux sources ajoutées, `edsc-ae-maternite-parentales-apercu` et `ramq-conditions-admissibilite`, sans lesquelles les citations nouvelles n'avaient pas de source. `cdpdj-delai-carence-sante-2013` reste au registre, citée par aucune citation.
+- **18 captures nouvelles** du 2026-12-01 ; aucune capture existante n'est modifiée ni supprimée.
+- **Les réponses gardées** : seule `GetBeyondMoney/Responses/beyond-money-2026.txt` change. Celle de `GET /sources` (`sources-2026.txt`) ne change pas : elle ne porte pas les citations des points au-delà de l'argent.
+- **À recontre-vérifier : 33 citations**, les 22 réécrites, les 3 nouvelles et les 8 déjà counter-checked d'une règle réécrite : `school-language` `gatineau` `[0]`, `childcare-scarcity` `ottawa` `[1]`, `health-insurance-waiting-period` `gatineau` `[1]`, `winter-tires` `gatineau` `[0]`, `language-of-services` `gatineau` `[0]` et `bridges-and-commute` `bothSides` `[0]`, `[1]` et `[4]`. Les autres citations de `prescription-drug-insurance` `gatineau` et de `parental-leave` `gatineau` restent hors de la liste : leur règle ne change pas. La commande qui les liste :
+
+```text
+jq -r '.points[] | . as $p | ["ottawa","gatineau","bothSides"][] as $s | ($p[$s].citations // []) as $c | select($c | any(.recordedOn=="2026-12-01")) | $c | to_entries[] | select(.value.recordedOn=="2026-12-01" or (["prescription-drug-insurance gatineau","parental-leave gatineau"] | index("\($p.id) \($s)") == null)) | "\($p.id) \($s) [\(.key)] \(.value.verification.status)"' data/beyond-money/2026.json
+```
+
+- **Les vérifications** : `bash scripts/check.sh` réussit (91 tests d'architecture, 308 d'intégration) ; `pnpm --dir web check`, `build`, `test` (1 259 tests) et `e2e` (178) réussissent.
+- Aucune entrée au journal de HardSlice (des données).
+
+#### Ce qui change les tâches suivantes
+
+- **La contre-vérification** (le mainteneur, avec codex, hors de la file) : les 33 citations de la commande ci-dessus, avec les captures du jour.
+- **La RAMQ refuse l'outil** : toute citation de la RAMQ passe par le téléchargement du navigateur ; la source `ramq-conditions-admissibilite` est imprimée en PDF, à réimprimer à la mise à jour de 2027.
+- **5.12 (2027)** : les points de 2027 partent de ces règles réécrites ; `children-transit` dépend du budget adopté 2027 de la Ville, et `rent-increases` des pourcentages du Tribunal pour 2027.
 
 ### 5.15 Le lancement
 
