@@ -11,15 +11,13 @@ import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { archetypeData } from "../archetypes/data.ts";
 import {
   archetypeMeta,
-  lineAnchor,
-  renderLineDetails,
   renderReferenceCases,
   simulatorHref,
   type ArchetypeContext,
 } from "../archetypes/render.ts";
 import { archetypePathOf, locales, messagesOf, pathOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
-import { renderAssumptionsSection, renderCashSection, renderPurchaseSection, renderSheet } from "../simulator/render.ts";
+import { renderAsideSection, renderAssumptionsSection, renderComparison } from "../simulator/render.ts";
 
 interface Props {
   readonly locale: Locale;
@@ -38,7 +36,7 @@ const { archetype, response } = item;
 const context: ArchetypeContext = { t: messages.simulator, forms: messages.forms, a: t, archetypes: data.archetypes.map((other) => other.archetype), neighbourhoods: data.neighbourhoods, beyondMoney: await beyondMoneyLinksIn(locale), levelHref: toConfirmHref(locale) };
 const meta = archetypeMeta(archetype, response, context);
 const paths = Object.fromEntries(locales.map((other) => [other, archetypePathOf(code, other)])) as Record<Locale, string>;
-const view = { response, query: archetype.query, selected: "", side: "ottawa", fullTrace: false } as const;
+const view = { response, query: archetype.query, selected: "", tab: "calc", fullTrace: false } as const;
 const others = data.archetypes.filter((other) => other.archetype.code !== code);
 ---
 
@@ -65,17 +63,9 @@ const others = data.archetypes.filter((other) => other.archetype.code !== code);
   {
     published[locale] && (
       <div class="container arch-page">
-        <section class="result-sheet" id="resultat" aria-labelledby="feuille" set:html={renderSheet(view, context, { heading: messages.home.heading, lineHref: (id) => `#${lineAnchor(id)}` })} />
+        <Fragment set:html={renderComparison(view, context, "static", { household: true })} />
 
-        <section class="arch-lines" aria-labelledby="postes-titre">
-          <h2 id="postes-titre">{t.linesHeading}</h2>
-          <p class="lead">{t.linesLead}</p>
-          <div class="line-details" set:html={renderLineDetails(response, context)} />
-        </section>
-
-        <Fragment set:html={renderCashSection(response, context)} />
-
-        <Fragment set:html={renderPurchaseSection(response, context)} />
+        <Fragment set:html={renderAsideSection(response, context)} />
 
         <section class="arch-cases" aria-labelledby="cas-titre">
           <h2 id="cas-titre">{t.cases.heading}</h2>
@@ -104,7 +94,7 @@ const others = data.archetypes.filter((other) => other.archetype.code !== code);
 </Layout>
 
 <script>
-  // A line of the sheet links to its detail: open it when the address names it, as the browser does not always.
+  // Each line of the sheet is a folded block (task 5.26): open the one that the address names, as the browser does not always.
   const openNamed = (): void => {
     const id = decodeURIComponent(location.hash.slice(1));
     const target = id === "" ? null : document.getElementById(id);

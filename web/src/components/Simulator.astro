@@ -1,14 +1,16 @@
 ---
 // The simulator of the home page (task 4.6, docs/design/maquette/simulateur.html): the household archetypes, the form, and the
 // result of GET /comparisons. The build writes the default archetype, the first that the API serves for the year, with its
-// result; the island (src/simulator/island.ts) then asks the API from the browser for the household of the address.
+// result; the island (src/simulator/island.ts) then asks the API from the browser for the household of the address. Since task
+// 5.26 (docs/design/maquette/resultat.html): the household in a sentence above, with the archetypes, the latest simulations and the
+// button that opens or closes the form, a panel; without script, the form stays open and the button hidden.
 import "../styles/simulator.css";
 import { buildApi } from "../api/address.ts";
 import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { messagesOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import { parseHousehold } from "../simulator/household.ts";
 import type { SimulatorData } from "../simulator/island.ts";
-import { firstLine, renderArchetypes, renderFields, renderResult, type SimulatorContext } from "../simulator/render.ts";
+import { householdText, renderArchetypes, renderFields, renderResult, type SimulatorContext } from "../simulator/render.ts";
 
 interface Props {
   readonly locale: Locale;
@@ -38,50 +40,66 @@ const data: SimulatorData = { locale, defaultQuery: archetype.query, archetypes,
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 ---
 
-<div class="container sim-layout" data-simulator data-state="prerendered">
+<div class="sim" data-simulator data-state="prerendered" data-panel="open">
   <script type="application/json" data-simulator-data set:html={json} />
 
-  <section class="sim-form-col" id="foyer" aria-labelledby="foyer-titre">
-    <h2 id="foyer-titre" class="visually-hidden">{t.formHeading}</h2>
-
-    <div class="start">
-      <p class="start-title" id="start-title">{t.start}</p>
-      <ul class="chips" aria-labelledby="start-title" data-archetypes set:html={renderArchetypes(context, archetype.query)} />
-    </div>
-
-    {/* The latest simulations of the person (task 5.25): kept in their browser, the island fills them; the build writes none. */}
-    <div class="recent" data-recent-box hidden>
-      <p class="start-title" id="recent-title">{t.recent.heading}</p>
-      <ol class="recent-list" aria-labelledby="recent-title" data-recent-list></ol>
-      <p class="help">{t.recent.help}</p>
-      <button type="button" class="linkish" data-recent-clear>{t.recent.clear}</button>
-    </div>
-
-    <form class="full" novalidate data-form aria-labelledby="foyer-titre">
-      <div class="errors" data-errors tabindex="-1" role="group" aria-labelledby="errors-heading" hidden></div>
-      <div data-fields set:html={renderFields(household, {}, context)} />
-      <div class="submit">
-        <button class="btn btn--primary" type="submit">{t.submit}</button>
-        <p class="status" role="status" data-status></p>
-      </div>
-      <div class="share">
-        <label for="lien">{t.share.label}</label>
-        <div class="share-row">
-          <input id="lien" type="text" readonly value={shareUrl} data-share />
-          <button type="button" class="btn" data-copy>{t.share.copy}</button>
+  <section class="sim-strip" aria-labelledby="strip-titre">
+    <div class="container strip-in">
+      <div class="strip-text">
+        <p class="kicker" id="strip-titre">{t.formHeading}</p>
+        <p class="strip-household" data-household aria-live="polite">{householdText(response, context)}</p>
+        <div class="start">
+          <p class="start-title" id="start-title">{t.start}</p>
+          <ul class="chips" aria-labelledby="start-title" data-archetypes set:html={renderArchetypes(context, archetype.query)} />
         </div>
-        <p class="help">{t.share.help}</p>
+        {/* The latest simulations of the person (task 5.25): kept in their browser, the island fills them; the build writes none. */}
+        <div class="recent" data-recent-box hidden>
+          <p class="start-title" id="recent-title">{t.recent.heading}</p>
+          <ol class="recent-list" aria-labelledby="recent-title" data-recent-list></ol>
+          <p class="help">{t.recent.help}</p>
+          <button type="button" class="linkish" data-recent-clear>{t.recent.clear}</button>
+        </div>
       </div>
-    </form>
+      <div class="strip-actions">
+        <button type="button" class="btn" data-panel-toggle aria-expanded="true" aria-controls="foyer" hidden>{t.panel.hide}</button>
+      </div>
+    </div>
   </section>
 
-  <div class="sim-result-col">
-    <p class="stale" data-stale hidden>{t.result.stale}</p>
-    <div
-      class="sim-result"
-      data-result
-      set:html={renderResult({ response, query: archetype.query, selected: firstLine(response), side: "ottawa", fullTrace: false }, context)}
-    />
+  <div class="container sim-layout">
+    <section class="sim-form-col" id="foyer" aria-labelledby="foyer-titre">
+      <h2 id="foyer-titre" class="panel-title" tabindex="-1">{t.formHeading}</h2>
+
+      <form class="full" novalidate data-form aria-labelledby="foyer-titre">
+        <div class="errors" data-errors tabindex="-1" role="group" aria-labelledby="errors-heading" hidden></div>
+        <div data-fields set:html={renderFields(household, {}, context)} />
+        <div class="submit">
+          <button class="btn btn--primary" type="submit">{t.submit}</button>
+          <p class="status" role="status" data-status></p>
+        </div>
+        <div class="share">
+          <label for="lien">{t.share.label}</label>
+          <div class="share-row">
+            <input id="lien" type="text" readonly value={shareUrl} data-share />
+            <button type="button" class="btn" data-copy>{t.share.copy}</button>
+          </div>
+          <p class="help">{t.share.help}</p>
+        </div>
+      </form>
+    </section>
+
+    <div class="sim-result-col">
+      <p class="stale" data-stale hidden>{t.result.stale}</p>
+      <div class="sim-result" data-result set:html={renderResult({ response, query: archetype.query, selected: "", tab: "calc", fullTrace: false }, context)} />
+    </div>
+  </div>
+
+  <div class="sim-mini" data-mini hidden>
+    <div class="container mini-in">
+      <p data-mini-text></p>
+      <a class="linkish" href="#resultat">{t.panel.back}</a>
+      <button type="button" class="btn btn--small" data-mini-edit>{t.panel.edit}</button>
+    </div>
   </div>
 </div>
 

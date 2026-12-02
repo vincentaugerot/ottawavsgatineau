@@ -1,6 +1,6 @@
 /* The pages of the household archetypes (task 4.7, docs/design/maquette/foyer-type.html), on simulator.css: the banner with the
- * name, the description and the link to the simulator; the sheet of the simulator, its lines linked to their detail; the detail
- * of every line, one folded block each, the two sides side by side from 60rem; the reference cases; the other archetypes; and
+ * name, the description and the link to the simulator; the sheet of the simulator written whole (task 5.26, simulator.css), each
+ * line a folded block; the reference cases; the other archetypes; and
  * the list of the archetypes. Mobile first, no card, no shadow: the rules of 1 and 2 px, the lighter sheet for what comes
  * from the API, the magenta kept for the primary button, the gap and the underlines. */
 
@@ -18,33 +18,10 @@
 .arch-page > section > h2, .arch-page > nav > h2 { font-size: var(--text-2xl); }
 .arch-page > section > .lead { margin: var(--space-sm) 0 var(--space-lg); font-size: var(--text-md); max-width: 70ch; }
 .arch-page details > summary { cursor: pointer; }
-.arch-page .lines--sim a.poste { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
-
-/* The detail of every line, folded */
-.line-details { display: grid; gap: 0; border-top: var(--rule-bar) solid var(--color-ink); }
-.line-detail { border-bottom: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper); scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
-.line-detail[open] { background: var(--color-sheet); }
-.line-detail > summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); min-height: 56px; padding: var(--space-sm) var(--space-md); list-style: none; }
-.line-detail > summary::-webkit-details-marker { display: none; }
-.line-detail > summary::before { content: "+"; font: 500 var(--text-lg)/1 var(--font-outlier); color: var(--color-accent); width: 1ch; margin-right: calc(-1 * var(--space-sm)); }
-.line-detail[open] > summary::before { content: "\2212"; }
-.line-detail > summary:hover .ld-name { text-decoration-thickness: 2px; }
-.line-detail > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
-.ld-name { flex: 1 1 14rem; font: 600 var(--text-lg)/1.25 var(--font-display); color: var(--color-ink); letter-spacing: -0.01em; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
-.ld-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); font-size: var(--text-sm); }
-.ld-meta .dir { display: inline; margin: 0; font-size: var(--text-sm); }
-.ld-gap { color: var(--color-ink-2); }
-.ld-gap .num { color: var(--color-ink); font-weight: 500; text-align: left; }
-.ld-body { padding: var(--space-sm) var(--space-md) var(--space-xl); display: grid; gap: var(--space-lg); }
-.ld-sides { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-@media (min-width: 60rem) { .ld-sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); } }
-.ld-side .trace caption { font-size: var(--text-md); }
-.ld-all > summary { display: flex; align-items: center; min-height: 44px; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
-.ld-all[open] > summary { margin-bottom: var(--space-md); }
-.ld-body .detail-grid { margin-top: 0; }
+.arch-page .gl-row { scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
 .arch-page details.citations > summary { min-height: 32px; display: flex; align-items: center; font: 400 var(--text-sm)/1.2 var(--font-body); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
-.arch-page .cash-flow details > summary, .arch-page .purchase-sheet > details > summary, .arch-page .all-assumptions details > summary { min-height: 44px; display: flex; align-items: center; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
-.arch-page .all-assumptions details[open] > summary, .arch-page .cash-flow details[open] > summary, .arch-page .purchase-sheet > details[open] > summary { margin-bottom: var(--space-sm); }
+.arch-page .all-assumptions details > summary { min-height: 44px; display: flex; align-items: center; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
+.arch-page .all-assumptions details[open] > summary { margin-bottom: var(--space-sm); }
 
 /* The reference cases */
 .arch-cases { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); }
@@ -73,7 +50,6 @@
 
 @media (max-width: 40rem) {
   .arch-hero h1 { font-size: var(--text-2xl); }
-  .line-detail > summary, .ld-body { padding-inline: var(--space-sm); }
   .arch-list tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .arch-list td.num { font-size: var(--text-md); }
 }

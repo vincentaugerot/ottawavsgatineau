@@ -47,8 +47,9 @@ const mobile: LighthouseBudget = { performance: 90, largestContentfulPaintMs: 25
 const fontsKiB = 190;
 
 export const budgets: Readonly<Record<PageKind, Budget>> = {
-  // The simulator and its result, and the waitlist: the only JavaScript of the site (29 KiB measured).
-  home: { weight: { htmlKiB: 14, jsKiB: 36, cssKiB: 8, fontsKiB, elements: 600 }, lighthouse: mobile },
+  // The simulator and its result, and the waitlist: the only JavaScript of the site (29 KiB measured). Raised to 40 KiB by task 5.26
+  // (36.8 KiB measured): the result refounded, its verdict, its bars, its tabs, its panel of the form and its bar in the margin.
+  home: { weight: { htmlKiB: 14, jsKiB: 40, cssKiB: 8, fontsKiB, elements: 600 }, lighthouse: mobile },
   archetypes: { weight: { htmlKiB: 4, jsKiB: 0, cssKiB: 10, fontsKiB, elements: 200 }, lighthouse: mobile },
   // The detail of every line written at build time, the values read in majority (42 KiB for famille-garderie, task 4.7). Its script
   // opens the detail that the address names (0.2 KiB measured): inlined into the page until task 5.14, which counted it nowhere, and

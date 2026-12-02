@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { Schemas } from "../src/api/client.ts";
-import { formatMoney, formatSignedMoney } from "../src/format/canadian.ts";
+import { formatMoney } from "../src/format/canadian.ts";
 import { toConfirmAnchor, toConfirmHref } from "../src/i18n/pages.ts";
 import { serializeHousehold, parseHousehold } from "../src/simulator/household.ts";
 
@@ -43,20 +43,27 @@ async function expectFigures(page: Page, comparison: Comparison): Promise<void> 
     expect(await textOf(page, `[data-remaining="${side}"]`)).toBe(formatMoney(comparison.remaining[side], { cents: false }));
     expect(await textOf(page, `[data-monthly="${side}"]`)).toBe(formatMoney(comparison.monthlyRemaining[side]));
   }
+  // The lines from the largest effect on what is left to the smallest (task 5.26), each bar towards the side that the API favours.
   const rows = page.locator("[data-line-row]");
-  const sorted = [...comparison.lines].sort((first, second) => Math.abs(second.gap) - Math.abs(first.gap));
+  const sorted = [...comparison.lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
   await expect(rows).toHaveCount(sorted.length);
   for (const [index, line] of sorted.entries()) {
     const row = rows.nth(index);
     await expect(row).toHaveAttribute("data-line-row", line.id);
-    const cells = row.locator("td");
-    await expect(cells.nth(0)).toHaveText(formatMoney(line.ottawa));
-    await expect(cells.nth(1)).toHaveText(formatMoney(line.gatineau));
-    await expect(cells.nth(2)).toHaveText(formatSignedMoney(line.gap));
-    await expect(cells.nth(3)).toHaveText(fr.simulator.levels[line.confidence.level] ?? "");
-    await expect(row.locator(".dir")).toHaveText(fr.simulator.directions[line.direction] ?? "");
+    await expect(row.locator('[data-line-amount="ottawa"]')).toHaveText(formatMoney(line.ottawa, { cents: false }));
+    await expect(row.locator('[data-line-amount="gatineau"]')).toHaveText(formatMoney(line.gatineau, { cents: false }));
+    await expect(row.locator(".gl-meta .level")).toHaveText(fr.simulator.levels[line.confidence.level] ?? "");
+    await expect(row.locator(".gl-meta .dir")).toHaveText(fr.simulator.directions[line.direction] ?? "");
+    if (line.effect !== 0) {
+      await expect(row.locator(`.gl-half--${line.effect > 0 ? "g" : "o"} .gl-v`)).toHaveText(formatMoney(Math.abs(line.effect), { cents: false }));
+    }
   }
-  await expect(page.locator(".lines tfoot td").nth(2)).toHaveText(formatSignedMoney(comparison.remaining.gap));
+  const sum = comparison.lines.reduce((total, line) => total + Math.round(line.effect * 100), 0);
+  expect(sum, "the effects of the lines add up to the gap of what is left").toBe(Math.round(comparison.remaining.gap * 100));
+  if (comparison.remaining.gap !== 0) {
+    await expect(page.locator("[data-remaining-row] .gl-v")).toHaveText(formatMoney(Math.abs(comparison.remaining.gap), { cents: false }));
+    await expect(page.locator(".verdict-gap")).toHaveText(formatMoney(Math.abs(comparison.remaining.gap), { cents: false }));
+  }
   await expect(page.locator("[data-result-edition]")).toContainText(comparison.edition.fingerprint.slice(0, 8));
   // The purchase of the house, apart (task 5.21): what it costs once on each side and each step of its trace.
   const purchase = comparison.purchase;
@@ -85,14 +92,18 @@ test.describe("each household archetype opened by its address", () => {
         expect(status).toBe(200);
         await opened(page, archetype.query);
 
-        await expect(page.locator("#feuille")).toHaveText(archetype.name);
         await expect(page.locator(`[data-archetype="${archetype.query}"]`)).toHaveAttribute("aria-pressed", "true");
+        // Opened by its address, the page shows the result and folds the form (task 5.26).
+        await expect(page.locator("[data-simulator]")).toHaveAttribute("data-panel", "closed");
+        await expect(page.locator("#foyer")).toBeHidden();
         await expectFigures(page, body);
         await expect(page.locator("#income-0")).toHaveValue(new URLSearchParams(archetype.query).get("income") ?? "");
         await expect(page.locator("[data-share]")).toHaveValue(new URL(`/fr/?${archetype.query}`, page.url()).href);
         await expect(page.locator(".cash-flow")).toHaveCount(body.cashFlows.length);
 
         // The form gives back the query of its address, parameter for parameter.
+        await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
+        await expect(page.locator("#foyer-titre")).toBeFocused();
         await page.getByRole("button", { name: "Comparer", exact: true }).click();
         await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
         expect(new URL(page.url()).search).toBe(`?${archetype.query}`);
@@ -188,8 +199,10 @@ test("writes the household of the form into the address, and compares it", async
   expect(serializeHousehold(parseHousehold(query))).toBe(query);
   const { body } = await fromApi<Comparison>(`/comparisons?${query}`);
   await expectFigures(page, body);
-  await expect(page.locator("#feuille")).toHaveText("Votre foyer");
   await expect(page.locator(".cash-flow")).toHaveCount(1);
+  // Compared, the form folds and the result takes the focus.
+  await expect(page.locator("[data-simulator]")).toHaveAttribute("data-panel", "closed");
+  await expect(page.locator("#resultat")).toBeFocused();
 
   // The previous address gives back the previous household.
   await page.goBack();
@@ -207,6 +220,9 @@ test("keeps the households compared with Comparer in the browser, the latest fir
 
   // Two households compared with the button: the latest on top.
   for (const income of ["61000", "73000"]) {
+    if ((await page.locator("[data-simulator]").getAttribute("data-panel")) === "closed") {
+      await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
+    }
     await page.locator("#income-0").fill(income);
     await page.getByRole("button", { name: "Comparer", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`income=${income}`));
@@ -277,14 +293,15 @@ test.describe("an owner (task 5.21)", () => {
     const property = body.lines.find((line) => line.id === "property-tax");
     expect(property).toBeDefined();
     await page.locator("[data-line='property-tax']").click();
-    await expect(page.locator("#detail-titre")).toHaveText(property?.label ?? "");
-    await expect(page.locator("[data-trace='ottawa'] [data-step]")).toHaveCount(property?.trace.ottawa.length ?? 0);
+    await expect(page.locator("[data-line='property-tax']")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#detail-property-tax [data-trace='ottawa'] [data-step]")).toHaveCount(property?.trace.ottawa.length ?? 0);
 
     // Its address gives back the same household, and a tenant again drops the house.
     await page.reload();
     await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
     await expect(page.locator("#home-price-ottawa")).toHaveValue("400000");
     await expect(page.locator("#first-home")).toBeChecked();
+    await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
     await page.locator("label[for='tenure-choice-1']").click();
     await expect(page.locator("#home-price-ottawa")).toHaveCount(0);
     await expect(page.locator("[data-share]")).toHaveValue(new URL("/fr/?year=2026&income=55000&workplace=ottawa&bedrooms=one-bedroom&heatingIncluded=false", page.url()).href);
@@ -333,27 +350,55 @@ test("opens the detail of a line: its trace on each side, its assumptions and it
   const { body } = await fromApi<Comparison>(`/comparisons?${navetteur.query}`);
   await opened(page, navetteur.query);
 
+  // A click on a line unfolds its detail under it, and folds the one open before (task 5.26).
   for (const line of body.lines) {
-    await page.locator(`[data-line="${line.id}"]`).click();
-    await expect(page.locator("#detail-titre")).toHaveText(line.label);
-    await expect(page.locator("#detail-titre")).toBeFocused();
+    const button = page.locator(`[data-line="${line.id}"]`);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(button).toBeFocused();
+    await expect(page.locator('[data-line][aria-expanded="true"]')).toHaveCount(1);
+    const detail = page.locator(`#detail-${line.id}`);
+    await expect(detail).toBeVisible();
     const own = body.assumptions.filter((assumption) => assumption.lines?.includes(line.id) === true);
-    await expect(page.locator("[data-line-assumptions] li")).toHaveCount(Math.max(own.length, 1));
-    await expect(page.locator("#detail .sources tbody > tr")).toHaveCount(line.sources.length);
-    await expect(page.locator("#detail .citations li")).toHaveCount(line.sources.reduce((count, source) => count + source.citations.length, 0));
-    await expect(page.locator("[data-trace='ottawa'] [data-step]").last()).toHaveAttribute("data-step", line.trace.ottawa.at(-1)?.lineId ?? "");
+    await expect(detail.locator("[data-line-assumptions] li")).toHaveCount(Math.max(own.length, 1));
+    await expect(detail.locator(".sources tbody > tr")).toHaveCount(line.sources.length);
+    await expect(detail.locator(".citations li")).toHaveCount(line.sources.reduce((count, source) => count + source.citations.length, 0));
+    await expect(detail.locator("[data-trace='ottawa'] [data-step]").last()).toHaveAttribute("data-step", line.trace.ottawa.at(-1)?.lineId ?? "");
   }
+  const last = body.lines.at(-1)?.id ?? "";
+  await page.locator(`[data-line="${last}"]`).click();
+  await expect(page.locator(`#detail-${last}`)).toBeHidden();
 
+  // Its calculation, its sources and its assumptions in tabs, the arrows moving from one to the next.
   await page.locator("[data-line='taxes-and-contributions']").click();
-  await page.locator("#tab-ottawa").focus();
+  await page.locator("#tab-taxes-and-contributions-calc").focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#tab-gatineau")).toBeFocused();
-  await expect(page.locator("#tab-gatineau")).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator("[data-trace='gatineau']")).toBeVisible();
-  await expect(page.locator("[data-trace='ottawa']")).toBeHidden();
+  await expect(page.locator("#tab-taxes-and-contributions-sources")).toBeFocused();
+  await expect(page.locator("#tab-taxes-and-contributions-sources")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#panel-taxes-and-contributions-sources")).toBeVisible();
+  await expect(page.locator("#panel-taxes-and-contributions-calc")).toBeHidden();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("#panel-taxes-and-contributions-calc")).toBeVisible();
   await page.locator("[data-action='trace']").click();
   const taxes = body.lines.find((line) => line.id === "taxes-and-contributions");
-  await expect(page.locator("[data-trace='gatineau'] [data-step]")).toHaveCount(taxes?.trace.gatineau.length ?? 0);
+  await expect(page.locator("#detail-taxes-and-contributions [data-trace='gatineau'] [data-step]")).toHaveCount(taxes?.trace.gatineau.length ?? 0);
+  await expect(page.locator("#detail-taxes-and-contributions [data-trace='ottawa'] [data-step]")).toHaveCount(taxes?.trace.ottawa.length ?? 0);
+});
+
+test("shows a bar of the verdict in the margin once the verdict scrolls out, which leads back to the form (task 5.26)", async ({ page }) => {
+  const archetypes = await archetypesOf(page);
+  const first = archetypes[0];
+  if (first === undefined) {
+    throw new Error("No archetype.");
+  }
+  await opened(page, first.query);
+  const mini = page.locator("[data-mini]");
+  await expect(mini).toBeHidden();
+  await page.locator("[data-remaining-row]").evaluate((row) => row.scrollIntoView({ block: "start" }));
+  await expect(mini).toBeVisible();
+  await page.locator("[data-mini-edit]").click();
+  await expect(page.locator("[data-simulator]")).toHaveAttribute("data-panel", "open");
+  await expect(page.locator("#foyer-titre")).toBeFocused();
 });
 
 test("says under the result what « À confirmer » means when a line has it, as the island renders it, and leads to the method (task 5.13)", async ({ page }) => {
@@ -388,7 +433,9 @@ test.describe("accessibility (axe)", () => {
   test("the page with the default archetype, its detail and its values read open", async ({ page }) => {
     await page.goto("/fr/");
     await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
-    await page.locator("#detail details").first().evaluate((details) => details.setAttribute("open", ""));
+    await page.locator("[data-line]").first().click();
+    await page.locator(".gl-detail:not([hidden]) details").evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
+    await page.locator("[data-line-detail]:not([hidden]) [data-tab='sources']").click();
     await page.locator(".all-assumptions details").evaluate((details) => details.setAttribute("open", ""));
     await scan(page);
   });

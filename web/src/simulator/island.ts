@@ -3,6 +3,8 @@
 // task 4.3). A 400 shows under each field it names; a 429 and an API that does not answer say so in the status. The page that the
 // build wrote shows the default household archetype until the API answers. Each household that the person compares with the button
 // Comparer, or again from the list, goes on top of their latest simulations, kept in their browser alone (task 5.25, recent.ts).
+// Since task 5.26 the form is a panel: open on a page opened without household, closed once the person has compared one, or on an
+// address that names one; the household is read back in a sentence above it, and a line of the result opens its detail under it.
 import { browserApi } from "../api/address.ts";
 import { ApiError, type ApiClient, type Schemas } from "../api/client.ts";
 import { messagesOf, toConfirmHref, type Locale } from "../i18n/index.ts";
@@ -20,17 +22,18 @@ import {
 } from "./household.ts";
 import { browserStorage, readRecent, recentLabel, recentStorageKey, renderRecent, withRecent, writeRecent, type RecentSimulation } from "./recent.ts";
 import {
-  firstLine,
+  detailTabs,
   fill,
+  householdText,
   renderArchetypes,
   renderErrorSummary,
   renderFields,
   renderResult,
-  sides,
+  type DetailTab,
   type ResultView,
-  type Side,
   type SimulatorContext,
 } from "./render.ts";
+import { formatMoney } from "../format/canadian.ts";
 
 /** What the build writes in the page for the island: the lists of the year and the query of the default archetype. */
 export interface SimulatorData {
@@ -70,6 +73,10 @@ export function startSimulator(root: HTMLElement): void {
   const stale = required<HTMLElement>(root, "[data-stale]");
   const recentBox = required<HTMLElement>(root, "[data-recent-box]");
   const recentList = required<HTMLElement>(root, "[data-recent-list]");
+  const householdLine = required<HTMLElement>(root, "[data-household]");
+  const panelToggle = required<HTMLButtonElement>(root, "[data-panel-toggle]");
+  const mini = required<HTMLElement>(root, "[data-mini]");
+  const miniText = required<HTMLElement>(root, "[data-mini-text]");
   const storage = browserStorage();
   let recent: RecentSimulation[] = readRecent(storage);
 
@@ -120,10 +127,55 @@ export function startSimulator(root: HTMLElement): void {
     result.innerHTML = renderResult(view, context);
     result.hidden = false;
     stale.hidden = true;
+    householdLine.textContent = householdText(view.response, context);
+    const gap = view.response.remaining.gap;
+    miniText.textContent =
+      Math.round(gap) === 0
+        ? t.panel.miniSame
+        : fill(t.panel.mini, { amount: formatMoney(Math.abs(gap), { cents: false }), city: t.cities[gap > 0 ? "gatineau" : "ottawa"] });
+    watchMini();
     if (focus !== undefined) {
       document.getElementById(focus)?.focus();
     }
   };
+
+  // The form as a panel: the button says what it does, the panel opens on its heading.
+  const setPanel = (open: boolean, focus = false): void => {
+    root.dataset.panel = open ? "open" : "closed";
+    drawMini();
+    panelToggle.setAttribute("aria-expanded", String(open));
+    panelToggle.textContent = open ? t.panel.hide : t.panel.edit;
+    // The primary button to open the form; a quiet one to fold it, the form being already there.
+    panelToggle.classList.toggle("btn--primary", !open);
+    if (open && focus) {
+      document.getElementById("foyer-titre")?.focus();
+    }
+  };
+
+  // The verdict stays at hand in a bar at the foot of the screen while the person reads the lines below it, the form folded: open,
+  // the form holds its own button, and the bar would cover its last fields. Read from the positions at each scroll, at most once a
+  // frame: an IntersectionObserver misses a verdict that a jump carries from below the screen to above it without ever crossing it.
+  let frame = 0;
+  const drawMini = (): void => {
+    const verdict = document.getElementById("feuille");
+    const gap = document.getElementById("ecart");
+    const below = (element: HTMLElement): boolean => element.getBoundingClientRect().bottom > 0;
+    const inView = (element: HTMLElement): boolean => {
+      const box = element.getBoundingClientRect();
+      return box.bottom > 0 && box.top < window.innerHeight;
+    };
+    mini.hidden = verdict === null || gap === null || result.hidden || below(verdict) || !inView(gap) || root.dataset.panel === "open";
+  };
+  const watchMini = (): void => {
+    if (frame === 0) {
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        drawMini();
+      });
+    }
+  };
+  addEventListener("scroll", watchMini, { passive: true });
+  addEventListener("resize", watchMini, { passive: true });
 
   const say = (text: string): void => {
     status.textContent = text;
@@ -150,8 +202,8 @@ export function startSimulator(root: HTMLElement): void {
       }
       if (answer.ok) {
         const response = answer.data;
-        const selected = view !== undefined && response.lines.some((line) => line.id === view?.selected) ? view.selected : firstLine(response);
-        view = { response, query, selected, side: view?.side ?? "ottawa", fullTrace: false };
+        const selected = view !== undefined && response.lines.some((line) => line.id === view?.selected) ? view.selected : "";
+        view = { response, query, selected, tab: view?.tab ?? "calc", fullTrace: false };
         if (remember) {
           recent = withRecent(readRecent(storage), { query, label: recentLabel(response, context), savedAt: new Date().toISOString() });
           writeRecent(storage, recent);
@@ -162,7 +214,10 @@ export function startSimulator(root: HTMLElement): void {
         drawResult();
         say(byPerson ? t.status.done : "");
         root.dataset.state = "ready";
-        if (byPerson && window.matchMedia("(max-width: 74.99rem)").matches) {
+        if (remember) {
+          setPanel(false);
+        }
+        if (remember || (byPerson && window.matchMedia("(max-width: 74.99rem)").matches)) {
           document.getElementById("resultat")?.focus();
         }
       } else if (answer.status === 400) {
@@ -171,6 +226,8 @@ export function startSimulator(root: HTMLElement): void {
         stale.hidden = view === undefined;
         say(t.status.invalid);
         root.dataset.state = "invalid";
+        // The errors are under the fields of the form: it opens on them.
+        setPanel(true);
         if (byPerson) {
           errorBox.focus();
         }
@@ -351,19 +408,21 @@ export function startSimulator(root: HTMLElement): void {
     }
   });
 
-  // The result: a line opens its detail, a tab its side, the button of a long trace all its lines.
+  // The result: a line opens its detail under it (and closes it again), a tab shows its calculation, its sources or its assumptions,
+  // the button of a long trace all its lines.
   result.addEventListener("click", (event) => {
     if (view === undefined) {
       return;
     }
     const target = event.target as HTMLElement;
     const line = target.closest<HTMLElement>("[data-line]");
-    const tab = target.closest<HTMLElement>("[data-side]");
+    const tab = target.closest<HTMLElement>("[data-tab]");
     if (line !== null) {
-      view = { ...view, selected: line.dataset.line ?? view.selected, fullTrace: false };
-      drawResult("detail-titre");
+      const id = line.dataset.line ?? "";
+      view = { ...view, selected: view.selected === id ? "" : id, tab: "calc", fullTrace: false };
+      drawResult(`line-${id}`);
     } else if (tab !== null) {
-      view = { ...view, side: (tab.dataset.side as Side | undefined) ?? view.side };
+      view = { ...view, tab: (tab.dataset.tab as DetailTab | undefined) ?? view.tab };
       drawResult(tab.id);
     } else if (target.closest("[data-action='trace']") !== null) {
       view = { ...view, fullTrace: !view.fullTrace };
@@ -377,19 +436,32 @@ export function startSimulator(root: HTMLElement): void {
     if (tab === null || view === undefined) {
       return;
     }
-    const index = sides.indexOf((tab.dataset.side as Side | undefined) ?? "ottawa");
+    const index = detailTabs.indexOf((tab.dataset.tab as DetailTab | undefined) ?? "calc");
     const next =
-      event.key === "ArrowRight" ? sides[(index + 1) % sides.length]
-      : event.key === "ArrowLeft" ? sides[(index + sides.length - 1) % sides.length]
-      : event.key === "Home" ? sides[0]
-      : event.key === "End" ? sides[sides.length - 1]
+      event.key === "ArrowRight" ? detailTabs[(index + 1) % detailTabs.length]
+      : event.key === "ArrowLeft" ? detailTabs[(index + detailTabs.length - 1) % detailTabs.length]
+      : event.key === "Home" ? detailTabs[0]
+      : event.key === "End" ? detailTabs[detailTabs.length - 1]
       : undefined;
     if (next === undefined) {
       return;
     }
     event.preventDefault();
-    view = { ...view, side: next };
-    drawResult(`tab-${next}`);
+    view = { ...view, tab: next };
+    drawResult(`tab-${view.selected}-${next}`);
+  });
+
+  panelToggle.addEventListener("click", () => {
+    const open = root.dataset.panel !== "open";
+    setPanel(open, open);
+    if (!open) {
+      panelToggle.focus();
+    }
+  });
+
+  required<HTMLButtonElement>(root, "[data-mini-edit]").addEventListener("click", () => {
+    setPanel(true, true);
+    document.getElementById("foyer")?.scrollIntoView({ block: "start" });
   });
 
   window.addEventListener("popstate", () => {
@@ -401,6 +473,11 @@ export function startSimulator(root: HTMLElement): void {
 
   drawForm();
   drawRecent();
+  panelToggle.hidden = false;
+  // The form stays open on a page opened without household, so that the person starts there; an address that names one opens on
+  // its result.
+  setPanel(location.search.replace(/^\?/, "") === "");
+  watchMini();
   // The page that the build wrote shows the default archetype: another household of the address waits for its own result.
   result.hidden = normalizeQuery(queryOfAddress()) !== normalizeQuery(data.defaultQuery);
   void compare(queryOfAddress(), false);

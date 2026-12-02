@@ -148,7 +148,7 @@ describe("the level « À confirmer » (task 5.13)", () => {
    * whether one of its lines has the level « À confirmer », and the sentence under it.
    */
   function sheetsOf(html: string): { readonly toConfirm: boolean; readonly sentence: string | undefined }[] {
-    return [...html.matchAll(/<div class="sheet">\s*<div class="sheet-head"><h2 id="feuille">([\s\S]*?)<\/table>([\s\S]*?)<\/div>/g)].map((match) => ({
+    return [...html.matchAll(/<div class="gap-sheet">([\s\S]*?)<p class="note">([\s\S]*?)<\/section>/g)].map((match) => ({
       toConfirm: (match[1] ?? "").includes('class="level level--to-confirm"'),
       sentence: /<p class="note note--level" data-to-confirm>([\s\S]*?)<\/p>/.exec(match[2] ?? "")?.[1],
     }));
@@ -319,7 +319,8 @@ describe("the French home page", () => {
       expect(html).toMatch(new RegExp(`data-monthly="${side}">\u2212?[0-9][0-9\u00a0]*,[0-9]{2}\u00a0\\$</span>`));
     }
     expect(html.match(/data-line-row="/g)?.length).toBeGreaterThanOrEqual(3);
-    expect(html).toContain('<h2 id="detail-titre" tabindex="-1">');
+    expect(html).toMatch(/<h2 id="feuille" class="verdict-title" data-verdict>/);
+    expect(html).toContain('<div class="gap-sheet">');
     expect(html).toMatch(/data-result-edition>[^<]*<span class="num" title="[0-9a-f]{64}">[0-9a-f]{8}<\/span>/);
   });
 
@@ -413,9 +414,9 @@ describe("the French pages of the household archetypes", () => {
     expect(rows.length).toBeGreaterThanOrEqual(3);
     expect(details).toEqual(rows);
     for (const id of rows) {
-      expect(html).toContain(`<a class="poste" href="#poste-${id}">`);
+      expect(html).toContain(`<details class="gl-row" id="poste-${id}"`);
     }
-    expect(html.match(/<details class="line-detail"[^>]* open>/g)).toHaveLength(1);
+    expect(html.match(/<details class="gl-row"[^>]* open>/g)).toHaveLength(1);
     expect(html).not.toContain("<form");
     expect(html).not.toContain("data-simulator-data");
     expect(html).toMatch(/<a class="btn btn--primary" href="\/fr\/\?year=\d{4}&amp;income=[^"]+" data-simulator-link>/);

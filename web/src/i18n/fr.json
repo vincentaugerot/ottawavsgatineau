@@ -40,12 +40,8 @@
     "pageDescription": "{name} : il reste {ottawa} par an à Ottawa et {gatineau} à Gatineau, chaque poste avec son calcul, sa source et sa confiance.",
     "kicker": "Foyer type",
     "all": "Tous les foyers types",
-    "householdHeading": "Le foyer",
     "open": "Ouvrir ce foyer dans le simulateur",
     "openHelp": "Le simulateur reprend ce foyer, paramètre pour paramètre : changez un revenu, un enfant, le logement ou les autos.",
-    "linesHeading": "Le détail de chaque poste",
-    "linesLead": "Du plus gros écart au plus petit : le calcul de chaque côté, ligne par ligne, avec son formulaire, puis les hypothèses et les sources du poste.",
-    "gap": "Écart : {gap}",
     "cases": {
       "heading": "Les cas de référence qui le vérifient",
       "lead": "Chaque côté de ce foyer est un cas de référence : sa feuille refait le calcul à la main, ligne par ligne, avec les formulaires officiels, et les tests de l’API le refont au cent.",
@@ -511,24 +507,34 @@
       "gatineau": "Québec"
     },
     "result": {
-      "heading": "Votre foyer",
       "stale": "Ce résultat est celui du dernier foyer comparé : corrigez les champs signalés pour comparer le vôtre.",
-      "year": "Année {year}",
-      "perYear": "Il vous reste, par an",
       "perMonth": "{amount} par mois",
       "same": "Il vous reste autant des deux côtés.",
-      "verdict": "À {city}, il vous reste {amount} de plus par an, soit {monthly} par mois.",
-      "caption": "Les postes, du plus gros écart au plus petit",
+      "verdict": "À {city}, il vous reste {amount} de plus par an.",
       "line": "Poste",
       "gap": "Écart",
       "confidence": "Confiance",
       "income": "Revenu d’emploi brut",
       "remaining": "Il vous reste",
-      "show": "Voir le détail : {line}",
       "notCounted": "Non compté",
-      "note": "Écart : Gatineau moins Ottawa, sur le montant du poste. Un poste payé plus cher à Gatineau a un écart positif, un poste reçu plus élevé à Gatineau aussi : ce qu’il vous reste suit le signe d’un poste reçu et l’inverse d’un poste payé. Estimation, pas un avis fiscal.",
+      "note": "Chaque barre part du centre vers le côté où le poste vous laisse plus d’argent ; sa longueur suit l’écart. Montants arrondis au dollar, le calcul de chaque poste au cent. Estimation, pas un avis fiscal.",
       "toConfirm": "« {level} » : le poste est calculé sur des valeurs relevées à leur source et capturées, dont une au moins attend encore la seconde lecture qui la retrouve ; ce n’est ni une erreur signalée, ni encore un chiffre officiel.",
-      "toConfirmLink": "Ce que dit chaque niveau"
+      "toConfirmLink": "Ce que dit chaque niveau",
+      "kicker": "Ce qu’il vous reste en {year}, une fois tout payé",
+      "verdictMonthly": "Soit {amount} de plus par mois.",
+      "formula": "Ce qu’il reste : le revenu brut, moins ce que vous payez, plus ce que vous recevez.",
+      "most": "le plus",
+      "perYearShort": "par an",
+      "keep": "La barre : la part du revenu brut de {amount} qu’il vous reste.",
+      "why": "D’où vient l’écart",
+      "whyLead": "Chaque poste pousse vers le côté où il vous laisse plus d’argent. Ouvrez un poste pour voir son calcul, ses sources et ses hypothèses.",
+      "whyLeadStatic": "Chaque poste pousse vers le côté où il vous laisse plus d’argent. Dépliez un poste pour voir son calcul, ses hypothèses et ses sources.",
+      "sameIncome": "Le même des deux côtés",
+      "perYearRow": "Par an",
+      "noGap": "aucun écart",
+      "lineSame": "Ce poste est le même des deux côtés.",
+      "linePaid": "Sur ce poste, il vous reste {amount} de plus à {city} : vous y payez moins.",
+      "lineReceived": "Sur ce poste, il vous reste {amount} de plus à {city} : vous y recevez plus."
     },
     "notCounted": {
       "childcare": "Garde des enfants (aucun enfant en garde)",
@@ -574,9 +580,7 @@
       "separator": " ; "
     },
     "detail": {
-      "kicker": "Le détail du poste",
       "yearly": "{direction} chaque année. Confiance :",
-      "sides": "Côté",
       "trace": "{city}, le calcul",
       "traceSummary": "{city}, les lignes qui comptent",
       "traceAll": "{city}, toutes les lignes",
@@ -598,7 +602,13 @@
       "citation": "La valeur lue",
       "citations": "Les {count} valeurs lues",
       "recordedOn": "relevée le {date}",
-      "validUntil": "valable jusqu’au {date}"
+      "validUntil": "valable jusqu’au {date}",
+      "tabs": {
+        "calc": "Le calcul",
+        "sources": "Les sources ({count})",
+        "assumptions": "Les hypothèses ({count})"
+      },
+      "tabsLabel": "Le détail : {line}"
     },
     "authorities": {
       "A": "fixe la valeur",
@@ -618,7 +628,7 @@
       "disputed": "contestée"
     },
     "cash": {
-      "kicker": "À part",
+      "kicker": "Quand l’argent sort",
       "heading": "La trésorerie de qui travaille de l’autre côté",
       "lead": "Les retenues sur la paie, les acomptes et le solde de chaque déclaration. Elle change le moment où l’argent sort, jamais ce qu’il vous reste.",
       "you": "Vous",
@@ -632,21 +642,33 @@
       "sources": "Les sources de cette trésorerie"
     },
     "purchase": {
-      "kicker": "À part",
       "lead": "Ce que l’achat de la maison coûte une seule fois de chaque côté, l’année de l’achat : les droits, moins le remboursement et les crédits d’un premier logement. Il ne change pas ce qu’il vous reste chaque année.",
       "heading": "Une seule fois, l’année de l’achat",
-      "once": "L’achat coûte",
       "caption": "{city}, l’achat de la maison",
       "sign": "Un montant négatif : le remboursement et les crédits d’un premier logement dépassent les droits.",
       "assumptions": "Les hypothèses de l’achat",
-      "sources": "Les sources de l’achat"
+      "sources": "Les sources de l’achat",
+      "cheaper": "L’achat coûte {amount} de moins à {city}.",
+      "same": "L’achat coûte autant des deux côtés.",
+      "calculation": "Le calcul de l’achat"
     },
     "assumptions": {
       "heading": "Les hypothèses de ce calcul",
       "read": "Lire les {count} hypothèses"
     },
     "edition": "Données de l’édition {years}, empreinte {fingerprint}. Niveaux de confiance au {date}.",
-    "beyondMoney": "Au-delà de l’argent : {title}"
+    "beyondMoney": "Au-delà de l’argent : {title}",
+    "aside": {
+      "heading": "À savoir aussi",
+      "lead": "Ces montants ne changent pas ce qu’il vous reste chaque année."
+    },
+    "panel": {
+      "edit": "Modifier le foyer",
+      "hide": "Masquer le formulaire",
+      "mini": "Il vous reste {amount} de plus à {city}",
+      "miniSame": "Il vous reste autant des deux côtés",
+      "back": "Revoir le résultat"
+    }
   },
   "forms": {
     "t1": "T1",

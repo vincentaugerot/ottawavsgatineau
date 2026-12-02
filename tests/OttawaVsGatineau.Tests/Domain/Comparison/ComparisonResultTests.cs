@@ -45,6 +45,15 @@ public sealed class ComparisonResultTests
     }
 
     [Fact]
+    public void The_effects_of_its_lines_add_up_to_the_gap_of_what_is_left()
+    {
+        var benefits = Line(3052.27m, 1960m, LineItem.Benefits, LineDirection.Received);
+        var result = new ComparisonResult(Household(30000m), [Line(3763.12m, 4343.50m), benefits, Line(1000.50m, 300.25m, "rent")], [], Edition);
+
+        result.Lines.Aggregate(Money.Zero, (sum, line) => sum + line.Effect).ShouldBe(result.RemainingGap);
+    }
+
+    [Fact]
     public void What_is_left_per_month_is_the_year_divided_by_twelve_rounded_to_the_cent_its_half_up()
     {
         // 12,06 $ a year is 1,005 $ a month, rounded up to 1,01 $; 12,18 $ is 1,015 $, rounded up to 1,02 $.

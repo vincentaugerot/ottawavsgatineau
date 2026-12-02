@@ -1,12 +1,13 @@
 // The HTML of the simulator: its form, the summary of a 400, and the result of GET /comparisons (the sheet, the detail of a line,
 // the cash flow apart, the assumptions and the edition). Pure functions of a household, a response and the texts of the page,
-// the same at build time, for the prerendered default archetype, and in the browser, for every other household (task 4.6).
+// the same at build time, for the prerendered default archetype, and in the browser, for every other household (task 4.6). Since
+// task 5.26 the result puts its verdict first, then the gap line by line, each bar drawn on the effect that the API serves.
 //
 // Every figure comes from the response, written with the formats of src/format/canadian.ts; every text from src/i18n/ (D7). The
-// only choices made here are those of the page: the order of the lines (the largest gap first), the lines of a long trace shown
+// only choices made here are those of the page: the order of the lines (the largest effect first), the lines of a long trace shown
 // first (its totals), and which assumptions a line shows (those the API names under it).
 import type { Schemas } from "../api/client.ts";
-import { formatDate, formatMoney, formatNumber, formatSignedMoney } from "../format/canadian.ts";
+import { formatDate, formatMoney, formatNumber } from "../format/canadian.ts";
 import type { BeyondMoneyLink } from "../beyond-money/links.ts";
 import type { Messages } from "../i18n/index.ts";
 import { errorsOf, fieldOf, hasDwelling, hasHome, normalizeQuery, tenureOf, type HouseholdState } from "./household.ts";
@@ -34,13 +35,13 @@ export interface SimulatorContext {
   readonly levelHref: string;
 }
 
-/** What the result shows of a response: the line whose detail is open, its side, and whether its whole trace is shown. */
+/** What the result shows of a response: the line whose detail is open (none: empty), its tab, and whether its whole trace is shown. */
 export interface ResultView {
   readonly response: Comparison;
   /** The query of the response, to name the household archetype it is. */
   readonly query: string;
   readonly selected: string;
-  readonly side: Side;
+  readonly tab: DetailTab;
   readonly fullTrace: boolean;
 }
 
@@ -66,12 +67,12 @@ export function fill(template: string, values: Readonly<Record<string, string | 
   return template.replace(/\{(\w+)\}/g, (match, name: string) => (name in values ? String(values[name]) : match));
 }
 
-/** The lines of a response, the largest gap first, in absolute value; lines of the same gap keep the order of the API. */
+/** The lines of a response, the largest effect on what is left first, in absolute value; lines of the same effect keep the order of the API. */
 export function sortedLines(lines: readonly Line[]): Line[] {
-  return [...lines].sort((first, second) => Math.abs(second.gap) - Math.abs(first.gap));
+  return [...lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
 }
 
-/** The line whose detail opens first: the largest gap. */
+/** The line of the largest effect. */
 export function firstLine(response: Comparison): string {
   return sortedLines(response.lines)[0]?.id ?? "";
 }
@@ -492,75 +493,237 @@ export function householdText(response: Comparison, context: SimulatorContext): 
   return sentences.join(" ");
 }
 
-function moneyCell(label: string, amount: number | undefined, signed = false): string {
-  const text = amount === undefined ? "" : signed ? formatSignedMoney(amount) : formatMoney(amount);
-  return `<td data-label="${esc(label)}" class="num">${text}</td>`;
+// The verdict, the gap line by line, and what stands apart (task 5.26, docs/design/maquette/resultat.html).
+
+/** Whether a sheet is drawn by the island, its lines buttons that open their detail, or written whole for a page without island. */
+export type SheetMode = "island" | "static";
+
+const zero = (amount: number): boolean => Math.round(amount) === 0;
+
+/** The city that an effect favours, as the API signs it: positive, more is left in Gatineau. */
+function favoured(effect: number): Side {
+  return effect > 0 ? "gatineau" : "ottawa";
 }
 
-/** How the sheet names its lines: buttons that open their detail (the simulator), or links to it (a page without island). */
-export interface SheetOptions {
-  /** The address of the detail of each line, on a page whose details are all written: its lines are then links. */
-  readonly lineHref?: (lineId: string) => string;
-  /** The heading of the sheet, when it is not the name of the archetype of the query. */
-  readonly heading?: string;
+/** A whole amount of dollars, without its sign: the side it favours is said apart. */
+function dollars(amount: number): string {
+  return formatMoney(Math.abs(amount), { cents: false });
 }
 
-export function renderSheet(view: ResultView, context: SimulatorContext, options: SheetOptions = {}): string {
+/** The sentence of the effect of a line on what is left, for a screen reader and the head of its detail. */
+function effectSentence(line: Line, context: SimulatorContext): string {
+  const t = context.t.result;
+  if (zero(line.effect)) {
+    return t.lineSame;
+  }
+  const city = context.t.cities[favoured(line.effect)];
+  return fill(line.direction === "received" ? t.lineReceived : t.linePaid, { amount: dollars(line.effect), city });
+}
+
+/**
+ * The bar of an effect, drawn from the centre towards the side that it favours, its length that of the largest effect of the sheet
+ * at most: a proportion to draw, never a figure written (decision of the maintainer of 2026-12-02).
+ */
+function effectBar(effect: number, largest: number, context: SimulatorContext): string {
+  if (zero(effect)) {
+    return `<span class="gl-bar" aria-hidden="true"><span class="gl-half gl-half--o"></span><span class="gl-half gl-half--g"><span class="gl-zero">${esc(context.t.result.noGap)}</span></span></span>`;
+  }
+  const width = largest <= 0 ? 0 : Math.min(1, Math.abs(effect) / largest) * 72;
+  const bar = `<span class="gl-b" style="width:${width.toFixed(2)}%"></span>`;
+  const value = `<span class="gl-v num">${dollars(effect)}</span>`;
+  return effect > 0
+    ? `<span class="gl-bar" aria-hidden="true"><span class="gl-half gl-half--o"></span><span class="gl-half gl-half--g">${bar}${value}</span></span>`
+    : `<span class="gl-bar" aria-hidden="true"><span class="gl-half gl-half--o">${value}${bar}</span><span class="gl-half gl-half--g"></span></span>`;
+}
+
+function amountCell(context: SimulatorContext, side: Side, amount: number, better = false): string {
+  return `<span class="gl-amt gl-amt--${side}${better ? " is-better" : ""}"><span class="gl-city">${esc(context.t.cities[side])} </span><span class="num" data-line-amount="${side}">${formatMoney(amount, { cents: false })}</span></span>`;
+}
+
+/** Whether a side is the one where the line leaves more: the side that the API's effect favours. */
+function better(line: Line, side: Side): boolean {
+  return !zero(line.effect) && favoured(line.effect) === side;
+}
+
+/**
+ * The verdict of a response: on which side more is left, how much per year and per month, then what is left on each side, with a
+ * bar of the share of the gross income that is left. The household in a sentence first, on a page that does not show it elsewhere.
+ */
+export function renderVerdict(response: Comparison, context: SimulatorContext, options: { readonly household?: boolean } = {}): string {
+  const t = context.t.result;
+  const cities = context.t.cities;
+  const gap = response.remaining.gap;
+  const best: Side | undefined = zero(gap) ? undefined : favoured(gap);
+  const verdict =
+    best === undefined
+      ? esc(t.same)
+      : fill(esc(t.verdict), { city: esc(cities[best]), amount: `<span class="num verdict-gap">${dollars(gap)}</span>` });
+  const monthly = best === undefined ? "" : fill(esc(t.verdictMonthly), { amount: `<span class="num month-gap">${dollars(response.monthlyRemaining.gap)}</span>` });
+  const score = (side: Side): string => {
+    const share = response.grossIncome > 0 ? Math.max(0, Math.min(1, response.remaining[side] / response.grossIncome)) * 100 : 0;
+    return `<div class="score${side === best ? " is-best" : ""}">
+<h3>${esc(cities[side])} <small>${esc(context.t.provinces[side])}</small>${side === best ? ` <span class="score-tag">${esc(t.most)}</span>` : ""}</h3>
+<p class="score-figure"><span class="figure-big" data-remaining="${side}">${formatMoney(response.remaining[side], { cents: false })}</span> <span class="score-unit">${esc(t.perYearShort)}</span></p>
+<p class="month">${fill(esc(t.perMonth), { amount: `<span class="num" data-monthly="${side}">${formatMoney(response.monthlyRemaining[side])}</span>` })}</p>
+<span class="keep" aria-hidden="true"><span style="width:${share.toFixed(2)}%"></span></span>
+</div>`;
+  };
+  return `<div class="verdict-block">
+<div class="verdict-text">
+<p class="kicker">${esc(fill(t.kicker, { year: response.year }))}</p>
+<h2 id="feuille" class="verdict-title" data-verdict>${verdict}</h2>
+<p class="lead verdict-lead">${monthly}${monthly === "" ? "" : " "}${esc(t.formula)}</p>
+${options.household === true ? `<p class="household" data-household>${esc(householdText(response, context))}</p>` : ""}
+</div>
+<div class="scores">${score("ottawa")}${score("gatineau")}
+<p class="help keep-note">${esc(fill(t.keep, { amount: formatMoney(response.grossIncome, { cents: false }) }))}</p>
+</div>
+</div>`;
+}
+
+/** The traces of a line on both sides, side by side: the lines that count first when it is long, or all of them. */
+function renderTraces(line: Line, context: SimulatorContext, full: boolean): string {
+  const t = context.t.detail;
+  const long = line.trace.ottawa.length > traceSummaryAfter || line.trace.gatineau.length > traceSummaryAfter;
+  return `<div class="gl-traces">${sides
+    .map((side) => {
+      const city = context.t.cities[side];
+      const caption = long ? fill(full ? t.traceAll : t.traceSummary, { city }) : fill(t.trace, { city });
+      return `<div class="gl-trace" data-trace="${side}">${renderTrace(full ? line.trace[side] : traceSummary(line.trace[side]), caption, context)}</div>`;
+    })
+    .join("")}</div>`;
+}
+
+function lineAssumptions(line: Line, response: Comparison): Assumption[] {
+  return response.assumptions.filter((assumption) => assumption.lines?.includes(line.id) === true);
+}
+
+function renderLineAssumptions(line: Line, response: Comparison, context: SimulatorContext): string {
+  const assumptions = lineAssumptions(line, response);
+  return `<ul class="assumptions" data-line-assumptions>${
+    assumptions.length === 0 ? `<li class="help">${esc(context.t.detail.noAssumption)}</li>` : assumptions.map((assumption) => renderAssumption(assumption, context)).join("")
+  }</ul>`;
+}
+
+function renderLineSources(line: Line, context: SimulatorContext): string {
+  const t = context.t.detail;
+  return `${renderSources(line.sources, t.sourcesCaption, context)}<p class="help">${esc(fill(t.oldest, { date: formatDate(line.confidence.oldestRecordedOn) }))} ${esc(t.authorities)}</p>`;
+}
+
+/** The tabs of the detail of a line in the island. */
+export const detailTabs = ["calc", "sources", "assumptions"] as const;
+export type DetailTab = (typeof detailTabs)[number];
+
+function detailHead(line: Line, context: SimulatorContext): string {
+  const direction = (context.t.directions as Readonly<Record<string, string>>)[line.direction] ?? line.direction;
+  return `<div class="gl-intro"><p data-line-effect>${esc(effectSentence(line, context))}</p><p class="gl-level">${esc(fill(context.t.detail.yearly, { direction }))} ${levelTag(context, line.confidence.level)}</p></div>`;
+}
+
+/** The detail of a line in the island: its sentence, then its calculation, its sources and its assumptions, one tab each. */
+function renderIslandDetail(line: Line, view: ResultView, context: SimulatorContext): string {
+  const t = context.t.detail;
+  const long = line.trace.ottawa.length > traceSummaryAfter || line.trace.gatineau.length > traceSummaryAfter;
+  const names: Record<DetailTab, string> = {
+    calc: t.tabs.calc,
+    sources: fill(t.tabs.sources, { count: formatNumber(line.sources.length) }),
+    assumptions: fill(t.tabs.assumptions, { count: formatNumber(lineAssumptions(line, view.response).length) }),
+  };
+  const id = esc(line.id);
+  const tabs = detailTabs
+    .map(
+      (tab) =>
+        `<button type="button" role="tab" id="tab-${id}-${tab}" aria-controls="panel-${id}-${tab}" aria-selected="${tab === view.tab}" tabindex="${tab === view.tab ? 0 : -1}" data-tab="${tab}">${esc(names[tab])}</button>`,
+    )
+    .join("");
+  const more = long
+    ? `<button type="button" class="linkish trace-more" aria-expanded="${view.fullTrace}" data-action="trace">${esc(
+        view.fullTrace ? t.less : fill(t.more, { ottawa: formatNumber(line.trace.ottawa.length), gatineau: formatNumber(line.trace.gatineau.length) }),
+      )}</button>`
+    : "";
+  const panel = (tab: DetailTab, body: string): string =>
+    `<div role="tabpanel" id="panel-${id}-${tab}" aria-labelledby="tab-${id}-${tab}" data-panel="${tab}"${tab === view.tab ? "" : " hidden"}>${body}</div>`;
+  return `${detailHead(line, context)}
+<div class="gl-tabs" role="tablist" aria-label="${esc(fill(t.tabsLabel, { line: line.label }))}">${tabs}</div>
+${panel("calc", `${renderTraces(line, context, view.fullTrace)}${more}`)}
+${panel("sources", renderLineSources(line, context))}
+${panel("assumptions", renderLineAssumptions(line, view.response, context))}`;
+}
+
+/** The detail of a line written whole, for a page without island: its calculation, then its assumptions and its sources. */
+function renderStaticDetail(line: Line, response: Comparison, context: SimulatorContext): string {
+  const t = context.t.detail;
+  const long = line.trace.ottawa.length > traceSummaryAfter || line.trace.gatineau.length > traceSummaryAfter;
+  const more = fill(t.more, { ottawa: formatNumber(line.trace.ottawa.length), gatineau: formatNumber(line.trace.gatineau.length) });
+  return `${detailHead(line, context)}
+${renderTraces(line, context, false)}
+${long ? `<details class="ld-all"><summary>${esc(more)}</summary>${renderTraces(line, context, true)}</details>` : ""}
+<div class="detail-grid">
+<div class="block"><h3>${esc(t.assumptions)}</h3>${renderLineAssumptions(line, response, context)}</div>
+<div class="block"><h3>${esc(t.sources)}</h3>${renderLineSources(line, context)}</div>
+</div>`;
+}
+
+/** The anchor of a line written whole on a page without island. */
+export function lineAnchor(lineId: string): string {
+  return `poste-${lineId}`;
+}
+
+/**
+ * The sheet: the gross income, then one row per line, the largest effect first, its amounts on each side, the side where it leaves
+ * more in bold and its bar towards that side, then what is left. In the island a row opens its detail under it; on a page without
+ * island each row is a folded block written whole, the first one open.
+ */
+export function renderSheet(view: ResultView, context: SimulatorContext, mode: SheetMode = "island"): string {
   const { response } = view;
   const t = context.t.result;
   const cities = context.t.cities;
-  const heading = options.heading ?? archetypeOf(context, view.query)?.name ?? t.heading;
-  const lineHref = options.lineHref;
-  const gap = response.remaining.gap;
-  const verdict =
-    gap === 0
-      ? esc(t.same)
-      : fill(esc(t.verdict), {
-          city: esc(gap > 0 ? cities.gatineau : cities.ottawa),
-          amount: `<span class="num">${formatMoney(Math.abs(gap))}</span>`,
-          monthly: `<span class="num month-gap">${formatMoney(Math.abs(response.monthlyRemaining.gap))}</span>`,
-        });
-  const side = (city: Side): string => `<div class="side">
-<h3>${esc(cities[city])} <small>${esc(context.t.provinces[city])}</small></h3>
-<p class="left">${esc(t.perYear)}</p>
-<span class="figure-big" data-remaining="${city}">${formatMoney(response.remaining[city], { cents: false })}</span>
-<p class="month">${fill(esc(t.perMonth), { amount: `<span class="num" data-monthly="${city}">${formatMoney(response.monthlyRemaining[city])}</span>` })}</p>
+  const lines = sortedLines(response.lines);
+  const largest = Math.max(Math.abs(response.remaining.gap), ...lines.map((line) => Math.abs(line.effect)));
+  const directions = context.t.directions as Readonly<Record<string, string>>;
+  const cells = (line: Line): string => `<span class="gl-label"><span class="gl-name">${esc(line.label)}</span><span class="gl-meta"><span class="dir dir--${esc(line.direction)}">${esc(directions[line.direction] ?? line.direction)}</span>${levelTag(context, line.confidence.level)}</span></span>
+${amountCell(context, "ottawa", line.ottawa, better(line, "ottawa"))}${amountCell(context, "gatineau", line.gatineau, better(line, "gatineau"))}
+${effectBar(line.effect, largest, context)}<span class="visually-hidden">${esc(effectSentence(line, context))}</span><span class="gl-chev" aria-hidden="true"></span>`;
+  const rows = lines
+    .map((line, index) => {
+      const id = esc(line.id);
+      if (mode === "static") {
+        return `<details class="gl-row" id="${esc(lineAnchor(line.id))}" data-line-row="${id}" data-line-detail="${id}"${index === 0 ? " open" : ""}>
+<summary class="gl-cols">${cells(line)}</summary>
+<div class="gl-detail">${renderStaticDetail(line, response, context)}</div>
+</details>`;
+      }
+      const open = line.id === view.selected;
+      return `<div class="gl-row${open ? " is-open" : ""}" data-line-row="${id}">
+<h3 class="gl-h"><button type="button" class="gl-cols gl-btn" id="line-${id}" data-line="${id}" aria-expanded="${open}" aria-controls="detail-${id}">${cells(line)}</button></h3>
+<div class="gl-detail" id="detail-${id}" data-line-detail="${id}"${open ? "" : " hidden"}>${open ? renderIslandDetail(line, view, context) : ""}</div>
 </div>`;
-  const rows = sortedLines(response.lines)
-    .map((line) => {
-      const selected = lineHref === undefined && line.id === view.selected;
-      const name =
-        lineHref === undefined
-          ? `<button type="button" class="poste" data-line="${esc(line.id)}" aria-controls="detail" aria-pressed="${selected}">${esc(line.label)}</button>`
-          : `<a class="poste" href="${esc(lineHref(line.id))}">${esc(line.label)}</a>`;
-      return `<tr class="${selected ? "is-selected" : ""}" data-line-row="${esc(line.id)}">
-<th scope="row">${name}<span class="dir dir--${esc(line.direction)}">${esc((context.t.directions as Readonly<Record<string, string>>)[line.direction] ?? line.direction)}</span></th>
-${moneyCell(cities.ottawa, line.ottawa)}${moneyCell(cities.gatineau, line.gatineau)}${moneyCell(t.gap, line.gap, true)}<td data-label="${esc(t.confidence)}">${levelTag(context, line.confidence.level)}</td>
-</tr>`;
     })
     .join("\n");
   // An owner pays no rent: its line « Impôt foncier et services municipaux » takes the place of the rent, which it does not lack.
   const missing = optionalLines
     .filter((id) => !response.lines.some((line) => line.id === id) && !(id === "rent" && response.home))
     .map((id) => context.t.notCounted[id]);
-  return `<div class="sheet">
-<div class="sheet-head"><h2 id="feuille">${esc(heading)}</h2><p>${esc(fill(t.year, { year: response.year }))}</p></div>
-<p class="household" data-household>${esc(householdText(response, context))}</p>
-<div class="sides">${side("ottawa")}${side("gatineau")}</div>
-<p class="verdict" data-verdict>${verdict}</p>
-<table class="lines lines--sim">
-<caption class="visually-hidden">${esc(t.caption)}</caption>
-<thead><tr><th scope="col">${esc(t.line)}</th><th scope="col" class="num">${esc(cities.ottawa)}</th><th scope="col" class="num">${esc(cities.gatineau)}</th><th scope="col" class="num">${esc(t.gap)}</th><th scope="col">${esc(t.confidence)}</th></tr></thead>
-<tbody>
-<tr class="income"><th scope="row">${esc(t.income)}</th>${moneyCell(cities.ottawa, response.grossIncome)}${moneyCell(cities.gatineau, response.grossIncome)}<td data-label="${esc(t.gap)}" class="num"></td><td data-label="${esc(t.confidence)}"></td></tr>
+  return `<div class="gap-sheet">
+<div class="gl-head gl-cols" aria-hidden="true"><span>${esc(t.line)}</span><span class="gl-amt">${esc(cities.ottawa)}</span><span class="gl-amt">${esc(cities.gatineau)}</span><span class="gl-axis"><span>${esc(cities.ottawa)}</span><span>${esc(cities.gatineau)}</span></span><span></span></div>
+<div class="gl-row gl-row--income"><div class="gl-cols"><span class="gl-label"><span class="gl-name">${esc(t.income)}</span><span class="gl-meta">${esc(t.sameIncome)}</span></span>${amountCell(context, "ottawa", response.grossIncome)}${amountCell(context, "gatineau", response.grossIncome)}<span class="gl-bar" aria-hidden="true"><span class="gl-half gl-half--o"></span><span class="gl-half gl-half--g"></span></span><span></span></div></div>
 ${rows}
-</tbody>
-<tfoot><tr><th scope="row">${esc(t.remaining)}</th>${moneyCell(cities.ottawa, response.remaining.ottawa)}${moneyCell(cities.gatineau, response.remaining.gatineau)}${moneyCell(t.gap, gap, true)}<td data-label="${esc(t.confidence)}"></td></tr></tfoot>
-</table>
 ${missing.length === 0 ? "" : `<p class="not-counted" data-not-counted><strong>${esc(t.notCounted)}</strong> : ${missing.map(esc).join(" ; ")}.</p>`}
+<div class="gl-row gl-row--total" data-remaining-row><div class="gl-cols"><span class="gl-label"><span class="gl-name">${esc(t.remaining)}</span><span class="gl-meta">${esc(t.perYearRow)}</span></span>${amountCell(context, "ottawa", response.remaining.ottawa)}${amountCell(context, "gatineau", response.remaining.gatineau)}${effectBar(response.remaining.gap, largest, context)}<span class="visually-hidden">${esc(zero(response.remaining.gap) ? t.same : fill(t.verdict, { city: cities[favoured(response.remaining.gap)], amount: dollars(response.remaining.gap) }))}</span><span></span></div></div>
+</div>
 <p class="note">${esc(t.note)}</p>
-${renderToConfirm(response, context)}
-</div>`;
+${renderToConfirm(response, context)}`;
+}
+
+/** The verdict, then the section of the gap line by line. */
+export function renderComparison(view: ResultView, context: SimulatorContext, mode: SheetMode = "island", options: { readonly household?: boolean } = {}): string {
+  const t = context.t.result;
+  return `<section class="result-sheet" id="resultat" aria-labelledby="feuille" tabindex="-1">
+${renderVerdict(view.response, context, options)}
+</section>
+<section class="why" id="ecart" aria-labelledby="ecart-titre">
+<div class="why-head"><h2 id="ecart-titre">${esc(t.why)}</h2><p class="help">${esc(mode === "static" ? t.whyLeadStatic : t.whyLead)}</p></div>
+${renderSheet(view, context, mode)}
+</section>`;
 }
 
 /**
@@ -642,131 +805,6 @@ export function renderSources(sources: readonly Source[], caption: string, conte
   return `<table class="sources sources--sim"><caption class="visually-hidden">${esc(caption)}</caption><thead><tr><th scope="col">${esc(t.detail.authority)}</th><th scope="col">${esc(t.detail.document)}</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-function renderDetail(view: ResultView, context: SimulatorContext): string {
-  const { response } = view;
-  const line = response.lines.find((candidate) => candidate.id === view.selected);
-  if (line === undefined) {
-    return "";
-  }
-  const t = context.t.detail;
-  const long = line.trace.ottawa.length > traceSummaryAfter || line.trace.gatineau.length > traceSummaryAfter;
-  const panels = sides
-    .map((side) => {
-      const city = context.t.cities[side];
-      const trace = view.fullTrace ? line.trace[side] : traceSummary(line.trace[side]);
-      const caption = long ? fill(view.fullTrace ? t.traceAll : t.traceSummary, { city }) : fill(t.trace, { city });
-      return `<div role="tabpanel" id="panel-${side}" aria-labelledby="tab-${side}" data-trace="${side}"${side === view.side ? "" : " hidden"}>${renderTrace(trace, caption, context)}</div>`;
-    })
-    .join("");
-  const tabs = sides
-    .map(
-      (side) =>
-        `<button type="button" role="tab" id="tab-${side}" aria-controls="panel-${side}" aria-selected="${side === view.side}" tabindex="${side === view.side ? 0 : -1}" data-side="${side}">${esc(context.t.cities[side])}</button>`,
-    )
-    .join("");
-  const more = long
-    ? `<button type="button" class="btn trace-more" aria-expanded="${view.fullTrace}" data-action="trace">${esc(
-        view.fullTrace ? t.less : fill(t.more, { ottawa: formatNumber(line.trace.ottawa.length), gatineau: formatNumber(line.trace.gatineau.length) }),
-      )}</button>`
-    : "";
-  const assumptions = response.assumptions.filter((assumption) => assumption.lines?.includes(line.id) === true);
-  const direction = (context.t.directions as Readonly<Record<string, string>>)[line.direction] ?? line.direction;
-  return `<div class="detail-head">
-<p class="kicker">${esc(t.kicker)}</p>
-<h2 id="detail-titre" tabindex="-1">${esc(line.label)}</h2>
-<p class="detail-level">${esc(fill(t.yearly, { direction }))} ${levelTag(context, line.confidence.level)}</p>
-</div>
-<div class="sheet switch">
-<div role="tablist" aria-label="${esc(t.sides)}">${tabs}</div>
-${panels}
-${more}
-</div>
-<div class="detail-grid">
-<div class="block">
-<h3>${esc(t.assumptions)}</h3>
-<ul class="assumptions" data-line-assumptions>${assumptions.length === 0 ? `<li class="help">${esc(t.noAssumption)}</li>` : assumptions.map((assumption) => renderAssumption(assumption, context)).join("")}</ul>
-</div>
-<div class="block">
-<h3>${esc(t.sources)}</h3>
-${renderSources(line.sources, t.sourcesCaption, context)}
-<p class="help">${esc(fill(t.oldest, { date: formatDate(line.confidence.oldestRecordedOn) }))} ${esc(t.authorities)}</p>
-</div>
-</div>`;
-}
-
-export function renderCashFlows(response: Comparison, context: SimulatorContext): string {
-  const t = context.t.cash;
-  return response.cashFlows
-    .map((cashFlow) => {
-      const adult = response.adults.find((candidate) => candidate.number === cashFlow.adult);
-      const who = response.adults.length > 1 ? fill(t.adult, { n: cashFlow.adult }) : t.you;
-      const side = cityName(context, cashFlow.side);
-      const dates = [
-        cashFlow.instalmentDueDates.length === 0 ? t.noInstalment : fill(t.instalments, { dates: cashFlow.instalmentDueDates.map(formatDate).join(", ") }),
-        ...(cashFlow.balanceDueDate === null ? [] : [fill(t.balance, { date: formatDate(cashFlow.balanceDueDate) })]),
-      ].join(" ; ");
-      return `<article class="sheet cash-flow" data-cash-flow="${cashFlow.adult}">
-<div class="sheet-head"><h3>${esc(fill(t.title, { who, side, workplace: cityName(context, adult?.workplace) }))}</h3><p>${levelTag(context, cashFlow.confidence.level)}</p></div>
-${renderTrace(cashFlow.trace, fill(t.caption, { side }), context, false)}
-<p class="due">${esc(dates)}.</p>
-<details><summary>${esc(t.notes)}</summary><ul class="assumptions">${cashFlow.notes.map((note) => `<li>${esc(note.text)}</li>`).join("")}</ul></details>
-<details><summary>${esc(t.sources)}</summary>${renderSources(cashFlow.sources, t.sources, context)}<p class="help">${esc(fill(context.t.detail.oldest, { date: formatDate(cashFlow.confidence.oldestRecordedOn) }))}</p></details>
-</article>`;
-    })
-    .join("\n");
-}
-
-/** The cash flow of each adult who works on the other side, apart: nothing without one. */
-export function renderCashSection(response: Comparison, context: SimulatorContext): string {
-  const t = context.t.cash;
-  if (response.cashFlows.length === 0) {
-    return "";
-  }
-  return `<section class="cash" id="tresorerie" aria-labelledby="tresorerie-titre">
-<p class="kicker">${esc(t.kicker)}</p>
-<h2 id="tresorerie-titre">${esc(t.heading)}</h2>
-<p class="lead">${esc(t.lead)}</p>
-${renderCashFlows(response, context)}
-</section>`;
-}
-
-/**
- * The purchase of the house, apart (task 5.20): what it costs once on each side, its trace side by side, its assumptions and its
- * sources. It never changes what is left; nothing without a house.
- */
-export function renderPurchaseSection(response: Comparison, context: SimulatorContext): string {
-  const purchase = response.purchase;
-  if (!purchase) {
-    return "";
-  }
-  const t = context.t.purchase;
-  const cities = context.t.cities;
-  const assumptions = response.assumptions.filter((assumption) => assumption.lines?.includes(purchase.id) === true);
-  const totals = sides
-    .map(
-      (side) => `<div class="side">
-<h3>${esc(cities[side])} <small>${esc(context.t.provinces[side])}</small></h3>
-<p class="left">${esc(t.once)}</p>
-<span class="figure-big" data-purchase="${side}">${formatMoney(purchase[side], { cents: false })}</span>
-</div>`,
-    )
-    .join("");
-  const traces = sides.map((side) => `<div data-purchase-trace="${side}">${renderTrace(purchase.trace[side], fill(t.caption, { city: cities[side] }), context)}</div>`).join("");
-  return `<section class="purchase" id="achat" aria-labelledby="achat-titre">
-<p class="kicker">${esc(t.kicker)}</p>
-<h2 id="achat-titre">${esc(purchase.label)}</h2>
-<p class="lead">${esc(t.lead)}</p>
-<article class="sheet purchase-sheet" data-purchase-line>
-<div class="sheet-head"><h3>${esc(t.heading)}</h3><p>${levelTag(context, purchase.confidence.level)}</p></div>
-<div class="sides">${totals}</div>
-<p class="help">${esc(t.sign)}</p>
-<div class="purchase-traces">${traces}</div>
-<details><summary>${esc(t.assumptions)}</summary><ul class="assumptions" data-purchase-assumptions>${assumptions.map((assumption) => renderAssumption(assumption, context)).join("")}</ul></details>
-<details><summary>${esc(t.sources)}</summary>${renderSources(purchase.sources, t.sources, context)}<p class="help">${esc(fill(context.t.detail.oldest, { date: formatDate(purchase.confidence.oldestRecordedOn) }))}</p></details>
-</article>
-</section>`;
-}
-
 /** The assumptions of a response, folded, then its edition. */
 export function renderAssumptionsSection(response: Comparison, context: SimulatorContext): string {
   const t = context.t;
@@ -782,18 +820,81 @@ export function renderAssumptionsSection(response: Comparison, context: Simulato
 </section>`;
 }
 
+
+/** The cash flow of each adult who works on the other side, a card each: its trace, its due dates, its notes and its sources. */
+export function renderCashFlows(response: Comparison, context: SimulatorContext): string {
+  const t = context.t.cash;
+  return response.cashFlows
+    .map((cashFlow) => {
+      const adult = response.adults.find((candidate) => candidate.number === cashFlow.adult);
+      const who = response.adults.length > 1 ? fill(t.adult, { n: cashFlow.adult }) : t.you;
+      const side = cityName(context, cashFlow.side);
+      const dates = [
+        cashFlow.instalmentDueDates.length === 0 ? t.noInstalment : fill(t.instalments, { dates: cashFlow.instalmentDueDates.map(formatDate).join(", ") }),
+        ...(cashFlow.balanceDueDate === null ? [] : [fill(t.balance, { date: formatDate(cashFlow.balanceDueDate) })]),
+      ].join(" ; ");
+      return `<article class="card cash-flow" data-cash-flow="${cashFlow.adult}">
+<p class="kicker">${esc(t.kicker)}</p>
+<h3>${esc(fill(t.title, { who, side, workplace: cityName(context, adult?.workplace) }))}</h3>
+<p class="card-say">${esc(t.lead)} ${levelTag(context, cashFlow.confidence.level)}</p>
+${renderTrace(cashFlow.trace, fill(t.caption, { side }), context, false)}
+<p class="due">${esc(dates)}.</p>
+<details><summary>${esc(t.notes)}</summary><ul class="assumptions">${cashFlow.notes.map((note) => `<li>${esc(note.text)}</li>`).join("")}</ul></details>
+<details><summary>${esc(t.sources)}</summary>${renderSources(cashFlow.sources, t.sources, context)}<p class="help">${esc(fill(context.t.detail.oldest, { date: formatDate(cashFlow.confidence.oldestRecordedOn) }))}</p></details>
+</article>`;
+    })
+    .join("\n");
+}
+
 /**
- * The result of a response: the sheet, the detail of its selected line, the cash flow and the purchase of the house apart, the
- * assumptions and the edition.
+ * The purchase of the house, a card (task 5.20): what it costs once on each side, on which side less and by how much (its effect,
+ * as the API signs it), its trace side by side, its assumptions and its sources. It never changes what is left.
+ */
+export function renderPurchase(response: Comparison, context: SimulatorContext): string {
+  const purchase = response.purchase;
+  if (!purchase) {
+    return "";
+  }
+  const t = context.t.purchase;
+  const cities = context.t.cities;
+  const assumptions = response.assumptions.filter((assumption) => assumption.lines?.includes(purchase.id) === true);
+  const totals = sides
+    .map((side) => `<div><span class="card-city">${esc(cities[side])}</span><span class="figure-mid num" data-purchase="${side}">${formatMoney(purchase[side], { cents: false })}</span></div>`)
+    .join("");
+  const say = zero(purchase.effect) ? t.same : fill(t.cheaper, { amount: dollars(purchase.effect), city: cities[favoured(purchase.effect)] });
+  const traces = sides.map((side) => `<div data-purchase-trace="${side}">${renderTrace(purchase.trace[side], fill(t.caption, { city: cities[side] }), context)}</div>`).join("");
+  return `<article class="card purchase-card" id="achat" aria-labelledby="achat-titre" data-purchase-line>
+<p class="kicker">${esc(t.heading)}</p>
+<h3 id="achat-titre">${esc(purchase.label)}</h3>
+<div class="card-pair">${totals}</div>
+<p class="card-say" data-purchase-effect>${esc(say)} ${levelTag(context, purchase.confidence.level)}</p>
+<p class="help">${esc(t.lead)} ${esc(t.sign)}</p>
+<details><summary>${esc(t.calculation)}</summary><div class="gl-traces">${traces}</div></details>
+<details><summary>${esc(t.assumptions)}</summary><ul class="assumptions" data-purchase-assumptions>${assumptions.map((assumption) => renderAssumption(assumption, context)).join("")}</ul></details>
+<details><summary>${esc(t.sources)}</summary>${renderSources(purchase.sources, t.sources, context)}<p class="help">${esc(fill(context.t.detail.oldest, { date: formatDate(purchase.confidence.oldestRecordedOn) }))}</p></details>
+</article>`;
+}
+
+/** What stands apart from what is left: the purchase of the house and the cash flow, in cards; nothing without them. */
+export function renderAsideSection(response: Comparison, context: SimulatorContext): string {
+  const cards = [renderPurchase(response, context), response.cashFlows.length === 0 ? "" : renderCashFlows(response, context)].filter((card) => card !== "");
+  if (cards.length === 0) {
+    return "";
+  }
+  const t = context.t.aside;
+  return `<section class="aside-section" id="${response.cashFlows.length > 0 ? "tresorerie" : "a-part"}" aria-labelledby="a-part-titre">
+<h2 id="a-part-titre">${esc(t.heading)}</h2>
+<p class="help">${esc(t.lead)}</p>
+<div class="cards">${cards.join("\n")}</div>
+</section>`;
+}
+
+/**
+ * The result of a response: the verdict, the gap line by line with the detail of its open line, what stands apart (the purchase of
+ * the house and the cash flow), the assumptions and the edition.
  */
 export function renderResult(view: ResultView, context: SimulatorContext): string {
-  return `<section class="result-sheet" id="resultat" aria-labelledby="feuille" tabindex="-1">
-${renderSheet(view, context)}
-</section>
-<section class="detail" id="detail" aria-labelledby="detail-titre">
-${renderDetail(view, context)}
-</section>
-${renderCashSection(view.response, context)}
-${renderPurchaseSection(view.response, context)}
+  return `${renderComparison(view, context, "island")}
+${renderAsideSection(view.response, context)}
 ${renderAssumptionsSection(view.response, context)}`;
 }

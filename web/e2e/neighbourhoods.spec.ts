@@ -190,12 +190,13 @@ test("shows on the page of each pair the rents of both, the gap of the rent and 
       for (const side of ["ottawa", "gatineau"] as const) {
         await expect(page.locator(`[data-remaining="${side}"]`)).toHaveText(formatMoney(comparison.remaining[side], { cents: false }));
       }
-      const sorted = [...comparison.lines].sort((first, second) => Math.abs(second.gap) - Math.abs(first.gap));
+      const sorted = [...comparison.lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
       const lines = page.locator("[data-line-row]");
       await expect(lines).toHaveCount(sorted.length);
       for (const [index, line] of sorted.entries()) {
         await expect(lines.nth(index)).toHaveAttribute("data-line-row", line.id);
-        await expect(lines.nth(index).locator("td").nth(2)).toHaveText(formatSignedMoney(line.gap));
+        await expect(lines.nth(index).locator('summary [data-line-amount="ottawa"]')).toHaveText(formatMoney(line.ottawa, { cents: false }));
+        await expect(lines.nth(index).locator('summary [data-line-amount="gatineau"]')).toHaveText(formatMoney(line.gatineau, { cents: false }));
       }
       await expect(page.locator("[data-line-detail]")).toHaveCount(sorted.length);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

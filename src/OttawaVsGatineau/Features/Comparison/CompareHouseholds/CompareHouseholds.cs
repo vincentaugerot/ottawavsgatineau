@@ -132,7 +132,9 @@ public sealed record SidesDto(decimal Ottawa, decimal Gatineau, decimal Gap);
 
 // A line of the comparison: whether the household pays it or receives it (paid or received, task 2.15), what it pays or receives for it
 // in a year on each side, the gap (Gatineau less Ottawa of the amounts shown, whatever the direction), its confidence (official, estimate or
-// to-confirm, and the oldest day one of its values was recorded), its sources, and the trace of its calculation on each side.
+// to-confirm, and the oldest day one of its values was recorded), its sources, and the trace of its calculation on each side. Its effect
+// (task 5.26) is what it changes to what is left in Gatineau less what it changes in Ottawa: positive when the line leaves more in
+// Gatineau; the effects of the lines add up to the gap of what is left.
 public sealed record LineItemDto(
     string Id,
     string Label,
@@ -140,6 +142,7 @@ public sealed record LineItemDto(
     decimal Ottawa,
     decimal Gatineau,
     decimal Gap,
+    decimal Effect,
     LineConfidenceDto Confidence,
     IReadOnlyList<LineSourceDto> Sources,
     TraceDto Trace);
@@ -417,6 +420,7 @@ internal sealed class CompareHouseholdsHandler(ComparisonReference comparisons, 
             line.Ottawa.Amount,
             line.Gatineau.Amount,
             line.Gap.Amount,
+            line.Effect.Amount,
             new LineConfidenceDto(ReferenceNames.NameOf(line.Confidence.Level), line.Confidence.OldestRecordedOn),
             [.. line.Sources.Select(source => ToDto(source, line.Confidence, today))],
             new TraceDto(ToDto(line.OttawaTrace), ToDto(line.GatineauTrace)));

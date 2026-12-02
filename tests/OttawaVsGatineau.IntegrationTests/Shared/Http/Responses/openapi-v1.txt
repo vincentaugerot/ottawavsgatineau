@@ -1262,6 +1262,7 @@ GET /openapi/v1.json
           "ottawa",
           "gatineau",
           "gap",
+          "effect",
           "confidence",
           "sources",
           "trace"
@@ -1286,6 +1287,10 @@ GET /openapi/v1.json
             "format": "double"
           },
           "gap": {
+            "type": "number",
+            "format": "double"
+          },
+          "effect": {
             "type": "number",
             "format": "double"
           },

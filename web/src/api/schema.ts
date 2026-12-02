@@ -544,6 +544,8 @@ export interface components {
             gatineau: number;
             /** Format: double */
             gap: number;
+            /** Format: double */
+            effect: number;
             confidence: components["schemas"]["LineConfidenceDto"];
             sources: components["schemas"]["LineSourceDto"][];
             trace: components["schemas"]["TraceDto"];

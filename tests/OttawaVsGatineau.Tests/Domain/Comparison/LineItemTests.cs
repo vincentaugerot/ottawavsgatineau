@@ -39,6 +39,19 @@ public sealed class LineItemTests
     }
 
     [Fact]
+    public void Its_effect_is_what_it_leaves_in_Gatineau_less_what_it_leaves_in_Ottawa_whatever_its_direction()
+    {
+        var paid = Line(20000m, 25000m);
+        var received = Line(3000m, 2000m, LineItem.Benefits, LineDirection.Received);
+
+        paid.Effect.ShouldBe(new Money(-5000m));
+        paid.Effect.ShouldBe(paid.GatineauEffect - paid.OttawaEffect);
+        received.Effect.ShouldBe(new Money(-1000m));
+        received.Effect.ShouldBe(received.Gap);
+        Line(1234.56m, 1234.56m).Effect.ShouldBe(Money.Zero);
+    }
+
+    [Fact]
     public void Refuses_a_direction_that_it_does_not_define_and_a_line_received_of_a_negative_amount()
     {
         Should.Throw<DomainException>(() => Line(direction: (LineDirection)0)).Message.ShouldContain("neither paid nor received");

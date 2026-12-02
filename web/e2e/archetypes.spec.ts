@@ -74,18 +74,21 @@ test("shows on the page of each archetype the figures of GET /comparisons of its
         await expect(page.locator(`[data-remaining="${side}"]`)).toHaveText(formatMoney(comparison.remaining[side], { cents: false }));
         await expect(page.locator(`[data-monthly="${side}"]`)).toHaveText(formatMoney(comparison.monthlyRemaining[side]));
       }
-      const sorted = [...comparison.lines].sort((first, second) => Math.abs(second.gap) - Math.abs(first.gap));
+      // The sheet of the simulator written whole (task 5.26): the largest effect first, each line a folded block.
+      const sorted = [...comparison.lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
       const rows = page.locator("[data-line-row]");
       await expect(rows).toHaveCount(sorted.length);
       const details = page.locator("[data-line-detail]");
       await expect(details).toHaveCount(sorted.length);
       for (const [index, line] of sorted.entries()) {
-        const cells = rows.nth(index).locator("td");
+        const summary = rows.nth(index).locator("summary");
         await expect(rows.nth(index)).toHaveAttribute("data-line-row", line.id);
-        await expect(cells.nth(0)).toHaveText(formatMoney(line.ottawa));
-        await expect(cells.nth(1)).toHaveText(formatMoney(line.gatineau));
-        await expect(cells.nth(2)).toHaveText(formatSignedMoney(line.gap));
-        await expect(cells.nth(3)).toHaveText(fr.simulator.levels[line.confidence.level] ?? "");
+        await expect(summary.locator('[data-line-amount="ottawa"]')).toHaveText(formatMoney(line.ottawa, { cents: false }));
+        await expect(summary.locator('[data-line-amount="gatineau"]')).toHaveText(formatMoney(line.gatineau, { cents: false }));
+        await expect(summary.locator(".gl-meta .level")).toHaveText(fr.simulator.levels[line.confidence.level] ?? "");
+        if (line.effect !== 0) {
+          await expect(summary.locator(`.gl-half--${line.effect > 0 ? "g" : "o"} .gl-v`)).toHaveText(formatMoney(Math.abs(line.effect), { cents: false }));
+        }
       }
       // The detail of each line, folded: read from the document, whether its block is open or not.
       const written = await details.evaluateAll((blocks) =>
@@ -94,8 +97,8 @@ test("shows on the page of each archetype the figures of GET /comparisons of its
             [...block.querySelectorAll(selector)].map((row) => [row.getAttribute("data-step") ?? "", row.querySelector("td.num")?.textContent ?? ""]);
           return {
             id: block.getAttribute("data-line-detail"),
-            gap: block.querySelector(".ld-gap .num")?.textContent,
-            summary: { ottawa: steps(':scope > .ld-body > .ld-sides [data-trace="ottawa"] [data-step]'), gatineau: steps(':scope > .ld-body > .ld-sides [data-trace="gatineau"] [data-step]') },
+            effect: block.querySelector("[data-line-effect]")?.textContent,
+            summary: { ottawa: steps(':scope > .gl-detail > .gl-traces [data-trace="ottawa"] [data-step]'), gatineau: steps(':scope > .gl-detail > .gl-traces [data-trace="gatineau"] [data-step]') },
             full: { ottawa: steps('.ld-all [data-trace="ottawa"] [data-step]'), gatineau: steps('.ld-all [data-trace="gatineau"] [data-step]') },
             sources: block.querySelectorAll(".sources tbody > tr").length,
             citations: block.querySelectorAll(".citations li").length,
@@ -105,7 +108,7 @@ test("shows on the page of each archetype the figures of GET /comparisons of its
       for (const [index, line] of sorted.entries()) {
         const detail = written[index];
         expect(detail?.id).toBe(line.id);
-        expect(detail?.gap).toBe(formatSignedMoney(line.gap));
+        expect(detail?.effect).toContain(line.effect === 0 ? "" : formatMoney(Math.abs(line.effect), { cents: false }));
         const long = line.trace.ottawa.length > 10 || line.trace.gatineau.length > 10;
         for (const side of ["ottawa", "gatineau"] as const) {
           const steps = long ? detail?.full[side] : detail?.summary[side];
@@ -114,7 +117,9 @@ test("shows on the page of each archetype the figures of GET /comparisons of its
         expect(detail?.sources).toBe(line.sources.length);
         expect(detail?.citations).toBe(line.sources.reduce((count, source) => count + source.citations.length, 0));
       }
-      await expect(page.locator(".lines tfoot td").nth(2)).toHaveText(formatSignedMoney(comparison.remaining.gap));
+      if (comparison.remaining.gap !== 0) {
+        await expect(page.locator("[data-remaining-row] .gl-v")).toHaveText(formatMoney(Math.abs(comparison.remaining.gap), { cents: false }));
+      }
       await expect(page.locator(".cash-flow")).toHaveCount(comparison.cashFlows.length);
       // The purchase of the house of an owner, apart (task 5.21).
       await expect(page.locator("#achat")).toHaveCount(comparison.purchase ? 1 : 0);
@@ -137,7 +142,7 @@ test("shows on the page of each archetype the figures of GET /comparisons of its
   }
 });
 
-test("opens the detail of a line from the sheet, and the simulator with the household", async ({ page }) => {
+test("unfolds the detail of a line in the sheet, and opens the simulator with the household", async ({ page }) => {
   const { archetypes } = await archetypesOf(page);
   const famille = archetypes.find((archetype) => archetype.code === "famille-garderie") ?? archetypes[0];
   if (famille === undefined) {
@@ -147,14 +152,17 @@ test("opens the detail of a line from the sheet, and the simulator with the hous
   const last = page.locator("[data-line-row]").last();
   const id = (await last.getAttribute("data-line-row")) ?? "";
   await expect(page.locator(`#poste-${id}`)).not.toHaveAttribute("open", "");
-  await last.locator("a").click();
+  await last.locator(":scope > summary").click();
   await expect(page.locator(`#poste-${id}`)).toHaveAttribute("open", "");
-  await expect(page.locator(`#poste-${id} .ld-side`).first()).toBeVisible();
+  await expect(page.locator(`#poste-${id} .gl-trace`).first()).toBeVisible();
+  // The address that names a line opens it.
+  await page.goto(`${archetypePathOf(famille.code, "fr")}#poste-${id}`);
+  await expect(page.locator(`#poste-${id}`)).toHaveAttribute("open", "");
 
   await page.locator("[data-simulator-link]").click();
   await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
   expect(new URL(page.url()).search).toBe(`?${famille.query}`);
-  await expect(page.locator("#feuille")).toHaveText(famille.name);
+  await expect(page.locator(`[data-archetype="${famille.query}"]`)).toHaveAttribute("aria-pressed", "true");
 });
 
 test.describe("accessibility (axe)", () => {

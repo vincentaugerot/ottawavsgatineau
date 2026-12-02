@@ -4,13 +4,12 @@ import {
   lineAnchor,
   referenceCaseUrl,
   renderArchetypeList,
-  renderLineDetails,
   renderReferenceCases,
   simulatorHref,
   type ArchetypeContext,
 } from "../../src/archetypes/render.ts";
 import { formatMoney, formatNumber, formatSignedMoney } from "../../src/format/canadian.ts";
-import { renderSheet } from "../../src/simulator/render.ts";
+import { renderComparison } from "../../src/simulator/render.ts";
 import { context as simulatorContext, fr, query, response } from "../fixtures/comparison.ts";
 
 const archetype = { code: "navetteur", name: "Navetteur vers Ottawa", description: "Une personne qui travaille à Ottawa.", query, ottawaCase: "ottawa-transport-commuter-55000", gatineauCase: "gatineau-transport-commuter-55000" };
@@ -33,32 +32,34 @@ describe("the list of the archetypes", () => {
 });
 
 describe("the page of an archetype", () => {
-  const html = renderLineDetails(response, context);
+  const html = renderComparison({ response, query, selected: "", tab: "calc", fullTrace: false }, context, "static", { household: true });
 
-  it("writes the detail of every line, the largest gap first, the first one open", () => {
+  it("writes every line in the sheet itself, the largest effect first, each a folded block, the first one open (task 5.26)", () => {
     expect([...html.matchAll(/data-line-detail="([^"]+)"/g)].map((match) => match[1])).toEqual(["rent", "taxes-and-contributions", "benefits"]);
-    expect(html.match(/<details class="line-detail"[^>]*>/g)).toEqual([
-      '<details class="line-detail" id="poste-rent" data-line-detail="rent" open>',
-      '<details class="line-detail" id="poste-taxes-and-contributions" data-line-detail="taxes-and-contributions">',
-      '<details class="line-detail" id="poste-benefits" data-line-detail="benefits">',
+    expect(html.match(/<details class="gl-row"[^>]*>/g)).toEqual([
+      '<details class="gl-row" id="poste-rent" data-line-row="rent" data-line-detail="rent" open>',
+      '<details class="gl-row" id="poste-taxes-and-contributions" data-line-row="taxes-and-contributions" data-line-detail="taxes-and-contributions">',
+      '<details class="gl-row" id="poste-benefits" data-line-row="benefits" data-line-detail="benefits">',
     ]);
+    expect(lineAnchor("rent")).toBe("poste-rent");
+    expect(html).not.toContain("<button");
   });
 
-  it("sums up each line by its direction, its gap and its level", () => {
-    expect(html).toContain(`<span class="ld-gap">Écart : <span class="num">${formatSignedMoney(-2844)}</span></span>`);
+  it("sums up each line by its direction, its amounts, its bar and its level", () => {
+    expect(html).toContain(`<span class="gl-v num">${formatMoney(2844, { cents: false })}</span>`);
     expect(html).toContain('<span class="dir dir--received">Reçu</span>');
     expect(html).toContain('<span class="level level--estimate">Estimation</span>');
   });
 
   it("shows the trace of both sides, the lines that count first of a long one, then all of them on demand", () => {
     const taxes = html.slice(html.indexOf('id="poste-taxes-and-contributions"'), html.indexOf('id="poste-benefits"'));
-    expect(taxes.match(/<div class="ld-side" data-trace="(ottawa|gatineau)">/g)).toHaveLength(4);
+    expect(taxes.match(/<div class="gl-trace" data-trace="(ottawa|gatineau)">/g)).toHaveLength(4);
     expect(taxes).toContain("Ottawa, les lignes qui comptent");
     expect(taxes).toContain("Ottawa, toutes les lignes");
     expect(taxes).toContain(`<details class="ld-all"><summary>Voir toutes les lignes (${formatNumber(12)} à Ottawa, ${formatNumber(1)} à Gatineau)</summary>`);
     expect(taxes.match(/data-step="federal\.step-\d+"/g)).toHaveLength(11);
 
-    const rent = html.slice(0, html.indexOf('id="poste-taxes-and-contributions"'));
+    const rent = html.slice(html.indexOf('id="poste-rent"'), html.indexOf('id="poste-taxes-and-contributions"'));
     expect(rent).not.toContain("ld-all");
     expect(rent).toContain("Ottawa, le calcul");
   });
@@ -71,14 +72,6 @@ describe("the page of an archetype", () => {
     expect(taxes).toContain("<q>15 %</q>");
     const benefits = html.slice(html.indexOf('id="poste-benefits"'));
     expect(benefits).toContain(fr.simulator.detail.noAssumption);
-  });
-
-  it("links each line of its sheet to its detail", () => {
-    const sheet = renderSheet({ response, query, selected: "", side: "ottawa", fullTrace: false }, context, { heading: fr.home.heading, lineHref: (id) => `#${lineAnchor(id)}` });
-    expect(sheet).toContain('<a class="poste" href="#poste-rent">Loyer</a>');
-    expect(sheet).not.toContain("<button");
-    expect(sheet).not.toContain("is-selected");
-    expect(sheet).toContain(`<h2 id="feuille">${fr.home.heading}</h2>`);
   });
 
   it("links each side to the worksheet of its reference case", () => {

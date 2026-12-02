@@ -10,12 +10,12 @@ import "../styles/archetypes.css";
 import "../styles/neighbourhoods.css";
 import Layout from "../layouts/Layout.astro";
 import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
-import { lineAnchor, renderLineDetails, type ArchetypeContext } from "../archetypes/render.ts";
+import type { ArchetypeContext } from "../archetypes/render.ts";
 import { neighbourhoodData } from "../neighbourhoods/data.ts";
 import { renderPairRents, type NeighbourhoodContext } from "../neighbourhoods/render.ts";
 import { locales, messagesOf, neighbourhoodPathOf, pairPathOf, pathOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
-import { fill, renderAssumptionsSection, renderSheet } from "../simulator/render.ts";
+import { fill, renderAsideSection, renderAssumptionsSection, renderComparison } from "../simulator/render.ts";
 
 interface Props {
   readonly locale: Locale;
@@ -44,7 +44,7 @@ const context: NeighbourhoodContext & ArchetypeContext = {
 };
 const names = { ottawa: pair.ottawa.name, gatineau: pair.gatineau.name };
 const paths = Object.fromEntries(locales.map((other) => [other, pairPathOf(ottawa, gatineau, other)])) as Record<Locale, string>;
-const view = { response: pair.response, query: pair.query, selected: "", side: "ottawa", fullTrace: false } as const;
+const view = { response: pair.response, query: pair.query, selected: "", tab: "calc", fullTrace: false } as const;
 ---
 
 <Layout
@@ -85,16 +85,10 @@ const view = { response: pair.response, query: pair.query, selected: "", side: "
           <div class="sheet" set:html={renderPairRents(pair.ottawa, pair.gatineau, average.rents, pair.byBedrooms, context)} />
         </section>
 
-        <section class="result-sheet" id="resultat" aria-labelledby="feuille">
-          <p class="lead pair-household">{n.pairs.sheetLead}</p>
-          <Fragment set:html={renderSheet(view, context, { heading: messages.home.heading, lineHref: (id) => `#${lineAnchor(id)}` })} />
-        </section>
+        <p class="lead pair-household">{n.pairs.sheetLead}</p>
+        <Fragment set:html={renderComparison(view, context, "static", { household: true })} />
 
-        <section class="arch-lines" aria-labelledby="postes-titre">
-          <h2 id="postes-titre">{messages.archetypes.linesHeading}</h2>
-          <p class="lead">{messages.archetypes.linesLead}</p>
-          <div class="line-details" set:html={renderLineDetails(pair.response, context)} />
-        </section>
+        <Fragment set:html={renderAsideSection(pair.response, context)} />
 
         <Fragment set:html={renderAssumptionsSection(pair.response, context)} />
 
@@ -117,7 +111,7 @@ const view = { response: pair.response, query: pair.query, selected: "", side: "
 </Layout>
 
 <script>
-  // A line of the sheet links to its detail: open it when the address names it, as the browser does not always.
+  // Each line of the sheet is a folded block (task 5.26): open the one that the address names, as the browser does not always.
   const openNamed = (): void => {
     const id = decodeURIComponent(location.hash.slice(1));
     const target = id === "" ? null : document.getElementById(id);

@@ -40,12 +40,8 @@
     "pageDescription": "{name}: {ottawa} left per year in Ottawa and {gatineau} in Gatineau, each line with its computation, its source and its confidence.",
     "kicker": "Household type",
     "all": "All the household types",
-    "householdHeading": "The household",
     "open": "Open this household in the simulator",
     "openHelp": "The simulator takes this household, parameter for parameter: change an income, a child, the dwelling or the cars.",
-    "linesHeading": "The detail of each line",
-    "linesLead": "From the largest gap to the smallest: the computation on each side, step by step, with its form, then the assumptions and the sources of the line.",
-    "gap": "Gap: {gap}",
     "cases": {
       "heading": "The reference cases that check it",
       "lead": "Each side of this household is a reference case: its worksheet redoes the computation by hand, step by step, with the official forms, and the tests of the API redo it to the cent.",
@@ -511,24 +507,34 @@
       "gatineau": "Quebec"
     },
     "result": {
-      "heading": "Your household",
       "stale": "This result is the one of the last household compared: correct the fields marked to compare yours.",
-      "year": "Year {year}",
-      "perYear": "Left to you, per year",
       "perMonth": "{amount} per month",
       "same": "You keep the same on both sides.",
-      "verdict": "In {city}, you keep {amount} more per year, or {monthly} per month.",
-      "caption": "The lines, from the largest gap to the smallest",
+      "verdict": "In {city}, you keep {amount} more a year.",
       "line": "Line",
       "gap": "Gap",
       "confidence": "Confidence",
       "income": "Gross employment income",
       "remaining": "Left to you",
-      "show": "See the detail: {line}",
       "notCounted": "Not counted",
-      "note": "Gap: Gatineau minus Ottawa, on the amount of the line. A line paid more in Gatineau has a positive gap, and so does a line received more in Gatineau: what is left to you follows the sign of a line received and the opposite of a line paid. An estimate, not tax advice.",
+      "note": "Each bar starts from the centre towards the side where the line leaves you more money; its length follows the gap. Amounts rounded to the dollar, the calculation of each line to the cent. An estimate, not tax advice.",
       "toConfirm": "« {level} »: the line item is computed on values recorded at their source and captured, at least one of which still awaits the second reading that finds it again; it is neither a flagged error nor yet an official figure.",
-      "toConfirmLink": "What each level says"
+      "toConfirmLink": "What each level says",
+      "kicker": "What you keep in {year}, once everything is paid",
+      "verdictMonthly": "That is {amount} more a month.",
+      "formula": "What you keep: the gross income, less what you pay, plus what you receive.",
+      "most": "more",
+      "perYearShort": "a year",
+      "keep": "The bar: the share of the gross income of {amount} that you keep.",
+      "why": "Where the gap comes from",
+      "whyLead": "Each line pulls towards the side where it leaves you more money. Open a line to see its calculation, its sources and its assumptions.",
+      "whyLeadStatic": "Each line pulls towards the side where it leaves you more money. Unfold a line to see its calculation, its assumptions and its sources.",
+      "sameIncome": "The same on both sides",
+      "perYearRow": "A year",
+      "noGap": "no gap",
+      "lineSame": "This line is the same on both sides.",
+      "linePaid": "On this line, you keep {amount} more in {city}: you pay less there.",
+      "lineReceived": "On this line, you keep {amount} more in {city}: you receive more there."
     },
     "notCounted": {
       "childcare": "Childcare (no child in childcare)",
@@ -574,9 +580,7 @@
       "separator": "; "
     },
     "detail": {
-      "kicker": "The detail of the line",
       "yearly": "{direction} every year. Confidence:",
-      "sides": "Side",
       "trace": "{city}, the calculation",
       "traceSummary": "{city}, the lines that count",
       "traceAll": "{city}, all the lines",
@@ -598,7 +602,13 @@
       "citation": "The value read",
       "citations": "The {count} values read",
       "recordedOn": "recorded on {date}",
-      "validUntil": "valid until {date}"
+      "validUntil": "valid until {date}",
+      "tabs": {
+        "calc": "The calculation",
+        "sources": "The sources ({count})",
+        "assumptions": "The assumptions ({count})"
+      },
+      "tabsLabel": "The detail: {line}"
     },
     "authorities": {
       "A": "sets the value",
@@ -618,7 +628,7 @@
       "disputed": "disputed"
     },
     "cash": {
-      "kicker": "Apart",
+      "kicker": "When the money goes out",
       "heading": "The cash flow of whoever works on the other side",
       "lead": "The withholdings on pay, the instalments and the balance of each return. It changes when the money goes out, never what is left to you.",
       "you": "You",
@@ -632,21 +642,33 @@
       "sources": "The sources of this cash flow"
     },
     "purchase": {
-      "kicker": "Apart",
       "lead": "What buying the house costs once on each side, in the year of the purchase: the duties, less the refund and the credits of a first home. It never changes what is left to you each year.",
       "heading": "Once, in the year of the purchase",
-      "once": "The purchase costs",
       "caption": "{city}, the purchase of the house",
       "sign": "A negative amount: the refund and the credits of a first home exceed the duties.",
       "assumptions": "The assumptions of the purchase",
-      "sources": "The sources of the purchase"
+      "sources": "The sources of the purchase",
+      "cheaper": "The purchase costs {amount} less in {city}.",
+      "same": "The purchase costs the same on both sides.",
+      "calculation": "The calculation of the purchase"
     },
     "assumptions": {
       "heading": "The assumptions of this calculation",
       "read": "Read the {count} assumptions"
     },
     "edition": "Data of the edition {years}, fingerprint {fingerprint}. Confidence levels as of {date}.",
-    "beyondMoney": "Beyond money: {title}"
+    "beyondMoney": "Beyond money: {title}",
+    "aside": {
+      "heading": "Also worth knowing",
+      "lead": "These amounts do not change what you keep each year."
+    },
+    "panel": {
+      "edit": "Change the household",
+      "hide": "Hide the form",
+      "mini": "You keep {amount} more in {city}",
+      "miniSame": "You keep the same on both sides",
+      "back": "See the result again"
+    }
   },
   "forms": {
     "t1": "T1",

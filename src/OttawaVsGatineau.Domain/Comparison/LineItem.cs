@@ -92,6 +92,11 @@ public sealed partial record LineItem
     // What the line changes to what is left in Gatineau.
     public Money GatineauEffect => Direction == LineDirection.Received ? Gatineau : Money.Zero - Gatineau;
 
+    // What the line changes to what is left in Gatineau less what it changes in Ottawa (task 5.26): positive when the line leaves more
+    // in Gatineau, its gap for a line received, its gap turned around for a line paid. The effects of the lines add up to the gap of
+    // what is left, so that the site draws which side each line favours without turning a sign itself (D7).
+    public Money Effect => GatineauEffect - OttawaEffect;
+
     // The weakest level of the values the line uses on either side, the oldest day one of them was recorded, and their sources.
     public LineConfidence Confidence { get; }
 

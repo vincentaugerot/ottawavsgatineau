@@ -4104,7 +4104,7 @@ HardSlice à l'épreuve : rien (front).
 
 ### 5.26 Le résultat refondu : le verdict d'abord, l'écart poste par poste
 
-- [ ] À faire, après 5.25, à la demande du mainteneur (décision du 2026-12-02, `docs/design/maquette/README.md`, « Le résultat, refondu »).
+- [x] Fait le 2026-12-02, après 5.25, à la demande du mainteneur (décision du 2026-12-02, `docs/design/maquette/README.md`, « Le résultat, refondu »).
 
 Contexte : le mainteneur trouve le résultat « tout en longueur, pas très compréhensible ». La maquette `docs/design/maquette/resultat.html` (rendus `rendus/resultat-*.png`), validée le 2026-12-02 avec toutes ses recommandations, le réorganise : le foyer en une phrase, le verdict d'abord, l'écart expliqué poste par poste en barres divergentes, le détail d'un poste déplié sous sa rangée, l'achat et la trésorerie à part.
 
@@ -4120,6 +4120,26 @@ Travail :
 Critères d'acceptation : chaque barre et chaque phrase du sens d'un poste lisent `effect` ou `remaining.gap`, jamais un signe retourné par le site ; les foyers types de bout en bout donnent les chiffres de l'API ; axe sans violation, à 375 et 1 440 px ; chaque page dans son budget ; les commandes de `web/` et le check réussissent.
 
 HardSlice à l'épreuve : rien de neuf (un champ d'un DTO et une propriété d'un value object).
+
+#### Résultat
+
+- **L'API** : `LineItem.Effect` (domaine), l'effet du poste sur ce qu'il reste, Gatineau moins Ottawa, quel que soit son sens ; `LineItemDto.Effect`, donc `effect` sur chaque ligne et sur `purchase`. Deux tests unitaires : l'effet d'un poste payé et d'un poste reçu, et la somme des effets égale à l'écart de ce qu'il reste. Les 127 réponses gardées régénérées : seul `effect` s'ajoute (et au document OpenAPI) ; `web/src/api/schema.ts` régénéré.
+- **Le verdict** (`renderVerdict`) : « À Gatineau, il vous reste … de plus par an », par mois, puis ce qu'il reste de chaque côté, le côté avantageux marqué « le plus », sa barre de la part du revenu brut qu'il reste (une proportion, jamais un montant) ; « Il vous reste autant des deux côtés » à écart nul.
+- **La feuille** (`renderSheet`) : le revenu brut, une rangée par poste du plus grand `effect` au plus petit, ses montants en dollars entiers, le côté où il laisse plus en gras, sa barre depuis le centre vers ce côté, son sens et son niveau, puis « Il vous reste » sur `remaining.gap`. Le sens de chaque barre et de chaque phrase vient de `effect` ou de `remaining.gap` (D7). Les rangées passent de cinq colonnes à trois lignes sous 44rem (requête de conteneur).
+- **Le détail sur place** : dans l'îlot, un clic sur une rangée (un bouton, `aria-expanded`) déplie le poste sous elle et replie l'autre ; une phrase (« Sur ce poste, il vous reste … de plus à Gatineau : vous y payez moins »), puis les onglets « Le calcul » (les deux traces côte à côte, totaux d'abord, toutes les lignes sur demande), « Les sources (n) » et « Les hypothèses (n) », aux flèches, Début et Fin. Rien n'est ouvert tant que la personne ne choisit pas.
+- **Le formulaire en panneau** (`Simulator.astro`, `island.ts`) : au-dessus, le foyer en une phrase, les foyers types, les dernières simulations et « Modifier le foyer » ; ouvert sur une page sans requête, replié quand l'adresse nomme un foyer et après « Comparer », rouvert par une erreur 400. Sans script, il reste ouvert. Quand le verdict sort de l'écran, une barre en bas le rappelle avec « Modifier le foyer » (en bas plutôt que dans la barre du haut de la maquette : la barre du haut appartient à la mise en page de tout le site), cachée quand le formulaire est ouvert ; elle lit les positions au défilement, un `IntersectionObserver` manquant le verdict qu'un saut fait passer d'en dessous à au-dessus de l'écran (vu à 375 px). « Modifier le foyer » est le bouton principal, « Masquer le formulaire » un bouton discret.
+- **À savoir aussi** (`renderAsideSection`) : l'achat de la maison et la trésorerie de chaque adulte en cartes, sous la feuille, avec leurs traces repliées.
+- **Les pages des foyers types et des paires** : la même feuille écrite en entier (`renderComparison(…, "static")`), chaque rangée un `<details id="poste-…">`, la première ouverte, puis « À savoir aussi » ; la section « Le détail de chaque poste » disparaît, et `renderLineDetails` avec elle.
+- **Les textes** : `simulator.result`, `detail.tabs`, `purchase`, `cash`, `aside` et `panel` dans `fr.json` et `en.json`, sans chiffre ; les clés devenues inutiles retirées.
+- **Les tests** : Vitest réécrits pour la nouvelle feuille (ordre par `effect`, verdict, sens des barres, onglets, page sans îlot, cartes) ; les pages construites lisent la nouvelle feuille ; de bout en bout, les chiffres de chaque foyer type lus dans les rangées, la somme des `effect` égale à l'écart, le panneau replié et rouvert, le détail sur place et ses onglets au clavier, la barre du verdict ; axe sans violation à 375 et 1 440 px.
+- **Le poids** : le budget JavaScript de l'accueil passe de 36 à 40 Kio (36,8 mesurés) ; la feuille de style perd les règles de l'ancien résultat et garde son budget.
+- Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build`, `test` (1 269 tests), `e2e` (184 tests) et `lighthouse` (accueil : performance 100, 287 Kio transférés) : code 0.
+- HardSlice : rien de neuf ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- **Un nouveau poste** n'a rien à faire pour sa barre : `effect` vient du domaine. Un poste à part comme l'achat prend une carte de « À savoir aussi ».
+- **5.15** : le résultat refondu est en français seulement, comme le simulateur ; l'anglais a ses textes.
 
 ### 5.15 Le lancement
 
