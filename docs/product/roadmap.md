@@ -4070,6 +4070,38 @@ Contexte : P7 demande les licences et la réponse à la question 4 de la spec av
 - **5.15** : le `README.md` de la racine dit quelle licence couvre quel dossier et renvoie à `data/captures/README.md`.
 - **Une capture nouvelle** d'un site privé : ses conditions lues d'abord (complément de D4).
 
+### 5.25 Le simulateur : les dernières simulations de la personne
+
+- [x] Fait le 2026-12-02, à la demande du mainteneur, avec ses choix du jour : la description du foyer seule, sans montant ; seuls les foyers comparés avec « Comparer » ; gardé par défaut avec un bouton pour l'effacer, et dit dans la politique de confidentialité.
+
+Contexte : la personne qui compare plusieurs foyers veut retrouver ses dernières simulations et en relancer une à l'identique, sans recopier son lien. Pas de compte (spec, section 6 : pas de témoins de suivi) : la liste vit dans son navigateur.
+
+Travail :
+- Les cinq derniers foyers comparés avec le bouton « Comparer » (réponse 200), la plus récente en haut ; un foyer déjà dans la liste remonte au lieu de se répéter (même requête, quel que soit l'ordre de ses paramètres). Les boutons des foyers types n'y entrent pas : ils sont déjà à un clic.
+- Chaque ligne : une courte description du foyer, écrite d'après la réponse (adultes et revenus, enfants, logement, autos), et le moment du calcul à Ottawa. Jamais un montant calculé : un clic redemande la comparaison à l'API, avec les données et les niveaux du jour (D7).
+- Un clic remplit le formulaire, écrit l'adresse et compare le foyer ; le bouton « Effacer l'historique » vide la liste.
+- La politique de confidentialité le dit.
+
+Critères d'acceptation : une simulation comparée reste après un rechargement ; un clic redonne la même requête et les chiffres de `GET /comparisons` ; effacer ne laisse rien dans le navigateur ; axe sans violation ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (front).
+
+#### Résultat
+
+- **La liste** (`web/src/simulator/recent.ts`) : `localStorage`, clé `ottawavsgatineau.simulations.v1`, au plus 5 entrées `{ query, label, savedAt }` ; ce que la clé tient d'autre (JSON illisible, entrée incomplète, date invalide) est écarté, et un navigateur qui refuse le stockage (désactivé, mode privé, quota) laisse le simulateur marcher sans liste. Un autre onglet du site qui change la liste la change aussi (événement `storage`).
+- **La page** (`Simulator.astro`) : « Vos dernières simulations » sous les foyers types, cachée tant qu'elle est vide (le build n'en écrit aucune), chaque ligne un bouton (`aria-pressed` sur le foyer affiché), sa description puis « le 2 décembre 2026 à 18 h 42 », une phrase qui dit que tout reste dans le navigateur, et « Effacer l'historique », qui le dit dans le statut et rend le focus au premier foyer type.
+- **L'îlot** (`island.ts`) : « Comparer » et un clic dans la liste gardent le foyer une fois la réponse 200 reçue ; un foyer type, une adresse ouverte et le bouton retour ne gardent rien.
+- **Les textes** : `simulator.recent` dans `fr.json` et `en.json`, sans chiffre ; la politique de confidentialité gagne le paragraphe `privacy.collected.history` (ce qui est gardé, où, comment l'effacer).
+- **Les tests** : Vitest, 8 de plus (`test/simulator/recent.test.ts` : lecture tolérante, écriture refusée, ordre, doublon, limite, description, moment à Ottawa, rendu échappé), et le paragraphe de la politique dans `built-pages.test.ts` ; de bout en bout, 2 de plus par largeur : deux foyers comparés, un foyer type qui n'entre pas, le rechargement, le clic qui redonne la requête et les chiffres de l'API, l'effacement ; axe avec la liste affichée.
+- **Le poids** : le script de l'îlot passe à 8,7 ko (hors `render`) ; Lighthouse garde chaque page dans son budget (accueil : performance 100, 284 Kio transférés).
+- Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build`, `test` (1 267 tests), `e2e` et `lighthouse` : code 0.
+- HardSlice : rien (front) ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- **5.15** : la liste est en français seulement, comme le simulateur ; l'anglais a ses textes, prêts pour son simulateur.
+- **Une nouvelle forme d'entrée** prend une nouvelle clé (`.v2`) : l'ancienne liste est alors ignorée, jamais mal lue.
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; plus après la contre-vérification complète (complément de D3 du 2026-11-30).

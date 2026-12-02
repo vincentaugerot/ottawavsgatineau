@@ -198,6 +198,55 @@ test("writes the household of the form into the address, and compares it", async
   await expect(page.locator("#income-1")).toHaveCount(0);
 });
 
+test("keeps the households compared with Comparer in the browser, the latest first, and compares one again in a click (task 5.25)", async ({ page }) => {
+  const recent = page.locator("[data-recent-box]");
+  const items = page.locator("[data-recent]");
+  await page.goto("/fr/");
+  await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+  await expect(recent).toBeHidden();
+
+  // Two households compared with the button: the latest on top.
+  for (const income of ["61000", "73000"]) {
+    await page.locator("#income-0").fill(income);
+    await page.getByRole("button", { name: "Comparer", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`income=${income}`));
+    await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+  }
+  await expect(recent).toBeVisible();
+  await expect(items).toHaveCount(2);
+  await expect(items.nth(0).locator(".recent-label")).toHaveText(`Une personne, ${formatMoney(73000, { cents: false })} · locataire, une chambre`);
+  await expect(items.nth(1).locator(".recent-label")).toHaveText(`Une personne, ${formatMoney(61000, { cents: false })} · locataire, une chambre`);
+  await expect(items.nth(0)).toHaveAttribute("aria-pressed", "true");
+  const first = new URL(page.url()).search.slice(1).replace("73000", "61000");
+
+  // A household archetype is one click away already: it does not enter the list.
+  const archetypes = await page.locator("[data-archetype]").all();
+  await archetypes[archetypes.length - 1]?.click();
+  await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+  await expect(items).toHaveCount(2);
+
+  // The list stays in the browser; a click compares the same household again, with the figures of the API, and moves it up.
+  await page.reload();
+  await expect(items).toHaveCount(2);
+  await items.nth(1).click();
+  await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+  expect(new URL(page.url()).search.slice(1)).toBe(first);
+  await expect(page.locator("#income-0")).toHaveValue("61000");
+  const { body } = await fromApi<Comparison>(`/comparisons?${first}`);
+  await expectFigures(page, body);
+  await expect(items.nth(0).locator(".recent-label")).toHaveText(`Une personne, ${formatMoney(61000, { cents: false })} · locataire, une chambre`);
+  await expect(items.nth(0)).toHaveAttribute("aria-pressed", "true");
+  await expect(items).toHaveCount(2);
+
+  // Cleared: nothing left in the browser.
+  await page.getByRole("button", { name: "Effacer l’historique", exact: true }).click();
+  await expect(recent).toBeHidden();
+  await expect(page.locator("[data-status]")).toHaveText("L’historique de vos simulations est effacé.");
+  expect(await page.evaluate(() => window.localStorage.getItem("ottawavsgatineau.simulations.v1"))).toBeNull();
+  await page.reload();
+  await expect(recent).toBeHidden();
+});
+
 test.describe("an owner (task 5.21)", () => {
   test("chooses to own, gives the price of each side and a first home, and compares: the figures of the API, the purchase apart", async ({ page }) => {
     await page.goto("/fr/");
@@ -352,6 +401,14 @@ test.describe("accessibility (axe)", () => {
       await scan(page);
     }
     await opened(page, "year=2026&income=1000000.01&child=8,5&car=0", "invalid");
+    await scan(page);
+  });
+
+  test("the latest simulations of the person (task 5.25)", async ({ page }) => {
+    await page.goto("/fr/");
+    await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+    await page.getByRole("button", { name: "Comparer", exact: true }).click();
+    await expect(page.locator("[data-recent]")).toHaveCount(1);
     await scan(page);
   });
 

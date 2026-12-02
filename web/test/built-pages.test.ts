@@ -756,6 +756,7 @@ describe("the French privacy policy", () => {
     expect(sections).toEqual(["responsible", "collected", "purpose", "consent", "storage", "retention", "rights", "incidents"]);
     const text = textOf(html());
     for (const paragraph of [
+      fr.privacy.collected.history,
       fr.privacy.collected.waitlist,
       fr.privacy.collected.cookies,
       fr.privacy.purpose.p1,

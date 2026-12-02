@@ -49,6 +49,14 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
       <ul class="chips" aria-labelledby="start-title" data-archetypes set:html={renderArchetypes(context, archetype.query)} />
     </div>
 
+    {/* The latest simulations of the person (task 5.25): kept in their browser, the island fills them; the build writes none. */}
+    <div class="recent" data-recent-box hidden>
+      <p class="start-title" id="recent-title">{t.recent.heading}</p>
+      <ol class="recent-list" aria-labelledby="recent-title" data-recent-list></ol>
+      <p class="help">{t.recent.help}</p>
+      <button type="button" class="linkish" data-recent-clear>{t.recent.clear}</button>
+    </div>
+
     <form class="full" novalidate data-form aria-labelledby="foyer-titre">
       <div class="errors" data-errors tabindex="-1" role="group" aria-labelledby="errors-heading" hidden></div>
       <div data-fields set:html={renderFields(household, {}, context)} />

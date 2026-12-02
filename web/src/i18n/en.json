@@ -333,6 +333,7 @@
       "heading": "What the site collects",
       "simulator": "The simulator asks for neither your name nor your email address. The household you describe is in the address of the page, which the browser sends to the API to compute the comparison: the API does not record it in its database.",
       "waitlist": "The waitlist keeps, only if you sign up: your email address, the language of the announcement, the version of the text of consent you agreed to and the moment of your sign-up. Nothing else: no name, no IP address, no cookie.",
+      "history": "Your browser keeps your five latest simulations, those you compared, so that you can run them again in one click: the household, its description and the moment of the computation. They stay on your device, the site never receives them, and the button “Clear the history” of the simulator deletes them, as does clearing the data of the site in your browser.",
       "cookies": "The site sets no cookie, shows no advertising, does not measure its audience and loads no third-party resource, neither font nor script.",
       "logs": "Like any server, those of the site and of the API keep technical logs (the time and the address of each page or request) for their operation and their security. The API never logs the content of a sign-up."
     },
@@ -379,6 +380,22 @@
     "skip": "Skip to the simulator",
     "formHeading": "Your household",
     "start": "Start from a typical household",
+    "recent": {
+      "heading": "Your latest simulations",
+      "help": "Kept in this browser only: the site never receives them. A click computes again with the data of the day.",
+      "clear": "Clear the history",
+      "cleared": "The history of your simulations is cleared.",
+      "when": "on {date} at {time}",
+      "single": "One person, {income}",
+      "couple": "A couple, {first} and {second}",
+      "child": "{n} child",
+      "children": "{n} children",
+      "tenant": "tenant, {bedrooms}",
+      "owner": "owner",
+      "car": "{n} car",
+      "cars": "{n} cars",
+      "separator": " · "
+    },
     "submit": "Compare",
     "status": {
       "computing": "Computing…",

@@ -333,6 +333,7 @@
       "heading": "Ce que le site recueille",
       "simulator": "Le simulateur ne vous demande ni nom ni courriel. Le foyer que vous décrivez est dans l’adresse de la page, que le navigateur envoie à l’API pour calculer la comparaison : l’API ne l’enregistre pas dans sa base de données.",
       "waitlist": "La liste d’attente garde, seulement si vous vous y inscrivez : votre courriel, la langue de l’annonce, la version du texte de consentement que vous avez accepté et le moment de votre inscription. Rien d’autre : ni nom, ni adresse IP, ni témoin.",
+      "history": "Votre navigateur garde vos cinq dernières simulations, celles que vous avez comparées, pour que vous puissiez les relancer d’un clic : le foyer, sa description et le moment du calcul. Elles restent sur votre appareil, le site ne les reçoit pas, et le bouton « Effacer l’historique » du simulateur les supprime, comme l’effacement des données du site dans votre navigateur.",
       "cookies": "Le site ne dépose aucun témoin, n’affiche aucune publicité, ne mesure pas son audience et ne charge aucune ressource d’un tiers, ni police ni script.",
       "logs": "Comme tout serveur, ceux du site et de l’API gardent des journaux techniques (l’heure et l’adresse de chaque page ou requête) pour leur fonctionnement et leur sécurité. L’API ne journalise jamais le contenu d’une inscription."
     },
@@ -379,6 +380,22 @@
     "skip": "Aller au simulateur",
     "formHeading": "Votre foyer",
     "start": "Partir d’un foyer type",
+    "recent": {
+      "heading": "Vos dernières simulations",
+      "help": "Gardées dans ce navigateur seulement : le site ne les reçoit pas. Un clic refait le calcul avec les données du jour.",
+      "clear": "Effacer l’historique",
+      "cleared": "L’historique de vos simulations est effacé.",
+      "when": "le {date} à {time}",
+      "single": "Une personne, {income}",
+      "couple": "Un couple, {first} et {second}",
+      "child": "{n} enfant",
+      "children": "{n} enfants",
+      "tenant": "locataire, {bedrooms}",
+      "owner": "propriétaire",
+      "car": "{n} auto",
+      "cars": "{n} autos",
+      "separator": " · "
+    },
     "submit": "Comparer",
     "status": {
       "computing": "Calcul en cours…",

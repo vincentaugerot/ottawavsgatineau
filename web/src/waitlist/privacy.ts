@@ -51,7 +51,7 @@ function bodyOf(section: Section, consent: WaitlistConsent, context: PrivacyCont
     case "responsible":
       return paragraphs([p.responsible.p1, p.responsible.p2]);
     case "collected":
-      return paragraphs([p.collected.simulator, p.collected.waitlist, p.collected.cookies, p.collected.logs]);
+      return paragraphs([p.collected.simulator, p.collected.history, p.collected.waitlist, p.collected.cookies, p.collected.logs]);
     case "purpose":
       return paragraphs([p.purpose.p1, p.purpose.p2]);
     case "consent":

@@ -1,7 +1,8 @@
 // The island of the simulator, in the browser (task 4.6): the address of the page is the query of GET /comparisons. An address
 // opened fills the form, the form writes the address, and each comparison is asked of the API from the browser (browserApi, CORS of
 // task 4.3). A 400 shows under each field it names; a 429 and an API that does not answer say so in the status. The page that the
-// build wrote shows the default household archetype until the API answers.
+// build wrote shows the default household archetype until the API answers. Each household that the person compares with the button
+// Comparer, or again from the list, goes on top of their latest simulations, kept in their browser alone (task 5.25, recent.ts).
 import { browserApi } from "../api/address.ts";
 import { ApiError, type ApiClient, type Schemas } from "../api/client.ts";
 import { messagesOf, toConfirmHref, type Locale } from "../i18n/index.ts";
@@ -17,6 +18,7 @@ import {
   type HouseholdState,
   type Tenure,
 } from "./household.ts";
+import { browserStorage, readRecent, recentLabel, recentStorageKey, renderRecent, withRecent, writeRecent, type RecentSimulation } from "./recent.ts";
 import {
   firstLine,
   fill,
@@ -66,6 +68,10 @@ export function startSimulator(root: HTMLElement): void {
   const result = required<HTMLElement>(root, "[data-result]");
   const archetypeList = required<HTMLElement>(root, "[data-archetypes]");
   const stale = required<HTMLElement>(root, "[data-stale]");
+  const recentBox = required<HTMLElement>(root, "[data-recent-box]");
+  const recentList = required<HTMLElement>(root, "[data-recent-list]");
+  const storage = browserStorage();
+  let recent: RecentSimulation[] = readRecent(storage);
 
   let api: ApiClient | undefined;
   try {
@@ -101,6 +107,12 @@ export function startSimulator(root: HTMLElement): void {
     archetypeList.innerHTML = renderArchetypes(context, query);
   };
 
+  let shownQuery = queryOfAddress();
+  const drawRecent = (): void => {
+    recentList.innerHTML = renderRecent(recent, context, shownQuery);
+    recentBox.hidden = recent.length === 0;
+  };
+
   const drawResult = (focus?: string): void => {
     if (view === undefined) {
       return;
@@ -118,9 +130,11 @@ export function startSimulator(root: HTMLElement): void {
   };
 
   // Asks the API for the comparison of a query; the answer of an older request that comes after a newer one is dropped.
-  const compare = async (query: string, byPerson: boolean): Promise<void> => {
+  const compare = async (query: string, byPerson: boolean, remember = false): Promise<void> => {
     const current = ++request;
+    shownQuery = query;
     drawArchetypes(query);
+    drawRecent();
     if (api === undefined) {
       say(t.status.noApi);
       root.dataset.state = "failed";
@@ -138,6 +152,11 @@ export function startSimulator(root: HTMLElement): void {
         const response = answer.data;
         const selected = view !== undefined && response.lines.some((line) => line.id === view?.selected) ? view.selected : firstLine(response);
         view = { response, query, selected, side: view?.side ?? "ottawa", fullTrace: false };
+        if (remember) {
+          recent = withRecent(readRecent(storage), { query, label: recentLabel(response, context), savedAt: new Date().toISOString() });
+          writeRecent(storage, recent);
+          drawRecent();
+        }
         errors = {};
         drawForm();
         drawResult();
@@ -174,9 +193,9 @@ export function startSimulator(root: HTMLElement): void {
     }
   };
 
-  const go = (query: string): void => {
+  const go = (query: string, remember = false): void => {
     history.pushState(null, "", `?${query}`);
-    void compare(query, true);
+    void compare(query, true, remember);
   };
 
   // The form: each control changes the household; a choice that changes the shape of the form draws it again.
@@ -283,7 +302,7 @@ export function startSimulator(root: HTMLElement): void {
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    go(serializeHousehold(household));
+    go(serializeHousehold(household), true);
   });
 
   required<HTMLButtonElement>(root, "[data-copy]").addEventListener("click", () => {
@@ -301,6 +320,35 @@ export function startSimulator(root: HTMLElement): void {
     errors = {};
     drawForm();
     go(query);
+  });
+
+  // The latest simulations: a click compares the household again, and the button clears the list from the browser.
+  recentList.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-recent]");
+    if (button === null) {
+      return;
+    }
+    const query = button.dataset.recent ?? data.defaultQuery;
+    household = parseHousehold(query);
+    errors = {};
+    drawForm();
+    go(query, true);
+  });
+
+  required<HTMLButtonElement>(root, "[data-recent-clear]").addEventListener("click", () => {
+    recent = [];
+    writeRecent(storage, recent);
+    drawRecent();
+    say(t.recent.cleared);
+    archetypeList.querySelector<HTMLButtonElement>("button")?.focus();
+  });
+
+  // Another tab of the site that changes the list changes it here too.
+  window.addEventListener("storage", (event) => {
+    if (event.key === recentStorageKey || event.key === null) {
+      recent = readRecent(storage);
+      drawRecent();
+    }
   });
 
   // The result: a line opens its detail, a tab its side, the button of a long trace all its lines.
@@ -352,6 +400,7 @@ export function startSimulator(root: HTMLElement): void {
   });
 
   drawForm();
+  drawRecent();
   // The page that the build wrote shows the default archetype: another household of the address waits for its own result.
   result.hidden = normalizeQuery(queryOfAddress()) !== normalizeQuery(data.defaultQuery);
   void compare(queryOfAddress(), false);
