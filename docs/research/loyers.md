@@ -90,14 +90,14 @@ Loyer payé moyen publié : 1 690 $ pour 1 chambre dans la partie de l'Ontario, 
 **Zumper** (capturé). La médiane des loyers affichés sur sa plateforme pendant les 30 derniers jours, à l'échelle de la ville, par nombre de chambres, mise à jour chaque jour ; aucun quartier dans le texte de la page (ses blocs de comparaison se chargent après la capture), aucune cote de fiabilité, un petit nombre d'annonces à Gatineau, et une page qui parle tour à tour de médiane et de moyenne.
 
 > « Studios in Ottawa rent for about $1,708/month, 1-bedrooms around $1,950/month, and 2-bedrooms at $2,395/month, with 3-bedrooms at $2,650/month and 4+ bedrooms reaching $2,895/month. »
-> (`zumper-loyers-ottawa`, capture `2026-11-26-zumper-loyers-ottawa`, « Rent ranges by bedroom »)
+> (`zumper-loyers-ottawa`, capture `2026-11-26-zumper-loyers-ottawa`, retirée du dépôt le 2026-12-02, « Rent ranges by bedroom »)
 
 > « Studios in Gatineau run around $1,295/month, 1-bedrooms around $1,495/month, and 2-bedrooms around $1,649/month, with 3-bedrooms at $1,895/month and 4+ bedrooms at $2,475/month. »
 > « Gatineau sits 16.1% more affordable than the $1,900/month national median, with 99 total rentals primarily composed of apartments, making it a moderately priced market for renters. »
-> (`zumper-loyers-gatineau`, capture `2026-11-26-zumper-loyers-gatineau`)
+> (`zumper-loyers-gatineau`, capture `2026-11-26-zumper-loyers-gatineau`, retirée du dépôt le 2026-12-02)
 
 > « Rent prices are based on Zumper's rental listings from the past 30 days. Median rent is calculated across all available listings and property types on the platform. »
-> (`zumper-loyers-ottawa`, capture `2026-11-26-zumper-loyers-ottawa`, « Methodology »)
+> (`zumper-loyers-ottawa`, capture `2026-11-26-zumper-loyers-ottawa`, retirée du dépôt le 2026-12-02, « Methodology »)
 
 **Rentals.ca et Urbanation** (rapport national mensuel des loyers affichés, par ville, Ottawa et Gatineau compris) : le site répond HTTP 403 à l'outil comme à un client ordinaire, sur le rapport comme sur les pages des villes. Pas de capture. Sa méthode (les annonces de son réseau) n'a donc pas pu être lue à la source.
 

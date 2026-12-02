@@ -64,7 +64,7 @@ et l'OREB, le prix médian et moyen des maisons unifamiliales vendues en octobre
 
 > « Median Price $749,950 -2.4% -0.7% -0.0% 0.7% 47.2% 87.5% »
 > « Average Price $823,204 -3.8% 2.3% 1.4% 4.3% 50.8% 87.4% »
-> (`oreb-marche-octobre-2026`, capture `2026-11-30-oreb-marche-octobre-2026`, « MLS® Single Family Market Activity », octobre 2026)
+> (`oreb-marche-octobre-2026`, capture `2026-11-30-oreb-marche-octobre-2026`, retirée du dépôt le 2026-12-02, « MLS® Single Family Market Activity », octobre 2026)
 
 Médiane : 446 000 / 749 950 = 0,5947 ; moyenne : 490 000 / 823 204 = 0,5952. L'indice (a) donne 0,6115, soit une valeur imposable plus haute de 2,8 % que le rapport des médianes : il surestime un peu l'impôt d'une maison revendue. **(b) Ce rapport lui-même** (0,595, B et C, interprétation 3) serait plus proche de la revente, mais il compare un parc de 2024 à des ventes d'un mois, et lit une source C.
 
@@ -430,7 +430,7 @@ Ce sont des moyennes de la province, de toutes les maisons unifamiliales (propri
 > (`statcan-recensement-mode-occupation-2021`, capture `2026-11-30-statcan-recensement-mode-occupation-2021`, tableau 98-10-0239-01 : ménages, propriétaires, locataires)
 
 > « En 2022, la prime moyenne en assurance habitation était de 956 $, une hausse annuelle de 5,2 %. Pour un propriétaire occupant, elle s’élevait à 1 301 $. Pour un propriétaire d’une unité de condo, à 544 $. »
-> (`bac-primes-assurance-habitation`, capture `2026-11-30-protegez-vous-bac-primes-assurance-habitation` : un article du Bureau d'assurance du Canada, Québec, publié comme contenu commandité)
+> (`bac-primes-assurance-habitation`, capture `2026-11-30-protegez-vous-bac-primes-assurance-habitation`, retirée du dépôt le 2026-12-02 : un article du Bureau d'assurance du Canada, Québec, publié comme contenu commandité)
 
 Une estimation D par ménage propriétaire diviserait la dépense de la province par sa part de propriétaires du Recensement : Ontario 1 047 / (3 755 720 / 5 491 200) = 1 531 $, Québec 806 / (2 245 600 / 3 749 035) = 1 346 $, à indexer de 2023 à 2026 par l'IPC de l'assurance habitation (Ontario 343,0 puis 387,0 en 2025, Québec 216,8 puis 234,7, capture `2026-11-30-statcan-ipc-assurance-habitation`, `statcan-ipc-annuel`). Elle mêle les propriétaires de condos aux maisons, deux années d'enquête et une assurance hypothécaire que l'IPC compte avec l'assurance habitation. L'écart entre les deux côtés serait d'environ 200 $.
 
@@ -465,10 +465,10 @@ Le calcul ne change pas ; seule l'hypothèse (« locataire d'un logement admissi
 **Gatineau, par secteur** (C) : Centris, le système des courtiers du Québec, publie le prix médian trimestriel des unifamiliales vendues dans cinq secteurs (Aylmer, Hull, Gatineau, Buckingham, Masson-Angers), et la Fédération des chambres immobilières (APCIQ) les mêmes dans son baromètre :
 
 > « 475 000 $ -5 % »
-> (`centris-statistiques-gatineau-hull`, capture `2026-11-30-centris-statistiques-gatineau-hull`, « Unifamiliale », « Prix médian », 3e trimestre 2026 ; Aylmer 530 750 $, Gatineau 464 900 $, Buckingham 390 000 $, Masson-Angers 407 500 $ et l'Outaouais 450 000 $ dans les sources du même nom, `centris-statistiques-gatineau-aylmer`, `-gatineau`, `-buckingham`, `-masson-angers` et `centris-statistiques-outaouais`, chacune capturée sous son nom précédé de `2026-11-30-`)
+> (`centris-statistiques-gatineau-hull`, capture `2026-11-30-centris-statistiques-gatineau-hull`, retirée du dépôt le 2026-12-02, « Unifamiliale », « Prix médian », 3e trimestre 2026 ; Aylmer 530 750 $, Gatineau 464 900 $, Buckingham 390 000 $, Masson-Angers 407 500 $ et l'Outaouais 450 000 $ dans les sources du même nom, `centris-statistiques-gatineau-aylmer`, `-gatineau`, `-buckingham`, `-masson-angers` et `centris-statistiques-outaouais`, chacune capturée sous son nom précédé de `2026-11-30-`)
 
 > « 505102 Hull 475 000 $ -5 % 🡇 -0,05 »
-> (`apciq-barometre-gatineau-2026-t3`, capture `2026-11-30-apciq-barometre-gatineau-2026-t3`, « Prix médian des unifamiliales » par secteur)
+> (`apciq-barometre-gatineau-2026-t3`, capture `2026-11-30-apciq-barometre-gatineau-2026-t3`, retirée du dépôt le 2026-12-02, « Prix médian des unifamiliales » par secteur)
 
 **Ottawa, la ville entière** (C) : l'OREB, l'indice MLS de la maison unifamiliale et ses prix médian et moyen (section 1), sur sept sous-marchés sans prix par sous-marché. **Ottawa, les évaluations** (B) : la médiane de 446 000 $ des maisons occupées par leur propriétaire, au niveau de 2016 (section 1).
 
