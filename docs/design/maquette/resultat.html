@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : le résultat, refondu</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="resultat.css">
+</head>
+<body>
+<a class="visually-hidden" href="#verdict">Aller au résultat</a>
+<div class="notice"><div class="container"><p>Site indépendant, sans lien avec les gouvernements du Canada, de l’Ontario ou du Québec, ni les villes d’Ottawa et de Gatineau.</p></div></div>
+<header class="bar" id="bar">
+  <div class="container">
+    <a class="wordmark" href="#">Ottawa vs Gatineau<span class="yr">2026</span></a>
+    <nav aria-label="Principale"><ul class="nav">
+      <li><a href="#" aria-current="page">Simulateur</a></li><li><a href="#">Foyers types</a></li><li><a href="#">Quartiers</a></li><li><a href="#">Au-delà de l’argent</a></li><li><a href="#">Méthode</a></li>
+    </ul></nav>
+    <div class="bar-verdict" id="bar-verdict" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="household" aria-labelledby="foyer-titre">
+    <div class="container">
+      <div class="household-text">
+        <span class="eyebrow" id="foyer-titre">Votre foyer</span>
+        <p id="household-sentence"></p>
+        <div class="presets" id="presets" role="group" aria-label="Partir d’un foyer type"></div>
+      </div>
+      <div class="household-actions">
+        <button class="btn" type="button" id="share">Copier le lien</button>
+        <button class="btn btn--primary" type="button" id="edit">Modifier le foyer</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="verdict" id="verdict" aria-labelledby="verdict-titre">
+    <div class="container">
+      <div>
+        <span class="eyebrow">Ce qu’il vous reste, par année, une fois tout payé</span>
+        <h1 id="verdict-titre"></h1>
+        <p class="lead" id="verdict-lead"></p>
+      </div>
+      <div>
+        <div class="scores" id="scores"></div>
+        <p class="scores-note" id="scores-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-titre">
+    <div class="container">
+      <div class="why-head">
+        <h2 id="why-titre">D’où vient l’écart</h2>
+        <p>Chaque poste pousse vers le côté où il vous laisse plus d’argent. Ouvrez un poste pour voir son calcul, ses sources et ses hypothèses.</p>
+      </div>
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </section>
+
+  <section class="aside" id="aside" aria-labelledby="aside-titre" hidden>
+    <div class="container">
+      <h2 id="aside-titre">À savoir aussi</h2>
+      <p>Ces montants ne changent pas ce qu’il vous reste chaque année.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="coda" aria-label="Fiabilité, hypothèses et édition">
+    <div class="container">
+      <div>
+        <h2>Les niveaux de confiance</h2>
+        <ul class="legend">
+          <li><strong class="conf conf--official">Officiel</strong><span>Pour une source qui fixe ou mesure la valeur (autorité A ou B).</span></li>
+          <li><strong class="conf conf--estimate">Estimation</strong><span>Pour une source privée ou notre estimation (autorité C ou D).</span></li>
+          <li><strong class="conf conf--to-confirm">À confirmer</strong><span>La citation n’est pas encore contre-vérifiée. <a href="#">Ce que cela veut dire</a></span></li>
+        </ul>
+      </div>
+      <div>
+        <details id="all-assumptions"><summary></summary><ul></ul></details>
+        <p class="edition" id="edition"></p>
+        <p class="mock-note">Maquette du 2 décembre 2026 : réponses réelles de <code>GET /comparisons</code> pour les six foyers types (boutons en haut). Le panneau « Modifier le foyer » montre la place du formulaire, pas le formulaire lui-même.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-titre">
+  <div class="drawer-in">
+    <div class="drawer-head"><h2 id="drawer-titre">Votre foyer</h2><button class="btn btn--small" type="button" data-close>Fermer</button></div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot"><button class="btn btn--primary" type="button" data-close>Comparer</button><button class="btn" type="button" data-close>Annuler</button></div>
+  </div>
+</dialog>
+
+<script src="resultat-data.js"></script>
+<script src="resultat.js"></script>
+</body>
+</html>

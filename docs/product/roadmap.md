@@ -4102,6 +4102,25 @@ HardSlice à l'épreuve : rien (front).
 - **5.15** : la liste est en français seulement, comme le simulateur ; l'anglais a ses textes, prêts pour son simulateur.
 - **Une nouvelle forme d'entrée** prend une nouvelle clé (`.v2`) : l'ancienne liste est alors ignorée, jamais mal lue.
 
+### 5.26 Le résultat refondu : le verdict d'abord, l'écart poste par poste
+
+- [ ] À faire, après 5.25, à la demande du mainteneur (décision du 2026-12-02, `docs/design/maquette/README.md`, « Le résultat, refondu »).
+
+Contexte : le mainteneur trouve le résultat « tout en longueur, pas très compréhensible ». La maquette `docs/design/maquette/resultat.html` (rendus `rendus/resultat-*.png`), validée le 2026-12-02 avec toutes ses recommandations, le réorganise : le foyer en une phrase, le verdict d'abord, l'écart expliqué poste par poste en barres divergentes, le détail d'un poste déplié sous sa rangée, l'achat et la trésorerie à part.
+
+À lire : la section « Le résultat, refondu » du README de la maquette et sa décision, `web/src/simulator/render.ts`, `island.ts`, `Simulator.astro`, les pages des foyers types (`src/archetypes/`) et des paires (`src/neighbourhoods/`).
+
+Travail :
+- **L'API** : chaque poste de `GET /comparisons` (`lines[]` et `purchase`) gagne `effect`, son effet sur ce qu'il reste, Gatineau moins Ottawa : l'écart d'un poste reçu, l'écart retourné d'un poste payé ; la somme des `effect` des lignes est `remaining.gap`. Une propriété du domaine (`LineItem`), testée ; les réponses gardées (`ApiResponses`) régénérées ; `web/src/api/schema.ts` régénéré.
+- **Le simulateur** : une fois un résultat affiché, le formulaire passe dans un panneau (« Modifier le foyer »), le foyer relu en une phrase avec les foyers types et les dernières simulations ; sans requête, le formulaire reste ouvert. Le verdict (« À Gatineau, il vous reste … de plus par année », par mois, ce qu'il reste de chaque côté et sa barre de la part du revenu brut), repris dans la barre du haut quand il sort de l'écran.
+- **La feuille** : une rangée par poste, du plus grand `effect` au plus petit (en valeur absolue), ses montants des deux côtés, le côté avantageux marqué, sa barre divergente sur `effect`, son sens et son niveau ; « Ce qu'il vous reste » en dernier, sur `remaining.gap`. Un clic déplie le détail sous la rangée : une phrase, puis les onglets « Le calcul » (les deux traces côte à côte, totaux d'abord), « Les sources » et « Les hypothèses ».
+- **À savoir aussi** : l'achat de la maison et la trésorerie en cartes, à part de ce qu'il reste.
+- **Les pages des foyers types et des paires** : la même feuille, sans îlot (chaque rangée un `<details>`).
+
+Critères d'acceptation : chaque barre et chaque phrase du sens d'un poste lisent `effect` ou `remaining.gap`, jamais un signe retourné par le site ; les foyers types de bout en bout donnent les chiffres de l'API ; axe sans violation, à 375 et 1 440 px ; chaque page dans son budget ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien de neuf (un champ d'un DTO et une propriété d'un value object).
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; plus après la contre-vérification complète (complément de D3 du 2026-11-30).

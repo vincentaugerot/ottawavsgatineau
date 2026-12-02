@@ -210,3 +210,41 @@ Le 30 novembre 2026, le mainteneur valide la maquette et retient toutes les reco
 4. Aucun lien nouveau dans `assumptionPoints` : aucun point au-delà de l'argent ne concerne un propriétaire ; un point nouveau, s'il en faut un, par sa propre tâche.
 5. La méthode : « Impôt foncier et services municipaux » et « Achat de la maison », chacun avec ses cas, l'achat à part comme la trésorerie ; « Ce que le site ne couvre pas » nomme l'hypothèque et l'assurance habitation, plus les propriétaires.
 6. L'anglais comme avant : les textes dans `en.json`, la mise en page seule et `noindex`.
+
+## Le résultat, refondu (proposition du 2 décembre 2026)
+
+Statut : proposition faite le 2 décembre 2026 à la demande du mainteneur, qui trouve le résultat actuel « tout en longueur, pas très compréhensible ». Pas encore validée : rien n'est changé dans `web/`.
+
+- Ouvrir `resultat.html` (servi par un serveur local ; `?foyer=<code>` ou `#<code>` choisit le foyer type, `&poste=<id>` ouvre un poste). Styles : `resultat.css`, sur `tokens.css` et `base.css` ; script : `resultat.js`. Canevas Claude (privé au mainteneur) : <https://claude.ai/artifact/5iqaRkSDu2MLLH9f5z5fRt>.
+- Rendus : [`rendus/resultat-premier-ecran-1440x900.png`](rendus/resultat-premier-ecran-1440x900.png), [`rendus/resultat-1440.png`](rendus/resultat-1440.png) (famille en garderie, impôts ouverts), [`rendus/resultat-proprietaire-1440.png`](rendus/resultat-proprietaire-1440.png), [`rendus/resultat-navetteur-1440.png`](rendus/resultat-navetteur-1440.png) (la trésorerie), [`rendus/resultat-375.png`](rendus/resultat-375.png), [`rendus/resultat-tiroir-1440x900.png`](rendus/resultat-tiroir-1440x900.png).
+- Les chiffres : `resultat-data.js` tient les réponses réelles de `GET /comparisons` des six foyers types (édition `21fb4b37`, relevées le 2 décembre 2026), réduites aux champs que la page lit. Aucun chiffre n'est écrit à la main.
+
+### Ce qui change, et pourquoi
+
+1. **Le foyer en une phrase, le formulaire dans un panneau.** Une fois le résultat affiché, le formulaire n'occupe plus la colonne de gauche sur toute la hauteur : le foyer est relu en une phrase, avec les foyers types et « Modifier le foyer », qui ouvre le formulaire actuel dans un panneau latéral, ses quatre groupes repliés avec leur résumé. Le résultat prend toute la largeur.
+2. **Le verdict d'abord.** Le titre est la réponse : « À Gatineau, il vous reste 5 566 $ de plus par année », puis le montant par mois. À côté, ce qu'il reste de chaque côté, avec une barre : la part du revenu brut qu'il vous reste. Le verdict reste dans la barre du haut quand on descend.
+3. **D'où vient l'écart.** La feuille devient un graphique divergent : une rangée par poste, du plus gros écart au plus petit, ses montants à Ottawa et à Gatineau (le côté avantageux en gras), et une barre qui part du centre vers le côté où le poste vous laisse plus d'argent. La dernière rangée, « Ce qu'il vous reste », en magenta, est la somme de ces barres. On voit d'un coup d'œil que le loyer et la garderie tirent vers Gatineau et que les impôts tirent vers Ottawa.
+4. **Le détail sur place.** Un clic ouvre le poste sous sa rangée, plus 30 lignes plus bas : une phrase (« Sur ce poste, il vous reste 7 062 $ de plus à Ottawa : vous y payez moins »), puis trois onglets, « Le calcul » (les deux traces côte à côte, totaux d'abord), « Les sources (15) » (une ligne par source, son autorité, son éditeur, ses valeurs lues et leur date) et « Les hypothèses (5) ». La longue colonne de sources disparaît.
+5. **À savoir aussi.** L'achat de la maison et la trésorerie du navetteur, en cartes côte à côte : ils ne changent pas ce qu'il reste chaque année, ils ne sont donc plus empilés dans le fil du résultat.
+6. **La fin** : les trois niveaux de confiance expliqués une fois, toutes les hypothèses repliées, l'édition.
+7. **Mobile** : chaque rangée devient libellé, barre, puis « Ottawa … Gatineau … » ; le sens de l'axe est rappelé en tête de la feuille.
+
+### Questions pour le mainteneur
+
+1. **Le sens de chaque barre.** L'écart d'un poste (`gap`, Gatineau moins Ottawa) n'a pas le même sens pour un poste payé et un poste reçu ; la maquette retourne celui d'un poste payé pour savoir de quel côté pousse la barre. C'est un calcul du site, même minime (D7). Proposition : l'API sert sur chaque poste son effet sur ce qu'il reste (`effect`, Gatineau moins Ottawa, positif quand Gatineau laisse plus), dont la somme est `remaining.gap`. Sinon : le site retourne le signe selon `direction`, une règle écrite et testée.
+2. **La barre de la part qui reste** (ce qu'il reste sur le revenu brut) : une proportion pour dessiner, sans chiffre écrit. À garder, ou à retirer si elle compte comme un calcul.
+3. **Le formulaire dans un panneau** une fois le premier résultat affiché (sur grand écran comme sur mobile), plutôt qu'à gauche en permanence : c'est un changement de la décision du 27 novembre (« le formulaire à gauche et le résultat à droite sur grand écran »). Au premier chargement sans requête, le formulaire resterait ouvert.
+4. **Les foyers types en boutons** sous la phrase du foyer, pour comparer d'un clic.
+5. **Une seule page à revoir ?** La feuille des pages des foyers types et des paires de quartiers reprend celle du simulateur : la refonte s'y appliquerait aussi, leurs blocs repliés devenant les rangées dépliables.
+
+### Décision du mainteneur
+
+Le 2 décembre 2026, le mainteneur valide la maquette et retient toutes les recommandations :
+
+1. L'API sert sur chaque poste son effet sur ce qu'il reste (`effect`, Gatineau moins Ottawa, positif quand Gatineau laisse plus), dont la somme est `remaining.gap` ; le site ne retourne aucun signe.
+2. La barre de la part du revenu brut qui reste est gardée : une proportion pour dessiner, sans chiffre écrit.
+3. Une fois le premier résultat affiché, le formulaire passe dans un panneau, sur grand écran comme sur mobile ; sans requête, au premier chargement, il reste ouvert. Cela remplace la décision du 27 novembre 2026 (le formulaire à gauche et le résultat à droite sur grand écran).
+4. Les foyers types restent en boutons sous la phrase du foyer.
+5. La refonte s'applique aussi à la feuille des pages des foyers types et des paires de quartiers.
+
+Mise en œuvre après la tâche 5.25 (les simulations récentes), qui touche les mêmes fichiers du simulateur.
