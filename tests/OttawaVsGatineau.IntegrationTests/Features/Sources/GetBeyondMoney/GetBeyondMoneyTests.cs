@@ -48,7 +48,7 @@ public sealed class GetBeyondMoneyTests(PostgresDatabase database)
         // Each citation shows the verification of the file and the level that the domain computes on the day in Ottawa (D3), as the
         // maintainer counter-checks the points.
         var citations = points.SelectMany(point => new[] { point.Ottawa, point.Gatineau, point.BothSides }).OfType<BeyondMoneyRuleDto>().SelectMany(rule => rule.Citations).ToList();
-        citations.Count.ShouldBe(65);
+        citations.Count.ShouldBe(67);
     }
 
     [Fact]

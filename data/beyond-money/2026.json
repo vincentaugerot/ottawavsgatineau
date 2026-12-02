@@ -331,7 +331,7 @@
         ]
       },
       "gatineau": {
-        "rule": "Qui s’établit au Québec en arrivant d’un autre pays n’est couvert par la RAMQ qu’après un délai de carence de 3 mois au plus, qui débute à son inscription s’il est au Québec et a tous les documents exigés, sauf exceptions ; il s’applique même aux citoyens canadiens, mais plus aux enfants de moins de 18 ans depuis la loi de 2021. Pendant ce délai, une assurance maladie privée est conseillée. Qui arrive d’une autre province reste couvert par elle pendant trois mois ; sa couverture au Québec débute ensuite, s’il s’est inscrit à la RAMQ.",
+        "rule": "Qui s’établit au Québec en arrivant d’un autre pays n’est couvert par la RAMQ qu’après un délai de carence de 3 mois au plus, qui débute à son inscription s’il est au Québec et a tous les documents exigés, sauf exceptions ; il s’applique même aux citoyens canadiens, mais plus aux enfants de moins de 18 ans depuis la loi de 2021. Pendant ce délai, il faut obtenir une assurance maladie privée pour couvrir ses soins de santé. Qui arrive d’une autre province reste couvert par elle pendant trois mois ; sa couverture au Québec débute ensuite, s’il s’est inscrit à la RAMQ.",
         "citations": [
           {
             "source": "ramq-conditions-admissibilite",
@@ -373,13 +373,12 @@
             "recordedOn": "2026-12-01",
             "interpretation": {
               "level": 1,
-              "justification": "Conseil lu tel quel ; la page ne nomme pas les provinces et renvoie au ministère de la Santé de chacune pour son délai."
+              "justification": "Lu tel quel : IRCC demande d’obtenir une assurance maladie privée pendant l’attente ; la page ne nomme pas les provinces et renvoie au ministère de la Santé de chacune pour son délai."
             },
             "verification": {
-              "status": "disputed",
-              "by": "maintainer",
-              "on": "2026-12-01",
-              "note": "IRCC dit au lecteur qu’il doit obtenir une assurance maladie privée pendant l’attente, alors que la règle la présente comme un conseil."
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-12-02"
             }
           },
           {
@@ -684,7 +683,7 @@
         ]
       },
       "gatineau": {
-        "rule": "Aucun plafond n’est fixé d’avance : le locateur et le locataire peuvent s’entendre sur une hausse ; si le locataire la refuse, le locateur peut, dans le mois de sa réponse, demander au Tribunal administratif du logement de fixer le loyer, faute de quoi le bail est reconduit aux mêmes conditions. Le Tribunal fixe la hausse selon ses pourcentages (3,1 % de base pour un bail qui débute entre le 2 avril 2026 et le 1er avril 2027, quand l’avis de hausse a été donné à compter du 1er janvier 2026). Sauf exceptions, dont un logement d’un immeuble construit ou converti à l’habitation depuis 5 ans ou moins, le locateur remet au nouveau locataire un avis du plus bas loyer payé au cours des 12 mois précédant le bail, ou du loyer fixé par le Tribunal pendant cette période, ou, si aucun loyer n’a été payé, du dernier loyer et de sa date ; le nouveau locataire qui paie plus que ce loyer peut demander au Tribunal, dans les 10 jours du bail, de fixer son loyer.",
+        "rule": "Aucun plafond n’est fixé d’avance : le locateur et le locataire peuvent s’entendre sur une hausse ; si le locataire la refuse, le locateur peut, dans le mois de sa réponse, demander au Tribunal administratif du logement de fixer le loyer, faute de quoi le bail est reconduit aux mêmes conditions. Le Tribunal fixe la hausse selon ses pourcentages (3,1 % de base pour un bail qui débute entre le 2 avril 2026 et le 1er avril 2027, quand l’avis de hausse a été donné à compter du 1er janvier 2026). Des règles particulières s’appliquent à un logement d’un immeuble construit ou converti à l’habitation depuis 5 ans ou moins, à un logement à loyer modique et à un logement loué par une coopérative à l’un de ses membres. Le locateur remet au nouveau locataire un avis du plus bas loyer payé au cours des 12 mois précédant le bail, ou du loyer fixé par le Tribunal pendant cette période, ou, si aucun loyer n’a été payé, du dernier loyer et de sa date ; il en est dispensé pour un logement loué par une coopérative d’habitation ou situé dans un immeuble construit ou converti à l’habitation depuis 5 ans ou moins, à condition que le bail mentionne cette restriction à sa section F, et pour un logement à loyer modique. Le nouveau locataire qui paie plus que ce loyer peut demander au Tribunal, dans les 10 jours du bail, de fixer son loyer.",
         "citations": [
           {
             "source": "tal-avis-nouveau-locataire",
@@ -720,8 +719,8 @@
           },
           {
             "source": "tal-avis-nouveau-locataire",
-            "quote": "Cependant, il n’est pas tenu à cette obligation dans les cas suivants : le logement est loué par une coopérative d’habitation; le logement est situé dans un immeuble construit depuis 5 ans ou moins ou dont l’utilisation à des fins résidentielles résulte d’un changement d’affectation depuis 5 ans ou moins; Le locataire loue un logement à loyer modique.",
-            "location": "Page « Avis au nouveau locataire », liste des cas où le locateur n’est pas tenu de remettre l’avis",
+            "quote": "Cependant, il n’est pas tenu à cette obligation dans les cas suivants : le logement est loué par une coopérative d’habitation; le logement est situé dans un immeuble construit depuis 5 ans ou moins ou dont l’utilisation à des fins résidentielles résulte d’un changement d’affectation depuis 5 ans ou moins; Le locataire loue un logement à loyer modique. Dans le cadre des deux premières exceptions, le bail devra mentionner ces restrictions à la section F du formulaire de bail.",
+            "location": "Page « Avis au nouveau locataire », liste des cas où le locateur n’est pas tenu de remettre l’avis, et la phrase qui la suit",
             "capture": "2026-12-01-tal-avis-nouveau-locataire",
             "recordedOn": "2026-12-01",
             "interpretation": {
@@ -729,10 +728,9 @@
               "justification": "Exceptions lues telles quelles."
             },
             "verification": {
-              "status": "disputed",
-              "by": "maintainer",
-              "on": "2026-12-01",
-              "note": "Le Tribunal précise que le bail doit mentionner à la section F la restriction applicable aux immeubles construits ou convertis depuis cinq ans ou moins, condition que la règle omet."
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-12-02"
             }
           },
           {
@@ -753,8 +751,8 @@
           },
           {
             "source": "tal-pourcentages-fixation-loyer-2026",
-            "quote": "À titre de rappel, les locateurs et les locataires sont libres de s'entendre sur une augmentation de loyer que chacun considère comme satisfaisante. Dans le cas où les deux parties n'arrivent pas à s'entendre sur l'augmentation du loyer (ou sur toute autre modification au bail), le locateur peut, dans un délai d'un mois à compter de la réponse du locataire, s'adresser au Tribunal pour déposer une demande de modification du bail et demander la fixation du loyer. À défaut, le bail est reconduit aux mêmes conditions.",
-            "location": "Paragraphe qui précède les pourcentages applicables",
+            "quote": "À titre de rappel, les locateurs et les locataires sont libres de s'entendre sur une augmentation de loyer que chacun considère comme satisfaisante. Dans le cas où les deux parties n'arrivent pas à s'entendre sur l'augmentation du loyer (ou sur toute autre modification au bail), le locateur peut, dans un délai d'un mois à compter de la réponse du locataire, s'adresser au Tribunal pour déposer une demande de modification du bail et demander la fixation du loyer. À défaut, le bail est reconduit aux mêmes conditions. Il est important de noter que des règles particulières s'appliquent dans le cas d'un immeuble construit ou ayant fait l'objet d'un changement d'affectation depuis cinq ans ou moins, ainsi qu'aux logements à loyer modique ou loués par une coopérative à l'un de ses membres.",
+            "location": "Paragraphe « À titre de rappel » qui précède les pourcentages applicables, en entier",
             "capture": "2026-12-01-tal-pourcentages-2026",
             "recordedOn": "2026-12-01",
             "interpretation": {
@@ -762,15 +760,14 @@
               "justification": "Règle lue telle quelle."
             },
             "verification": {
-              "status": "disputed",
-              "by": "maintainer",
-              "on": "2026-12-01",
-              "note": "Le paragraphe cité réserve des règles particulières aux immeubles construits ou convertis depuis cinq ans ou moins, aux logements à loyer modique et aux coopératives louant à leurs membres, alors que la règle présente la reconduction après un refus sans cette réserve."
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-12-02"
             }
           }
         ]
       },
-      "newcomer": "En Ontario, le loyer d’un nouveau bail se négocie librement, et un logement occupé pour la première fois après le 15 novembre 2018 n’a aucun plafond de hausse. Au Québec, le nouveau locataire peut faire fixer son loyer par le Tribunal dans les 10 jours s’il paie plus que le loyer indiqué dans l’avis du locateur, en général le plus bas loyer des 12 derniers mois, sauf exceptions, dont un immeuble de 5 ans ou moins. Le loyer moyen de la SCHL qu’affiche le simulateur est sous le loyer qu’un nouvel arrivant trouve affiché, des deux côtés (recherche des loyers, section 4)."
+      "newcomer": "En Ontario, le loyer d’un nouveau bail se négocie librement, et un logement occupé pour la première fois après le 15 novembre 2018 n’a aucun plafond de hausse. Au Québec, le nouveau locataire peut faire fixer son loyer par le Tribunal dans les 10 jours s’il paie plus que le loyer indiqué dans l’avis du locateur, en général le plus bas loyer des 12 derniers mois, sauf exceptions, dont un immeuble de 5 ans ou moins si le bail le mentionne. Le loyer moyen de la SCHL qu’affiche le simulateur est sous le loyer qu’un nouvel arrivant trouve affiché, des deux côtés (recherche des loyers, section 4)."
     },
     {
       "id": "car-insurance-regime",
@@ -1118,7 +1115,7 @@
           {
             "source": "spac-pont-alexandra-remplacement",
             "quote": "Le pont Alexandra actuel a plus de 120 ans. Il a atteint la fin de sa durée de vie utile et sera remplacé à compter de 2028.",
-            "location": "Section « Aperçu du projet », sous « Description du projet »",
+            "location": "Section « Description du projet », premier paragraphe",
             "capture": "2026-12-01-spac-pont-alexandra-remplacement",
             "recordedOn": "2026-12-01",
             "interpretation": {
@@ -1126,10 +1123,9 @@
               "justification": "Lu tel quel."
             },
             "verification": {
-              "status": "disputed",
-              "by": "maintainer",
-              "on": "2026-12-01",
-              "note": "Le passage figure dans « Description du projet », une section distincte qui suit « Aperçu du projet » dans le sommaire de la page."
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-12-02"
             }
           },
           {
@@ -1157,7 +1153,7 @@
       "title": "Le transport en commun des enfants",
       "recordedOn": "2026-11-27",
       "ottawa": {
-        "rule": "Gratuit jusqu’à 10 ans. Depuis le 1er juillet 2026, les 11 à 18 ans voyagent gratuitement en semaine après 17 h, la fin de semaine, les jours fériés, en juillet et en août, sur présentation d’une carte Presto enregistrée avec la réduction pour les jeunes ; en dehors de ces périodes, ils paient le tarif adulte, ou à 11 et 12 ans le demi-tarif d’un passage unique payé avec le portefeuille électronique Presto.",
+        "rule": "Gratuit jusqu’à 10 ans ; l’enfant qui voyage seul, ou qui ne peut franchir le portillon d’accès dans les bras ou en compagnie d’un parent ou d’un tuteur, doit avoir une carte à puce spéciale. Depuis le 1er juillet 2026, les 11 à 18 ans voyagent gratuitement en semaine après 17 h, la fin de semaine, les jours fériés, en juillet et en août, sur présentation d’une carte Presto enregistrée avec la réduction pour les jeunes ; en dehors de ces périodes, ils paient le tarif adulte, ou à 11 et 12 ans le demi-tarif d’un passage unique payé avec le portefeuille électronique Presto, avec une preuve d’admissibilité à présenter pendant le déplacement.",
         "citations": [
           {
             "source": "ottawa-budget-adopte-2026",
@@ -1170,10 +1166,9 @@
               "justification": "Lu tel quel : rabais de 50 % pour les 11 et 12 ans, acquitté au moyen du portefeuille électronique, et gratuité des 0 à 10 ans."
             },
             "verification": {
-              "status": "disputed",
-              "by": "maintainer",
-              "on": "2026-12-01",
-              "note": "Les renvois [7] et [9] de la grille imposent de pouvoir présenter une preuve d’admissibilité au tarif réduit et d’avoir une carte à puce spéciale pour l’enfant qui voyage seul ou ne peut franchir le portillon avec un parent ou un tuteur, deux conditions que la règle omet."
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-12-02"
             }
           },
           {
@@ -1206,6 +1201,38 @@
               "status": "counter-checked",
               "by": "maintainer",
               "on": "2026-12-01"
+            }
+          },
+          {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "[7] Les passages uniques à tarif réduit doivent être réglés à l’aide du portefeuille électronique Presto. Les clients doivent être en mesure de présenter une preuve d’admissibilité lors de leurs déplacements.",
+            "location": "Remarques de la grille des tarifs, note [7], page imprimée 394 (page 413 du fichier)",
+            "capture": "2026-12-01-ottawa-budget-adopte-2026-page-413",
+            "recordedOn": "2026-12-01",
+            "interpretation": {
+              "level": 1,
+              "justification": "Lu tel quel : la condition du demi-tarif des 11 et 12 ans, que la grille marque du renvoi [7]."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-12-02"
+            }
+          },
+          {
+            "source": "ottawa-budget-adopte-2026",
+            "quote": "[9] Il est obligatoire d’avoir une carte à puce spéciale pour les enfants qui prennent les transports en commun seuls ou qui ne peuvent pas franchir le portillon d’accès dans les bras d’un parent ou d’un tuteur ou en sa compagnie.",
+            "location": "Remarques de la grille des tarifs, note [9], page imprimée 394 (page 413 du fichier)",
+            "capture": "2026-12-01-ottawa-budget-adopte-2026-page-413",
+            "recordedOn": "2026-12-01",
+            "interpretation": {
+              "level": 1,
+              "justification": "Lu tel quel : la condition de la gratuité des 0 à 10 ans, que la grille marque du renvoi [9]."
+            },
+            "verification": {
+              "status": "captured",
+              "by": "agent",
+              "on": "2026-12-02"
             }
           }
         ]
