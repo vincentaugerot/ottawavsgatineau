@@ -13,7 +13,8 @@ Chaque dossier de `data/captures/` est une copie d'une page ou d'un document pub
 - Gouvernement du Canada (canada.ca) : reproduction de la version disponible à l'adresse de `finalUrl` de chaque capture ;
 - Gouvernement de l'Ontario (ontario.ca) : © Imprimeur du Roi pour l'Ontario, 2026 ;
 - Statistique Canada : adapté de Statistique Canada, du tableau ou du produit nommé par l'adresse de chaque capture, à sa date de référence. Cela ne constitue pas une approbation de ce produit par Statistique Canada ;
-- SAAQ : la source de chaque capture est l'adresse de son `meta.json`.
+- SAAQ : la source de chaque capture est l'adresse de son `meta.json` ;
+- TaxTips.ca (https://www.taxtips.ca) : les résultats de son calculateur d'impôt, source TaxTips.ca, reproduits avec sa permission écrite du 2 décembre 2026.
 
 **Retrait.** Un éditeur qui ne veut pas qu'une de ses pages reste ici peut le demander dans une issue du dépôt (https://github.com/vincentaugerot/ottawavsgatineau/issues) : la capture est retirée, et la valeur qui la citait est capturée ailleurs ou retirée du site.
 
@@ -34,7 +35,8 @@ Each folder of `data/captures/` is a copy of a page or a document published by a
 - Government of Canada (canada.ca): reproduction of the version available at the address of `finalUrl` of each capture;
 - Government of Ontario (ontario.ca): © King's Printer for Ontario, 2026;
 - Statistics Canada: adapted from Statistics Canada, the table or product named by the address of each capture, at its reference date. This does not constitute an endorsement by Statistics Canada of this product;
-- SAAQ: the source of each capture is the address in its `meta.json`.
+- SAAQ: the source of each capture is the address in its `meta.json`;
+- TaxTips.ca (https://www.taxtips.ca): the results of its tax calculator, source TaxTips.ca, reproduced with its written permission of December 2, 2026.
 
 **Removal.** A publisher who does not want one of its pages to stay here can ask for it in an issue of the repository (https://github.com/vincentaugerot/ottawavsgatineau/issues): the capture is removed, and the value that cited it is captured elsewhere or removed from the site.
 
