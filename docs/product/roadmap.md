@@ -4016,6 +4016,39 @@ jq -r '.points[] | . as $p | ["ottawa","gatineau","bothSides"][] as $s | ($p[$s]
 - **La RAMQ refuse l'outil** : toute citation de la RAMQ passe par le téléchargement du navigateur ; la source `ramq-conditions-admissibilite` est imprimée en PDF, à réimprimer à la mise à jour de 2027.
 - **5.12 (2027)** : les points de 2027 partent de ces règles réécrites ; `children-transit` dépend du budget adopté 2027 de la Ville, et `rent-increases` des pourcentages du Tribunal pour 2027.
 
+### 5.23 Les points au-delà de l'argent contestés à la relecture de 5.22
+
+- [x] Fait le 2026-12-02, à la demande du mainteneur (« tout faire », le 2026-12-02).
+
+Contexte : la contre-vérification par codex des 33 citations de 5.22 (commit `73357f2`) en conteste 5. Aucune ne touche un montant : quatre règles omettent une condition que leur source pose, un emplacement est inexact. Même travail, mêmes interdits et mêmes critères que 5.22, à une différence près : chaque texte manquant est déjà dans une capture du 2026-12-01, du même document, qui sert donc telle quelle (une capture ne se modifie jamais, et rien ne justifie de reprendre la même page un jour plus tard).
+
+#### Résultat
+
+Chaque citation réécrite porte `{ "status": "captured", "by": "agent", "on": "2026-12-02" }` sans note ; son `recordedOn` reste celui de sa capture, le 2026-12-01 ; chacune garde son niveau d'interprétation. Point par point, la note de codex et ce qui change :
+
+- **`children-transit`, `ottawa`** (`[0]`, **`[3]` et `[4]` nouvelles**, capture `2026-12-01-ottawa-budget-adopte-2026-page-413`) : « Les renvois [7] et [9] de la grille imposent de pouvoir présenter une preuve d'admissibilité au tarif réduit et d'avoir une carte à puce spéciale pour l'enfant qui voyage seul ou ne peut franchir le portillon avec un parent ou un tuteur ». Les deux notes, page imprimée 394, deviennent `[3]` et `[4]` ; la règle dit la carte à puce spéciale de l'enfant de 10 ans ou moins et la preuve d'admissibilité du demi-tarif des 11 et 12 ans. `[0]` ne change que de statut : sa ligne de la grille porte les renvois.
+- **`rent-increases`, `gatineau`** (`[2]`, `[4]`, captures `2026-12-01-tal-avis-nouveau-locataire` et `2026-12-01-tal-pourcentages-2026`) : `[2]` « le bail doit mentionner à la section F la restriction applicable aux immeubles construits ou convertis depuis cinq ans ou moins » ; la citation va jusqu'à la phrase qui suit la liste des exceptions, et la règle pose la condition de la section F pour la coopérative et l'immeuble récent. `[4]` « le paragraphe cité réserve des règles particulières aux immeubles construits ou convertis depuis cinq ans ou moins, aux logements à loyer modique et aux coopératives louant à leurs membres » ; la citation prend le paragraphe « À titre de rappel » en entier, et la règle dit ces règles particulières après la reconduction du bail. Le `newcomer` ajoute « si le bail le mentionne ».
+- **`health-insurance-waiting-period`, `gatineau`** (`[2]`, capture `2026-12-01-ircc-soins-sante-systeme-universel`) : « IRCC dit au lecteur qu'il doit obtenir une assurance maladie privée pendant l'attente, alors que la règle la présente comme un conseil ». La règle dit maintenant qu'il faut en obtenir une, comme le `newcomer` le disait déjà ; la justification de `[2]` suit.
+- **`bridges-and-commute`, `bothSides`** (`[3]`) : « Le passage figure dans « Description du projet », une section distincte qui suit « Aperçu du projet » ». L'emplacement seul : « Section « Description du projet », premier paragraphe » ; la règle ne change pas.
+
+Le reste :
+
+- **67 citations** au lieu de 65 (les deux notes d'Ottawa) : `BeyondMoneyCatalogTests` et `GetBeyondMoneyTests` comptent 67. Aucun point ajouté ni retiré, aucun montant, aucune source, aucune capture nouvelle ; aucun autre fichier de `data/`.
+- **Les réponses gardées** : seule `GetBeyondMoney/Responses/beyond-money-2026.txt` change.
+- **À recontre-vérifier : 15 citations**, les 7 réécrites ou nouvelles et les 8 autres des trois règles réécrites (dont `health-insurance-waiting-period` `gatineau` `[0]`, encore `captured` depuis 5.22) ; la règle de `bridges-and-commute` ne change pas, ses autres citations restent hors de la liste :
+
+```text
+jq -r '.points[] | . as $p | ["ottawa","gatineau","bothSides"][] as $s | ($p[$s].citations // []) | to_entries[] | select(.value.verification.on=="2026-12-02" or (["children-transit ottawa","rent-increases gatineau","health-insurance-waiting-period gatineau"] | index("\($p.id) \($s)") != null)) | "\($p.id) \($s) [\(.key)] \(.value.verification.status)"' data/beyond-money/2026.json
+```
+
+- **Les vérifications** : `bash scripts/check.sh` réussit (308 tests d'intégration) ; `pnpm --dir web check`, `build` et `test` (1 259) réussissent ; `e2e` : 177 sur 178 dans la série, l'analyse d'axe d'une page de foyer type, tous les détails ouverts, dépassant ses 30 s sous une charge de 16 (une autre session tournait), puis réussie seule en 15 s, en mobile et en bureau. La page n'affiche aucun point au-delà de l'argent.
+- Aucune entrée au journal de HardSlice (des données).
+
+#### Ce qui change les tâches suivantes
+
+- **La contre-vérification** (le mainteneur, avec codex) : les 15 citations de la commande ci-dessus. Au-delà de l'argent n'a plus de citation contestée.
+- **Une citation contestée pour une condition omise** se règle d'abord dans la capture qui existe : la condition est souvent dans un renvoi ou une phrase voisine du même document.
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; plus après la contre-vérification complète (complément de D3 du 2026-11-30).
