@@ -11,10 +11,26 @@
 
 .sim-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-bottom: var(--section-gap-s); align-items: start; }
 @media (min-width: 75rem) { .sim[data-panel="open"] .sim-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); } }
-/* Task 5.26: the form is a panel, closed once a household is compared; without script it stays open. */
-.sim[data-panel="closed"] .sim-form-col { display: none; }
+/* Task 5.27: the form is a dialog. Open in the page (a page without household, or without script), it is the left column; once a
+ * household is compared, « Modifier le foyer » opens it as a modal over the result: the whole screen on a phone, a sheet in the
+ * middle from 40rem, its heading and its button Comparer, at the bottom right, kept in view while its fields scroll. */
 .panel-title { font-size: var(--text-title); }
 .panel-title:focus { outline: none; }
+.sim-dialog { color: inherit; background: var(--color-paper); border: 0; padding: 0; }
+.sim-dialog:not(:modal) { position: static; width: auto; height: auto; max-width: none; margin: 0; background: none; }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); }
+.sim-dialog:not(:modal) .dialog-close { display: none; }
+.sim-dialog:modal { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; overscroll-behavior: contain; }
+.sim-dialog:modal .dialog-in { padding: 0 var(--space-md) var(--space-md); }
+.sim-dialog:modal :is(.dialog-head, .submit) { position: sticky; z-index: var(--z-raised); padding-block: var(--space-sm); background: var(--color-paper); }
+.sim-dialog:modal .dialog-head { top: 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.sim-dialog:modal .submit { bottom: 0; flex-direction: row-reverse; justify-content: space-between; }
+.sim-dialog::backdrop { background: oklch(16% 0.02 245 / 0.6); }
+.sim-locked { overflow: hidden; }
+@media (min-width: 40rem) {
+  .sim-dialog:modal { width: min(48rem, 100% - 80px); height: auto; max-height: calc(100dvh - 80px); margin: auto; border: var(--rule-bar) solid var(--color-ink); }
+  .sim-dialog:modal .dialog-in { padding: 0 var(--space-xl) var(--space-lg); }
+}
 
 /* Segmented choices (page.css) */
 .seg { display: flex; flex-wrap: wrap; gap: 0; }

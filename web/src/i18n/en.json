@@ -667,7 +667,8 @@
       "hide": "Hide the form",
       "mini": "You keep {amount} more in {city}",
       "miniSame": "You keep the same on both sides",
-      "back": "See the result again"
+      "back": "See the result again",
+      "close": "Close"
     }
   },
   "forms": {

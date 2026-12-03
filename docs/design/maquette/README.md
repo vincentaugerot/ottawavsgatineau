@@ -248,3 +248,5 @@ Le 2 décembre 2026, le mainteneur valide la maquette et retient toutes les reco
 5. La refonte s'applique aussi à la feuille des pages des foyers types et des paires de quartiers.
 
 Mise en œuvre après la tâche 5.25 (les simulations récentes), qui touche les mêmes fichiers du simulateur.
+
+Le 3 décembre 2026, le mainteneur précise le point 3 : une fois le premier résultat affiché, « Modifier le foyer », au-dessus du résultat comme dans la barre du verdict en bas de l'écran, ouvre le formulaire dans une fenêtre modale par-dessus le résultat, plutôt que de le déplier dans la page (tâche 5.27). Sans requête, au premier chargement, il reste ouvert dans la page.

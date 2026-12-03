@@ -667,7 +667,8 @@
       "hide": "Masquer le formulaire",
       "mini": "Il vous reste {amount} de plus à {city}",
       "miniSame": "Il vous reste autant des deux côtés",
-      "back": "Revoir le résultat"
+      "back": "Revoir le résultat",
+      "close": "Fermer"
     }
   },
   "forms": {

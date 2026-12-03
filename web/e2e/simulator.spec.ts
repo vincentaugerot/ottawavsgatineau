@@ -385,7 +385,7 @@ test("opens the detail of a line: its trace on each side, its assumptions and it
   await expect(page.locator("#detail-taxes-and-contributions [data-trace='ottawa'] [data-step]")).toHaveCount(taxes?.trace.ottawa.length ?? 0);
 });
 
-test("shows a bar of the verdict in the margin once the verdict scrolls out, which leads back to the form (task 5.26)", async ({ page }) => {
+test("shows a bar of the verdict in the margin once the verdict scrolls out, which opens the form over the result (tasks 5.26 and 5.27)", async ({ page }) => {
   const archetypes = await archetypesOf(page);
   const first = archetypes[0];
   if (first === undefined) {
@@ -396,9 +396,71 @@ test("shows a bar of the verdict in the margin once the verdict scrolls out, whi
   await expect(mini).toBeHidden();
   await page.locator("[data-remaining-row]").evaluate((row) => row.scrollIntoView({ block: "start" }));
   await expect(mini).toBeVisible();
+  const scrolled = await page.evaluate(() => window.scrollY);
   await page.locator("[data-mini-edit]").click();
-  await expect(page.locator("[data-simulator]")).toHaveAttribute("data-panel", "open");
+  await expect(page.locator("[data-simulator]")).toHaveAttribute("data-panel", "modal");
   await expect(page.locator("#foyer-titre")).toBeFocused();
+  // The modal opens where the person reads: the page under it does not move.
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
+});
+
+test("opens the form as a modal over the result, which a household compared or Échap closes (task 5.27)", async ({ page }) => {
+  const archetypes = await archetypesOf(page);
+  const first = archetypes[0];
+  if (first === undefined) {
+    throw new Error("No archetype.");
+  }
+  const simulator = page.locator("[data-simulator]");
+  const dialog = page.getByRole("dialog", { name: "Votre foyer" });
+  const income = new URLSearchParams(first.query).get("income") ?? "";
+
+  // Without household, the form is in the page, not a modal.
+  await page.goto("/fr/");
+  await expect(simulator).toHaveAttribute("data-state", "ready");
+  await expect(simulator).toHaveAttribute("data-panel", "open");
+  await expect(page.locator("[data-dialog-close]")).toBeHidden();
+  expect(await page.locator("#foyer").evaluate((element) => element.matches(":modal"))).toBe(false);
+
+  // With one, « Modifier le foyer » opens it over the result, the page under it inert.
+  await opened(page, first.query);
+  await expect(dialog).toBeHidden();
+  await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
+  await expect(simulator).toHaveAttribute("data-panel", "modal");
+  await expect(dialog).toBeVisible();
+  expect(await page.locator("#foyer").evaluate((element) => element.matches(":modal"))).toBe(true);
+  await expect(page.getByRole("button", { name: "Comparer", exact: true })).toBeInViewport();
+
+  // Échap closes it and drops what was changed without comparing it.
+  await page.locator("#income-0").fill("12345");
+  await page.keyboard.press("Escape");
+  await expect(simulator).toHaveAttribute("data-panel", "closed");
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole("button", { name: "Modifier le foyer", exact: true })).toBeFocused();
+  await expect(page.locator("#income-0")).toHaveValue(income);
+  expect(new URL(page.url()).search).toBe(`?${first.query}`);
+
+  // Fermer closes it too.
+  await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
+  await page.getByRole("button", { name: "Fermer", exact: true }).click();
+  await expect(simulator).toHaveAttribute("data-panel", "closed");
+
+  // A household compared closes it, and the result takes the focus.
+  await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
+  await page.locator("#income-0").fill("64000");
+  await page.getByRole("button", { name: "Comparer", exact: true }).click();
+  await expect(page).toHaveURL(/income=64000/);
+  await expect(simulator).toHaveAttribute("data-state", "ready");
+  await expect(simulator).toHaveAttribute("data-panel", "closed");
+  await expect(page.locator("#resultat")).toBeFocused();
+  await expect(page.locator("#income-0")).toHaveValue("64000");
+
+  // A 400 keeps it open on its errors.
+  await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
+  await page.locator("#income-0").fill("");
+  await page.getByRole("button", { name: "Comparer", exact: true }).click();
+  await expect(simulator).toHaveAttribute("data-state", "invalid");
+  await expect(simulator).toHaveAttribute("data-panel", "modal");
+  await expect(page.locator("[data-errors]")).toBeFocused();
 });
 
 test("says under the result what « À confirmer » means when a line has it, as the island renders it, and leads to the method (task 5.13)", async ({ page }) => {
@@ -465,6 +527,14 @@ test.describe("accessibility (axe)", () => {
     await page.locator("#achat details").evaluateAll((all) => all.forEach((details) => details.setAttribute("open", "")));
     await scan(page);
     await opened(page, "year=2026&income=55000&ottawaHomePrice=49999&gatineauHomePrice=500000&firstHome=oui", "invalid");
+    await scan(page);
+  });
+
+  test("the form open as a modal over the result (task 5.27)", async ({ page }) => {
+    const archetypes = await archetypesOf(page);
+    await opened(page, archetypes[0]?.query ?? "");
+    await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
+    await expect(page.locator("[data-simulator]")).toHaveAttribute("data-panel", "modal");
     await scan(page);
   });
 });

@@ -4141,6 +4141,33 @@ HardSlice à l'épreuve : rien de neuf (un champ d'un DTO et une propriété d'u
 - **Un nouveau poste** n'a rien à faire pour sa barre : `effect` vient du domaine. Un poste à part comme l'achat prend une carte de « À savoir aussi ».
 - **5.15** : le résultat refondu est en français seulement, comme le simulateur ; l'anglais a ses textes.
 
+### 5.27 Le simulateur : modifier le foyer dans une fenêtre modale
+
+- [x] Fait le 2026-12-03, après 5.26, à la demande du mainteneur (décision du 2026-12-03, `docs/design/maquette/README.md`, « Le résultat, refondu »).
+
+Contexte : depuis 5.26, « Modifier le foyer » déplie le formulaire dans la page, à gauche du résultat sur grand écran, au-dessus sur mobile ; depuis la barre du verdict, la page remonte jusqu'à lui et la personne perd l'endroit où elle lisait. Le mainteneur veut que « Modifier le foyer » ouvre le formulaire dans une fenêtre modale, par-dessus le résultat.
+
+Travail : le formulaire devient un `<dialog>` : ouvert dans la page, sans être modal, sur une page sans requête et sans script ; une fois un foyer comparé, « Modifier le foyer » (au-dessus du résultat et dans la barre du verdict) l'ouvre en modale ; « Comparer » la ferme quand l'API répond, une erreur 400 la garde ouverte sur ses erreurs.
+
+Critères d'acceptation : la modale prend le focus sur son titre et le rend en se fermant ; Échap, « Fermer » et un clic à côté la ferment ; la page ne bouge pas dessous ; axe sans violation, modale ouverte, à 375 et 1 440 px ; chaque page dans son budget ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (le site seul).
+
+#### Résultat
+
+- **La fenêtre** (`Simulator.astro`) : le formulaire est un `<dialog id="foyer" open>`, son titre « Votre foyer » et un bouton « Fermer », caché hors de la modale. Sans script et sur une page sans requête, il reste la colonne de gauche, comme avant.
+- **L'îlot** (`island.ts`) : `data-panel` vaut `open` (dans la page), `modal` ou `closed`. « Modifier le foyer » et le bouton de la barre du verdict appellent `showModal()` : le reste de la page est inerte, le focus va au titre, la page ne défile pas. Elle se ferme par « Comparer » une fois le résultat reçu (le focus va au résultat), par Échap, « Fermer », un clic sur le fond (pas la fin d'une sélection commencée dedans) ou le retour du navigateur ; fermée sans comparer, elle reprend le foyer de l'adresse, ce que la personne a changé sans le comparer étant celui d'un résultat qui n'est pas affiché. Une erreur 400 d'une adresse ouvre la modale sur ses erreurs, comme le panneau avant.
+- **Le style** (`simulator.css`) : tout l'écran sur un téléphone, une feuille de 48rem au milieu à partir de 40rem, le fond assombri ; l'en-tête et le pied, « Comparer » en bas à droite (demande du mainteneur), restent visibles pendant que les champs défilent ; la page dessous ne défile plus, par une classe que l'îlot pose sur `html` (`sim-locked`) plutôt que `html:has(…)`, qui faisait passer le temps de blocage des pages de la méthode, chargées de milliers d'éléments, au-delà de leur budget.
+- **Les textes** : `simulator.panel.close` (« Fermer », « Close »).
+- **Les tests** : de bout en bout, la modale ouverte au-dessus du résultat, Échap qui la ferme et rend le foyer de l'adresse, « Fermer », « Comparer » qui la ferme et met le focus au résultat, un 400 qui la garde ouverte ; la barre du verdict qui l'ouvre sans faire défiler la page ; axe, modale ouverte. La liste du clavier de `web/README.md` nomme la modale.
+- **Le poids** : le budget des feuilles de style de l'accueil passe de 8 à 9 Kio (8,1 mesurés).
+- Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build`, `test` (1 269 tests), `e2e` (188 tests) et `lighthouse` (accueil : performance 100, CLS 0) : code 0.
+- HardSlice : rien de neuf ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- Un champ de plus du formulaire n'a rien à faire pour la modale. Un test de bout en bout qui touche au formulaire après un résultat l'ouvre d'abord par « Modifier le foyer ».
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; plus après la contre-vérification complète (complément de D3 du 2026-11-30).

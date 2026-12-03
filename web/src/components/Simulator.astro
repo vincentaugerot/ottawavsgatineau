@@ -3,7 +3,8 @@
 // result of GET /comparisons. The build writes the default archetype, the first that the API serves for the year, with its
 // result; the island (src/simulator/island.ts) then asks the API from the browser for the household of the address. Since task
 // 5.26 (docs/design/maquette/resultat.html): the household in a sentence above, with the archetypes, the latest simulations and the
-// button that opens or closes the form, a panel; without script, the form stays open and the button hidden.
+// button of the form. Since task 5.27 the form is a dialog: open in the page, not modal, on a page opened without household and
+// without script; once a household is compared, « Modifier le foyer » opens it as a modal over the result.
 import "../styles/simulator.css";
 import { buildApi } from "../api/address.ts";
 import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
@@ -67,8 +68,12 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
   </section>
 
   <div class="container sim-layout">
-    <section class="sim-form-col" id="foyer" aria-labelledby="foyer-titre">
-      <h2 id="foyer-titre" class="panel-title" tabindex="-1">{t.formHeading}</h2>
+    <dialog class="sim-form-col sim-dialog" id="foyer" aria-labelledby="foyer-titre" open data-dialog>
+      <div class="dialog-in">
+      <div class="dialog-head">
+        <h2 id="foyer-titre" class="panel-title" tabindex="-1">{t.formHeading}</h2>
+        <button type="button" class="btn btn--small dialog-close" data-dialog-close>{t.panel.close}</button>
+      </div>
 
       <form class="full" novalidate data-form aria-labelledby="foyer-titre">
         <div class="errors" data-errors tabindex="-1" role="group" aria-labelledby="errors-heading" hidden></div>
@@ -86,7 +91,8 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
           <p class="help">{t.share.help}</p>
         </div>
       </form>
-    </section>
+      </div>
+    </dialog>
 
     <div class="sim-result-col">
       <p class="stale" data-stale hidden>{t.result.stale}</p>
