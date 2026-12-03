@@ -16,7 +16,7 @@ public sealed record OttawaCarsCost
     public const string TotalLine = "car.total";
 
     // The labels of the lines, those of the table of data/reference-cases/README.md before their explanation.
-    public const string RegistrationLabel = "Immatriculation des autos du foyer : la plaque en Ontario, l'immatriculation de la SAAQ avec sa contribution d'assurance au Québec";
+    public const string RegistrationLabel = "Immatriculation des autos du foyer : à Ottawa, le renouvellement de la plaque de l'Ontario ; à Gatineau, l'immatriculation de la SAAQ avec sa contribution d'assurance";
     public const string RegistrationTaxLabel = "Taxe de la Ville de Gatineau sur l'immatriculation des autos";
     public const string RegistrationReductionLabel = "Réduction de l'immatriculation du Québec, comptée au mois de sa période qui tombe dans l'année, retranchée du total";
     public const string DriversLicenceLabel = "Permis de conduire, un par auto, au plus un par adulte";
