@@ -4178,7 +4178,7 @@ Contexte : la règle de publication de 5.13 satisfaite, le dépôt public depuis
 
 Travail :
 - **L'indexation ouverte en un commit** : `indexingOpen` à `true`, les deux tests qui l'exigeaient fermée, `robots.txt` qui nomme le plan du site, les pages françaises sans `noindex`, l'audit `is-crawlable` exigé par Lighthouse ; la vérification d'un déploiement qui exige l'indexation ouverte. Le mot de passe du site est déjà retiré (complément de D9 du 2026-12-04).
-- **Le dépôt public** : un `README.md` à la racine (le produit, comment vérifier un chiffre, la vitrine de HardSlice, les commandes, les licences). Les licences et la réponse à la question 4 de la spec sont faites (5.24, P7).
+- **Le dépôt public** : fait avant le lancement, le 2026-12-04 : le `README.md` à la racine (le produit, comment vérifier un chiffre, la vitrine de HardSlice, les commandes, les licences), la description, le site et les sujets du dépôt sur GitHub, l'étiquette `hardslice-approved` ; les licences et la réponse à la question 4 de la spec (5.24, P7). Le lancement relit le README pour ce qu'il ouvre (l'indexation).
 - **Après le déploiement** : la vérification de 5.14 sur le site ouvert (le plan du site, `robots.txt`, `noindex` absent des pages françaises, présent sur l'anglais) ; ce que fait le mainteneur (soumettre le plan du site aux moteurs de recherche ; le dépôt est déjà public, et `main` protégée par P7).
 
 Critères d'acceptation : le site indexable sur son domaine, chaque poste publié avec son niveau ; les commandes de `web/` et le check réussissent.
