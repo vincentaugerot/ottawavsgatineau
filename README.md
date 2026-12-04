@@ -13,7 +13,7 @@ Un foyer qui s'installe dans la région d'Ottawa et de Gatineau choisit d'abord 
 - les taxes de vente sur un panier estimé ;
 - l'auto et le transport en commun ;
 - le cas du navetteur, qui vit d'un côté et travaille de l'autre, avec l'effet sur sa trésorerie ;
-- et ce qui change au-delà de l'argent (la langue de l’école, le délai de carence de l’assurance maladie, l’encadrement des loyers...).
+- et ce qui change au-delà de l'argent (la langue de l'école, le délai de carence de l'assurance maladie, l'encadrement des loyers...).
 
 Le site est en français ; l'anglais viendra après le lancement. Les données couvrent l'année 2026.
 
