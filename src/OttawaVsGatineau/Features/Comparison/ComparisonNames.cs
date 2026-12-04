@@ -55,7 +55,13 @@ public static class ComparisonNames
 
     public const string CoupleWithoutChildren = "couple-sans-enfant";
 
+    // The couples with one child and with three children (task 5.28; decision of the maintainer of 2026-12-04), on each side of the
+    // family with childcare: the same two incomes, one, two or three children.
+    public const string CoupleWithOneChild = "couple-un-enfant";
+
     public const string FamilyWithChildcare = "famille-garderie";
+
+    public const string CoupleWithThreeChildren = "couple-trois-enfants";
 
     public const string Commuter = "navetteur";
 
@@ -65,7 +71,10 @@ public static class ComparisonNames
     public const string OwnerFamily = "famille-proprietaire";
 
     // Every code of a household archetype, in the order that GET /comparisons/archetypes lists them.
-    public static readonly IReadOnlyList<string> Archetypes = [SinglePerson, CoupleWithoutChildren, FamilyWithChildcare, Commuter, ReverseCommuter, OwnerFamily];
+    public static readonly IReadOnlyList<string> Archetypes = 
+    [
+        SinglePerson, CoupleWithoutChildren, CoupleWithOneChild, FamilyWithChildcare, CoupleWithThreeChildren, Commuter, ReverseCommuter, OwnerFamily,
+    ];
 
     // The name that the site shows of each household archetype, and its description, by its code: texts, not cited values, as the names
     // of the neighbourhoods in HousingNames. A description says who the household is, never a figure: the income, the ages, the days and
@@ -79,9 +88,15 @@ public static class ComparisonNames
         [CoupleWithoutChildren] = (
             "Couple sans enfant",
             "Un couple de deux salariés, sans enfant, chacun employé du côté de la rivière où le couple habite, locataire d'un appartement de deux chambres au loyer moyen de sa ville, chauffage non compris, avec une auto."),
+        [CoupleWithOneChild] = (
+            "Couple avec un enfant",
+            "Un couple de deux salariés et leur jeune enfant, gardé à temps plein en place subventionnée, chacun des parents employé du côté de la rivière où la famille habite, locataire d'un appartement de deux chambres au loyer moyen de sa ville, chauffage non compris, avec une auto."),
         [FamilyWithChildcare] = (
             "Famille avec deux enfants en garderie",
             "Un couple de deux salariés et leurs deux jeunes enfants, gardés à temps plein en place subventionnée, chacun des parents employé du côté de la rivière où la famille habite, locataire d'un appartement de trois chambres ou plus au loyer moyen de sa ville, chauffage non compris, avec deux autos."),
+        [CoupleWithThreeChildren] = (
+            "Couple avec trois enfants",
+            "Un couple de deux salariés et leurs trois enfants, le plus jeune gardé à temps plein en place subventionnée, les deux autres à l'école, chacun des parents employé du côté de la rivière où la famille habite, locataire d'un appartement de trois chambres ou plus au loyer moyen de sa ville, chauffage non compris, avec deux autos."),
         [Commuter] = (
             "Navetteur vers Ottawa",
             "Une personne seule, sans enfant, dont l'employeur est à Ottawa et qui se rend au bureau en transport en commun, en télétravail les autres jours, locataire d'un appartement d'une chambre au loyer moyen de sa ville, chauffage compris, sans auto : à Gatineau, elle traverse la rivière pour travailler."),

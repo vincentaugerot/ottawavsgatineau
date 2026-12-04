@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-04-finances-quebec-revenu-disponible-gatineau-transport-family-three-children-85000-55000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "finalUrl": "https://www.finances.gouv.qc.ca/ministere/outils_services/outils_calcul/revenu_disponible/outil_revenu.asp",
+  "capturedAt": "2026-12-04T10:57:17.193Z",
+  "httpStatus": 200,
+  "title": "Calculateur : Calcul de votre revenu disponible, Outils de calcul, Ministère des Finances du Québec",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "fb247638042b382a77ff1bf3fbd1ff3f1b9ff54afd685810c11b84a52e3ee5a9",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "finances-quebec-revenu-disponible",
+    "case": "data/reference-cases/2026/gatineau-transport-family-three-children-85000-55000.json",
+    "inputs": {
+      "year": "2026",
+      "situation": "Couple",
+      "income": "85000",
+      "age": "40",
+      "income2": "55000",
+      "age2": "40",
+      "children": "Trois enfants",
+      "childAge1": "2",
+      "childcareFees1": "2519",
+      "childcareType1": "Subventionné",
+      "childAge2": "7",
+      "childcareFees2": "0",
+      "childcareType2": "Subventionné",
+      "childAge3": "9",
+      "childcareFees3": "0",
+      "childcareType3": "Subventionné"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

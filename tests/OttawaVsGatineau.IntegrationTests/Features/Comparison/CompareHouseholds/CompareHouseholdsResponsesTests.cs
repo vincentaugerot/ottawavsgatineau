@@ -6,8 +6,8 @@ using OttawaVsGatineau.IntegrationTests.Features.Sources;
 
 namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.CompareHouseholds;
 
-// The responses of GET /comparisons kept byte for byte (task 5.2, ApiResponses): the household of each of the 58 reference cases of
-// 2026, the 6 of an owner with its house at the price of each side (task 5.20), with the workplace of each adult, then without (and without its public transit, which needs the workplace), the five household
+// The responses of GET /comparisons kept byte for byte (task 5.2, ApiResponses): the household of each of the 62 reference cases of
+// 2026, the 6 of an owner with its house at the price of each side (task 5.20), with the workplace of each adult, then without (and without its public transit, which needs the workplace), the eight household
 // archetypes by their query, and a series of 400, one per field, the parameter that does not read as its type included.
 public sealed class CompareHouseholdsResponsesTests(PostgresDatabase database)
 {
@@ -32,7 +32,7 @@ public sealed class CompareHouseholdsResponsesTests(PostgresDatabase database)
         }
     }
 
-    // The six household archetypes of 2026 by the query that the site sends for each (ComparisonNames.QueryOf), the household that
+    // The eight household archetypes of 2026 by the query that the site sends for each (ComparisonNames.QueryOf), the household that
     // the page of each archetype shows.
     private static IEnumerable<ApiRequest> Archetypes(IServiceProvider services) =>
         services.GetRequiredService<HouseholdArchetypes>().Of(int.Parse(Year, CultureInfo.InvariantCulture))

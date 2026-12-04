@@ -37,7 +37,7 @@ public sealed class ComparisonNamesTests
     [Fact]
     public void Gives_each_household_archetype_a_name_and_a_description_of_its_own()
     {
-        ComparisonNames.Archetypes.ShouldBe(["personne-seule", "couple-sans-enfant", "famille-garderie", "navetteur", "cas-inverse", "famille-proprietaire"]);
+        ComparisonNames.Archetypes.ShouldBe(["personne-seule", "couple-sans-enfant", "couple-un-enfant", "famille-garderie", "couple-trois-enfants", "navetteur", "cas-inverse", "famille-proprietaire"]);
         ComparisonNames.Archetypes.ShouldAllBe(code =>
             !string.IsNullOrWhiteSpace(ComparisonNames.ArchetypeNameOf(code)) && !string.IsNullOrWhiteSpace(ComparisonNames.ArchetypeDescriptionOf(code)));
         ComparisonNames.Archetypes.Select(ComparisonNames.ArchetypeNameOf).ShouldBeUnique();

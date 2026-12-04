@@ -13,7 +13,7 @@ using OttawaVsGatineau.Tests.Features.Taxation;
 
 namespace OttawaVsGatineau.Tests.Features.Comparison;
 
-// The household archetypes built from the real reference data (task 4.2): the six of the maintainer for each year that a comparison
+// The household archetypes built from the real reference data (task 4.2): the eight of the maintainer for each year that a comparison
 // covers, each with the reference case of each side whose household it is, without workplace on a side whose case works there. Their
 // lines on each side, exact to the cent, are compared by HTTP (GetHouseholdArchetypesTests).
 public sealed class HouseholdArchetypesTests
@@ -40,16 +40,18 @@ public sealed class HouseholdArchetypesTests
     }
 
     [Fact]
-    public void Lists_the_six_household_archetypes_of_the_maintainer_with_their_cases()
+    public void Lists_the_eight_household_archetypes_of_the_maintainer_with_their_cases()
     {
         Archetypes.Of(2026).Select(archetype => (archetype.Code, archetype.OttawaCase, archetype.GatineauCase)).ShouldBe(
         [
             ("personne-seule", "ottawa-housing-single-city-average-55000", "gatineau-housing-single-city-average-55000"),
             ("couple-sans-enfant", "ottawa-transport-couple-55000-55000", "gatineau-transport-couple-55000-55000"),
+            ("couple-un-enfant", "ottawa-transport-family-one-child-85000-55000", "gatineau-transport-family-one-child-85000-55000"),
             ("famille-garderie", "ottawa-transport-family-85000-55000", "gatineau-transport-family-85000-55000"),
+            ("couple-trois-enfants", "ottawa-transport-family-three-children-85000-55000", "gatineau-transport-family-three-children-85000-55000"),
             ("navetteur", "ottawa-transport-single-55000", "gatineau-transport-commuter-55000"),
             ("cas-inverse", "ottawa-transport-commuter-55000", "gatineau-transport-single-55000"),
-        ("famille-proprietaire", "ottawa-owner-family-120000-0", "gatineau-owner-family-120000-0"),
+            ("famille-proprietaire", "ottawa-owner-family-120000-0", "gatineau-owner-family-120000-0"),
         ]);
     }
 

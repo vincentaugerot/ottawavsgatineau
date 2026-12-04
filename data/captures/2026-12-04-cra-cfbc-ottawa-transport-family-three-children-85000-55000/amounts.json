@@ -1,0 +1,100 @@
+{
+  "flow": "cra-cfbc",
+  "case": "data/reference-cases/2026/ottawa-transport-family-three-children-85000-55000.json",
+  "inputs": {
+    "taxYear": "2025",
+    "province": "ON",
+    "maritalStatus": "MARRIED",
+    "children": "3",
+    "birthDate": "1986-01-01",
+    "child1BirthDate": "2024-01-01",
+    "child2BirthDate": "2019-01-01",
+    "child3BirthDate": "2017-01-01",
+    "spouseBirthDate": "1986-01-01",
+    "netIncome": "83873",
+    "spouseNetIncome": "48743",
+    "workingIncome": "85000",
+    "spouseWorkingIncome": "55000",
+    "rent": "24936",
+    "propertyTaxes": "0",
+    "northernOntario": "false",
+    "studentResidence": "false"
+  },
+  "amounts": [
+    {
+      "key": "total",
+      "label": "Le montant total estimé de prestation",
+      "amount": 9465.36
+    },
+    {
+      "key": "groceries-quarterly",
+      "label": "Le montant trimestriel de l’Allocation canadienne pour l’épicerie et les besoins essentiels",
+      "amount": 0
+    },
+    {
+      "key": "groceries",
+      "label": "Allocation canadienne pour l’épicerie et les besoins essentiels, montant trimestriel × 4",
+      "amount": 0
+    },
+    {
+      "key": "child-benefit-monthly",
+      "label": "Montant mensuel d’allocation canadienne pour enfants",
+      "amount": 788.78
+    },
+    {
+      "key": "child-benefit",
+      "label": "Allocation canadienne pour enfants, montant mensuel × 12",
+      "amount": 9465.36
+    },
+    {
+      "key": "ontario-child-benefit-monthly",
+      "label": "Montant mensuel de la prestation ontarienne pour enfants",
+      "amount": 0
+    },
+    {
+      "key": "ontario-child-benefit",
+      "label": "Prestation ontarienne pour enfants, montant mensuel × 12",
+      "amount": 0
+    },
+    {
+      "key": "trillium-monthly",
+      "label": "Montant mensuel de la prestation trillium de l’Ontario",
+      "amount": 0
+    },
+    {
+      "key": "trillium",
+      "label": "Prestation Trillium de l’Ontario, montant mensuel × 12",
+      "amount": 0
+    },
+    {
+      "key": "energy-property-monthly",
+      "label": "Montant mensuel du crédit d’impôt de l’Ontario pour les coûts d’énergie et l’impôt foncier",
+      "amount": 0
+    },
+    {
+      "key": "energy-property",
+      "label": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et l’impôt foncier, montant mensuel × 12",
+      "amount": 0
+    },
+    {
+      "key": "sales-tax-monthly",
+      "label": "Montant mensuel du crédit de taxe de vente de l’Ontario",
+      "amount": 0
+    },
+    {
+      "key": "sales-tax",
+      "label": "Crédit de taxe de vente de l’Ontario, montant mensuel × 12",
+      "amount": 0
+    },
+    {
+      "key": "workers-advance",
+      "label": "Montant annuel de l’AACT (avance de l’Allocation canadienne pour les travailleurs)",
+      "amount": 0
+    },
+    {
+      "key": "workers-advance-total",
+      "label": "Montant total annuel de l’AACT",
+      "amount": 0
+    }
+  ]
+}

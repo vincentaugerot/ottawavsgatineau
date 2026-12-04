@@ -83,7 +83,7 @@ C'est la promesse du site : **chaque chiffre renvoie à sa source**, et dit pour
 
 ### Pages prérendues
 
-- **Foyers types** (personne seule, couple sans enfant, famille avec deux enfants en garderie, navetteur...) : une page chacun, avec ses chiffres calculés par l'API au build.
+- **Foyers types** (personne seule, couple sans enfant, couple avec un enfant, famille avec deux enfants en garderie, couple avec trois enfants, navetteur...) : une page chacun, avec ses chiffres calculés par l'API au build.
 - **Quartiers** : une page par quartier des deux villes (loyer, électricité, transport), et des comparaisons de quartiers voisins.
 - **Au-delà de l'argent** : ce qui change sans être un montant, chaque point sourcé. Par exemple : la langue de l'école (au Québec, l'école publique en français pour la plupart des enfants d'immigrants), le délai de carence de l'assurance maladie du Québec pour un nouvel arrivant, l'encadrement des loyers, le régime d'assurance auto, la rareté des places en garderie subventionnée, les ponts et le trajet.
 - **Méthode et sources** : la grille de confiance, chaque source avec son autorité, chaque poste avec ses cas de référence, l'édition des données (année et empreinte).

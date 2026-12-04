@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-04-taxtips-impot-ottawa-transport-family-one-child-85000-55000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "finalUrl": "https://www.taxtips.ca/calculators/canadian-tax/canadian-tax-calculator.htm",
+  "capturedAt": "2026-12-04T10:55:43.198Z",
+  "httpStatus": 200,
+  "title": "Tax Calculator 2025 and 2026 Canada",
+  "contentType": "text/html",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "314f3c849d086eceaabded6566ce047bfafb2ce13cdb043fb801ccfe19e0b48d",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "taxtips-ontario",
+    "case": "data/reference-cases/2026/ottawa-transport-family-one-child-85000-55000.json",
+    "inputs": {
+      "province": "ON",
+      "year": "2026",
+      "birthYear": "1986",
+      "workersBenefit": "N",
+      "employmentIncome": "85000",
+      "single": "N",
+      "spouseBirthYear": "1986",
+      "spouseWorkersBenefit": "N",
+      "spouseEmploymentIncome": "55000",
+      "dependants": "Y",
+      "childrenAged6OrLess": "1",
+      "childrenAged7To16": "0",
+      "childrenAged17": "0",
+      "spouseChildcareDeduction": "5742"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

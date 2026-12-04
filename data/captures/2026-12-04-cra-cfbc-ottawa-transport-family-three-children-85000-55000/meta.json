@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-04-cra-cfbc-ottawa-transport-family-three-children-85000-55000",
+  "acquisition": "headless-chromium",
+  "requestedUrl": "https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/calculateur-prestations-enfants-familles.html",
+  "finalUrl": "https://apps.cra-arc.gc.ca/ebci/icbc/prot/proc_ontario",
+  "capturedAt": "2026-12-04T10:57:06.310Z",
+  "httpStatus": 200,
+  "title": "Calculateur de prestations pour enfants et familles - Estimé des prestations",
+  "contentType": "text/html;charset=utf-8",
+  "kind": "html",
+  "selector": null,
+  "openDetails": false,
+  "pdfPage": null,
+  "pdfPageCount": null,
+  "fileSha256": null,
+  "textSha256": "3fb5021a50952f82d25a45d70a5c35e4d96047ce6662e69c1102a1c1e88f18fe",
+  "files": {
+    "screenshot": "screenshot.png",
+    "text": "text.txt",
+    "amounts": "amounts.json"
+  },
+  "flow": {
+    "name": "cra-cfbc",
+    "case": "data/reference-cases/2026/ottawa-transport-family-three-children-85000-55000.json",
+    "inputs": {
+      "taxYear": "2025",
+      "province": "ON",
+      "maritalStatus": "MARRIED",
+      "children": "3",
+      "birthDate": "1986-01-01",
+      "child1BirthDate": "2024-01-01",
+      "child2BirthDate": "2019-01-01",
+      "child3BirthDate": "2017-01-01",
+      "spouseBirthDate": "1986-01-01",
+      "netIncome": "83873",
+      "spouseNetIncome": "48743",
+      "workingIncome": "85000",
+      "spouseWorkingIncome": "55000",
+      "rent": "24936",
+      "propertyTaxes": "0",
+      "northernOntario": "false",
+      "studentResidence": "false"
+    },
+    "pages": 1
+  },
+  "downloadedFile": null,
+  "locale": "fr-CA",
+  "tool": {
+    "name": "@ottawavsgatineau/capture",
+    "version": "0.10.0",
+    "browser": "chromium 145.0.7632.6"
+  }
+}

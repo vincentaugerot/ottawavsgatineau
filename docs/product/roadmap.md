@@ -4168,6 +4168,42 @@ HardSlice à l'épreuve : rien (le site seul).
 
 - Un champ de plus du formulaire n'a rien à faire pour la modale. Un test de bout en bout qui touche au formulaire après un résultat l'ouvre d'abord par « Modifier le foyer ».
 
+### 5.28 Les foyers types : un couple avec un enfant et un couple avec trois enfants
+
+- [x] Fait le 2026-12-04, à la demande du mainteneur (décision du 2026-12-04).
+
+Contexte : les six foyers types de 4.2 et 5.21 n'ont qu'une famille de locataires, deux enfants en garderie (`famille-garderie`). Le mainteneur veut le cas le plus courant, un couple avec un seul enfant, et une famille nombreuse, un couple avec trois enfants.
+
+Décisions du mainteneur du 2026-12-04 :
+- **Couple avec un enfant** (`couple-un-enfant`) : 85 000 $ et 55 000 $, chacun employé de son côté, un enfant de 2 ans gardé cinq jours par semaine en place subventionnée, un logement de deux chambres à la moyenne de la ville, chauffage non compris, une auto de 15 000 km.
+- **Couple avec trois enfants** (`couple-trois-enfants`) : les mêmes revenus, le plus jeune gardé de même, les deux autres à l'école, un logement de trois chambres et plus, chauffage non compris, deux autos (15 000 et 8 000 km).
+- Les deux foyers sont ajoutés même si l'Allocation famille du Québec n'est pas encore comptée à Gatineau (décision du 2026-11-25) : l'hypothèse affichée le dit déjà, et elle pèse plus ici qu'ailleurs.
+
+À lire : `data/reference-cases/README.md`, les feuilles de `ottawa-transport-family-85000-55000`, `gatineau-transport-family-85000-55000` et des deux `transport-couple-55000-55000`, le « Résultat » de 4.2 et de 5.21.
+
+Travail :
+- Quatre cas de référence, `<côté>-transport-family-one-child-85000-55000` et `<côté>-transport-family-three-children-85000-55000`, avec leur feuille et leurs relevés d'oracle pris sur chaque cas (TaxTips.ca et le calculateur de prestations de l'ARC à Ottawa, le calculateur du revenu disponible du ministère des Finances du Québec à Gatineau).
+- Les deux foyers dans `ComparisonNames` et `HouseholdArchetypes`, avec leurs tests.
+
+Critères d'acceptation : chaque ligne des quatre cas égale au cent à celle de `GET /comparisons` du même foyer ; chaque écart d'oracle de plus d'un dollar expliqué ; `GET /comparisons/archetypes` sert huit foyers types, et le site une page de plus par foyer ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (des données, deux constantes et deux foyers d'une liste du contrat).
+
+#### Résultat
+
+- **Les cas** : quatre cas de 2026, `captured` par un agent, chacun avec sa feuille. Chacun reprend ligne à ligne les lignes du cas `transport-family` de son côté que ses enfants ne changent pas (les cotisations, l'impôt de l'adulte 1, les taxes de vente, dont le panier ne lit que le type de ménage, et pour trois enfants le logement et les autos), et pour un enfant le logement et l'auto du cas `transport-couple` de son côté ; il refait la déduction pour frais de garde de l'adulte 2 (sur les frais du seul enfant gardé : 5 742,00 $ à Ottawa, 2 518,65 $ à Gatineau), l'impôt qui en découle, la garde et les prestations, chacune égale au cent à `GET /comparisons`. Gatineau, trois enfants : le supplément pour l'achat de fournitures scolaires des enfants de 7 et 9 ans (254,00 $).
+- **Les âges des trois enfants : 2, 7 et 9 ans**, et non 2, 6 et 9 : un enfant de 6 ans au 31 décembre 2026 change de tranche d'âge de l'Allocation canadienne pour enfants pendant la période de versement de juillet 2026 à juin 2027 (moins de 6 ans, puis 6 à 17 ans), que le simulateur, le cas et le calculateur de l'ARC ne comptent pas de la même façon ; à 7 ans, il est dans la tranche des 6 à 17 ans toute la période, sans frais de garde ni plafond de la T778 pour les moins de 7 ans.
+- **Les relevés d'oracle** : six captures du 2026-12-04, prises par les parcours `taxtips-ontario`, `cra-cfbc` et `finances-quebec-revenu-disponible`. Tout écart est d'au plus un dollar, sauf la prime d'assurance médicaments du calculateur du Québec (1 532,00 $, l'hypothèse du régime collectif, déjà expliquée pour `transport-family`). L'écart de l'impôt fédéral que ce calculateur montre pour `gatineau-transport-family-85000-55000` (sa note 2) ne paraît pas avec la déduction de ces cas. Ce calculateur compte une Allocation famille de 1 221 $ pour un enfant et de 6 202 $ pour trois enfants, que les cas n'ont pas encore.
+- **L'API** : `couple-un-enfant` après `couple-sans-enfant` et `couple-trois-enfants` après `famille-garderie`, dans `ComparisonNames.Archetypes` et `HouseholdArchetypes`. Réponses gardées (`ApiResponses`) : `archetypes-2026.txt` (les deux foyers de plus), et dix fichiers nouveaux dans `CompareHouseholds/Responses/` (les deux foyers types, et les quatre cas, chacun avec et sans lieu de travail) ; aucune autre réponse ne change.
+- **Le site** : rien à écrire, les pages des foyers types suivent `GET /comparisons/archetypes` ; le test des requêtes des foyers types (`web/test/simulator/household.test.ts`) en lit huit.
+- Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build` (112 pages), `test` (1 309 tests), `e2e` (188 tests) et `lighthouse` (13 pages, chacune dans son budget) : code 0.
+- HardSlice : rien de neuf ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- 5.10 refait aussi ces quatre cas pour 2027, et 5.12 les deux foyers.
+- Quand l'Allocation famille aura sa ligne, ces cas de Gatineau en recevront la plus grosse part des foyers types : leurs relevés du calculateur du Québec la comparent déjà.
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; la contre-vérification complète ne la retient pas (complément de D3 du 2026-11-30).

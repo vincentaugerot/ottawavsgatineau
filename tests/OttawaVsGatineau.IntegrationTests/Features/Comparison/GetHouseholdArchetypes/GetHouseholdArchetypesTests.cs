@@ -9,8 +9,8 @@ using OttawaVsGatineau.Features.Comparison.GetHouseholdArchetypes;
 
 namespace OttawaVsGatineau.IntegrationTests.Features.Comparison.GetHouseholdArchetypes;
 
-// GET /comparisons/archetypes?year= on the reference data embedded in the application (task 4.2): the six household archetypes of the
-// maintainer (the sixth an owner, task 5.21), each with its name, its description, its query string and its cases; then each archetype
+// GET /comparisons/archetypes?year= on the reference data embedded in the application (task 4.2): the eight household archetypes of the
+// maintainer (one an owner, task 5.21; the couples with one and three children, task 5.28), each with its name, its description, its query string and its cases; then each archetype
 // compared by GET /comparisons with its query string, which gives on each side every line of its case exact to the cent, in the order of
 // the case, the cash flow of the side where the adult works across the river, and the purchase of the house of an owner, apart. The expected amounts are read from the cases, never written here.
 public sealed class GetHouseholdArchetypesTests(PostgresDatabase database)
@@ -32,7 +32,9 @@ public sealed class GetHouseholdArchetypesTests(PostgresDatabase database)
         [
             ("personne-seule", "ottawa-housing-single-city-average-55000", "gatineau-housing-single-city-average-55000"),
             ("couple-sans-enfant", "ottawa-transport-couple-55000-55000", "gatineau-transport-couple-55000-55000"),
+            ("couple-un-enfant", "ottawa-transport-family-one-child-85000-55000", "gatineau-transport-family-one-child-85000-55000"),
             ("famille-garderie", "ottawa-transport-family-85000-55000", "gatineau-transport-family-85000-55000"),
+            ("couple-trois-enfants", "ottawa-transport-family-three-children-85000-55000", "gatineau-transport-family-three-children-85000-55000"),
             ("navetteur", "ottawa-transport-single-55000", "gatineau-transport-commuter-55000"),
             ("cas-inverse", "ottawa-transport-commuter-55000", "gatineau-transport-single-55000"),
             ("famille-proprietaire", "ottawa-owner-family-120000-0", "gatineau-owner-family-120000-0"),

@@ -13,11 +13,13 @@ import {
   type HouseholdState,
 } from "../../src/simulator/household.ts";
 
-// The queries of the six household archetypes of 2026, as GET /comparisons/archetypes writes them (tasks 4.2 and 5.21).
+// The queries of the eight household archetypes of 2026, as GET /comparisons/archetypes writes them (tasks 4.2, 5.21 and 5.28).
 const archetypes = [
   "year=2026&income=55000&bedrooms=one-bedroom&heatingIncluded=true",
   "year=2026&income=55000&secondIncome=55000&bedrooms=two-bedrooms&heatingIncluded=false&car=15000",
+  "year=2026&income=85000&secondIncome=55000&child=2,5&bedrooms=two-bedrooms&heatingIncluded=false&car=15000",
   "year=2026&income=85000&secondIncome=55000&child=1,5&child=3,5&bedrooms=three-bedrooms-or-more&heatingIncluded=false&car=15000&car=8000",
+  "year=2026&income=85000&secondIncome=55000&child=2,5&child=7&child=9&bedrooms=three-bedrooms-or-more&heatingIncluded=false&car=15000&car=8000",
   "year=2026&income=55000&workplace=ottawa&bedrooms=one-bedroom&heatingIncluded=true&transitTeleworkDays=2",
   "year=2026&income=55000&workplace=gatineau&bedrooms=one-bedroom&heatingIncluded=true&transitTeleworkDays=2",
   "year=2026&income=120000&secondIncome=0&child=7&car=15000&ottawaHomePrice=750000&gatineauHomePrice=475000&firstHome=false",
@@ -94,7 +96,7 @@ describe("the query of a household", () => {
 
 describe("the dwelling of a household, rented or owned (task 5.21)", () => {
   const tenant = parseHousehold(archetypes[0] ?? "");
-  const owner = parseHousehold(archetypes[5] ?? "");
+  const owner = parseHousehold(archetypes.find((query) => query.includes("HomePrice")) ?? "");
   const none = parseHousehold("year=2026&income=55000&car=15000");
 
   it("reads how the household lives from the parameters of its address", () => {

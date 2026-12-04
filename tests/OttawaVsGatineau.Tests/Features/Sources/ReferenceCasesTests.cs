@@ -248,6 +248,20 @@ public sealed partial class ReferenceCasesTests : IDisposable
     }
 
     [Fact]
+    public void The_couples_with_one_child_and_with_three_children_of_2026_have_their_case()
+    {
+        string[] expected =
+        [
+            "data/reference-cases/2026/ottawa-transport-family-one-child-85000-55000.json",
+            "data/reference-cases/2026/ottawa-transport-family-three-children-85000-55000.json",
+            "data/reference-cases/2026/gatineau-transport-family-one-child-85000-55000.json",
+            "data/reference-cases/2026/gatineau-transport-family-three-children-85000-55000.json",
+        ];
+
+        ReferenceCases.CaseFiles(Repository.Root).Intersect(expected).ShouldBe(expected, ignoreOrder: true);
+    }
+
+    [Fact]
     public void The_six_owners_of_2026_have_their_case()
     {
         string[] expected =
