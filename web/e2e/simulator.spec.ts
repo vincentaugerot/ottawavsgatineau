@@ -33,6 +33,12 @@ async function opened(page: Page, query: string, state: "ready" | "invalid" = "r
   await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", state);
 }
 
+/** Opens the form over the result, as « Modifier le foyer » does: it is never in the page (task 5.29). */
+async function editHousehold(page: Page): Promise<void> {
+  await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
+  await expect(page.locator("[data-simulator]")).toHaveAttribute("data-panel", "modal");
+}
+
 /** The text of an element, its no-break spaces as the formats write them. */
 async function textOf(page: Page, selector: string): Promise<string> {
   return ((await page.locator(selector).first().textContent()) ?? "").trim();
@@ -176,6 +182,7 @@ test("shows each 400 of the API under its field, and in the summary above the fo
 test("writes the household of the form into the address, and compares it", async ({ page }) => {
   await page.goto("/fr/");
   await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+  await editHousehold(page);
 
   await page.getByText("Un couple", { exact: true }).click();
   await page.locator("#income-1").fill("42 000");
@@ -220,9 +227,7 @@ test("keeps the households compared with Comparer in the browser, the latest fir
 
   // Two households compared with the button: the latest on top.
   for (const income of ["61000", "73000"]) {
-    if ((await page.locator("[data-simulator]").getAttribute("data-panel")) === "closed") {
-      await page.getByRole("button", { name: "Modifier le foyer", exact: true }).click();
-    }
+    await editHousehold(page);
     await page.locator("#income-0").fill(income);
     await page.getByRole("button", { name: "Comparer", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`income=${income}`));
@@ -267,6 +272,7 @@ test.describe("an owner (task 5.21)", () => {
   test("chooses to own, gives the price of each side and a first home, and compares: the figures of the API, the purchase apart", async ({ page }) => {
     await page.goto("/fr/");
     await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+    await editHousehold(page);
 
     await page.locator("label[for='tenure-choice-2']").click();
     await expect(page.locator("[name='bedrooms-choice']")).toHaveCount(0);
@@ -332,6 +338,7 @@ test.describe("an owner (task 5.21)", () => {
     // An owner who gives no price: the API says so under the field.
     await page.goto("/fr/");
     await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+    await editHousehold(page);
     await page.locator("label[for='tenure-choice-2']").click();
     await page.getByRole("button", { name: "Comparer", exact: true }).click();
     await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "invalid");
@@ -404,7 +411,7 @@ test("shows a bar of the verdict in the margin once the verdict scrolls out, whi
   expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
 });
 
-test("opens the form as a modal over the result, which a household compared or Échap closes (task 5.27)", async ({ page }) => {
+test("opens the form as a modal over the result, which a household compared or Échap closes (tasks 5.27 and 5.29)", async ({ page }) => {
   const archetypes = await archetypesOf(page);
   const first = archetypes[0];
   if (first === undefined) {
@@ -414,12 +421,23 @@ test("opens the form as a modal over the result, which a household compared or �
   const dialog = page.getByRole("dialog", { name: "Votre foyer" });
   const income = new URLSearchParams(first.query).get("income") ?? "";
 
-  // Without household, the form is in the page, not a modal.
+  // Without household too, the form is not in the page (task 5.29): the result takes the whole width, and « Modifier le foyer »
+  // opens the form over it.
   await page.goto("/fr/");
   await expect(simulator).toHaveAttribute("data-state", "ready");
-  await expect(simulator).toHaveAttribute("data-panel", "open");
-  await expect(page.locator("[data-dialog-close]")).toBeHidden();
-  expect(await page.locator("#foyer").evaluate((element) => element.matches(":modal"))).toBe(false);
+  await expect(simulator).toHaveAttribute("data-panel", "closed");
+  await expect(dialog).toBeHidden();
+  const widths = await page.locator(".sim-layout").evaluate((layout) => {
+    const style = getComputedStyle(layout);
+    const content = layout.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    return { content, result: layout.querySelector(".sim-result-col")?.getBoundingClientRect().width ?? 0 };
+  });
+  expect(widths.result).toBeCloseTo(widths.content, 0);
+  await editHousehold(page);
+  await expect(dialog).toBeVisible();
+  expect(await page.locator("#foyer").evaluate((element) => element.matches(":modal"))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(simulator).toHaveAttribute("data-panel", "closed");
 
   // With one, « Modifier le foyer » opens it over the result, the page under it inert.
   await opened(page, first.query);
@@ -516,6 +534,7 @@ test.describe("accessibility (axe)", () => {
   test("the latest simulations of the person (task 5.25)", async ({ page }) => {
     await page.goto("/fr/");
     await expect(page.locator("[data-simulator]")).toHaveAttribute("data-state", "ready");
+    await editHousehold(page);
     await page.getByRole("button", { name: "Comparer", exact: true }).click();
     await expect(page.locator("[data-recent]")).toHaveCount(1);
     await scan(page);

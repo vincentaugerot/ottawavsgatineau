@@ -4204,6 +4204,32 @@ HardSlice à l'épreuve : rien (des données, deux constantes et deux foyers d'u
 - 5.10 refait aussi ces quatre cas pour 2027, et 5.12 les deux foyers.
 - Quand l'Allocation famille aura sa ligne, ces cas de Gatineau en recevront la plus grosse part des foyers types : leurs relevés du calculateur du Québec la comparent déjà.
 
+### 5.29 Le simulateur : le formulaire toujours dans la fenêtre modale
+
+- [x] Fait le 2026-12-04, après 5.27, à la demande du mainteneur (décision du 2026-12-04, `docs/design/maquette/README.md`, « Le résultat, refondu »).
+
+Contexte : depuis 5.27, une page ouverte sans foyer dans son adresse garde le formulaire dans la page, en colonne de gauche à côté du résultat sur grand écran, avec un bouton « Masquer le formulaire » ; le foyer est alors lu deux fois, en une phrase et dans le formulaire entier. Le mainteneur veut toujours la page qu'il obtient après avoir masqué le formulaire : le foyer en une phrase, « Modifier le foyer » qui ouvre la fenêtre modale, et le résultat sur toute la largeur.
+
+Travail : le formulaire n'est plus jamais dans la page ; « Modifier le foyer » l'ouvre en modale sur toute page, avec ou sans foyer dans l'adresse ; « Comparer » met à jour le résultat dessous et ferme la modale, comme depuis 5.27.
+
+Critères d'acceptation : sans foyer dans l'adresse, le résultat prend toute la largeur et le formulaire est fermé ; « Modifier le foyer » l'ouvre en modale ; chaque page dans son budget ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (le site seul).
+
+#### Résultat
+
+- **La page construite** (`Simulator.astro`) : le `<dialog id="foyer">` sans `open`, `data-panel="closed"`, le bouton au-dessus du résultat « Modifier le foyer », bouton principal qui annonce sa fenêtre (`aria-haspopup="dialog"`). Sans script, le formulaire n'est plus montré : il ne pouvait rien comparer sans l'îlot, et la page garde le résultat du foyer type par défaut.
+- **L'îlot** (`island.ts`) : deux états, `modal` et `closed` ; l'état `open` (le formulaire dans la page) et son bouton « Masquer le formulaire » disparaissent. Toute fermeture de la modale reprend le foyer de l'adresse, comme depuis 5.27.
+- **Le style** (`simulator.css`) : plus de mise en page en deux colonnes à partir de 75rem, ni de style du formulaire hors de la modale ; les deux champs d'une paire (les quartiers, les prix de la maison) côte à côte dans la modale à partir de 40rem, sa feuille faisant 48rem à toutes les largeurs.
+- **Les textes** : `simulator.panel.hide` retiré (« Masquer le formulaire », « Hide the form »).
+- **Les tests** : de bout en bout, une page sans foyer qui s'ouvre formulaire fermé, le résultat sur toute la largeur du contenu, et « Modifier le foyer » qui ouvre la modale ; chaque test qui remplit le formulaire depuis `/fr/` l'ouvre d'abord par « Modifier le foyer » (`editHousehold`).
+- Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build` (112 pages), `test` (1 309 tests), `e2e` (188 tests) et `lighthouse` (13 pages, chacune dans son budget ; accueil : performance 100, CLS 0) : code 0.
+- HardSlice : rien de neuf ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- Un test de bout en bout qui touche au formulaire l'ouvre d'abord par « Modifier le foyer », sur toute page, avec ou sans foyer dans l'adresse.
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; la contre-vérification complète ne la retient pas (complément de D3 du 2026-11-30).

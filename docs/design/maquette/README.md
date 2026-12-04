@@ -250,3 +250,5 @@ Le 2 décembre 2026, le mainteneur valide la maquette et retient toutes les reco
 Mise en œuvre après la tâche 5.25 (les simulations récentes), qui touche les mêmes fichiers du simulateur.
 
 Le 3 décembre 2026, le mainteneur précise le point 3 : une fois le premier résultat affiché, « Modifier le foyer », au-dessus du résultat comme dans la barre du verdict en bas de l'écran, ouvre le formulaire dans une fenêtre modale par-dessus le résultat, plutôt que de le déplier dans la page (tâche 5.27). Sans requête, au premier chargement, il reste ouvert dans la page.
+
+Le 4 décembre 2026, le mainteneur retire cette exception (tâche 5.29) : le formulaire n'est plus jamais dans la page, au premier chargement non plus. La page s'ouvre toujours sur le foyer en une phrase, « Modifier le foyer » et le résultat sur toute la largeur, et « Modifier le foyer » ouvre toujours la fenêtre modale. Il n'y a plus de bouton « Masquer le formulaire » ni de mise en page en deux colonnes.

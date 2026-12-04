@@ -3,8 +3,8 @@
 // result of GET /comparisons. The build writes the default archetype, the first that the API serves for the year, with its
 // result; the island (src/simulator/island.ts) then asks the API from the browser for the household of the address. Since task
 // 5.26 (docs/design/maquette/resultat.html): the household in a sentence above, with the archetypes, the latest simulations and the
-// button of the form. Since task 5.27 the form is a dialog: open in the page, not modal, on a page opened without household and
-// without script; once a household is compared, « Modifier le foyer » opens it as a modal over the result.
+// button of the form. Since task 5.27 the form is a dialog that « Modifier le foyer » opens as a modal over the result; since task
+// 5.29 never in the page, a page without household included: the result takes the whole width.
 import "../styles/simulator.css";
 import { buildApi } from "../api/address.ts";
 import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
@@ -41,7 +41,7 @@ const data: SimulatorData = { locale, defaultQuery: archetype.query, archetypes,
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 ---
 
-<div class="sim" data-simulator data-state="prerendered" data-panel="open">
+<div class="sim" data-simulator data-state="prerendered" data-panel="closed">
   <script type="application/json" data-simulator-data set:html={json} />
 
   <section class="sim-strip" aria-labelledby="strip-titre">
@@ -62,13 +62,13 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
         </div>
       </div>
       <div class="strip-actions">
-        <button type="button" class="btn" data-panel-toggle aria-expanded="true" aria-controls="foyer" hidden>{t.panel.hide}</button>
+        <button type="button" class="btn btn--primary" data-panel-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="foyer" hidden>{t.panel.edit}</button>
       </div>
     </div>
   </section>
 
   <div class="container sim-layout">
-    <dialog class="sim-form-col sim-dialog" id="foyer" aria-labelledby="foyer-titre" open data-dialog>
+    <dialog class="sim-dialog" id="foyer" aria-labelledby="foyer-titre" data-dialog>
       <div class="dialog-in">
       <div class="dialog-head">
         <h2 id="foyer-titre" class="panel-title" tabindex="-1">{t.formHeading}</h2>

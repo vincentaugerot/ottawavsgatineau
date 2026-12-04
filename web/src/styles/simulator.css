@@ -1,7 +1,6 @@
 /* The simulator of the home page (task 4.6), from the mockup validated on 2026-11-27: docs/design/maquette/page.css (the segmented
  * choices, the result sheet, the trace, the sources) and simulateur.css (the full form, the errors of a 400, the detail of a line,
- * the cash flow), on the tokens of the site. Mobile first: from 75rem, the form in the left column (4 of 12), the result on the
- * right (8 of 12). No card, no shadow: rules of 1 and 2 px, the lighter sheet for what comes from the API, the magenta kept for the
+ * the cash flow), on the tokens of the site. Mobile first: the result takes the whole width, the form opens over it. No card, no shadow: rules of 1 and 2 px, the lighter sheet for what comes from the API, the magenta kept for the
  * primary button, the gap and the focus. Added to the mockup: the values read from each source, under it. */
 
 .sim-hero { padding-block: var(--space-xl) var(--space-lg); }
@@ -10,16 +9,13 @@
 .sim-hero .lead { margin-top: var(--space-md); max-width: 56ch; }
 
 .sim-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-bottom: var(--section-gap-s); align-items: start; }
-@media (min-width: 75rem) { .sim[data-panel="open"] .sim-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); } }
-/* Task 5.27: the form is a dialog. Open in the page (a page without household, or without script), it is the left column; once a
- * household is compared, « Modifier le foyer » opens it as a modal over the result: the whole screen on a phone, a sheet in the
- * middle from 40rem, its heading and its button Comparer, at the bottom right, kept in view while its fields scroll. */
+/* Tasks 5.27 and 5.29: the form is a dialog that « Modifier le foyer » opens as a modal over the result, never in the page: the
+ * whole screen on a phone, a sheet in the middle from 40rem, its heading and its button Comparer, at the bottom right, kept in view
+ * while its fields scroll. */
 .panel-title { font-size: var(--text-title); }
 .panel-title:focus { outline: none; }
 .sim-dialog { color: inherit; background: var(--color-paper); border: 0; padding: 0; }
-.sim-dialog:not(:modal) { position: static; width: auto; height: auto; max-width: none; margin: 0; background: none; }
 .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); }
-.sim-dialog:not(:modal) .dialog-close { display: none; }
 .sim-dialog:modal { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; overscroll-behavior: contain; }
 .sim-dialog:modal .dialog-in { padding: 0 var(--space-md) var(--space-md); }
 .sim-dialog:modal :is(.dialog-head, .submit) { position: sticky; z-index: var(--z-raised); padding-block: var(--space-sm); background: var(--color-paper); }
@@ -84,7 +80,7 @@
 .person-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); }
 .sub { font-size: var(--text-md); letter-spacing: -0.01em; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
-@media (min-width: 40rem) and (max-width: 74.99rem) { .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 40rem) { .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .btn--small { min-height: 44px; justify-self: start; font-size: var(--text-sm); }
 .submit { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); }
 .submit .btn--primary { min-width: 12rem; }

@@ -4,11 +4,11 @@
 // build wrote shows the default household archetype until the API answers. Each household that the person compares with the button
 // Comparer, or again from the list, goes on top of their latest simulations, kept in their browser alone (task 5.25, recent.ts).
 // Since task 5.26 the household is read back in a sentence above the form, and a line of the result opens its detail under it.
-// Since task 5.27 the form is a dialog: open in the page, not modal, on a page opened without household, so that the person starts
-// there; closed once the person has compared one, or on an address that names one; « Modifier le foyer », above the result or in
-// the bar of the verdict, then opens it as a modal over the result, which a household compared closes again. Closed otherwise
-// (Fermer, Échap, a click beside it), it gives back the household of the address: what the person changed without comparing it is
-// dropped, the result shown being that of the address.
+// Since task 5.27 the form is a dialog that « Modifier le foyer », above the result or in the bar of the verdict, opens as a modal
+// over the result, which a household compared closes again; since task 5.29 it is never in the page, a page opened without
+// household included, so that the result always takes the whole width. Closed otherwise (Fermer, Échap, a click beside it), it
+// gives back the household of the address: what the person changed without comparing it is dropped, the result shown being that of
+// the address.
 import { browserApi } from "../api/address.ts";
 import { ApiError, type ApiClient, type Schemas } from "../api/client.ts";
 import { messagesOf, toConfirmHref, type Locale } from "../i18n/index.ts";
@@ -144,49 +144,31 @@ export function startSimulator(root: HTMLElement): void {
     }
   };
 
-  // The form: « open » in the page, « modal » over the result, or « closed ». The button above the result says what it does.
-  type Panel = "open" | "modal" | "closed";
+  // The form: « modal » over the result, or « closed ».
+  type Panel = "modal" | "closed";
   const setPanel = (panel: Panel): void => {
     root.dataset.panel = panel;
     // The page under the modal does not scroll.
     document.documentElement.classList.toggle("sim-locked", panel === "modal");
     drawMini();
-    const folds = panel === "open";
-    panelToggle.setAttribute("aria-expanded", String(panel !== "closed"));
-    panelToggle.textContent = folds ? t.panel.hide : t.panel.edit;
-    if (folds) {
-      panelToggle.removeAttribute("aria-haspopup");
-    } else {
-      panelToggle.setAttribute("aria-haspopup", "dialog");
-    }
-    // The primary button to open the form; a quiet one to fold it, the form being already there.
-    panelToggle.classList.toggle("btn--primary", !folds);
+    panelToggle.setAttribute("aria-expanded", String(panel === "modal"));
   };
 
   // Opens the form as a modal, on its heading: the rest of the page is inert under it, and Échap closes it.
   const openForm = (): void => {
-    if (root.dataset.panel === "modal") {
-      return;
-    }
     if (dialog.open) {
-      dialog.close();
+      return;
     }
     dialog.showModal();
     setPanel("modal");
     document.getElementById("foyer-titre")?.focus();
   };
 
-  // Closed, by the person or by a household compared: a modal gives back the household of the address (the same, once compared).
+  // Closed, by the person or by a household compared: it gives back the household of the address (the same, once compared).
   dialog.addEventListener("close", () => {
-    if (dialog.open) {
-      return;
-    }
-    const wasModal = root.dataset.panel === "modal";
     setPanel("closed");
-    if (wasModal) {
-      household = parseHousehold(queryOfAddress());
-      drawForm();
-    }
+    household = parseHousehold(queryOfAddress());
+    drawForm();
   });
 
   // A click beside the modal, on its backdrop, closes it; not the end of a selection begun inside it.
@@ -202,8 +184,7 @@ export function startSimulator(root: HTMLElement): void {
   });
   required<HTMLButtonElement>(root, "[data-dialog-close]").addEventListener("click", () => dialog.close());
 
-  // The verdict stays at hand in a bar at the foot of the screen while the person reads the lines below it, the form folded: open,
-  // the form holds its own button, and the bar would cover its last fields. Read from the positions at each scroll, at most once a
+  // The verdict stays at hand in a bar at the foot of the screen while the person reads the lines below it, the form closed. Read from the positions at each scroll, at most once a
   // frame: an IntersectionObserver misses a verdict that a jump carries from below the screen to above it without ever crossing it.
   let frame = 0;
   const drawMini = (): void => {
@@ -503,14 +484,7 @@ export function startSimulator(root: HTMLElement): void {
     drawResult(`tab-${view.selected}-${next}`);
   });
 
-  panelToggle.addEventListener("click", () => {
-    if (root.dataset.panel === "open") {
-      dialog.close();
-      panelToggle.focus();
-    } else {
-      openForm();
-    }
-  });
+  panelToggle.addEventListener("click", openForm);
 
   required<HTMLButtonElement>(root, "[data-mini-edit]").addEventListener("click", openForm);
 
@@ -527,14 +501,7 @@ export function startSimulator(root: HTMLElement): void {
   drawForm();
   drawRecent();
   panelToggle.hidden = false;
-  // The form stays open in the page on a page opened without household, so that the person starts there; an address that names one
-  // opens on its result.
-  if (location.search.replace(/^\?/, "") === "") {
-    setPanel("open");
-  } else {
-    dialog.close();
-    setPanel("closed");
-  }
+  setPanel("closed");
   watchMini();
   // The page that the build wrote shows the default archetype: another household of the address waits for its own result.
   result.hidden = normalizeQuery(queryOfAddress()) !== normalizeQuery(data.defaultQuery);
