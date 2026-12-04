@@ -1,15 +1,16 @@
 ---
 // The page that lists the neighbourhoods (task 4.8): the average of each city and its neighbourhoods, each with its monthly rent
 // for each number of bedrooms and its grade, served by the API, and the link to its page; then the pairs of neighbourhoods across
-// the river, an editorial choice that the API names (GET /housing/neighbourhoods, across). The English page keeps its layout and
-// says that its content comes after the launch (D10).
+// the river, an editorial choice that the API names (GET /housing/neighbourhoods, across). Above the tables, what each grade of the
+// SCHL means and what a dot says (task 5.30). The English page keeps its layout and says that its content comes after the launch
+// (D10).
 import "../styles/simulator.css";
 import "../styles/archetypes.css";
 import "../styles/neighbourhoods.css";
 import Layout from "../layouts/Layout.astro";
 import { beyondMoneyLinksIn } from "../beyond-money/data.ts";
 import { neighbourhoodData } from "../neighbourhoods/data.ts";
-import { renderNeighbourhoodList, renderPairList, type NeighbourhoodContext } from "../neighbourhoods/render.ts";
+import { renderGrades, renderNeighbourhoodList, renderPairList, type NeighbourhoodContext } from "../neighbourhoods/render.ts";
 import { cityPathOf, messagesOf, toConfirmHref, type Locale } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
 import { fill, type Side } from "../simulator/render.ts";
@@ -44,6 +45,12 @@ const pairs = data.pairs.map(({ ottawa, gatineau }) => ({ ottawa, gatineau }));
           <Fragment set:html={renderPairList(pairs, context)} />
           <p class="help">{n.pairs.editorial}</p>
         </section>
+        <section class="rent-legend" aria-labelledby="cotes-titre">
+          <h2 id="cotes-titre">{n.rents.gradesHeading}</h2>
+          <p class="help">{n.rents.gradesLead}</p>
+          <Fragment set:html={renderGrades(context)} />
+          <p class="help" data-list-legend>{n.list.legend}</p>
+        </section>
         {
           data.cities.map((city) => (
             <section class="place-list" aria-labelledby={`ville-${city.city}`}>
@@ -54,7 +61,6 @@ const pairs = data.pairs.map(({ ottawa, gatineau }) => ({ ottawa, gatineau }));
             </section>
           ))
         }
-        <p class="help">{n.list.legend}</p>
       </div>
     )
   }

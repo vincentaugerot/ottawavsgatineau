@@ -45,6 +45,8 @@
 .neighbourhood-list .grade-letter { min-width: 1.4em; margin-left: var(--space-3xs); color: var(--color-ink-2); }
 .place-list > h2 a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
 .place-list > h2 { margin-bottom: var(--space-md); }
+.rent-legend { display: grid; gap: var(--space-xs); max-width: 70ch; }
+.rent-legend .grades { margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-2xs) var(--space-lg); }
 
 .pairs > .lead { margin-top: var(--space-sm); max-width: 70ch; }
 .pair-list { list-style: none; margin: var(--space-md) 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: var(--rule-bar) solid var(--color-ink); }

@@ -75,6 +75,16 @@ test("has one page per city, per neighbourhood and per pair of the API, no more,
       }
     }
   }
+  // Above the tables, what each grade means: every grade that the API gives a rent of the list (task 5.30).
+  const legend = page.locator(".rent-legend");
+  await expect(legend).toBeVisible();
+  const used = new Set([...cities.flatMap((city) => city.rents), ...neighbourhoods.flatMap((neighbourhood) => neighbourhood.rents)].map((rent) => rent.grade));
+  for (const grade of used) {
+    await expect(legend.locator(".grades li").filter({ has: page.locator(".grade-letter", { hasText: new RegExp(`^${grade}$`) }) })).toHaveText(`${grade} ${fr.neighbourhoods.grades[grade] ?? "-"}`);
+  }
+  const legendTop = (await legend.boundingBox())?.y ?? Infinity;
+  expect(legendTop).toBeLessThan((await page.locator("[data-city-list]").first().boundingBox())?.y ?? 0);
+
   await expect(page.locator("[data-pair]")).toHaveCount(pairs.length);
   for (const ottawa of pairs) {
     await expect(page.locator(`[data-pair="${ottawa.code}/${ottawa.across ?? ""}"] a`)).toHaveAttribute("href", pairPathOf(ottawa.code, ottawa.across ?? "", "fr"));

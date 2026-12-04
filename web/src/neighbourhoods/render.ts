@@ -86,20 +86,25 @@ ${rows}
 ${missing ? `<p class="help rent-help">${esc(t.notPublishedHelp)}</p>` : ""}`;
 }
 
+/** The grades of the SCHL, each letter with what it means. */
+export function renderGrades(context: NeighbourhoodContext): string {
+  const grades = Object.entries(context.n.grades as Readonly<Record<string, string>>)
+    .map(([grade, meaning]) => `<li><span class="grade-letter">${esc(grade)}</span> ${esc(meaning)}</li>`)
+    .join("");
+  return `<ul class="grades">${grades}</ul>`;
+}
+
 /** What the SCHL measures, as the API says it of the line « Loyer », the meaning of its grades, then the sources of the rents. */
 export function renderRentNotes(rents: readonly Rent[], response: Comparison, context: NeighbourhoodContext): string {
   const t = context.n.rents;
   const measures = response.assumptions.filter((assumption) => assumption.lines?.includes("rent") === true);
-  const grades = Object.entries(context.n.grades as Readonly<Record<string, string>>)
-    .map(([grade, meaning]) => `<li><span class="grade-letter">${esc(grade)}</span> ${esc(meaning)}</li>`)
-    .join("");
   return `<div class="detail-grid">
 <div class="block">
 <h3>${esc(t.measures)}</h3>
 <ul class="assumptions" data-rent-measures>${measures.map((assumption) => renderAssumption(assumption, context)).join("")}</ul>
 <h3>${esc(t.gradesHeading)}</h3>
 <p class="help">${esc(t.gradesLead)}</p>
-<ul class="grades">${grades}</ul>
+${renderGrades(context)}
 </div>
 <div class="block">
 <h3>${esc(t.sources)}</h3>

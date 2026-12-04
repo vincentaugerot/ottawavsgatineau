@@ -117,7 +117,7 @@
       "caption": "Les quartiers et leur loyer mensuel moyen, à {city}",
       "neighbourhood": "Quartier",
       "cityHeading": "{city}",
-      "legend": "Un point : la SCHL ne publie pas ce loyer, faute d’un échantillon assez fiable ; le simulateur ne l’estime pas. La lettre qui suit un loyer est sa cote de fiabilité."
+      "legend": "Dans les tableaux, la lettre qui suit un loyer est sa cote. Un point : la SCHL ne publie pas ce loyer, faute d’un échantillon assez fiable ; le simulateur ne l’estime pas."
     },
     "pairs": {
       "heading": "Les quartiers qui se font face",

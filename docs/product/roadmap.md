@@ -4230,6 +4230,31 @@ HardSlice à l'épreuve : rien (le site seul).
 
 - Un test de bout en bout qui touche au formulaire l'ouvre d'abord par « Modifier le foyer », sur toute page, avec ou sans foyer dans l'adresse.
 
+### 5.30 Les quartiers : le sens des cotes de la SCHL sur la liste
+
+- [x] Fait le 2026-12-04, à la demande du mainteneur.
+
+Contexte : la page `/fr/quartiers/` écrit après chaque loyer la lettre de sa cote de la SCHL (a, b, c, d), dont le sens n'est donné que par une infobulle, invisible sur un téléphone, et une phrase en bas de page dit seulement que la lettre est une cote de fiabilité. Les pages d'une ville et d'un quartier ont déjà le bloc « Les cotes de fiabilité ».
+
+Travail : au-dessus des tableaux de la liste, le même bloc : chaque lettre avec ce qu'elle veut dire, et ce que dit un point.
+
+Critères d'acceptation : chaque cote qu'un loyer de la liste reçoit de l'API est expliquée au-dessus des tableaux ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (le site seul).
+
+#### Résultat
+
+- **La liste** (`Neighbourhoods.astro`) : une section « Les cotes de fiabilité » entre les paires et les tableaux, avec la phrase de la SCHL (`rents.gradesLead`), les quatre cotes et la légende des tableaux, qui ne quitte plus le bas de la page. `list.legend` dit maintenant : « Dans les tableaux, la lettre qui suit un loyer est sa cote. Un point : … » (et en anglais).
+- **Le rendu** (`neighbourhoods/render.ts`) : `renderGrades`, la liste des cotes, que reprend aussi `renderRentNotes` des pages d'une ville et d'un quartier.
+- **Le style** (`neighbourhoods.css`) : les cotes en colonnes à partir de la largeur de deux.
+- **Les tests** : `renderGrades` et sa reprise par `renderRentNotes` ; de bout en bout, chaque cote d'un loyer de l'API expliquée au-dessus du premier tableau.
+- Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build` (112 pages), `test` (1 310 tests), `e2e` et `lighthouse` (13 pages, chacune dans son budget ; liste des quartiers : performance 100, CLS 0) : code 0. Une première passe de `e2e` (un test du clavier de l'accueil, l'îlot pas prêt en 5 s) et de `lighthouse` (temps de blocage de l'accueil et des sources) a échoué sur une machine chargée par une autre session (charge moyenne de 10) ; relancés, les fichiers `accessibility` et `neighbourhoods` (94 tests) et `lighthouse` passent.
+- HardSlice : rien de neuf ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- Rien.
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; la contre-vérification complète ne la retient pas (complément de D3 du 2026-11-30).

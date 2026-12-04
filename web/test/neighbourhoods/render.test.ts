@@ -5,6 +5,7 @@ import {
   lineOf,
   placeMeta,
   renderEdition,
+  renderGrades,
   renderNeighbourhoodList,
   renderPairList,
   renderPairRents,
@@ -113,6 +114,16 @@ describe("the list of the neighbourhoods of a city", () => {
   it("writes a dot where the SCHL does not publish a rent, and says so to a screen reader", () => {
     const row = html.slice(html.indexOf('data-neighbourhood-row="centre-ville"'));
     expect(row.match(/<span class="visually-hidden">Non publié<\/span>/g)).toHaveLength(2);
+  });
+});
+
+describe("the grades of the SCHL", () => {
+  it("writes each letter with what it means, for the list of the neighbourhoods as for the page of a place (task 5.30)", () => {
+    const html = renderGrades(context);
+    expect(html).toBe(
+      '<ul class="grades"><li><span class="grade-letter">a</span> excellente</li><li><span class="grade-letter">b</span> très bonne</li><li><span class="grade-letter">c</span> bonne</li><li><span class="grade-letter">d</span> passable, à utiliser avec prudence</li></ul>',
+    );
+    expect(renderRentNotes(centreVille.rents, response, context)).toContain(html);
   });
 });
 

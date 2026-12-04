@@ -117,7 +117,7 @@
       "caption": "The neighbourhoods and their average monthly rent, in {city}",
       "neighbourhood": "Neighbourhood",
       "cityHeading": "{city}",
-      "legend": "A dot: CMHC does not publish this rent, its sample not being reliable enough; the simulator does not estimate it. The letter after a rent is its reliability grade."
+      "legend": "In the tables, the letter after a rent is its grade. A dot: CMHC does not publish this rent, its sample not being reliable enough; the simulator does not estimate it."
     },
     "pairs": {
       "heading": "The neighbourhoods that face each other",
