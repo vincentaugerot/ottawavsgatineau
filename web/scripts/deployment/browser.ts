@@ -5,12 +5,12 @@
 import { chromium } from "@playwright/test";
 import type { CheckResult, Deployment } from "./checks.ts";
 
-/** Opens each page in Chromium with the password of the site, and the home page with the query of its first household type. */
+/** Opens each page in Chromium, and the home page with the query of its first household type. */
 export async function verifyInBrowser(deployment: Deployment, paths: readonly string[]): Promise<CheckResult[]> {
   const results: CheckResult[] = [];
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
   try {
-    const context = await browser.newContext({ httpCredentials: { username: deployment.user, password: deployment.password } });
+    const context = await browser.newContext();
     // Every violation of the policy, as the browser reports it to the page, kept until the check reads it.
     await context.addInitScript(() => {
       const violations: string[] = [];

@@ -1,6 +1,6 @@
 # Le déploiement sur Railway
 
-Ce que le dépôt prépare (tâche 5.14) et ce que le mainteneur fait, pas à pas, pour mettre l'API et le site en ligne sur leurs domaines, le site fermé par un mot de passe et l'indexation fermée jusqu'au lancement (D9 et son complément du 2026-11-28, `../architecture.md`). Aucun secret n'est écrit ici ni dans le dépôt : chacun vit dans Railway ou dans les secrets de GitHub.
+Ce que le dépôt prépare (tâche 5.14) et ce que le mainteneur fait, pas à pas, pour mettre l'API et le site en ligne sur leurs domaines, l'indexation fermée jusqu'au lancement (D9 et ses compléments, `../architecture.md`). Le site, d'abord fermé par un mot de passe (complément du 2026-11-28), est ouvert depuis que le dépôt est public (complément du 2026-12-04). Aucun secret n'est écrit ici ni dans le dépôt : chacun vit dans Railway ou dans les secrets de GitHub.
 
 ## Ce que le dépôt fournit
 
@@ -9,7 +9,7 @@ Ce que le dépôt prépare (tâche 5.14) et ce que le mainteneur fait, pas à pa
 | `Dockerfile`, `.dockerignore` | L'image de l'API : la solution publiée en Release avec les analyseurs de HardSlice, les données de `data/` embarquées, le runtime ASP.NET Core sous son utilisateur sans privilège, le port de `PORT` (8080 sans lui). |
 | `src/OttawaVsGatineau/appsettings.Production.json` | L'origine du site permise par CORS, `https://ottawavsgatineau.com`. |
 | `src/OttawaVsGatineau/Shared/Http/` | L'adresse du visiteur derrière le proxy de Railway (`ForwardedHeadersSettings`, allumée par `ForwardedHeaders__RailwayEdge` sur Railway seulement), la compression des réponses (Brotli, gzip), le contrôle de santé `GET /health`. |
-| `web/deploy/Dockerfile`, `web/deploy/Caddyfile` | L'image du site : Caddy et les fichiers de `web/dist/`. Le contrôle de santé `/health`, les autres hôtes redirigés en 301 vers le domaine avec leur chemin, la racine vers `/fr/`, le mot de passe sur toute autre adresse, les en-têtes de sécurité et la politique de contenu, le cache (un an pour `_astro/`, revalidé pour les pages), la compression, la page 404 avec son statut. |
+| `web/deploy/Dockerfile`, `web/deploy/Caddyfile` | L'image du site : Caddy et les fichiers de `web/dist/`. Le contrôle de santé `/health`, les autres hôtes redirigés en 301 vers le domaine avec leur chemin, la racine vers `/fr/`, les en-têtes de sécurité et la politique de contenu, le cache (un an pour `_astro/`, revalidé pour les pages), la compression, la page 404 avec son statut. |
 | `.railway/railway.ts` | Le projet Railway `ottawavsgatineau` en Infrastructure as Code : les services `api` et `site`, leur région (`us-east4`), leurs domaines, leur contrôle de santé, leurs variables hors secrets (chacun marqué `preserve()`). Railway ne le lit jamais pendant un déploiement : le mainteneur l'applique à la main. |
 | `.github/workflows/web.yml` | À chaque push et chaque pull request, la répétition du déploiement (les deux images lancées sur le runner et vérifiées). Sur `main`, une fois `DEPLOY` allumé, le build du site pour son domaine, son envoi au service `site` (`railway up`), l'attente du nouveau déploiement, puis la vérification sur les domaines ; chaque jour à 5 h 30 UTC aussi, pour que le niveau du jour des citations suive la date. |
 | `web/scripts/verify-deployment.ts` | La vérification après un déploiement (`pnpm --dir web deployment:verify`), et `web/scripts/rehearse-deployment.ts` sa répétition locale (`pnpm --dir web deployment:rehearse`, Docker requis). |
@@ -79,15 +79,12 @@ Pas à pas, pour refaire la base :
 
    ```text
    railway variables --service api --set 'ConnectionStrings__Database=<la chaîne de connexion de la section 1>'
-   railway variables --service site --set 'SITE_USER=<un nom>'
-   railway variables --service site --set 'SITE_PASSWORD_HASH=<son empreinte>'
    ```
 
-   L'empreinte du mot de passe du site : `docker run --rm caddy:2.10.2-alpine caddy hash-password --plaintext '<le mot de passe>'` (ou `caddy hash-password` sans Docker). Chaque valeur entre guillemets simples : l'empreinte commence par `$2a$`, que le shell remplacerait entre guillemets doubles, et le mot de passe de la base peut contenir un `!`. Sans `SITE_USER` ni `SITE_PASSWORD_HASH`, Caddy refuse de démarrer : le site ne s'ouvre jamais par erreur.
+   La valeur entre guillemets simples : le mot de passe de la base peut contenir un `!`, que le shell interpréterait entre guillemets doubles.
 
 5. Dans les réglages du dépôt sur GitHub (Settings, Secrets and variables, Actions) :
    - le secret `RAILWAY_TOKEN` : un jeton de projet de l'environnement `production` (Railway, Project Settings, Tokens) ;
-   - les secrets `SITE_USER` et `SITE_PASSWORD` (le mot de passe en clair, que seule la vérification lit, jamais affiché dans un journal) ;
    - la variable `DEPLOY` à `true`, qui allume le job `deploy` de `web.yml`. Sans elle, `web.yml` construit, teste et répète le déploiement, sans rien envoyer.
 
 ## 3. Les domaines (P6)
@@ -105,12 +102,11 @@ Pas à pas, pour refaire la base :
 2. La vérification se lance aussi à la main, depuis un clone :
 
    ```text
-   SITE_USER=<le nom> SITE_PASSWORD=<le mot de passe> \
    OTHER_SITE_URLS=https://www.ottawavsgatineau.com \
    pnpm --dir web deployment:verify
    ```
 
-   Elle contrôle le site fermé par son mot de passe, chaque sorte de page (son statut, sa compression, ses en-têtes, `noindex`, aucun script d'un tiers), la page 404 et son statut, la racine, HTTPS, les redirections et le contrôle de santé sur chaque autre hôte, `robots.txt`, puis l'API (sa santé, CORS pour l'origine du site et pour aucune autre, le prévol de `POST /waitlist`, un 400 de `POST /waitlist` qui n'écrit rien), puis dans Chromium chaque sorte de page sans violation de sa politique de contenu et le simulateur qui calcule par l'API. `VERIFY_BROWSER=0` laisse Chromium de côté.
+   Elle contrôle le site ouvert sans mot de passe, chaque sorte de page (son statut, sa compression, ses en-têtes, `noindex`, aucun script d'un tiers), la page 404 et son statut, la racine, HTTPS, les redirections et le contrôle de santé sur chaque autre hôte, `robots.txt`, puis l'API (sa santé, CORS pour l'origine du site et pour aucune autre, le prévol de `POST /waitlist`, un 400 de `POST /waitlist` qui n'écrit rien), puis dans Chromium chaque sorte de page sans violation de sa politique de contenu et le simulateur qui calcule par l'API. `VERIFY_BROWSER=0` laisse Chromium de côté.
 
 3. **Une vérification à la main, une seule fois** : que le proxy de Railway réécrit bien `X-Forwarded-For` devant cette API comme devant celle de SideHub. Envoyer 130 requêtes d'une même machine en écrivant à chacune une adresse différente dans l'en-tête :
 
@@ -125,4 +121,5 @@ Pas à pas, pour refaire la base :
 - **Chaque push sur `main`** redéploie le site, et l'API si le commit touche `src/`, `data/` ou ce que l'image lit. Une réponse de l'API qui change exprès se voit dans les tests des réponses de 2026 (5.2) avant d'arriver là.
 - **Chaque jour**, `web.yml` reconstruit et redéploie le site. GitHub suspend une planification après 60 jours sans activité du dépôt : un push la réveille.
 - **Un retour arrière** : redéployer un déploiement précédent depuis le tableau de bord de Railway (Deployments, Redeploy), pour l'un ou l'autre service.
-- **Le lancement** (5.15) retire le mot de passe du site, dans le commit qui ouvre l'indexation : le bloc `basic_auth` du `Caddyfile`, `SITE_USER` et `SITE_PASSWORD_HASH` de `railway.ts` puis de Railway, les secrets `SITE_USER` et `SITE_PASSWORD` de GitHub et ce que la vérification en lit.
+- **Le mot de passe du site** a été retiré le 2026-12-04, quand le dépôt est devenu public (complément de D9) : le bloc `basic_auth` du `Caddyfile`, `SITE_USER` et `SITE_PASSWORD_HASH` de `railway.ts` et de Railway, les secrets `SITE_USER` et `SITE_PASSWORD` de GitHub et ce que la vérification en lisait.
+- **Le lancement** (5.15) ouvre l'indexation.

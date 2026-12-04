@@ -119,7 +119,7 @@ jobs:
   deploy:
     # The site to the service site of Railway, then the verification on the domains. Only on main, and only once the maintainer has
     # set the variable DEPLOY of the repository to true, with the secrets RAILWAY_TOKEN (a project token of the environment
-    # production, P5), SITE_USER and SITE_PASSWORD (the password of the closed site, read by the verification alone).
+    # production, P5).
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY == 'true' }}
     needs: [site, rehearsal]
     runs-on: ubuntu-24.04
@@ -163,13 +163,10 @@ jobs:
       # Railway routes the domain to the new deployment once its health check passes: wait until the home page served is the one of
       # this build, byte for byte, five minutes at most.
       - name: Wait for the new deployment
-        env:
-          SITE_USER: ${{ secrets.SITE_USER }}
-          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
         run: |
           served="$RUNNER_TEMP/served.html"
           for attempt in $(seq 60); do
-            if curl --silent --fail --user "$SITE_USER:$SITE_PASSWORD" --output "$served" "$SITE_URL/fr/" && cmp --silent "$served" web/dist/fr/index.html; then
+            if curl --silent --fail --output "$served" "$SITE_URL/fr/" && cmp --silent "$served" web/dist/fr/index.html; then
               echo "The site serves the home page of this build."
               exit 0
             fi
@@ -180,8 +177,6 @@ jobs:
 
       - name: Verify the deployment on the domains
         env:
-          SITE_USER: ${{ secrets.SITE_USER }}
-          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           API_URL: ${{ env.PUBLIC_API_URL }}
           OTHER_SITE_URLS: https://www.ottawavsgatineau.com
         run: pnpm --dir web deployment:verify

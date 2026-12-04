@@ -7,18 +7,15 @@ import { cspSources, onePagePerKind, sitemapPaths, verifyDeployment, type CheckR
 const deployment: Deployment = {
   site: "https://site.example",
   api: "https://api.example",
-  user: "apercu",
-  password: "secret",
   otherOrigins: ["https://other.example"],
 };
 
-const authorization = `Basic ${Buffer.from("apercu:secret").toString("base64")}`;
 const policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.example; frame-ancestors 'none'";
 const pagePaths = ["/fr/", "/fr/foyers-types/", "/fr/foyers-types/personne-seule/", "/fr/methode/", "/fr/methode/sources/"];
 
 /** What a deployment answers, as the server of web/deploy/Caddyfile and the API answer it; each defect changes one answer. */
 interface Behaviour {
-  open: boolean;
+  closed: boolean;
   notFoundStatus: number;
   robots: string;
   policy: string;
@@ -31,7 +28,7 @@ interface Behaviour {
 }
 
 const sound: Behaviour = {
-  open: false,
+  closed: false,
   notFoundStatus: 404,
   robots: "User-agent: *\nDisallow: /\n",
   policy,
@@ -47,7 +44,6 @@ function served(behaviour: Behaviour): Fetch {
   return async (url, init) => {
     const target = new URL(url);
     const headers = new Headers(init?.headers);
-    const authorized = behaviour.open || headers.get("authorization") === authorization;
     const html = (status: number, body: string): Response =>
       new Response(body, {
         status,
@@ -96,7 +92,7 @@ function served(behaviour: Behaviour): Fetch {
     if (target.pathname === "/") {
       return new Response(null, { status: 302, headers: { Location: "/fr/" } });
     }
-    if (!authorized) {
+    if (behaviour.closed) {
       return new Response(null, { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Ottawa vs Gatineau"' } });
     }
     if (target.pathname === "/sitemap.xml") {
@@ -125,8 +121,8 @@ describe("the verification of a deployment", () => {
 
     expect(results.filter((result) => !result.ok)).toEqual([]);
     expect(results.map((result) => result.name)).toEqual([
-      "site: health check, without the password",
-      "site: closed by its password",
+      "site: health check",
+      "site: open without a password",
       "site: the root leads to /fr/",
       "site: the site map",
       "site: a page of the kind home, /fr/",
@@ -138,7 +134,7 @@ describe("the verification of a deployment", () => {
       "site: an unknown address answered with the page 404 and its status",
       "site: robots.txt keeps every crawler out",
       "site: HTTP redirected to HTTPS",
-      "site: the health check on https://other.example, neither redirected nor closed",
+      "site: the health check on https://other.example, not redirected",
       "site: https://other.example redirected with its path",
       "API: health check",
       "API: a read from the site, its CORS and its compression",
@@ -148,8 +144,11 @@ describe("the verification of a deployment", () => {
     ]);
   });
 
-  it("fails a site open without its password", async () => {
-    expect((await failuresOf({ open: true })).map((result) => result.name)).toEqual(["site: closed by its password"]);
+  it("fails a site still closed by a password", async () => {
+    const failures = await failuresOf({ closed: true });
+
+    expect(failures.map((result) => result.name)).toContain("site: open without a password");
+    expect(failures[0]?.detail).toBe("Status 401, expected 200.");
   });
 
   it("fails a page 404 served with the status 200", async () => {
@@ -194,7 +193,7 @@ describe("the verification of a deployment", () => {
 
   it("fails another host that is not redirected, and a health check redirected on it", async () => {
     expect((await failuresOf({ otherHostRedirect: false })).map((result) => result.name)).toEqual(["site: https://other.example redirected with its path"]);
-    expect((await failuresOf({ healthRedirected: true })).map((result) => result.name)).toEqual(["site: the health check on https://other.example, neither redirected nor closed"]);
+    expect((await failuresOf({ healthRedirected: true })).map((result) => result.name)).toEqual(["site: the health check on https://other.example, not redirected"]);
   });
 
   it("fails an API that answers every origin", async () => {

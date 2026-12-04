@@ -5,10 +5,9 @@
 // It builds the two images that Railway runs, that of the API (Dockerfile of the solution) and that of the site (web/deploy/), from
 // this commit; builds the site into dist-deployment/ against the API of this commit (scripts/api-process.ts), as web.yml builds it,
 // with PUBLIC_API_URL at the container of the API; starts both containers with the settings of Railway (.railway/railway.ts), the
-// site closed by a password of this run alone; then runs the verification after a deployment (scripts/verify-deployment.ts) on them,
+// site open as on Railway; then runs the verification after a deployment (scripts/verify-deployment.ts) on them,
 // in Chromium too. The site answers at http://localhost:<port>, and http://127.0.0.1:<port> stands for another host, redirected to it.
 // It removes the containers and their images, and exits with 1 when a check fails. It needs Docker.
-import { randomBytes } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,7 +18,6 @@ import { verify } from "./verify-deployment.ts";
 
 const web = fileURLToPath(new URL("../", import.meta.url));
 const outDir = join(web, "dist-deployment");
-const caddyImage = "caddy:2.10.2-alpine";
 const startTimeoutSeconds = 60;
 
 process.exit(await main());
@@ -29,8 +27,6 @@ async function main(): Promise<number> {
   const [sitePort, apiPort] = [await freePort(), await freePort()];
   const site = `http://localhost:${sitePort}`;
   const api = `http://localhost:${apiPort}`;
-  const user = "apercu";
-  const password = randomBytes(18).toString("base64url");
   const stage = mkdtempSync(join(tmpdir(), "ovg-site-"));
   let buildApi: RunningApi | undefined;
   const cleanup = (): void => {
@@ -71,12 +67,10 @@ async function main(): Promise<number> {
     cpSync(join(web, "deploy"), stage, { recursive: true });
     cpSync(outDir, join(stage, "dist"), { recursive: true });
     await must(run("docker", ["build", "--quiet", "--tag", `${run_}-site`, stage], process.env), "the image of the site did not build.");
-    const hash = execFileSync("docker", ["run", "--rm", caddyImage, "caddy", "hash-password", "--plaintext", password], { encoding: "utf8" }).trim();
     await must(
       run("docker", [
         "run", "--detach", "--name", `${run_}-site`, "--publish", `127.0.0.1:${sitePort}:8080`,
         "--env", "PORT=8080", "--env", "SITE_HOST=localhost", "--env", `SITE_ORIGIN=${site}`, "--env", `API_ORIGIN=${api}`,
-        "--env", `SITE_USER=${user}`, "--env", `SITE_PASSWORD_HASH=${hash}`,
         `${run_}-site`,
       ], process.env),
       "the container of the site did not start.",
@@ -85,7 +79,7 @@ async function main(): Promise<number> {
     await waitForHealth(`${api}/health`, `${run_}-api`);
     await waitForHealth(`${site}/health`, `${run_}-site`);
     console.log(`rehearse-deployment: the site at ${site}, the API at ${api}.`);
-    const passed = await verify({ site, api, user, password, otherOrigins: [`http://127.0.0.1:${sitePort}`] }, true);
+    const passed = await verify({ site, api, otherOrigins: [`http://127.0.0.1:${sitePort}`] }, true);
     if (!passed) {
       for (const container of [`${run_}-site`, `${run_}-api`]) {
         console.error(`rehearse-deployment: the last lines of ${container}:`);

@@ -1,19 +1,16 @@
-// The verification of a deployment of the site and the API (task 5.14), read over HTTP as a visitor reads them: the site closed by its
-// password, each kind of page served with its headers, the page 404 with its status, the redirects, the indexing closed, and the API
-// with its health, its CORS for the origin of the site and a 400 of POST /waitlist that writes nothing. scripts/verify-deployment.ts
-// runs it on the domains after each deployment (web.yml), scripts/rehearse-deployment.ts on the two images started on this machine.
-// Each check gives its verdict and what it read: none stops the others.
+// The verification of a deployment of the site and the API (task 5.14), read over HTTP as a visitor reads them: the site open without
+// a password (complement of D9 of 2026-12-04), each kind of page served with its headers, the page 404 with its status, the
+// redirects, the indexing closed, and the API with its health, its CORS for the origin of the site and a 400 of POST /waitlist that
+// writes nothing. scripts/verify-deployment.ts runs it on the domains after each deployment (web.yml), scripts/rehearse-deployment.ts
+// on the two images started on this machine. Each check gives its verdict and what it read: none stops the others.
 import { kindOf, type PageKind } from "../../perf/kinds.ts";
 
-/** What a deployment is: the origins of the site and of the API, the password of the site, and the hosts redirected to the site. */
+/** What a deployment is: the origins of the site and of the API, and the hosts redirected to the site. */
 export interface Deployment {
   /** The origin of the site, such as https://ottawavsgatineau.com. */
   readonly site: string;
   /** The origin of the API, such as https://api.ottawavsgatineau.com. */
   readonly api: string;
-  /** The user and the password of the site while it is closed (complement of D9 of 2026-11-28). */
-  readonly user: string;
-  readonly password: string;
   /** Other origins of the site, each redirected to `site` with its path, such as https://www.ottawavsgatineau.com. */
   readonly otherOrigins: readonly string[];
 }
@@ -40,26 +37,23 @@ export async function verifyDeployment(deployment: Deployment, fetch: Fetch): Pr
       results.push({ name, ok: false, detail: error instanceof Error ? error.message : String(error) });
     }
   };
-  const authorization = `Basic ${Buffer.from(`${deployment.user}:${deployment.password}`).toString("base64")}`;
   const page = (path: string, headers: Record<string, string> = {}): Promise<Response> =>
-    fetch(new URL(path, deployment.site).href, { headers: { Authorization: authorization, "Accept-Encoding": "gzip", ...headers }, redirect: "manual" });
+    fetch(new URL(path, deployment.site).href, { headers: { "Accept-Encoding": "gzip", ...headers }, redirect: "manual" });
 
-  await check("site: health check, without the password", async () => {
+  await check("site: health check", async () => {
     const response = await fetch(new URL("/health", deployment.site).href, { redirect: "manual" });
     expectStatus(response, 200);
     return "200";
   });
 
-  await check("site: closed by its password", async () => {
+  await check("site: open without a password", async () => {
     const response = await fetch(new URL("/fr/", deployment.site).href, { redirect: "manual" });
-    expectStatus(response, 401);
-    const challenge = response.headers.get("www-authenticate") ?? "";
-    if (!/^Basic\b/i.test(challenge)) {
-      throw new Error(`401 without a Basic challenge: WWW-Authenticate is "${challenge}".`);
+    expectStatus(response, 200);
+    const challenge = response.headers.get("www-authenticate");
+    if (challenge !== null) {
+      throw new Error(`The home page asks for a password: WWW-Authenticate is "${challenge}".`);
     }
-    const wrong = await fetch(new URL("/fr/", deployment.site).href, { headers: { Authorization: `Basic ${Buffer.from(`${deployment.user}:not-the-password`).toString("base64")}` }, redirect: "manual" });
-    expectStatus(wrong, 401);
-    return "401 without the password and with a wrong one";
+    return "200, no WWW-Authenticate";
   });
 
   await check("site: the root leads to /fr/", async () => {
@@ -142,8 +136,8 @@ export async function verifyDeployment(deployment: Deployment, fetch: Fetch): Pr
   }
 
   for (const origin of deployment.otherOrigins) {
-    // The health check of Railway calls /health on a host of its own: never redirected, never asked for the password.
-    await check(`site: the health check on ${origin}, neither redirected nor closed`, async () => {
+    // The health check of Railway calls /health on a host of its own: never redirected.
+    await check(`site: the health check on ${origin}, not redirected`, async () => {
       const response = await fetch(new URL("/health", origin).href, { redirect: "manual" });
       expectStatus(response, 200);
       return "200";

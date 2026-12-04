@@ -48,10 +48,6 @@ export default defineRailway(() => {
       SITE_HOST: site,
       SITE_ORIGIN: `https://${site}`,
       API_ORIGIN: `https://${api}`,
-      // The password of the site until its launch (complement of D9 of 2026-11-28): the user, and the bcrypt hash of its password
-      // (caddy hash-password), set by the maintainer on Railway, never here. The launch (task 5.15) removes both.
-      SITE_USER: preserve(),
-      SITE_PASSWORD_HASH: preserve(),
     },
   });
 
