@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste Sport : le résultat d’un foyer</title>
+<meta name="description" content="Maquette, piste Sport : le résultat du navetteur vers Ottawa, ses postes, leur calcul, sa trésorerie et le formulaire du foyer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&amp;family=Albert+Sans:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="slab">
+  <div class="container">
+    <p class="slab__notice">Site indépendant, sans lien avec les gouvernements du Canada, de l’Ontario ou du Québec, ni les villes d’Ottawa et de Gatineau.</p>
+    <nav class="slab__nav" aria-label="Principale">
+      <a class="slab__mark" href="index.html" aria-label="Ottawa vs Gatineau, accueil">Ottawa vs Gatineau</a>
+      <ul class="slab__links"><li><a href="resultat.html" aria-current="page">Comparer</a></li><li><a href="foyer-type.html">Foyers types</a></li><li><a href="quartiers.html">Quartiers</a></li><li><a href="https://ottawavsgatineau.com/fr/au-dela-de-l-argent/">Au-delà de l’argent</a></li><li><a href="https://ottawavsgatineau.com/fr/methode/">Méthode et sources</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="who" aria-labelledby="hero-h">
+    <div class="container who__grid">
+      <div>
+        <h1 id="hero-h" class="who__h1">Ce qu’il vous reste à Ottawa et à Gatineau</h1>
+        <p class="who__sentence"><span class="who__label">Votre foyer :</span> Une personne, 55&nbsp;000&nbsp;$ par an, employeur à Ottawa, au bureau en transport en commun, 2 jours de télétravail par semaine. Une chambre, moyenne de la ville à Ottawa, moyenne de la ville à Gatineau, chauffage compris.</p>
+        <div class="who__actions"><button type="button" class="btn btn--primary" data-open-form="">Modifier le foyer</button></div>
+      </div>
+      <nav class="picks" aria-labelledby="picks-h"><p class="picks__label" id="picks-h">Ou partir d’un foyer type</p><ul><li><a href="https://ottawavsgatineau.com/fr/?year=2026&amp;income=55000&amp;bedrooms=one-bedroom&amp;heatingIncluded=true">Personne seule</a></li><li><a href="https://ottawavsgatineau.com/fr/?year=2026&amp;income=55000&amp;secondIncome=55000&amp;bedrooms=two-bedrooms&amp;heatingIncluded=false&amp;car=15000">Couple sans enfant</a></li><li><a href="https://ottawavsgatineau.com/fr/?year=2026&amp;income=85000&amp;secondIncome=55000&amp;child=2,5&amp;bedrooms=two-bedrooms&amp;heatingIncluded=false&amp;car=15000">Couple avec un enfant</a></li><li><a href="https://ottawavsgatineau.com/fr/?year=2026&amp;income=85000&amp;secondIncome=55000&amp;child=1,5&amp;child=3,5&amp;bedrooms=three-bedrooms-or-more&amp;heatingIncluded=false&amp;car=15000&amp;car=8000">Famille avec deux enfants en garderie</a></li><li><a href="https://ottawavsgatineau.com/fr/?year=2026&amp;income=85000&amp;secondIncome=55000&amp;child=2,5&amp;child=7&amp;child=9&amp;bedrooms=three-bedrooms-or-more&amp;heatingIncluded=false&amp;car=15000&amp;car=8000">Couple avec trois enfants</a></li><li><a href="https://ottawavsgatineau.com/fr/?year=2026&amp;income=55000&amp;workplace=ottawa&amp;bedrooms=one-bedroom&amp;heatingIncluded=true&amp;transitTeleworkDays=2" aria-current="true">Navetteur vers Ottawa</a></li><li><a href="https://ottawavsgatineau.com/fr/?year=2026&amp;income=55000&amp;workplace=gatineau&amp;bedrooms=one-bedroom&amp;heatingIncluded=true&amp;transitTeleworkDays=2">Navetteur vers Gatineau</a></li><li><a href="https://ottawavsgatineau.com/fr/?year=2026&amp;income=120000&amp;secondIncome=0&amp;child=7&amp;car=15000&amp;ottawaHomePrice=750000&amp;gatineauHomePrice=475000&amp;firstHome=false">Famille propriétaire</a></li></ul></nav>
+    </div>
+  </section>
+  <section class="verdict" aria-labelledby="verdict-h">
+    <div class="container" data-verdict="" data-sheet="navetteur" data-title="Ce qu’il vous reste en 2026 : le revenu brut, moins ce que vous payez, plus ce que vous recevez."><div class="verdict__head">
+        <h2 id="verdict-h">À Gatineau, il vous reste 1&nbsp;665&nbsp;$ de plus par an</h2>
+        <p class="lead">Ce qu’il vous reste en 2026 : le revenu brut, moins ce que vous payez, plus ce que vous recevez.</p>
+      </div>
+      <div class="board board--sheet">
+        <div class="board__score"><div class="board__cell">
+        <p class="board__city">Ottawa <span>Ontario</span></p>
+        <p class="board__fig">20&nbsp;520&nbsp;$</p>
+        <p class="board__month"><span class="time">1&nbsp;710&nbsp;$</span> par mois</p>
+        <span class="share" style="--s: 0.3731" aria-hidden="true"></span>
+      </div><div class="board__cell" data-lead="">
+        <p class="board__city">Gatineau <span>Québec</span></p>
+        <p class="board__fig">22&nbsp;186&nbsp;$</p>
+        <p class="board__month"><span class="time">1&nbsp;849&nbsp;$</span> par mois</p>
+        <span class="share" style="--s: 0.4034" aria-hidden="true"></span>
+      </div></div>
+        <p class="board__note">La barre sous chaque montant : la part du revenu brut de 55&nbsp;000&nbsp;$ qui vous reste.</p>
+      </div></div>
+  </section>
+  <section class="splits" id="postes" aria-labelledby="postes-h">
+    <div class="container">
+      <div class="splits__grid"><h2 id="postes-h">D’où vient l’écart</h2><p class="lead">Chaque poste pousse vers le côté où il vous laisse plus d’argent. Ouvrez-en un : son calcul, ses sources, ses hypothèses.</p></div>
+      <div data-splits="" data-sheet="navetteur" data-none="Garde des enfants (aucun enfant en garde) ; Auto (aucune déclarée)."><div class="splits__axis" aria-hidden="true"><span></span><span>Ottawa</span><span>Gatineau</span><span class="axis"><span>Laisse plus à Ottawa</span><span>Laisse plus à Gatineau</span></span><span></span></div>
+      <div class="split split--fixed"><div class="split__row">
+        <span class="split__name"><span class="split__title">Revenu d’emploi brut</span><span class="split__dir">Le même des deux côtés</span></span>
+        <span class="time r split__o"><span class="split__k">Ottawa</span>55&nbsp;000&nbsp;$</span><span class="time r split__g"><span class="split__k">Gatineau</span>55&nbsp;000&nbsp;$</span><span class="split__bar"><span class="bar bar--none" style="--s: 0.0000" aria-hidden="true"></span></span><span></span>
+      </div></div>
+      <details class="split" data-line="rent" open="">
+        <summary class="split__row">
+          <span class="split__name"><span class="split__title">Loyer</span><span class="split__dir">Payé, officiel</span></span>
+          <span class="time r split__o"><span class="split__k">Ottawa</span>19&nbsp;164&nbsp;$</span>
+          <span class="time r split__g"><span class="split__k">Gatineau</span>16&nbsp;320&nbsp;$</span>
+          <span class="split__bar"><span class="bar bar--gatineau" style="--s: 1.0000" aria-hidden="true"></span><span class="split__effect">2&nbsp;844&nbsp;$ de plus à Gatineau</span></span>
+          <span class="split__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="panel">
+      <div class="panel__top">
+        <p class="panel__say">Sur ce poste, il vous reste 2&nbsp;844&nbsp;$ de plus à Gatineau : vous y payez moins.</p>
+        <p class="panel__level">Payé chaque année. Confiance : <span class="level">Officiel</span></p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Le détail : Loyer">
+        <button type="button" role="tab" id="d-rent-t1" aria-controls="d-rent-p1" aria-selected="true">Le calcul</button>
+        <button type="button" role="tab" id="d-rent-t2" aria-controls="d-rent-p2" aria-selected="false" tabindex="-1">Les sources (2)</button>
+        <button type="button" role="tab" id="d-rent-t3" aria-controls="d-rent-p3" aria-selected="false" tabindex="-1">Les hypothèses (2)</button>
+      </div>
+      <section class="tabpanel is-on" role="tabpanel" id="d-rent-p1" aria-labelledby="d-rent-t1">
+        <h3 class="tabpanel__h">Le calcul</h3>
+        <div class="calc" data-calc="summary"><table class="trace"><caption>Ottawa, le calcul</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Loyer annuel du logement : 12 fois le loyer mensuel moyen de son quartier, ou de la ville, pour son nombre de chambres</th><td class="trace__form"></td><td class="time r">19&nbsp;164,00&nbsp;$</td></tr></tbody></table><table class="trace"><caption>Gatineau, le calcul</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Loyer annuel du logement : 12 fois le loyer mensuel moyen de son quartier, ou de la ville, pour son nombre de chambres</th><td class="trace__form"></td><td class="time r">16&nbsp;320,00&nbsp;$</td></tr></tbody></table></div>
+        
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-rent-p2" aria-labelledby="d-rent-t2">
+        <h3 class="tabpanel__h">Les sources (2)</h3><ul class="srcs"><li>
+        <span class="srcs__auth" title="Autorité B : la mesure sans la fixer">B</span>
+        <span class="srcs__body"><span class="srcs__pub">Société canadienne d’hypothèques et de logement</span>
+        <a href="https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&amp;GeographyId=1264&amp;CategoryLevel1=March%C3%A9%20locatif%20primaire&amp;CategoryLevel2=Loyer%20moyen%20%28%24%29&amp;ColumnField=2&amp;RowField=22">Gatineau – Loyer moyen, selon le nombre de chambres par subdivision de recensement</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité B : la mesure sans la fixer">B</span>
+        <span class="srcs__body"><span class="srcs__pub">Société canadienne d’hypothèques et de logement</span>
+        <a href="https://www03.cmhc-schl.gc.ca/hmip-pimh/fr/TableMapChart/TableMatchingCriteria?GeographyType=MetropolitanMajorArea&amp;GeographyId=1265&amp;CategoryLevel1=March%C3%A9%20locatif%20primaire&amp;CategoryLevel2=Loyer%20moyen%20%28%24%29&amp;ColumnField=2&amp;RowField=22">Ottawa – Loyer moyen, selon le nombre de chambres par subdivision de recensement</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li></ul>
+      <p class="panel__note">Autorité : A fixe la valeur, B la mesure sans la fixer, C est une source privée reconnue, D notre estimation.</p>
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-rent-p3" aria-labelledby="d-rent-t3">
+        <h3 class="tabpanel__h">Les hypothèses (2)</h3>
+        <ul class="hyp"><li>Le loyer est 12 fois le loyer mensuel moyen d'octobre 2025 de l'Enquête sur les logements locatifs de la SCHL, pour le nombre de chambres du logement : celui de tous les logements loués des immeubles locatifs d'initiative privée de trois logements ou plus, en dessous du loyer qu'un nouvel arrivant trouve affiché. Il ne change pas selon que le chauffage est compris : la SCHL ne fait aucun rajustement. À Ottawa, la moyenne de la ville, cote de fiabilité « a » ; à Gatineau, la moyenne de la ville, cote « a ».</li><li>Un quartier dont la SCHL ne publie pas le loyer pour ce nombre de chambres n'est pas proposé : le simulateur n'estime jamais un loyer que la SCHL supprime, et la moyenne de la ville reste toujours possible.</li></ul>
+      </section>
+    </div>
+      </details><details class="split" data-line="taxes-and-contributions">
+        <summary class="split__row">
+          <span class="split__name"><span class="split__title">Impôts et cotisations</span><span class="split__dir">Payé, à confirmer</span></span>
+          <span class="time r split__o"><span class="split__k">Ottawa</span>11&nbsp;139&nbsp;$</span>
+          <span class="time r split__g"><span class="split__k">Gatineau</span>12&nbsp;609&nbsp;$</span>
+          <span class="split__bar"><span class="bar bar--ottawa" style="--s: 0.5171" aria-hidden="true"></span><span class="split__effect">1&nbsp;471&nbsp;$ de plus à Ottawa</span></span>
+          <span class="split__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="panel">
+      <div class="panel__top">
+        <p class="panel__say">Sur ce poste, il vous reste 1&nbsp;471&nbsp;$ de plus à Ottawa : vous y payez moins.</p>
+        <p class="panel__level">Payé chaque année. Confiance : <span class="level">À confirmer</span></p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Le détail : Impôts et cotisations">
+        <button type="button" role="tab" id="d-taxes-and-contributions-t1" aria-controls="d-taxes-and-contributions-p1" aria-selected="true">Le calcul</button>
+        <button type="button" role="tab" id="d-taxes-and-contributions-t2" aria-controls="d-taxes-and-contributions-p2" aria-selected="false" tabindex="-1">Les sources (15)</button>
+        <button type="button" role="tab" id="d-taxes-and-contributions-t3" aria-controls="d-taxes-and-contributions-p3" aria-selected="false" tabindex="-1">Les hypothèses (0)</button>
+      </div>
+      <section class="tabpanel is-on" role="tabpanel" id="d-taxes-and-contributions-p1" aria-labelledby="d-taxes-and-contributions-t1">
+        <h3 class="tabpanel__h">Le calcul</h3>
+        <div class="calc" data-calc="summary"><table class="trace"><caption>Ottawa, les lignes qui comptent</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr class="trace__total"><th scope="row">Cotisations retenues sur le salaire</th><td class="trace__form"></td><td class="time r">3&nbsp;960,75&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Impôts sur le revenu</th><td class="trace__form">T1, 43500</td><td class="time r">7&nbsp;177,97&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Impôts et cotisations</th><td class="trace__form"></td><td class="time r">11&nbsp;138,72&nbsp;$</td></tr></tbody></table><table class="trace"><caption>Gatineau, les lignes qui comptent</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr class="trace__total"><th scope="row">Cotisations retenues sur le salaire</th><td class="trace__form"></td><td class="time r">4&nbsp;015,75&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Impôts sur le revenu</th><td class="trace__form"></td><td class="time r">8&nbsp;593,49&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Impôts et cotisations</th><td class="trace__form"></td><td class="time r">12&nbsp;609,24&nbsp;$</td></tr></tbody></table></div>
+        <div class="calc" data-calc="all" hidden=""><table class="trace"><caption>Ottawa, toutes les lignes</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC</th><td class="trace__form">T1, annexe 8, partie 3, ligne 7</td><td class="time r">51&nbsp;500,00&nbsp;$</td></tr><tr><th scope="row">Gains soumis aux deuxièmes cotisations supplémentaires au RPC</th><td class="trace__form">T1, annexe 8, partie 3, ligne 4</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Cotisation de base au RPC</th><td class="trace__form">T1, annexe 8, partie 3, ligne 11</td><td class="time r">2&nbsp;549,25&nbsp;$</td></tr><tr><th scope="row">Première cotisation supplémentaire au RPC</th><td class="trace__form">T1, annexe 8, partie 3, ligne 12</td><td class="time r">515,00&nbsp;$</td></tr><tr><th scope="row">Deuxième cotisation supplémentaire au RPC</th><td class="trace__form">T1, annexe 8, partie 3, ligne 22</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Rémunération assurable</th><td class="trace__form">T1, 31200 (case 24 du T4)</td><td class="time r">55&nbsp;000,00&nbsp;$</td></tr><tr><th scope="row">Cotisation de l'employé à l'assurance-emploi</th><td class="trace__form">T1, 31200 (case 18 du T4)</td><td class="time r">896,50&nbsp;$</td></tr><tr><th scope="row">Revenus d'emploi</th><td class="trace__form">T1, 10100</td><td class="time r">55&nbsp;000,00&nbsp;$</td></tr><tr><th scope="row">Déduction pour les cotisations bonifiées au RPC</th><td class="trace__form">T1, 22215</td><td class="time r">515,00&nbsp;$</td></tr><tr><th scope="row">Revenu net</th><td class="trace__form">T1, 23600</td><td class="time r">54&nbsp;485,00&nbsp;$</td></tr><tr><th scope="row">Revenu imposable</th><td class="trace__form">T1, 26000</td><td class="time r">54&nbsp;485,00&nbsp;$</td></tr><tr><th scope="row">Impôt fédéral sur le revenu imposable</th><td class="trace__form">T1, étape 5, partie A, ligne 76 (puis 40400)</td><td class="time r">7&nbsp;627,90&nbsp;$</td></tr><tr><th scope="row">Montant personnel de base</th><td class="trace__form">T1, 30000</td><td class="time r">16&nbsp;452,00&nbsp;$</td></tr><tr><th scope="row">Cotisations de base au RPC pour les revenus d'emploi</th><td class="trace__form">T1, 30800</td><td class="time r">2&nbsp;549,25&nbsp;$</td></tr><tr><th scope="row">Cotisations à l'assurance-emploi</th><td class="trace__form">T1, 31200</td><td class="time r">896,50&nbsp;$</td></tr><tr><th scope="row">Montant canadien pour emploi</th><td class="trace__form">T1, 31260</td><td class="time r">1&nbsp;501,00&nbsp;$</td></tr><tr><th scope="row">Total des montants des crédits non remboursables</th><td class="trace__form">T1, 33500</td><td class="time r">21&nbsp;398,75&nbsp;$</td></tr><tr><th scope="row">Crédits d'impôt non remboursables fédéraux</th><td class="trace__form">T1, 33800 (puis 35000)</td><td class="time r">2&nbsp;995,83&nbsp;$</td></tr><tr><th scope="row">Impôt fédéral de base</th><td class="trace__form">T1, 42900</td><td class="time r">4&nbsp;632,07&nbsp;$</td></tr><tr><th scope="row">Impôt fédéral net</th><td class="trace__form">T1, 42000</td><td class="time r">4&nbsp;632,07&nbsp;$</td></tr><tr><th scope="row">Impôt de l'Ontario sur le revenu imposable</th><td class="trace__form">ON428, partie A, ligne 8 (puis 51)</td><td class="time r">2&nbsp;775,85&nbsp;$</td></tr><tr><th scope="row">Montant personnel de base de l'Ontario</th><td class="trace__form">ON428, 58040 (ligne 9)</td><td class="time r">12&nbsp;989,00&nbsp;$</td></tr><tr><th scope="row">Cotisations de base au RPC</th><td class="trace__form">ON428, 58240 (ligne 19)</td><td class="time r">2&nbsp;549,25&nbsp;$</td></tr><tr><th scope="row">Cotisations à l'assurance-emploi</th><td class="trace__form">ON428, 58300 (ligne 21)</td><td class="time r">896,50&nbsp;$</td></tr><tr><th scope="row">Total des montants des crédits non remboursables de l'Ontario</th><td class="trace__form">ON428, 58800 (ligne 44)</td><td class="time r">16&nbsp;434,75&nbsp;$</td></tr><tr><th scope="row">Crédits d'impôt non remboursables de l'Ontario</th><td class="trace__form">ON428, 58840 (ligne 46), puis 61500 (ligne 50)</td><td class="time r">829,95&nbsp;$</td></tr><tr><th scope="row">Impôt de l'Ontario après les crédits non remboursables</th><td class="trace__form">ON428, partie C, ligne 53 (puis 61, 62 et 65)</td><td class="time r">1&nbsp;945,90&nbsp;$</td></tr><tr><th scope="row">Surtaxe de l'Ontario</th><td class="trace__form">ON428, partie C, lignes 66 à 68</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Impôt de l'Ontario avant la réduction</th><td class="trace__form">ON428, partie C, ligne 69 (puis 71 et 73)</td><td class="time r">1&nbsp;945,90&nbsp;$</td></tr><tr><th scope="row">Réduction de l'impôt de l'Ontario</th><td class="trace__form">ON428, partie C, lignes 74 à 80</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Impôt de l'Ontario après la réduction</th><td class="trace__form">ON428, partie C, ligne 81 (puis 83 et 84)</td><td class="time r">1&nbsp;945,90&nbsp;$</td></tr><tr><th scope="row">Crédit maximal admissible du CIPFR</th><td class="trace__form">ON428-A, ligne 5 (puis 14)</td><td class="time r">875,00&nbsp;$</td></tr><tr><th scope="row">Revenu net rajusté du CIPFR</th><td class="trace__form">ON428-A, ligne 13 (puis 15)</td><td class="time r">54&nbsp;485,00&nbsp;$</td></tr><tr><th scope="row">Réduction du CIPFR selon le revenu</th><td class="trace__form">ON428-A, partie A, ligne 19</td><td class="time r">1&nbsp;099,25&nbsp;$</td></tr><tr><th scope="row">Crédit d'impôt pour les personnes et les familles à faible revenu (CIPFR)</th><td class="trace__form">ON428-A, partie A, ligne 20 (puis ON428, 62140, ligne 85)</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Impôt de l'Ontario après le CIPFR</th><td class="trace__form">ON428, partie C, ligne 86 (puis 88)</td><td class="time r">1&nbsp;945,90&nbsp;$</td></tr><tr><th scope="row">Contribution-santé de l'Ontario</th><td class="trace__form">ON428, partie C, ligne 89 et sa grille</td><td class="time r">600,00&nbsp;$</td></tr><tr><th scope="row">Impôt de l'Ontario</th><td class="trace__form">ON428, partie C, ligne 90 (puis T1, 42800)</td><td class="time r">2&nbsp;545,90&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Cotisations retenues sur le salaire</th><td class="trace__form"></td><td class="time r">3&nbsp;960,75&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Impôts sur le revenu</th><td class="trace__form">T1, 43500</td><td class="time r">7&nbsp;177,97&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Impôts et cotisations</th><td class="trace__form"></td><td class="time r">11&nbsp;138,72&nbsp;$</td></tr></tbody></table><table class="trace"><caption>Gatineau, toutes les lignes</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Gains soumis aux cotisations de base et aux premières cotisations supplémentaires au RPC</th><td class="trace__form">RC381, page 5, partie 3, ligne 18</td><td class="time r">51&nbsp;500,00&nbsp;$</td></tr><tr><th scope="row">Gains soumis aux deuxièmes cotisations supplémentaires au RPC</th><td class="trace__form">RC381, page 5, partie 3, ligne 15</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Cotisation de base au RPC</th><td class="trace__form">RC381, page 5, partie 3, ligne 22</td><td class="time r">2&nbsp;549,25&nbsp;$</td></tr><tr><th scope="row">Première cotisation supplémentaire au RPC</th><td class="trace__form">RC381, page 5, partie 3, ligne 23</td><td class="time r">515,00&nbsp;$</td></tr><tr><th scope="row">Deuxième cotisation supplémentaire au RPC</th><td class="trace__form">RC381, page 5, partie 3, ligne 26</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Rémunération assurable</th><td class="trace__form">T1, annexe 10, partie C, ligne 18 (case 24 du T4)</td><td class="time r">55&nbsp;000,00&nbsp;$</td></tr><tr><th scope="row">Cotisation de l'employé à l'assurance-emploi</th><td class="trace__form">T1, annexe 10, partie C, ligne 21 (case 18 du T4)</td><td class="time r">896,50&nbsp;$</td></tr><tr><th scope="row">Paiement en trop d'assurance-emploi</th><td class="trace__form">T1, annexe 10, partie C, ligne 23 (puis T1, 45000)</td><td class="time r">181,50&nbsp;$</td></tr><tr><th scope="row">Revenus d'emploi</th><td class="trace__form">T1, 10100</td><td class="time r">55&nbsp;000,00&nbsp;$</td></tr><tr><th scope="row">Déduction pour les cotisations bonifiées au RPC</th><td class="trace__form">RC381, page 9, partie 3b, ligne 93 (puis T1, 22215)</td><td class="time r">515,00&nbsp;$</td></tr><tr><th scope="row">Revenu net</th><td class="trace__form">T1, 23600</td><td class="time r">54&nbsp;485,00&nbsp;$</td></tr><tr><th scope="row">Revenu imposable</th><td class="trace__form">T1, 26000</td><td class="time r">54&nbsp;485,00&nbsp;$</td></tr><tr><th scope="row">Impôt fédéral sur le revenu imposable</th><td class="trace__form">T1, étape 5, partie A, ligne 77 (puis 40400)</td><td class="time r">7&nbsp;627,90&nbsp;$</td></tr><tr><th scope="row">Montant personnel de base</th><td class="trace__form">T1, 30000</td><td class="time r">16&nbsp;452,00&nbsp;$</td></tr><tr><th scope="row">Cotisations de base au RPC pour les revenus d'emploi</th><td class="trace__form">RC381, page 8, partie 3b, ligne 81 (puis T1, 30800)</td><td class="time r">2&nbsp;549,25&nbsp;$</td></tr><tr><th scope="row">Cotisations à l'assurance-emploi</th><td class="trace__form">T1, annexe 10, partie C, ligne 24 (puis T1, 31200)</td><td class="time r">715,00&nbsp;$</td></tr><tr><th scope="row">Cotisations au RPAP à payer sur le revenu d'emploi</th><td class="trace__form">T1, annexe 10, partie B, ligne 17 (puis T1, 31210)</td><td class="time r">236,50&nbsp;$</td></tr><tr><th scope="row">Montant canadien pour emploi</th><td class="trace__form">T1, 31260</td><td class="time r">1&nbsp;501,00&nbsp;$</td></tr><tr><th scope="row">Total des montants des crédits non remboursables</th><td class="trace__form">T1, 33500</td><td class="time r">21&nbsp;453,75&nbsp;$</td></tr><tr><th scope="row">Crédits d'impôt non remboursables fédéraux</th><td class="trace__form">T1, 33800 (puis 35000)</td><td class="time r">3&nbsp;003,53&nbsp;$</td></tr><tr><th scope="row">Impôt fédéral de base</th><td class="trace__form">T1, 42900</td><td class="time r">4&nbsp;624,37&nbsp;$</td></tr><tr><th scope="row">Impôt fédéral net</th><td class="trace__form">T1, 42000</td><td class="time r">4&nbsp;624,37&nbsp;$</td></tr><tr><th scope="row">Abattement du Québec remboursable</th><td class="trace__form">T1, 44000</td><td class="time r">763,02&nbsp;$</td></tr><tr><th scope="row">Paiement net en trop d'assurance-emploi</th><td class="trace__form">T1, 45100 (lignes 157 à 159)</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Revenus d'emploi du Québec</th><td class="trace__form">TP-1, 101</td><td class="time r">55&nbsp;000,00&nbsp;$</td></tr><tr><th scope="row">Déduction pour travailleur</th><td class="trace__form">TP-1, grilles, grille 201, lignes 1 à 9 (puis TP-1, 201)</td><td class="time r">1&nbsp;450,00&nbsp;$</td></tr><tr><th scope="row">Déduction pour les cotisations supplémentaires au RPC</th><td class="trace__form">LE-35, partie 1.4, ligne 79 (puis TP-1, 248)</td><td class="time r">515,00&nbsp;$</td></tr><tr><th scope="row">Revenu net du Québec</th><td class="trace__form">TP-1, 275</td><td class="time r">53&nbsp;035,00&nbsp;$</td></tr><tr><th scope="row">Revenu imposable du Québec</th><td class="trace__form">TP-1, 299</td><td class="time r">53&nbsp;035,00&nbsp;$</td></tr><tr><th scope="row">Impôt du Québec sur le revenu imposable</th><td class="trace__form">TP-1, grilles, grille 401, ligne 8 (puis TP-1, 401)</td><td class="time r">7&nbsp;424,90&nbsp;$</td></tr><tr><th scope="row">Montant personnel de base du Québec</th><td class="trace__form">TP-1, 350</td><td class="time r">18&nbsp;952,00&nbsp;$</td></tr><tr><th scope="row">Réduction du montant pour personne vivant seule selon le revenu familial</th><td class="trace__form">TP-1, annexe B, partie B, ligne 31</td><td class="time r">1&nbsp;890,00&nbsp;$</td></tr><tr><th scope="row">Montant pour personne vivant seule</th><td class="trace__form">TP-1, annexe B, partie B, ligne 32 (puis 34 et TP-1, 361)</td><td class="time r">282,00&nbsp;$</td></tr><tr><th scope="row">Total des montants des crédits non remboursables du Québec</th><td class="trace__form">TP-1, 377</td><td class="time r">19&nbsp;234,00&nbsp;$</td></tr><tr><th scope="row">Crédits d'impôt non remboursables du Québec</th><td class="trace__form">TP-1, 377.1 (puis 399)</td><td class="time r">2&nbsp;692,76&nbsp;$</td></tr><tr><th scope="row">Impôt du Québec après les crédits non remboursables</th><td class="trace__form">TP-1, 413 (puis 430 et 432)</td><td class="time r">4&nbsp;732,14&nbsp;$</td></tr><tr><th scope="row">Cotisation au RQAP pour un emploi hors du Québec</th><td class="trace__form">TP-1, annexe R, partie B, ligne 44 (puis TP-1, 439)</td><td class="time r">55,00&nbsp;$</td></tr><tr><th scope="row">Cotisation au Fonds des services de santé</th><td class="trace__form">TP-1, 446</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Cotisation au régime d'assurance médicaments du Québec</th><td class="trace__form">TP-1, 447</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Impôt et cotisations du Québec</th><td class="trace__form">TP-1, 450</td><td class="time r">4&nbsp;787,14&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Cotisations retenues sur le salaire</th><td class="trace__form"></td><td class="time r">4&nbsp;015,75&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Impôts sur le revenu</th><td class="trace__form"></td><td class="time r">8&nbsp;593,49&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Impôts et cotisations</th><td class="trace__form"></td><td class="time r">12&nbsp;609,24&nbsp;$</td></tr></tbody></table></div>
+        <button type="button" class="more" data-more="Toutes les lignes (41 et 43)" aria-expanded="false">Toutes les lignes (41 et 43)</button>
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-taxes-and-contributions-p2" aria-labelledby="d-taxes-and-contributions-t2">
+        <h3 class="tabpanel__h">Les sources (15)</h3><ul class="srcs"><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Conseil de gestion de l’assurance parentale</span>
+        <a href="https://www.quebec.ca/nouvelles/actualites/details/baisse-des-taux-de-cotisation-au-regime-quebecois-dassurance-parentale-en-2026">Baisse des taux de cotisation au Régime québécois d’assurance parentale en 2026</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25f.pdf">Renseignements sur l’impôt fédéral et les prestations 2025 (5000-G)</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/foire-questions-particuliers/rajustement-montants-fonction-indexation-impot-particuliers-prestations.html">Rajustement de montants en fonction de l’indexation pour l’impôt des particuliers et les prestations</a>
+        <span class="srcs__meta">Les 3 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26f.pdf">T4127, Formules pour le calcul des retenues sur la paie, 122e édition, en vigueur le 1er janvier 2026</a>
+        <span class="srcs__meta">Les 46 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/assurance-emploi-ae/taux-cotisation-a-ae-maximums.html">Taux de cotisation à l'AE et maximums</a>
+        <span class="srcs__meta">Les 3 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/taux-imposition-tranches-revenu/annee-en-cours.html">Taux d’imposition et tranches de revenu pour l’année en cours (2026)</a>
+        <span class="srcs__meta">Les 9 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/regime-pensions-canada-rpc/taux-cotisations-rpc-maximums-exemptions.html">Taux de cotisations au RPC, les maximums et les exemptions</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/calculer-retenues/preparer-deductions/deuxieme-taux-maximums-cotisation-supplementaires-rpc.html">Taux de la deuxième cotisation supplémentaire au RPC (RPC2) et maximums</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances du Québec</span>
+        <a href="https://www.budget.finances.gouv.qc.ca/Budget/outils/depenses-fiscales/documents/AUTFR_Depenses_fiscales_2025.pdf">Dépenses fiscales, Édition 2025</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances du Québec</span>
+        <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTFR_RegimeImpot2026.pdf">Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026</a>
+        <span class="srcs__meta">Les 7 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances de l’Ontario</span>
+        <a href="https://www.ontario.ca/fr/page/credit-dimpot-pour-les-travailleurs-faible-revenu">Crédit d’impôt pour les travailleurs à faible revenu</a>
+        <span class="srcs__meta">Les 5 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Éditeur officiel du Québec</span>
+        <a href="https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2023/2023C19F.PDF">Loi modifiant la Loi sur les impôts, la Loi sur la taxe de vente du Québec et d’autres dispositions (projet de loi no 27, 2023, chapitre 19)</a>
+        <span class="srcs__meta">Les 5 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Gouvernement du Québec</span>
+        <a href="https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/revenu-maximal-assurable">Revenu maximal assurable aux fins du Régime québécois d’assurance parentale (RQAP)</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Revenu Québec</span>
+        <a href="https://www.revenuquebec.ca/documents/fr/formulaires/le/LE-35%282026-10%29.pdf">Cotisation et déduction relatives au RRQ ou au RPC, 2026 (LE-35)</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Revenu Québec</span>
+        <a href="https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.R%282025-12%29.pdf">Annexe R, Cotisation au Régime québécois d’assurance parentale (RQAP), 2025 (TP-1.D.R)</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li></ul>
+      <p class="panel__note">Autorité : A fixe la valeur, B la mesure sans la fixer, C est une source privée reconnue, D notre estimation.</p>
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-taxes-and-contributions-p3" aria-labelledby="d-taxes-and-contributions-t3">
+        <h3 class="tabpanel__h">Les hypothèses (0)</h3>
+        <p>Aucune hypothèse propre à ce poste.</p>
+      </section>
+    </div>
+      </details><details class="split" data-line="benefits">
+        <summary class="split__row">
+          <span class="split__name"><span class="split__title">Allocations et crédits remboursables</span><span class="split__dir">Reçu, à confirmer</span></span>
+          <span class="time r split__o"><span class="split__k">Ottawa</span>514&nbsp;$</span>
+          <span class="time r split__g"><span class="split__k">Gatineau</span>967&nbsp;$</span>
+          <span class="split__bar"><span class="bar bar--gatineau" style="--s: 0.1593" aria-hidden="true"></span><span class="split__effect">453&nbsp;$ de plus à Gatineau</span></span>
+          <span class="split__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="panel">
+      <div class="panel__top">
+        <p class="panel__say">Sur ce poste, il vous reste 453&nbsp;$ de plus à Gatineau : vous y recevez plus.</p>
+        <p class="panel__level">Reçu chaque année. Confiance : <span class="level">À confirmer</span></p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Le détail : Allocations et crédits remboursables">
+        <button type="button" role="tab" id="d-benefits-t1" aria-controls="d-benefits-p1" aria-selected="true">Le calcul</button>
+        <button type="button" role="tab" id="d-benefits-t2" aria-controls="d-benefits-p2" aria-selected="false" tabindex="-1">Les sources (10)</button>
+        <button type="button" role="tab" id="d-benefits-t3" aria-controls="d-benefits-p3" aria-selected="false" tabindex="-1">Les hypothèses (4)</button>
+      </div>
+      <section class="tabpanel is-on" role="tabpanel" id="d-benefits-p1" aria-labelledby="d-benefits-t1">
+        <h3 class="tabpanel__h">Le calcul</h3>
+        <div class="calc" data-calc="summary"><table class="trace"><caption>Ottawa, les lignes qui comptent</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr class="trace__total"><th scope="row">Allocations et crédits remboursables reçus</th><td class="trace__form"></td><td class="time r">513,87&nbsp;$</td></tr></tbody></table><table class="trace"><caption>Gatineau, les lignes qui comptent</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr class="trace__total"><th scope="row">Allocations et crédits remboursables reçus</th><td class="trace__form"></td><td class="time r">966,95&nbsp;$</td></tr></tbody></table></div>
+        <div class="calc" data-calc="all" hidden=""><table class="trace"><caption>Ottawa, toutes les lignes</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Revenu familial net rajusté des prestations de l'ARC</th><td class="trace__form"></td><td class="time r">54&nbsp;485,00&nbsp;$</td></tr><tr><th scope="row">Montants de base de l'Allocation canadienne pour l'épicerie et les besoins essentiels (ACEBE)</th><td class="trace__form"></td><td class="time r">445,00&nbsp;$</td></tr><tr><th scope="row">Supplément pour personne seule de l'ACEBE</th><td class="trace__form"></td><td class="time r">234,00&nbsp;$</td></tr><tr><th scope="row">Réduction de l'ACEBE selon le revenu familial net rajusté</th><td class="trace__form"></td><td class="time r">402,65&nbsp;$</td></tr><tr><th scope="row">Allocation canadienne pour l'épicerie et les besoins essentiels</th><td class="trace__form"></td><td class="time r">276,35&nbsp;$</td></tr><tr><th scope="row">Revenu de travail familial de l'ACT</th><td class="trace__form">T1, annexe 6, étape 1, partie A, ligne 6 (puis ligne 16)</td><td class="time r">55&nbsp;000,00&nbsp;$</td></tr><tr><th scope="row">Revenu familial net rajusté de l'ACT</th><td class="trace__form">T1, annexe 6, étape 1, partie B, ligne 15 (puis ligne 23)</td><td class="time r">54&nbsp;485,00&nbsp;$</td></tr><tr><th scope="row">ACT de base avant la réduction</th><td class="trace__form">T1, annexe 6, étape 2, lignes 16 à 22</td><td class="time r">1&nbsp;665,00&nbsp;$</td></tr><tr><th scope="row">Réduction de l'ACT selon le revenu familial net rajusté</th><td class="trace__form">T1, annexe 6, étape 2, lignes 23 à 27</td><td class="time r">4&nbsp;063,95&nbsp;$</td></tr><tr><th scope="row">Allocation canadienne pour les travailleurs de base</th><td class="trace__form">T1, annexe 6, étape 2, ligne 28 (puis T1, ligne 45300)</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Crédit de taxe de vente de l'Ontario avant la réduction</th><td class="trace__form"></td><td class="time r">378,00&nbsp;$</td></tr><tr><th scope="row">Réduction du crédit de taxe de vente de l'Ontario</th><td class="trace__form"></td><td class="time r">1&nbsp;017,52&nbsp;$</td></tr><tr><th scope="row">Crédit de taxe de vente de l'Ontario</th><td class="trace__form"></td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Coût d'habitation du crédit de l'Ontario pour les coûts d'énergie et les impôts fonciers (CIOCEIF)</th><td class="trace__form">Feuille de calcul du CIOCEIF, étape 1</td><td class="time r">3&nbsp;832,80&nbsp;$</td></tr><tr><th scope="row">Composante coûts d'énergie du CIOCEIF</th><td class="trace__form">Feuille de calcul du CIOCEIF, étape 2</td><td class="time r">290,00&nbsp;$</td></tr><tr><th scope="row">Composante impôts fonciers du CIOCEIF</th><td class="trace__form">Feuille de calcul du CIOCEIF, étape 3</td><td class="time r">456,28&nbsp;$</td></tr><tr><th scope="row">Réduction du CIOCEIF selon le revenu</th><td class="trace__form">Feuille de calcul du CIOCEIF, étape 4, lignes B et C</td><td class="time r">508,76&nbsp;$</td></tr><tr><th scope="row">Crédit d'impôt de l'Ontario pour les coûts d'énergie et les impôts fonciers</th><td class="trace__form">Feuille de calcul du CIOCEIF, étape 4, ligne D</td><td class="time r">237,52&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Allocations et crédits remboursables reçus</th><td class="trace__form"></td><td class="time r">513,87&nbsp;$</td></tr></tbody></table><table class="trace"><caption>Gatineau, toutes les lignes</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Revenu familial net rajusté des prestations de l'ARC</th><td class="trace__form"></td><td class="time r">54&nbsp;485,00&nbsp;$</td></tr><tr><th scope="row">Montants de base de l'Allocation canadienne pour l'épicerie et les besoins essentiels (ACEBE)</th><td class="trace__form"></td><td class="time r">445,00&nbsp;$</td></tr><tr><th scope="row">Supplément pour personne seule de l'ACEBE</th><td class="trace__form"></td><td class="time r">234,00&nbsp;$</td></tr><tr><th scope="row">Réduction de l'ACEBE selon le revenu familial net rajusté</th><td class="trace__form"></td><td class="time r">402,65&nbsp;$</td></tr><tr><th scope="row">Allocation canadienne pour l'épicerie et les besoins essentiels</th><td class="trace__form"></td><td class="time r">276,35&nbsp;$</td></tr><tr><th scope="row">Revenu familial du Québec</th><td class="trace__form">TP-1, annexe P, partie C, ligne 54 (ligne 52)</td><td class="time r">53&nbsp;035,00&nbsp;$</td></tr><tr><th scope="row">Composante relative à la TVQ du crédit d'impôt pour solidarité</th><td class="trace__form">TP-1, annexe D, partie A, ligne 12</td><td class="time r">535,00&nbsp;$</td></tr><tr><th scope="row">Composante relative au logement du crédit d'impôt pour solidarité</th><td class="trace__form">TP-1, annexe D, partie A, lignes 32 et 33</td><td class="time r">746,00&nbsp;$</td></tr><tr><th scope="row">Réduction du crédit d'impôt pour solidarité selon le revenu familial</th><td class="trace__form"></td><td class="time r">590,40&nbsp;$</td></tr><tr><th scope="row">Crédit d'impôt pour solidarité</th><td class="trace__form"></td><td class="time r">690,60&nbsp;$</td></tr><tr><th scope="row">Revenu de travail de la prime au travail</th><td class="trace__form">TP-1, annexe P, partie A, ligne 29 (puis partie E, ligne 64)</td><td class="time r">55&nbsp;000,00&nbsp;$</td></tr><tr><th scope="row">Prime au travail avant la réduction</th><td class="trace__form">TP-1, annexe P, partie E, lignes 64 à 76</td><td class="time r">1&nbsp;207,33&nbsp;$</td></tr><tr><th scope="row">Réduction de la prime au travail selon le revenu familial</th><td class="trace__form">TP-1, annexe P, partie E, lignes 78 à 83</td><td class="time r">4&nbsp;022,70&nbsp;$</td></tr><tr><th scope="row">Crédit d'impôt relatif à la prime au travail</th><td class="trace__form">TP-1, annexe P, partie E, ligne 84 (puis 87, 89 et 90 ; TP-1, ligne 456)</td><td class="time r">0,00&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Allocations et crédits remboursables reçus</th><td class="trace__form"></td><td class="time r">966,95&nbsp;$</td></tr></tbody></table></div>
+        <button type="button" class="more" data-more="Toutes les lignes (19 et 15)" aria-expanded="false">Toutes les lignes (19 et 15)</button>
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-benefits-p2" aria-labelledby="d-benefits-t2">
+        <h3 class="tabpanel__h">Les sources (10)</h3><ul class="srcs"><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/allocation-canadienne-epicerie-besoins-essentiels/combien-recevoir/montants-versements.html">Allocation canadienne pour l’épicerie et les besoins essentiels (ACEBE) : Montants des versements</a>
+        <span class="srcs__meta">Les 7 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-cout-energie-impot-foncier-feuille-calcul-personne-marriees-conjoint-aucun-enfant-2026.html">Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers (CIOCEIF) pour 2026 : Feuille de calcul pour personnes mariées ou conjoints de fait qui ont ou n’ont pas d’enfants</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/feuilles-calcul-credit-impot-ontario-couts-energie-impots-fonciers-cioceif/feuille-calcul-credit-impot-ontario-cout-energie-impot-fonciers-2026/credit-impot-ontario-cout-energie-impot-fonciers-feuille-calcul-personnes-seules-sans-enfants-2026.html">Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers (CIOCEIF) pour 2026 : Feuille de calcul pour personnes seules sans enfants</a>
+        <span class="srcs__meta">Les 7 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/foire-questions-particuliers/rajustement-montants-fonction-indexation-impot-particuliers-prestations.html">Rajustement de montants en fonction de l’indexation pour l’impôt des particuliers et les prestations</a>
+        <span class="srcs__meta">Les 6 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/prestations-enfants-familles/programmes-provinciaux-territoriaux/province-ontario.html">Province de l’Ontario (programmes de prestations administrés par l’ARC)</a>
+        <span class="srcs__meta">Les 4 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances Canada</span>
+        <a href="https://budget.canada.ca/2026/report-rapport/tm-mf-fr.html">Budget 2026, Mesures fiscales : Renseignements supplémentaires</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances du Québec</span>
+        <a href="https://www.budget.finances.gouv.qc.ca/Budget/outils/depenses-fiscales/documents/AUTFR_Depenses_fiscales_2025.pdf">Dépenses fiscales, Édition 2025</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances du Québec</span>
+        <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTFR_RegimeImpot2026.pdf">Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026</a>
+        <span class="srcs__meta">Les 15 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère de la Justice du Canada</span>
+        <a href="https://laws-lois.justice.gc.ca/fra/lois/I-3.3/section-122.7.html">Loi de l’impôt sur le revenu (L.R.C. (1985), ch. 1 (5e suppl.)), article 122.7, Allocation canadienne pour les travailleurs</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Revenu Québec</span>
+        <a href="https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.P%282025-12%29.pdf">Annexe P, Crédits d’impôt relatifs à la prime au travail, 2025 (TP-1.D.P)</a>
+        <span class="srcs__meta">Les 5 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li></ul>
+      <p class="panel__note">Autorité : A fixe la valeur, B la mesure sans la fixer, C est une source privée reconnue, D notre estimation.</p>
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-benefits-p3" aria-labelledby="d-benefits-t3">
+        <h3 class="tabpanel__h">Les hypothèses (4)</h3>
+        <ul class="hyp"><li>Les allocations et crédits remboursables sont ceux de la période de versement de juillet 2026 à juin 2027, calculés sur le revenu de l'année 2026, supposé stable d'une année à l'autre ; l'Allocation canadienne pour les travailleurs et la prime au travail sont celles de l'année 2026. Le foyer produit ses déclarations à temps, et aucun des adultes n'a 65 ans ou plus.</li><li>À Gatineau, le foyer est locataire d'un logement admissible, sa résidence principale au 31 décembre 2025 et au 31 décembre 2026, ce qui lui donne la composante relative au logement du crédit d'impôt pour solidarité, quel que soit son loyer.</li><li>À Gatineau, l'Allocation canadienne pour les travailleurs n'est pas comptée : celle d'un résident du Québec a ses propres paramètres, que l'annexe 6 du Québec de 2026 ne publiera qu'au début de 2027. Un foyer à revenu modeste peut y avoir droit.</li><li>Le supplément unique de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027, proposé par le Budget fédéral de 2026, n'est pas compté tant qu'il n'est pas adopté.</li></ul>
+      </section>
+    </div>
+      </details><details class="split" data-line="sales-tax">
+        <summary class="split__row">
+          <span class="split__name"><span class="split__title">Taxes de vente</span><span class="split__dir">Payé, à confirmer</span></span>
+          <span class="time r split__o"><span class="split__k">Ottawa</span>2&nbsp;602&nbsp;$</span>
+          <span class="time r split__g"><span class="split__k">Gatineau</span>2&nbsp;988&nbsp;$</span>
+          <span class="split__bar"><span class="bar bar--ottawa" style="--s: 0.1354" aria-hidden="true"></span><span class="split__effect">385&nbsp;$ de plus à Ottawa</span></span>
+          <span class="split__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="panel">
+      <div class="panel__top">
+        <p class="panel__say">Sur ce poste, il vous reste 385&nbsp;$ de plus à Ottawa : vous y payez moins.</p>
+        <p class="panel__level">Payé chaque année. Confiance : <span class="level">À confirmer</span></p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Le détail : Taxes de vente">
+        <button type="button" role="tab" id="d-sales-tax-t1" aria-controls="d-sales-tax-p1" aria-selected="true">Le calcul</button>
+        <button type="button" role="tab" id="d-sales-tax-t2" aria-controls="d-sales-tax-p2" aria-selected="false" tabindex="-1">Les sources (6)</button>
+        <button type="button" role="tab" id="d-sales-tax-t3" aria-controls="d-sales-tax-p3" aria-selected="false" tabindex="-1">Les hypothèses (3)</button>
+      </div>
+      <section class="tabpanel is-on" role="tabpanel" id="d-sales-tax-p1" aria-labelledby="d-sales-tax-t1">
+        <h3 class="tabpanel__h">Le calcul</h3>
+        <div class="calc" data-calc="summary"><table class="trace"><caption>Ottawa, le calcul</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Revenu du foyer qui situe son panier, en dollars de 2023</th><td class="trace__form"></td><td class="time r">52&nbsp;621,80&nbsp;$</td></tr><tr><th scope="row">Panier au taux général des deux côtés, en dollars de 2025</th><td class="trace__form"></td><td class="time r">19&nbsp;783,35&nbsp;$</td></tr><tr><th scope="row">Vêtements pour enfants du panier, en dollars de 2025</th><td class="trace__form"></td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Livres du panier, en dollars de 2025</th><td class="trace__form"></td><td class="time r">75,25&nbsp;$</td></tr><tr><th scope="row">Autres articles en papier du panier, en dollars de 2025</th><td class="trace__form"></td><td class="time r">206,29&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Panier taxable d'au moins un côté, en dollars de 2025</th><td class="trace__form"></td><td class="time r">20&nbsp;064,89&nbsp;$</td></tr><tr><th scope="row">TVH sur le panier, remises de l'Ontario au point de vente déduites</th><td class="trace__form"></td><td class="time r">2&nbsp;602,42&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Taxes de vente de l'année</th><td class="trace__form"></td><td class="time r">2&nbsp;602,42&nbsp;$</td></tr></tbody></table><table class="trace"><caption>Gatineau, le calcul</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Revenu du foyer qui situe son panier, en dollars de 2023</th><td class="trace__form"></td><td class="time r">52&nbsp;621,80&nbsp;$</td></tr><tr><th scope="row">Panier au taux général des deux côtés, en dollars de 2025</th><td class="trace__form"></td><td class="time r">19&nbsp;783,35&nbsp;$</td></tr><tr><th scope="row">Vêtements pour enfants du panier, en dollars de 2025</th><td class="trace__form"></td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Livres du panier, en dollars de 2025</th><td class="trace__form"></td><td class="time r">75,25&nbsp;$</td></tr><tr><th scope="row">Autres articles en papier du panier, en dollars de 2025</th><td class="trace__form"></td><td class="time r">206,29&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Panier taxable d'au moins un côté, en dollars de 2025</th><td class="trace__form"></td><td class="time r">20&nbsp;064,89&nbsp;$</td></tr><tr><th scope="row">TPS sur le panier</th><td class="trace__form"></td><td class="time r">1&nbsp;003,24&nbsp;$</td></tr><tr><th scope="row">TVQ sur le panier</th><td class="trace__form"></td><td class="time r">1&nbsp;984,38&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Taxes de vente de l'année</th><td class="trace__form"></td><td class="time r">2&nbsp;987,62&nbsp;$</td></tr></tbody></table></div>
+        
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-sales-tax-p2" aria-labelledby="d-sales-tax-t2">
+        <h3 class="tabpanel__h">Les sources (6)</h3><ul class="srcs"><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/facturer-percevoir-quel-taux/calculatrice.html">Calculatrice de la TPS/TVH (et tableau des taux)</a>
+        <span class="srcs__meta">Les 4 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4022/renseignements-generaux-tps-tvh-inscrits.html">RC4022, Renseignements généraux sur la TPS/TVH pour les inscrits</a>
+        <span class="srcs__meta">Les 6 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité D : notre estimation">D</span>
+        <span class="srcs__body"><span class="srcs__pub">Ottawa vs Gatineau</span>
+        <a href="https://github.com/vincentaugerot/ottawavsgatineau/blob/main/docs/methods/panier.md">Méthode : le panier de consommation et ses taxes de vente, estimation des dépenses d’un foyer</a>
+        <span class="srcs__meta">Les 89 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances du Québec</span>
+        <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4.pdf">Bulletin d’information 2026-4, Introduction de mesures fiscales pour soutenir les Québécois face à la hausse du coût de la vie et harmonisation avec certaines mesures fiscales fédérales annoncées dans la Mise à jour économique du printemps de 2026</a>
+        <span class="srcs__meta">Les 5 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances du Québec</span>
+        <a href="https://www.budget.finances.gouv.qc.ca/Budget/outils/depenses-fiscales/documents/AUTFR_Depenses_fiscales_2025.pdf">Dépenses fiscales, Édition 2025</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Gouvernement de l’Ontario</span>
+        <a href="https://www.ontario.ca/fr/document/taxe-de-vente-harmonisee-tvh/tvh-remises-au-point-de-vente-de-lontario">TVH : Remises au point de vente de l’Ontario</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li></ul>
+      <p class="panel__note">Autorité : A fixe la valeur, B la mesure sans la fixer, C est une source privée reconnue, D notre estimation.</p>
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-sales-tax-p3" aria-labelledby="d-sales-tax-t3">
+        <h3 class="tabpanel__h">Les hypothèses (3)</h3>
+        <ul class="hyp"><li>Les taxes de vente se calculent sur un panier estimé, le même des deux côtés de la rivière, et non sur les achats réels du foyer : la dépense moyenne d'un ménage du Canada au même revenu, selon l'Enquête sur les dépenses des ménages de 2023 de Statistique Canada, ramenée en dollars de 2025 par l'indice des prix à la consommation d'ensemble. Le foyer se situe par le revenu d'emploi brut de ses adultes, sans ses prestations, entre les revenus moyens des quintiles de l'Enquête canadienne sur le revenu. La différence entre les deux côtés ne vient que des taxes, pas des habitudes d'achat d'une province.</li><li>Le panier écarte ce que comptent les autres postes : le loyer, l'électricité et le chauffage, la garde des enfants, l'auto, son essence et son entretien, le transport en commun ; et aussi les voyages, taxés au lieu du voyage, les impôts et cotisations, l'assurance-vie et les dons. Les achats détaxés ou exonérés des deux côtés n'y changent rien : les produits alimentaires de base (seules les boissons gazeuses sucrées, les confiseries et les croustilles des aliments achetés au magasin sont taxées), les médicaments sur ordonnance, les services de santé et l'enseignement. La taxe sur les primes d'assurance du Québec et la taxe de vente au détail de l'Ontario sur certaines primes ne sont pas comptées.</li><li>Tout le panier est acheté dans la province de résidence, rien en ligne d'un vendeur d'ailleurs ni de l'autre côté de la rivière. À Ottawa, la TVH de 13 %, dont la partie provinciale de 8 % est remise au point de vente sur les livres et sur les vêtements et chaussures pour enfants. À Gatineau, la TPS et la TVQ, sans TVQ sur les livres, ni sur le papier hygiénique et les mouchoirs à partir du 15 juillet 2026. Une caisse arrondit la taxe de chaque achat : l'écart se compte en cents.</li></ul>
+      </section>
+    </div>
+      </details><details class="split" data-line="electricity-and-heating">
+        <summary class="split__row">
+          <span class="split__name"><span class="split__title">Électricité et chauffage</span><span class="split__dir">Payé, à confirmer</span></span>
+          <span class="time r split__o"><span class="split__k">Ottawa</span>809&nbsp;$</span>
+          <span class="time r split__g"><span class="split__k">Gatineau</span>601&nbsp;$</span>
+          <span class="split__bar"><span class="bar bar--gatineau" style="--s: 0.0732" aria-hidden="true"></span><span class="split__effect">208&nbsp;$ de plus à Gatineau</span></span>
+          <span class="split__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="panel">
+      <div class="panel__top">
+        <p class="panel__say">Sur ce poste, il vous reste 208&nbsp;$ de plus à Gatineau : vous y payez moins.</p>
+        <p class="panel__level">Payé chaque année. Confiance : <span class="level">À confirmer</span></p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Le détail : Électricité et chauffage">
+        <button type="button" role="tab" id="d-electricity-and-heating-t1" aria-controls="d-electricity-and-heating-p1" aria-selected="true">Le calcul</button>
+        <button type="button" role="tab" id="d-electricity-and-heating-t2" aria-controls="d-electricity-and-heating-p2" aria-selected="false" tabindex="-1">Les sources (10)</button>
+        <button type="button" role="tab" id="d-electricity-and-heating-t3" aria-controls="d-electricity-and-heating-p3" aria-selected="false" tabindex="-1">Les hypothèses (3)</button>
+      </div>
+      <section class="tabpanel is-on" role="tabpanel" id="d-electricity-and-heating-p1" aria-labelledby="d-electricity-and-heating-t1">
+        <h3 class="tabpanel__h">Le calcul</h3>
+        <div class="calc" data-calc="summary"><table class="trace"><caption>Ottawa, le calcul</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Frais d'électricité de la grille tarifaire réglementée, plan par paliers</th><td class="trace__form"></td><td class="time r">362,92&nbsp;$</td></tr><tr><th scope="row">Frais de livraison d'Hydro Ottawa : frais de service, avenants, transport et pertes en ligne</th><td class="trace__form"></td><td class="time r">538,57&nbsp;$</td></tr><tr><th scope="row">Frais réglementaires de la facture d'Hydro Ottawa</th><td class="trace__form"></td><td class="time r">19,21&nbsp;$</td></tr><tr><th scope="row">Remise de l'Ontario pour l'électricité, retranchée avant la TVH</th><td class="trace__form"></td><td class="time r">204,67&nbsp;$</td></tr><tr><th scope="row">TVH sur la facture d'électricité</th><td class="trace__form"></td><td class="time r">93,08&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Facture d'électricité de l'année, taxes comprises</th><td class="trace__form"></td><td class="time r">809,11&nbsp;$</td></tr><tr><th scope="row">Électricité et chauffage : les factures d'électricité et de gaz naturel de l'année, taxes comprises</th><td class="trace__form"></td><td class="time r">809,11&nbsp;$</td></tr></tbody></table><table class="trace"><caption>Gatineau, le calcul</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Frais d'accès au réseau du tarif D d'Hydro-Québec</th><td class="trace__form"></td><td class="time r">168,46&nbsp;$</td></tr><tr><th scope="row">Énergie du tarif D jusqu'à 40 kWh par jour</th><td class="trace__form"></td><td class="time r">354,20&nbsp;$</td></tr><tr><th scope="row">Reste de l'énergie du tarif D</th><td class="trace__form"></td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">TPS sur la facture d'électricité</th><td class="trace__form"></td><td class="time r">26,13&nbsp;$</td></tr><tr><th scope="row">TVQ sur la facture d'électricité</th><td class="trace__form"></td><td class="time r">52,14&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Facture d'électricité de l'année, taxes comprises</th><td class="trace__form"></td><td class="time r">600,93&nbsp;$</td></tr><tr><th scope="row">Électricité et chauffage : les factures d'électricité et de gaz naturel de l'année, taxes comprises</th><td class="trace__form"></td><td class="time r">600,93&nbsp;$</td></tr></tbody></table></div>
+        
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-electricity-and-heating-p2" aria-labelledby="d-electricity-and-heating-t2">
+        <h3 class="tabpanel__h">Les sources (10)</h3><ul class="srcs"><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/facturer-percevoir-quel-taux/calculatrice.html">Calculatrice de la TPS/TVH (et tableau des taux)</a>
+        <span class="srcs__meta">Les 3 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Hydro Ottawa</span>
+        <a href="https://hydroottawa.com/fr/residentiel/tarifs-et-facturation/votre-facture-et-vos-tarifs-expliques">Votre facture et vos tarifs expliqués</a>
+        <span class="srcs__meta">Les 8 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Hydro-Québec</span>
+        <a href="https://www.hydroquebec.com/data/documents-donnees/pdf/grille-tarifaire.pdf">Grille des tarifs d’électricité 2026</a>
+        <span class="srcs__meta">Les 9 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Hydro-Québec</span>
+        <a href="https://www.hydroquebec.com/data/documents-donnees/pdf/tarifs-electricite.pdf">Tarifs d’électricité d’Hydro‑Québec dans ses activités de distribution d’électricité, en vigueur le 1er avril 2026</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Commission de l’énergie de l’Ontario</span>
+        <a href="https://www.rds.oeb.ca/CMWebDrawer/Record/943758/File/document">Decision and Rate Order, EB-2024-0115, Hydro Ottawa Limited, Application for electricity distribution rates and other charges beginning January 1, 2026</a>
+        <span class="srcs__meta">Les 13 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Commission de l’énergie de l’Ontario</span>
+        <a href="https://hydroottawa.com/sites/default/files/2025-11/HOL-RPP-RATES-2025-11-F.pdf">Nouvelle tarification de l’électricité, en vigueur le 1er novembre 2025 au 30 avril 2026</a>
+        <span class="srcs__meta">Les 7 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Gouvernement de l’Ontario</span>
+        <a href="https://www.ontario.ca/fr/lois/reglement/r25230">Règlement de l’Ontario 230/25 modifiant le Règl. de l’Ont. 363/16 (Dispositions générales), pris en vertu de la Loi de 2016 sur la remise de l’Ontario pour les consommateurs d’électricité</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Gouvernement de l’Ontario</span>
+        <a href="https://www.ontario.ca/fr/lois/reglement/r26328">Règlement de l’Ontario 328/26 modifiant le Règl. de l’Ont. 363/16 (Dispositions générales), pris en vertu de la Loi de 2016 sur la remise de l’Ontario pour les consommateurs d’électricité</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité B : la mesure sans la fixer">B</span>
+        <span class="srcs__body"><span class="srcs__pub">Ressources naturelles Canada</span>
+        <a href="https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&amp;sector=res&amp;juris=on&amp;year=2023&amp;rn=39&amp;page=0">Base de données complète sur la consommation d’énergie, secteur résidentiel, Ontario, tableau 39 : Consommation d’énergie secondaire et émissions de GES des appartements par utilisation finale</a>
+        <span class="srcs__meta">Les 3 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité B : la mesure sans la fixer">B</span>
+        <span class="srcs__body"><span class="srcs__pub">Ressources naturelles Canada</span>
+        <a href="https://oee.nrcan.gc.ca/organisme/statistiques/bnce/apd/showTable.cfm?type=CP&amp;sector=res&amp;juris=qc&amp;year=2023&amp;rn=39&amp;page=0">Base de données complète sur la consommation d’énergie, secteur résidentiel, Québec, tableau 39 : Consommation d’énergie secondaire et émissions de GES des appartements par utilisation finale</a>
+        <span class="srcs__meta">Les 3 valeurs lues, relevées au plus tard le 26&nbsp;novembre 2026</span></span>
+      </li></ul>
+      <p class="panel__note">Autorité : A fixe la valeur, B la mesure sans la fixer, C est une source privée reconnue, D notre estimation.</p>
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-electricity-and-heating-p3" aria-labelledby="d-electricity-and-heating-t3">
+        <h3 class="tabpanel__h">Les hypothèses (3)</h3>
+        <ul class="hyp"><li>Le chauffage des locaux et de l'eau est compris dans le loyer : le poste ne compte que l'électricité des appareils ménagers, de l'éclairage et de la climatisation, à Hydro Ottawa et à Hydro-Québec.</li><li>La consommation est celle de l'appartement moyen de la province, toutes sources d'énergie, par utilisation finale (Base de données complète sur la consommation d'énergie de Ressources naturelles Canada), la même pour tout nombre de chambres. Elle est répartie uniformément sur l'année, un douzième par mois à Ottawa et un 365e par jour à Gatineau : le chauffage se consomme surtout l'hiver, et une facture réelle passe plus souvent aux tranches et aux prix les plus hauts.</li><li>À Ottawa, l'électricité suit le plan par paliers de la grille tarifaire réglementée de la Commission de l'énergie de l'Ontario ; le plan par défaut est selon l'heure de consommation, et le foyer peut choisir. Les pertes en ligne s'appliquent aux seuls frais d'électricité, les frais par kWh de la livraison et les frais réglementaires à la consommation mesurée, et la remise de l'Ontario pour l'électricité se retranche avant la TVH.</li></ul>
+      </section>
+    </div>
+      </details><details class="split" data-line="transit">
+        <summary class="split__row">
+          <span class="split__name"><span class="split__title">Transport en commun</span><span class="split__dir">Payé, officiel</span></span>
+          <span class="time r split__o"><span class="split__k">Ottawa</span>1&nbsp;279&nbsp;$</span>
+          <span class="time r split__g"><span class="split__k">Gatineau</span>1&nbsp;264&nbsp;$</span>
+          <span class="split__bar"><span class="bar bar--gatineau" style="--s: 0.0055" aria-hidden="true"></span><span class="split__effect">16&nbsp;$ de plus à Gatineau</span></span>
+          <span class="split__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="panel">
+      <div class="panel__top">
+        <p class="panel__say">Sur ce poste, il vous reste 16&nbsp;$ de plus à Gatineau : vous y payez moins.</p>
+        <p class="panel__level">Payé chaque année. Confiance : <span class="level">Officiel</span></p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Le détail : Transport en commun">
+        <button type="button" role="tab" id="d-transit-t1" aria-controls="d-transit-p1" aria-selected="true">Le calcul</button>
+        <button type="button" role="tab" id="d-transit-t2" aria-controls="d-transit-p2" aria-selected="false" tabindex="-1">Les sources (3)</button>
+        <button type="button" role="tab" id="d-transit-t3" aria-controls="d-transit-p3" aria-selected="false" tabindex="-1">Les hypothèses (2)</button>
+      </div>
+      <section class="tabpanel is-on" role="tabpanel" id="d-transit-p1" aria-labelledby="d-transit-t1">
+        <h3 class="tabpanel__h">Le calcul</h3>
+        <div class="calc" data-calc="summary"><table class="trace"><caption>Ottawa, le calcul</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Douze laissez-passer mensuels du réseau de la rive de l'adulte</th><td class="trace__form"></td><td class="time r">1&nbsp;662,00&nbsp;$</td></tr><tr><th scope="row">Passages de l'année au tarif adulte, un aller-retour par jour au bureau</th><td class="trace__form"></td><td class="time r">1&nbsp;279,20&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Transport en commun : le moins cher des laissez-passer et des passages</th><td class="trace__form"></td><td class="time r">1&nbsp;279,20&nbsp;$</td></tr></tbody></table><table class="trace"><caption>Gatineau, le calcul</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Douze laissez-passer mensuels du réseau de la rive de l'adulte</th><td class="trace__form"></td><td class="time r">1&nbsp;398,00&nbsp;$</td></tr><tr><th scope="row">Passages de l'année au tarif adulte, un aller-retour par jour au bureau</th><td class="trace__form"></td><td class="time r">1&nbsp;263,60&nbsp;$</td></tr><tr class="trace__total"><th scope="row">Transport en commun : le moins cher des laissez-passer et des passages</th><td class="trace__form"></td><td class="time r">1&nbsp;263,60&nbsp;$</td></tr></tbody></table></div>
+        
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-transit-p2" aria-labelledby="d-transit-t2">
+        <h3 class="tabpanel__h">Les sources (3)</h3><ul class="srcs"><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ville d’Ottawa</span>
+        <a href="https://documents.ottawa.ca/sites/default/files/2026%20Adopted%20Budget%20Book%20French%20Condensed.pdf">Budget adopté 2026</a>
+        <span class="srcs__meta">Les 6 valeurs lues, relevées au plus tard le 27&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Société de transport de l’Outaouais</span>
+        <a href="https://www.sto.ca/site/assets/files/2177/n_grille_complete_tarifs_2026_web_-_fr.pdf">Tarifs 2026</a>
+        <span class="srcs__meta">Les 4 valeurs lues, relevées au plus tard le 27&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Société de transport de l’Outaouais</span>
+        <a href="https://www.sto.ca/tarifs/grille/reguliers/">Tarifs réguliers</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 27&nbsp;novembre 2026</span></span>
+      </li></ul>
+      <p class="panel__note">Autorité : A fixe la valeur, B la mesure sans la fixer, C est une source privée reconnue, D notre estimation.</p>
+      </section>
+      <section class="tabpanel" role="tabpanel" id="d-transit-p3" aria-labelledby="d-transit-t3">
+        <h3 class="tabpanel__h">Les hypothèses (2)</h3>
+        <ul class="hyp"><li>Chaque adulte qui va au travail en transport en commun fait un aller-retour par jour au bureau, 5 jours moins ses jours de télétravail, 52 semaines par an, sans vacances ni jours fériés, au tarif adulte régulier payé par carte (Presto, porte-monnaie électronique de la STO), sans le prix des cartes. Il paie le moins cher de 12 laissez-passer mensuels du réseau de sa rive, valides sur OC Transpo comme à la STO, et de ses passages : tous à son réseau quand son bureau est sur sa rive, un à chaque réseau par aller-retour quand il est de l'autre côté de la rivière. Ses autres trajets ne sont pas comptés, ni le transport en commun des enfants.</li><li>Les jours de télétravail ne changent ni l'impôt ni les cotisations, ni le kilométrage des autos : ils ne comptent que pour les trajets en transport en commun, selon une règle propre au simulateur, qu'aucune source ne fixe.</li></ul>
+      </section>
+    </div>
+      </details>
+      <p class="splits__none"><b>Non compté :</b> Garde des enfants (aucun enfant en garde) ; Auto (aucune déclarée).</p>
+      <div class="split split--total"><div class="split__row">
+        <span class="split__name"><span class="split__title">Il vous reste</span><span class="split__dir">Par an</span></span>
+        <span class="time r split__o"><span class="split__k">Ottawa</span>20&nbsp;520&nbsp;$</span><span class="time r split__g"><span class="split__k">Gatineau</span>22&nbsp;186&nbsp;$</span>
+        <span class="split__bar"><span class="bar bar--gatineau bar--lead" style="--s: 0.5855" aria-hidden="true"></span><span class="split__effect">1&nbsp;665&nbsp;$ de plus à Gatineau</span></span><span></span>
+      </div></div></div>
+      <p class="splits__note">Montants arrondis au dollar, le calcul de chaque poste au cent. « À confirmer » : une valeur relevée à sa source et capturée, qui attend encore sa seconde lecture. <a href="https://ottawavsgatineau.com/fr/methode/#a-confirmer">Ce que dit chaque niveau</a></p>
+    </div>
+  </section>
+  <section class="aside" aria-labelledby="aside-h">
+    <div class="container">
+      <div class="head"><h2 id="aside-h">À savoir aussi</h2><p class="lead">Quand l’argent sort, pour qui habite Gatineau et travaille à Ottawa. Ce qu’il vous reste ne change pas.</p></div>
+      <div data-cash=""><ol class="stages">
+        <li class="stage">
+        <span class="stage__n">1</span><h3 class="stage__title">Sur la paie</h3>
+        <p class="stage__fig time">7&nbsp;177,50&nbsp;$</p><p class="stage__line">Impôt total retenu. Retenu par l’employeur d’Ottawa en 10 paies.</p></li>
+        <li class="stage">
+        <span class="stage__n">2</span><h3 class="stage__title">Déclaration fédérale</h3>
+        <p class="stage__fig time">−86,27&nbsp;$</p><p class="stage__line">Solde dû (positif) ou remboursement (négatif) de la déclaration fédérale. Négatif : un remboursement.</p></li>
+        <li class="stage" data-lead="">
+        <span class="stage__n">3</span><h3 class="stage__title">Déclaration du Québec</h3>
+        <p class="stage__fig time">1&nbsp;557,26&nbsp;$</p><p class="stage__line">Solde à payer (positif) ou remboursement (négatif) de la déclaration du Québec. Aucun acompte exigé ; solde dû le 30&nbsp;avril 2027.</p></li>
+      </ol>
+      <details class="fold"><summary>Toutes les lignes de la trésorerie (9)</summary><table class="trace"><caption>Gatineau, la paie et les déclarations</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Formulaire</th><th scope="col" class="r">Montant</th></tr></thead><tbody><tr><th scope="row">Impôt fédéral retenu sur la paie</th><td class="trace__form">T4127, page 24, étape 6, T = [(T1 + T2) / P] + L, formule générale de T1, 10 paies</td><td class="time r">4&nbsp;632,10&nbsp;$</td></tr><tr><th scope="row">Impôt de l'Ontario retenu sur la paie</th><td class="trace__form">T4127, page 24, étape 6, T = [(T1 + T2) / P] + L, facteur T2 de l'Ontario, 10 paies</td><td class="time r">2&nbsp;545,40&nbsp;$</td></tr><tr><th scope="row">Impôt total retenu</th><td class="trace__form">T1, 43700 (case 22 du T4)</td><td class="time r">7&nbsp;177,50&nbsp;$</td></tr><tr><th scope="row">Transfert d'impôt pour les résidents du Québec</th><td class="trace__form">T1, 43800</td><td class="time r">3&nbsp;229,88&nbsp;$</td></tr><tr><th scope="row">Acompte provisionnel fédéral de chaque trimestre</th><td class="trace__form">ARC, acomptes provisionnels, « Impôt net à payer en 2026 »</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Solde dû (positif) ou remboursement (négatif) de la déclaration fédérale</th><td class="trace__form">T1, 172 (puis 48400 ou 48500)</td><td class="time r">−86,27&nbsp;$</td></tr><tr><th scope="row">Partie transférable de l'impôt retenu pour une autre province</th><td class="trace__form">TP-1, 454</td><td class="time r">3&nbsp;229,88&nbsp;$</td></tr><tr><th scope="row">Acompte provisionnel du Québec de chaque trimestre</th><td class="trace__form">TP-1026, partie 3.1, ligne 52</td><td class="time r">0,00&nbsp;$</td></tr><tr><th scope="row">Solde à payer (positif) ou remboursement (négatif) de la déclaration du Québec</th><td class="trace__form">TP-1, 470 (puis 474 ou 475)</td><td class="time r">1&nbsp;557,26&nbsp;$</td></tr></tbody></table></details>
+      <details class="fold"><summary>Les notes de la trésorerie (5)</summary><ul class="hyp"><li>Le salaire est versé en 10 paies égales, comme dans les cas de référence : une autre fréquence de paie ne change les retenues qu'aux arrondis près.</li><li>L'employeur ne retient que l'impôt que la loi lui demande, sans retenue supplémentaire. Le salarié peut en demander une sur le formulaire TD1 fédéral, et le formulaire TP-1015.3 vise l'impôt du Québec d'un employeur qui le retient : elle réduirait le solde à payer et les acomptes.</li><li>La situation est établie depuis plusieurs années, au même revenu : les acomptes provisionnels sont exigés dès que l'impôt net à payer dépasse le seuil, et ils sont payés à temps, sans intérêts.</li><li>La première année dans cette situation, si l'impôt net à payer des deux années précédentes ne dépassait pas le seuil, aucun acompte n'est exigé : tout le solde est dû avec la déclaration de l'année.</li><li>La déclaration fédérale transfère au Québec le plus possible de l'impôt retenu, jusqu'à 45 % (ligne 43800), sans qu'aucune des deux déclarations ne devienne un solde dû par ce transfert : le montant est au choix du contribuable, et ce choix ne change pas le coût de l'année.</li></ul></details>
+      <details class="fold"><summary>Les sources de la trésorerie (19)</summary><ul class="srcs"><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Conseil de gestion de l’assurance parentale</span>
+        <a href="https://www.quebec.ca/nouvelles/actualites/details/baisse-des-taux-de-cotisation-au-regime-quebecois-dassurance-parentale-en-2026">Baisse des taux de cotisation au Régime québécois d’assurance parentale en 2026</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/dates-limites.html">Dates limites de paiement, Devoir payer ses impôts par acomptes provisionnels</a>
+        <span class="srcs__meta">Les 8 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/qui-paie-acomptes-provisionnels.html">Qui doit en payer, Devoir payer ses impôts par acomptes provisionnels</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-25f.pdf">Renseignements sur l’impôt fédéral et les prestations 2025 (5000-G)</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/foire-questions-particuliers/rajustement-montants-fonction-indexation-impot-particuliers-prestations.html">Rajustement de montants en fonction de l’indexation pour l’impôt des particuliers et les prestations</a>
+        <span class="srcs__meta">Les 3 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/ligne-43800-transfert-impot-residents-quebec.html">Ligne 43800 – Transfert d'impôt pour les résidents du Québec</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26f.pdf">T4127, Formules pour le calcul des retenues sur la paie, 122e édition, en vigueur le 1er janvier 2026</a>
+        <span class="srcs__meta">Les 56 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/assurance-emploi-ae/taux-cotisation-a-ae-maximums.html">Taux de cotisation à l'AE et maximums</a>
+        <span class="srcs__meta">Les 3 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/taux-imposition-tranches-revenu/annee-en-cours.html">Taux d’imposition et tranches de revenu pour l’année en cours (2026)</a>
+        <span class="srcs__meta">Les 9 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/retenues-paie-cotisations/regime-pensions-canada-rpc/taux-cotisations-rpc-maximums-exemptions.html">Taux de cotisations au RPC, les maximums et les exemptions</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Agence du revenu du Canada</span>
+        <a href="https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/retenues-paie/calculer-retenues/preparer-deductions/deuxieme-taux-maximums-cotisation-supplementaires-rpc.html">Taux de la deuxième cotisation supplémentaire au RPC (RPC2) et maximums</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances du Québec</span>
+        <a href="https://www.budget.finances.gouv.qc.ca/Budget/outils/depenses-fiscales/documents/AUTFR_Depenses_fiscales_2025.pdf">Dépenses fiscales, Édition 2025</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Ministère des Finances du Québec</span>
+        <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTFR_RegimeImpot2026.pdf">Paramètres du régime d’imposition des particuliers pour l’année d’imposition 2026</a>
+        <span class="srcs__meta">Les 7 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Éditeur officiel du Québec</span>
+        <a href="https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2023/2023C19F.PDF">Loi modifiant la Loi sur les impôts, la Loi sur la taxe de vente du Québec et d’autres dispositions (projet de loi no 27, 2023, chapitre 19)</a>
+        <span class="srcs__meta">Les 5 valeurs lues, relevées au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Gouvernement du Québec</span>
+        <a href="https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/revenu-maximal-assurable">Revenu maximal assurable aux fins du Régime québécois d’assurance parentale (RQAP)</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 24&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Revenu Québec</span>
+        <a href="https://www.revenuquebec.ca/documents/fr/formulaires/le/LE-35%282026-10%29.pdf">Cotisation et déduction relatives au RRQ ou au RPC, 2026 (LE-35)</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Revenu Québec</span>
+        <a href="https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.D.R%282025-12%29.pdf">Annexe R, Cotisation au Régime québécois d’assurance parentale (RQAP), 2025 (TP-1.D.R)</a>
+        <span class="srcs__meta">La valeur lue, relevée au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Revenu Québec</span>
+        <a href="https://www.revenuquebec.ca/documents/fr/formulaires/tp/2025-12/TP-1.G%282025-12%29.pdf">Guide de la déclaration de revenus 2025 (TP-1.G)</a>
+        <span class="srcs__meta">Les 2 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li><li>
+        <span class="srcs__auth" title="Autorité A : fixe la valeur">A</span>
+        <span class="srcs__body"><span class="srcs__pub">Revenu Québec</span>
+        <a href="https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1026%282026-02%29.pdf">Calcul des acomptes provisionnels des particuliers, 2026 (TP-1026)</a>
+        <span class="srcs__meta">Les 9 valeurs lues, relevées au plus tard le 25&nbsp;novembre 2026</span></span>
+      </li></ul>
+      <p class="panel__note">Autorité : A fixe la valeur, B la mesure sans la fixer, C est une source privée reconnue, D notre estimation.</p></details></div>
+    </div>
+  </section>
+  <section class="wait" aria-labelledby="wait-h">
+    <div class="container wait__grid">
+      <div><h2 id="wait-h">Le rapport détaillé, sur liste d’attente</h2><p>Un seul courriel, à sa sortie. Aucun envoi avant, aucun autre après.</p></div>
+      <form class="form" data-mock="Maquette : l’inscription ne part nulle part.">
+        <div class="field"><label for="email">Courriel</label><input class="input" id="email" type="email" autocomplete="email"></div>
+        <fieldset class="field"><legend>Langue de l’annonce</legend><div class="seg"><input type="radio" name="lang" id="lang-fr" value="fr" checked=""><label for="lang-fr">Français</label><input type="radio" name="lang" id="lang-en" value="en"><label for="lang-en">English</label></div></fieldset>
+        <label class="check"><input type="checkbox" required=""><span>J’accepte qu’Ottawa vs Gatineau garde mon courriel et ma langue pour m’annoncer la sortie du rapport détaillé, comme le décrit la <a href="https://ottawavsgatineau.com/fr/confidentialite/">politique de confidentialité</a>. Je peux retirer mon consentement en tout temps.</span></label>
+        <button type="submit" class="btn btn--primary">M’inscrire</button>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section class="close" aria-label="Les hypothèses et l’édition">
+    <div class="container" data-assumptions="" data-sheet="navetteur"><details class="fold fold--big"><summary>Lire les 14 hypothèses de ce calcul</summary><ul class="hyp"><li>Les allocations et crédits remboursables sont ceux de la période de versement de juillet 2026 à juin 2027, calculés sur le revenu de l'année 2026, supposé stable d'une année à l'autre ; l'Allocation canadienne pour les travailleurs et la prime au travail sont celles de l'année 2026. Le foyer produit ses déclarations à temps, et aucun des adultes n'a 65 ans ou plus.</li><li>À Gatineau, le foyer est locataire d'un logement admissible, sa résidence principale au 31 décembre 2025 et au 31 décembre 2026, ce qui lui donne la composante relative au logement du crédit d'impôt pour solidarité, quel que soit son loyer.</li><li>À Gatineau, l'Allocation canadienne pour les travailleurs n'est pas comptée : celle d'un résident du Québec a ses propres paramètres, que l'annexe 6 du Québec de 2026 ne publiera qu'au début de 2027. Un foyer à revenu modeste peut y avoir droit.</li><li>Le supplément unique de l'Allocation canadienne pour l'épicerie et les besoins essentiels de 2027, proposé par le Budget fédéral de 2026, n'est pas compté tant qu'il n'est pas adopté.</li><li>Le loyer est 12 fois le loyer mensuel moyen d'octobre 2025 de l'Enquête sur les logements locatifs de la SCHL, pour le nombre de chambres du logement : celui de tous les logements loués des immeubles locatifs d'initiative privée de trois logements ou plus, en dessous du loyer qu'un nouvel arrivant trouve affiché. Il ne change pas selon que le chauffage est compris : la SCHL ne fait aucun rajustement. À Ottawa, la moyenne de la ville, cote de fiabilité « a » ; à Gatineau, la moyenne de la ville, cote « a ».</li><li>Un quartier dont la SCHL ne publie pas le loyer pour ce nombre de chambres n'est pas proposé : le simulateur n'estime jamais un loyer que la SCHL supprime, et la moyenne de la ville reste toujours possible.</li><li>Le chauffage des locaux et de l'eau est compris dans le loyer : le poste ne compte que l'électricité des appareils ménagers, de l'éclairage et de la climatisation, à Hydro Ottawa et à Hydro-Québec.</li><li>La consommation est celle de l'appartement moyen de la province, toutes sources d'énergie, par utilisation finale (Base de données complète sur la consommation d'énergie de Ressources naturelles Canada), la même pour tout nombre de chambres. Elle est répartie uniformément sur l'année, un douzième par mois à Ottawa et un 365e par jour à Gatineau : le chauffage se consomme surtout l'hiver, et une facture réelle passe plus souvent aux tranches et aux prix les plus hauts.</li><li>À Ottawa, l'électricité suit le plan par paliers de la grille tarifaire réglementée de la Commission de l'énergie de l'Ontario ; le plan par défaut est selon l'heure de consommation, et le foyer peut choisir. Les pertes en ligne s'appliquent aux seuls frais d'électricité, les frais par kWh de la livraison et les frais réglementaires à la consommation mesurée, et la remise de l'Ontario pour l'électricité se retranche avant la TVH.</li><li>Les taxes de vente se calculent sur un panier estimé, le même des deux côtés de la rivière, et non sur les achats réels du foyer : la dépense moyenne d'un ménage du Canada au même revenu, selon l'Enquête sur les dépenses des ménages de 2023 de Statistique Canada, ramenée en dollars de 2025 par l'indice des prix à la consommation d'ensemble. Le foyer se situe par le revenu d'emploi brut de ses adultes, sans ses prestations, entre les revenus moyens des quintiles de l'Enquête canadienne sur le revenu. La différence entre les deux côtés ne vient que des taxes, pas des habitudes d'achat d'une province.</li><li>Le panier écarte ce que comptent les autres postes : le loyer, l'électricité et le chauffage, la garde des enfants, l'auto, son essence et son entretien, le transport en commun ; et aussi les voyages, taxés au lieu du voyage, les impôts et cotisations, l'assurance-vie et les dons. Les achats détaxés ou exonérés des deux côtés n'y changent rien : les produits alimentaires de base (seules les boissons gazeuses sucrées, les confiseries et les croustilles des aliments achetés au magasin sont taxées), les médicaments sur ordonnance, les services de santé et l'enseignement. La taxe sur les primes d'assurance du Québec et la taxe de vente au détail de l'Ontario sur certaines primes ne sont pas comptées.</li><li>Tout le panier est acheté dans la province de résidence, rien en ligne d'un vendeur d'ailleurs ni de l'autre côté de la rivière. À Ottawa, la TVH de 13 %, dont la partie provinciale de 8 % est remise au point de vente sur les livres et sur les vêtements et chaussures pour enfants. À Gatineau, la TPS et la TVQ, sans TVQ sur les livres, ni sur le papier hygiénique et les mouchoirs à partir du 15 juillet 2026. Une caisse arrondit la taxe de chaque achat : l'écart se compte en cents.</li><li>Chaque adulte qui va au travail en transport en commun fait un aller-retour par jour au bureau, 5 jours moins ses jours de télétravail, 52 semaines par an, sans vacances ni jours fériés, au tarif adulte régulier payé par carte (Presto, porte-monnaie électronique de la STO), sans le prix des cartes. Il paie le moins cher de 12 laissez-passer mensuels du réseau de sa rive, valides sur OC Transpo comme à la STO, et de ses passages : tous à son réseau quand son bureau est sur sa rive, un à chaque réseau par aller-retour quand il est de l'autre côté de la rivière. Ses autres trajets ne sont pas comptés, ni le transport en commun des enfants.</li><li>Les jours de télétravail ne changent ni l'impôt ni les cotisations, ni le kilométrage des autos : ils ne comptent que pour les trajets en transport en commun, selon une règle propre au simulateur, qu'aucune source ne fixe.</li></ul></details>
+      <p class="edition">Données de l’édition 2026, empreinte <span class="time">21fb4b37</span>. Niveaux de confiance au 7&nbsp;décembre 2026.</p></div>
+  </section>
+</main>
+<div class="mini"><div class="container"><p class="mini__text">Il vous reste 1&nbsp;665&nbsp;$ de plus à Gatineau</p><button type="button" class="btn btn--primary" data-open-form="">Modifier le foyer</button></div></div>
+<dialog class="sheetform" id="foyer-form" aria-labelledby="form-h">
+  <div class="sheetform__top"><h2 id="form-h">Votre foyer</h2><button type="button" class="x" data-close-form="">Fermer</button></div>
+  <form data-mock="">
+    <fieldset class="group"><legend class="group__h"><span>1</span>Les adultes</legend>
+      <fieldset class="field"><legend>Qui compose le foyer</legend><div class="seg"><input type="radio" name="adults" id="adults-1" value="1" checked=""><label for="adults-1">Une personne</label><input type="radio" name="adults" id="adults-2" value="2"><label for="adults-2">Un couple</label></div></fieldset>
+      <div class="field"><label for="income">Revenu d’emploi brut, par an</label><input class="input input--money" id="income" name="income" inputmode="numeric" value="55 000" autocomplete="off"></div>
+      <fieldset class="field"><legend>Lieu de travail</legend><div class="seg"><input type="radio" name="workplace" id="workplace-home" value="home"><label for="workplace-home">Du côté où j’habite</label><input type="radio" name="workplace" id="workplace-ottawa" value="ottawa" checked=""><label for="workplace-ottawa">À Ottawa</label><input type="radio" name="workplace" id="workplace-gatineau" value="gatineau"><label for="workplace-gatineau">À Gatineau</label></div></fieldset>
+      <label class="check"><input type="checkbox" checked=""><span>Va au bureau en transport en commun</span></label>
+      <fieldset class="field"><legend>Jours de télétravail par semaine</legend><div class="seg"><input type="radio" name="telework" id="telework-0" value="0"><label for="telework-0">0</label><input type="radio" name="telework" id="telework-1" value="1"><label for="telework-1">1</label><input type="radio" name="telework" id="telework-2" value="2" checked=""><label for="telework-2">2</label><input type="radio" name="telework" id="telework-3" value="3"><label for="telework-3">3</label><input type="radio" name="telework" id="telework-4" value="4"><label for="telework-4">4</label><input type="radio" name="telework" id="telework-5" value="5"><label for="telework-5">5</label></div></fieldset>
+    </fieldset>
+    <fieldset class="group"><legend class="group__h"><span>2</span>Les enfants</legend>
+      <p class="field__help">Aucun enfant déclaré.</p>
+      <button type="button" class="btn btn--secondary">Ajouter un enfant</button>
+    </fieldset>
+    <fieldset class="group"><legend class="group__h"><span>3</span>Le logement</legend>
+      <fieldset class="field"><legend>Votre logement</legend><div class="seg"><input type="radio" name="tenure" id="tenure-none" value="none"><label for="tenure-none">Non compté</label><input type="radio" name="tenure" id="tenure-tenant" value="tenant" checked=""><label for="tenure-tenant">Locataire</label><input type="radio" name="tenure" id="tenure-owner" value="owner"><label for="tenure-owner">Propriétaire</label></div></fieldset>
+      <fieldset class="field"><legend>Le nombre de chambres</legend><div class="seg"><input type="radio" name="bedrooms" id="bedrooms-studio" value="studio"><label for="bedrooms-studio">Studio</label><input type="radio" name="bedrooms" id="bedrooms-one-bedroom" value="one-bedroom" checked=""><label for="bedrooms-one-bedroom">Une chambre</label><input type="radio" name="bedrooms" id="bedrooms-two-bedrooms" value="two-bedrooms"><label for="bedrooms-two-bedrooms">Deux chambres</label><input type="radio" name="bedrooms" id="bedrooms-three-bedrooms-or-more" value="three-bedrooms-or-more"><label for="bedrooms-three-bedrooms-or-more">Trois chambres ou plus</label></div></fieldset>
+      <div class="pair2">
+        <div class="field"><label for="hood-o">Quartier à Ottawa</label><select class="input" id="hood-o"><option>La moyenne de la ville</option><option>Alta Vista</option><option>Basse-ville</option><option>Bayshore/Crystal Beach/West College</option><option>Beacon Hill/Cyrville</option><option>Britannia/Lincoln Heights</option><option>Carlington</option><option>Centre-ville</option><option>Centre-ville Ouest/Fisher Park</option><option>Côte-de-Sable</option><option>Glebe</option><option>Gloucester/Orléans (Ouest)</option><option>Hunt Club/South Keys</option><option>Iris/Queensway Terrace/Whitehaven</option><option>Kanata/Stittsville</option><option>Knoxdale/Merivale/East College</option><option>New Edinburgh/Manor Park/Rockcliffe Park</option><option>Orléans Est/Ottawa (zones rurales Est)</option><option>Overbrook/Castle Heights</option><option>Quartier chinois/Hintonburg</option><option>Vanier</option><option>Vieil Ottawa-Sud</option><option>Westboro Nord/Pré Tunney</option><option>Westboro Sud</option></select></div>
+        <div class="field"><label for="hood-g">Quartier à Gatineau</label><select class="input" id="hood-g"><option>La moyenne de la ville</option><option>Centre-ville</option><option>Lac-des-Fées/Mont-Bleu/Hautes-Plaines</option><option>Le Plateau</option><option>Les Golfs</option><option>Rivière-Gatineau/Les Rapides</option></select></div>
+      </div>
+      <p class="field__help">Seuls les quartiers où la SCHL publie un loyer de ce nombre de chambres.</p>
+      <label class="check"><input type="checkbox" checked=""><span>Chauffage compris dans le loyer</span></label>
+    </fieldset>
+    <fieldset class="group"><legend class="group__h"><span>4</span>Les autos</legend>
+      <fieldset class="field"><legend>Autos du foyer</legend><div class="seg"><input type="radio" name="cars" id="cars-0" value="0" checked=""><label for="cars-0">Aucune</label><input type="radio" name="cars" id="cars-1" value="1"><label for="cars-1">Une</label><input type="radio" name="cars" id="cars-2" value="2"><label for="cars-2">Deux</label></div></fieldset>
+    </fieldset>
+    <div class="sheetform__foot"><button type="submit" class="btn btn--primary">Comparer</button><button type="button" class="btn btn--secondary" data-close-form="">Revoir le résultat</button></div>
+  </form>
+</dialog>
+<footer class="foot">
+  <div class="container">
+    <p class="foot__statement">Estimation, pas un avis fiscal.</p>
+    <ul class="foot__links">
+      <li><a href="resultat.html">Comparer</a></li><li><a href="foyer-type.html">Foyers types</a></li><li><a href="quartiers.html">Quartiers</a></li><li><a href="https://ottawavsgatineau.com/fr/methode/">Méthode et sources</a></li><li><a href="https://ottawavsgatineau.com/fr/confidentialite/">Confidentialité</a></li><li><a href="https://ottawavsgatineau.com/en/">English</a></li>
+    </ul>
+    <p class="foot__legal">Données de l’édition 2026, empreinte 21fb4b37. Niveaux de confiance au 7 décembre 2026. Maquette : les liens vers les autres pages mènent au site en ligne.</p>
+  </div>
+</footer>
+
+<script src="detail-data.js"></script>
+<script src="screens.js"></script>
+
+</body></html>

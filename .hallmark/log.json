@@ -1,0 +1,114 @@
+[
+ {
+  "shape": "Results Sheet, inner screens",
+  "theme": "sport",
+  "axes": "light/display-condensed/chromatic-volt",
+  "hero": "Index",
+  "nav": "slab",
+  "footer": "statement",
+  "imagery": "product",
+  "photos": [],
+  "entry": "none",
+  "sections": [
+   "who",
+   "verdict",
+   "splits",
+   "stages",
+   "waitlist",
+   "assumptions",
+   "poster",
+   "cases",
+   "fixtures",
+   "grades",
+   "rents",
+   "match"
+  ],
+  "signature": "the splits on the ink band, each post opening on its calculation, the sum in volt",
+  "waived": [
+   "77"
+  ],
+  "prompt": "écrans du site dans la piste Sport retenue",
+  "date": "2026-12-07",
+  "mode": "build"
+ },
+ {
+  "shape": "Field Guide",
+  "theme": "hedgerow",
+  "axes": "dark/high-contrast-serif/chromatic-green",
+  "hero": "Ledge",
+  "nav": "masthead",
+  "footer": "colophon",
+  "imagery": "product",
+  "photos": [],
+  "entry": "none",
+  "sections": [
+   "hero",
+   "band",
+   "index",
+   "figures",
+   "statement",
+   "footer"
+  ],
+  "signature": "the label of what is left on each bank",
+  "waived": [],
+  "prompt": "pistes visuelles plus dynamiques pour ottawavsgatineau.com",
+  "date": "2026-12-07",
+  "mode": "build"
+ },
+ {
+  "shape": "Results Sheet",
+  "theme": "sport",
+  "axes": "light/display-condensed/chromatic-volt",
+  "hero": "Index",
+  "nav": "slab",
+  "footer": "statement",
+  "imagery": "product",
+  "photos": [],
+  "entry": "none",
+  "sections": [
+   "hero",
+   "table",
+   "band",
+   "figures",
+   "index",
+   "footer"
+  ],
+  "signature": "scoreboard of the two cities, leader on volt",
+  "waived": [
+   "49b",
+   "44c",
+   "72"
+  ],
+  "prompt": "pistes visuelles plus dynamiques pour ottawavsgatineau.com",
+  "date": "2026-12-07",
+  "mode": "build"
+ },
+ {
+  "shape": "Ledger Proof",
+  "theme": "riso",
+  "axes": "light/grotesk-heavy/chromatic-pink",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "product",
+  "photos": [],
+  "entry": "none",
+  "sections": [
+   "hero",
+   "index",
+   "table",
+   "band",
+   "rows",
+   "rail",
+   "footer"
+  ],
+  "signature": "two-ink overprint of what is left on each side",
+  "waived": [
+   "38iii",
+   "39b"
+  ],
+  "prompt": "pistes visuelles plus dynamiques pour ottawavsgatineau.com",
+  "date": "2026-12-07",
+  "mode": "build"
+ }
+]

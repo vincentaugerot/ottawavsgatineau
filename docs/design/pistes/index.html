@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois pistes visuelles pour Ottawa vs Gatineau</title>
+<meta name="description" content="Trois maquettes de l’accueil d’Ottawa vs Gatineau, avec les chiffres réels de l’API : Riso, Sport et Hedgerow.">
+<style>
+  :root { --paper: oklch(97% 0.006 250); --ink: oklch(20% 0.02 250); --muted: oklch(45% 0.02 250); --rule: oklch(85% 0.01 250); --focus: oklch(45% 0.18 265); --font: ui-sans-serif, system-ui, sans-serif; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--font); }
+  main { max-width: 1440px; margin-inline: auto; padding: 48px 64px 96px; box-sizing: border-box; }
+  h1 { margin: 0; font-size: clamp(2rem, 3vw + 1rem, 3.25rem); line-height: 1.05; max-width: 22ch; overflow-wrap: break-word; min-width: 0; }
+  p.lead { max-width: 60ch; margin: 16px 0 0; font-size: 1.125rem; color: var(--muted); }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 48px 0 0; padding: 0; list-style: none; }
+  a { color: inherit; display: grid; gap: 12px; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+  img { width: 100%; height: auto; border: 1px solid var(--rule); }
+  h2 { margin: 0; font-size: 1.5rem; }
+  .again { margin-top: 96px; font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); }
+  a:hover h2 { text-decoration: underline; }
+  @media (max-width: 60rem) { main { padding: 32px 16px 64px; } ul { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sport, retenue pour le site</h1>
+  <p class="lead">Les écrans du site dans la piste Sport, avec les vrais chiffres de l’API. Le mainteneur l’a choisie le 7 décembre 2026, parmi les trois pistes plus bas.</p>
+  <ul>
+    <li><a href="sport/index.html"><img src="rendus/sport-premier-ecran-1440x900.png" width="1440" height="900" alt="Premier écran de l’accueil, piste Sport"><h2>L’accueil</h2><p>Le tableau d’affichage, le classement des huit foyers, les postes.</p></a></li>
+    <li><a href="sport/resultat.html"><img src="rendus/sport-resultat-premier-ecran-1440x900.png" width="1440" height="900" alt="Premier écran du résultat, piste Sport"><h2>Le résultat et le formulaire</h2><p>Le navetteur vers Ottawa : chaque poste ouvre son calcul, ses sources et ses hypothèses ; la trésorerie en trois étapes ; « Modifier le foyer » ouvre le formulaire.</p></a></li>
+    <li><a href="sport/foyer-type.html"><img src="rendus/sport-foyer-type-premier-ecran-1440x900.png" width="1440" height="900" alt="Premier écran d’un foyer type, piste Sport"><h2>Un foyer type</h2><p>La famille avec deux enfants en garderie, ses cas de référence et les autres foyers.</p></a></li>
+    <li><a href="sport/quartiers.html"><img src="rendus/sport-quartiers-premier-ecran-1440x900.png" width="1440" height="900" alt="Premier écran des quartiers, piste Sport"><h2>Les quartiers</h2><p>Les paires face à face, les cotes de la SCHL et tous les loyers.</p></a></li>
+    <li><a href="sport/face-a-face.html"><img src="rendus/sport-face-a-face-premier-ecran-1440x900.png" width="1440" height="900" alt="Premier écran d’une paire de quartiers, piste Sport"><h2>Deux quartiers face à face</h2><p>Centre-ville contre Centre-ville : ici, le loyer donne l’avantage à Ottawa.</p></a></li>
+  </ul>
+  <h1 class="again">Les trois pistes proposées</h1>
+  <p class="lead">L’accueil refait trois fois, avec les vrais chiffres des huit foyers types. Dans chaque maquette, choisir un foyer réimprime toute la page.</p>
+  <ul>
+    <li><a href="riso/index.html"><img src="rendus/riso-premier-ecran-1440x900.png" width="1440" height="900" alt="Premier écran de la piste Riso"><h2>Riso, deux encres</h2><p>Ottawa en bleu, Gatineau en rose fluo : l’écart, c’est l’encre qui ne se croise pas.</p></a></li>
+    <li><a href="sport/index.html"><img src="rendus/sport-premier-ecran-1440x900.png" width="1440" height="900" alt="Premier écran de la piste Sport"><h2>Sport, le match</h2><p>Un tableau d’affichage, un classement des foyers et les postes en temps de passage.</p></a></li>
+    <li><a href="hedgerow/index.html"><img src="rendus/hedgerow-premier-ecran-1440x900.png" width="1440" height="900" alt="Premier écran de la piste Hedgerow"><h2>Hedgerow, vert profond</h2><p>Une page sombre et verte, les chiffres en étiquette, chaque poste comme une entrée de guide.</p></a></li>
+  </ul>
+</main>
+</body>
+</html>

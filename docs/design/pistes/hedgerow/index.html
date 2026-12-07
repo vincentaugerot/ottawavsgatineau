@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste Hedgerow : ce qu’il vous reste à Ottawa et à Gatineau</title>
+<meta name="description" content="Maquette, piste Hedgerow : un vert profond, les chiffres de chaque rive comme une étiquette, chaque poste comme une entrée de guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="mast">
+  <div class="container">
+    <p class="mast__notice">Site indépendant, sans lien avec les gouvernements du Canada, de l’Ontario ou du Québec, ni les villes d’Ottawa et de Gatineau.</p>
+    <nav class="mast__nav" aria-label="Principale">
+      <a class="mast__mark" href="#main" aria-label="Ottawa vs Gatineau, accueil">Ottawa vs Gatineau</a>
+      <ul class="mast__links">
+        <li><a href="#main" aria-current="page">Comparer</a></li>
+        <li><a href="https://ottawavsgatineau.com/fr/foyers-types/">Foyers types</a></li>
+        <li><a href="https://ottawavsgatineau.com/fr/quartiers/">Quartiers</a></li>
+        <li><a href="https://ottawavsgatineau.com/fr/au-dela-de-l-argent/">Au-delà de l’argent</a></li>
+        <li><a href="https://ottawavsgatineau.com/fr/methode/">Méthode et sources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="container hero__inner">
+      <figure class="label" aria-live="polite">
+        <figcaption class="label__who" data-household-line="">Personne seule, 55&nbsp;000&nbsp;$ brut par an</figcaption>
+        <dl class="label__figs">
+          <div><dt>Il reste à Ottawa</dt><dd data-fig="ottawa">21&nbsp;800&nbsp;$</dd></div>
+          <div><dt>Il reste à Gatineau</dt><dd data-fig="gatineau">23&nbsp;290&nbsp;$</dd></div>
+          <div class="label__gap"><dt data-gap-label="">De plus à Gatineau</dt><dd data-gap="">1&nbsp;490&nbsp;$</dd></div>
+        </dl>
+      </figure>
+      <div class="hero__text">
+        <h1 id="hero-h">Ce qu’il vous reste à Ottawa et à Gatineau</h1>
+        <div>
+          <p class="lead">Chaque année, une fois tout payé, poste par poste, chaque chiffre sourcé.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#foyer">Choisir un foyer</a>
+            <a class="btn btn--secondary" href="#postes">Lire les postes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cream" id="foyer" aria-labelledby="foyer-h">
+    <div class="container cream__grid">
+      <div>
+        <h2 id="foyer-h">Huit foyers à essayer</h2>
+        <fieldset class="pills">
+          <legend class="visually-hidden">Foyer type</legend>
+          <div data-pills=""><input type="radio" name="household" id="h-personne-seule" value="personne-seule"><label for="h-personne-seule">Personne seule</label><input type="radio" name="household" id="h-couple-sans-enfant" value="couple-sans-enfant"><label for="h-couple-sans-enfant">Couple sans enfant</label><input type="radio" name="household" id="h-couple-un-enfant" value="couple-un-enfant"><label for="h-couple-un-enfant">Couple avec un enfant</label><input type="radio" name="household" id="h-famille-garderie" value="famille-garderie"><label for="h-famille-garderie">Famille avec deux enfants en garderie</label><input type="radio" name="household" id="h-couple-trois-enfants" value="couple-trois-enfants"><label for="h-couple-trois-enfants">Couple avec trois enfants</label><input type="radio" name="household" id="h-navetteur" value="navetteur"><label for="h-navetteur">Navetteur vers Ottawa</label><input type="radio" name="household" id="h-cas-inverse" value="cas-inverse"><label for="h-cas-inverse">Navetteur vers Gatineau</label><input type="radio" name="household" id="h-famille-proprietaire" value="famille-proprietaire"><label for="h-famille-proprietaire">Famille propriétaire</label></div>
+        </fieldset>
+      </div>
+      <p class="cream__month" data-month="">Chaque mois, il reste 1&nbsp;941&nbsp;$ à Gatineau et 1&nbsp;817&nbsp;$ à Ottawa.</p>
+    </div>
+  </section>
+
+  <section class="guide" id="postes" aria-labelledby="postes-h">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="postes-h">Poste par poste</h2>
+        <p class="lead">Ses deux montants, et qui les publie.</p>
+      </div>
+      <ol class="guide__list" data-lines=""><li class="entry">
+        <div class="entry__name"><h3>Loyer</h3><p class="entry__by">Société canadienne d’hypothèques et de logement</p></div>
+        <dl class="entry__amounts">
+          <div><dt>Ottawa</dt><dd>19&nbsp;164&nbsp;$</dd></div>
+          <div><dt>Gatineau</dt><dd>16&nbsp;320&nbsp;$</dd></div>
+        </dl>
+        <div class="entry__effect">
+          <span class="trace trace--gatineau" style="--s: 1.0000" aria-hidden="true"></span>
+          <p>2&nbsp;844&nbsp;$ de plus à Gatineau</p>
+          <p class="entry__level">Payé, officiel</p>
+        </div>
+      </li><li class="entry">
+        <div class="entry__name"><h3>Impôts et cotisations</h3><p class="entry__by">Agence du revenu du Canada et 6 autres</p></div>
+        <dl class="entry__amounts">
+          <div><dt>Ottawa</dt><dd>11&nbsp;139&nbsp;$</dd></div>
+          <div><dt>Gatineau</dt><dd>12&nbsp;768&nbsp;$</dd></div>
+        </dl>
+        <div class="entry__effect">
+          <span class="trace trace--ottawa" style="--s: 0.5730" aria-hidden="true"></span>
+          <p>1&nbsp;630&nbsp;$ de plus à Ottawa</p>
+          <p class="entry__level">Payé, à confirmer</p>
+        </div>
+      </li><li class="entry">
+        <div class="entry__name"><h3>Allocations et crédits remboursables</h3><p class="entry__by">Agence du revenu du Canada et 4 autres</p></div>
+        <dl class="entry__amounts">
+          <div><dt>Ottawa</dt><dd>514&nbsp;$</dd></div>
+          <div><dt>Gatineau</dt><dd>967&nbsp;$</dd></div>
+        </dl>
+        <div class="entry__effect">
+          <span class="trace trace--gatineau" style="--s: 0.1593" aria-hidden="true"></span>
+          <p>453&nbsp;$ de plus à Gatineau</p>
+          <p class="entry__level">Reçu, à confirmer</p>
+        </div>
+      </li><li class="entry">
+        <div class="entry__name"><h3>Taxes de vente</h3><p class="entry__by">Agence du revenu du Canada et 2 autres</p></div>
+        <dl class="entry__amounts">
+          <div><dt>Ottawa</dt><dd>2&nbsp;602&nbsp;$</dd></div>
+          <div><dt>Gatineau</dt><dd>2&nbsp;988&nbsp;$</dd></div>
+        </dl>
+        <div class="entry__effect">
+          <span class="trace trace--ottawa" style="--s: 0.1354" aria-hidden="true"></span>
+          <p>385&nbsp;$ de plus à Ottawa</p>
+          <p class="entry__level">Payé, à confirmer</p>
+        </div>
+      </li><li class="entry">
+        <div class="entry__name"><h3>Électricité et chauffage</h3><p class="entry__by">Agence du revenu du Canada et 5 autres</p></div>
+        <dl class="entry__amounts">
+          <div><dt>Ottawa</dt><dd>809&nbsp;$</dd></div>
+          <div><dt>Gatineau</dt><dd>601&nbsp;$</dd></div>
+        </dl>
+        <div class="entry__effect">
+          <span class="trace trace--gatineau" style="--s: 0.0732" aria-hidden="true"></span>
+          <p>208&nbsp;$ de plus à Gatineau</p>
+          <p class="entry__level">Payé, à confirmer</p>
+        </div>
+      </li></ol>
+    </div>
+  </section>
+
+  <section class="still" aria-labelledby="trust-h">
+    <div class="container still__grid">
+      <h2 id="trust-h" class="still__head">Leur niveau de confiance</h2>
+      <dl class="still__figs">
+        <div><dt>Officiel</dt><dd data-count="official">1</dd><p>Une loi, un barème, ou la SCHL qui mesure.</p></div>
+        <div><dt>Estimation</dt><dd data-count="estimate">0</dd><p>Une source privée, ou notre estimation écrite.</p></div>
+        <div><dt>À confirmer</dt><dd data-count="to-confirm">4</dd><p>Relevée, pas encore contre-vérifiée.</p></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="statement" aria-labelledby="beyond-h">
+    <div class="container">
+      <h2 id="beyond-h" class="statement__text">Treize règles changent aussi d’une rive à l’autre, de la langue de l’école aux pneus d’hiver.</h2>
+      <a class="btn btn--secondary statement__action" href="https://ottawavsgatineau.com/fr/au-dela-de-l-argent/">Lire les treize points</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__grid">
+    <p class="foot__mark">Ottawa vs Gatineau</p>
+    <ul class="foot__links">
+      <li><a href="#main">Comparer</a></li><li><a href="https://ottawavsgatineau.com/fr/foyers-types/">Foyers types</a></li><li><a href="https://ottawavsgatineau.com/fr/methode/">Méthode et sources</a></li><li><a href="https://ottawavsgatineau.com/fr/confidentialite/">Confidentialité</a></li>
+    </ul>
+    <p class="foot__legal">Estimation, pas un avis fiscal. Données de l’édition 2026, empreinte 21fb4b37. Niveaux de confiance au 7 décembre 2026.</p>
+  </div>
+</footer>
+
+<script src="../data.js"></script>
+<script src="../lib.js"></script>
+<script src="page.js"></script>
+
+
+
+</body></html>
