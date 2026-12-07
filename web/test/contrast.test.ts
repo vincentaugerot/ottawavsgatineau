@@ -33,24 +33,29 @@ function contrast(foreground: string, background: string): number {
   return ((light ?? 0) + 0.05) / ((dark ?? 0) + 0.05);
 }
 
-// A text and its background: the body, the headings and the links on the paper, the sheet of a result and the paper of a hovered
-// button; the accent of the figures and of the year; the primary button; the selected segment; a line received; the title of the
+// A text and its background: the body, the headings and the links on the paper, the second paper of the footer and of a total, and
+// the sheet of a field; the ink on the volt of the primary button, of the side ahead and of the year (theme Sport, 2026-12-07: the
+// volt is only ever a fill under the ink, never a text); the text of the ink band and of the bar; a line received; the title of the
 // summary of the errors.
 const texts: readonly [string, string][] = [
   ...["color-ink", "color-ink-2", "color-muted"].flatMap((text) => ["color-paper", "color-paper-2", "color-sheet"].map((ground) => [text, ground] as [string, string])),
-  ["color-accent", "color-paper"],
-  ["color-accent", "color-sheet"],
   ["color-accent-ink", "color-accent"],
+  ["color-accent-ink", "color-accent-2"],
   ["color-paper", "color-ink"],
+  ["color-on-ink", "color-ink"],
+  ["color-on-ink-muted", "color-ink"],
+  ["color-on-ink", "color-ink-2"],
   ["color-success-text", "color-paper"],
   ["color-success-text", "color-paper-2"],
   ["color-success-text", "color-sheet"],
   ["color-error", "color-sheet"],
 ];
 
-// What is not a text: the focus ring, the rule of a field in error, the borders of the fields and of the segments.
+// What is not a text: the focus ring on the paper and, the volt, on the ink; the rule of a field in error; the borders of the fields,
+// of the segments and of a level, on the paper and on the ink band.
 const components: readonly [string, string][] = [
   ...["color-paper", "color-paper-2", "color-sheet"].map((ground) => ["color-focus", ground] as [string, string]),
+  ["color-accent", "color-ink"],
   ["color-error", "color-paper"],
   ["color-error", "color-sheet"],
   ["color-muted", "color-paper"],
@@ -58,6 +63,8 @@ const components: readonly [string, string][] = [
   ["color-rule-2", "color-paper"],
   ["color-rule-2", "color-sheet"],
   ["color-success", "color-sheet"],
+  ["color-success", "color-ink"],
+  ["color-on-ink-muted", "color-ink"],
 ];
 
 describe("the contrasts of the theme", () => {
@@ -69,11 +76,21 @@ describe("the contrasts of the theme", () => {
     expect(contrast(component, ground)).toBeGreaterThanOrEqual(3);
   });
 
+  const sheets = ["layout.css", "simulator.css", "archetypes.css", "neighbourhoods.css", "beyond-money.css", "method.css", "waitlist.css", "privacy.css", "not-found.css"].map(
+    (name) => [name, readFileSync(new URL(`../src/styles/${name}`, import.meta.url), "utf8")] as const,
+  );
+
   it("never writes a text in the success colour of the theme, under 4.5 on the paper: its darker one instead", () => {
     expect(contrast("color-success", "color-paper")).toBeLessThan(4.5);
-    for (const name of ["simulator.css", "archetypes.css", "neighbourhoods.css", "beyond-money.css", "method.css", "waitlist.css", "privacy.css"]) {
-      const css = readFileSync(new URL(`../src/styles/${name}`, import.meta.url), "utf8");
+    for (const [name, css] of sheets) {
       expect(css, name).not.toMatch(/(?<![-\w])color:\s*var\(--color-success\)/);
+    }
+  });
+
+  it("never writes a text in the volt, which is only a fill under the ink (theme Sport)", () => {
+    expect(contrast("color-accent", "color-paper")).toBeLessThan(3);
+    for (const [name, css] of sheets) {
+      expect(css, name).not.toMatch(/(?<![-\w])color:\s*var\(--color-accent(-2)?\)/);
     }
   });
 });

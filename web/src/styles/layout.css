@@ -1,46 +1,56 @@
-/* The common layout of every page, from docs/design/maquette/page.css: the notice band, the bar and its navigation, the hero
- * banner, the buttons and the footer (« letter close »). The parts of the result sheet, the trace, the sources and the waitlist
- * come with the pages that show them (tasks 4.6 to 4.11). Two departures from the mockup, for accessibility (WCAG 2.1 AA):
- * a skip link, and a navigation that wraps under the wordmark on a narrow screen instead of being hidden. */
+/* Hallmark · shape: Results Sheet, the whole site · genre: editorial · theme: Sport (by request, chosen by the maintainer on 2026-12-07, docs/design/pistes/README.md) · job: try (compare a household), read (a household type, a neighbourhood, the method) · draw: manual
+ * hero: Index (the simulator), Poster (a household type, a pair of neighbourhoods) · nav: slab, the notice and the bar in one ink block · footer: statement, « Estimation, pas un avis fiscal » set large, the edition beneath · imagery: the product (the scoreboard, the splits and their calculation) · signature: the splits on the ink band, each post a row that opens on its calculation, the sum in volt
+ * axes: light/display-condensed/chromatic-volt · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: V, a dense calculation under capitals; the traces stay in Albert Sans and mono, the capitals only name */
+/* Hallmark · dismissed 58 · the result, the household types, the pairs and the method show the API's whole calculation, folded but present */
+/* Hallmark · dismissed 19 · the en dash is in the real titles of sources, served by the API as their publishers write them */
+/* The common layout of every page, from docs/design/pistes/sport/page.css: the ink slab of the notice and the bar, its navigation,
+ * the hero, the buttons and the footer. The parts of the result sheet, the trace, the sources and the waitlist come with the pages
+ * that show them (tasks 4.6 to 4.11). Two departures from the mockup, for accessibility (WCAG 2.1 AA): a skip link, and a
+ * navigation that wraps under the wordmark on a narrow screen instead of being hidden. */
 @import "./tokens.css";
 @import "./base.css";
 
 :root { --text-figure: clamp(2.5rem, 3.4vw + 1rem, 4.25rem); --bar-h: 64px; }
-/* The success colour of the theme, darkened for a text on the paper (task 4.12): --color-success has a contrast of 3.5 on
- * --color-paper, under the 4.5 of WCAG 1.4.3, which this one passes on the paper, the second paper and the sheet
- * (test/contrast.test.ts). */
-:root { --color-success-text: oklch(40% 0.12 150); }
+/* The success colour of the theme, darkened for a text on the paper (task 4.12): --color-success has a contrast under the 4.5 of
+ * WCAG 1.4.3 on --color-paper, which this one passes on the paper, the second paper and the sheet (test/contrast.test.ts). */
+:root { --color-success-text: oklch(42% 0.110 128); }
 
 body { color: var(--color-ink-2); }
-h1, h2, h3 { color: var(--color-ink); }
-h1 { letter-spacing: -0.035em; line-height: 0.98; }
-.num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-a { color: var(--color-ink); text-decoration-color: var(--color-accent); transition: text-decoration-thickness var(--dur-short) var(--ease-out); }
-a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3 { color: var(--color-ink); text-transform: uppercase; line-height: 1.02; }
+h1 { line-height: 0.95; }
+strong, b { font-weight: 500; color: var(--color-ink); }
+.num { font-family: var(--font-outlier); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+a { color: var(--color-ink); text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--color-rule); transition: text-decoration-color var(--dur-short) var(--ease-out); }
+a:hover { text-decoration-color: var(--color-accent-deep); }
 
 /* Skip link: hidden until it has the focus. */
-.skip { position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-modal); padding: var(--space-xs) var(--space-md); background: var(--color-sheet); color: var(--color-ink); transform: translateY(-200%); }
+.skip { position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); transform: translateY(-200%); }
 .skip:focus-visible { transform: none; }
 
-/* Chrome */
-.notice { background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); }
-.notice .container { padding-block: var(--space-xs); }
-.bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+/* The slab: the notice and the bar, one ink block; the bar alone stays at the top while the page scrolls. */
+.notice { background: var(--color-ink); color: var(--color-on-ink-muted); font-size: var(--text-xs); }
+.notice .container { padding-block: var(--space-sm) 0; }
+.bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-ink); color: var(--color-on-ink); border-bottom: var(--rule-bar) solid var(--color-ink); }
 .bar .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--bar-h); }
-.wordmark { font: 600 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; white-space: nowrap; }
-.wordmark .yr { font-family: var(--font-outlier); font-weight: 500; color: var(--color-accent); margin-left: var(--space-2xs); }
-.nav { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
-.nav a { display: inline-block; text-decoration: none; color: var(--color-ink-2); padding-block: var(--space-xs); }
-.nav a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
-.nav a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.wordmark { font: var(--display-weight) var(--text-2xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); color: var(--color-on-ink); text-decoration: none; white-space: nowrap; }
+.wordmark .yr { display: inline-block; margin-left: var(--space-xs); padding: var(--space-3xs) var(--space-2xs) 0; background: var(--color-accent); color: var(--color-accent-ink); font: var(--display-weight) var(--text-lg)/1 var(--font-display); font-variant-numeric: tabular-nums; vertical-align: 0.15em; }
+.nav { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); font-weight: 500; }
+.nav a { display: inline-block; color: var(--color-on-ink); text-decoration-line: underline; text-decoration-color: transparent; padding-block: var(--space-xs); }
+.nav a:hover, .nav a[aria-current] { text-decoration-color: var(--color-accent); }
+.bar a:focus-visible, .notice a:focus-visible { outline-color: var(--color-accent); }
 
-/* Hero: Banner */
-.hero { padding-block: var(--space-xl) var(--space-2xl); }
-.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: end; }
-.hero h1 { max-width: 12ch; }
-.hero .lead { margin-top: var(--space-lg); max-width: 34ch; }
+/* Hero */
+.hero { padding-block: var(--space-2xl) var(--space-xl); }
+.hero .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+.hero h1 { max-width: 14ch; font-size: var(--text-display); }
+.hero .lead { margin-top: var(--space-lg); max-width: 40ch; }
+/* The kicker above a heading is a layer of its own: the text of a heading of Saira Condensed, set at a line height under 1, overflows
+ * its box upward by its ascent, and would otherwise take the clicks of the link of the kicker. */
+.kicker { position: relative; z-index: var(--z-base); font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-display); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+/* Buttons: the primary on the volt, the others a bar of ink. */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-card); background: transparent; color: var(--color-ink); font: var(--display-weight) var(--text-lg)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .btn:hover { background: var(--color-paper-2); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -48,15 +58,16 @@ a:hover { text-decoration-thickness: 2px; }
 .btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 .btn--primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
 
-/* Footer: letter close */
-.foot { border-top: var(--rule-bar) solid var(--color-rule-2); padding-block: var(--space-2xl) var(--space-3xl); }
-.foot .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); }
-.foot .close { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink); max-width: 46ch; }
-.foot .close + p { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
-.foot .close .num { text-align: left; }
+/* Footer: the statement */
+.foot { padding-block: var(--section-gap-s) var(--space-2xl); background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-rule-2); }
+.foot .container { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-xl) var(--gap-columns); align-items: end; }
+.foot .statement { max-width: 16ch; font: var(--display-weight) clamp(2.5rem, 5.5vw, 5.5rem)/0.95 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); color: var(--color-ink); overflow-wrap: break-word; }
+.foot .close { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); max-width: 60ch; }
+.foot .close + p { margin-top: var(--space-sm); font-size: var(--text-sm); }
+.foot .close .num { text-align: left; color: var(--color-ink); }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); align-content: start; }
-.foot li a { display: inline-block; padding-block: var(--space-2xs); }
-.foot h2 { font: 500 var(--text-sm)/1.3 var(--font-body); letter-spacing: 0; color: var(--color-muted); margin-bottom: var(--space-xs); }
+.foot li a { display: inline-block; padding-block: var(--space-2xs); font-weight: 500; }
+.foot h2 { font: 500 var(--text-sm)/1.3 var(--font-body); text-transform: none; letter-spacing: 0; color: var(--color-muted); margin-bottom: var(--space-xs); }
 
 @media (max-width: 60rem) {
   .bar .container { flex-wrap: wrap; row-gap: 0; padding-block: var(--space-xs); }
@@ -64,4 +75,5 @@ a:hover { text-decoration-thickness: 2px; }
   .nav a { white-space: nowrap; }
   .hero .container, .foot .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
 }
+@media (max-width: 60rem) and (max-height: 40rem), (max-width: 40rem) { .bar { position: static; } }
 @media (prefers-reduced-motion: reduce) { .btn, a { transition: none; } }

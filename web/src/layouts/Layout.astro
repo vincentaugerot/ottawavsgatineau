@@ -1,18 +1,18 @@
 ---
-// The common layout of every page (docs/design/maquette/): the notice of independence (spec, section 6), the bar with the
-// wordmark and the navigation, the main content, then the footer with the edition of the data, read from the API at build
-// time, « Estimation, pas un avis fiscal » and the link to the privacy policy (task 4.11). The fonts are files of the site: no request to a third party.
+// The common layout of every page (docs/design/maquette/, theme Sport since 2026-12-07, docs/design/pistes/sport/): the notice of
+// independence (spec, section 6) and the bar with the wordmark and the navigation, one ink slab, the main content, then the footer:
+// « Estimation, pas un avis fiscal » set large, the edition of the data, read from the API at build time, and the link to the
+// privacy policy (task 4.11). The fonts are files of the site: no request to a third party.
 // Its head (task 4.12): the title and the description of the page, its canonical address and its alternates in every language
 // (hreflang), noindex while the indexing is closed (src/seo/indexing.ts) or its language not published, the same title and
 // description for a link shared (Open Graph), and its structured data (src/seo/structured-data.ts): the site on the home page,
 // the trail of every other page. A page without an address of its own, the page 404, has neither canonical nor alternates.
 import "../styles/fonts.css";
 import "../styles/layout.css";
-import hanken500 from "../../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-500-normal.woff2?url";
-import hanken600 from "../../node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-600-normal.woff2?url";
-import newsreader from "../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url";
-import plexMono400 from "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url";
-import plexMono500 from "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url";
+import albert400 from "../../node_modules/@fontsource/albert-sans/files/albert-sans-latin-400-normal.woff2?url";
+import albert500 from "../../node_modules/@fontsource/albert-sans/files/albert-sans-latin-500-normal.woff2?url";
+import jetbrains500 from "../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2?url";
+import saira800 from "../../node_modules/@fontsource/saira-condensed/files/saira-condensed-latin-800-normal.woff2?url";
 import { buildApi } from "../api/address.ts";
 import { shortFingerprint, siteEdition } from "../api/edition.ts";
 import { formatDate } from "../format/canadian.ts";
@@ -67,7 +67,7 @@ const navigation: readonly { page: Page; label: string }[] = [
 
 // The font files that every page uses from its first screen (src/styles/fonts.css), fetched with the HTML rather than after the
 // style sheet, so that they arrive before the first render (font-display: optional).
-const preloadedFonts: readonly string[] = [newsreader, hanken600, hanken500, plexMono500, plexMono400];
+const preloadedFonts: readonly string[] = [saira800, albert400, albert500, jetbrains500];
 
 const { year, edition, computedOn } = await siteEdition(buildApi);
 const homePath = pathOf("home", locale);
@@ -124,12 +124,12 @@ const homePath = pathOf("home", locale);
     <footer class="foot">
       <div class="container">
         <div>
+          <p class="statement">{t.footer.disclaimer}</p>
           <p class="close" data-edition>
             {t.footer.computedOn} <time datetime={computedOn}>{formatDate(computedOn)}</time>, {t.footer.edition}{" "}
             <span data-years>{edition.years.join(t.footer.yearsSeparator)}</span>, {t.footer.fingerprint}{" "}
             <span class="num" title={edition.fingerprint} data-fingerprint>{shortFingerprint(edition.fingerprint)}</span>.
           </p>
-          <p>{t.footer.disclaimer}</p>
           <p><a href={pathOf("privacy", locale)} aria-current={page === "privacy" ? "page" : undefined} data-privacy-link>{t.footer.privacy}</a></p>
         </div>
         <nav aria-labelledby="langues">

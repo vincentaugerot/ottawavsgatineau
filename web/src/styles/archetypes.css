@@ -2,25 +2,25 @@
  * name, the description and the link to the simulator; the sheet of the simulator written whole (task 5.26, simulator.css), each
  * line a folded block; the reference cases; the other archetypes; and
  * the list of the archetypes. Mobile first, no card, no shadow: the rules of 1 and 2 px, the lighter sheet for what comes
- * from the API, the magenta kept for the primary button, the gap and the underlines. */
+ * from the API, the volt kept for the primary button and the side ahead. */
 
-.arch-hero { padding-block: var(--space-xl) var(--space-lg); }
+.arch-hero { padding-block: var(--space-xl) var(--space-2xl); }
 .arch-hero .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: end; }
 @media (min-width: 60rem) { .arch-hero .container { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-2xl); } }
-.arch-hero h1 { max-width: 20ch; font-size: var(--text-display-s); }
-.arch-hero .lead { margin-top: var(--space-md); max-width: 60ch; }
-.arch-hero .kicker { margin-bottom: var(--space-sm); }
-.arch-hero .kicker a { color: var(--color-ink-2); }
+.arch-hero h1 { max-width: 16ch; font-size: var(--text-display); }
+.arch-hero .lead { margin-top: var(--space-lg); max-width: 52ch; }
+.arch-hero .kicker { margin-bottom: var(--space-md); font-weight: 500; }
+.arch-hero .kicker a { color: var(--color-ink); text-decoration-color: var(--color-rule); }
 .arch-open { display: grid; gap: var(--space-sm); justify-items: start; padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); }
 .arch-open .btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: var(--space-xs); }
 
 .arch-page { display: grid; gap: var(--space-2xl); padding-bottom: var(--section-gap-s); }
-.arch-page > section > h2, .arch-page > nav > h2 { font-size: var(--text-2xl); }
+.arch-page > section > h2, .arch-page > nav > h2 { font-size: var(--text-section); }
 .arch-page > section > .lead { margin: var(--space-sm) 0 var(--space-lg); font-size: var(--text-md); max-width: 70ch; }
 .arch-page details > summary { cursor: pointer; }
 .arch-page .gl-row { scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
-.arch-page details.citations > summary { min-height: 32px; display: flex; align-items: center; font: 400 var(--text-sm)/1.2 var(--font-body); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
-.arch-page .all-assumptions details > summary { min-height: 44px; display: flex; align-items: center; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
+.arch-page details.citations > summary { min-height: 32px; display: flex; align-items: center; font: 400 var(--text-sm)/1.2 var(--font-body); text-decoration: underline 2px var(--color-rule); text-underline-offset: 0.2em; }
+.arch-page .all-assumptions details > summary { min-height: 44px; display: flex; align-items: center; font: 500 var(--text-md)/1.2 var(--font-body); color: var(--color-ink); text-decoration: underline 2px var(--color-rule); text-underline-offset: 0.2em; }
 .arch-page .all-assumptions details[open] > summary { margin-bottom: var(--space-sm); }
 
 /* The reference cases */
@@ -28,7 +28,7 @@
 .cases-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 @media (min-width: 40rem) { .cases-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); } }
 .cases-list li { display: grid; gap: var(--space-2xs); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
-.case-side { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); }
+.case-side { font: var(--display-weight) var(--text-xl)/1.05 var(--font-display); text-transform: uppercase; color: var(--color-ink); }
 .case-id { font: 400 var(--text-sm)/1.4 var(--font-outlier); color: var(--color-ink-2); overflow-wrap: anywhere; }
 .cases-list a { justify-self: start; font-size: var(--text-sm); padding-block: var(--space-2xs); }
 
@@ -37,19 +37,19 @@
 .arch-others ul { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap-columns); }
 @media (min-width: 40rem) { .arch-others ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .arch-others li { padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
-.arch-others a { font: 600 var(--text-md)/1.3 var(--font-display); }
+.arch-others a { font: var(--display-weight) var(--text-xl)/1.05 var(--font-display); text-transform: uppercase; }
 .arch-desc { display: block; margin-top: var(--space-2xs); font: 400 var(--text-sm)/1.45 var(--font-body); color: var(--color-ink-2); max-width: 60ch; }
 
 /* The list of the archetypes */
 .arch-sheet { padding-top: var(--space-md); }
 .arch-list { margin-top: 0; }
 .arch-list tbody th { padding-right: var(--space-lg); }
-.arch-list a.poste { font: 600 var(--text-lg)/1.3 var(--font-display); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
+.arch-list a.poste { font: var(--display-weight) var(--text-xl)/1.05 var(--font-display); text-transform: uppercase; text-decoration: underline 2px var(--color-rule); text-underline-offset: 0.2em; }
 .arch-list td.num { font-size: var(--text-lg); }
 .arch-note { margin-top: calc(-1 * var(--space-lg)); }
 
 @media (max-width: 40rem) {
-  .arch-hero h1 { font-size: var(--text-2xl); }
+  .arch-hero h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
   .arch-list tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .arch-list td.num { font-size: var(--text-md); }
 }

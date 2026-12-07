@@ -2,10 +2,10 @@
  * the site under a rule, each link a target of 44 px, then a word in each other language. Mobile first, no card, no shadow. */
 
 .nf-page { display: grid; gap: var(--space-xl); padding-bottom: var(--section-gap-s); }
-.nf-links { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-ink); }
+.nf-links { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); }
 .nf-links h2, .nf-other h2 { font-size: var(--text-lg); }
 .nf-links ul { margin: var(--space-sm) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap-columns); }
 @media (min-width: 40rem) { .nf-links ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.nf-links a { display: flex; align-items: center; min-height: 44px; font: 500 var(--text-md)/1.2 var(--font-display); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.16em; }
+.nf-links a { display: flex; align-items: center; min-height: 48px; font: var(--display-weight) var(--text-xl)/1.05 var(--font-display); text-transform: uppercase; text-decoration: underline 2px var(--color-rule); text-underline-offset: 0.2em; }
 .nf-other { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .nf-other p { margin-top: var(--space-xs); max-width: 70ch; }

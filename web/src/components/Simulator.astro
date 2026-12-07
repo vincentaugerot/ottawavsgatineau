@@ -49,6 +49,11 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
       <div class="strip-text">
         <p class="kicker" id="strip-titre">{t.formHeading}</p>
         <p class="strip-household" data-household aria-live="polite">{householdText(response, context)}</p>
+        <div class="strip-actions">
+          <button type="button" class="btn btn--primary" data-panel-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="foyer" hidden>{t.panel.edit}</button>
+        </div>
+      </div>
+      <div class="strip-picks">
         <div class="start">
           <p class="start-title" id="start-title">{t.start}</p>
           <ul class="chips" aria-labelledby="start-title" data-archetypes set:html={renderArchetypes(context, archetype.query)} />
@@ -60,9 +65,6 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
           <p class="help">{t.recent.help}</p>
           <button type="button" class="linkish" data-recent-clear>{t.recent.clear}</button>
         </div>
-      </div>
-      <div class="strip-actions">
-        <button type="button" class="btn btn--primary" data-panel-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="foyer" hidden>{t.panel.edit}</button>
       </div>
     </div>
   </section>

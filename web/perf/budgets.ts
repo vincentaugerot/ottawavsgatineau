@@ -12,8 +12,8 @@
 //
 // Each weight is the one measured on 2026-11-27 (roadmap, task 4.12, « Résultat ») with about a fifth more, rounded: a page that
 // grows past it fails, and the task that makes it grow decides, raises the budget with its reason, or makes the page lighter (as the
-// sources of the method, on a page of their own since task 5.14a). The fonts are the same files on every page: 185 KiB, cached after the
-// first page.
+// sources of the method, on a page of their own since task 5.14a). The fonts are the same files on every page, cached after the first
+// page: 185 KiB until task 5.31, 58 KiB since (the four files of the theme Sport, their latin subset), with a budget of 70 KiB.
 import { indexingOpen } from "../src/seo/indexing.ts";
 import type { PageKind } from "./kinds.ts";
 
@@ -44,7 +44,7 @@ export interface Budget {
 /** The Core Web Vitals that Google calls good, and a performance score of 90. */
 const mobile: LighthouseBudget = { performance: 90, largestContentfulPaintMs: 2500, totalBlockingTimeMs: 200, cumulativeLayoutShift: 0.1 };
 
-const fontsKiB = 190;
+const fontsKiB = 70;
 
 export const budgets: Readonly<Record<PageKind, Budget>> = {
   // The simulator and its result, and the waitlist: the only JavaScript of the site (29 KiB measured). Raised to 40 KiB by task 5.26

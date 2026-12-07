@@ -4,21 +4,21 @@
  * by authority, on their own page since task 5.14a, each authority a section of it. Mobile first, no card, no shadow: the lighter
  * sheet for what comes from the API or a file of the repository. */
 
-.mt-section { display: grid; gap: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-ink); scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
-.mt-section > h2 { font-size: var(--text-2xl); }
+.mt-section { display: grid; gap: var(--space-md); padding-top: var(--space-lg); border-top: var(--rule-bar) solid var(--color-rule-2); scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
+.mt-section > h2 { font-size: var(--text-section); }
 .mt-section > p, .mt-lead { max-width: 70ch; }
 .mt-lead { font-size: var(--text-md); }
-.mt-section h3 { font-size: var(--text-lg); }
-.mt-section dt { font: 600 var(--text-md)/1.3 var(--font-display); color: var(--color-ink); }
+.mt-section h3 { font-size: var(--text-xl); }
+.mt-section dt { font: 500 var(--text-md)/1.3 var(--font-body); color: var(--color-ink); }
 .mt-section dd { margin: var(--space-3xs) 0 var(--space-sm); max-width: 70ch; }
-.mt-section abbr[data-authority] { text-decoration: none; font-family: var(--font-outlier); font-weight: 500; }
+.mt-section abbr[data-authority] { display: inline-grid; place-items: center; min-width: 1.6em; padding-inline: var(--space-3xs); border: var(--rule-bar) solid var(--color-ink); font: var(--display-weight) 1em/1.2 var(--font-display); text-decoration: none; }
 
 /* The grid of confidence */
 .mt-measures { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
 @media (min-width: 60rem) { .mt-measures { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); } }
 .mt-measure { display: grid; gap: var(--space-xs); align-content: start; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .mt-measure dl { margin: var(--space-xs) 0 0; }
-.mt-level { display: grid; gap: var(--space-sm); padding: var(--space-md); background: var(--color-sheet); border-left: var(--rule-bar) solid var(--color-accent); }
+.mt-level { display: grid; gap: var(--space-sm); padding: var(--space-md); background: var(--color-paper-2); border-left: var(--rule-bar) solid var(--color-ink); }
 .mt-level p { max-width: 70ch; }
 .mt-levels dt .level { font-size: var(--text-sm); }
 .mt-to-confirm { scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
@@ -28,7 +28,7 @@
 .mt-postes-index a { display: inline-block; padding-block: var(--space-2xs); }
 .mt-poste { display: grid; gap: var(--space-sm); padding: var(--space-lg) 0; border-top: var(--rule-hair) solid var(--color-rule-2); scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
 .mt-poste > h3 { font-size: var(--text-xl); }
-.mt-no-oracle { padding: var(--space-sm) var(--space-md); background: var(--color-sheet); border-left: var(--rule-bar) solid var(--color-accent); max-width: 70ch; }
+.mt-no-oracle { padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-left: var(--rule-bar) solid var(--color-ink); max-width: 70ch; }
 .mt-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 @media (min-width: 40rem) { .mt-cases { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--gap-columns); } }
 @media (min-width: 75rem) { .mt-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -46,7 +46,7 @@
 .mt-methods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap-columns); }
 @media (min-width: 60rem) { .mt-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .mt-methods li { display: grid; gap: var(--space-2xs); align-content: start; padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
-.mt-methods li > a:first-child { font: 600 var(--text-md)/1.3 var(--font-display); }
+.mt-methods li > a:first-child { font: 500 var(--text-md)/1.3 var(--font-body); }
 .mt-methods p { font-size: var(--text-sm); max-width: 70ch; }
 
 /* The edition */
@@ -56,7 +56,7 @@
 
 /* What the site does not cover */
 .mt-not-covered { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-2xs); max-width: 70ch; }
-.mt-disclaimer { padding: var(--space-sm) var(--space-md); background: var(--color-sheet); border-left: var(--rule-bar) solid var(--color-accent); max-width: 70ch; }
+.mt-disclaimer { padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-left: var(--rule-bar) solid var(--color-ink); max-width: 70ch; }
 
 /* The way to the sources, on the page of the method */
 .mt-authorities { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); }
@@ -67,8 +67,8 @@
 .mt-sources { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap-columns); }
 @media (min-width: 60rem) { .mt-sources { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .mt-source { display: grid; gap: var(--space-2xs); align-content: start; padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); min-width: 0; scroll-margin-top: calc(var(--bar-h) + var(--space-md)); }
-.mt-source:target { background: var(--color-sheet); padding-inline: var(--space-sm); }
-.mt-source h3 { font: 600 var(--text-md)/1.3 var(--font-display); overflow-wrap: anywhere; }
+.mt-source:target { background: var(--color-paper-2); padding-inline: var(--space-sm); }
+.mt-source h3 { font: 500 var(--text-md)/1.3 var(--font-body); text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
 .mt-source .src-pub { display: block; }
 .mt-authority-why, .mt-uses { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 70ch; }
 .mt-path code { font: 400 var(--text-xs)/1.45 var(--font-outlier); overflow-wrap: anywhere; }
@@ -78,6 +78,6 @@
 @media (max-width: 60rem) { .mt-section, .mt-poste, .mt-source { scroll-margin-top: calc(2 * var(--bar-h) + var(--space-md)); } }
 
 @media (max-width: 40rem) {
-  .mt-section > h2 { font-size: var(--text-xl); }
+  .mt-section > h2 { font-size: var(--text-2xl); }
   .mt-poste > h3 { font-size: var(--text-lg); }
 }

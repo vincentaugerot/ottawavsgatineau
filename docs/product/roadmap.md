@@ -4255,6 +4255,36 @@ HardSlice à l'épreuve : rien (le site seul).
 
 - Rien.
 
+### 5.31 Le site dans la piste Sport
+
+- [x] Fait le 2026-12-07, à la demande du mainteneur (décision du 2026-12-07, `docs/design/pistes/README.md`).
+
+Contexte : le mainteneur trouve le site terne, « un background gris de partout » (le fond ardoise du thème Almanac). Trois pistes ont été proposées avec Hallmark (`docs/design/pistes/`, Riso, Sport, Hedgerow) ; il a retenu Sport, « le match » : un papier froid presque blanc, une encre bleu nuit, Saira Condensed en capitales pour ce qui nomme, Albert Sans pour ce qui se lit, JetBrains Mono pour les chiffres en colonnes, un seul vert volt, toujours un fond sous l'encre. Les écrans du résultat, d'un foyer type, des quartiers et d'une paire ont été refaits dans cette piste (`docs/design/pistes/sport/`) puis validés.
+
+Travail : porter la piste dans `web/` sans toucher à ce que le site affiche : les tokens, les polices, la mise en page commune, le simulateur et sa fenêtre modale, les pages des foyers types, des quartiers, d'au-delà de l'argent, de la méthode et des sources, la politique de confidentialité et la page 404.
+
+Critères d'acceptation : aucun chiffre, aucun texte ni aucun comportement changé ; le volt jamais un texte ; chaque contraste du thème au niveau AA ; axe sans violation à 375 et 1 440 px ; chaque page dans son budget ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (le site seul).
+
+#### Résultat
+
+- **Les tokens** (`tokens.css`) : ceux de la piste Sport, sous les noms du thème Almanac qu'ils remplacent, pour que chaque feuille les garde ; `--color-sheet` devient le blanc des champs ; s'ajoutent `--color-accent-deep` (la barre du côté en tête, le focus), et `--color-on-ink`, `--color-on-ink-muted` et `--color-ink-rule` pour la bande d'encre.
+- **Les polices** : Saira Condensed 800, Albert Sans 400 et 500, JetBrains Mono 500, leur sous-ensemble latin, des paquets `@fontsource` 5.3.0, préchargés ; Hanken Grotesk, Newsreader et IBM Plex Mono retirés. Elles pèsent 58 Kio au lieu de 185 : leur budget passe de 190 à 70 Kio.
+- **La mise en page** (`Layout.astro`, `layout.css`) : la mention et la barre en un bloc d'encre, l'année sur le volt, la navigation soulignée en volt ; les titres en Saira capitales ; les boutons en capitales, le principal sur le volt, les autres d'un filet d'encre de 2 px ; le pied de page sur le second papier, « Estimation, pas un avis fiscal. » en grand, puis l'édition. La barre ne reste plus en haut de l'écran sous 40rem, où elle prenait deux lignes.
+- **Le simulateur** (`simulator.css`, `Simulator.astro`) : le foyer en une phrase avec « Modifier le foyer », les foyers types et les dernières simulations dans une colonne à droite ; le verdict en tableau d'affichage, chaque côté en grand, celui qui laisse le plus sur le volt, sa barre de la part du revenu brut en vert foncé ; « D'où vient l'écart » sur une bande d'encre de bord à bord, chaque poste en capitales, ses barres blanches depuis le centre, « Il vous reste » en volt ; le détail d'un poste en feuille de papier sortie de la bande, ses onglets soulignés d'encre ; les cartes de l'achat et de la trésorerie sous un filet ; la fenêtre modale avec sa barre d'encre et ses groupes numérotés sur le volt.
+- **Les autres pages** : les titres des foyers types, des quartiers, de la méthode et d'au-delà de l'argent en affiche ; les paires de quartiers en affiches de match (les deux noms en grand, la flèche « ↔ » dans une case d'encre) ; les autorités des sources dans une case d'encre ; les encadrés sur le second papier avec un filet d'encre.
+- **Ce qui n'est pas repris de la maquette** : la trésorerie en trois étapes (elle lit des lignes que seule la trésorerie du navetteur vers Ottawa a, pas celle du cas inverse : à décider par sorte de trésorerie), et la liste d'attente avant les hypothèses (l'ordre des sections de l'accueil ne change pas).
+- **Un défaut trouvé par les tests de bout en bout** : le texte d'un titre en Saira, à une hauteur de ligne sous 1, déborde de sa boîte vers le haut et prenait le clic du lien au-dessus (« Méthode et sources » de la page des sources) ; le surtitre (`.kicker`) est maintenant une couche à lui.
+- **Les tests** : `contrast.test.ts` compte les paires du nouveau thème (l'encre sur le volt, le texte de la bande d'encre, le focus en volt sur l'encre) et vérifie qu'aucune feuille n'écrit un texte en volt ; `built-pages.test.ts` lit les trois nouvelles familles.
+- Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build` (112 pages), `test` (1 316 tests), `e2e` (188 tests) et `lighthouse` (13 pages, chacune dans son budget, performance 100 ; accueil : 162 Kio transférés au lieu de 287) : code 0.
+- HardSlice : rien de neuf ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- Une nouvelle page prend les tokens et les classes de `layout.css` ; un titre en capitales est un `h1` à `h3`, un libellé reste en Albert Sans, en minuscules.
+- Le volt ne sert qu'à un fond sous l'encre : le bouton principal, le côté en tête, la somme, l'année (`contrast.test.ts` refuse un texte en volt).
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; la contre-vérification complète ne la retient pas (complément de D3 du 2026-11-30).

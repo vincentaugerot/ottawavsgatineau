@@ -114,7 +114,7 @@ describe("the built site", () => {
 
   it("serves its fonts, each one a file of the site", () => {
     const css = files.filter((name) => name.endsWith(".css")).map((file) => readFileSync(file, "utf8")).join("\n");
-    for (const family of ["Hanken Grotesk", "Newsreader Variable", "IBM Plex Mono"]) {
+    for (const family of ["Saira Condensed", "Albert Sans", "JetBrains Mono"]) {
       expect(css).toContain(`font-family:${family}`);
     }
     const fonts = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map((match) => match[1] ?? "");
