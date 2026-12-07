@@ -1,0 +1,113 @@
+/* Hallmark · shape: Results Sheet, one component, a proposal beside the site of today · genre: editorial · theme: Sport (by request, chosen by the maintainer on 2026-12-07) · job: read (where the gap comes from) · draw: manual
+ * hero: Index · nav: slab · footer: statement · imagery: the product (the line items of a real comparison) · signature: what you receive, then what you pay, each line item a bar from the centre to the amount of the city it favours
+ * axes: light/display-condensed/chromatic-volt · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: E, the page is a comparison sheet for the maintainer; each variant is the real component on the real figures */
+@import url("./screens.css");
+
+/* The page: an intro, then each variant on its own ink band */
+.ec-intro { padding-block: var(--space-xl) var(--space-2xl); }
+.ec-intro h1 { font-size: var(--text-display-s); max-width: 22ch; }
+.ec-intro .lead { margin-top: var(--space-md); max-width: 60ch; }
+.ec-pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-top: var(--space-lg); }
+.ec-pick p { margin-right: var(--space-xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.ec-pick button { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: none; color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.ec-pick button:hover { background: var(--color-paper-2); }
+.ec-pick button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.ec-pick button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.ec-variant { padding-block: var(--space-2xl) var(--space-xl); border-top: var(--rule-bar) solid var(--color-rule-2); }
+.ec-variant__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.ec-variant__tag { display: inline-block; margin-bottom: var(--space-sm); padding: var(--space-2xs) var(--space-sm); background: var(--color-ink); color: var(--color-on-ink); font: var(--display-weight) var(--text-lg)/1 var(--font-display); text-transform: uppercase; }
+.ec-variant__tag--pick { background: var(--color-accent); color: var(--color-accent-ink); }
+.ec-variant h2 { font-size: var(--text-3xl); max-width: 18ch; }
+.ec-variant ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-xs); max-width: 62ch; }
+.ec-band { padding-block: var(--space-2xl); background: var(--color-ink); color: var(--color-on-ink); }
+.ec-band h3 { color: var(--color-on-ink); font-size: var(--text-section); margin-bottom: var(--space-xl); }
+
+/* Shared cells */
+.ec-name { display: grid; gap: var(--space-3xs); text-align: left; font-weight: 400; }
+.ec-title { font: var(--display-weight) var(--text-xl)/1.05 var(--font-display); text-transform: uppercase; }
+.ec-dir { font-size: var(--text-sm); color: var(--color-on-ink-muted); }
+.ec-amt { font-size: var(--text-lg); }
+
+/* 0. Today: the component of the site */
+.now__head, .now__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 5fr); gap: var(--space-md); align-items: center; }
+.now__head { padding-bottom: var(--space-sm); border-bottom: var(--rule-bar) solid var(--color-on-ink); font-size: var(--text-sm); font-weight: 500; color: var(--color-on-ink-muted); }
+.now__axis { display: flex; justify-content: space-between; }
+.now__row { min-height: 72px; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-ink-rule); }
+.now__row--total { border-top: var(--rule-bar) solid var(--color-on-ink); border-bottom: 0; }
+.now__bar { padding-inline: 4.5rem; }
+.now__amt { position: absolute; top: 50%; translate: 0 -50%; font: 500 var(--text-sm)/1 var(--font-outlier); white-space: nowrap; }
+.now__amt--gatineau { left: calc(50% + 50% * var(--s) + var(--space-xs)); }
+.now__amt--ottawa { right: calc(50% + 50% * var(--s) + var(--space-xs)); }
+
+.ec-close { padding-block: var(--space-2xl); }
+.ec-close h2 { font-size: var(--text-3xl); }
+.ec-close p { margin-top: var(--space-md); max-width: 65ch; }
+
+@media (max-width: 60rem) {
+  .ec-variant__grid { grid-template-columns: minmax(0, 1fr); }
+  .now__head { display: none; }
+  .now__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xs) var(--space-md); }
+  .now__row .ec-name, .now__bar { grid-column: 1 / -1; }
+  .now__row .ec-amt { text-align: left; }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .ec-pick button { transition: none; }
+}
+
+/* The proposal: received, then paid; in each block, a bar from the centre to the amount of the city the line item favours */
+.fi { width: 100%; border-collapse: collapse; }
+.fi th, .fi td { padding: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-ink-rule); vertical-align: middle; text-align: left; }
+.fi thead th { padding-top: 0; border-bottom: var(--rule-bar) solid var(--color-on-ink); font: var(--display-weight) var(--text-xl)/1 var(--font-display); text-transform: uppercase; color: var(--color-on-ink); }
+.fi thead th:first-child { font: 500 var(--text-sm)/1.4 var(--font-body); text-transform: none; color: var(--color-on-ink-muted); padding-left: 0; }
+.fi__h--ottawa { text-align: right !important; }
+.fi__name { width: 30%; padding-left: 0 !important; font-weight: 400; }
+.fi__name .ec-title, .fi__name .ec-dir { display: block; }
+.fi__name .ec-dir { margin-top: var(--space-3xs); }
+.fi__group th { padding: var(--space-xl) 0 var(--space-sm); border-bottom: var(--rule-bar) solid var(--color-on-ink); }
+.fi tbody:first-of-type .fi__group th { padding-top: var(--space-lg); }
+.fi__gtitle { display: block; font: var(--display-weight) var(--text-2xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); }
+.fi__grule { display: block; margin-top: var(--space-2xs); font-size: var(--text-md); color: var(--color-on-ink-muted); }
+.fi__amt { width: 13%; font-size: var(--text-lg); color: var(--color-on-ink-muted); white-space: nowrap; }
+.fi__amt--ottawa { text-align: right !important; }
+.fi__amt[data-win] { color: var(--color-on-ink); }
+.fi__row--even .fi__amt { color: var(--color-on-ink); }
+.fi__k { display: none; }
+.fi__v { display: inline-block; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-card); }
+.fi__track { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.fi__half { position: relative; height: 24px; }
+.fi__half--ottawa { border-right: var(--rule-bar) solid var(--color-on-ink); }
+.fi__fill { position: absolute; top: 0; bottom: 0; width: 100%; background: var(--color-on-ink); transform: scaleX(var(--s)); }
+.fi__half--ottawa .fi__fill { right: 0; transform-origin: right center; }
+.fi__half--gatineau .fi__fill { left: 0; transform-origin: left center; }
+.fi__fill--lead { background: var(--color-accent); }
+.fi__gain { position: absolute; top: 50%; translate: 0 -50%; font-size: var(--text-sm); white-space: nowrap; color: var(--color-on-ink); }
+.fi__half--gatineau .fi__gain { left: calc(100% * var(--s) + var(--space-xs)); }
+.fi__half--ottawa .fi__gain { right: calc(100% * var(--s) + var(--space-xs)); }
+.fi__gain--in { color: var(--color-accent-ink); }
+.fi__half--gatineau .fi__gain--in { left: auto; right: calc(100% - 100% * var(--s) + var(--space-xs)); }
+.fi__half--ottawa .fi__gain--in { right: auto; left: calc(100% - 100% * var(--s) + var(--space-xs)); }
+.fi__gain--lead:not(.fi__gain--in) { color: var(--color-on-ink); font-weight: 500; }
+.fi__row--total th, .fi__row--total td { padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-on-ink); border-bottom: 0; }
+.fi__row--total .fi__amt { font-size: var(--text-xl); }
+.fi__row--total .fi__amt[data-win] .fi__v { background: var(--color-accent); color: var(--color-accent-ink); }
+.fi__row--total .fi__half { height: 32px; }
+
+@media (max-width: 60rem) {
+  .fi thead { display: none; }
+  .fi, .fi tbody, .fi tfoot { display: block; width: 100%; }
+  .fi tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-md); row-gap: var(--space-xs); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-ink-rule); }
+  .fi th, .fi td { display: block; width: auto !important; padding: 0 !important; border: 0 !important; }
+  .fi__name { grid-column: 1 / -1; }
+  .fi__amt--ottawa { grid-column: 1; grid-row: 2; text-align: left !important; }
+  .fi__amt--gatineau { grid-column: 2; grid-row: 2; text-align: right !important; }
+  .fi__bar { grid-column: 1 / -1; grid-row: 3; }
+  .fi__k { display: block; font: 500 var(--text-sm)/1.4 var(--font-body); color: var(--color-on-ink-muted); }
+  .fi__v { padding-inline: 0; }
+  .fi__row--total .fi__amt[data-win] .fi__v { padding-inline: var(--space-xs); }
+  .fi__group th { grid-column: 1 / -1; }
+  .fi__group { padding-top: var(--space-lg) !important; border-bottom: var(--rule-bar) solid var(--color-on-ink) !important; }
+  .fi__row--total { border-top: var(--rule-bar) solid var(--color-on-ink); border-bottom: 0 !important; }
+}

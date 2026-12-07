@@ -17,6 +17,7 @@
   a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   img { width: 100%; height: auto; border: 1px solid var(--rule); }
   h2 { margin: 0; font-size: 1.5rem; }
+  ul.one { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
   .again { margin-top: 96px; font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); }
   a:hover h2 { text-decoration: underline; }
   @media (max-width: 60rem) { main { padding: 32px 16px 64px; } ul { grid-template-columns: minmax(0, 1fr); } }
@@ -24,7 +25,12 @@
 </head>
 <body>
 <main>
-  <h1>Sport, retenue pour le site</h1>
+  <h1>À regarder : d’où vient l’écart</h1>
+  <p class="lead">La proposition du 7 décembre 2026 pour rendre lisible, poste par poste, le côté qui vous laisse le plus&nbsp;: ce que vous recevez, puis ce que vous payez, et dans chaque bloc un curseur vers la ville où le poste vous laisse plus.</p>
+  <ul class="one">
+    <li><a href="sport/ecart.html"><img src="rendus/sport-ecart-premier-ecran-1440x900.png" width="1440" height="900" alt="Le tableau « D’où vient l’écart » en deux blocs, ce que vous recevez et ce que vous payez, un curseur par poste vers la ville qu’il avantage"><h2>Ouvrir la proposition</h2><p>La recommandation, puis le tableau du site aujourd’hui pour comparer.</p></a></li>
+  </ul>
+  <h1 class="again">Sport, retenue pour le site</h1>
   <p class="lead">Les écrans du site dans la piste Sport, avec les vrais chiffres de l’API. Le mainteneur l’a choisie le 7 décembre 2026, parmi les trois pistes plus bas.</p>
   <ul>
     <li><a href="sport/index.html"><img src="rendus/sport-premier-ecran-1440x900.png" width="1440" height="900" alt="Premier écran de l’accueil, piste Sport"><h2>L’accueil</h2><p>Le tableau d’affichage, le classement des huit foyers, les postes.</p></a></li>

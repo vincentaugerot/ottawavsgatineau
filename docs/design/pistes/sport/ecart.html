@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste Sport : d’où vient l’écart, plus explicite</title>
+<meta name="description" content="Maquette, piste Sport : le tableau « D’où vient l’écart » séparé entre ce que vous recevez et ce que vous payez, chaque poste un « + » dans la colonne de sa ville.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&amp;family=Albert+Sans:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ecart.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="slab">
+  <div class="container">
+    <p class="slab__notice">Site indépendant, sans lien avec les gouvernements du Canada, de l’Ontario ou du Québec, ni les villes d’Ottawa et de Gatineau.</p>
+    <nav class="slab__nav" aria-label="Principale">
+      <a class="slab__mark" href="index.html" aria-label="Ottawa vs Gatineau, accueil">Ottawa vs Gatineau</a>
+      <ul class="slab__links"><li><a href="resultat.html">Comparer</a></li><li><a href="foyer-type.html">Foyers types</a></li><li><a href="quartiers.html">Quartiers</a></li><li><a href="https://ottawavsgatineau.com/fr/au-dela-de-l-argent/">Au-delà de l’argent</a></li><li><a href="https://ottawavsgatineau.com/fr/methode/">Méthode et sources</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ec-intro" aria-labelledby="intro-h">
+    <div class="container">
+      <h1 id="intro-h">D’où vient l’écart, plus explicite</h1>
+      <p class="lead">La recommandation, sur les vrais chiffres de l’API&nbsp;: ce que vous recevez et ce que vous payez séparés, et dans chaque bloc le curseur vers la ville où le poste vous laisse plus. Le tableau du site aujourd’hui suit, pour comparer.</p>
+      <div class="ec-pick"><p>Foyer :</p><button type="button" data-household="navetteur" aria-pressed="true">Navetteur vers Ottawa</button><button type="button" data-household="famille" aria-pressed="false">Famille avec deux enfants en garderie</button></div>
+    </div>
+  </section>
+
+
+  <section class="ec-variant" aria-labelledby="va-h">
+    <div class="container ec-variant__grid">
+      <div><span class="ec-variant__tag ec-variant__tag--pick">La recommandation</span><h2 id="va-h">Deux blocs, un curseur</h2></div>
+      <ul>
+        <li>Deux blocs&nbsp;: ce que vous recevez (le salaire, les allocations), puis ce que vous payez. Chacun dit sa règle&nbsp;: recevoir plus, ou payer moins.</li>
+        <li>Dans chaque bloc, le curseur part du centre vers le montant de la ville où le poste vous laisse plus, «&nbsp;+&nbsp;2&nbsp;844&nbsp;$&nbsp;» au bout. Ottawa à gauche, Gatineau à droite, chaque barre pointe vers un montant.</li>
+        <li>Plus d’encadré&nbsp;: le montant gagnant est en blanc, l’autre en retrait. En bas, ce qu’il vous reste, la barre et le total gagnant sur le volt.</li>
+      </ul>
+    </div>
+  </section>
+  <div class="ec-band"><div class="container"><h3>D’où vient l’écart</h3><div data-view="final"></div></div></div>
+
+  <section class="ec-variant" aria-labelledby="v0-h">
+    <div class="container ec-variant__grid">
+      <div><span class="ec-variant__tag">Pour comparer&nbsp;: le site aujourd’hui</span><h2 id="v0-h">Un axe au centre</h2></div>
+      <ul>
+        <li>La barre part du centre vers le côté avantagé, mais les noms des villes ne sont qu’en tête du tableau, loin de chaque barre.</li>
+        <li>Le montant au bout de la barre ne dit ni la ville ni la raison.</li>
+        <li>Le bon côté est le montant payé le plus bas, ou le montant reçu le plus haut&nbsp;: c’est au lecteur de le déduire.</li>
+      </ul>
+    </div>
+  </section>
+  <div class="ec-band"><div class="container"><h3>D’où vient l’écart</h3><div data-view="today"></div></div></div>
+
+  <section class="ec-close" aria-labelledby="close-h">
+    <div class="container">
+      <h2 id="close-h">Ce que ça change au site</h2>
+      <p>Le côté et le montant de chaque poste viennent déjà de l’API (son effet et son sens, payé ou reçu) : le site range les postes par leur sens et n’ajoute que des textes, les titres des deux blocs et leur règle, dans ses fichiers de traduction. Il n’additionne rien&nbsp;: chaque barre est l’effet d’un poste, celle du bas l’écart de l’API. Chaque poste s’ouvre toujours sur son calcul, ses sources et ses hypothèses.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__statement">Estimation, pas un avis fiscal.</p>
+    <ul class="foot__links">
+      <li><a href="resultat.html">Comparer</a></li><li><a href="foyer-type.html">Foyers types</a></li><li><a href="quartiers.html">Quartiers</a></li><li><a href="https://ottawavsgatineau.com/fr/methode/">Méthode et sources</a></li><li><a href="https://ottawavsgatineau.com/fr/confidentialite/">Confidentialité</a></li><li><a href="https://ottawavsgatineau.com/en/">English</a></li>
+    </ul>
+    <p class="foot__legal">Données de l’édition 2026, empreinte 21fb4b37. Niveaux de confiance au 7 décembre 2026. Maquette : les liens vers les autres pages mènent au site en ligne.</p>
+  </div>
+</footer>
+
+<script src="detail-data.js"></script>
+<script src="ecart.js"></script>
+
+</body></html>
