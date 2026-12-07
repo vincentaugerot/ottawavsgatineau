@@ -51,7 +51,9 @@ async function expectFigures(page: Page, comparison: Comparison): Promise<void> 
   }
   // The lines from the largest effect on what is left to the smallest (task 5.26), each bar towards the side that the API favours.
   const rows = page.locator("[data-line-row]");
-  const sorted = [...comparison.lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
+  const byEffect = [...comparison.lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
+  // What is received, then what is paid, each block the largest effect first (task 5.32).
+  const sorted = [...byEffect.filter((line) => line.direction === "received"), ...byEffect.filter((line) => line.direction !== "received")];
   await expect(rows).toHaveCount(sorted.length);
   for (const [index, line] of sorted.entries()) {
     const row = rows.nth(index);
@@ -61,13 +63,13 @@ async function expectFigures(page: Page, comparison: Comparison): Promise<void> 
     await expect(row.locator(".gl-meta .level")).toHaveText(fr.simulator.levels[line.confidence.level] ?? "");
     await expect(row.locator(".gl-meta .dir")).toHaveText(fr.simulator.directions[line.direction] ?? "");
     if (line.effect !== 0) {
-      await expect(row.locator(`.gl-half--${line.effect > 0 ? "g" : "o"} .gl-v`)).toHaveText(formatMoney(Math.abs(line.effect), { cents: false }));
+      await expect(row.locator(`.gl-half--${line.effect > 0 ? "g" : "o"} .gl-v`)).toHaveText(`+${formatMoney(Math.abs(line.effect), { cents: false })}`);
     }
   }
   const sum = comparison.lines.reduce((total, line) => total + Math.round(line.effect * 100), 0);
   expect(sum, "the effects of the lines add up to the gap of what is left").toBe(Math.round(comparison.remaining.gap * 100));
   if (comparison.remaining.gap !== 0) {
-    await expect(page.locator("[data-remaining-row] .gl-v")).toHaveText(formatMoney(Math.abs(comparison.remaining.gap), { cents: false }));
+    await expect(page.locator("[data-remaining-row] .gl-v")).toHaveText(`+${formatMoney(Math.abs(comparison.remaining.gap), { cents: false })}`);
     await expect(page.locator(".verdict-gap")).toHaveText(formatMoney(Math.abs(comparison.remaining.gap), { cents: false }));
   }
   await expect(page.locator("[data-result-edition]")).toContainText(comparison.edition.fingerprint.slice(0, 8));

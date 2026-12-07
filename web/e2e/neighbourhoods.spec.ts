@@ -200,7 +200,9 @@ test("shows on the page of each pair the rents of both, the gap of the rent and 
       for (const side of ["ottawa", "gatineau"] as const) {
         await expect(page.locator(`[data-remaining="${side}"]`)).toHaveText(formatMoney(comparison.remaining[side], { cents: false }));
       }
-      const sorted = [...comparison.lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
+      const byEffect = [...comparison.lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
+      // What is received, then what is paid, each block the largest effect first (task 5.32).
+      const sorted = [...byEffect.filter((line) => line.direction === "received"), ...byEffect.filter((line) => line.direction !== "received")];
       const lines = page.locator("[data-line-row]");
       await expect(lines).toHaveCount(sorted.length);
       for (const [index, line] of sorted.entries()) {

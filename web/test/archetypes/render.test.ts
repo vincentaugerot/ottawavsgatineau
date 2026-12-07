@@ -34,25 +34,25 @@ describe("the list of the archetypes", () => {
 describe("the page of an archetype", () => {
   const html = renderComparison({ response, query, selected: "", tab: "calc", fullTrace: false }, context, "static", { household: true });
 
-  it("writes every line in the sheet itself, the largest effect first, each a folded block, the first one open (task 5.26)", () => {
-    expect([...html.matchAll(/data-line-detail="([^"]+)"/g)].map((match) => match[1])).toEqual(["rent", "taxes-and-contributions", "benefits"]);
+  it("writes every line in the sheet itself, what is received then what is paid, each a folded block, the largest effect open (tasks 5.26, 5.32)", () => {
+    expect([...html.matchAll(/data-line-detail="([^"]+)"/g)].map((match) => match[1])).toEqual(["benefits", "rent", "taxes-and-contributions"]);
     expect(html.match(/<details class="gl-row"[^>]*>/g)).toEqual([
+      '<details class="gl-row" id="poste-benefits" data-line-row="benefits" data-line-detail="benefits">',
       '<details class="gl-row" id="poste-rent" data-line-row="rent" data-line-detail="rent" open>',
       '<details class="gl-row" id="poste-taxes-and-contributions" data-line-row="taxes-and-contributions" data-line-detail="taxes-and-contributions">',
-      '<details class="gl-row" id="poste-benefits" data-line-row="benefits" data-line-detail="benefits">',
     ]);
     expect(lineAnchor("rent")).toBe("poste-rent");
     expect(html).not.toContain("<button");
   });
 
   it("sums up each line by its direction, its amounts, its bar and its level", () => {
-    expect(html).toContain(`<span class="gl-v num">${formatMoney(2844, { cents: false })}</span>`);
+    expect(html).toContain(`<span class="gl-v num">+${formatMoney(2844, { cents: false })}</span>`);
     expect(html).toContain('<span class="dir dir--received">Reçu</span>');
     expect(html).toContain('<span class="level level--estimate">Estimation</span>');
   });
 
   it("shows the trace of both sides, the lines that count first of a long one, then all of them on demand", () => {
-    const taxes = html.slice(html.indexOf('id="poste-taxes-and-contributions"'), html.indexOf('id="poste-benefits"'));
+    const taxes = html.slice(html.indexOf('id="poste-taxes-and-contributions"'), html.indexOf("data-remaining-row"));
     expect(taxes.match(/<div class="gl-trace" data-trace="(ottawa|gatineau)">/g)).toHaveLength(4);
     expect(taxes).toContain("Ottawa, les lignes qui comptent");
     expect(taxes).toContain("Ottawa, toutes les lignes");
@@ -65,12 +65,12 @@ describe("the page of an archetype", () => {
   });
 
   it("shows the assumptions that the API names under each line, and its sources with the values read", () => {
-    const taxes = html.slice(html.indexOf('id="poste-taxes-and-contributions"'), html.indexOf('id="poste-benefits"'));
+    const taxes = html.slice(html.indexOf('id="poste-taxes-and-contributions"'), html.indexOf("data-remaining-row"));
     expect(taxes).toContain('<li data-assumption="workplace.ottawa">Une hypothèse des impôts.</li>');
     expect(taxes).not.toContain("Une hypothèse du loyer.");
     expect(taxes).toContain("Taux &#60;fédéraux&#62;");
     expect(taxes).toContain("<q>15 %</q>");
-    const benefits = html.slice(html.indexOf('id="poste-benefits"'));
+    const benefits = html.slice(html.indexOf('id="poste-benefits"'), html.indexOf('id="poste-rent"'));
     expect(benefits).toContain(fr.simulator.detail.noAssumption);
   });
 

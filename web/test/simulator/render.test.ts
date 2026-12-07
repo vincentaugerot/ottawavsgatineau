@@ -14,6 +14,7 @@ import {
   renderPurchase,
   renderResult,
   renderToConfirm,
+  sheetGroups,
   sortedLines,
   traceSummary,
 } from "../../src/simulator/render.ts";
@@ -27,9 +28,23 @@ describe("the result (task 5.26)", () => {
 
   it("orders the lines from the largest effect on what is left to the smallest, in absolute value", () => {
     expect(sortedLines(response.lines).map((line) => line.id)).toEqual(["rent", "taxes-and-contributions", "benefits"]);
-    expect([...html.matchAll(/data-line-row="([^"]+)"/g)].map((match) => match[1])).toEqual(["rent", "taxes-and-contributions", "benefits"]);
     const reversed = { ...response, lines: response.lines.map((line) => (line.id === "benefits" ? { ...line, effect: -5000 } : line)) };
     expect(sortedLines(reversed.lines)[0]?.id).toBe("benefits");
+  });
+
+  it("puts what is received first, the gross income at its head, then what is paid, each block by effect, each with its rule (task 5.32)", () => {
+    const groups = sheetGroups(response.lines);
+    expect(groups.received.map((line) => line.id)).toEqual(["benefits"]);
+    expect(groups.paid.map((line) => line.id)).toEqual(["rent", "taxes-and-contributions"]);
+    expect([...html.matchAll(/data-line-row="([^"]+)"/g)].map((match) => match[1])).toEqual(["benefits", "rent", "taxes-and-contributions"]);
+    expect([...html.matchAll(/data-line-group="([^"]+)"/g)].map((match) => match[1])).toEqual(["received", "paid"]);
+    expect(html).toContain('<h3 class="gl-gh"><span class="gl-gt">Ce que vous recevez</span><span class="gl-gr">Le côté qui vous donne le plus l’emporte.</span></h3>');
+    expect(html).toContain('<h3 class="gl-gh"><span class="gl-gt">Ce que vous payez</span><span class="gl-gr">Le côté qui vous coûte le moins l’emporte.</span></h3>');
+    const received = html.slice(html.indexOf('data-line-group="received"'), html.indexOf('data-line-group="paid"'));
+    expect(received).toContain("Revenu d’emploi brut");
+    expect(received.indexOf("Revenu d’emploi brut")).toBeLessThan(received.indexOf('data-line-row="benefits"'));
+    const paid = html.slice(html.indexOf('data-line-group="paid"'), html.indexOf("data-remaining-row"));
+    expect(paid).toContain("data-not-counted");
   });
 
   it("puts the verdict first: the side where more is left, by year and by month, then what is left on each side", () => {
@@ -46,12 +61,11 @@ describe("the result (task 5.26)", () => {
     expect(same).not.toContain("score is-best");
   });
 
-  it("draws each line towards the side that its effect favours, as the API signs it, the side where it leaves more in bold", () => {
-    const row = (id: string): string => new RegExp(`data-line-row="${id}">([\\s\\S]*?)</h3>`).exec(html)?.[1] ?? "";
-    expect(row("rent")).toContain('<span class="gl-half gl-half--o"></span><span class="gl-half gl-half--g"><span class="gl-b" style="width:72.00%"></span>');
-    expect(row("rent")).toContain(`<span class="gl-amt gl-amt--gatineau is-better"><span class="gl-city">Gatineau </span><span class="num" data-line-amount="gatineau">${whole(16320)}</span>`);
+  it("draws each line from its amount in Ottawa towards the side that its effect favours, as the API signs it, then its amount in Gatineau", () => {
+    const row = (id: string): string => new RegExp(`data-line-row="${id}">([\\s\\S]*?)</h4>`).exec(html)?.[1] ?? "";
+    expect(row("rent")).toContain(`<span class="num" data-line-amount="ottawa">${whole(19164)}</span></span><span class="gl-bar" aria-hidden="true"><span class="gl-half gl-half--o"></span><span class="gl-half gl-half--g"><span class="gl-b" style="width:72.00%"></span><span class="gl-v num">+${whole(2844)}</span></span></span><span class="gl-amt gl-amt--gatineau is-better"><span class="gl-city">Gatineau </span><span class="num" data-line-amount="gatineau">${whole(16320)}</span>`);
     expect(row("rent")).toContain(`Sur ce poste, il vous reste ${whole(2844)} de plus à Gatineau : vous y payez moins.`);
-    expect(row("taxes-and-contributions")).toContain(`<span class="gl-half gl-half--o"><span class="gl-v num">${whole(1629.7)}</span><span class="gl-b" style="width:${((1629.7 / 2844) * 72).toFixed(2)}%"></span></span>`);
+    expect(row("taxes-and-contributions")).toContain(`<span class="gl-half gl-half--o"><span class="gl-v num">+${whole(1629.7)}</span><span class="gl-b" style="width:${((1629.7 / 2844) * 72).toFixed(2)}%"></span></span>`);
     expect(row("taxes-and-contributions")).toContain("gl-amt--ottawa is-better");
     expect(row("benefits")).toContain(`Sur ce poste, il vous reste ${whole(453.08)} de plus à Gatineau : vous y recevez plus.`);
     expect(row("benefits")).toContain('<span class="dir dir--received">Reçu</span>');
@@ -98,9 +112,9 @@ describe("the result (task 5.26)", () => {
     expect(closed).not.toContain("data-line-effect");
   });
 
-  it("writes every line whole on a page without island, each a folded block, the first one open", () => {
+  it("writes every line whole on a page without island, each a folded block, the line of the largest effect open", () => {
     const page = renderComparison({ response, query, selected: "", tab: "calc", fullTrace: false }, context, "static", { household: true });
-    expect([...page.matchAll(/<details class="gl-row" id="poste-([^"]+)"[^>]*?( open)?>/g)].map((match) => `${match[1]}${match[2] ?? ""}`)).toEqual(["rent open", "taxes-and-contributions", "benefits"]);
+    expect([...page.matchAll(/<details class="gl-row" id="poste-([^"]+)"[^>]*?( open)?>/g)].map((match) => `${match[1]}${match[2] ?? ""}`)).toEqual(["benefits", "rent open", "taxes-and-contributions"]);
     expect(page).not.toContain('role="tab"');
     expect(page).toContain('<details class="ld-all"><summary>Voir toutes les lignes (12 à Ottawa, 1 à Gatineau)</summary>');
     expect(page).toContain("<h3>Les sources du poste</h3>");

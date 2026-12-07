@@ -4,7 +4,8 @@
 // task 5.26 the result puts its verdict first, then the gap line by line, each bar drawn on the effect that the API serves.
 //
 // Every figure comes from the response, written with the formats of src/format/canadian.ts; every text from src/i18n/ (D7). The
-// only choices made here are those of the page: the order of the lines (the largest effect first), the lines of a long trace shown
+// only choices made here are those of the page: the order of the lines (what is received, then what is paid, the largest effect
+// first in each, task 5.32), the lines of a long trace shown
 // first (its totals), and which assumptions a line shows (those the API names under it).
 import type { Schemas } from "../api/client.ts";
 import { formatDate, formatMoney, formatNumber } from "../format/canadian.ts";
@@ -70,6 +71,15 @@ export function fill(template: string, values: Readonly<Record<string, string | 
 /** The lines of a response, the largest effect on what is left first, in absolute value; lines of the same effect keep the order of the API. */
 export function sortedLines(lines: readonly Line[]): Line[] {
   return [...lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
+}
+
+/**
+ * The lines of the sheet in its two blocks (task 5.32): what is received, then what is paid, each block from the largest effect to
+ * the smallest, so that each block reads one way, receiving more or paying less.
+ */
+export function sheetGroups(lines: readonly Line[]): { readonly received: Line[]; readonly paid: Line[] } {
+  const sorted = sortedLines(lines);
+  return { received: sorted.filter((line) => line.direction === "received"), paid: sorted.filter((line) => line.direction !== "received") };
 }
 
 /** The line of the largest effect. */
@@ -530,7 +540,7 @@ function effectBar(effect: number, largest: number, context: SimulatorContext): 
   }
   const width = largest <= 0 ? 0 : Math.min(1, Math.abs(effect) / largest) * 72;
   const bar = `<span class="gl-b" style="width:${width.toFixed(2)}%"></span>`;
-  const value = `<span class="gl-v num">${dollars(effect)}</span>`;
+  const value = `<span class="gl-v num">${esc(fill(context.t.result.gain, { amount: dollars(effect) }))}</span>`;
   return effect > 0
     ? `<span class="gl-bar" aria-hidden="true"><span class="gl-half gl-half--o"></span><span class="gl-half gl-half--g">${bar}${value}</span></span>`
     : `<span class="gl-bar" aria-hidden="true"><span class="gl-half gl-half--o">${value}${bar}</span><span class="gl-half gl-half--g"></span></span>`;
@@ -669,46 +679,53 @@ export function lineAnchor(lineId: string): string {
 }
 
 /**
- * The sheet: the gross income, then one row per line, the largest effect first, its amounts on each side, the side where it leaves
- * more in bold and its bar towards that side, then what is left. In the island a row opens its detail under it; on a page without
- * island each row is a folded block written whole, the first one open.
+ * The sheet in two blocks (task 5.32): what is received, the gross income first, then what is paid, each block the largest effect
+ * first, each row its amount in Ottawa, its bar from the centre towards the side where it leaves more, its amount in Gatineau, then
+ * what is left. In the island a row opens its detail under it; on a page without island each row is a folded block written whole,
+ * the line of the largest effect open.
  */
 export function renderSheet(view: ResultView, context: SimulatorContext, mode: SheetMode = "island"): string {
   const { response } = view;
   const t = context.t.result;
   const cities = context.t.cities;
   const lines = sortedLines(response.lines);
+  const groups = sheetGroups(response.lines);
+  const opened = firstLine(response);
   const largest = Math.max(Math.abs(response.remaining.gap), ...lines.map((line) => Math.abs(line.effect)));
   const directions = context.t.directions as Readonly<Record<string, string>>;
   const cells = (line: Line): string => `<span class="gl-label"><span class="gl-name">${esc(line.label)}</span><span class="gl-meta"><span class="dir dir--${esc(line.direction)}">${esc(directions[line.direction] ?? line.direction)}</span>${levelTag(context, line.confidence.level)}</span></span>
-${amountCell(context, "ottawa", line.ottawa, better(line, "ottawa"))}${amountCell(context, "gatineau", line.gatineau, better(line, "gatineau"))}
-${effectBar(line.effect, largest, context)}<span class="visually-hidden">${esc(effectSentence(line, context))}</span><span class="gl-chev" aria-hidden="true"></span>`;
-  const rows = lines
-    .map((line, index) => {
+${amountCell(context, "ottawa", line.ottawa, better(line, "ottawa"))}${effectBar(line.effect, largest, context)}${amountCell(context, "gatineau", line.gatineau, better(line, "gatineau"))}<span class="visually-hidden">${esc(effectSentence(line, context))}</span><span class="gl-chev" aria-hidden="true"></span>`;
+  const rows = (group: readonly Line[]): string => group
+    .map((line) => {
       const id = esc(line.id);
       if (mode === "static") {
-        return `<details class="gl-row" id="${esc(lineAnchor(line.id))}" data-line-row="${id}" data-line-detail="${id}"${index === 0 ? " open" : ""}>
+        return `<details class="gl-row" id="${esc(lineAnchor(line.id))}" data-line-row="${id}" data-line-detail="${id}"${line.id === opened ? " open" : ""}>
 <summary class="gl-cols">${cells(line)}</summary>
 <div class="gl-detail">${renderStaticDetail(line, response, context)}</div>
 </details>`;
       }
       const open = line.id === view.selected;
       return `<div class="gl-row${open ? " is-open" : ""}" data-line-row="${id}">
-<h3 class="gl-h"><button type="button" class="gl-cols gl-btn" id="line-${id}" data-line="${id}" aria-expanded="${open}" aria-controls="detail-${id}">${cells(line)}</button></h3>
+<h4 class="gl-h"><button type="button" class="gl-cols gl-btn" id="line-${id}" data-line="${id}" aria-expanded="${open}" aria-controls="detail-${id}">${cells(line)}</button></h4>
 <div class="gl-detail" id="detail-${id}" data-line-detail="${id}"${open ? "" : " hidden"}>${open ? renderIslandDetail(line, view, context) : ""}</div>
 </div>`;
     })
     .join("\n");
+  const group = (key: "received" | "paid", body: string): string => `<div class="gl-group" data-line-group="${key}">
+<h3 class="gl-gh"><span class="gl-gt">${esc(t[key])}</span><span class="gl-gr">${esc(t[key === "received" ? "receivedRule" : "paidRule"])}</span></h3>
+${body}
+</div>`;
   // An owner pays no rent: its line « Impôt foncier et services municipaux » takes the place of the rent, which it does not lack.
   const missing = optionalLines
     .filter((id) => !response.lines.some((line) => line.id === id) && !(id === "rent" && response.home))
     .map((id) => context.t.notCounted[id]);
   return `<div class="gap-sheet">
-<div class="gl-head gl-cols" aria-hidden="true"><span>${esc(t.line)}</span><span class="gl-amt">${esc(cities.ottawa)}</span><span class="gl-amt">${esc(cities.gatineau)}</span><span class="gl-axis"><span>${esc(cities.ottawa)}</span><span>${esc(cities.gatineau)}</span></span><span></span></div>
-<div class="gl-row gl-row--income"><div class="gl-cols"><span class="gl-label"><span class="gl-name">${esc(t.income)}</span><span class="gl-meta">${esc(t.sameIncome)}</span></span>${amountCell(context, "ottawa", response.grossIncome)}${amountCell(context, "gatineau", response.grossIncome)}<span class="gl-bar" aria-hidden="true"><span class="gl-half gl-half--o"></span><span class="gl-half gl-half--g"></span></span><span></span></div></div>
-${rows}
-${missing.length === 0 ? "" : `<p class="not-counted" data-not-counted><strong>${esc(t.notCounted)}</strong> : ${missing.map(esc).join(" ; ")}.</p>`}
-<div class="gl-row gl-row--total" data-remaining-row><div class="gl-cols"><span class="gl-label"><span class="gl-name">${esc(t.remaining)}</span><span class="gl-meta">${esc(t.perYearRow)}</span></span>${amountCell(context, "ottawa", response.remaining.ottawa)}${amountCell(context, "gatineau", response.remaining.gatineau)}${effectBar(response.remaining.gap, largest, context)}<span class="visually-hidden">${esc(zero(response.remaining.gap) ? t.same : fill(t.verdict, { city: cities[favoured(response.remaining.gap)], amount: dollars(response.remaining.gap) }))}</span><span></span></div></div>
+<div class="gl-head gl-cols" aria-hidden="true"><span>${esc(t.line)}</span><span class="gl-amt gl-amt--ottawa">${esc(cities.ottawa)}</span><span></span><span class="gl-amt gl-amt--gatineau">${esc(cities.gatineau)}</span><span></span></div>
+${group("received", `<div class="gl-row gl-row--income"><div class="gl-cols"><span class="gl-label"><span class="gl-name">${esc(t.income)}</span><span class="gl-meta">${esc(t.sameIncome)}</span></span>${amountCell(context, "ottawa", response.grossIncome)}<span class="gl-bar" aria-hidden="true"><span class="gl-half gl-half--o"></span><span class="gl-half gl-half--g"></span></span>${amountCell(context, "gatineau", response.grossIncome)}<span></span></div></div>
+${rows(groups.received)}`)}
+${group("paid", `${rows(groups.paid)}
+${missing.length === 0 ? "" : `<p class="not-counted" data-not-counted><strong>${esc(t.notCounted)}</strong> : ${missing.map(esc).join(" ; ")}.</p>`}`)}
+<div class="gl-row gl-row--total" data-remaining-row><div class="gl-cols"><span class="gl-label"><span class="gl-name">${esc(t.remaining)}</span><span class="gl-meta">${esc(t.perYearRow)}</span></span>${amountCell(context, "ottawa", response.remaining.ottawa, !zero(response.remaining.gap) && favoured(response.remaining.gap) === "ottawa")}${effectBar(response.remaining.gap, largest, context)}${amountCell(context, "gatineau", response.remaining.gatineau, !zero(response.remaining.gap) && favoured(response.remaining.gap) === "gatineau")}<span class="visually-hidden">${esc(zero(response.remaining.gap) ? t.same : fill(t.verdict, { city: cities[favoured(response.remaining.gap)], amount: dollars(response.remaining.gap) }))}</span><span></span></div></div>
 </div>
 <p class="note">${esc(t.note)}</p>
 ${renderToConfirm(response, context)}`;

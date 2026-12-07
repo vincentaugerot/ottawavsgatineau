@@ -534,7 +534,12 @@
       "noGap": "aucun écart",
       "lineSame": "Ce poste est le même des deux côtés.",
       "linePaid": "Sur ce poste, il vous reste {amount} de plus à {city} : vous y payez moins.",
-      "lineReceived": "Sur ce poste, il vous reste {amount} de plus à {city} : vous y recevez plus."
+      "lineReceived": "Sur ce poste, il vous reste {amount} de plus à {city} : vous y recevez plus.",
+      "gain": "+{amount}",
+      "received": "Ce que vous recevez",
+      "receivedRule": "Le côté qui vous donne le plus l’emporte.",
+      "paid": "Ce que vous payez",
+      "paidRule": "Le côté qui vous coûte le moins l’emporte."
     },
     "notCounted": {
       "childcare": "Garde des enfants (aucun enfant en garde)",

@@ -4285,6 +4285,31 @@ HardSlice à l'épreuve : rien (le site seul).
 - Une nouvelle page prend les tokens et les classes de `layout.css` ; un titre en capitales est un `h1` à `h3`, un libellé reste en Albert Sans, en minuscules.
 - Le volt ne sert qu'à un fond sous l'encre : le bouton principal, le côté en tête, la somme, l'année (`contrast.test.ts` refuse un texte en volt).
 
+### 5.32 D'où vient l'écart : ce que vous recevez, ce que vous payez
+
+- [x] Fait le 2026-12-07, à la demande du mainteneur (décision du 2026-12-07, `docs/design/pistes/sport/ecart.html`).
+
+Contexte : le mainteneur lit mal le tableau « D'où vient l'écart » : il mélange les charges et les aides, et cumule des « plus » et des « moins ». Pour une charge, le bon côté est le montant le plus bas, pour une aide le plus haut, et la barre, au bout de la ligne, était loin des noms des villes, écrits en tête du tableau seulement. Plusieurs versions ont été maquettées le même jour (`docs/design/pistes/README.md`) ; il a retenu les deux blocs et le curseur entre les deux montants.
+
+Travail : ranger les postes du tableau en deux blocs, ce que vous recevez (le revenu brut, puis les postes reçus) et ce que vous payez, chacun avec sa règle, du plus grand effet au plus petit dans chaque bloc ; placer la barre entre le montant d'Ottawa et celui de Gatineau, son gain écrit « +2 844 $ » à son bout.
+
+Critères d'acceptation : chaque montant, chaque effet et l'écart du bas tels que l'API les sert, sans addition (D7) ; les textes des blocs dans `fr.json` et `en.json` ; le poste du plus grand effet reste celui qui s'ouvre d'abord ; axe sans violation à 375 et 1 440 px ; les commandes de `web/` et le check réussissent.
+
+HardSlice à l'épreuve : rien (le site seul).
+
+#### Résultat
+
+- **Les deux blocs** (`renderSheet`, `sheetGroups` de `src/simulator/render.ts`) : « Ce que vous recevez » (« Le côté qui vous donne le plus l'emporte. ») puis « Ce que vous payez » (« Le côté qui vous coûte le moins l'emporte. »), chacun un titre `h3` ; le revenu brut en tête du premier ; la note des postes non comptés à la fin du second, puis « Il vous reste ». Dans l'îlot, chaque poste est maintenant un `h4`. Les postes gardent leur sens (« Payé », « Reçu ») et leur niveau.
+- **Le curseur** : les colonnes sont « Poste, Ottawa, la barre, Gatineau » ; la barre part du centre vers le montant de la ville où le poste laisse plus, son gain écrit `+{amount}` (`result.gain`) ; le montant de cette ville en blanc, l'autre en retrait, sans encadré. En bas, la barre de l'écart et le total de la ville en tête sur le volt. Sur téléphone, chaque poste montre Ottawa à gauche et Gatineau à droite, la ville au-dessus de son montant, la barre dessous.
+- **L'ordre** : le bloc reçu puis le bloc payé, chacun par effet décroissant ; sur une page sans îlot, c'est le poste du plus grand effet (`firstLine`) qui est ouvert, plus le premier de la liste.
+- **Les tests** : `render.test.ts` du simulateur et des foyers types lisent les deux blocs, leur ordre et le gain signé ; les tests de bout en bout du simulateur, des foyers types et des quartiers attendent l'ordre des deux blocs et le `+` du gain.
+- Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build` (112 pages), `test` (1 317 tests), `e2e` (188 tests : la page d'un foyer type tout ouverte a dépassé une fois ses 30 s d'axe sur mobile, le check tournant en même temps ; relancée seule, 13 à 15 s, trois fois) et `lighthouse` (13 pages, chacune dans son budget) : code 0.
+- HardSlice : rien de neuf ; aucune entrée au journal.
+
+#### Ce qui change les tâches suivantes
+
+- Un nouveau poste reçu rejoint le premier bloc, un poste payé le second, d'après le `direction` que l'API lui donne : rien à écrire de plus.
+
 ### 5.15 Le lancement
 
 - [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; la contre-vérification complète ne la retient pas (complément de D3 du 2026-11-30).

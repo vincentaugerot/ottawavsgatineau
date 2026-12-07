@@ -272,12 +272,14 @@
 .why a:hover { text-decoration-color: var(--color-accent); }
 .why :focus-visible { outline-color: var(--color-accent); }
 .gap-sheet { container: sheet / inline-size; }
-.gl-cols { display: grid; grid-template-columns: minmax(10rem, 4fr) minmax(6rem, 1.5fr) minmax(6rem, 1.5fr) minmax(12rem, 5fr) var(--space-lg); align-items: center; column-gap: var(--space-md); padding: var(--space-sm) var(--space-xs); }
+.gl-cols { display: grid; grid-template-columns: minmax(10rem, 4fr) minmax(6rem, 1.5fr) minmax(12rem, 5fr) minmax(6rem, 1.5fr) var(--space-lg); align-items: center; column-gap: var(--space-md); padding: var(--space-sm) var(--space-xs); }
 .gl-head { padding-block: var(--space-sm); border-bottom: var(--rule-bar) solid var(--color-on-ink); font: 500 var(--text-sm)/1.2 var(--font-body); color: var(--color-on-ink-muted); }
-.gl-head > .gl-amt { color: var(--color-on-ink-muted); }
-.gl-axis { display: flex; justify-content: space-between; }
-.gl-axis span:first-child::before { content: "\2190\00a0"; }
-.gl-axis span:last-child::after { content: "\00a0\2192"; }
+.gl-head > .gl-amt { font: var(--display-weight) var(--text-xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); color: var(--color-on-ink); }
+/* The two blocks: what is received, then what is paid, each with the rule it reads by (task 5.32) */
+.gl-gh { display: grid; gap: var(--space-2xs); max-width: none; margin: 0; padding: var(--space-xl) var(--space-xs) var(--space-sm); border-bottom: var(--rule-bar) solid var(--color-on-ink); text-transform: none; }
+.gl-group:first-of-type .gl-gh { padding-top: var(--space-lg); }
+.gl-gt { font: var(--display-weight) var(--text-2xl)/1 var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); color: var(--color-on-ink); }
+.gl-gr { font: 400 var(--text-md)/1.4 var(--font-body); color: var(--color-on-ink-muted); }
 .gl-row { border-bottom: var(--rule-hair) solid var(--color-ink-rule); }
 .gl-h { margin: 0; font: inherit; text-transform: none; color: inherit; max-width: none; }
 .gl-btn, .gl-row > summary { width: 100%; min-height: 72px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
@@ -292,9 +294,10 @@
 .gl-meta .level { font-size: var(--text-xs); padding: 0 var(--space-2xs); }
 .why .level { border-color: var(--color-on-ink-muted); color: var(--color-on-ink); }
 .why .level--official { border-color: var(--color-success); }
-.gl-amt { text-align: right; font-size: var(--text-md); color: var(--color-on-ink-muted); white-space: nowrap; }
+.gl-amt { text-align: right; font-size: var(--text-lg); color: var(--color-on-ink-muted); white-space: nowrap; }
 .gl-amt .num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
 .gl-amt.is-better { color: var(--color-on-ink); }
+.gl-amt--gatineau { text-align: left; }
 .gl-city { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gl-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 32px; }
 .gl-half { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; }
@@ -306,11 +309,12 @@
 .gl-chev { justify-self: end; width: var(--space-lg); height: var(--space-lg); background: linear-gradient(var(--color-on-ink), var(--color-on-ink)) center / 100% 2px no-repeat, linear-gradient(var(--color-on-ink), var(--color-on-ink)) center / 2px 100% no-repeat; transition: transform var(--dur-short) var(--ease-out); }
 .gl-row.is-open .gl-chev, .gl-row[open] .gl-chev { transform: rotate(45deg); }
 .gl-row--income .gl-name { font-size: var(--text-lg); }
-.gl-row--income .gl-amt { color: var(--color-on-ink-muted); }
+.gl-row--income .gl-amt { color: var(--color-on-ink); }
 .gl-row--total { border-top: var(--rule-bar) solid var(--color-on-ink); border-bottom: 0; }
 .gl-row--total .gl-cols { min-height: 80px; }
 .gl-row--total .gl-name { font-size: var(--text-2xl); }
-.gl-row--total .gl-amt { color: var(--color-on-ink); }
+.gl-row--total .gl-amt { font-size: var(--text-xl); }
+.gl-row--total .gl-amt.is-better .num { padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-card); background: var(--color-accent); color: var(--color-accent-ink); }
 .gl-row--total .gl-b { background: var(--color-accent); }
 .gl-row--total .gl-v { font-size: var(--text-sm); }
 .gap-sheet .not-counted { margin: 0; padding: var(--space-sm) var(--space-xs); border-top: 0; border-bottom: var(--rule-hair) solid var(--color-ink-rule); color: var(--color-on-ink-muted); }
@@ -340,17 +344,18 @@
 .trace-more { margin-top: var(--space-md); }
 
 @container sheet (max-width: 44rem) {
-  .gl-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 1.5rem; grid-template-areas: "label label chev" "bar bar bar" "o g g"; row-gap: var(--space-xs); }
+  .gl-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 1.5rem; grid-template-areas: "label label chev" "o g g" "bar bar bar"; row-gap: var(--space-xs); }
   .gl-cols > .gl-label { grid-area: label; }
   .gl-cols > .gl-bar { grid-area: bar; }
   .gl-cols > .gl-chev { grid-area: chev; }
   .gl-cols > .gl-amt--ottawa { grid-area: o; text-align: left; }
-  .gl-cols > .gl-amt--gatineau { grid-area: g; }
-  .gl-city { position: static; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--color-on-ink-muted); font-family: var(--font-body); font-weight: 400; }
+  .gl-cols > .gl-amt--gatineau { grid-area: g; text-align: right; }
+  .gl-city { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; font: 400 var(--text-sm)/1.4 var(--font-body); color: var(--color-on-ink-muted); }
+  .gl-amt { font-size: var(--text-md); }
+  .gl-row--total .gl-amt { font-size: var(--text-lg); }
   .gl-detail { padding: var(--space-md); }
-  .gl-head { grid-template-areas: "bar bar bar"; }
-  .gl-head > :not(.gl-axis) { display: none; }
-  .gl-head > .gl-axis { grid-area: bar; }
+  .gl-head { display: none; }
+  .gl-gh { padding-top: var(--space-lg); }
   .gl-b { max-width: 55%; }
 }
 

@@ -534,7 +534,12 @@
       "noGap": "no gap",
       "lineSame": "This line is the same on both sides.",
       "linePaid": "On this line, you keep {amount} more in {city}: you pay less there.",
-      "lineReceived": "On this line, you keep {amount} more in {city}: you receive more there."
+      "lineReceived": "On this line, you keep {amount} more in {city}: you receive more there.",
+      "gain": "+{amount}",
+      "received": "What you receive",
+      "receivedRule": "The side that gives you more wins.",
+      "paid": "What you pay",
+      "paidRule": "The side that costs you less wins."
     },
     "notCounted": {
       "childcare": "Childcare (no child in childcare)",

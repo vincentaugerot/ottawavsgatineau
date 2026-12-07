@@ -75,7 +75,9 @@ test("shows on the page of each archetype the figures of GET /comparisons of its
         await expect(page.locator(`[data-monthly="${side}"]`)).toHaveText(formatMoney(comparison.monthlyRemaining[side]));
       }
       // The sheet of the simulator written whole (task 5.26): the largest effect first, each line a folded block.
-      const sorted = [...comparison.lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
+      const byEffect = [...comparison.lines].sort((first, second) => Math.abs(second.effect) - Math.abs(first.effect));
+      // What is received, then what is paid, each block the largest effect first (task 5.32).
+      const sorted = [...byEffect.filter((line) => line.direction === "received"), ...byEffect.filter((line) => line.direction !== "received")];
       const rows = page.locator("[data-line-row]");
       await expect(rows).toHaveCount(sorted.length);
       const details = page.locator("[data-line-detail]");
@@ -87,7 +89,7 @@ test("shows on the page of each archetype the figures of GET /comparisons of its
         await expect(summary.locator('[data-line-amount="gatineau"]')).toHaveText(formatMoney(line.gatineau, { cents: false }));
         await expect(summary.locator(".gl-meta .level")).toHaveText(fr.simulator.levels[line.confidence.level] ?? "");
         if (line.effect !== 0) {
-          await expect(summary.locator(`.gl-half--${line.effect > 0 ? "g" : "o"} .gl-v`)).toHaveText(formatMoney(Math.abs(line.effect), { cents: false }));
+          await expect(summary.locator(`.gl-half--${line.effect > 0 ? "g" : "o"} .gl-v`)).toHaveText(`+${formatMoney(Math.abs(line.effect), { cents: false })}`);
         }
       }
       // The detail of each line, folded: read from the document, whether its block is open or not.
@@ -118,7 +120,7 @@ test("shows on the page of each archetype the figures of GET /comparisons of its
         expect(detail?.citations).toBe(line.sources.reduce((count, source) => count + source.citations.length, 0));
       }
       if (comparison.remaining.gap !== 0) {
-        await expect(page.locator("[data-remaining-row] .gl-v")).toHaveText(formatMoney(Math.abs(comparison.remaining.gap), { cents: false }));
+        await expect(page.locator("[data-remaining-row] .gl-v")).toHaveText(`+${formatMoney(Math.abs(comparison.remaining.gap), { cents: false })}`);
       }
       await expect(page.locator(".cash-flow")).toHaveCount(comparison.cashFlows.length);
       // The purchase of the house of an owner, apart (task 5.21).
