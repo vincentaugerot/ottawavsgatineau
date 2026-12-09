@@ -230,7 +230,7 @@ pnpm --dir web lighthouse
 
 ### HardSlice preview
 
-This repository is built on the HardSlice preview `0.3.0-preview.3` (since 2026-11-26, task 3.H of the roadmap), restored from NuGet.org. Its item templates come from the package `HardSlice.Templates` of the same version, installed by the `dotnet new install` line that `dotnet hardslice upgrade` prints last, and the check warns while those installed are at another version. Its purpose is also to validate HardSlice for its next versions, so every task is also a test of HardSlice:
+This repository is built on the HardSlice preview `0.3.0-preview.5` (since 2026-12-09, task 5.H of the roadmap, from `0.3.0-preview.3`), restored from NuGet.org. Its item templates come from the package `HardSlice.Templates` of the same version, installed by the `dotnet new install` line that `dotnet hardslice upgrade` prints last, and the check warns while those installed are at another version. Its purpose is also to validate HardSlice for its next versions, so every task is also a test of HardSlice:
 
 - Build each element with its HardSlice skill and template (`add-module`, `add-aggregate`, `add-slice`, `add-domain-event`), never by hand, even when writing it yourself would be faster: a template that is never run is never tested. The only exceptions are those of D6, listed above.
 - Append an entry to `docs/hardslice-friction.md`, in the format of its template, before going on, then tell the user, whenever:
