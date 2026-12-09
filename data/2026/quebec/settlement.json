@@ -16,9 +16,10 @@
           "justification": "Seuil de l'impôt net du Québec à payer pour 2026, et pour 2025 ou 2024, lu tel quel dans le formulaire de 2026 ; la publication IN-105 et le guide de la TP-1 de 2025 (page 10) disent de même."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : seuil de 1 800 $ des « Renseignements généraux » et versements au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026, ligne 52."
         }
       }
     },
@@ -37,9 +38,10 @@
               "justification": "Mois de la première échéance de 2026 lu tel quel (« mars »), écrit en nombre (1 à 12) ; la ligne 52 divise le total des lignes 35 et 50 par 4, un versement égal par échéance."
             },
             "verification": {
-              "status": "captured",
+              "status": "counter-checked",
               "by": "agent",
-              "on": "2026-11-25"
+              "on": "2026-12-09",
+              "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : seuil de 1 800 $ des « Renseignements généraux » et versements au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026, ligne 52."
             }
           }
         },
@@ -56,9 +58,10 @@
               "justification": "Jour de la première échéance de 2026 lu tel quel (« le 15e jour » du mois de mars)."
             },
             "verification": {
-              "status": "captured",
+              "status": "counter-checked",
               "by": "agent",
-              "on": "2026-11-25"
+              "on": "2026-12-09",
+              "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : seuil de 1 800 $ des « Renseignements généraux » et versements au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026, ligne 52."
             }
           }
         }
@@ -77,9 +80,10 @@
               "justification": "Mois de la deuxième échéance de 2026 lu tel quel (« juin »), écrit en nombre (1 à 12) ; la ligne 52 divise le total des lignes 35 et 50 par 4, un versement égal par échéance."
             },
             "verification": {
-              "status": "captured",
+              "status": "counter-checked",
               "by": "agent",
-              "on": "2026-11-25"
+              "on": "2026-12-09",
+              "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : seuil de 1 800 $ des « Renseignements généraux » et versements au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026, ligne 52."
             }
           }
         },
@@ -96,9 +100,10 @@
               "justification": "Jour de la deuxième échéance de 2026 lu tel quel (« le 15e jour » du mois de juin)."
             },
             "verification": {
-              "status": "captured",
+              "status": "counter-checked",
               "by": "agent",
-              "on": "2026-11-25"
+              "on": "2026-12-09",
+              "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : seuil de 1 800 $ des « Renseignements généraux » et versements au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026, ligne 52."
             }
           }
         }
@@ -117,9 +122,10 @@
               "justification": "Mois de la troisième échéance de 2026 lu tel quel (« septembre »), écrit en nombre (1 à 12) ; la ligne 52 divise le total des lignes 35 et 50 par 4, un versement égal par échéance."
             },
             "verification": {
-              "status": "captured",
+              "status": "counter-checked",
               "by": "agent",
-              "on": "2026-11-25"
+              "on": "2026-12-09",
+              "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : seuil de 1 800 $ des « Renseignements généraux » et versements au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026, ligne 52."
             }
           }
         },
@@ -136,9 +142,10 @@
               "justification": "Jour de la troisième échéance de 2026 lu tel quel (« le 15e jour » du mois de septembre)."
             },
             "verification": {
-              "status": "captured",
+              "status": "counter-checked",
               "by": "agent",
-              "on": "2026-11-25"
+              "on": "2026-12-09",
+              "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : seuil de 1 800 $ des « Renseignements généraux » et versements au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026, ligne 52."
             }
           }
         }
@@ -157,9 +164,10 @@
               "justification": "Mois de la quatrième échéance de 2026 lu tel quel (« décembre »), écrit en nombre (1 à 12) ; la ligne 52 divise le total des lignes 35 et 50 par 4, un versement égal par échéance."
             },
             "verification": {
-              "status": "captured",
+              "status": "counter-checked",
               "by": "agent",
-              "on": "2026-11-25"
+              "on": "2026-12-09",
+              "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : seuil de 1 800 $ des « Renseignements généraux » et versements au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026, ligne 52."
             }
           }
         },
@@ -176,9 +184,10 @@
               "justification": "Jour de la quatrième échéance de 2026 lu tel quel (« le 15e jour » du mois de décembre)."
             },
             "verification": {
-              "status": "captured",
+              "status": "counter-checked",
               "by": "agent",
-              "on": "2026-11-25"
+              "on": "2026-12-09",
+              "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : seuil de 1 800 $ des « Renseignements généraux » et versements au plus tard le 15e jour des mois de mars, de juin, de septembre et de décembre 2026, ligne 52."
             }
           }
         }
@@ -199,9 +208,10 @@
           "justification": "Mois de la date limite du solde (« avril »), écrit en nombre : la règle est écrite pour le solde de 2025, payable le 30 avril 2026, et appliquée au solde de 2026, payable le 30 avril 2027, le guide de 2026 n'étant pas publié."
         },
         "verification": {
-          "status": "captured",
+          "status": "reviewed",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur, interprétation lue et acceptée : « Tout solde à payer pour l’année 2025 doit être payé au plus tard le 30 avril 2026 », une date fixée par la loi chaque année, appliquée au solde de 2026."
         }
       }
     },
@@ -218,9 +228,10 @@
           "justification": "Jour de la date limite du solde (« le 30 avril »), lu pour le solde de 2025 et appliqué à celui de 2026, payable en 2027, le guide de 2026 n'étant pas publié."
         },
         "verification": {
-          "status": "captured",
+          "status": "reviewed",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur, interprétation lue et acceptée : « Tout solde à payer pour l’année 2025 doit être payé au plus tard le 30 avril 2026 », une date fixée par la loi chaque année, appliquée au solde de 2026."
         }
       }
     }
@@ -239,9 +250,10 @@
           "justification": "Revenu de travail sous lequel aucune cotisation au RQAP n'est due, partie B (travail hors du Québec) comprise ; écrit dans l'annexe de 2025 et appliqué à 2026, et la lettre d'interprétation 07-010276-001 dit le même seuil « d’au moins 2 000 $ » (articles 50, 54 et 55 de la Loi sur l'assurance parentale)."
         },
         "verification": {
-          "status": "captured",
+          "status": "reviewed",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur, interprétation lue et acceptée : la première phrase de l’annexe R (moins de 2 000 $, aucune cotisation) vaut pour toute l’annexe, partie B comprise, un seuil stable appliqué à 2026."
         }
       }
     }

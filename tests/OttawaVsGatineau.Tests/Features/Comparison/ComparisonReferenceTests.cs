@@ -157,7 +157,8 @@ public sealed class ComparisonReferenceTests
         section.Confidence.ShouldBe(new LineConfidence(
             workplace == Workplace.Ottawa ? Taxation.QuebecCommuterCashFlowValues(2026) : Taxation.OntarioCommuterCashFlowValues(2026),
             SourcesSamples.Today));
-        section.Confidence.Level.ShouldBe(ConfidenceLevel.ToConfirm);
+        // Every value of the cash flow is cross-checked, or reviewed for an interpretation 3, since 2026-12-09.
+        section.Confidence.Level.ShouldBe(ConfidenceLevel.Official);
         result.GatineauRemaining.ShouldBe(cashFlow.EmploymentIncome - TaxesOf(result).Gatineau + BenefitsOf(result).Gatineau - SalesTaxOf(gatineauCase));
         result.OttawaRemaining.ShouldBe(cashFlow.EmploymentIncome - TaxesOf(result).Ottawa + BenefitsOf(result).Ottawa - SalesTaxOf(ottawaCase));
     }

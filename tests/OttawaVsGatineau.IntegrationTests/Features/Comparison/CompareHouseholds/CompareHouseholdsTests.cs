@@ -148,7 +148,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         section.Side.ShouldBe(workplace == ComparisonNames.Ottawa ? ComparisonNames.Gatineau : ComparisonNames.Ottawa);
         section.Trace.Select(step => (step.LineId, step.Amount)).ShouldBe(cashFlow);
         section.Trace.ShouldAllBe(step => step.Form != null && step.FormLine != null && step.Label.Length > 0);
-        section.Confidence.Level.ShouldBe("to-confirm");
+        // Every value of the cash flow is cross-checked, or reviewed for an interpretation 3, since 2026-12-09.
+        section.Confidence.Level.ShouldBe(ReferenceNames.Official);
         section.Sources.ShouldNotBeEmpty();
         section.Notes.Select(note => note.Id).ShouldContain("cash-flow.first-year");
         section.Notes.Select(note => note.Id).ShouldContain("cash-flow.no-additional-withholding");
@@ -222,7 +223,7 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         comparison.CashFlows.Select(cashFlow => (cashFlow.Adult, cashFlow.Side)).ShouldBe([(1, ComparisonNames.Gatineau), (2, ComparisonNames.Ottawa)]);
         comparison.CashFlows[0].Trace.Select(step => (step.LineId, step.Amount)).ShouldBe(CashFlowOf("gatineau-commuter-couple-85000-55000"));
         comparison.CashFlows[1].Trace.Select(step => (step.LineId, step.Amount)).ShouldBe(CashFlowOf("ottawa-commuter-couple-85000-55000"));
-        comparison.CashFlows.ShouldAllBe(cashFlow => cashFlow.Confidence.Level == ReferenceNames.ToConfirm);
+        comparison.CashFlows.ShouldAllBe(cashFlow => cashFlow.Confidence.Level == ReferenceNames.Official);
         WithoutBenefits(comparison.Assumptions).Select(assumption => assumption.Id).ShouldBe(["couple.spouse-amount-and-transfer"]);
     }
 
@@ -458,7 +459,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         line.Gatineau.ShouldBe(ServedBenefitsTotal(gatineauCase));
         line.Gap.ShouldBe(line.Gatineau - line.Ottawa);
         line.Sources.ShouldNotBeEmpty();
-        line.Confidence.Level.ShouldBe(ReferenceNames.ToConfirm);
+        // Every value of the benefits is cross-checked since 2026-12-09.
+        line.Confidence.Level.ShouldBe(ReferenceNames.Official);
         comparison.Lines.Where(other => other.Id != "benefits").ShouldAllBe(other => other.Direction == ComparisonNames.Paid);
         var paid = comparison.Lines.Where(other => other.Direction == ComparisonNames.Paid).ToArray();
         comparison.Remaining.Ottawa.ShouldBe(comparison.GrossIncome - paid.Sum(other => other.Ottawa) + line.Ottawa);

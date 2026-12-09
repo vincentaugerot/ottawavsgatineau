@@ -555,9 +555,10 @@
             "justification": "Taux de l’annexe P de 2025, que les paramètres de 2026 gardent : 11,6 % × (12 808 − 2 400) = 1 207,33 $, le maximum de 2026 d’une personne seule."
           },
           "verification": {
-            "status": "captured",
+            "status": "counter-checked",
             "by": "agent",
-            "on": "2026-11-25"
+            "on": "2026-12-09",
+            "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : partie E de l’annexe P, ligne 74 (30 % ou 25 % avec un enfant, 11,6 % sans) et ligne 83 (10 %), dans les sections avec et sans conjoint."
           }
         }
       },
@@ -574,9 +575,10 @@
             "justification": "Taux de l’annexe P de 2025 pour un adulte qui a désigné un enfant, que les paramètres de 2026 gardent : 30 % × (12 808 − 2 400) = 3 122,40 $, le maximum de 2026 d’une famille monoparentale."
           },
           "verification": {
-            "status": "captured",
+            "status": "counter-checked",
             "by": "agent",
-            "on": "2026-11-25"
+            "on": "2026-12-09",
+            "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : partie E de l’annexe P, ligne 74 (30 % ou 25 % avec un enfant, 11,6 % sans) et ligne 83 (10 %), dans les sections avec et sans conjoint."
           }
         }
       },
@@ -671,9 +673,10 @@
             "justification": "Taux de l’annexe P de 2025, que les paramètres de 2026 gardent : 11,6 % × (19 828 − 3 600) = 1 882,45 $, le maximum de 2026 d’un couple sans enfants."
           },
           "verification": {
-            "status": "captured",
+            "status": "counter-checked",
             "by": "agent",
-            "on": "2026-11-25"
+            "on": "2026-12-09",
+            "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : partie E de l’annexe P, ligne 74 (30 % ou 25 % avec un enfant, 11,6 % sans) et ligne 83 (10 %), dans les sections avec et sans conjoint."
           }
         }
       },
@@ -690,9 +693,10 @@
             "justification": "Taux de l’annexe P de 2025 pour un couple qui a désigné un enfant, que les paramètres de 2026 gardent : 25 % × (19 828 − 3 600) = 4 057,00 $, le maximum de 2026 d’un couple ayant des enfants."
           },
           "verification": {
-            "status": "captured",
+            "status": "counter-checked",
             "by": "agent",
-            "on": "2026-11-25"
+            "on": "2026-12-09",
+            "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : partie E de l’annexe P, ligne 74 (30 % ou 25 % avec un enfant, 11,6 % sans) et ligne 83 (10 %), dans les sections avec et sans conjoint."
           }
         }
       },
@@ -748,9 +752,10 @@
           "justification": "Taux de réduction de l’annexe P de 2025, que les paramètres de 2026 gardent : la prime d’une famille monoparentale s’annule à 12 808 + 3 122,40 / 10 % = 44 032 $, le seuil de réduction de l’Allocation famille de 2026, comme la page 5 des paramètres l’exige."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : partie E de l’annexe P, ligne 74 (30 % ou 25 % avec un enfant, 11,6 % sans) et ligne 83 (10 %), dans les sections avec et sans conjoint."
         }
       }
     }

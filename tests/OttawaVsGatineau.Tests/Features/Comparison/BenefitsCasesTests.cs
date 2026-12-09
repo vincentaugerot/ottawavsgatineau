@@ -139,7 +139,8 @@ public sealed partial class BenefitsCasesTests
                 .. Benefits.GatineauValues(2026), .. Benefits.GatineauChildrenValues(2026),
             ],
             SourcesSamples.Today));
-        parent.Confidence.Level.ShouldBe(ConfidenceLevel.ToConfirm);
+        // Every value of the benefits is cross-checked since 2026-12-09.
+        parent.Confidence.Level.ShouldBe(ConfidenceLevel.Official);
     }
 
     [Theory]

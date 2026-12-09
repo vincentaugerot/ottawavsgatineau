@@ -193,9 +193,10 @@
             "justification": "Part des gains ouvrant droit à pension au RPC que la ligne 248 de la TP-1 déduit : la ligne 72 prend le moins élevé de la cotisation au RPC retenue multipliée par 0,168067 (soit 0,0100/0,0595) et de la première cotisation supplémentaire requise (ligne 70, 1,00 % des gains de la ligne 18), égales avec un seul employeur au RPC et aucun salaire au RRQ ; formulaire de 2026 d'un résident du Québec qui a cotisé au RPC."
           },
           "verification": {
-            "status": "captured",
+            "status": "counter-checked",
             "by": "agent",
-            "on": "2026-11-25"
+            "on": "2026-12-09",
+            "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : la ligne 70 reprend la ligne 22 (1,00 % de la ligne 21), et la ligne 72 prend le moins élevé des lignes 64 et 71, égales avec un seul employeur au RPC."
           }
         }
       },
@@ -212,9 +213,10 @@
             "justification": "Toute la deuxième cotisation supplémentaire au RPC se déduit à la ligne 248 : la ligne 78.1 prend le moins élevé de la deuxième cotisation supplémentaire requise (ligne 75, celle du RPC à la ligne 25) et des cotisations supplémentaires retenues (ligne 78.19), égales avec un seul employeur ; formulaire de 2026."
           },
           "verification": {
-            "status": "captured",
+            "status": "counter-checked",
             "by": "agent",
-            "on": "2026-11-25"
+            "on": "2026-12-09",
+            "note": "Seconde lecture de Claude (Opus 5.5), sans partir de la capture, dans le PDF officiel que le mainteneur a téléchargé le 2026-12-09 depuis son navigateur (le site refuse les outils) : la ligne 78.1 prend le moins élevé des lignes 75 (la ligne 25 par la ligne 53.2) et 78.19, puis la ligne 79 additionne les lignes 72 et 78.1."
           }
         }
       }
