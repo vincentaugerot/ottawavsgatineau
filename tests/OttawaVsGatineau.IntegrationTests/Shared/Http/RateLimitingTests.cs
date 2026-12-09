@@ -29,7 +29,7 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     [Fact]
     public async Task Answers_429_beyond_the_limit_of_an_address_with_the_delay_left_in_its_window()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, permitLimit: 2);
         var client = instance.CreateClient();
 
@@ -52,7 +52,7 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     [Fact]
     public async Task Counts_the_requests_of_each_address_apart()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, permitLimit: 1);
         var client = instance.CreateClient();
 
@@ -69,7 +69,7 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     [Fact]
     public async Task Answers_the_429_to_an_allowed_origin_with_its_CORS_headers()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, permitLimit: 1, builder => builder.UseSetting("Cors:AllowedOrigins:0", "https://site.example"));
         var client = instance.CreateClient();
 
@@ -88,7 +88,7 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     [Fact]
     public async Task Limits_the_OpenAPI_document_too()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, permitLimit: 1);
         var client = instance.CreateClient();
 
@@ -103,7 +103,7 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     [Fact]
     public async Task Requires_the_policy_by_address_on_every_read_and_that_of_the_writes_on_every_write()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
 
         var endpoints = app.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>().ToList();
         static bool IsWrite(RouteEndpoint endpoint) =>
@@ -128,7 +128,7 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     [Fact]
     public async Task Counts_the_writes_of_an_address_apart_from_its_reads()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, permitLimit: 2, builder =>
         {
             builder.UseSetting("RateLimiting:WritePermitLimit", "1");
@@ -154,7 +154,7 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     [Fact]
     public async Task Gives_each_address_the_limit_of_the_configuration_by_default()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
 
         var options = app.Services.GetRequiredService<IOptions<RateLimitingOptions>>().Value;
 
@@ -171,7 +171,7 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     [InlineData("RateLimiting:WriteWindowSeconds", "RateLimiting:WriteWindowSeconds must be a positive number of seconds.")]
     public async Task Stops_the_start_on_a_limit_or_a_window_that_is_not_positive(string setting, string message)
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = app.WithWebHostBuilder(builder => builder.UseSetting(setting, "0"));
 
         var failure = instance.StartFailure<OptionsValidationException>();

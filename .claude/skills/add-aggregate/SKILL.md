@@ -1,6 +1,6 @@
 ---
 name: add-aggregate
-description: Adds an aggregate to a module of this HardSlice solution with dotnet new hardslice-aggregate, a child entity of an aggregate with dotnet new hardslice-entity, or a value object of a module with dotnet new hardslice-value-object, gives it its state, its invariants and their unit tests, maps it and adds its migration, then runs the check. Use when asked to add an aggregate, an entity, a business object or a table that slices will create, change or read, such as a Product in a Catalog module, or the parts of an aggregate, such as the lines of an order, or children that a command writes in bulk. Also use when a mapping changes a table that already holds rows, when an entity stores its state in another shape than the one it shows, in private fields, or a value object in the columns of its row, when two commands may change the same aggregate at the same time, for an aggregate never changed, such as a trace, when a command deletes rows in bulk, and for an enum or a domain service.
+description: Adds an aggregate to a module of this HardSlice solution with dotnet new hardslice-aggregate, a child entity of an aggregate with dotnet new hardslice-entity, or a value object of a module with dotnet new hardslice-value-object, gives it its state, its invariants and their unit tests, maps it and adds its migration, then runs the check. Use when asked to add an aggregate, an entity, a business object or a table that slices will create, change or read, such as a Product in a Catalog module, or the parts of an aggregate, such as the lines of an order, or children that a command writes in bulk. Also use when a mapping changes a table that already holds rows, when an entity stores its state in another shape than the one it shows, in private fields, or a value object in the columns of its row, when two commands may change the same aggregate at the same time, for an aggregate never changed, such as a trace, when a command deletes rows in bulk, and for an enum, a domain service or periods of effect.
 ---
 
 # Add an aggregate
@@ -75,9 +75,9 @@ A value object holds values that belong together and the rules on them, without 
    dotnet new hardslice-value-object --project src/OttawaVsGatineau/OttawaVsGatineau.csproj --module <Module> --name <Name> --fields <Name>:<Type>[,<Name>:<Type>...]
    ```
 
-   Each field is a parameter of the constructor and a property without setter: a base type (`string`, `bool`, `int`, `long`, `decimal`, `double`, `Guid`, `DateOnly`, `TimeOnly`, `DateTimeOffset`) or a type of the domain, such as another value object or an enum, followed by `?` when the value is optional, such as `--fields Level:InterpretationLevel,Justification:string,Note:string?`. A type followed by `[]` is a list of it, such as `Tiers:CreditRateTier[]`, without `?` after it: an empty list says the absence, and only a type of the domain takes `?` before it, for a list that may hold a missing value (`Steps:ComputationStep?[]`). A type of the domain of another module is prefixed with that module, such as `Ceiling:Taxation.Money` or `Steps:Taxation.ComputationStep[]`: the value object and its tests then take the `using` of that module. Without `--fields`, it holds `Value:decimal`. It refuses an unknown module, a name that the domain of the module or its tests already have, that of an aggregate, an entity, an identifier or another value object, and a field that the record cannot hold.
-2. Complete `src/OttawaVsGatineau.Domain/<Module>/<Name>.cs`, a `sealed record`: a required `string` is already refused when it is blank, a list when it is missing or holds a missing value, and the compiler refuses a `null` for any required field. A list may be empty: a rule such as at least one element or their order goes where the marker is. Replace the marker `TODO(hardslice):` with the rules that the types do not say, each throwing a `DomainException`, such as a positive amount, an order between two dates or a value of an enum that it does not define (`Enum.IsDefined`), or remove it when there are none. Add each rule computed from the values as a property or a method.
-3. Complete `tests/OttawaVsGatineau.Tests/Domain/<Module>/<Name>Tests.cs`: give each field of a type of the domain a valid value where its `TODO(hardslice):` marker throws, then add one test per rule that the constructor refuses (`Should.Throw<DomainException>`, with `Create(...)` and the valid value of each other field) and one per computed rule. The generated tests compile as generated, so that tests written first, such as reference cases, run beside them: give the value object its fields at the generation, and change its tests in the same edit when its fields change afterwards. A record compares a list by reference: for a field such as `Citations:Citation[]`, held as `IReadOnlyList<Citation> Citations`, the template writes the `Equals` and `GetHashCode` that compare its elements, which the test of equality proves with two values built from equal but distinct lists. A list added by hand afterwards needs the same, with each other field:
+   Each field is a parameter of the constructor and a property without setter: a base type (`string`, `bool`, `int`, `long`, `decimal`, `double`, `Guid`, `DateOnly`, `TimeOnly`, `DateTimeOffset`) or a type of the domain, such as another value object or an enum, followed by `?` when the value is optional, such as `--fields Level:InterpretationLevel,Justification:string,Note:string?`. A type followed by `[]` is a list of it, such as `Tiers:CreditRateTier[]`, without `?` after it: an empty list says the absence, and only a type of the domain takes `?` before it, for a list that may hold a missing value (`Steps:ComputationStep?[]`). A type of the domain of another module is prefixed with that module, such as `Ceiling:Taxation.Money` or `Steps:Taxation.ComputationStep[]`: the value object and its tests then take the `using` of that module. Without `--fields`, it holds `Value:decimal`. It refuses an unknown module, a name that the domain of the module or its tests already have, that of an aggregate, an entity, an identifier or another value object, a field that the record cannot hold, and a type of the domain whose file does not exist yet: write or generate each type that a field holds first.
+2. Complete `src/OttawaVsGatineau.Domain/<Module>/<Name>.cs`, a `sealed record`: a required `string` is already refused when it is blank, a list when it is missing or holds a missing value, a required field of a type of the domain when it is missing, and a field of an enumeration, optional or not, when it holds a value that the enumeration does not define (`Enum.IsDefined`), each with its test. A list may be empty: a rule such as at least one element or their order goes where the marker is. Replace the marker `TODO(hardslice):` with the rules that the types do not say, each throwing a `DomainException`, such as a positive amount or an order between two dates, or remove it when there are none. Add each rule computed from the values as a property or a method.
+3. Complete `tests/OttawaVsGatineau.Tests/Domain/<Module>/<Name>Tests.cs`: give each field of a type of the domain a valid value where its `TODO(hardslice):` marker throws, or in the class of samples of the module with `--samples`, as [Value objects that compose each other](#value-objects-that-compose-each-other) says, then add one test per rule that the constructor refuses (`Should.Throw<DomainException>`, with `Create(...)` and the valid value of each other field) and one per computed rule. The generated tests compile as generated, so that tests written first, such as reference cases, run beside them: give the value object its fields at the generation, and change its tests in the same edit when its fields change afterwards. A record compares a list by reference: for a field such as `Citations:Citation[]`, held as `IReadOnlyList<Citation> Citations`, the template writes the `Equals` and `GetHashCode` that compare its elements, which the test of equality proves with two values built from equal but distinct lists. A list added by hand afterwards needs the same, with each other field:
 
    ```csharp
    public bool Equals(CitedValue? other) =>
@@ -107,9 +107,19 @@ No template changes the fields of a value object that exists. Before any edit of
 
 The equality of the record takes a field of a base type or of the domain by itself. A list field changes `Equals` and `GetHashCode` too, as step 3 shows. A value object stored in the row of its entity gains a column, and a migration.
 
+### Value objects that compose each other
+
+When the value objects of a module hold each other, such as the spending of a quintile that the parameters of a year hold, their valid values must agree for the rules between them to pass: give the tests of the module one class of samples that they all read, rather than a sample in each test file. Pass the same `--samples <Module>Samples` to the generation of each of them:
+
+```text
+dotnet new hardslice-value-object --project src/OttawaVsGatineau/OttawaVsGatineau.csproj --module <Module> --name <Name> --fields Index:PriceIndex,Spending:CategorySpending[] --samples <Module>Samples
+```
+
+The valid value of each field of a type of the domain then calls the method of the class named after its type, such as `ValidIndex => <Module>Samples.PriceIndex()`, and that of a list of it a list of that value, `[<Module>Samples.CategorySpending()]`. The valid value of a base type does not change. The class is `tests/OttawaVsGatineau.Tests/Domain/<Module>/<Module>Samples.cs`, an `internal static class` beside the tests of the domain of the module, with one method per type of the domain, `public static PriceIndex PriceIndex()`, which builds a new value at each call. The first generation creates it, with a `TODO(hardslice):` marker in each method. A later one leaves it as it is and prints the methods to add among those that its fields need, since the template cannot read the class: its tests build once they are added. Write the samples on round figures, and compute by hand in a comment of the class what their rules give, so that each expected value of a test can be checked. A test that needs another value builds it from the samples, or from a method with parameters added to the class by hand, such as `Quintile(int rank)`.
+
 ## Enumerations of the domain
 
-An enumeration of the domain, such as the level of a source or the status of an order, is written by hand in a file of its own, `src/OttawaVsGatineau.Domain/<Module>/<Name>.cs`, next to the value objects of its module: the templates know the types of a module by their file names. Give each member an explicit value starting at 1, so that `default`, 0, is never a valid member:
+An enumeration of the domain, such as the level of a source or the status of an order, is written by hand in a file of its own, `src/OttawaVsGatineau.Domain/<Module>/<Name>.cs`, next to the value objects of its module, before the value objects that hold it: the templates know the types of a module by their file names, and `hardslice-value-object` takes a type of the domain without tests of its own, other than an identifier, as an enumeration. Give each member an explicit value starting at 1, so that `default`, 0, is never a valid member:
 
 ```csharp
 public enum InterpretationLevel
@@ -120,7 +130,7 @@ public enum InterpretationLevel
 }
 ```
 
-A value object or an entity that holds one refuses a value that it does not define, cast from a number such as `(InterpretationLevel)7`, with `Enum.IsDefined` and a `DomainException`, and its test builds it with that value. An enumeration implements no contract: no rule gives it a role (HS901).
+A value object or an entity that holds one refuses a value that it does not define, cast from a number such as `(InterpretationLevel)7`, with `Enum.IsDefined` and a `DomainException`, and its test builds it with that value. `hardslice-value-object` writes both for a field of an enumeration, its test with `(InterpretationLevel)(-1)`: write them by hand in an entity, or for a field added later. An enumeration implements no contract: no rule gives it a role (HS901).
 
 ## A computation that composes several value objects
 
@@ -158,6 +168,24 @@ public sealed class HouseholdBudget
 }
 ```
 
+A module may give values beside its parameters that only the service that composes needs, such as the citations of each value, which the contract of `Sources` reads while the domain of `Taxation` never references `Sources`. Never add them to the value object of parameters of that module, whose domain would then depend on another module for a concern of the composition, nor pass them as one more parameter per module: they go in one value object of the module that composes per module composed, which holds the parameters of that module and those values, such as `CitedTaxation` in `Comparison`:
+
+```text
+dotnet new hardslice-value-object --project src/OttawaVsGatineau/OttawaVsGatineau.csproj --module Comparison --name CitedTaxation --fields Parameters:Taxation.TaxationParameters,OntarioValues:Sources.CitedValue[],QuebecValues:Sources.CitedValue[]
+```
+
+The constructor of the service then takes `CitedTaxation`, `CitedChildcare` and `CitedBenefits`, one per module still, and a module that gives no such values keeps its value object of parameters. A list of these values that the computation cannot read empty refuses its empty list where the marker is, with its test: an empty list is valid as generated. Values among which the computation chooses, such as those of the quintile of income of a household, each carry what they belong to, in a value object of their own, such as `--fields Quintile:int?,Value:Sources.CitedValue`, whose method says whether the computation reads it, and the value object of the module holds their list.
+
+The template writes the constructor of a value object, and the `Create(...)` of its tests, on one line. When the header of a constructor or of a method passes 120 characters, such as a value object of a dozen fields or a service that composes four modules, write one parameter per line, indented once, the closing parenthesis after the last, in the same edit as its rules:
+
+```csharp
+public HouseholdBudget(
+    CitedTaxation taxation,
+    CitedChildcare childcare,
+    CitedBenefits benefits,
+    CitedTransportation transportation)
+```
+
 A value object that several computations hold may carry the steps of the trace that the response shows, such as the line and the label of the form that gives each amount, beside the amounts: the holder that builds it is the one that knows which form gives the amount, so a computation that reads it never repeats the choice of the situation to trace it again. These texts are values of the domain, as its amounts are, and the handler maps them to its DTO without writing any of its own. A value object of amounts alone fits when no response shows where they come from.
 
 Two value objects that compute the same way with other values, such as two pension plans with their own rates and maximums, share the computation instead of repeating it:
@@ -166,6 +194,23 @@ Two value objects that compute the same way with other values, such as two pensi
 - or a domain service that both call, when the computation composes more than one value object.
 
 Never a base record that both derive from: the value objects are `sealed`, and their equality compares their own values only.
+
+### Values that change on a date within a year
+
+A tariff whose prices change during the year, such as the three periods of a rate of electricity, or a tax whose rate changes on July 15, is a list whose elements each hold their period of effect and their values, never one field per date nor one value object per period:
+
+```text
+dotnet new hardslice-value-object --project src/OttawaVsGatineau/OttawaVsGatineau.csproj --module Housing --name EffectivePeriod --fields From:DateOnly,Until:DateOnly
+dotnet new hardslice-value-object --project src/OttawaVsGatineau/OttawaVsGatineau.csproj --module Housing --name ElectricityPeriod --fields Period:EffectivePeriod,PricePerKilowattHour:decimal
+dotnet new hardslice-value-object --project src/OttawaVsGatineau/OttawaVsGatineau.csproj --module Housing --name ElectricityTariff --fields Periods:ElectricityPeriod[]
+```
+
+- The period of effect is a value object of its own, held by each element: its first and its last day, both included, whose constructor refuses an end before the start. A source that gives a period by months, such as from September to August, is read as the first day of its first month and the last day of its last one, so that one type holds every grain. The other tariffs of the domain hold the same type, from its module, such as `Housing.EffectivePeriod` (see [A value object that several modules use](#a-value-object-that-several-modules-use)), never one period per module or per grain. A reader shared by the modules of a store reads it once, next to the store (`add-module`).
+- The rules of the sequence belong to the list, checked in the constructor of the value object that holds it: each period starts on the day after the end of the previous one, so that a period by months starts in the month that follows the previous one, without gap nor overlap, each breach throwing a `DomainException`. Write them once, as a static method of the period that each holder calls with the period of each of its elements, such as `EffectivePeriod.CheckSequence(periods.Select(element => element.Period))`.
+- The coverage of the year is checked by whoever knows the year, such as the parameters of a year that hold the tariff, through a static method of the period, such as `EffectivePeriod.CheckCovers(periods, year)`: the tariff alone does not know which year it must cover. The translation of the file that gives the tariff may check it too, to name the path at fault.
+- A computation reads the element of a date with a method of the list, such as `PriceOn(DateOnly date)` of the tariff, or the days of each period in the year with a method of the period, never by an index in the list.
+
+Their tests refuse a period that ends before it starts, a gap and an overlap between two periods, and a year that the list leaves uncovered, and read the value on the last day of a period and on the first day of the next. A value object whose list of periods is generated with `--fields` keeps its generated refusals of a missing list and of a missing element.
 
 ## A value object that several modules use
 

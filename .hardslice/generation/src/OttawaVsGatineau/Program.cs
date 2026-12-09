@@ -13,12 +13,30 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddExceptionHandler<BadRequestExceptionHandler>();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 builder.Services.AddExceptionHandler<DomainExceptionHandler>();
+// The limit of requests by address on the whole API, and the forwarded headers of the proxies that the configuration names, from which
+// the limit reads the address of the client behind a proxy (Shared/Http, docs/rules/HS015.md).
+builder.Services.AddRateLimitingPerAddress();
+builder.Services.AddForwardedHeadersOfKnownProxies();
+// The OpenAPI document of the API, at /openapi/v1.json, from which a client generates its types (Shared/Http).
+builder.Services.AddApiDocument();
+// GET /health, which the host of the image calls before it routes traffic to a deployment, and GET /health/outbox, for a monitor
+// (docs/deploying.md).
+builder.Services.AddHealthCheckOfTheApi();
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddMediator();
 builder.Services.AddPipelineBehaviors();
+// The outbox: the external effects of the commands, published to their after-commit handlers once the commands have committed.
+builder.Services.AddOutbox();
 
 var app = builder.Build();
 
+// First: the address of the client, before anything reads it.
+app.UseForwardedHeadersOfKnownProxies();
 app.UseExceptionHandler();
+// The default CORS policy of the application, once it has one in Shared/Http, is applied here by app.UseCors(): before the rate limiter,
+// so that its 429, like every other response to an allowed origin, carries the CORS headers that a page reads.
+app.UseRateLimiter();
+app.MapApiDocument();
+app.MapHealthCheckOfTheApi();
 
 app.Run();

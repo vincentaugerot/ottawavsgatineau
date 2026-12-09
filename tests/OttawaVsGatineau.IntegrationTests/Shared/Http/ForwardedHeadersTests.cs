@@ -13,7 +13,7 @@ public sealed class ForwardedHeadersTests(PostgresDatabase database)
     [Fact]
     public async Task Counts_each_visitor_apart_behind_the_edge_of_Railway()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, railwayEdge: true);
         var client = instance.CreateClient();
 
@@ -30,7 +30,7 @@ public sealed class ForwardedHeadersTests(PostgresDatabase database)
     [Fact]
     public async Task Reads_the_first_address_of_the_header_behind_the_edge_of_Railway()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, railwayEdge: true);
         var client = instance.CreateClient();
 
@@ -47,7 +47,7 @@ public sealed class ForwardedHeadersTests(PostgresDatabase database)
     [Fact]
     public async Task Ignores_the_header_of_a_client_by_default()
     {
-        await using var app = new AppFactory(database);
+        await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, railwayEdge: false);
         var client = instance.CreateClient();
 

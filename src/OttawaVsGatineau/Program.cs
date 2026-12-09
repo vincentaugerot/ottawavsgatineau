@@ -44,6 +44,9 @@ builder.Services.AddHealthCheckOfTheApi();
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddMediator();
 builder.Services.AddPipelineBehaviors();
+// The outbox: the external effects of the commands, published to their after-commit handlers once the commands have committed.
+// No module registers one yet: OutboxPublisher stops at start and reads nothing.
+builder.Services.AddOutbox();
 builder.Services.AddSourcesModule();
 builder.Services.AddTaxationModule();
 builder.Services.AddChildcareModule();

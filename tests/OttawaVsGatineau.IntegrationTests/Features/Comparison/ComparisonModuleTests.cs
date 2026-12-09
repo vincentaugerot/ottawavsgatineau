@@ -37,6 +37,7 @@ public sealed class ComparisonModuleTests
         builder.Services.AddPersistence(builder.Configuration);
         builder.Services.AddMediator();
         builder.Services.AddPipelineBehaviors();
+        builder.Services.AddOutbox();
         builder.Services.AddComparisonModule();
         builder.Services.AddTransportationModule();
         builder.Services.AddHousingModule();

@@ -9,7 +9,9 @@
     "systemCommand": "OttawaVsGatineau.Shared.Messaging.ISystemCommand`1, OttawaVsGatineau",
     "query": "OttawaVsGatineau.Shared.Messaging.IQuery`1, OttawaVsGatineau",
     "requestHandler": "OttawaVsGatineau.Shared.Messaging.IRequestHandler`2, OttawaVsGatineau",
-    "domainEventHandler": "OttawaVsGatineau.Shared.Messaging.IDomainEventHandler`1, OttawaVsGatineau"
+    "domainEventHandler": "OttawaVsGatineau.Shared.Messaging.IDomainEventHandler`1, OttawaVsGatineau",
+    "afterCommitHandler": "OttawaVsGatineau.Shared.Messaging.IAfterCommitHandler`1, OttawaVsGatineau",
+    "externalEffect": "OttawaVsGatineau.Shared.Messaging.IExternalEffect, OttawaVsGatineau"
   },
   "shared": {
     "allowedFolders": ["Messaging", "Persistence", "Behaviors", "Http"]
