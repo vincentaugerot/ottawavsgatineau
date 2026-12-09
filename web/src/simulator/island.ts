@@ -196,6 +196,8 @@ export function startSimulator(root: HTMLElement): void {
       return box.bottom > 0 && box.top < window.innerHeight;
     };
     mini.hidden = verdict === null || gap === null || result.hidden || below(verdict) || !inView(gap) || root.dataset.panel !== "closed";
+    // While the bar shows, the page keeps its height free at the foot of the screen: the keyboard focus scrolls above the bar, never under it (WCAG 2.4.11).
+    document.documentElement.style.scrollPaddingBottom = mini.hidden ? "" : `${mini.offsetHeight}px`;
   };
   const watchMini = (): void => {
     if (frame === 0) {

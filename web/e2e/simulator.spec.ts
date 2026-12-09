@@ -405,6 +405,9 @@ test("shows a bar of the verdict in the margin once the verdict scrolls out, whi
   await expect(mini).toBeHidden();
   await page.locator("[data-remaining-row]").evaluate((row) => row.scrollIntoView({ block: "start" }));
   await expect(mini).toBeVisible();
+  // The page keeps the height of the bar free at its foot, so that the keyboard focus never hides under it.
+  const height = await mini.evaluate((bar) => (bar as HTMLElement).offsetHeight);
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingBottom)).toBe(`${height}px`);
   const scrolled = await page.evaluate(() => window.scrollY);
   await page.locator("[data-mini-edit]").click();
   await expect(page.locator("[data-simulator]")).toHaveAttribute("data-panel", "modal");
