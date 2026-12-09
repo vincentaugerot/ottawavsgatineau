@@ -6,12 +6,14 @@ Ce que le dépôt prépare (tâche 5.14) et ce que le mainteneur fait, pas à pa
 
 | Fichier | Rôle |
 |---|---|
-| `Dockerfile`, `.dockerignore` | L'image de l'API : la solution publiée en Release avec les analyseurs de HardSlice, les données de `data/` embarquées, le runtime ASP.NET Core sous son utilisateur sans privilège, le port de `PORT` (8080 sans lui). |
+| `Dockerfile`, `.dockerignore` | L'image de l'API : la solution publiée en Release avec les analyseurs de HardSlice, les données de `data/` embarquées, le runtime ASP.NET Core sous son utilisateur sans privilège, avec `libgssapi-krb5-2` que Npgsql charge (5.H), le port de `PORT` (8080 sans lui). |
 | `src/OttawaVsGatineau/appsettings.Production.json` | L'origine du site permise par CORS, `https://ottawavsgatineau.com`. |
-| `src/OttawaVsGatineau/Shared/Http/` | L'adresse du visiteur derrière le proxy de Railway (`ForwardedHeadersSettings`, allumée par `ForwardedHeaders__RailwayEdge` sur Railway seulement), la compression des réponses (Brotli, gzip), le contrôle de santé `GET /health`. |
+| `src/OttawaVsGatineau/appsettings.json` | Les limites de requêtes par adresse (120 par minute pour toute l'API, 10 écritures par 10 minutes) et les niveaux des journaux : `Warning` pour `Microsoft.AspNetCore` et pour le SQL d'EF Core, qui ne s'écrit plus à chaque requête (5.H, `../deploying.md`, « The logs »). |
+| `src/OttawaVsGatineau/Shared/Http/` | L'adresse du visiteur derrière le proxy de Railway (`ForwardedHeadersSettings`, allumée par `ForwardedHeaders__RailwayEdge` sur Railway seulement), la limite de requêtes par adresse sur toute l'API, la compression des réponses (Brotli, gzip), le contrôle de santé `GET /health`, et celui de la boîte d'envoi, `GET /health/outbox`, pour une surveillance, jamais pour Railway (5.H). |
 | `web/deploy/Dockerfile`, `web/deploy/Caddyfile` | L'image du site : Caddy et les fichiers de `web/dist/`. Le contrôle de santé `/health`, les autres hôtes redirigés en 301 vers le domaine avec leur chemin, la racine vers `/fr/`, les en-têtes de sécurité et la politique de contenu, le cache (un an pour `_astro/`, revalidé pour les pages), la compression, la page 404 avec son statut. |
 | `.railway/railway.ts` | Le projet Railway `ottawavsgatineau` en Infrastructure as Code : les services `api` et `site`, leur région (`us-east4`), leurs domaines, leur contrôle de santé, leurs variables hors secrets (chacun marqué `preserve()`). Railway ne le lit jamais pendant un déploiement : le mainteneur l'applique à la main. |
 | `.github/workflows/web.yml` | À chaque push et chaque pull request, la répétition du déploiement (les deux images lancées sur le runner et vérifiées). Sur `main`, une fois `DEPLOY` allumé, le build du site pour son domaine, son envoi au service `site` (`railway up`), l'attente du nouveau déploiement, puis la vérification sur les domaines ; chaque jour à 5 h 30 UTC aussi, pour que le niveau du jour des citations suive la date. |
+| `docs/deploying.md` | Écrit par HardSlice, en anglais : les journaux et la boîte d'envoi (`outbox_messages`), son réglage, ses messages en échec à remettre dans la file. Aucun module n'en a encore besoin. |
 | `web/scripts/verify-deployment.ts` | La vérification après un déploiement (`pnpm --dir web deployment:verify`), et `web/scripts/rehearse-deployment.ts` sa répétition locale (`pnpm --dir web deployment:rehearse`, Docker requis). |
 
 L'API se déploie par l'intégration GitHub de Railway, une fois réussis tous les contrôles du commit sur `main` (`checkSuites` du service `api`), et seulement si le commit touche ce que l'image lit (`watchPatterns`). Le site se déploie par `web.yml`, jamais depuis le dépôt par Railway.
@@ -46,7 +48,9 @@ Pas à pas, pour refaire la base :
    dotnet ef database update --project src/OttawaVsGatineau --connection '<la chaîne de connexion>'
    ```
 
-   La chaîne entre guillemets simples : entre guillemets doubles, bash et zsh interprètent un `!` du mot de passe. Elle crée la table `WaitlistSignups` (migration `AddWaitlistSignups`, 4.11). Chaque migration future s'applique de la même façon, avant le déploiement de l'API qui en a besoin.
+   La chaîne entre guillemets simples : entre guillemets doubles, bash et zsh interprètent un `!` du mot de passe. Elle crée la table `WaitlistSignups` (migration `AddWaitlistSignups`, 4.11), puis la table `outbox_messages` de la boîte d'envoi de HardSlice (migration `AddOutbox`, 5.H). Chaque migration future s'applique de la même façon, avant le déploiement de l'API qui en a besoin. `dotnet ef migrations list --project src/OttawaVsGatineau --connection '<la chaîne de connexion>'` marque `(Pending)` celles que la base n'a pas.
+
+   En production, `AddOutbox` attend d'être appliquée (2026-12-09) : l'API s'en passe tant qu'aucun module n'a d'effet après validation (`OutboxPublisher` s'arrête au démarrage sans rien lire, et `GET /health`, que Railway appelle, ne lit pas la base), mais `GET /health/outbox` répond 503 sans elle. L'appliquer à la prochaine occasion, comme ci-dessus.
 
 ## 2. Le projet Railway (P5)
 
