@@ -303,8 +303,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
                     ReferenceNames.NameOf(citation.Verification.Status), citation.ValidUntil, ReferenceNames.NameOf(citation.ConfidenceOn(Today))));
             source.Citations.ShouldBe(expected);
         }
-        // Every value of data/2026/ is captured by an agent and waits for the cross-check of the maintainer.
-        line.Confidence.Level.ShouldBe(ReferenceNames.ToConfirm);
+        // Every value that a resident of each side reads is cross-checked, or reviewed for an interpretation 3, since 2026-12-09.
+        line.Confidence.Level.ShouldBe(ReferenceNames.Official);
         line.Confidence.OldestRecordedOn.ShouldBe(values.Min(value => value.Citation.RecordedOn));
     }
 
@@ -486,7 +486,8 @@ public sealed class CompareHouseholdsTests(PostgresDatabase database)
         line.Gap.ShouldBe(line.Gatineau - line.Ottawa);
         // The basket is our estimate (D, task 4.0), with the rates and rules of each side (A).
         line.Sources.Where(source => source.Authority != "A").Select(source => (source.Id, source.Authority)).ShouldBe([("estimation-panier", "D")]);
-        line.Confidence.Level.ShouldBe(ReferenceNames.ToConfirm);
+        // Its values are cross-checked, or reviewed for the taxable food, since 2026-12-09: the basket makes it an estimate.
+        line.Confidence.Level.ShouldBe(ReferenceNames.Estimate);
         comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("sales-tax.basket");
         comparison.Assumptions.Select(assumption => assumption.Id).ShouldContain("sales-tax.where-bought");
     }

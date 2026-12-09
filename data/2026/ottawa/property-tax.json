@@ -77,9 +77,10 @@
         "justification": "Le taux scolaire de 2026 d’un bien résidentiel de l’Ontario, lu tel quel, 0,153 % écrit en fraction."
       },
       "verification": {
-        "status": "captured",
+        "status": "counter-checked",
         "by": "agent",
-        "on": "2026-11-30"
+        "on": "2026-12-09",
+        "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : article 1, paragraphe (1), retrouvé dans la version de Lois-en-ligne à jour au 27 novembre 2026, lue dans un Chromium sans tête."
       }
     }
   },

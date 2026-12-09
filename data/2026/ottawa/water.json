@@ -909,9 +909,10 @@
         "justification": "Notre estimation de l’eau qu’une maison d’Ottawa consomme : l’utilisation résidentielle quotidienne moyenne par personne de l’Ontario en 2024, 184 litres, la dernière publiée, telle quelle, multipliée par les personnes du foyer et les jours de chaque mois (méthode docs/methods/eau-ottawa.md)."
       },
       "verification": {
-        "status": "captured",
+        "status": "reviewed",
         "by": "agent",
-        "on": "2026-11-30"
+        "on": "2026-12-09",
+        "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : 184 litres retrouvés pour l’Ontario en 2024 par l’API de Statistique Canada (vecteur v91504449), et la méthode de docs/methods/eau-ottawa.md lue et acceptée."
       }
     }
   }

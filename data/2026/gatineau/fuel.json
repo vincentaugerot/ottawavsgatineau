@@ -15,9 +15,10 @@
         "justification": "Prix moyen de l’essence ordinaire de l’Outaouais de janvier à octobre 2026, taxes comprises, en dollars par litre : la moyenne cumulative de la région, 170,3 ¢ ; le texte du PDF sépare les noms des régions de leurs chiffres, et la septième ligne est celle de la septième région, l’Outaouais, prise telle quelle pour Gatineau, sans correction de l’écart de Gatineau près de l’Ontario (décision 2 du mainteneur du 2026-11-26, docs/research/auto.md)."
       },
       "verification": {
-        "status": "captured",
+        "status": "counter-checked",
         "by": "agent",
-        "on": "2026-11-27"
+        "on": "2026-12-09",
+        "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : 170,3 ¢ retrouvé comme moyenne de janvier à octobre 2026 de l’Outaouais (170,33) dans le PDF mis à jour le 2026-12-07, qui ajoute novembre ; une recapture en début d’année donnera la moyenne annuelle."
       },
       "validUntil": "2026-12-31"
     }

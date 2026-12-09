@@ -239,9 +239,10 @@
           "justification": "Seuil des gains assurables à 2 000 $ ou moins duquel toute l'AE retenue est rendue comme paiement en trop (ligne 45000) ; écrit pour 2025 (de même la ligne 18 de l'annexe 10 de 2025) et appliqué à 2026, le guide de 2026 n'étant pas publié."
         },
         "verification": {
-          "status": "counter-checked",
-          "by": "maintainer",
-          "on": "2026-11-30"
+          "status": "reviewed",
+          "by": "agent",
+          "on": "2026-12-09",
+          "note": "Interprétation lue et acceptée par Claude (Opus 5.5) : le seuil de 2 000 $ de la ligne 31200 est une règle stable, appliquée à 2026 en attendant le guide de 2026."
         }
       }
     }

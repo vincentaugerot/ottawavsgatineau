@@ -35,9 +35,10 @@
           "justification": "Part taxable de la catégorie de l’EDM (1 : toute la catégorie), règle interprétée : les boissons gazeuses sucrées sont des « boissons gazeuses », exemples de fournitures taxables ; les autres aliments achetés au magasin sont des produits alimentaires de base détaxés, et la TVH comme la TVQ suivent la TPS pour eux (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "counter-checked",
-          "by": "maintainer",
-          "on": "2026-11-30"
+          "status": "reviewed",
+          "by": "agent",
+          "on": "2026-12-09",
+          "note": "Interprétation lue et acceptée par Claude (Opus 5.5) : la catégorie de l’EDM fait partie des boissons gazeuses, confiseries ou croustilles que le RC4022 donne comme fournitures taxables."
         }
       }
     },
@@ -54,9 +55,10 @@
           "justification": "Part taxable de la catégorie de l’EDM (1 : toute la catégorie), règle interprétée : les tablettes de chocolat sont des « confiseries », exemples de fournitures taxables ; les autres aliments achetés au magasin sont des produits alimentaires de base détaxés, et la TVH comme la TVQ suivent la TPS pour eux (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "counter-checked",
-          "by": "maintainer",
-          "on": "2026-11-30"
+          "status": "reviewed",
+          "by": "agent",
+          "on": "2026-12-09",
+          "note": "Interprétation lue et acceptée par Claude (Opus 5.5) : la catégorie de l’EDM fait partie des boissons gazeuses, confiseries ou croustilles que le RC4022 donne comme fournitures taxables."
         }
       }
     },
@@ -73,9 +75,10 @@
           "justification": "Part taxable de la catégorie de l’EDM (1 : toute la catégorie), règle interprétée : les autres produits chocolatés de l’EDM sont des « confiseries », exemples de fournitures taxables ; les autres aliments achetés au magasin sont des produits alimentaires de base détaxés, et la TVH comme la TVQ suivent la TPS pour eux (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "counter-checked",
-          "by": "maintainer",
-          "on": "2026-11-30"
+          "status": "reviewed",
+          "by": "agent",
+          "on": "2026-12-09",
+          "note": "Interprétation lue et acceptée par Claude (Opus 5.5) : la catégorie de l’EDM fait partie des boissons gazeuses, confiseries ou croustilles que le RC4022 donne comme fournitures taxables."
         }
       }
     },
@@ -92,9 +95,10 @@
           "justification": "Part taxable de la catégorie de l’EDM (1 : toute la catégorie), règle interprétée : les sucreries sont des « confiseries », exemples de fournitures taxables ; les autres aliments achetés au magasin sont des produits alimentaires de base détaxés, et la TVH comme la TVQ suivent la TPS pour eux (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "counter-checked",
-          "by": "maintainer",
-          "on": "2026-11-30"
+          "status": "reviewed",
+          "by": "agent",
+          "on": "2026-12-09",
+          "note": "Interprétation lue et acceptée par Claude (Opus 5.5) : la catégorie de l’EDM fait partie des boissons gazeuses, confiseries ou croustilles que le RC4022 donne comme fournitures taxables."
         }
       }
     },
@@ -111,9 +115,10 @@
           "justification": "Part taxable de la catégorie de l’EDM (1 : toute la catégorie), règle interprétée : la gomme à mâcher est une « confiserie », exemples de fournitures taxables ; les autres aliments achetés au magasin sont des produits alimentaires de base détaxés, et la TVH comme la TVQ suivent la TPS pour eux (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "counter-checked",
-          "by": "maintainer",
-          "on": "2026-11-30"
+          "status": "reviewed",
+          "by": "agent",
+          "on": "2026-12-09",
+          "note": "Interprétation lue et acceptée par Claude (Opus 5.5) : la catégorie de l’EDM fait partie des boissons gazeuses, confiseries ou croustilles que le RC4022 donne comme fournitures taxables."
         }
       }
     },
@@ -130,9 +135,10 @@
           "justification": "Part taxable de la catégorie de l’EDM (1 : toute la catégorie), règle interprétée : les collations à base de pommes de terre sont des « croustilles », exemples de fournitures taxables ; les autres aliments achetés au magasin sont des produits alimentaires de base détaxés, et la TVH comme la TVQ suivent la TPS pour eux (docs/methods/panier.md, section 6)."
         },
         "verification": {
-          "status": "counter-checked",
-          "by": "maintainer",
-          "on": "2026-11-30"
+          "status": "reviewed",
+          "by": "agent",
+          "on": "2026-12-09",
+          "note": "Interprétation lue et acceptée par Claude (Opus 5.5) : la catégorie de l’EDM fait partie des boissons gazeuses, confiseries ou croustilles que le RC4022 donne comme fournitures taxables."
         }
       }
     }

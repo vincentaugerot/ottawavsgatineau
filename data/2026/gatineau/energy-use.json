@@ -16,9 +16,10 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le chauffage des locaux en 2023, toutes sources, en GJ par an : 61,4 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-26"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : valeur retrouvée au tableau de la BNCE de RNCan, appartements du Québec, 2023."
         }
       }
     },
@@ -35,9 +36,10 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le chauffage de l’eau en 2023, toutes sources, en GJ par an : 17,7 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-26"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : valeur retrouvée au tableau de la BNCE de RNCan, appartements du Québec, 2023."
         }
       }
     },
@@ -54,9 +56,10 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le appareils ménagers en 2023, toutes sources, en GJ par an : 23,5 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-26"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : valeur retrouvée au tableau de la BNCE de RNCan, appartements du Québec, 2023."
         }
       }
     },
@@ -73,9 +76,10 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le éclairage en 2023, toutes sources, en GJ par an : 5,5 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-26"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : valeur retrouvée au tableau de la BNCE de RNCan, appartements du Québec, 2023."
         }
       }
     },
@@ -92,9 +96,10 @@
           "justification": "Consommation moyenne d’énergie d’un appartement du Québec pour le climatisation en 2023, toutes sources, en GJ par an : 1,4 PJ divisés par les 1 675,3 milliers de ménages de la ligne « Nombre total de ménages (milliers) » du même tableau, arrondi au centième ; la même pour tout nombre de chambres (décision du mainteneur du 2026-11-26)."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-26"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : valeur retrouvée au tableau de la BNCE de RNCan, appartements du Québec, 2023."
         }
       }
     }

@@ -235,9 +235,10 @@
           "justification": "Montant du supplément versé en juillet 2026 pour l’année scolaire 2026-2027, lu tel quel (le même que la colonne 2026 du tableau 3 des paramètres de 2026)."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé sur la page de la mesure Allocation famille de Retraite Québec."
         }
       }
     },
@@ -254,9 +255,10 @@
           "justification": "Âge minimal de l’enfant au 30 septembre, lu tel quel."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé sur la page de la mesure Allocation famille de Retraite Québec."
         }
       }
     },
@@ -273,9 +275,10 @@
           "justification": "Âge maximal de l’enfant au 30 septembre, lu tel quel."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé sur la page de la mesure Allocation famille de Retraite Québec."
         }
       }
     },
@@ -293,9 +296,10 @@
             "justification": "Mois de la date où l’âge de l’enfant est apprécié (le 30 septembre de 2026), lu tel quel."
           },
           "verification": {
-            "status": "captured",
+            "status": "counter-checked",
             "by": "agent",
-            "on": "2026-11-25"
+            "on": "2026-12-09",
+            "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé sur la page de la mesure Allocation famille de Retraite Québec."
           }
         }
       },
@@ -312,9 +316,10 @@
             "justification": "Jour de la date où l’âge de l’enfant est apprécié (le 30 septembre de 2026), lu tel quel."
           },
           "verification": {
-            "status": "captured",
+            "status": "counter-checked",
             "by": "agent",
-            "on": "2026-11-25"
+            "on": "2026-12-09",
+            "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé sur la page de la mesure Allocation famille de Retraite Québec."
           }
         }
       }

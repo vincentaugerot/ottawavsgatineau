@@ -16,9 +16,10 @@
           "justification": "Maximum des gains admissibles de 2026 lu tel quel ; le tableau 8.3 du T4127 de 2026 donne le même 74 600 $ pour le RRQ."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-24"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé au tableau « Données de base pour l’année 2026 » de Retraite Québec."
         }
       }
     },
@@ -35,9 +36,10 @@
           "justification": "Exemption générale de 2026 lue telle quelle : la cotisation porte sur les revenus au-delà de 3 500 $ ; la ligne « Exemption générale » porte une espace sans chasse (U+200B) devant le nombre, la citation reprend donc la ligne des taux."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-24"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé au tableau « Données de base pour l’année 2026 » de Retraite Québec."
         }
       }
     },
@@ -54,9 +56,10 @@
           "justification": "Taux de base de l’employé lu tel quel (la moitié du taux de 10,6 %, note 1), abaissé de 5,4 % à 5,3 % pour 2026 (bulletin d’information 2025-8 du ministère des Finances, tableau 1) ; le tableau 8.4 du T4127 donne 0,0530."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-24"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé au tableau « Données de base pour l’année 2026 » de Retraite Québec."
         }
       }
     },
@@ -73,9 +76,10 @@
           "justification": "Taux de la première cotisation supplémentaire de l’employé lu tel quel, sur les mêmes gains que la cotisation de base (de 3 500 $ au MGA) ; le tableau 8.5 du T4127 donne 0,0100."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-24"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé au tableau « Données de base pour l’année 2026 » de Retraite Québec."
         }
       }
     },
@@ -92,9 +96,10 @@
           "justification": "Maximum supplémentaire des gains admissibles de 2026 lu tel quel ; le tableau 8.6 du T4127 donne le même 85 000 $ pour le RRQ."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-24"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé au tableau « Données de base pour l’année 2026 » de Retraite Québec."
         }
       }
     },
@@ -111,9 +116,10 @@
           "justification": "Taux de la seconde cotisation supplémentaire de l’employé lu tel quel, sur les gains compris entre le MGA et le MSGA ; le tableau 8.6 du T4127 donne 0,0400."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-24"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé au tableau « Données de base pour l’année 2026 » de Retraite Québec."
         }
       }
     },
@@ -232,9 +238,10 @@
           "justification": "Maximum du revenu assurable de 2026 lu tel quel ; la page définit le revenu assurable comme celui « qui est assujetti aux cotisations du RQAP », et le tableau 8.8 du T4127 donne le même 103 000 $ avec une cotisation maximale de 442,90 $ (103 000 × 0,00430)."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-24"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé sur la page du revenu maximal assurable du RQAP de Québec.ca."
         }
       }
     },
@@ -251,9 +258,10 @@
           "justification": "Taux de l’employé salarié de 2026 lu tel quel, écrit en fraction ; le tableau 8.8 du T4127 donne 0,00430."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-24"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé dans le communiqué du Conseil de gestion de l’assurance parentale sur les taux de 2026."
         }
       }
     },

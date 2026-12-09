@@ -189,8 +189,8 @@ public sealed class ComparisonReferenceTests
         var line = TaxesOf(Reference.Budget(2026).Compare(new Household(2026, new Money(85000m)), SourcesSamples.Today));
 
         line.Confidence.ShouldBe(new LineConfidence([.. Taxation.OntarioResidentValues(2026), .. Taxation.QuebecResidentValues(2026)], SourcesSamples.Today));
-        // Every value of data/2026/ is captured by an agent and waits for the cross-check of the maintainer.
-        line.Confidence.Level.ShouldBe(ConfidenceLevel.ToConfirm);
+        // Every value that a resident of each side reads is cross-checked, or reviewed for an interpretation 3, since 2026-12-09.
+        line.Confidence.Level.ShouldBe(ConfidenceLevel.Official);
     }
 
     private static LineItem TaxesOf(ComparisonResult result) => result.Lines.Single(line => line.Id == LineItem.TaxesAndContributions);

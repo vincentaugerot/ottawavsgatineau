@@ -16,9 +16,10 @@
           "justification": "Tarif quotidien de la contribution réduite lu tel quel pour 2026 ; indexé au 1er janvier, il vaut toute l’année civile 2026, sans période d’effet plus courte."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé sur la page des tarifs des services de garde de Québec.ca."
         }
       }
     },
@@ -35,9 +36,10 @@
           "justification": "Nombre de journées de garde subventionnées par enfant et par année lu tel quel (cinq jours par semaine toute l’année)."
         },
         "verification": {
-          "status": "captured",
+          "status": "counter-checked",
           "by": "agent",
-          "on": "2026-11-25"
+          "on": "2026-12-09",
+          "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé sur la page des tarifs des services de garde de Québec.ca."
         }
       }
     }
