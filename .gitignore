@@ -8,3 +8,8 @@ TestResults/
 
 # The personal settings that Claude Code writes in each clone, such as the commands it may run.
 .claude/settings.local.json
+
+# The folder of the files that the maintainer drops for an agent to read, such as the PDFs of a site that refuses
+# tools (docs/sources/telechargement-navigateur.md), and the folder files of macOS: never committed.
+/tmp/
+.DS_Store
