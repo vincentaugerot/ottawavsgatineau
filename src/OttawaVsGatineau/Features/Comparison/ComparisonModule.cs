@@ -7,7 +7,6 @@ using OttawaVsGatineau.Features.Comparison.GetHouseholdArchetypes;
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Features.Taxation;
 using OttawaVsGatineau.Features.Transportation;
-using OttawaVsGatineau.Shared.Http;
 using OttawaVsGatineau.Shared.Messaging;
 using OttawaVsGatineau.Shared.Persistence;
 
@@ -42,9 +41,9 @@ public static class ComparisonModule
     // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
     public static IEndpointRouteBuilder MapComparisonModule(this IEndpointRouteBuilder endpoints)
     {
-        // Every endpoint of the module is under its tag in the OpenAPI document and answers 429 beyond the requests that one address may
-        // send (Shared/Http).
-        var group = endpoints.MapGroup(Route).WithTags("Comparison").RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy);
+        // Every endpoint of the module is under its tag in the OpenAPI document. The global limiter of Shared/Http answers 429 beyond
+        // the requests that one address may send, without a line here.
+        var group = endpoints.MapGroup(Route).WithTags("Comparison");
         CompareHouseholdsEndpoint.Map(group);
         GetHouseholdArchetypesEndpoint.Map(group);
         return endpoints;

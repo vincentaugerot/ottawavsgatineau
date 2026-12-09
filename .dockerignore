@@ -1,5 +1,6 @@
 # What the image of the API never reads (Dockerfile): the build copies global.json, the props, src/ and data/ alone. The captures and
-# the reference cases are proofs and tests, never embedded (D1).
+# the reference cases are proofs and tests, never embedded (D1). The settings of Development stay out of the image, as in the
+# template of HardSlice 0.3.0-preview.4.
 **/bin/
 **/obj/
 .git/
@@ -10,5 +11,22 @@ docs/
 scripts/
 data/captures/
 data/reference-cases/
-TestResults/
+**/TestResults/
+**/appsettings.Development.json
 tmp/
+.hardslice/
+.claude/
+.agents/
+.codex/
+.github/
+.githooks/
+.config/
+.railway/
+.vs/
+.vscode/
+.hallmark/
+.sidehub/
+.sidehub-images/
+**/node_modules/
+.idea/
+*.user

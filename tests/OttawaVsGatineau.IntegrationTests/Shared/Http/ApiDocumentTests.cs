@@ -154,10 +154,13 @@ public sealed class ApiDocumentTests(PostgresDatabase database)
     private static JsonNode ParameterSchema(JsonNode operation, string name) =>
         operation["parameters"]!.AsArray().Single(parameter => parameter!["name"]!.GetValue<string>() == name)!["schema"]!;
 
-    // The schema of the 200, the only response that the endpoint declares: that of its DTO, or of each element of its list.
+    // The schema of the 200: that of its DTO, or of each element of its list. Each endpoint of the API has a validator, so it declares
+    // its 400 too, the problem details of the validation (ProducesValidationProblem, task 5.H).
     private static string ResponseSchema(JsonNode operation)
     {
-        operation["responses"]!.AsObject().Select(response => response.Key).ShouldBe(["200"]);
+        operation["responses"]!.AsObject().Select(response => response.Key).ShouldBe(["200", "400"]);
+        operation["responses"]!["400"]!["content"]!["application/problem+json"]!["schema"]!["$ref"]!.GetValue<string>()
+            .ShouldBe("#/components/schemas/HttpValidationProblemDetails");
         var schema = operation["responses"]!["200"]!["content"]!["application/json"]!["schema"]!;
         return (schema["$ref"] ?? schema["items"]!["$ref"])!.GetValue<string>();
     }

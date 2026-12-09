@@ -542,5 +542,6 @@ internal static class CompareHouseholdsEndpoint
     // &car=15000, and for the public transit of each adult &transitTeleworkDays=2&secondTransitTeleworkDays=0.
     public static void Map(RouteGroupBuilder group) =>
         group.MapGet("/", async ([AsParameters] CompareHouseholdsQuery query, IMediator mediator, CancellationToken cancellationToken) =>
-            TypedResults.Ok(await mediator.Send(query, cancellationToken)));
+            TypedResults.Ok(await mediator.Send(query, cancellationToken)))
+            .ProducesValidationProblem();
 }

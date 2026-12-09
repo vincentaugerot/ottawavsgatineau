@@ -1,6 +1,5 @@
 using OttawaVsGatineau.Features.Sources;
 using OttawaVsGatineau.Shared.Persistence;
-using OttawaVsGatineau.Shared.Http;
 
 namespace OttawaVsGatineau.Features.Transportation;
 
@@ -21,9 +20,9 @@ public static class TransportationModule
     // Each slice maps its endpoint on the group of the module: <Slice>Endpoint.Map(group).
     public static IEndpointRouteBuilder MapTransportationModule(this IEndpointRouteBuilder endpoints)
     {
-        // Every endpoint of the module is under its tag in the OpenAPI document and answers 429 beyond the requests that one address may
-        // send (Shared/Http).
-        var group = endpoints.MapGroup(Route).WithTags("Transportation").RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy);
+        // Every endpoint of the module is under its tag in the OpenAPI document. The global limiter of Shared/Http answers 429 beyond
+        // the requests that one address may send, without a line here.
+        var group = endpoints.MapGroup(Route).WithTags("Transportation");
         return endpoints;
     }
 }

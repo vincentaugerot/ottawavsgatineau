@@ -1,13 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OttawaVsGatineau.Features.Comparison;
@@ -18,24 +16,25 @@ using OttawaVsGatineau.Shared.Http;
 
 namespace OttawaVsGatineau.IntegrationTests.Shared.Http;
 
-// The limit of requests by address (task 4.3): beyond the requests that one address may send in a window, the API answers 429 until
-// the window ends, to that address alone. Each module requires the policy on its group (docs/rules/HS015.md), and each write the
-// stricter policy of the writes on its endpoint (task 4.11).
+// The limit of requests by address (task 4.3, a global limiter since HardSlice 0.3.0-preview.4, task 5.H): beyond the requests that
+// one address may send in a window, the API answers 429 until the window ends, to that address alone, on every route, a route that no
+// module maps included, without a line on the group of a module. Each write requires the stricter policy of the writes on its endpoint
+// (task 4.11). AppFactory lifts the limit of the reads, unless the test keeps it with KeepRateLimits().
 public sealed class RateLimitingTests(PostgresDatabase database)
 {
-    // The header by which a test gives the remote address of its request, which TestServer leaves unknown.
-    private const string AddressHeader = "X-Test-Remote-Address";
+    private static readonly IPAddress Client = IPAddress.Parse("203.0.113.1");
+    private static readonly IPAddress OtherClient = IPAddress.Parse("203.0.113.2");
 
     [Fact]
     public async Task Answers_429_beyond_the_limit_of_an_address_with_the_delay_left_in_its_window()
     {
         await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, permitLimit: 2);
-        var client = instance.CreateClient();
+        var client = instance.CreateClientFrom(Client);
 
-        var first = await client.SendAsync(From("203.0.113.1", SourcesModule.Route + "?year=2026"), TestContext.Current.CancellationToken);
-        var second = await client.SendAsync(From("203.0.113.1", HousingModule.Route + "/neighbourhoods?year=2026"), TestContext.Current.CancellationToken);
-        var third = await client.SendAsync(From("203.0.113.1", ComparisonModule.Route + "/archetypes?year=2026"), TestContext.Current.CancellationToken);
+        var first = await GetAsync(client, SourcesModule.Route + "?year=2026");
+        var second = await GetAsync(client, HousingModule.Route + "/neighbourhoods?year=2026");
+        var third = await GetAsync(client, ComparisonModule.Route + "/archetypes?year=2026");
 
         first.StatusCode.ShouldBe(HttpStatusCode.OK);
         second.StatusCode.ShouldBe(HttpStatusCode.OK);
@@ -54,11 +53,10 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     {
         await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, permitLimit: 1);
-        var client = instance.CreateClient();
 
-        var first = await client.SendAsync(From("203.0.113.1", SourcesModule.Route), TestContext.Current.CancellationToken);
-        var limited = await client.SendAsync(From("203.0.113.1", SourcesModule.Route), TestContext.Current.CancellationToken);
-        var other = await client.SendAsync(From("203.0.113.2", SourcesModule.Route), TestContext.Current.CancellationToken);
+        var first = await GetAsync(instance.CreateClientFrom(Client), SourcesModule.Route);
+        var limited = await GetAsync(instance.CreateClientFrom(Client), SourcesModule.Route);
+        var other = await GetAsync(instance.CreateClientFrom(OtherClient), SourcesModule.Route);
 
         first.StatusCode.ShouldBe(HttpStatusCode.OK);
         limited.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
@@ -71,10 +69,10 @@ public sealed class RateLimitingTests(PostgresDatabase database)
     {
         await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, permitLimit: 1, builder => builder.UseSetting("Cors:AllowedOrigins:0", "https://site.example"));
-        var client = instance.CreateClient();
+        var client = instance.CreateClientFrom(Client);
 
-        await client.SendAsync(From("203.0.113.1", SourcesModule.Route), TestContext.Current.CancellationToken);
-        var request = From("203.0.113.1", SourcesModule.Route);
+        await GetAsync(client, SourcesModule.Route);
+        var request = new HttpRequestMessage(HttpMethod.Get, SourcesModule.Route);
         request.Headers.Add("Origin", "https://site.example");
         var limited = await client.SendAsync(request, TestContext.Current.CancellationToken);
 
@@ -85,62 +83,58 @@ public sealed class RateLimitingTests(PostgresDatabase database)
         limited.Headers.Contains("Retry-After").ShouldBeTrue();
     }
 
-    [Fact]
-    public async Task Limits_the_OpenAPI_document_too()
+    // The global limiter covers what no module maps: the OpenAPI document, the health checks, and a route that does not exist.
+    [Theory]
+    [InlineData(ApiDocumentServiceCollectionExtensions.DocumentPath)]
+    [InlineData(ApiHealthCheckServiceCollectionExtensions.HealthPath)]
+    [InlineData("/no-such-route")]
+    public async Task Limits_every_route_without_a_line_on_its_group(string route)
     {
         await using var app = new AppFactory(database).KeepRateLimits();
         using var instance = Limited(app, permitLimit: 1);
-        var client = instance.CreateClient();
+        var client = instance.CreateClientFrom(Client);
 
-        await client.SendAsync(From("203.0.113.1", ApiDocumentServiceCollectionExtensions.DocumentPath), TestContext.Current.CancellationToken);
-        var limited = await client.SendAsync(From("203.0.113.1", ApiDocumentServiceCollectionExtensions.DocumentPath), TestContext.Current.CancellationToken);
+        await GetAsync(client, route);
+        var limited = await GetAsync(client, route);
 
         limited.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
     }
 
-    // A module whose group forgets the policy would leave its endpoints without a limit: every read of the application requires the
-    // policy by address, and every write the policy of the writes, which replaces that of its group (task 4.11).
+    // A write left without the policy of the writes would only meet the limit of the reads, twelve times higher.
     [Fact]
-    public async Task Requires_the_policy_by_address_on_every_read_and_that_of_the_writes_on_every_write()
+    public async Task Requires_the_policy_of_the_writes_on_every_write()
     {
         await using var app = new AppFactory(database).KeepRateLimits();
 
-        var endpoints = app.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>().ToList();
-        static bool IsWrite(RouteEndpoint endpoint) =>
-            endpoint.Metadata.GetMetadata<HttpMethodMetadata>()?.HttpMethods.Any(method => method != HttpMethods.Get) == true;
+        var writes = app.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
+            .Where(endpoint => endpoint.Metadata.GetMetadata<HttpMethodMetadata>()?.HttpMethods.Any(method => method != HttpMethods.Get) == true)
+            .ToList();
 
-        endpoints.ShouldNotBeEmpty();
-        endpoints.Where(IsWrite).ShouldNotBeEmpty();
-        endpoints
-            .Where(endpoint => !IsWrite(endpoint))
-            .Where(endpoint => endpoint.Metadata.GetMetadata<EnableRateLimitingAttribute>()?.PolicyName != RateLimitingServiceCollectionExtensions.PerAddressPolicy)
-            .Select(endpoint => endpoint.DisplayName)
-            .ShouldBeEmpty("Require the policy on the group of the module: MapGroup(Route).RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy).");
-        endpoints
-            .Where(IsWrite)
+        writes.ShouldNotBeEmpty();
+        writes
             .Where(endpoint => endpoint.Metadata.GetMetadata<EnableRateLimitingAttribute>()?.PolicyName != RateLimitingServiceCollectionExtensions.PerAddressWritesPolicy)
             .Select(endpoint => endpoint.DisplayName)
             .ShouldBeEmpty("Require the policy of the writes on the endpoint, in its slice: .RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressWritesPolicy).");
     }
 
-    // The writes of an address have a window of their own: the reads of the same address do not use it, and once the writes are
-    // limited, its reads still go through.
+    // The writes of an address have a window of their own, much lower: once they are limited, the reads of the same address still go
+    // through. A write passes both limits, so it counts in the window of the reads too.
     [Fact]
-    public async Task Counts_the_writes_of_an_address_apart_from_its_reads()
+    public async Task Limits_the_writes_of_an_address_apart_from_its_reads()
     {
         await using var app = new AppFactory(database).KeepRateLimits();
-        using var instance = Limited(app, permitLimit: 2, builder =>
+        using var instance = Limited(app, permitLimit: 10, builder =>
         {
             builder.UseSetting("RateLimiting:WritePermitLimit", "1");
             builder.UseSetting("RateLimiting:WriteWindowSeconds", "3600");
         });
-        var client = instance.CreateClient();
+        var client = instance.CreateClientFrom(Client);
 
-        var read = await client.SendAsync(From("203.0.113.1", SourcesModule.Route), TestContext.Current.CancellationToken);
-        var write = await client.SendAsync(Post("203.0.113.1"), TestContext.Current.CancellationToken);
-        var limitedWrite = await client.SendAsync(Post("203.0.113.1"), TestContext.Current.CancellationToken);
-        var otherAddress = await client.SendAsync(Post("203.0.113.2"), TestContext.Current.CancellationToken);
-        var secondRead = await client.SendAsync(From("203.0.113.1", SourcesModule.Route), TestContext.Current.CancellationToken);
+        var read = await GetAsync(client, SourcesModule.Route);
+        var write = await PostAsync(client);
+        var limitedWrite = await PostAsync(client);
+        var otherAddress = await PostAsync(instance.CreateClientFrom(OtherClient));
+        var secondRead = await GetAsync(client, SourcesModule.Route);
 
         read.StatusCode.ShouldBe(HttpStatusCode.OK);
         // A write that the validator refuses counts as any other: the limit is reached before the validation.
@@ -149,6 +143,17 @@ public sealed class RateLimitingTests(PostgresDatabase database)
         int.Parse(limitedWrite.Headers.GetValues("Retry-After").Single()).ShouldBeInRange(1, 3600);
         otherAddress.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         secondRead.StatusCode.ShouldBe(HttpStatusCode.OK);
+    }
+
+    [Fact]
+    public async Task Is_lifted_by_AppFactory_unless_the_test_keeps_it()
+    {
+        await using var app = new AppFactory(database);
+        using var instance = app.WithWebHostBuilder(builder => builder.UseSetting("RateLimiting:PermitLimit", "1"));
+        var client = instance.CreateClientFrom(Client);
+
+        for (var request = 0; request < 3; request++)
+            (await GetAsync(client, SourcesModule.Route)).StatusCode.ShouldBe(HttpStatusCode.OK);
     }
 
     [Fact]
@@ -179,44 +184,19 @@ public sealed class RateLimitingTests(PostgresDatabase database)
         failure.Message.ShouldContain(message);
     }
 
-    // An instance whose window of an hour lets <permitLimit> requests of an address through, and that reads the remote address of a
-    // request from AddressHeader.
+    // An instance whose window of an hour, which no test outlasts, lets <permitLimit> requests of an address through.
     private static WebApplicationFactory<Program> Limited(AppFactory app, int permitLimit, Action<IWebHostBuilder>? configure = null) =>
         app.WithWebHostBuilder(builder =>
         {
             builder.UseSetting("RateLimiting:PermitLimit", permitLimit.ToString(System.Globalization.CultureInfo.InvariantCulture));
             builder.UseSetting("RateLimiting:WindowSeconds", "3600");
-            builder.ConfigureTestServices(services => services.AddSingleton<IStartupFilter, RemoteAddressFromHeader>());
             configure?.Invoke(builder);
         });
 
-    private static HttpRequestMessage From(string address, string route)
-    {
-        var request = new HttpRequestMessage(HttpMethod.Get, route);
-        request.Headers.Add(AddressHeader, address);
-        return request;
-    }
+    private static Task<HttpResponseMessage> GetAsync(HttpClient client, string route) =>
+        client.GetAsync(route, TestContext.Current.CancellationToken);
 
     // A sign-up that the validator refuses, so that the test writes no row: the limit counts it all the same.
-    private static HttpRequestMessage Post(string address)
-    {
-        var request = new HttpRequestMessage(HttpMethod.Post, WaitlistModule.Route) { Content = JsonContent.Create(new { email = "jo" }) };
-        request.Headers.Add(AddressHeader, address);
-        return request;
-    }
-
-    // Runs before the middleware of the application: the rate limiter reads the address that the test gave.
-    private sealed class RemoteAddressFromHeader : IStartupFilter
-    {
-        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
-        {
-            app.Use((context, nextMiddleware) =>
-            {
-                if (context.Request.Headers.TryGetValue(AddressHeader, out var address))
-                    context.Connection.RemoteIpAddress = IPAddress.Parse(address.ToString());
-                return nextMiddleware(context);
-            });
-            next(app);
-        };
-    }
+    private static Task<HttpResponseMessage> PostAsync(HttpClient client) =>
+        client.PostAsync(WaitlistModule.Route, JsonContent.Create(new { email = "jo" }), TestContext.Current.CancellationToken);
 }

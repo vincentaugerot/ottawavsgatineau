@@ -74,11 +74,13 @@ internal sealed class JoinWaitlistHandler(AppDbContext db, TimeProvider clock) :
     }
 }
 
-// A write: the limit of the writes by address, stricter than that of the reads of its group, which it replaces (Shared/Http).
+// A write: the limit of the writes by address, stricter than the global limit of the reads, which it passes too (Shared/Http).
+// Its 400 is in the OpenAPI document (ProducesValidationProblem).
 internal static class JoinWaitlistEndpoint
 {
     public static void Map(RouteGroupBuilder group) =>
         group.MapPost("/", async (JoinWaitlistCommand command, IMediator mediator, CancellationToken cancellationToken) =>
                 TypedResults.Ok(await mediator.Send(command, cancellationToken)))
+            .ProducesValidationProblem()
             .RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressWritesPolicy);
 }

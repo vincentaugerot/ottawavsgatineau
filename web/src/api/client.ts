@@ -1,7 +1,8 @@
 // The client of the API, the same at build time and in the browser: only its address changes (see address.ts). Its reads are GET,
 // its only write the POST of the waitlist (task 4.11).
-// Its paths, parameters and responses are the types generated from the OpenAPI document (schema.ts, D7). The 400 of the
-// validation and the 429 of the rate limit are not in the document, which only declares the 200 (task 4.3): they are typed here.
+// Its paths, parameters and responses are the types generated from the OpenAPI document (schema.ts, D7). The document declares
+// the 400 of the validation of each endpoint since task 5.H, as HttpValidationProblemDetails, but not the 429 of the rate limit, which
+// the middleware writes: both are typed here, by what the site reads of them.
 import type { components, paths } from "./schema.ts";
 
 export type Schemas = components["schemas"];

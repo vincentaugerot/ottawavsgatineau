@@ -121,5 +121,6 @@ internal static class GetBeyondMoneyEndpoint
     // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026.
     public static void Map(RouteGroupBuilder group) =>
         group.MapGet("/beyond-money", async ([AsParameters] GetBeyondMoneyQuery query, IMediator mediator, CancellationToken cancellationToken) =>
-            TypedResults.Ok(await mediator.Send(query, cancellationToken)));
+            TypedResults.Ok(await mediator.Send(query, cancellationToken)))
+            .ProducesValidationProblem();
 }

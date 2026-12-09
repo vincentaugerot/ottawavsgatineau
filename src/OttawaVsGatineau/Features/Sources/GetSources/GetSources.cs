@@ -118,5 +118,6 @@ internal static class GetSourcesEndpoint
     // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026&status=captured.
     public static void Map(RouteGroupBuilder group) =>
         group.MapGet("/", async ([AsParameters] GetSourcesQuery query, IMediator mediator, CancellationToken cancellationToken) =>
-            TypedResults.Ok(await mediator.Send(query, cancellationToken)));
+            TypedResults.Ok(await mediator.Send(query, cancellationToken)))
+            .ProducesValidationProblem();
 }

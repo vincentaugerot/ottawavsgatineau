@@ -116,5 +116,6 @@ internal static class GetCitiesEndpoint
     // [AsParameters] binds each parameter of the query from the query string, such as ?year=2026.
     public static void Map(RouteGroupBuilder group) =>
         group.MapGet("/cities", async ([AsParameters] GetCitiesQuery query, IMediator mediator, CancellationToken cancellationToken) =>
-            TypedResults.Ok(await mediator.Send(query, cancellationToken)));
+            TypedResults.Ok(await mediator.Send(query, cancellationToken)))
+            .ProducesValidationProblem();
 }

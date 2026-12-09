@@ -1,14 +1,16 @@
-using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 
 namespace OttawaVsGatineau.Shared.Http;
 
-// The OpenAPI document of the API (docs/architecture.md, D7), from which the site generates its TypeScript types: every endpoint
-// with its parameters and the responses that its TypedResults declare. Program.cs serves it with app.MapOpenApi(), at
-// /openapi/v1.json. Two transformers make it say what the API reads and writes.
+// The OpenAPI document of the API (docs/architecture.md, D7), served at /openapi/v1.json in every environment, from which the site
+// generates its TypeScript types (HardSlice 0.3.0-preview.4, which replaces the transformers written in task 4.3): every
+// endpoint of the modules with its parameters, the responses that its TypedResults declare, and its 400 when the request has a
+// validator (ProducesValidationProblem() on the endpoint). The responses of the middleware, such as the 429 of the rate limiter, and
+// the health check stay out of it. Three transformers make it say what the API reads and writes, each tested.
 public static class ApiDocumentServiceCollectionExtensions
 {
     public const string DocumentPath = "/openapi/v1.json";
@@ -28,14 +30,19 @@ public static class ApiDocumentServiceCollectionExtensions
             });
             options.AddSchemaTransformer((schema, context, _) =>
             {
+                TypeNumbersAsNumbers(schema);
                 LeaveOutOfRequiredWhatJsonOmits(schema, context.JsonTypeInfo);
                 return Task.CompletedTask;
             });
         });
 
-    // [AsParameters] names each parameter of the query string after the property of its request, such as Year, while the API, its
-    // validation errors and the URL of the site write it in camelCase, such as year: the binding reads either, the document gives
-    // the name in camelCase.
+    // Limited by address as every request of the API, and refused by a FallbackPolicy as any endpoint that does not allow anonymous
+    // callers: an API that hides its description outside Development maps it in an if (app.Environment.IsDevelopment()) of Program.cs.
+    public static IEndpointConventionBuilder MapApiDocument(this IEndpointRouteBuilder endpoints) =>
+        endpoints.MapOpenApi(DocumentPath);
+
+    // [AsParameters] names each parameter of the query string after the property of its request, such as Year, while the URL of a
+    // client and the 400 of the validation write it in camelCase, such as year: the binding reads either, the document writes year.
     internal static void NameQueryParametersInCamelCase(OpenApiOperation operation)
     {
         foreach (var parameter in operation.Parameters?.OfType<OpenApiParameter>() ?? [])
@@ -45,9 +52,23 @@ public static class ApiDocumentServiceCollectionExtensions
         }
     }
 
-    // A property that the response leaves out when it is null, by [JsonIgnore(Condition = WhenWritingNull)], such as the dwelling of a
-    // comparison without one, is optional in the document, never required.
-    internal static void LeaveOutOfRequiredWhatJsonOmits(OpenApiSchema schema, System.Text.Json.Serialization.Metadata.JsonTypeInfo type)
+    // The JSON defaults of the web read a number from a string too, so ASP.NET Core types each number ["integer", "string"] with a
+    // pattern, and a generated client would type an amount number | string. The API writes every number as a number: the document types
+    // it so, and a client sends it so. The option stays, so that no request that the API reads today is refused.
+    internal static void TypeNumbersAsNumbers(OpenApiSchema schema)
+    {
+        if (schema.Type is { } type
+            && (type & (JsonSchemaType.Integer | JsonSchemaType.Number)) != 0
+            && type.HasFlag(JsonSchemaType.String))
+        {
+            schema.Type = type & ~JsonSchemaType.String;
+            schema.Pattern = null;
+        }
+    }
+
+    // A property that a response leaves out when it is null, by [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)], such as
+    // an optional field added to a published response, is optional in the document, never required.
+    internal static void LeaveOutOfRequiredWhatJsonOmits(OpenApiSchema schema, JsonTypeInfo type)
     {
         if (schema.Required is not { Count: > 0 } required)
             return;

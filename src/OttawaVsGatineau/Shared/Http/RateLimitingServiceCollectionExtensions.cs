@@ -5,9 +5,10 @@ using Microsoft.Extensions.Options;
 
 namespace OttawaVsGatineau.Shared.Http;
 
-// The requests that one address may send in a window, read from the section RateLimiting of the configuration, such as
-// "RateLimiting": { "PermitLimit": 120, "WindowSeconds": 60 }, or RateLimiting__PermitLimit in the environment. A request beyond
-// the limit is answered with 429 until the window ends. A limit or a window that is not positive stops the start of the application.
+// The requests that one address may send in a window, on the whole API, read from the section RateLimiting of the configuration, such
+// as "RateLimiting": { "PermitLimit": 120, "WindowSeconds": 60 } in appsettings.json, or RateLimiting__PermitLimit in the environment.
+// A request beyond the limit is answered with 429 until the window ends. A limit or a window that is not positive stops the start of
+// the application.
 // The writes, such as a sign-up to the waitlist (task 4.11), have a limit of their own, much lower: a person fills a form a few
 // times, a script that fills the table thousands of times an hour. Several people behind the same address, such as the network of
 // an office, share it: 10 by 10 minutes leaves each of them room to correct a typo.
@@ -26,17 +27,20 @@ public sealed class RateLimitingOptions
 
 public static class RateLimitingServiceCollectionExtensions
 {
-    // The policy by address: a fixed window per remote IP address, without a queue. Each module requires it on its group, in
-    // <Module>Module.cs (docs/rules/HS015.md), and Program.cs on its technical endpoints, such as the OpenAPI document.
-    public const string PerAddressPolicy = "per-address";
-
-    // The policy of the writes by address: a fixed window per remote IP address, apart from that of the reads and stricter, which an
-    // endpoint that writes requires on itself, in its slice, after the policy of its group, which it replaces (docs/rules/HS015.md).
+    // The policy of the writes by address: a fixed window per remote IP address, stricter than the global limit, which an endpoint
+    // that writes requires on itself, in its slice (docs/rules/HS015.md). A write passes both limits, so it counts in the window of
+    // the reads of its address too.
     public const string PerAddressWritesPolicy = "per-address-writes";
 
     // The partition of the requests whose remote address is unknown, which share one window.
     internal const string UnknownAddress = "unknown";
 
+    // The global limiter of the application, applied by app.UseRateLimiter() in Program.cs to every request, before any endpoint runs:
+    // a fixed window per remote address, without a queue, answered with 429 (HardSlice 0.3.0-preview.4). It is the counterpart of the
+    // FallbackPolicy of authorization (docs/rules/HS015.md): a module, the next one included, is covered without a line on its group,
+    // and so are the OpenAPI document, the health checks and a route that no module maps.
+    // Behind the edge of Railway, the remote address is that of the edge until the forwarded headers are read, before the rate limiter
+    // (ForwardedHeadersServiceCollectionExtensions): otherwise every visitor shares one window.
     public static IServiceCollection AddRateLimitingPerAddress(this IServiceCollection services)
     {
         services.AddOptions<RateLimitingOptions>()
@@ -51,7 +55,7 @@ public static class RateLimitingServiceCollectionExtensions
         {
             limiter.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             limiter.OnRejected = WriteRejectionAsync;
-            limiter.AddPolicy(PerAddressPolicy, httpContext =>
+            limiter.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
             {
                 var options = httpContext.RequestServices.GetRequiredService<IOptions<RateLimitingOptions>>().Value;
                 return ByAddress(httpContext, options.PermitLimit, options.WindowSeconds);

@@ -1,4 +1,3 @@
-using System.Text.Json.Serialization;
 using OttawaVsGatineau.Features.Benefits;
 using OttawaVsGatineau.Features.Childcare;
 using OttawaVsGatineau.Features.Comparison;
@@ -16,13 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddProblemDetails();
 // A date and time without its offset is answered with 400 instead of being read in the time zone of the server.
-// A number is read from a JSON number only, never from a string, which the web defaults accept: the OpenAPI document then types each
-// number of a request and a response as a number. No response changes, since the option only reads.
-builder.Services.ConfigureHttpJsonOptions(options =>
-{
-    options.SerializerOptions.Converters.Add(new ExplicitOffsetJsonConverter());
-    options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
-});
+builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(new ExplicitOffsetJsonConverter()));
 // The clock handlers inject instead of reading DateTime.UtcNow (HS010); the host does not register it.
 builder.Services.AddSingleton(TimeProvider.System);
 // A request that ASP.NET Core cannot read throws in every environment, not only in Development, so that BadRequestExceptionHandler
@@ -33,7 +26,8 @@ builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 builder.Services.AddExceptionHandler<DomainExceptionHandler>();
 // The OpenAPI document of the API, served at /openapi/v1.json, from which the site generates its TypeScript types (D7).
 builder.Services.AddApiDocument();
-// The origins whose pages may call the API from a browser, and the limit of requests by address (Shared/Http).
+// The origins whose pages may call the API from a browser, and the limit of requests by address on the whole API, with the stricter
+// policy of the writes (Shared/Http, docs/rules/HS015.md).
 builder.Services.AddCrossOriginPolicy();
 builder.Services.AddRateLimitingPerAddress();
 // Behind the edge of Railway, the address of the visitor, which the limit by address reads; the responses compressed; the health
@@ -65,7 +59,7 @@ app.UseExceptionHandler();
 app.UseCors();
 app.UseRateLimiter();
 
-app.MapOpenApi(ApiDocumentServiceCollectionExtensions.DocumentPath).RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy);
+app.MapApiDocument();
 app.MapHealthCheckOfTheApi();
 
 app.MapSourcesModule();

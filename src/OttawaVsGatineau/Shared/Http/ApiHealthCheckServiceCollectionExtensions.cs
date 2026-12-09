@@ -22,7 +22,8 @@ public static class ApiHealthCheckServiceCollectionExtensions
         return services;
     }
 
-    // Limited by address as every endpoint of the API, and left out of the OpenAPI document, which describes what the site reads.
+    // Limited by address as every request of the API, by the global limiter, and left out of the OpenAPI document, which describes
+    // what the site reads.
     public static IEndpointConventionBuilder MapHealthCheckOfTheApi(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapHealthChecks(OutboxHealthPath, new HealthCheckOptions
@@ -36,10 +37,8 @@ public static class ApiHealthCheckServiceCollectionExtensions
                 },
                 ResponseWriter = WriteStatusAndDescriptions,
             })
-            .RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy)
             .ExcludeFromDescription();
         return endpoints.MapHealthChecks(HealthPath, new HealthCheckOptions { Predicate = check => !check.Tags.Contains(OutboxHealthCheck.Name) })
-            .RequireRateLimiting(RateLimitingServiceCollectionExtensions.PerAddressPolicy)
             .ExcludeFromDescription();
     }
 
