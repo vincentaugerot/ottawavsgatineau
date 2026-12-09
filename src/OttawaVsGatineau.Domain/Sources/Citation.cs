@@ -63,12 +63,12 @@ public sealed partial record Citation
     // The last day a current price holds, such as a listed rent; null for a value of a tax year, which never ages.
     public DateOnly? ValidUntil { get; }
 
-    // The level the site shows on the given day (D3): to confirm unless the maintainer cross-checked or reviewed the citation,
-    // an interpretation 3 unless the maintainer reviewed it, and a current price past its last day; otherwise official for a source of
-    // authority A or B, an estimate for C or D.
+    // The level the site shows on the given day (D3): to confirm unless a second reading cross-checked or reviewed the citation,
+    // an interpretation 3 unless a second reading reviewed it, and a current price past its last day; otherwise official for a
+    // source of authority A or B, an estimate for C or D.
     public ConfidenceLevel ConfidenceOn(DateOnly today)
     {
-        if (!Verification.IsConfirmedByMaintainer)
+        if (!Verification.IsConfirmed)
             return ConfidenceLevel.ToConfirm;
         if (Interpretation.Level == InterpretationLevel.Interpreted && Verification.Status != VerificationStatus.Reviewed)
             return ConfidenceLevel.ToConfirm;

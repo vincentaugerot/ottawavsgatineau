@@ -173,15 +173,15 @@
       "interpretations": {
         "one": "The value is read as it is in the quoted text: a rate, a threshold, a fare.",
         "two": "It is derived by a simple, written calculation: a proration, a monthly amount made yearly, a published indexation.",
-        "three": "It is a rule interpreted from a text, such as the treatment of a resident of Gatineau who works in Ottawa: it needs the review of the maintainer."
+        "three": "It is a rule interpreted from a text, such as the treatment of a resident of Gatineau who works in Ottawa: it needs a second reading that accepts it."
       },
       "verification": "The verification",
       "verificationLead": "On each citation: who recorded it, and who read it again.",
       "verifications": {
         "captured": "Recorded by an agent with the capture tool of the repository, which keeps the page or the document, its text and its fingerprint.",
-        "counter-checked": "Found again by the maintainer from the source, without starting from the first capture.",
-        "reviewed": "An interpreted rule, read and accepted by the maintainer.",
-        "disputed": "The maintainer did not find it again: it waits for a new capture."
+        "counter-checked": "Found again from the source by a second reading, the maintainer's or that of an agent other than the one that recorded it, without starting from the first capture.",
+        "reviewed": "An interpreted rule, read and accepted by a second reading.",
+        "disputed": "The second reading did not find it again: it waits for a new capture."
       },
       "level": "The level shown",
       "levels": {
@@ -192,13 +192,13 @@
       "line": "A line item of the result takes the lowest level of its values (Official, then Estimate, then To confirm) and the oldest day of record. The values of a tax year do not age; a current price, such as a rent, gasoline or an insurance premium, has a date of validity.",
       "toConfirm": {
         "heading": "What « {level} » means",
-        "recorded": "A value « {level} » was recorded at its source with the capture tool of the repository: its citation keeps the exact text, its location, the captured page or document and its fingerprint. It lacks a second reading: the value found again from its source, without starting from the first capture, or, for an interpreted rule, read and accepted by the maintainer.",
+        "recorded": "A value « {level} » was recorded at its source with the capture tool of the repository: its citation keeps the exact text, its location, the captured page or document and its fingerprint. It lacks a second reading: the value found again from its source, without starting from the first capture, or, for an interpreted rule, accepted by a second reading. A rule announced but not yet in force stays to confirm until it is adopted.",
         "meaning": "It is not a flagged error: the calculation uses the value as it is cited, and the level changes no amount. Nor is it an official figure: as long as the second reading is missing, a mistake in the record remains possible, and each citation shows its source and its capture so that anyone can check it.",
         "progress": "The site is published without waiting for the second reading of every value: each line item shows the level of the day, which rises as the counter-check finds its values again. A disputed value, or a current price whose date of validity has passed, stays « {level} » until a new capture."
       },
       "today": "On {date}, the API counts {count} cited values in the data of the calculation: {levels}.",
       "todayLevel": "{count} at the level « {level} »",
-      "procedure": "The procedure of counter-checking of the maintainer"
+      "procedure": "The procedure of counter-checking"
     },
     "postes": {
       "heading": "Each line item and its reference cases",
@@ -223,7 +223,7 @@
       "withinDollar": "An amount compared without explanation is within a dollar of its oracle, as the tests of the cases require; the worksheet of each case gives each of its amounts.",
       "capture": "its record, capture {capture}",
       "adult": "the income of adult {n}",
-      "counterChecked": "record redone by the maintainer on {date}",
+      "counterChecked": "record redone by a second reading on {date}",
       "comparison": "oracle {oracle}, case {expected}, gap {gap}",
       "explanation": "Explanation of the gap: {explanation}",
       "noCaseOracle": "No oracle compares the lines of this line item for this case: they are checked by its worksheet.",
@@ -628,8 +628,8 @@
     },
     "verifications": {
       "captured": "captured by an agent",
-      "counter-checked": "cross-checked by the maintainer",
-      "reviewed": "reviewed by the maintainer",
+      "counter-checked": "cross-checked by a second reading",
+      "reviewed": "reviewed by a second reading",
       "disputed": "disputed"
     },
     "cash": {

@@ -1,6 +1,6 @@
 # Contre-vérifier les citations et les cas de référence
 
-La procédure que suit le mainteneur, seul ou avec codex, pour contre-vérifier les citations des données de référence (`docs/architecture.md`, D3 et D4), puis les cas de référence et leurs relevés d'oracle (D5, point 6) : [Contre-vérifier un cas de référence](#contre-vérifier-un-cas-de-référence). Un agent de la file relève chaque valeur avec l'outil de capture et la marque `captured` ; le niveau affiché reste « À confirmer » tant que le mainteneur ne l'a pas retrouvée lui-même depuis la source, sans partir de la capture de l'agent. Cette procédure ne bloque ni la file ni la publication : un poste paraît avec son niveau, « À confirmer » tant que ses valeurs ne sont pas contre-vérifiées (complément de D3 du 30 novembre 2026). Ce que codex retrouve passe `counter-checked` sans relecture ; le mainteneur ne lit que les citations `disputed` et les interprétations 3.
+La procédure que suit la seconde lecture, le mainteneur ou un agent autre que celui qui a relevé la valeur (codex, Claude ou un autre, dans une session à part), pour contre-vérifier les citations des données de référence (`docs/architecture.md`, D3 et D4), puis les cas de référence et leurs relevés d'oracle (D5, point 6) : [Contre-vérifier un cas de référence](#contre-vérifier-un-cas-de-référence). Un agent de la file relève chaque valeur avec l'outil de capture et la marque `captured` ; le niveau affiché reste « À confirmer » tant qu'une seconde lecture ne l'a pas retrouvée depuis la source, sans partir de la capture de l'agent. Cette procédure ne bloque ni la file ni la publication : un poste paraît avec son niveau, « À confirmer » tant que ses valeurs ne sont pas contre-vérifiées (complément de D3 du 30 novembre 2026). Depuis le complément de D3 du 9 décembre 2026, un agent qui n'a pas relevé la valeur suffit : ce qu'il retrouve passe `counter-checked`, il juge lui-même les interprétations 3 (`reviewed` ou `disputed`), et il se nomme dans la `note`. Le mainteneur ne lit plus que les citations `disputed`, et télécharge depuis son navigateur les documents des sites qui refusent les outils ([`telechargement-navigateur.md`](telechargement-navigateur.md)), pour qu'un agent les relise.
 
 Le format des fichiers est celui de [`data/README.md`](../../data/README.md), et celui des cas de [`data/reference-cases/README.md`](../../data/reference-cases/README.md). Un texte prêt à donner à codex suit chaque procédure : [Texte pour codex](#texte-pour-codex) pour les citations, [Texte pour codex : les cas de référence](#texte-pour-codex--les-cas-de-référence) pour les cas.
 
@@ -70,13 +70,13 @@ Pour chaque citation de la liste, dans son ordre :
 3. **Comparer.** La valeur trouvée doit être exactement `value`, une fois écrite au format des fichiers (un montant en dollars, un taux en fraction), et l'emplacement doit être celui que dit `location`. Ensuite seulement, relire `quote` : le texte doit se trouver à cet emplacement.
 4. **Poser le statut dans le fichier de données.** Ouvrir `file` et, au `path` de la valeur, remplacer l'objet `verification` de sa citation, et rien d'autre :
    - la valeur est retrouvée, à son emplacement, et son interprétation est 1 ou 2 : `counter-checked` ;
-   - la valeur est retrouvée et son interprétation est 3 : `counter-checked` si l'interprétation reste à juger, `reviewed` si le mainteneur l'a lue et l'accepte. Seul `reviewed` lève le « À confirmer » d'une interprétation 3 ;
+   - la valeur est retrouvée et son interprétation est 3 : `reviewed` si la seconde lecture accepte la lecture que fait la `justification`, `counter-checked` si la règle n'est pas encore en vigueur (une mesure annoncée sans loi adoptée), avec une `note` qui le dit. Seul `reviewed` lève le « À confirmer » d'une interprétation 3 ;
    - la valeur n'est pas retrouvée, diffère, n'est pas à l'emplacement dit, ou l'interprétation 3 est refusée : `disputed`, avec une `note` d'une phrase qui dit ce qui n'a pas été retrouvé (la note est obligatoire pour `disputed` : sans elle, l'API refuse de démarrer).
 
-   Avec `by` à `maintainer` et `on` à la date du jour de la contre-vérification, `aaaa-mm-jj` :
+   Avec `by` à `maintainer` pour le mainteneur, ou `agent` pour un agent, qui se nomme alors dans la `note` avec ce qu'il a retrouvé (le domaine refuse sinon), et `on` à la date du jour de la contre-vérification, `aaaa-mm-jj` :
 
    ```json
-   "verification": { "status": "counter-checked", "by": "maintainer", "on": "2026-11-25" }
+   "verification": { "status": "counter-checked", "by": "agent", "on": "2026-12-09", "note": "Seconde lecture de Claude (Opus 5.5), sur la source en ligne et sans partir de la capture : retrouvé au tableau 1 de la page." }
    ```
 
    ```json
@@ -96,7 +96,7 @@ curl "http://localhost:5080/sources?status=counter-checked"
 curl "http://localhost:5080/sources?status=disputed"
 ```
 
-Si l'API refuse de démarrer, son message nomme le fichier, le chemin JSON et l'erreur (un statut mal écrit, `disputed` sans note, `by` resté à `agent`) : corriger le fichier, puis relancer.
+Si l'API refuse de démarrer, son message nomme le fichier, le chemin JSON et l'erreur (un statut mal écrit, `disputed` sans note, un statut posé par `agent` sans note qui le nomme) : corriger le fichier, puis relancer.
 
 ## 5. Lancer le check
 
@@ -125,10 +125,10 @@ git commit -m "chore(data): counter-check the citations of the 2026 federal inco
 
 ## Texte pour codex
 
-À copier tel quel dans une session codex lancée à la racine du clone. Codex suit la procédure jusqu'au commit, sans pousser ; le mainteneur garde la décision sur les interprétations 3 et relit le commit avant de le pousser.
+À copier tel quel dans une session codex, ou de tout autre agent qui n'a pas relevé les valeurs, lancée à la racine du clone. L'agent suit la procédure jusqu'au commit, sans pousser, et juge lui-même les interprétations 3 ; le mainteneur ne lit que ce qu'il conteste.
 
 ```text
-Tu contre-vérifies, pour le mainteneur, les citations des données de référence de ce dépôt. Lis d'abord
+Tu contre-vérifies, en seconde lecture, les citations des données de référence de ce dépôt. Lis d'abord
 docs/sources/contre-verification.md et data/README.md, puis suis la procédure à la lettre :
 
 1. Lance l'API en local, sans base : dotnet run --project src/OttawaVsGatineau -- --environment Development --urls http://localhost:5080
@@ -141,9 +141,12 @@ docs/sources/contre-verification.md et data/README.md, puis suis la procédure �
       à location, puis vérifie que quote se trouve bien à cet emplacement ; pour une interprétation 2, refais le
       calcul de la justification ;
    c. dans le fichier file, au chemin path, remplace seulement l'objet verification de la citation :
-      - valeur retrouvée, interprétation 1 ou 2 : { "status": "counter-checked", "by": "maintainer", "on": "<date du jour>" } ;
-      - valeur retrouvée, interprétation 3 : counter-checked, et ajoute la citation à la liste des interprétations
-        à revoir par le mainteneur. N'écris "reviewed" que si le mainteneur te dit qu'il accepte cette interprétation ;
+      - valeur retrouvée, interprétation 1 ou 2 : { "status": "counter-checked", "by": "agent", "on": "<date du jour>",
+        "note": "Seconde lecture de <ton nom et modèle>, sur la source en ligne et sans partir de la capture : <où tu l'as
+        retrouvée>." } ;
+      - valeur retrouvée, interprétation 3 : lis le texte qui fonde la règle ; "reviewed" si tu acceptes la lecture de la
+        justification, avec une note qui te nomme et dit pourquoi ; "counter-checked" si la règle n'est pas encore en
+        vigueur (mesure annoncée sans loi adoptée), avec une note qui le dit ; "disputed" si tu refuses la lecture ;
       - valeur non retrouvée, différente ou ailleurs que location dit : "disputed", avec une "note" d'une phrase qui
         dit ce que tu as trouvé à la place.
    Ne change jamais value, quote, location, capture, recordedOn ni interpretation, ne touche jamais à data/captures/,
@@ -157,7 +160,7 @@ docs/sources/contre-verification.md et data/README.md, puis suis la procédure �
 6. Commite seulement les fichiers de données modifiés et les réponses gardées régénérées, sans pousser :
    git commit -m "chore(data): counter-check the citations of <fichiers>"
    Puis rends au mainteneur : le nombre de citations traitées par statut, chaque citation disputed avec sa note, et
-   chaque interprétation 3 à revoir avec ce que dit le texte de la source.
+   chaque source que tu n'as pas pu ouvrir (un site qui refuse les outils), qu'il téléchargera depuis son navigateur.
 ```
 
 ## Contre-vérifier un cas de référence
@@ -267,9 +270,9 @@ Ouvrir le fichier du cas et changer seulement ceci :
    "counterCheck": { "on": "2026-11-25", "note": "Le parcours échoue (page changée). Rempli à la main : Ontario, 2026, dix paies de 8 500,00 $ du 15 mars au 15 décembre ; lu : impôt fédéral 10 226,63 $, impôt provincial 5 323,96 $, RPC 4 230,45 $, RPC2 416,00 $, AE 1 123,07 $." }
    ```
 
-2. **`verification`** du cas, remplacée en entier, avec `by` à `maintainer` et `on` à la date du jour :
+2. **`verification`** du cas, remplacée en entier, avec `by` à `maintainer`, ou à `agent` avec une `note` où l'agent se nomme, et `on` à la date du jour :
    - la feuille est juste (étape 2) et chaque relevé refait donne `ok`, ou `EXPLAINED` avec une explication qui tient : `counter-checked` ;
-   - de même, et le mainteneur a lu et accepte chaque hypothèse et point d'interprétation de la feuille : `reviewed` ;
+   - de même, et la seconde lecture a lu et accepte chaque hypothèse et point d'interprétation de la feuille : `reviewed` ;
    - une ligne fausse, une hypothèse refusée, un `GAP` ou une explication qui ne tient plus : `disputed`, avec une `note` qui dit quelle ligne ou quel relevé, et quel écart :
 
    ```json
@@ -319,15 +322,15 @@ Un cas déjà contre-vérifié auquel une tâche de la file ajoute un poste gagn
    Dans le fichier du cas, le diff ne doit montrer que des ajouts (lignes en `+`), à une exception : l'objet `verification`. Une ligne retirée ou changée ailleurs (un montant, un relevé de l'agent, le foyer) suffit à contester le cas : un cas contre-vérifié ne change jamais. Dans la feuille, le diff montre les rangées ajoutées et le texte qui les décrit.
 2. **Relire seulement les rangées ajoutées** (étape 2), avec les hypothèses et le texte nouveaux de la feuille.
 3. **Refaire seulement les relevés `à refaire`** de la liste de l'étape 1 (étape 3). Un ancien relevé qui a gagné des comparaisons (des objets ajoutés à ses `lines`) se compare de nouveau sur la capture du relevé refait la première fois, son `counterCheck.capture` : `pnpm --dir tools/capture compare --case "$cas" --capture <counterCheck.capture>`. Si cette capture n'a pas un montant (`MISSING`), refaire le relevé sous une nouvelle capture et remplacer son `counterCheck` par le nouveau.
-4. **Poser le statut** (étape 4) : un `counterCheck` à chaque nouveau relevé, puis `verification` à `counter-checked`, `reviewed` ou `disputed`, avec `maintainer` et la date du jour.
+4. **Poser le statut** (étape 4) : un `counterCheck` à chaque nouveau relevé, puis `verification` à `counter-checked`, `reviewed` ou `disputed`, avec `maintainer` ou `agent` (et sa note) et la date du jour.
 5. **Lancer le check, commiter** (étape 5).
 
 ## Texte pour codex : les cas de référence
 
-À copier tel quel dans une session codex lancée à la racine du clone. Codex suit la procédure jusqu'au commit, sans pousser ; le mainteneur refait à la main les relevés qu'un parcours ne rejoue plus, garde la décision `reviewed` et relit le commit avant de le pousser.
+À copier tel quel dans une session codex, ou de tout autre agent qui n'a pas écrit les cas, lancée à la racine du clone. L'agent suit la procédure jusqu'au commit, sans pousser, et juge lui-même les hypothèses des feuilles ; le mainteneur refait à la main les relevés qu'un parcours ne rejoue plus.
 
 ```text
-Tu contre-vérifies, pour le mainteneur, les cas de référence de ce dépôt et leurs relevés d'oracle. Lis d'abord la
+Tu contre-vérifies, en seconde lecture, les cas de référence de ce dépôt et leurs relevés d'oracle. Lis d'abord la
 section "Contre-vérifier un cas de référence" de docs/sources/contre-verification.md, data/reference-cases/README.md
 et tools/capture/README.md (section "Relever un oracle"), puis suis la procédure à la lettre :
 
@@ -347,8 +350,8 @@ et tools/capture/README.md (section "Relever un oracle"), puis suis la procédur
 4. Dans le fichier du cas, change seulement ceci :
    - un "counterCheck": { "on": "<date du jour>", "capture": "<ta capture>" } à côté du flow de chaque relevé refait ;
    - si chaque relevé est refait et donne ok ou EXPLAINED avec une explication qui tient, et que la feuille est juste :
-     "verification": { "status": "counter-checked", "by": "maintainer", "on": "<date du jour>" }. N'écris "reviewed"
-     que si le mainteneur te dit qu'il accepte chaque hypothèse de la feuille ;
+     "verification": { "status": "counter-checked", "by": "agent", "on": "<date du jour>", "note": "<ton nom et
+     modèle> : ..." }, ou "reviewed" si tu acceptes aussi chaque hypothèse de la feuille ;
    - une ligne fausse, une ligne de formulaire qui n'est pas la bonne, un GAP, un MISSING ou une explication qui ne
      tient plus : "disputed", avec une "note" qui dit quelle ligne ou quel relevé, et quel écart ;
    - un relevé que tu n'as pas pu refaire : laisse verification à captured par agent.

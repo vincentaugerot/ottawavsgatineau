@@ -96,7 +96,7 @@ describe("the result (task 5.26)", () => {
     expect(html).toContain("Taux &#60;fédéraux&#62;");
     expect(html).toContain("Les 2 valeurs lues");
     expect(text).toContain("relevée le 24 novembre 2026, lue telle quelle, capturée par un agent");
-    expect(text).toContain("règle interprétée d’un texte, revue par le mainteneur, valable jusqu’au 31 décembre 2026");
+    expect(text).toContain("règle interprétée d’un texte, revue par une seconde lecture, valable jusqu’au 31 décembre 2026");
 
     const full = renderResult({ response, query, selected: "taxes-and-contributions", tab: "sources", fullTrace: true }, context);
     expect([...full.matchAll(/data-step="federal\./g)]).toHaveLength(11);

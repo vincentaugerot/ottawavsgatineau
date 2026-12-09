@@ -55,7 +55,7 @@ describe("the page beyond money", () => {
     const text = textOf(html);
     expect(text).toContain("relevée le 27 novembre 2026, lue telle quelle, capturée par un agent.");
     expect(text).toContain("relevée le 27 novembre 2026, lue telle quelle, capturée par un agent, valable jusqu’au 31 décembre 2026.");
-    expect(text).toContain("relevée le 27 novembre 2026, règle interprétée d’un texte, revue par le mainteneur.");
+    expect(text).toContain("relevée le 27 novembre 2026, règle interprétée d’un texte, revue par une seconde lecture.");
     expect(html).toContain("Interprétation : Une lecture &#60;prudente&#62;.");
   });
 

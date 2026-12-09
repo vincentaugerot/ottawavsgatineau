@@ -254,7 +254,7 @@ internal static partial class ReferenceCases
                 for (var index = 0; index < @case.Oracles.Count; index++)
                 {
                     if (@case.Oracles[index].CounterCheck is null)
-                        Error($"oracles[{index}].counterCheck", "missing: the maintainer redoes every reading of an oracle of a case before counter-checking it (docs/sources/contre-verification.md).");
+                        Error($"oracles[{index}].counterCheck", "missing: the second reading redoes every reading of an oracle of a case before counter-checking it (docs/sources/contre-verification.md).");
                 }
             }
         }
@@ -680,7 +680,7 @@ internal static partial class ReferenceCases
 
             if (counterCheck.Capture == oracle.Capture)
             {
-                Error($"{field}.capture", $"'{counterCheck.Capture}' is the capture of the agent: the maintainer redoes the reading under a capture of their own.");
+                Error($"{field}.capture", $"'{counterCheck.Capture}' is the capture of the agent: the second reading redoes the reading under a capture of its own.");
                 return;
             }
 

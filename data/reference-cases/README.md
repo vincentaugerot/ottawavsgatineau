@@ -225,7 +225,7 @@ Un relevé au moins par cas (tâche 1.11). Un relevé est pris par un parcours s
 | `flow` | le nom du parcours, celui de son fichier dans `tools/capture/flows/` |
 | `adult` | facultatif : pour un calculateur qui calcule un seul adulte (le CDRP), le numéro de l'adulte du cas dont le relevé saisit le revenu, 1 ou 2, celui que le parcours a reçu (`--adult`) et qu'écrit le `meta.json` de sa capture ; absent pour un relevé d'un cas d'un adulte ou d'un calculateur qui saisit tout le foyer |
 | `lines` | les comparaisons, une par montant comparé (ci-dessous) |
-| `counterCheck` | facultatif : le relevé refait par le mainteneur pour contre-vérifier le cas (ci-dessous) ; jamais écrit par un agent |
+| `counterCheck` | facultatif : le relevé refait par la seconde lecture, le mainteneur ou un agent autre que celui qui a écrit le cas, pour contre-vérifier le cas (ci-dessous) ; jamais écrit par la tâche qui a écrit le cas |
 
 Chaque comparaison :
 
@@ -243,7 +243,7 @@ Un écart d'au plus un dollar est l'arrondi d'un oracle qui arrondit au dollar o
 
 #### Relevé refait : `counterCheck`
 
-Le mainteneur refait chaque relevé sans partir de la capture de l'agent, puis compare ses montants à ceux du cas ([`docs/sources/contre-verification.md`](../../docs/sources/contre-verification.md), « Contre-vérifier un cas de référence »). Il écrit ce relevé dans le relevé de l'agent qu'il refait, à côté de `flow` :
+La seconde lecture (le mainteneur, ou un agent autre que celui qui a écrit le cas, D3, complément du 2026-12-09) refait chaque relevé sans partir de la capture de l'agent, puis compare ses montants à ceux du cas ([`docs/sources/contre-verification.md`](../../docs/sources/contre-verification.md), « Contre-vérifier un cas de référence »). Elle écrit ce relevé dans le relevé de l'agent qu'il refait, à côté de `flow` :
 
 | Champ | Contenu |
 |---|---|
@@ -263,7 +263,7 @@ Ses montants ne s'écrivent pas dans le cas : `amount`, `expected` et `gap` rest
 
 ### Vérification : `verification`
 
-La même grille que les citations (`data/README.md`, `docs/architecture.md`, D3) : `status` (`captured`, `counter-checked`, `reviewed`, `disputed`), `by` (`agent` ou `maintainer`), `on` (la date, `aaaa-mm-jj`) et `note` (facultative, obligatoire pour `disputed`). Un agent n'écrit jamais que `captured` par `agent`, ni aucun `counterCheck` ; le mainteneur contre-vérifie les cas avec leurs relevés d'oracle avant le lancement, selon la procédure de [`docs/sources/contre-verification.md`](../../docs/sources/contre-verification.md), et un cas `counter-checked` ou `reviewed` a refait chacun de ses relevés (`counterCheck`). Un cas qui gagne des lignes, comme les lignes `benefits.*` de la tâche 2.12 ou `sales-tax.*` de la tâche 3.8, repasse à `captured` par `agent`, à la date de l'ajout, avec une `note` qui nomme les lignes ajoutées ; ses lignes précédentes et leurs relevés ne changent pas, et ses anciens relevés gardent leur `counterCheck` (« Relevé refait »). Un cas `disputed` arrête toute tâche qui le lit (`sidehub-cli task blocker`) jusqu'à ce qu'une tâche le corrige, en le disant dans sa feuille, et le remette à `captured`.
+La même grille que les citations (`data/README.md`, `docs/architecture.md`, D3) : `status` (`captured`, `counter-checked`, `reviewed`, `disputed`), `by` (`agent` ou `maintainer`), `on` (la date, `aaaa-mm-jj`) et `note` (facultative, obligatoire pour `disputed`). La tâche qui écrit un cas n'écrit que `captured` par `agent`, ni aucun `counterCheck` ; une seconde lecture, le mainteneur ou un autre agent qui se nomme dans la `note`, contre-vérifie les cas avec leurs relevés d'oracle, selon la procédure de [`docs/sources/contre-verification.md`](../../docs/sources/contre-verification.md), et un cas `counter-checked` ou `reviewed` a refait chacun de ses relevés (`counterCheck`). Un cas qui gagne des lignes, comme les lignes `benefits.*` de la tâche 2.12 ou `sales-tax.*` de la tâche 3.8, repasse à `captured` par `agent`, à la date de l'ajout, avec une `note` qui nomme les lignes ajoutées ; ses lignes précédentes et leurs relevés ne changent pas, et ses anciens relevés gardent leur `counterCheck` (« Relevé refait »). Un cas `disputed` arrête toute tâche qui le lit (`sidehub-cli task blocker`) jusqu'à ce qu'une tâche le corrige, en le disant dans sa feuille, et le remette à `captured`.
 
 ## Feuille de calcul : `docs/reference-cases/<année>/<cas>.md`
 

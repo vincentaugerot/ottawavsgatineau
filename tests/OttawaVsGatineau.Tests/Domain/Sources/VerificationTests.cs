@@ -29,6 +29,9 @@ public sealed class VerificationTests
     [InlineData(VerificationStatus.CounterChecked, Verifier.Maintainer)]
     [InlineData(VerificationStatus.Reviewed, Verifier.Maintainer)]
     [InlineData(VerificationStatus.Disputed, Verifier.Maintainer)]
+    [InlineData(VerificationStatus.CounterChecked, Verifier.Agent)]
+    [InlineData(VerificationStatus.Reviewed, Verifier.Agent)]
+    [InlineData(VerificationStatus.Disputed, Verifier.Agent)]
     public void Holds_the_note_of_its_status(VerificationStatus status, Verifier by)
     {
         var verification = new Verification(status, by, On, "Le taux est au tableau 2 et non au tableau 1.");
@@ -57,9 +60,11 @@ public sealed class VerificationTests
     [InlineData(VerificationStatus.CounterChecked)]
     [InlineData(VerificationStatus.Reviewed)]
     [InlineData(VerificationStatus.Disputed)]
-    public void Refuses_a_status_of_the_maintainer_set_by_an_agent(VerificationStatus status)
+    public void Refuses_a_second_reading_of_an_agent_that_does_not_name_itself(VerificationStatus status)
     {
-        Should.Throw<DomainException>(() => new Verification(status, Verifier.Agent, On, "Une note."));
+        Should.Throw<DomainException>(() => new Verification(status, Verifier.Agent, On))
+            .Message.ShouldBe(
+                $"An agent that sets the verification status {status} names itself in its note: never the agent that captured the value.");
     }
 
     [Theory]
@@ -83,8 +88,8 @@ public sealed class VerificationTests
     [InlineData(VerificationStatus.CounterChecked, true)]
     [InlineData(VerificationStatus.Reviewed, true)]
     [InlineData(VerificationStatus.Disputed, false)]
-    public void Is_confirmed_by_the_maintainer_once_cross_checked_or_reviewed(VerificationStatus status, bool confirmed)
+    public void Is_confirmed_once_cross_checked_or_reviewed(VerificationStatus status, bool confirmed)
     {
-        SourcesSamples.Verification(status).IsConfirmedByMaintainer.ShouldBe(confirmed);
+        SourcesSamples.Verification(status).IsConfirmed.ShouldBe(confirmed);
     }
 }

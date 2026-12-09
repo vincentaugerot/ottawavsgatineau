@@ -203,7 +203,7 @@ public sealed class ReferenceCatalogTests
 
         errors.ShouldBe(
         [
-            "data/2026/federal/income-tax.json: $.brackets[0].rate.citation.verification: Only the maintainer can set the verification status CounterChecked.",
+            "data/2026/federal/income-tax.json: $.brackets[0].rate.citation.verification: An agent that sets the verification status CounterChecked names itself in its note: never the agent that captured the value.",
         ]);
 
         ErrorsOf(Files(IncomeTax(firstRate: Cited(0.14m, Citation(capture: "cra-taux-federaux"))))).ShouldBe(

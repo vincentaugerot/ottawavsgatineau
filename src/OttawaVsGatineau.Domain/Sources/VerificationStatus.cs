@@ -6,12 +6,12 @@ public enum VerificationStatus
     // Recorded by an agent with the capture tool (D4).
     Captured = 1,
 
-    // Found again by the maintainer from the source, without starting from the first capture.
+    // Found again from the source by a second reading, the maintainer or another agent, without starting from the first capture.
     CounterChecked = 2,
 
-    // An interpretation read and accepted by the maintainer.
+    // An interpretation read and accepted by a second reading.
     Reviewed = 3,
 
-    // The maintainer did not find the value again: it stays to confirm until a new capture.
+    // The second reading did not find the value again: it stays to confirm until a new capture.
     Disputed = 4,
 }

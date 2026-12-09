@@ -402,13 +402,13 @@ public sealed partial class ReferenceCasesTests : IDisposable
         Copy(json => json
             .Replace("\"id\": \"ottawa-single-30000\"", "\"id\": \"ottawa-single-30001\"")
             .Replace("\"side\": \"ottawa\"", "\"side\": \"ontario\"")
-            .Replace("\"status\": \"captured\"", "\"status\": \"counter-checked\""));
+            .Replace("\"status\": \"captured\",\n    \"by\": \"agent\"", "\"status\": \"counter-checked\",\n    \"by\": \"robot\""));
 
         ErrorsOfCopy().ShouldBe(
         [
             $"{Case}: id: 'ottawa-single-30001' is not the name of the file, 'ottawa-single-30000'.",
             $"{Case}: side: 'ontario' is none of ottawa, gatineau.",
-            $"{Case}: verification: Only the maintainer can set the verification status CounterChecked.",
+            $"{Case}: verification.by: 'robot' is none of agent, maintainer.",
         ]);
     }
 
@@ -1067,7 +1067,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         ErrorsOfCopy(captures).ShouldBe(
         [
-            $"{Case}: oracles[1].counterCheck: missing: the maintainer redoes every reading of an oracle of a case before counter-checking it (docs/sources/contre-verification.md).",
+            $"{Case}: oracles[1].counterCheck: missing: the second reading redoes every reading of an oracle of a case before counter-checking it (docs/sources/contre-verification.md).",
         ]);
     }
 
@@ -1082,7 +1082,7 @@ public sealed partial class ReferenceCasesTests : IDisposable
 
         ErrorsOfCopy(captures).ShouldBe(
         [
-            $"{Case}: oracles[0].counterCheck.capture: '{PdocReading}' is the capture of the agent: the maintainer redoes the reading under a capture of their own.",
+            $"{Case}: oracles[0].counterCheck.capture: '{PdocReading}' is the capture of the agent: the second reading redoes the reading under a capture of its own.",
             $"{Case}: oracles[1].counterCheck.note: missing: a reading redone by hand, without a capture, says in its note what was read.",
         ]);
 

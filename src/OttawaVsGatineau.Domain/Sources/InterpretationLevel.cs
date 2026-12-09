@@ -9,6 +9,6 @@ public enum InterpretationLevel
     // 2: the value is derived by a simple, written computation, such as a proration or a monthly amount made annual.
     Derived = 2,
 
-    // 3: the value is a rule interpreted from a text, which the maintainer must review.
+    // 3: the value is a rule interpreted from a text, which a second reading must review.
     Interpreted = 3,
 }

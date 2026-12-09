@@ -173,15 +173,15 @@
       "interpretations": {
         "one": "La valeur est lue telle quelle dans le texte cité : un taux, un seuil, un tarif.",
         "two": "Elle est dérivée par un calcul simple et écrit : une proratisation, un montant mensuel ramené à l’année, une indexation publiée.",
-        "three": "C’est une règle interprétée d’un texte, comme le traitement du résident de Gatineau qui travaille à Ottawa : elle demande la revue du mainteneur."
+        "three": "C’est une règle interprétée d’un texte, comme le traitement du résident de Gatineau qui travaille à Ottawa : elle demande une seconde lecture qui l’accepte."
       },
       "verification": "La vérification",
       "verificationLead": "Sur chaque citation : qui l’a relevée, et qui l’a relue.",
       "verifications": {
         "captured": "Relevée par un agent avec l’outil de capture du dépôt, qui garde la page ou le document, son texte et son empreinte.",
-        "counter-checked": "Retrouvée par le mainteneur depuis la source, sans partir de la première capture.",
-        "reviewed": "Une règle interprétée, lue et acceptée par le mainteneur.",
-        "disputed": "Le mainteneur ne l’a pas retrouvée en contre-vérifiant : elle attend une nouvelle capture."
+        "counter-checked": "Retrouvée depuis la source par une seconde lecture, du mainteneur ou d’un autre agent que celui qui l’a relevée, sans partir de la première capture.",
+        "reviewed": "Une règle interprétée, lue et acceptée par une seconde lecture.",
+        "disputed": "La seconde lecture ne l’a pas retrouvée : elle attend une nouvelle capture."
       },
       "level": "Le niveau affiché",
       "levels": {
@@ -192,13 +192,13 @@
       "line": "Un poste du résultat prend le niveau le plus faible de ses valeurs (Officiel, puis Estimation, puis À confirmer) et la date de relevé la plus ancienne. Les valeurs d’une année d’imposition ne vieillissent pas ; un prix courant, comme un loyer, l’essence ou une prime d’assurance, porte une date de validité.",
       "toConfirm": {
         "heading": "Ce que veut dire « {level} »",
-        "recorded": "Une valeur « {level} » a été relevée à sa source avec l’outil de capture du dépôt : sa citation garde le texte exact, son emplacement, la page ou le document capturé et son empreinte. Il lui manque une seconde lecture : que la valeur soit retrouvée depuis sa source, sans partir de la première capture, ou, pour une règle interprétée, que le mainteneur la lise et l’accepte.",
+        "recorded": "Une valeur « {level} » a été relevée à sa source avec l’outil de capture du dépôt : sa citation garde le texte exact, son emplacement, la page ou le document capturé et son empreinte. Il lui manque une seconde lecture : que la valeur soit retrouvée depuis sa source, sans partir de la première capture, ou, pour une règle interprétée, qu’une seconde lecture l’accepte. Une règle annoncée mais pas encore en vigueur reste à confirmer jusqu’à son adoption.",
         "meaning": "Ce n’est pas une erreur signalée : le calcul utilise la valeur telle qu’elle est citée, et le niveau ne change aucun montant. Ce n’est pas non plus un chiffre officiel : tant que la seconde lecture manque, une erreur de relevé reste possible, et chaque citation montre sa source et sa capture pour qu’on la vérifie soi-même.",
         "progress": "Le site paraît sans attendre la seconde lecture de chaque valeur : chaque poste montre le niveau du jour, qui monte à mesure que la contre-vérification retrouve ses valeurs. Une valeur contestée, ou un prix courant dont la date de validité est passée, reste « {level} » jusqu’à une nouvelle capture."
       },
       "today": "Au {date}, l’API compte {count} valeurs citées dans les données du calcul : {levels}.",
       "todayLevel": "{count} au niveau « {level} »",
-      "procedure": "La procédure de contre-vérification du mainteneur"
+      "procedure": "La procédure de contre-vérification"
     },
     "postes": {
       "heading": "Chaque poste et ses cas de référence",
@@ -223,7 +223,7 @@
       "withinDollar": "Un montant comparé sans explication est à un dollar près de son oracle, ce que les tests des cas exigent ; la feuille de calcul de chaque cas donne chacun de ses montants.",
       "capture": "son relevé, capture {capture}",
       "adult": "le revenu de l’adulte {n}",
-      "counterChecked": "relevé refait par le mainteneur le {date}",
+      "counterChecked": "relevé refait en seconde lecture le {date}",
       "comparison": "oracle {oracle}, cas {expected}, écart {gap}",
       "explanation": "Explication de l’écart : {explanation}",
       "noCaseOracle": "Aucun oracle ne compare les lignes de ce poste pour ce cas : elles se vérifient par sa feuille de calcul.",
@@ -628,8 +628,8 @@
     },
     "verifications": {
       "captured": "capturée par un agent",
-      "counter-checked": "contre-vérifiée par le mainteneur",
-      "reviewed": "revue par le mainteneur",
+      "counter-checked": "contre-vérifiée par une seconde lecture",
+      "reviewed": "revue par une seconde lecture",
       "disputed": "contestée"
     },
     "cash": {

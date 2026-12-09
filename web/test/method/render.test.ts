@@ -157,7 +157,7 @@ describe("the page Méthode et sources", () => {
     for (const level of ["1", "2", "3"]) {
       expect(html).toContain(`<span class="num">${level}</span>`);
     }
-    for (const status of ["capturée par un agent", "contre-vérifiée par le mainteneur", "revue par le mainteneur", "contestée"]) {
+    for (const status of ["capturée par un agent", "contre-vérifiée par une seconde lecture", "revue par une seconde lecture", "contestée"]) {
       expect(html).toContain(`<dt>${status}</dt>`);
     }
     expect(html).toContain('<span class="level level--to-confirm">À confirmer</span>');
@@ -195,7 +195,7 @@ describe("the page Méthode et sources", () => {
     // The oracle compares two amounts of the taxes for the case of Ottawa, none for that of Gatineau (its withholding is the cash flow).
     expect(html).toContain('<li class="mt-oracle" data-oracle="cra-cdrp" data-compared="2"><a href="/fr/methode/sources/#source-cra-cdrp">Calculateur des retenues</a> : 2 montants comparés');
     expect(html).toContain(`<a href="${captureUrl("2026-11-24-cra-cdrp-ottawa-single-55000")}" rel="noreferrer">`);
-    expect(textOf(html)).toContain("relevé refait par le mainteneur le 30 novembre 2026");
+    expect(textOf(html)).toContain("relevé refait en seconde lecture le 30 novembre 2026");
     expect(html).toContain("<summary>L’écart que le cas explique</summary>");
     expect(html).toContain("Assurance &#60;médicaments&#62;");
     expect(textOf(html)).toContain("oracle 766,00 $, cas 0,00 $, écart +766,00 $");

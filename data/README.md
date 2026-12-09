@@ -181,10 +181,10 @@ Chaque valeur citée porte sa citation (D3), avec exactement ces champs :
 | `capture` | l'identifiant de la capture, `<aaaa-mm-jj>-<éditeur>-<sujet>`, un dossier de `data/captures/` |
 | `recordedOn` | la date du relevé, `aaaa-mm-jj` (en général celle de la capture) |
 | `interpretation` | `{ "level": 1, "justification": "..." }` : 1 lue telle quelle, 2 dérivée par un calcul simple et écrit, 3 règle interprétée d'un texte ; la justification en une phrase |
-| `verification` | `{ "status": "captured", "by": "agent", "on": "aaaa-mm-jj" }` : statut `captured`, `counter-checked`, `reviewed` ou `disputed` ; `by` `agent` ou `maintainer` ; la date ; `note`, facultatif, une phrase du mainteneur, obligatoire pour `disputed` (ce qui n'a pas été retrouvé dans la source) |
+| `verification` | `{ "status": "captured", "by": "agent", "on": "aaaa-mm-jj" }` : statut `captured`, `counter-checked`, `reviewed` ou `disputed` ; `by` `agent` ou `maintainer` ; la date ; `note`, facultatif, une phrase de la seconde lecture, obligatoire pour `disputed` (ce qui n'a pas été retrouvé dans la source) et pour tout statut autre que `captured` posé par un agent, qui s'y nomme |
 | `validUntil` | facultatif : le dernier jour où vaut un prix courant (loyer affiché, essence), `aaaa-mm-jj` ; absent pour une valeur d'une année d'imposition, qui ne vieillit pas |
 
-Un agent n'écrit jamais que `"status": "captured", "by": "agent"`. `counter-checked`, `reviewed` et `disputed` exigent `maintainer` : c'est le mainteneur qui les pose (D3). Il suit pour cela la procédure de [`docs/sources/contre-verification.md`](../docs/sources/contre-verification.md), et `GET /sources` liste ce qui l'attend. Le niveau affiché (Officiel, Estimation, À confirmer) n'est jamais écrit : le domaine le calcule (`Citation.ConfidenceOn`).
+La tâche de la file qui relève une valeur n'écrit que `"status": "captured", "by": "agent"`. `counter-checked`, `reviewed` et `disputed` sont posés par une seconde lecture : le mainteneur (`maintainer`), ou un agent autre que celui qui a relevé la valeur (`agent`), qui se nomme dans la `note` (D3, complément du 2026-12-09). Elle suit la procédure de [`docs/sources/contre-verification.md`](../docs/sources/contre-verification.md), et `GET /sources` liste ce qui l'attend. Le niveau affiché (Officiel, Estimation, À confirmer) n'est jamais écrit : le domaine le calcule (`Citation.ConfidenceOn`).
 
 ## Exemple complet
 
@@ -270,7 +270,7 @@ Un test (`ReferenceDataTests`) charge ces deux exemples avec le catalogue et vé
 - un champ inconnu ou écrit deux fois, à tous les niveaux (registre, source, valeur citée, citation, interprétation, vérification), et un champ obligatoire absent ;
 - un en-tête qui ne répète pas le chemin du fichier, un nom qui n'est pas en camelCase, une feuille qui n'est pas une valeur citée, un groupe ou une liste vide ;
 - une citation dont la source n'est pas dans le registre, une source déclarée deux fois ;
-- une valeur que les value objects du domaine refusent (`Source`, `Citation`, `Interpretation`, `Verification`) : URL qui n'est pas en `https`, identifiant de capture mal formé, statut du mainteneur posé par un agent, citation contestée sans note, note vide, fin de validité avant le relevé.
+- une valeur que les value objects du domaine refusent (`Source`, `Citation`, `Interpretation`, `Verification`) : URL qui n'est pas en `https`, identifiant de capture mal formé, statut de seconde lecture posé par un agent sans note qui le nomme, citation contestée sans note, note vide, fin de validité avant le relevé.
 
 Il rassemble toutes les erreurs de tous les fichiers en une fois, chacune avec son fichier et son chemin JSON, et l'application s'arrête au démarrage sur une `ReferenceDataException` qui les liste :
 

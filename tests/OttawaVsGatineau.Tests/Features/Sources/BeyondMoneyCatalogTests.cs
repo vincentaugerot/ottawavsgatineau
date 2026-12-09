@@ -144,12 +144,12 @@ public sealed class BeyondMoneyCatalogTests
     }
 
     [Fact]
-    public void Refuses_a_status_of_the_maintainer_set_by_an_agent()
+    public void Refuses_a_second_reading_of_an_agent_that_does_not_name_itself()
     {
         var verification = """{ "status": "counter-checked", "by": "agent", "on": "2026-11-27" }""";
 
         ErrorsOf(Point(sides: $"\"ottawa\": {Side(Citation(verification: verification))}, \"gatineau\": {Side()}"))
-            .ShouldHaveSingleItem().ShouldStartWith($"{File2026}: $.points[0].ottawa.citations[0].verification: Only the maintainer");
+            .ShouldHaveSingleItem().ShouldStartWith($"{File2026}: $.points[0].ottawa.citations[0].verification: An agent that sets the verification status CounterChecked names itself");
     }
 
     [Fact]
