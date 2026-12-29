@@ -15,7 +15,7 @@ Un foyer qui s'installe dans la région d'Ottawa et de Gatineau choisit d'abord 
 - le cas du navetteur, qui vit d'un côté et travaille de l'autre, avec l'effet sur sa trésorerie ;
 - et ce qui change au-delà de l'argent (la langue de l'école, le délai de carence de l'assurance maladie, l'encadrement des loyers...).
 
-Le site est en français ; l'anglais viendra après le lancement. Les données couvrent l'année 2026.
+Le site est en français ; l'anglais viendra plus tard. Les données couvrent l'année 2026.
 
 > Site indépendant, sans lien avec les gouvernements du Canada, de l'Ontario ou du Québec, ni les villes d'Ottawa et de Gatineau. Le résultat est une estimation, pas un avis fiscal.
 

@@ -255,7 +255,7 @@
         "municipalities": "les autres municipalités de la région, comme Chelsea, Cantley ou Rockland ;",
         "advice": "un conseil fiscal ou financier personnalisé : le site estime, il ne conseille pas ;",
         "report": "le rapport détaillé, les comptes et les scénarios enregistrés : la liste d’attente du rapport n’envoie aucun courriel ;",
-        "english": "l’anglais, qui vient après le lancement."
+        "english": "l’anglais, qui viendra plus tard."
       },
       "disclaimer": "Estimation, pas un avis fiscal.",
       "disclaimerText": "Chaque montant est celui d’un foyer type décrit par ses hypothèses, calculé sur les règles et les tarifs publiés de l’année. Votre impôt, vos prestations et vos dépenses réels dépendent de votre situation : confirmez-les auprès de l’Agence du revenu du Canada, de Revenu Québec ou d’un professionnel. Le site est indépendant, sans publicité ni témoin de suivi.",
@@ -370,7 +370,7 @@
     "heading": "Cette page n’existe pas",
     "lead": "L’adresse est peut-être incomplète, ou la page a changé de place. Le site, lui, est là : voici par où reprendre.",
     "elsewhere": "Les pages du site",
-    "otherLanguage": "La version anglaise du site vient après le lancement."
+    "otherLanguage": "La version anglaise du site viendra plus tard."
   },
   "simulator": {
     "skip": "Aller au simulateur",

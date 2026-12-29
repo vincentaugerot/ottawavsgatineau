@@ -326,6 +326,11 @@ GitHub Actions est gratuit dans la limite des minutes du forfait tant que le dé
 - **Le document OpenAPI** déclare le 400 de chaque endpoint qui a un validateur, ce que le site lisait déjà sans le trouver dans `schema.ts` (D7).
 - **D2** : la base tient aussi la table `outbox_messages` de la boîte d'envoi de HardSlice (migration `AddOutbox`), vide tant qu'aucun module ne produit d'effet après la validation d'une commande ; la liste d'attente n'en produit aucun. `GET /health/outbox` la lit pour une surveillance, jamais pour Railway, dont le contrôle de santé reste `GET /health`.
 
+**Complément du 29 décembre 2026 (tâche 5.15) : le lancement, l'indexation ouverte sur l'année 2026.** Décision du mainteneur. Il remplace, pour ce qu'il nomme, le point « L'indexation reste fermée jusqu'au lancement » du complément du 4 décembre 2026 :
+- **Les pages françaises s'ouvrent aux moteurs de recherche** : sans `noindex`, `robots.txt` permet tout et nomme le plan du site. La vérification d'un déploiement l'exige.
+- **Restent exclues** la page 404, la racine et les pages d'une langue pas encore publiée (l'anglais).
+- **Le lancement n'attend pas les données de 2027** (tâches 5.3 à 5.12), au contraire de ce que disait D10 : le site montre 2026, et passe à 2027 quand l'année est complète (tâche 5.12).
+
 ## D10. L'année et les langues
 
 - **2026 d'abord** : toutes ses sources sont publiées et les oracles officiels la couvrent. **2027**, l'année d'arrivée du mainteneur, s'ajoute avant le lancement comme première mise à jour annuelle : elle prouve le processus avant que le site soit public. Le modèle accepte plusieurs années dès le départ.

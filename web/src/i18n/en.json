@@ -24,15 +24,15 @@
   },
   "home": {
     "title": "Ottawa vs Gatineau",
-    "description": "The English version of Ottawa vs Gatineau comes after the launch.",
+    "description": "The English version of Ottawa vs Gatineau will come later.",
     "heading": "Ottawa vs Gatineau",
-    "lead": "The English version comes after the launch. The site is in French for now."
+    "lead": "The English version will come later. The site is in French for now."
   },
   "archetypes": {
     "title": "Household types: what is left in Ottawa and in Gatineau",
-    "description": "The English version of the household types comes after the launch.",
+    "description": "The English version of the household types will come later.",
     "heading": "Household types",
-    "lead": "The English version comes after the launch. The household types are in French for now.",
+    "lead": "The English version will come later. The household types are in French for now.",
     "caption": "The household types and what they have left per year",
     "household": "Household",
     "remaining": "Left, per year",
@@ -53,9 +53,9 @@
   },
   "neighbourhoods": {
     "title": "Neighbourhoods: rent, electricity and transit in Ottawa and in Gatineau",
-    "description": "The English version of the neighbourhoods comes after the launch.",
+    "description": "The English version of the neighbourhoods will come later.",
     "heading": "Neighbourhoods",
-    "lead": "The English version comes after the launch. The neighbourhoods are in French for now.",
+    "lead": "The English version will come later. The neighbourhoods are in French for now.",
     "kicker": "Neighbourhood",
     "all": "All the neighbourhoods",
     "cityHeading": "{city}: the city average",
@@ -64,9 +64,9 @@
     "cityAverage": "The city average",
     "cityAverageOf": "{city}, the city average",
     "pageTitle": "{name}, {city}: rent, electricity and transit",
-    "pageDescription": "The English version of the neighbourhoods comes after the launch.",
+    "pageDescription": "The English version of the neighbourhoods will come later.",
     "cityTitle": "{city}, the city average: rent, electricity and transit",
-    "cityDescription": "The English version of the neighbourhoods comes after the launch.",
+    "cityDescription": "The English version of the neighbourhoods will come later.",
     "open": "Open this neighbourhood in the simulator",
     "openCity": "Open the city average in the simulator",
     "openHelp": "The simulator takes the household of this page, parameter for parameter: change the income, the number of bedrooms, the neighbourhood across the river.",
@@ -126,7 +126,7 @@
       "kicker": "Neighbourhoods face to face",
       "pageHeading": "{ottawa} and {gatineau}",
       "pageTitle": "{ottawa} in Ottawa, {gatineau} in Gatineau: the neighbourhoods face to face",
-      "pageDescription": "The English version of the neighbourhoods comes after the launch.",
+      "pageDescription": "The English version of the neighbourhoods will come later.",
       "open": "Open these two neighbourhoods in the simulator",
       "rentsLead": "The average monthly rent of each neighbourhood, and the gap per year that the simulator computes for each number of bedrooms both publish.",
       "rentsCaption": "The rents of the two neighbourhoods by number of bedrooms",
@@ -138,9 +138,9 @@
   },
   "beyondMoney": {
     "title": "Beyond money: what changes between Ottawa and Gatineau",
-    "description": "The English version of beyond money comes after the launch.",
+    "description": "The English version of beyond money will come later.",
     "heading": "Beyond money",
-    "lead": "The English version comes after the launch. The points beyond money are in French for now.",
+    "lead": "The English version will come later. The points beyond money are in French for now.",
     "index": "The points",
     "recordedOn": "Recorded on {date}.",
     "bothSides": "On both sides",
@@ -154,7 +154,7 @@
     "title": "Method and sources: where each figure of Ottawa vs Gatineau comes from",
     "description": "The grid of confidence, each line item and its reference cases, the methods of the estimates, the edition of the data and what the site does not cover.",
     "heading": "Method and sources",
-    "lead": "The English version comes after the launch. The method and the sources are in French for now.",
+    "lead": "The English version will come later. The method and the sources are in French for now.",
     "index": "On this page",
     "separator": ", ",
     "grid": {
@@ -255,7 +255,7 @@
         "municipalities": "the other municipalities of the region, such as Chelsea, Cantley or Rockland;",
         "advice": "personal tax or financial advice: the site estimates, it does not advise;",
         "report": "the detailed report, accounts and saved scenarios: the waitlist of the report sends no email;",
-        "english": "English, which comes after the launch."
+        "english": "English, which will come later."
       },
       "disclaimer": "An estimate, not tax advice.",
       "disclaimerText": "Each amount is that of a household described by its assumptions, computed on the published rules and rates of the year. Your actual tax, benefits and expenses depend on your situation: confirm them with the Canada Revenue Agency, Revenu Québec or a professional. The site is independent, without advertising or tracking cookies.",
@@ -316,9 +316,9 @@
   },
   "privacy": {
     "title": "Privacy policy: Ottawa vs Gatineau",
-    "description": "The English version of the privacy policy comes after the launch.",
+    "description": "The English version of the privacy policy will come later.",
     "heading": "Privacy policy",
-    "lead": "The English version comes after the launch. The privacy policy is in French for now.",
+    "lead": "The English version will come later. The privacy policy is in French for now.",
     "index": "The sections",
     "responsible": {
       "heading": "The person in charge",
@@ -370,7 +370,7 @@
     "heading": "This page does not exist",
     "lead": "The address may be incomplete, or the page has moved.",
     "elsewhere": "The pages of the site",
-    "otherLanguage": "The English version of the site comes after the launch."
+    "otherLanguage": "The English version of the site will come later."
   },
   "simulator": {
     "skip": "Skip to the simulator",

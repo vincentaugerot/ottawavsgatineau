@@ -4342,7 +4342,7 @@ HardSlice à l'épreuve : rien (le site seul).
 
 ### 5.15 Le lancement
 
-- [ ] À faire, après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; la contre-vérification complète ne la retient pas (complément de D3 du 2026-11-30).
+- [x] Fait le 2026-12-29, à la demande du mainteneur, sur l'année 2026. Prévue après 5.13, 5.14, 5.21 (les propriétaires, décision du 2026-11-30) et P7 ; la contre-vérification complète ne la retient pas (complément de D3 du 2026-11-30).
 
 Contexte : la règle de publication de 5.13 satisfaite, le dépôt public depuis le 2026-12-04 (P7 : la question 4 de la spec tranchée, les licences de 5.24), le site déployé et ouvert sans mot de passe depuis le même jour, son indexation fermée (complément de D9 du 2026-12-04). Le lancement ouvre l'indexation (4.12, D9).
 
@@ -4356,6 +4356,21 @@ Travail :
 Critères d'acceptation : le site indexable sur son domaine, chaque poste publié avec son niveau ; les commandes de `web/` et le check réussissent.
 
 HardSlice à l'épreuve : la branche protégée, `hardslice.yml` et `web.yml` requis, et l'étiquette `hardslice-approved` sur un dépôt public.
+
+#### Résultat
+
+- **L'indexation ouverte** : `indexingOpen` à `true` ; les 55 pages françaises du plan du site sans `noindex`, `robots.txt` qui permet tout et nomme le plan du site. La page 404, la racine et l'anglais gardent `noindex`.
+- **La vérification d'un déploiement** (`web/scripts/deployment/checks.ts`) exige maintenant chaque sorte de page ouverte, `robots.txt` avec le plan du site de son domaine, et la page 404 toujours exclue.
+- **Lighthouse** exige `is-crawlable` de chaque page, sauf des deux sortes exclues exprès, une page d'une langue pas encore publiée et la 404 (`closedIndexingAudits` de `web/perf/budgets.ts`).
+- **Les textes** du site et du `README.md` disent que l'anglais « viendra plus tard », et non plus « après le lancement ». La spec et D9 disent que le lancement n'attend pas 2027.
+- Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build` (112 pages), `test` (1 318 tests), `e2e` (188 tests), `lighthouse` (13 pages, chacune dans son budget) et `deployment:rehearse` (38 contrôles) : code 0.
+- HardSlice : poussé directement sur `main` à la demande du mainteneur ; aucun fichier protégé touché, aucune entrée au journal.
+- **Reste au mainteneur** : soumettre le plan du site à Google Search Console et à Bing Webmaster Tools, et relire, compléter et signer [`../operations/evaluation-vie-privee.md`](../operations/evaluation-vie-privee.md) avant la première inscription réelle.
+
+#### Ce qui change les tâches suivantes
+
+- **5.3 à 5.12** se font sur un site indexé : le passage à 2027 change des pages déjà connues des moteurs, leurs adresses restent les mêmes.
+- **L'anglais** s'ouvre à l'indexation par `published.en` seul (`web/src/i18n/locales.ts`), avec les textes qui l'annoncent à retirer.
 
 ### 5.16 Bilan de la phase 5 et de la v1, et détail de la phase 6
 

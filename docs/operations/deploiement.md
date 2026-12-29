@@ -1,6 +1,6 @@
 # Le déploiement sur Railway
 
-Ce que le dépôt prépare (tâche 5.14) et ce que le mainteneur fait, pas à pas, pour mettre l'API et le site en ligne sur leurs domaines, l'indexation fermée jusqu'au lancement (D9 et ses compléments, `../architecture.md`). Le site, d'abord fermé par un mot de passe (complément du 2026-11-28), est ouvert depuis que le dépôt est public (complément du 2026-12-04). Aucun secret n'est écrit ici ni dans le dépôt : chacun vit dans Railway ou dans les secrets de GitHub.
+Ce que le dépôt prépare (tâche 5.14) et ce que le mainteneur fait, pas à pas, pour mettre l'API et le site en ligne sur leurs domaines, l'indexation ouverte depuis le lancement du 29 décembre 2026 (D9 et ses compléments, `../architecture.md`). Le site, d'abord fermé par un mot de passe (complément du 2026-11-28), est ouvert depuis que le dépôt est public (complément du 2026-12-04). Aucun secret n'est écrit ici ni dans le dépôt : chacun vit dans Railway ou dans les secrets de GitHub.
 
 ## Ce que le dépôt fournit
 
@@ -110,7 +110,7 @@ Pas à pas, pour refaire la base :
    pnpm --dir web deployment:verify
    ```
 
-   Elle contrôle le site ouvert sans mot de passe, chaque sorte de page (son statut, sa compression, ses en-têtes, `noindex`, aucun script d'un tiers), la page 404 et son statut, la racine, HTTPS, les redirections et le contrôle de santé sur chaque autre hôte, `robots.txt`, puis l'API (sa santé, CORS pour l'origine du site et pour aucune autre, le prévol de `POST /waitlist`, un 400 de `POST /waitlist` qui n'écrit rien), puis dans Chromium chaque sorte de page sans violation de sa politique de contenu et le simulateur qui calcule par l'API. `VERIFY_BROWSER=0` laisse Chromium de côté.
+   Elle contrôle le site ouvert sans mot de passe, chaque sorte de page (son statut, sa compression, ses en-têtes, ouverte à l'indexation, aucun script d'un tiers), la page 404, son statut et son `noindex`, la racine, HTTPS, les redirections et le contrôle de santé sur chaque autre hôte, `robots.txt` et le plan du site qu'il nomme, puis l'API (sa santé, CORS pour l'origine du site et pour aucune autre, le prévol de `POST /waitlist`, un 400 de `POST /waitlist` qui n'écrit rien), puis dans Chromium chaque sorte de page sans violation de sa politique de contenu et le simulateur qui calcule par l'API. `VERIFY_BROWSER=0` laisse Chromium de côté.
 
 3. **Une vérification à la main, une seule fois** : que le proxy de Railway réécrit bien `X-Forwarded-For` devant cette API comme devant celle de SideHub. Envoyer 130 requêtes d'une même machine en écrivant à chacune une adresse différente dans l'en-tête :
 
@@ -126,4 +126,4 @@ Pas à pas, pour refaire la base :
 - **Chaque jour**, `web.yml` reconstruit et redéploie le site. GitHub suspend une planification après 60 jours sans activité du dépôt : un push la réveille.
 - **Un retour arrière** : redéployer un déploiement précédent depuis le tableau de bord de Railway (Deployments, Redeploy), pour l'un ou l'autre service.
 - **Le mot de passe du site** a été retiré le 2026-12-04, quand le dépôt est devenu public (complément de D9) : le bloc `basic_auth` du `Caddyfile`, `SITE_USER` et `SITE_PASSWORD_HASH` de `railway.ts` et de Railway, les secrets `SITE_USER` et `SITE_PASSWORD` de GitHub et ce que la vérification en lisait.
-- **Le lancement** (5.15) ouvre l'indexation.
+- **Le lancement** (5.15) a ouvert l'indexation le 29 décembre 2026. Il reste au mainteneur à soumettre `https://ottawavsgatineau.com/sitemap.xml` aux moteurs de recherche (Google Search Console, Bing Webmaster Tools).

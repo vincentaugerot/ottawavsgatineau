@@ -34,7 +34,7 @@ Requêtes visées : « Ottawa vs Gatineau », « vivre à Gatineau ou Ottawa »,
 
 ### L'année
 
-Une année d'imposition complète de résidence : 2026 d'abord, 2027 avant le lancement. Les prestations versées de juillet à juin se calculent sur le revenu de l'année, en supposant un revenu stable (hypothèse affichée). L'année d'arrivée (résidence partielle) est hors de la v1.
+Une année d'imposition complète de résidence : 2026 d'abord, puis 2027 après le lancement, dès que ses documents ont paru (décisions du mainteneur du 2026-11-30 et du 2026-12-29). Les prestations versées de juillet à juin se calculent sur le revenu de l'année, en supposant un revenu stable (hypothèse affichée). L'année d'arrivée (résidence partielle) est hors de la v1.
 
 ### Les postes
 

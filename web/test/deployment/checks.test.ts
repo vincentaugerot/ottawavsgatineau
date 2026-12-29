@@ -17,6 +17,7 @@ const pagePaths = ["/fr/", "/fr/foyers-types/", "/fr/foyers-types/personne-seule
 interface Behaviour {
   closed: boolean;
   notFoundStatus: number;
+  notFoundPage: string;
   robots: string;
   policy: string;
   page: string;
@@ -30,9 +31,10 @@ interface Behaviour {
 const sound: Behaviour = {
   closed: false,
   notFoundStatus: 404,
-  robots: "User-agent: *\nDisallow: /\n",
+  notFoundPage: '<html><head><meta name="robots" content="noindex"></head></html>',
+  robots: "User-agent: *\nAllow: /\n\nSitemap: https://site.example/sitemap.xml\n",
   policy,
-  page: '<html><head><meta name="robots" content="noindex"><link rel="stylesheet" href="/_astro/Layout.abc.css"><script type="module" src="/_astro/Simulator.def.js"></script></head></html>',
+  page: '<html><head><link rel="stylesheet" href="/_astro/Layout.abc.css"><script type="module" src="/_astro/Simulator.def.js"></script></head></html>',
   otherHostRedirect: true,
   healthRedirected: false,
   allowOrigin: (origin) => (origin === "https://site.example" ? origin : null),
@@ -107,7 +109,7 @@ function served(behaviour: Behaviour): Fetch {
     if (pagePaths.includes(target.pathname)) {
       return html(200, behaviour.page);
     }
-    return html(behaviour.notFoundStatus, '<html><head><meta name="robots" content="noindex"></head></html>');
+    return html(behaviour.notFoundStatus, behaviour.notFoundPage);
   };
 }
 
@@ -132,7 +134,7 @@ describe("the verification of a deployment", () => {
       "site: a page of the kind sources, /fr/methode/sources/",
       "site: a file of _astro/ kept a year",
       "site: an unknown address answered with the page 404 and its status",
-      "site: robots.txt keeps every crawler out",
+      "site: robots.txt lets every crawler in and names the site map",
       "site: HTTP redirected to HTTPS",
       "site: the health check on https://other.example, not redirected",
       "site: https://other.example redirected with its path",
@@ -158,8 +160,10 @@ describe("the verification of a deployment", () => {
     expect(failures[0]?.detail).toBe("Status 200, expected 404.");
   });
 
-  it("fails a robots.txt that lets crawlers in", async () => {
-    expect((await failuresOf({ robots: "User-agent: *\nAllow: /\n" })).map((result) => result.name)).toEqual(["site: robots.txt keeps every crawler out"]);
+  it("fails a robots.txt that keeps crawlers out, or that does not name the site map of the site", async () => {
+    for (const robots of ["User-agent: *\nDisallow: /\n", "User-agent: *\nAllow: /\n", "User-agent: *\nAllow: /\n\nSitemap: https://other.example/sitemap.xml\n"]) {
+      expect((await failuresOf({ robots })).map((result) => result.name)).toEqual(["site: robots.txt lets every crawler in and names the site map"]);
+    }
   });
 
   it("fails every page of a content security policy that does not let the pages call the API", async () => {
@@ -181,10 +185,17 @@ describe("the verification of a deployment", () => {
     expect(failures[0]?.detail).toBe("The page loads a script of https://static.cloudflareinsights.com.");
   });
 
-  it("fails a page open to indexing", async () => {
-    const failures = await failuresOf({ page: sound.page.replace('<meta name="robots" content="noindex">', "") });
+  it("fails every page of the site map that says noindex", async () => {
+    const failures = await failuresOf({ page: sound.page.replace("<head>", '<head><meta name="robots" content="noindex">') });
 
-    expect(failures[0]?.detail).toBe("The page says no noindex: the indexing is closed until the launch.");
+    expect(failures[0]?.detail).toBe("The page says noindex: the indexing is open since the launch.");
+  });
+
+  it("fails a page 404 open to indexing", async () => {
+    const failures = await failuresOf({ notFoundPage: "<html><head></head></html>" });
+
+    expect(failures.map((result) => result.name)).toEqual(["site: an unknown address answered with the page 404 and its status"]);
+    expect(failures[0]?.detail).toBe("The page says no noindex: it must stay out of the search engines.");
   });
 
   it("fails pages served without compression", async () => {

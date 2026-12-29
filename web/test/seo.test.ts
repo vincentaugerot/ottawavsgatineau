@@ -1,6 +1,6 @@
 // The referencing of the site that pnpm build wrote in dist/ (task 4.12): run after it (web/README.md). One clean address per page,
 // its title and its description, the site map, robots.txt, the canonical addresses and hreflang (checked page by page by
-// built-pages.test.ts), the structured data, the page 404; the indexing closed until phase 5 (D9).
+// built-pages.test.ts), the structured data, the page 404; the indexing open since the launch (D9, task 5.15).
 import { existsSync, readFileSync } from "node:fs";
 import { relative } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -87,12 +87,13 @@ describe("the site map", () => {
 });
 
 describe("robots.txt", () => {
-  it("keeps every crawler out while the indexing is closed, and names the site map once it is open", () => {
+  it("lets every crawler in and names the site map, since the launch opened the indexing", () => {
     const text = readFileSync(fileOf("/robots.txt"), "utf8");
     expect(text).toBe(robotsText(indexingOpen, site));
-    expect(indexingOpen, "the indexing opens with the launch of phase 5 (D9), never before").toBe(false);
-    expect(text).toContain("Disallow: /\n");
-    expect(text).not.toContain("Sitemap:");
+    expect(indexingOpen, "the indexing is open since the launch (D9, task 5.15)").toBe(true);
+    expect(text).toContain("Allow: /\n");
+    expect(text).not.toContain("Disallow:");
+    expect(text).toContain(`Sitemap: ${new URL("/sitemap.xml", site).href}\n`);
   });
 });
 

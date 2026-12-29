@@ -271,7 +271,7 @@ describe.each(locales)("the layout of every page in %s", (locale) => {
     expect(new URL(xDefault?.href ?? "").pathname).toBe(pathIn("fr"));
   });
 
-  it.each(paths)("%s: noindex while the indexing is closed (D9) or its language not published", (path) => {
+  it.each(paths)("%s: open to indexing if its language is published, noindex otherwise (D9)", (path) => {
     expect(pageAt(path).includes('<meta name="robots" content="noindex">')).toBe(!indexable(locale));
   });
 
@@ -375,7 +375,7 @@ describe("the waitlist of the French home page", () => {
 });
 
 describe("the English home page", () => {
-  it("has no simulator until its content comes, after the launch", () => {
+  it("has no simulator until its content comes", () => {
     const html = pageAt("/en/");
     expect(html).not.toContain("<form");
     expect(html).not.toContain("data-simulator");

@@ -1,8 +1,9 @@
 // The verification of a deployment of the site and the API (task 5.14), read over HTTP as a visitor reads them: the site open without
 // a password (complement of D9 of 2026-12-04), each kind of page served with its headers, the page 404 with its status, the
-// redirects, the indexing closed, and the API with its health, its CORS for the origin of the site and a 400 of POST /waitlist that
-// writes nothing. scripts/verify-deployment.ts runs it on the domains after each deployment (web.yml), scripts/rehearse-deployment.ts
-// on the two images started on this machine. Each check gives its verdict and what it read: none stops the others.
+// redirects, the indexing open but for the page 404, and the API with its health, its CORS for the origin of the site and a 400 of
+// POST /waitlist that writes nothing. scripts/verify-deployment.ts runs it on the domains after each deployment (web.yml),
+// scripts/rehearse-deployment.ts on the two images started on this machine. Each check gives its verdict and what it read: none
+// stops the others.
 import { kindOf, type PageKind } from "../../perf/kinds.ts";
 
 /** What a deployment is: the origins of the site and of the API, and the hosts redirected to the site. */
@@ -88,9 +89,9 @@ export async function verifyDeployment(deployment: Deployment, fetch: Fetch): Pr
         expectHeader(response, header, /./);
       }
       expectConnectSrc(response.headers.get("content-security-policy") ?? "", deployment.api);
-      expectNoindex(html);
+      expectIndexable(response, html);
       expectNoThirdPartyScript(html, deployment.site);
-      return "200, compressed, its headers, noindex, no script of a third party";
+      return "200, compressed, its headers, open to indexing, no script of a third party";
     });
   }
 
@@ -115,14 +116,18 @@ export async function verifyDeployment(deployment: Deployment, fetch: Fetch): Pr
     return "404, the page 404.html";
   });
 
-  await check("site: robots.txt keeps every crawler out", async () => {
+  await check("site: robots.txt lets every crawler in and names the site map", async () => {
     const response = await page("/robots.txt");
     expectStatus(response, 200);
     const text = await response.text();
-    if (!/^User-agent: \*\s*$/m.test(text) || !/^Disallow: \/\s*$/m.test(text)) {
-      throw new Error(`robots.txt does not keep every crawler out: ${JSON.stringify(text)}.`);
+    if (!/^User-agent: \*\s*$/m.test(text) || !/^Allow: \/\s*$/m.test(text) || /^Disallow: \S/m.test(text)) {
+      throw new Error(`robots.txt does not let every crawler in: ${JSON.stringify(text)}.`);
     }
-    return "Disallow: /";
+    const sitemap = new URL("/sitemap.xml", deployment.site).href;
+    if (/^Sitemap: (\S+)\s*$/m.exec(text)?.[1] !== sitemap) {
+      throw new Error(`robots.txt does not name the site map ${sitemap}: ${JSON.stringify(text)}.`);
+    }
+    return `Allow: /, ${sitemap}`;
   });
 
   if (new URL(deployment.site).protocol === "https:") {
@@ -277,9 +282,19 @@ function expectConnectSrc(policy: string, api: string): void {
   }
 }
 
+const noindex = /<meta name="robots" content="noindex[^"]*">/;
+
+/** A page of the site map: nothing asks a search engine to leave it out, neither the page nor its headers. */
+function expectIndexable(response: Response, html: string): void {
+  if (noindex.test(html) || /noindex/i.test(response.headers.get("x-robots-tag") ?? "")) {
+    throw new Error("The page says noindex: the indexing is open since the launch.");
+  }
+}
+
+/** The page 404, which stays out of the search engines. */
 function expectNoindex(html: string): void {
-  if (!/<meta name="robots" content="noindex[^"]*">/.test(html)) {
-    throw new Error("The page says no noindex: the indexing is closed until the launch.");
+  if (!noindex.test(html)) {
+    throw new Error("The page says no noindex: it must stay out of the search engines.");
   }
 }
 

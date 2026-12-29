@@ -8,9 +8,9 @@
 // 4G network, simulated), in the Chromium of Playwright, on the heaviest page of each kind (perf/weights.ts), three times, keeping
 // the median run as Lighthouse computes it (computeMedianRun: one slow or fast sample, on a busy machine, decides nothing). Each must hold
 // the budget of its kind (perf/budgets.ts): its performance score, its largest contentful paint, its total blocking time, its
-// cumulative layout shift, and a score of 100 in accessibility, in best practices and in SEO, but for the audit that the indexing
-// closed until phase 5 fails (D9). It prints what each page measures, writes the reports in lighthouse-results/, and exits with 1
-// when a budget does not hold.
+// cumulative layout shift, and a score of 100 in accessibility, in best practices and in SEO, but for the audit that a page kept out
+// of the indexing fails (D9: the page 404 and the pages of a language not yet published). It prints what each page measures, writes
+// the reports in lighthouse-results/, and exits with 1 when a budget does not hold.
 import { mkdirSync, writeFileSync } from "node:fs";
 import type { Server } from "node:http";
 import { join } from "node:path";
@@ -100,7 +100,7 @@ async function main(): Promise<number> {
       if (measured.cls > budget.cumulativeLayoutShift) fail(`cumulative layout shift ${measured.cls.toFixed(3)}, over its budget of ${budget.cumulativeLayoutShift}`);
       for (const category of categories.filter((name) => name !== "performance")) {
         const failed = (lhr.categories[category]?.auditRefs ?? [])
-          .filter((ref) => ref.weight > 0 && !closedIndexingAudits.includes(ref.id))
+          .filter((ref) => ref.weight > 0 && !closedIndexingAudits(kind).includes(ref.id))
           .map((ref) => lhr.audits[ref.id])
           .filter((audit) => audit !== undefined && audit.score !== null && audit.score < 1);
         for (const audit of failed) {

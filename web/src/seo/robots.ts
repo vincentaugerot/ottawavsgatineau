@@ -1,6 +1,6 @@
-// The text of robots.txt (task 4.12, src/pages/robots.txt.ts): while the indexing is closed (src/seo/indexing.ts, until the launch
-// of phase 5, D9), every crawler is asked to keep out of the whole site, and every page says noindex; once it is open, every path
-// is allowed and the file names the site map.
+// The text of robots.txt (task 4.12, src/pages/robots.txt.ts): once the indexing is open (src/seo/indexing.ts, since the
+// launch, D9), every path is allowed and the file names the site map; while it is closed, every crawler is asked to keep out of the
+// whole site, and every page says noindex.
 
 /** The path of the site map (src/pages/sitemap.xml.ts). */
 export const sitemapPath = "/sitemap.xml";

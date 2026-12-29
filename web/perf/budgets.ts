@@ -8,7 +8,7 @@
 // - its Lighthouse measure in mobile mode (a mid-range phone on a slow 4G network, simulated), on the heaviest page of each kind
 //   (scripts/lighthouse.ts, pnpm lighthouse): its performance score, and the thresholds of the Core Web Vitals that Google calls
 //   good: a largest contentful paint of 2.5 s at most, a total blocking time of 200 ms at most, a cumulative layout shift of 0.1 at
-//   most. Accessibility, best practices and SEO must score 100, but for the audit that the indexing closed until phase 5 fails.
+//   most. Accessibility, best practices and SEO must score 100, but for the audit that a page kept out of the indexing fails.
 //
 // Each weight is the one measured on 2026-11-27 (roadmap, task 4.12, « Résultat ») with about a fifth more, rounded: a page that
 // grows past it fails, and the task that makes it grow decides, raises the budget with its reason, or makes the page lighter (as the
@@ -77,8 +77,10 @@ export const budgets: Readonly<Record<PageKind, Budget>> = {
   root: { weight: { htmlKiB: 1, jsKiB: 0, cssKiB: 0, fontsKiB: 0, elements: 20 }, lighthouse: undefined },
 };
 
-/**
- * The audits of Lighthouse that the indexing closed until phase 5 fails by design (src/seo/indexing.ts, D9): every page says
- * noindex and robots.txt disallows the site. None once the launch opens the indexing.
- */
-export const closedIndexingAudits: readonly string[] = indexingOpen ? [] : ["is-crawlable"];
+/** The kinds of page that say noindex by design even once the indexing is open: those of a language not yet published, and the 404. */
+const neverIndexed: readonly PageKind[] = ["unpublished", "notFound"];
+
+/** The audits of Lighthouse that a page of this kind fails by design, because it says noindex (src/seo/indexing.ts, D9). */
+export function closedIndexingAudits(kind: PageKind): readonly string[] {
+  return indexingOpen && !neverIndexed.includes(kind) ? [] : ["is-crawlable"];
+}

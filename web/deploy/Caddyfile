@@ -5,7 +5,7 @@
 #   any other host (www, the address of Railway) is redirected there with its path, permanently;
 # - API_ORIGIN: the origin of the API, the only one that the pages call (Content-Security-Policy);
 # The site is open to every visitor since the repository went public (complement of D9 of 2026-12-04): no password. Its indexing
-# stays closed until the launch (task 5.15): every page says noindex and robots.txt keeps the crawlers out (web/src/seo/indexing.ts).
+# is open since the launch (task 5.15), but for the page 404 and the languages not yet published (web/src/seo/indexing.ts).
 {
 	admin off
 	persist_config off

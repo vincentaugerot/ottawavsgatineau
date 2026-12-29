@@ -7,9 +7,9 @@ import { breadcrumbData, jsonLdText, openGraphLocale, websiteData } from "../../
 const site = new URL("https://ottawavsgatineau.com");
 
 describe("the indexing", () => {
-  it("is closed until the launch of phase 5 (D9): no language may be indexed", () => {
-    expect(indexingOpen).toBe(false);
-    expect(indexable("fr")).toBe(false);
+  it("is open since the launch (D9, task 5.15): French may be indexed, English not until it is published", () => {
+    expect(indexingOpen).toBe(true);
+    expect(indexable("fr")).toBe(true);
     expect(indexable("en")).toBe(false);
   });
 });
