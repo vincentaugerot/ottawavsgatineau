@@ -4365,7 +4365,8 @@ HardSlice à l'épreuve : la branche protégée, `hardslice.yml` et `web.yml` re
 - **Les textes** du site et du `README.md` disent que l'anglais « viendra plus tard », et non plus « après le lancement ». La spec et D9 disent que le lancement n'attend pas 2027.
 - Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build` (112 pages), `test` (1 318 tests), `e2e` (188 tests), `lighthouse` (13 pages, chacune dans son budget) et `deployment:rehearse` (38 contrôles) : code 0.
 - HardSlice : poussé directement sur `main` à la demande du mainteneur ; aucun fichier protégé touché, aucune entrée au journal.
-- **Reste au mainteneur** : soumettre le plan du site à Google Search Console et à Bing Webmaster Tools, et relire, compléter et signer [`../operations/evaluation-vie-privee.md`](../operations/evaluation-vie-privee.md) avant la première inscription réelle.
+- **Fait par le mainteneur**, confirmé le 2026-12-30 : le plan du site soumis à Google Search Console et à Bing Webmaster Tools, et [`../operations/evaluation-vie-privee.md`](../operations/evaluation-vie-privee.md) complétée et approuvée.
+- **Reste au mainteneur** : signer le DPA de Railway (section 7 de l'évaluation) avant la première inscription réelle.
 
 #### Ce qui change les tâches suivantes
 

@@ -1,6 +1,6 @@
 # Évaluation des facteurs relatifs à la vie privée
 
-*Brouillon du 2 décembre 2026, écrit par un agent pour le mainteneur, qui le relit, complète les points marqués « à compléter », prend les mesures de la section 7, puis le date et le signe (section 8). Ce n'est pas un avis juridique.*
+*Écrite par un agent pour le mainteneur (brouillon du 2 décembre 2026), complétée puis approuvée par lui le 30 décembre 2026 (section 8). La section 7 dit ce qui est fait et ce qui reste à faire. Ce n'est pas un avis juridique.*
 
 La Loi sur la protection des renseignements personnels dans le secteur privé du Québec (art. 17) demande, avant de communiquer des renseignements personnels hors du Québec, d'évaluer les facteurs relatifs à la vie privée et de ne le faire que si l'évaluation conclut à une protection adéquate, sous une entente écrite qui tient compte de ses résultats. Ottawa vs Gatineau garde les inscriptions à sa liste d'attente aux États-Unis : cette évaluation est celle de cette communication. Elle suit les rubriques du guide de la Commission d'accès à l'information sur l'EFVP, à la mesure d'un petit projet.
 
@@ -11,7 +11,7 @@ La Loi sur la protection des renseignements personnels dans le secteur privé du
 - **Les communications hors du Québec** :
   1. la base de données de l'API, chez Railway, en Virginie (États-Unis) : les inscriptions ;
   2. les serveurs de l'API et du site, chez Railway, aux États-Unis : leurs journaux techniques ;
-  3. le routage de courriel de Cloudflare, qui fait suivre les messages écrits à `vie-privee@ottawavsgatineau.com` vers la boîte du mainteneur, hébergée par **[fournisseur, à compléter]**.
+  3. le routage de courriel de Cloudflare, qui fait suivre les messages écrits à `vie-privee@ottawavsgatineau.com` vers la boîte du mainteneur, hébergée par Google (Gmail). Google garde ses serveurs partout dans le monde et peut traiter un message hors du pays de la personne (https://policies.google.com/privacy/frameworks, lu le 30 décembre 2026) : ces messages sont donc tenus pour gardés hors du Québec.
 
 ## 2. Les renseignements
 
@@ -20,7 +20,7 @@ La Loi sur la protection des renseignements personnels dans le secteur privé du
 | Le courriel inscrit, sa langue (`fr` ou `en`), la version du texte de consentement accepté, l'instant de l'inscription | Base PostgreSQL, table `WaitlistSignups` | Faible : un courriel seul, sans nom, ni adresse IP, ni témoin, ni donnée financière ; le foyer décrit au simulateur n'y est jamais joint |
 | L'adresse IP, l'heure, la méthode, le chemin et le navigateur de chaque requête | Journaux HTTP de Railway (`@srcIp`, `@clientUa`), pour l'API et le site | Faible : des données techniques, gardées 7 jours (plan Hobby) ou 30 jours (plan Pro) d'après la documentation de Railway, jamais croisées avec la liste |
 | Le nom de chaque requête de l'application, sa durée et son issue | Journaux de l'API | Aucun renseignement personnel : `LoggingBehavior` ne journalise jamais le contenu d'une requête, ni le message d'une exception |
-| Le contenu d'un courriel écrit à `vie-privee@` (une demande d'accès, de retrait, une plainte) | Cloudflare, en transit, puis la boîte du mainteneur | Variable : ce que la personne choisit d'écrire |
+| Le contenu d'un courriel écrit à `vie-privee@` (une demande d'accès, de retrait, une plainte) | Cloudflare, en transit, puis la boîte Gmail du mainteneur | Variable : ce que la personne choisit d'écrire |
 
 Aucun renseignement sur un mineur n'est demandé ; rien ne sert à profiler, localiser ou identifier une personne (art. 8.1 : aucune technologie de ce genre).
 
@@ -36,12 +36,14 @@ Aucun renseignement sur un mineur n'est demandé ; rien ne sert à profiler, loc
 
 **Railway Corp.** héberge l'API, le site et la base (projet `canada`, région `us-east4`, en Virginie). Ce que disent ses documents, lus le 2 décembre 2026 :
 
-- Un avenant sur le traitement des données (DPA, https://railway.com/legal/dpa) complète ses conditions. Il **n'est pas automatique** : le client le remplit et le signe par DocuSign (section 14). Il mentionne les lois des États américains et les transferts hors de l'Europe ; il ne nomme pas le Québec.
+- Un avenant sur le traitement des données (DPA, https://railway.com/legal/dpa) complète ses conditions. Il **n'est pas automatique** : le client le remplit et le signe par DocuSign (section 14, relue le 30 décembre 2026). Il mentionne les lois des États américains et les transferts hors de l'Europe ; il ne nomme pas le Québec.
 - Le chiffrement : « Data in transit is end-to-end encrypted using the WireGuard protocol » et « Databases are encrypted at rest » (DPA, annexe C). Ses infrastructures tournent sur Google Cloud Platform (même annexe).
 - Railway est responsable pour son propre compte des données de compte et d'usage, dont les journaux d'activité (section 13).
 - Les journaux sont gardés 3 jours (gratuit), 7 jours (Trial, Hobby), 30 jours (Pro), jusqu'à 90 jours (Enterprise) (https://docs.railway.com/reference/logging).
 
 **Cloudflare** tient le DNS (sans mandataire : il ne voit pas le trafic du site) et le routage du courriel de `vie-privee@`.
+
+**Google** (Gmail) garde les messages reçus à `vie-privee@`, écrits par les personnes elles-mêmes. La liste d'attente n'y passe jamais.
 
 **Le régime juridique des États-Unis** : pas de loi fédérale générale de protection des renseignements personnels ; les autorités américaines peuvent, à certaines conditions, exiger l'accès aux données d'un fournisseur américain (FISA, art. 702 ; CLOUD Act), y compris hors des États-Unis. C'est le risque propre à la communication, que le chiffrement par le fournisseur ne supprime pas.
 
@@ -61,12 +63,12 @@ Les renseignements sont peu nombreux et peu sensibles, recueillis avec un consen
 
 ## 7. Les mesures à prendre avant la première inscription réelle
 
-1. **Signer le DPA de Railway** (https://railway.com/legal/dpa, DocuSign) et en garder une copie : c'est l'entente écrite de l'art. 17.
-2. **La double authentification** sur les comptes Railway, GitHub, Cloudflare et la boîte du mainteneur.
-3. **Un registre des incidents de confidentialité** (art. 3.8), tenu par le mainteneur hors du dépôt, même vide : la politique l'annonce.
-4. **Compléter la section 1** : le fournisseur de la boîte du mainteneur, et dire s'il garde les messages hors du Québec (presque toujours, pour une boîte grand public).
-5. **Refaire cette évaluation** si quelque chose change : un autre hébergeur ou une autre région, un renseignement de plus, un envoi de courriels (un service d'envoi serait une communication de plus), ou la fin de la liste.
+1. **À faire. Signer le DPA de Railway** (https://railway.com/legal/dpa, DocuSign) et en garder une copie : c'est l'entente écrite de l'art. 17.
+2. **La double authentification** sur les comptes Railway, GitHub, Cloudflare et la boîte du mainteneur. Railway, GitHub et Cloudflare : fait, confirmé par le mainteneur le 30 décembre 2026. Le reste se suit avec le registre, hors du dépôt.
+3. **Fait. Un registre des incidents de confidentialité** (art. 3.8), tenu par le mainteneur hors du dépôt, même vide : la politique l'annonce. Créé le 30 décembre 2026, sans incident.
+4. **Fait. Compléter la section 1** : le fournisseur de la boîte du mainteneur, et s'il garde les messages hors du Québec (Gmail, oui).
+5. **Ensuite, refaire cette évaluation** si quelque chose change : un autre hébergeur ou une autre région, un renseignement de plus, un envoi de courriels (un service d'envoi serait une communication de plus), ou la fin de la liste.
 
 ## 8. Approbation
 
-Évaluation relue et approuvée par Vincent Augerot, personne responsable de la protection des renseignements personnels, le **[date, à compléter]**.
+Évaluation approuvée par Vincent Augerot, personne responsable de la protection des renseignements personnels, le **30 décembre 2026**. Sa conclusion (section 6) vaut à la condition des mesures de la section 7 : la première, le DPA de Railway, reste à signer à cette date.
