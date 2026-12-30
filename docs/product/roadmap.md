@@ -4366,7 +4366,7 @@ HardSlice à l'épreuve : la branche protégée, `hardslice.yml` et `web.yml` re
 - Check : `bash scripts/check.sh`, code 0. `pnpm --dir web check`, `build` (112 pages), `test` (1 318 tests), `e2e` (188 tests), `lighthouse` (13 pages, chacune dans son budget) et `deployment:rehearse` (38 contrôles) : code 0.
 - HardSlice : poussé directement sur `main` à la demande du mainteneur ; aucun fichier protégé touché, aucune entrée au journal.
 - **Fait par le mainteneur**, confirmé le 2026-12-30 : le plan du site soumis à Google Search Console et à Bing Webmaster Tools, et [`../operations/evaluation-vie-privee.md`](../operations/evaluation-vie-privee.md) complétée et approuvée.
-- **Reste au mainteneur** : signer le DPA de Railway (section 7 de l'évaluation) avant la première inscription réelle.
+- **L'entente écrite avec Railway** (son DPA, section 7 de l'évaluation) : signée par le mainteneur le 2026-12-30.
 
 #### Ce qui change les tâches suivantes
 

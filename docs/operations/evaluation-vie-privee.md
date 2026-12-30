@@ -63,7 +63,7 @@ Les renseignements sont peu nombreux et peu sensibles, recueillis avec un consen
 
 ## 7. Les mesures à prendre avant la première inscription réelle
 
-1. **À faire. Signer le DPA de Railway** (https://railway.com/legal/dpa, DocuSign) et en garder une copie : c'est l'entente écrite de l'art. 17.
+1. **Fait. Signer le DPA de Railway** (https://railway.com/legal/dpa, DocuSign) et en garder une copie, hors du dépôt : c'est l'entente écrite de l'art. 17. Signé par le mainteneur le 30 décembre 2026.
 2. **La double authentification** sur les comptes Railway, GitHub, Cloudflare et la boîte du mainteneur. Railway, GitHub et Cloudflare : fait, confirmé par le mainteneur le 30 décembre 2026. Le reste se suit avec le registre, hors du dépôt.
 3. **Fait. Un registre des incidents de confidentialité** (art. 3.8), tenu par le mainteneur hors du dépôt, même vide : la politique l'annonce. Créé le 30 décembre 2026, sans incident.
 4. **Fait. Compléter la section 1** : le fournisseur de la boîte du mainteneur, et s'il garde les messages hors du Québec (Gmail, oui).
@@ -71,4 +71,4 @@ Les renseignements sont peu nombreux et peu sensibles, recueillis avec un consen
 
 ## 8. Approbation
 
-Évaluation approuvée par Vincent Augerot, personne responsable de la protection des renseignements personnels, le **30 décembre 2026**. Sa conclusion (section 6) vaut à la condition des mesures de la section 7 : la première, le DPA de Railway, reste à signer à cette date.
+Évaluation approuvée par Vincent Augerot, personne responsable de la protection des renseignements personnels, le **30 décembre 2026**. Sa conclusion (section 6) vaut à la condition des mesures de la section 7, dont le DPA de Railway, signé le même jour.
