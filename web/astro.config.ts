@@ -14,7 +14,7 @@ export default defineConfig({
     defaultLocale,
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
-  // No request to a third party: no prefetch nor telemetry script, the fonts served by the site.
+  // No prefetch nor telemetry script, the fonts served by the site: the script of src/seo/audience.ts is the only third-party request.
   prefetch: false,
   devToolbar: { enabled: false },
   vite: {

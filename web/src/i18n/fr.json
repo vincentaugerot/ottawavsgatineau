@@ -330,13 +330,15 @@
       "simulator": "Le simulateur ne vous demande ni nom ni courriel. Le foyer que vous décrivez est dans l’adresse de la page, que le navigateur envoie à l’API pour calculer la comparaison : l’API ne l’enregistre pas dans sa base de données.",
       "waitlist": "La liste d’attente garde, seulement si vous vous y inscrivez : votre courriel, la langue de l’annonce, la version du texte de consentement que vous avez accepté et le moment de votre inscription. Rien d’autre : ni nom, ni adresse IP, ni témoin.",
       "history": "Votre navigateur garde vos cinq dernières simulations, celles que vous avez comparées, pour que vous puissiez les relancer d’un clic : le foyer, sa description et le moment du calcul. Elles restent sur votre appareil, le site ne les reçoit pas, et le bouton « Effacer l’historique » du simulateur les supprime, comme l’effacement des données du site dans votre navigateur.",
-      "cookies": "Le site ne dépose aucun témoin, n’affiche aucune publicité, ne mesure pas son audience et ne charge aucune ressource d’un tiers, ni police ni script.",
+      "cookies": "Le site ne dépose aucun témoin et n’affiche aucune publicité. Il ne charge qu’une ressource d’ailleurs, le script qui compte les visites : ses polices et ses autres scripts sont des fichiers du site.",
+      "audience": "Les visites sont comptées avec SideHub, un outil du même éditeur. Pour chaque page vue, il enregistre le moment, l’adresse de la page sans ce qui suit le « ? », donc sans le foyer que vous décrivez, le site d’où vous venez, le type de votre appareil et de votre navigateur, et le pays, la région et la ville approximative que votre adresse IP indique. Rien n’est gardé dans votre navigateur. Votre adresse IP sert aussi à ne vous compter qu’une fois par jour : elle n’est pas enregistrée avec ces chiffres, et ils ne sont jamais reliés à la liste d’attente.",
       "logs": "Comme tout serveur, ceux du site et de l’API gardent des journaux techniques (l’heure et l’adresse de chaque page ou requête) pour leur fonctionnement et leur sécurité. L’API ne journalise jamais le contenu d’une inscription."
     },
     "purpose": {
       "heading": "Pourquoi",
       "p1": "Votre courriel ne sert qu’à une chose : vous annoncer la sortie du rapport détaillé, une seule fois, dans la langue choisie. Aucun courriel ne vous est envoyé avant, ni pour confirmer l’inscription.",
-      "p2": "Il n’est ni vendu, ni loué, ni prêté, ni utilisé pour une infolettre, une publicité ou un profil. Une autre fin demanderait un nouveau consentement."
+      "p2": "Il n’est ni vendu, ni loué, ni prêté, ni utilisé pour une infolettre, une publicité ou un profil. Une autre fin demanderait un nouveau consentement.",
+      "p3": "Les chiffres de visite servent à savoir combien de personnes viennent sur le site et quelles pages elles lisent. Ils ne servent ni à vous reconnaître d’un jour à l’autre, ni à une publicité, ni à un profil."
     },
     "consent": {
       "heading": "Votre consentement",
@@ -347,11 +349,13 @@
     "storage": {
       "heading": "Où et comment vos renseignements sont gardés",
       "p1": "L’inscription est envoyée chiffrée (HTTPS) puis gardée dans la base de données de l’API, chez son hébergeur infonuagique, Railway, sur des serveurs situés aux États-Unis, en Virginie, donc hors du Québec et du Canada. Elle voyage aussi chiffrée entre l’API et sa base. Seule la personne responsable y a accès.",
-      "p2": "Une adresse déjà inscrite reçoit la même réponse qu’une nouvelle : le formulaire ne dit à personne si une adresse est sur la liste, et une nouvelle inscription ne change pas la première."
+      "p2": "Une adresse déjà inscrite reçoit la même réponse qu’une nouvelle : le formulaire ne dit à personne si une adresse est sur la liste, et une nouvelle inscription ne change pas la première.",
+      "p3": "Les chiffres de visite sont gardés chez le même hébergeur, Railway, sur des serveurs situés aux Pays-Bas, donc eux aussi hors du Québec et du Canada."
     },
     "retention": {
       "heading": "Combien de temps",
-      "p1": "Votre inscription est gardée jusqu’à l’annonce du rapport détaillé, puis supprimée, ou jusqu’à ce que vous retiriez votre consentement. Si le rapport détaillé ne voit pas le jour, la liste entière est supprimée."
+      "p1": "Votre inscription est gardée jusqu’à l’annonce du rapport détaillé, puis supprimée, ou jusqu’à ce que vous retiriez votre consentement. Si le rapport détaillé ne voit pas le jour, la liste entière est supprimée.",
+      "p2": "Les chiffres de visite, sans nom ni adresse IP, sont gardés tant que le site compte ses visites avec cet outil."
     },
     "rights": {
       "heading": "Vos droits",

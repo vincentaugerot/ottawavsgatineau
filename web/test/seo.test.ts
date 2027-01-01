@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { kindOf, notFoundPath } from "../perf/kinds.ts";
 import { locales, messagesOf, pathOf, type Locale } from "../src/i18n/index.ts";
 import { published } from "../src/i18n/locales.ts";
+import { audienceScript } from "../src/seo/audience.ts";
 import { indexingOpen } from "../src/seo/indexing.ts";
 import { robotsText } from "../src/seo/robots.ts";
 import { attributesOf, dist, fileOf, filesOf, pageAt, textOf, unescapeHtml } from "./dist.ts";
@@ -150,7 +151,7 @@ describe("the page 404", () => {
     expect(textOf(html())).toContain(t.notFound.heading);
     expect(html()).toContain('<meta name="robots" content="noindex">');
     expect(attributesOf(html(), "link").filter((link) => link.rel === "canonical" || link.rel === "alternate")).toEqual([]);
-    expect(html()).not.toMatch(/<script\b/);
+    expect(attributesOf(html(), "script").map((script) => script.src)).toEqual([audienceScript]);
   });
 
   it("leads to each page of the navigation and to the policy, with absolute links, since it answers at any path", () => {

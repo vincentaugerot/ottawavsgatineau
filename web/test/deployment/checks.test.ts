@@ -10,7 +10,7 @@ const deployment: Deployment = {
   otherOrigins: ["https://other.example"],
 };
 
-const policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.example; frame-ancestors 'none'";
+const policy = "default-src 'self'; script-src 'self' https://stats.sidehub.io; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.example https://stats.sidehub.io; frame-ancestors 'none'";
 const pagePaths = ["/fr/", "/fr/foyers-types/", "/fr/foyers-types/personne-seule/", "/fr/methode/", "/fr/methode/sources/"];
 
 /** What a deployment answers, as the server of web/deploy/Caddyfile and the API answer it; each defect changes one answer. */
@@ -34,7 +34,7 @@ const sound: Behaviour = {
   notFoundPage: '<html><head><meta name="robots" content="noindex"></head></html>',
   robots: "User-agent: *\nAllow: /\n\nSitemap: https://site.example/sitemap.xml\n",
   policy,
-  page: '<html><head><link rel="stylesheet" href="/_astro/Layout.abc.css"><script type="module" src="/_astro/Simulator.def.js"></script></head></html>',
+  page: '<html><head><link rel="stylesheet" href="/_astro/Layout.abc.css"><script type="module" src="/_astro/Simulator.def.js"></script><script defer src="https://stats.sidehub.io/83p34mrdvk.js"></script></head></html>',
   otherHostRedirect: true,
   healthRedirected: false,
   allowOrigin: (origin) => (origin === "https://site.example" ? origin : null),
@@ -176,13 +176,28 @@ describe("the verification of a deployment", () => {
   it("fails a content security policy that runs the scripts of another origin", async () => {
     const failures = await failuresOf({ policy: policy.replace("script-src 'self'", "script-src 'self' https://static.cloudflareinsights.com") });
 
-    expect(failures[0]?.detail).toBe("The content security policy allows scripts beyond the site: 'self' https://static.cloudflareinsights.com.");
+    expect(failures[0]?.detail).toBe("The content security policy allows scripts beyond the site: 'self' https://static.cloudflareinsights.com https://stats.sidehub.io.");
   });
 
   it("fails a page that loads a script of a third party", async () => {
     const failures = await failuresOf({ page: sound.page.replace("</head>", '<script src="https://static.cloudflareinsights.com/beacon.min.js"></script></head>') });
 
     expect(failures[0]?.detail).toBe("The page loads a script of https://static.cloudflareinsights.com.");
+  });
+
+  it("fails a page that does not count its visits, and a policy that refuses it", async () => {
+    const page = await failuresOf({ page: sound.page.replace(/<script defer[^>]*><\/script>/, "") });
+    expect(page[0]?.detail).toBe("The page does not load the script that counts the visits.");
+
+    for (const refused of [policy.replace("script-src 'self' https://stats.sidehub.io", "script-src 'self'"), policy.replace(" https://stats.sidehub.io; frame", "; frame")]) {
+      expect((await failuresOf({ policy: refused }))[0]?.detail).toBe("The content security policy refuses the measure of the audience at https://stats.sidehub.io.");
+    }
+  });
+
+  it("fails another script of the origin that counts the visits", async () => {
+    const failures = await failuresOf({ page: sound.page.replace("</head>", '<script src="https://stats.sidehub.io/other.js"></script></head>') });
+
+    expect(failures[0]?.detail).toBe("The page loads a script of https://stats.sidehub.io.");
   });
 
   it("fails every page of the site map that says noindex", async () => {
@@ -235,7 +250,7 @@ describe("the pages that the verification reads", () => {
   });
 
   it("reads the sources of a directive of a content security policy", () => {
-    expect(cspSources(policy, "connect-src")).toEqual(["'self'", "https://api.example"]);
+    expect(cspSources(policy, "connect-src")).toEqual(["'self'", "https://api.example", "https://stats.sidehub.io"]);
     expect(cspSources(policy, "img-src")).toEqual([]);
   });
 });

@@ -8,6 +8,7 @@ import { assumptionPoints } from "../src/beyond-money/links.ts";
 import { readReferenceCases } from "../src/method/cases.ts";
 import { cashFlow, posteOf, postes } from "../src/method/postes.ts";
 import { archetypePathOf, cityPathOf, locales, messagesOf, neighbourhoodPathOf, pages, pairPathOf, pathOf, sourcesPathOf, toConfirmAnchor, toConfirmHref, type Locale, type Page } from "../src/i18n/index.ts";
+import { audienceScript } from "../src/seo/audience.ts";
 import { indexable } from "../src/seo/indexing.ts";
 import { notFoundPath } from "../perf/kinds.ts";
 import { attributesOf, dist, fileOf, filesOf, pageAt, textOf } from "./dist.ts";
@@ -92,14 +93,14 @@ describe("the built site", () => {
     }
   });
 
-  it("requests nothing from a third party: every resource is a file of the site", () => {
+  it("requests nothing from a third party but the script that counts the visits: every other resource is a file of the site", () => {
     for (const file of htmlFiles) {
       const html = readFileSync(file, "utf8");
       const resources = [
         ...attributesOf(html, "script").map((attributes) => attributes.src),
         ...attributesOf(html, "img").map((attributes) => attributes.src),
         ...attributesOf(html, "link").filter((attributes) => !["canonical", "alternate"].includes(attributes.rel ?? "")).map((attributes) => attributes.href),
-      ].filter((value): value is string => value !== undefined);
+      ].filter((value): value is string => value !== undefined && value !== audienceScript);
       for (const resource of resources) {
         expect(resource, relative(dist, file)).toMatch(/^\/(?!\/)/);
         expect(existsSync(fileOf(resource)), `${relative(dist, file)}: ${resource}`).toBe(true);
@@ -109,6 +110,13 @@ describe("the built site", () => {
       const css = readFileSync(file, "utf8");
       expect(css, relative(dist, file)).not.toMatch(/url\(\s*["']?(https?:)?\/\//);
       expect(css, relative(dist, file)).not.toMatch(/@import/);
+    }
+  });
+
+  it("counts the visits once on every page, but on the root, which only leads to /fr/", () => {
+    for (const file of htmlFiles) {
+      const scripts = attributesOf(readFileSync(file, "utf8"), "script").filter((attributes) => attributes.src === audienceScript);
+      expect(scripts.length, relative(dist, file)).toBe(file === fileOf("/") ? 0 : 1);
     }
   });
 
@@ -736,12 +744,12 @@ describe("the English page of the sources", () => {
 describe("the French privacy policy", () => {
   const html = (): string => pageAt(pathOf("privacy", "fr"));
 
-  it("has its title, its description, its heading and no script", () => {
+  it("has its title, its description, its heading and no script of its own", () => {
     expect(html()).toContain(`<title>${fr.privacy.title}</title>`);
     expect(html()).toContain(`<meta name="description" content="${fr.privacy.description}">`);
     expect(textOf(html())).toContain(fr.privacy.heading);
-    // No script but data: its structured data (task 4.12).
-    expect(html()).not.toMatch(/<script\b(?![^>]*type="application\/(ld\+)?json")/);
+    // No script but data, its structured data (task 4.12), and the one of every page, which counts the visits.
+    expect(html().replace(`src="${audienceScript}"`, 'type="application/json"')).not.toMatch(/<script\b(?![^>]*type="application\/(ld\+)?json")/);
     expect(html()).not.toContain("<form");
   });
 
@@ -760,10 +768,14 @@ describe("the French privacy policy", () => {
       fr.privacy.collected.history,
       fr.privacy.collected.waitlist,
       fr.privacy.collected.cookies,
+      fr.privacy.collected.audience,
       fr.privacy.purpose.p1,
+      fr.privacy.purpose.p3,
       fr.privacy.consent.p1,
       fr.privacy.storage.p2,
+      fr.privacy.storage.p3,
       fr.privacy.retention.p1,
+      fr.privacy.retention.p2,
       fr.privacy.rights.p2,
       fr.privacy.incidents.p1,
     ]) {

@@ -69,7 +69,8 @@ export const budgets: Readonly<Record<PageKind, Budget>> = {
   // The heaviest page of the site since task 5.14a (90.7 KiB, 9 508 elements measured): every source of the year and every citation,
   // folded. Past its total blocking time, it is cut by authority, one page each with the same anchors, never given a higher threshold.
   sources: { weight: { htmlKiB: 110, jsKiB: 0, cssKiB: 11, fontsKiB, elements: 11500 }, lighthouse: mobile },
-  privacy: { weight: { htmlKiB: 5, jsKiB: 0, cssKiB: 6, fontsKiB, elements: 200 }, lighthouse: mobile },
+  // Its HTML raised from 5 to 6 KiB on 2027-01-01 (5.1 KiB measured): what the measure of the audience records, where and how long.
+  privacy: { weight: { htmlKiB: 6, jsKiB: 0, cssKiB: 6, fontsKiB, elements: 200 }, lighthouse: mobile },
   // The pages of a language not yet published: the layout alone, and the script of the details on those of a household archetype or
   // of a pair, which their component writes.
   unpublished: { weight: { htmlKiB: 3, jsKiB: 0.5, cssKiB: 11, fontsKiB, elements: 120 }, lighthouse: mobile },

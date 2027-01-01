@@ -110,7 +110,7 @@ Pas à pas, pour refaire la base :
    pnpm --dir web deployment:verify
    ```
 
-   Elle contrôle le site ouvert sans mot de passe, chaque sorte de page (son statut, sa compression, ses en-têtes, ouverte à l'indexation, aucun script d'un tiers), la page 404, son statut et son `noindex`, la racine, HTTPS, les redirections et le contrôle de santé sur chaque autre hôte, `robots.txt` et le plan du site qu'il nomme, puis l'API (sa santé, CORS pour l'origine du site et pour aucune autre, le prévol de `POST /waitlist`, un 400 de `POST /waitlist` qui n'écrit rien), puis dans Chromium chaque sorte de page sans violation de sa politique de contenu et le simulateur qui calcule par l'API. `VERIFY_BROWSER=0` laisse Chromium de côté.
+   Elle contrôle le site ouvert sans mot de passe, chaque sorte de page (son statut, sa compression, ses en-têtes, ouverte à l'indexation, aucun script d'un tiers hors celui qui compte les visites), la page 404, son statut et son `noindex`, la racine, HTTPS, les redirections et le contrôle de santé sur chaque autre hôte, `robots.txt` et le plan du site qu'il nomme, puis l'API (sa santé, CORS pour l'origine du site et pour aucune autre, le prévol de `POST /waitlist`, un 400 de `POST /waitlist` qui n'écrit rien), puis dans Chromium chaque sorte de page sans violation de sa politique de contenu et le simulateur qui calcule par l'API. `VERIFY_BROWSER=0` laisse Chromium de côté.
 
 3. **Une vérification à la main, une seule fois** : que le proxy de Railway réécrit bien `X-Forwarded-For` devant cette API comme devant celle de SideHub. Envoyer 130 requêtes d'une même machine en écrivant à chacune une adresse différente dans l'en-tête :
 

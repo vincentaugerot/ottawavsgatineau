@@ -5,6 +5,7 @@
 // scripts/rehearse-deployment.ts on the two images started on this machine. Each check gives its verdict and what it read: none
 // stops the others.
 import { kindOf, type PageKind } from "../../perf/kinds.ts";
+import { audienceOrigin, audienceScript } from "../../src/seo/audience.ts";
 
 /** What a deployment is: the origins of the site and of the API, and the hosts redirected to the site. */
 export interface Deployment {
@@ -91,7 +92,7 @@ export async function verifyDeployment(deployment: Deployment, fetch: Fetch): Pr
       expectConnectSrc(response.headers.get("content-security-policy") ?? "", deployment.api);
       expectIndexable(response, html);
       expectNoThirdPartyScript(html, deployment.site);
-      return "200, compressed, its headers, open to indexing, no script of a third party";
+      return "200, compressed, its headers, open to indexing, its only third-party script the one that counts the visits";
     });
   }
 
@@ -277,7 +278,10 @@ function expectConnectSrc(policy: string, api: string): void {
   if (!sources.includes(new URL(api).origin)) {
     throw new Error(`The content security policy lets a page call ${sources.join(" ") || "nothing"}, not the API at ${api}.`);
   }
-  if (cspSources(policy, "script-src").some((source) => source !== "'self'")) {
+  if (!sources.includes(audienceOrigin) || !cspSources(policy, "script-src").includes(audienceOrigin)) {
+    throw new Error(`The content security policy refuses the measure of the audience at ${audienceOrigin}.`);
+  }
+  if (cspSources(policy, "script-src").some((source) => source !== "'self'" && source !== audienceOrigin)) {
     throw new Error(`The content security policy allows scripts beyond the site: ${cspSources(policy, "script-src").join(" ")}.`);
   }
 }
@@ -298,10 +302,14 @@ function expectNoindex(html: string): void {
   }
 }
 
+/** No script of another origin but the one that counts the visits, which every page loads. */
 function expectNoThirdPartyScript(html: string, site: string): void {
+  if (!html.includes(`src="${audienceScript}"`)) {
+    throw new Error("The page does not load the script that counts the visits.");
+  }
   for (const match of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)) {
     const source = new URL(match[1] ?? "", site);
-    if (source.origin !== new URL(site).origin) {
+    if (source.origin !== new URL(site).origin && source.href !== audienceScript) {
       throw new Error(`The page loads a script of ${source.origin}.`);
     }
   }

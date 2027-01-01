@@ -2,7 +2,8 @@
 // The common layout of every page (docs/design/maquette/, theme Sport since 2026-12-07, docs/design/pistes/sport/): the notice of
 // independence (spec, section 6) and the bar with the wordmark and the navigation, one ink slab, the main content, then the footer:
 // « Estimation, pas un avis fiscal » set large, the edition of the data, read from the API at build time, and the link to the
-// privacy policy (task 4.11). The fonts are files of the site: no request to a third party.
+// privacy policy (task 4.11). The fonts are files of the site; the script that counts the visits is the only resource of another
+// origin (src/seo/audience.ts).
 // Its head (task 4.12): the title and the description of the page, its canonical address and its alternates in every language
 // (hreflang), noindex while the indexing is closed (src/seo/indexing.ts) or its language not published, the same title and
 // description for a link shared (Open Graph), and its structured data (src/seo/structured-data.ts): the site on the home page,
@@ -18,6 +19,7 @@ import { shortFingerprint, siteEdition } from "../api/edition.ts";
 import { formatDate } from "../format/canadian.ts";
 import { locales, messagesOf, pathOf, type Locale, type Page } from "../i18n/index.ts";
 import { published } from "../i18n/locales.ts";
+import { audienceScript } from "../seo/audience.ts";
 import { indexable } from "../seo/indexing.ts";
 import { breadcrumbData, jsonLdText, openGraphLocale, websiteData, type Crumb } from "../seo/structured-data.ts";
 
@@ -93,6 +95,7 @@ const homePath = pathOf("home", locale);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {structuredData !== undefined && <script type="application/ld+json" set:html={jsonLdText(structuredData)} />}
     {preloadedFonts.map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <script is:inline defer src={audienceScript}></script>
   </head>
   <body>
     <a class="skip" href="#contenu">{t.skipToContent}</a>

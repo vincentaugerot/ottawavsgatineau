@@ -3,6 +3,7 @@
 // the browser alone, silently), and the simulator of the home page computes the first household type through the API of the
 // deployment, whose origin the policy and CORS allow.
 import { chromium } from "@playwright/test";
+import { audienceOrigin } from "../../src/seo/audience.ts";
 import type { CheckResult, Deployment } from "./checks.ts";
 
 /** Opens each page in Chromium, and the home page with the query of its first household type. */
@@ -17,6 +18,8 @@ export async function verifyInBrowser(deployment: Deployment, paths: readonly st
       (window as unknown as { cspViolations: string[] }).cspViolations = violations;
       document.addEventListener("securitypolicyviolation", (event) => violations.push(`${event.effectiveDirective} refused ${event.blockedURI || "inline"}`));
     });
+    // The visits of this verification are not those of a reader: they stop here, once the policy has let them out.
+    await context.route((url) => url.origin === audienceOrigin && !url.pathname.endsWith(".js"), (route) => route.abort());
     const page = await context.newPage();
     const violations = async (): Promise<string[]> => page.evaluate(() => (window as unknown as { cspViolations: string[] }).cspViolations);
 

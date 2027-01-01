@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { gzipSync } from "node:zlib";
 import { kindOf, type PageKind } from "./kinds.ts";
+import { audienceScript } from "../src/seo/audience.ts";
 
 /** What one page of the site weighs, in bytes. */
 export interface PageWeight {
@@ -85,7 +86,10 @@ function attributeValues(html: string, tag: RegExp, attribute: string): string[]
   return [...html.matchAll(tag)].map((match) => new RegExp(`\\b${attribute}="([^"]+)"`).exec(match[0])?.[1]).filter((value): value is string => value !== undefined);
 }
 
-/** The scripts that a page loads, each module with every module it imports, statically or not, each once. */
+/**
+ * The scripts of the site that a page loads, each module with every module it imports, statically or not, each once. The script of
+ * the measure of the audience, of another origin, is no file of dist/: about 5 KiB compressed, which Lighthouse counts.
+ */
 function scriptsOf(dist: string, html: string): string[] {
   const seen = new Set<string>();
   const visit = (path: string): void => {
@@ -98,7 +102,7 @@ function scriptsOf(dist: string, html: string): string[] {
       visit(new URL(match[1] ?? "", `http://site${path}`).pathname);
     }
   };
-  attributeValues(html, /<script\b[^>]*\bsrc="[^"]+"[^>]*>/g, "src").forEach(visit);
+  attributeValues(html, /<script\b[^>]*\bsrc="[^"]+"[^>]*>/g, "src").filter((path) => path !== audienceScript).forEach(visit);
   return [...seen];
 }
 

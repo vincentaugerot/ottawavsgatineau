@@ -1,6 +1,6 @@
 # Évaluation des facteurs relatifs à la vie privée
 
-*Écrite par un agent pour le mainteneur (brouillon du 2 décembre 2026), complétée puis approuvée par lui le 30 décembre 2026 (section 8). La section 7 dit ce qui est fait et ce qui reste à faire. Ce n'est pas un avis juridique.*
+*Écrite par un agent pour le mainteneur (brouillon du 2 décembre 2026), complétée puis approuvée par lui le 30 décembre 2026 (section 8). La section 7 dit ce qui est fait et ce qui reste à faire. La section 9, du 1er janvier 2027, ajoute la mesure d'audience ; elle n'est pas couverte par l'approbation de la section 8. Ce n'est pas un avis juridique.*
 
 La Loi sur la protection des renseignements personnels dans le secteur privé du Québec (art. 17) demande, avant de communiquer des renseignements personnels hors du Québec, d'évaluer les facteurs relatifs à la vie privée et de ne le faire que si l'évaluation conclut à une protection adéquate, sous une entente écrite qui tient compte de ses résultats. Ottawa vs Gatineau garde les inscriptions à sa liste d'attente aux États-Unis : cette évaluation est celle de cette communication. Elle suit les rubriques du guide de la Commission d'accès à l'information sur l'EFVP, à la mesure d'un petit projet.
 
@@ -72,3 +72,39 @@ Les renseignements sont peu nombreux et peu sensibles, recueillis avec un consen
 ## 8. Approbation
 
 Évaluation approuvée par Vincent Augerot, personne responsable de la protection des renseignements personnels, le **30 décembre 2026**. Sa conclusion (section 6) vaut à la condition des mesures de la section 7, dont le DPA de Railway, signé le même jour.
+
+## 9. Mise à jour du 1er janvier 2027 : la mesure d'audience
+
+*Écrite par un agent à la demande du mainteneur, qui a décidé la mesure et sa mise en ligne le même jour. Elle répond au point 5 de la section 7 : un renseignement de plus est recueilli. Les sections 1 à 8 restent celles du 30 décembre 2026 : là où elles disent que rien d'autre n'est recueilli, celle-ci les complète.*
+
+**Le projet.** Compter les visites du site, pour savoir combien de personnes viennent, d'où, et quelles pages elles lisent. L'outil est SideHub, du même éditeur, hébergé chez Railway.
+
+**Les renseignements.**
+
+| Renseignement | Où | Sensibilité |
+|---|---|---|
+| Pour chaque page vue : le moment, l'adresse de la page sans ce qui suit le « ? » (donc sans le foyer décrit), le nom du site de provenance, le type d'appareil, de système et de navigateur | Base de la mesure d'audience de SideHub | Faible : sans nom, courriel ni témoin |
+| Le pays, la région et la ville approximative, déduits de l'adresse IP | La même base | Faible à moyenne : un lieu approximatif, celui du fournisseur d'accès, relié à aucun nom |
+| Une empreinte du visiteur, calculée avec son adresse IP et son navigateur, renouvelée chaque jour | La même base | Faible : elle compte une personne une fois par jour et ne la reconnaît pas le lendemain |
+| L'adresse IP | Lue à l'arrivée, jamais écrite dans la base de la mesure ni dans les journaux de sa passerelle ; elle peut figurer dans les journaux HTTP de Railway, comme pour le site (section 2) | Faible |
+
+**La communication hors du Québec.** Les serveurs et la base de la mesure sont chez Railway aux Pays-Bas (`europe-west4`), dans le même compte que le reste du projet : le DPA signé le 30 décembre 2026 est celui de ce compte. Les Pays-Bas appliquent le Règlement général sur la protection des données. Railway reste une entreprise américaine : ce que dit la section 4 du régime des États-Unis vaut aussi ici.
+
+**Le cycle de vie.** Le script nettoie l'adresse dans le navigateur avant l'envoi et n'écrit rien dans le navigateur. Les chiffres ne sont jamais reliés à la liste d'attente ni vendus. Ils sont lus par le mainteneur et les membres de son espace SideHub, et gardés tant que le site est mesuré ; retirer le site de SideHub les efface.
+
+**Les risques.**
+
+| Risque | Probabilité | Gravité | Ce qui le réduit |
+|---|---|---|---|
+| Reconnaître une personne par le croisement de la ville, de l'appareil et des pages | Faible | Faible | Ni nom ni identifiant durable, une empreinte renouvelée chaque jour, aucun lien avec la liste d'attente |
+| Le foyer décrit part avec l'adresse de la page | Très faible | Moyenne | L'adresse est coupée au « ? » dans le navigateur |
+| Accès non autorisé à la base | Faible | Faible | Base sur le réseau privé de Railway, double authentification des comptes |
+
+**À trancher par le mainteneur.**
+
+1. **La région et la ville.** L'article 8.1 de la Loi demande d'informer la personne, et des moyens d'activer la fonction, quand une technologie permet de la localiser. La lecture proposée ici est qu'une ville approximative, comptée en totaux et sans identité, n'en est pas une, et la politique de confidentialité l'annonce. Cette lecture n'a pas été vérifiée par un juriste. Ne plus enregistrer que le pays lèverait la question.
+2. **La durée.** Aucune limite n'est fixée à ce jour, hors du retrait du site.
+
+**Conclusion proposée.** Les renseignements ajoutés sont peu sensibles et ne désignent personne. La protection est adéquate, sous réserve des deux points ci-dessus.
+
+**Approbation.** Pas encore donnée : elle sera datée ici après la relecture de Vincent Augerot.

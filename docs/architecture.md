@@ -331,6 +331,12 @@ GitHub Actions est gratuit dans la limite des minutes du forfait tant que le dé
 - **Restent exclues** la page 404, la racine et les pages d'une langue pas encore publiée (l'anglais).
 - **Le lancement n'attend pas les données de 2027** (tâches 5.3 à 5.12), au contraire de ce que disait D10 : le site montre 2026, et passe à 2027 quand l'année est complète (tâche 5.12).
 
+**Complément du 1er janvier 2027 : les visites comptées par SideHub, sans témoin.** Décision du mainteneur. Il remplace, pour ce qu'il nomme, le point « Pas de Cloudflare Web Analytics en v1 » du complément du 28 novembre 2026 :
+- **La mesure est celle de SideHub** (page Audience), un outil du mainteneur, hébergé chez Railway aux Pays-Bas. Les journaux de Caddy ne disaient ni les pages lues ni la provenance des visites. Cloudflare Web Analytics reste écarté.
+- **Un script et un seul vient d'une autre origine**, `https://stats.sidehub.io/83p34mrdvk.js` (`web/src/seo/audience.ts`), sur chaque page. La politique de contenu nomme son origine, pour les scripts et les appels. Les tests des pages et la vérification d'un déploiement acceptent cette adresse exacte, et refusent toujours tout autre script d'un tiers.
+- **Le foyer décrit ne part jamais** : le script retire de l'adresse, dans le navigateur, tout ce qui suit le « ? ». Il ne garde rien dans le navigateur et n'envoie que depuis les domaines du site. La vérification d'un déploiement arrête ses propres visites.
+- **Ce qui est enregistré** : le moment, la page, le site de provenance, le type d'appareil et de navigateur, le pays, la région et la ville approximative déduits de l'adresse IP, sans cette adresse. La politique de confidentialité le dit, et l'évaluation des facteurs relatifs à la vie privée est mise à jour (`docs/operations/evaluation-vie-privee.md`, section 9).
+
 ## D10. L'année et les langues
 
 - **2026 d'abord** : toutes ses sources sont publiées et les oracles officiels la couvrent. **2027**, l'année d'arrivée du mainteneur, s'ajoute avant le lancement comme première mise à jour annuelle : elle prouve le processus avant que le site soit public. Le modèle accepte plusieurs années dès le départ.

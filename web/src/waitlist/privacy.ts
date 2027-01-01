@@ -51,17 +51,17 @@ function bodyOf(section: Section, consent: WaitlistConsent, context: PrivacyCont
     case "responsible":
       return paragraphs([p.responsible.p1, p.responsible.p2]);
     case "collected":
-      return paragraphs([p.collected.simulator, p.collected.history, p.collected.waitlist, p.collected.cookies, p.collected.logs]);
+      return paragraphs([p.collected.simulator, p.collected.history, p.collected.waitlist, p.collected.cookies, p.collected.audience, p.collected.logs]);
     case "purpose":
-      return paragraphs([p.purpose.p1, p.purpose.p2]);
+      return paragraphs([p.purpose.p1, p.purpose.p2, p.purpose.p3]);
     case "consent":
       return `${paragraphs([p.consent.p1])}<p>${esc(p.consent.current.replace("{version}", consent.version))}</p>
 <blockquote class="pv-consent" data-consent-version="${esc(consent.version)}"><p>${esc(consentTextOf(consent, context.language))}</p></blockquote>
 ${paragraphs([p.consent.p2])}`;
     case "storage":
-      return paragraphs([p.storage.p1, p.storage.p2]);
+      return paragraphs([p.storage.p1, p.storage.p2, p.storage.p3]);
     case "retention":
-      return paragraphs([p.retention.p1]);
+      return paragraphs([p.retention.p1, p.retention.p2]);
     case "rights":
       return paragraphs([p.rights.p1, p.rights.p2]);
     case "incidents":

@@ -20,9 +20,10 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 		# The scripts of the site are files of its own (no inline script: the JSON blocks of a page are data, never run); Astro inlines
-		# its small style sheets, hence 'unsafe-inline' for the styles alone; the fonts are files of the site; the API is the only
-		# other origin a page calls. No third party (spec, section 7): no analytics, no font, no script of another origin.
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' {$API_ORIGIN}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		# its small style sheets, hence 'unsafe-inline' for the styles alone; the fonts are files of the site; the API and
+		# the measure of the audience (stats.sidehub.io, web/src/seo/audience.ts) are the only other origins a page calls, and the script
+		# of that measure the only one of another origin. No other third party (spec, section 7): no font, no advertising.
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://stats.sidehub.io; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' {$API_ORIGIN} https://stats.sidehub.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 		-Server
 	}
 }
