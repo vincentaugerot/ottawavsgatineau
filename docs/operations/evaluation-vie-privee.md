@@ -84,7 +84,7 @@ Les renseignements sont peu nombreux et peu sensibles, recueillis avec un consen
 | Renseignement | Où | Sensibilité |
 |---|---|---|
 | Pour chaque page vue : le moment, l'adresse de la page sans ce qui suit le « ? » (donc sans le foyer décrit), le nom du site de provenance, le type d'appareil, de système et de navigateur | Base de la mesure d'audience de SideHub | Faible : sans nom, courriel ni témoin |
-| Le pays, la région et la ville approximative, déduits de l'adresse IP | La même base | Faible à moyenne : un lieu approximatif, celui du fournisseur d'accès, relié à aucun nom |
+| Le pays, déduit de l'adresse IP | La même base | Faible : relié à aucun nom |
 | Une empreinte du visiteur, calculée avec son adresse IP et son navigateur, renouvelée chaque jour | La même base | Faible : elle compte une personne une fois par jour et ne la reconnaît pas le lendemain |
 | L'adresse IP | Lue à l'arrivée, jamais écrite dans la base de la mesure ni dans les journaux de sa passerelle ; elle peut figurer dans les journaux HTTP de Railway, comme pour le site (section 2) | Faible |
 
@@ -96,15 +96,14 @@ Les renseignements sont peu nombreux et peu sensibles, recueillis avec un consen
 
 | Risque | Probabilité | Gravité | Ce qui le réduit |
 |---|---|---|---|
-| Reconnaître une personne par le croisement de la ville, de l'appareil et des pages | Faible | Faible | Ni nom ni identifiant durable, une empreinte renouvelée chaque jour, aucun lien avec la liste d'attente |
+| Reconnaître une personne par le croisement du pays, de l'appareil et des pages | Faible | Faible | Ni nom ni identifiant durable, une empreinte renouvelée chaque jour, aucun lien avec la liste d'attente |
 | Le foyer décrit part avec l'adresse de la page | Très faible | Moyenne | L'adresse est coupée au « ? » dans le navigateur |
 | Accès non autorisé à la base | Faible | Faible | Base sur le réseau privé de Railway, double authentification des comptes |
 
-**À trancher par le mainteneur.**
+**Décidé le 1er janvier 2027 : le pays seulement.** L'outil enregistrait aussi la région et la ville approximative. L'article 8.1 de la Loi encadre les technologies qui permettent de localiser une personne : le mainteneur a choisi de ne garder que le pays, et l'outil n'a plus de base des villes. Que le pays seul n'entre pas dans cet article est une lecture qui n'a pas été vérifiée par un juriste.
 
-1. **La région et la ville.** L'article 8.1 de la Loi demande d'informer la personne, et des moyens d'activer la fonction, quand une technologie permet de la localiser. La lecture proposée ici est qu'une ville approximative, comptée en totaux et sans identité, n'en est pas une, et la politique de confidentialité l'annonce. Cette lecture n'a pas été vérifiée par un juriste. Ne plus enregistrer que le pays lèverait la question.
-2. **La durée.** Aucune limite n'est fixée à ce jour, hors du retrait du site.
+**À trancher par le mainteneur : la durée.** Aucune limite n'est fixée à ce jour, hors du retrait du site.
 
-**Conclusion proposée.** Les renseignements ajoutés sont peu sensibles et ne désignent personne. La protection est adéquate, sous réserve des deux points ci-dessus.
+**Conclusion proposée.** Les renseignements ajoutés sont peu sensibles et ne désignent personne. La protection est adéquate, sous réserve de la durée ci-dessus.
 
 **Approbation.** Pas encore donnée : elle sera datée ici après la relecture de Vincent Augerot.

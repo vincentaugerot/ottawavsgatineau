@@ -335,7 +335,7 @@ GitHub Actions est gratuit dans la limite des minutes du forfait tant que le dé
 - **La mesure est celle de SideHub** (page Audience), un outil du mainteneur, hébergé chez Railway aux Pays-Bas. Les journaux de Caddy ne disaient ni les pages lues ni la provenance des visites. Cloudflare Web Analytics reste écarté.
 - **Un script et un seul vient d'une autre origine**, `https://stats.sidehub.io/83p34mrdvk.js` (`web/src/seo/audience.ts`), sur chaque page. La politique de contenu nomme son origine, pour les scripts et les appels. Les tests des pages et la vérification d'un déploiement acceptent cette adresse exacte, et refusent toujours tout autre script d'un tiers.
 - **Le foyer décrit ne part jamais** : le script retire de l'adresse, dans le navigateur, tout ce qui suit le « ? ». Il ne garde rien dans le navigateur et n'envoie que depuis les domaines du site. La vérification d'un déploiement arrête ses propres visites.
-- **Ce qui est enregistré** : le moment, la page, le site de provenance, le type d'appareil et de navigateur, le pays, la région et la ville approximative déduits de l'adresse IP, sans cette adresse. La politique de confidentialité le dit, et l'évaluation des facteurs relatifs à la vie privée est mise à jour (`docs/operations/evaluation-vie-privee.md`, section 9).
+- **Ce qui est enregistré** : le moment, la page, le site de provenance, le type d'appareil et de navigateur, le pays déduit de l'adresse IP, sans cette adresse, ni région ni ville. La politique de confidentialité le dit, et l'évaluation des facteurs relatifs à la vie privée est mise à jour (`docs/operations/evaluation-vie-privee.md`, section 9).
 
 ## D10. L'année et les langues
 
