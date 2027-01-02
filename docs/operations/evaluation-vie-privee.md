@@ -90,7 +90,7 @@ Les renseignements sont peu nombreux et peu sensibles, recueillis avec un consen
 
 **La communication hors du Québec.** Les serveurs et la base de la mesure sont chez Railway aux Pays-Bas (`europe-west4`), dans le même compte que le reste du projet : le DPA signé le 30 décembre 2026 est celui de ce compte. Les Pays-Bas appliquent le Règlement général sur la protection des données. Railway reste une entreprise américaine : ce que dit la section 4 du régime des États-Unis vaut aussi ici.
 
-**Le cycle de vie.** Le script nettoie l'adresse dans le navigateur avant l'envoi et n'écrit rien dans le navigateur. Les chiffres ne sont jamais reliés à la liste d'attente ni vendus. Ils sont lus par le mainteneur et les membres de son espace SideHub, et gardés tant que le site est mesuré ; retirer le site de SideHub les efface.
+**Le cycle de vie.** Le script nettoie l'adresse dans le navigateur avant l'envoi et n'écrit rien dans le navigateur. Les chiffres ne sont jamais reliés à la liste d'attente ni vendus. Ils sont lus par le mainteneur et les membres de son espace SideHub, et effacés après 25 mois, chaque nuit ; les sauvegardes de Railway les gardent 27 jours de plus. Retirer le site de SideHub les efface aussi.
 
 **Les risques.**
 
@@ -102,8 +102,8 @@ Les renseignements sont peu nombreux et peu sensibles, recueillis avec un consen
 
 **Décidé le 1er janvier 2027 : le pays seulement.** L'outil enregistrait aussi la région et la ville approximative. L'article 8.1 de la Loi encadre les technologies qui permettent de localiser une personne : le mainteneur a choisi de ne garder que le pays, et l'outil n'a plus de base des villes. Que le pays seul n'entre pas dans cet article est une lecture qui n'a pas été vérifiée par un juriste.
 
-**À trancher par le mainteneur : la durée.** Aucune limite n'est fixée à ce jour, hors du retrait du site.
+**Décidé le 1er janvier 2027 : 25 mois.** De quoi comparer une année à la précédente.
 
-**Conclusion proposée.** Les renseignements ajoutés sont peu sensibles et ne désignent personne. La protection est adéquate, sous réserve de la durée ci-dessus.
+**Conclusion.** Les renseignements ajoutés sont peu sensibles et ne désignent personne. La protection est adéquate.
 
-**Approbation.** Pas encore donnée : elle sera datée ici après la relecture de Vincent Augerot.
+**Approbation.** Mise à jour approuvée par Vincent Augerot, personne responsable de la protection des renseignements personnels, le **1er janvier 2027**.

@@ -355,7 +355,7 @@
     "retention": {
       "heading": "How long",
       "p1": "Your sign-up is kept until the detailed report is announced, then deleted, or until you withdraw your consent. If the detailed report never comes out, the whole list is deleted.",
-      "p2": "The visit figures, without name or IP address, are kept as long as the site counts its visits with this tool."
+      "p2": "The visit figures, without name or IP address, are erased after twenty-five months. They disappear from the host’s backups at most one month later."
     },
     "rights": {
       "heading": "Your rights",

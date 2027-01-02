@@ -355,7 +355,7 @@
     "retention": {
       "heading": "Combien de temps",
       "p1": "Votre inscription est gardée jusqu’à l’annonce du rapport détaillé, puis supprimée, ou jusqu’à ce que vous retiriez votre consentement. Si le rapport détaillé ne voit pas le jour, la liste entière est supprimée.",
-      "p2": "Les chiffres de visite, sans nom ni adresse IP, sont gardés tant que le site compte ses visites avec cet outil."
+      "p2": "Les chiffres de visite, sans nom ni adresse IP, sont effacés après vingt-cinq mois. Ils disparaissent des sauvegardes de l’hébergeur au plus un mois plus tard."
     },
     "rights": {
       "heading": "Vos droits",
